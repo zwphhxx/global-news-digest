@@ -19,10 +19,10 @@ const marketGroups = [
 ];
 
 const spotAssets = [
-  {name:"黄金", code:"XAU", unit:"美元／金衡盎司", source:"Gold API", url:"https://gold-api.com/assets/gold"},
-  {name:"白银", code:"XAG", unit:"美元／金衡盎司", source:"Gold API", url:"https://gold-api.com/assets/silver"},
-  {name:"比特币", code:"BTC", symbol:"COINBASE:BTCUSD", unit:"美元／枚", source:"Coinbase", url:"https://exchange.coinbase.com/trade/BTC-USD", history:"https://www.tradingview.com/symbols/BTCUSD/?exchange=COINBASE"},
-  {name:"以太坊", code:"ETH", symbol:"COINBASE:ETHUSD", unit:"美元／枚", source:"Coinbase", url:"https://exchange.coinbase.com/trade/ETH-USD", history:"https://www.tradingview.com/symbols/ETHUSD/?exchange=COINBASE"}
+  {name:"黄金", code:"XAU", unit:"美元／金衡盎司", source:"Data by Standard Bullion", url:"https://standardbullion.com/spot-gold-price", baseline:"较日内开盘"},
+  {name:"白银", code:"XAG", unit:"美元／金衡盎司", source:"Data by Standard Bullion", url:"https://standardbullion.com/spot-silver-price", baseline:"较日内开盘"},
+  {name:"比特币", code:"BTC", symbol:"COINBASE:BTCUSD", unit:"美元／枚", source:"Coinbase", baseline:"近 24 小时", url:"https://exchange.coinbase.com/trade/BTC-USD", history:"https://www.tradingview.com/symbols/BTCUSD/?exchange=COINBASE"},
+  {name:"以太坊", code:"ETH", symbol:"COINBASE:ETHUSD", unit:"美元／枚", source:"Coinbase", baseline:"近 24 小时", url:"https://exchange.coinbase.com/trade/ETH-USD", history:"https://www.tradingview.com/symbols/ETHUSD/?exchange=COINBASE"}
 ];
 const quoteTime = new Intl.DateTimeFormat("zh-CN", {
   timeZone:"Asia/Shanghai", year:"numeric", month:"2-digit", day:"2-digit",
@@ -30,20 +30,39 @@ const quoteTime = new Intl.DateTimeFormat("zh-CN", {
 });
 const quotePrice = new Intl.NumberFormat("zh-CN", {minimumFractionDigits:2, maximumFractionDigits:3});
 
-async function readSpot(asset) {
-  const metal = asset.source === "Gold API";
-  const url = metal ? `https://api.gold-api.com/price/${asset.code}`
-    : `https://api.exchange.coinbase.com/products/${asset.code}-USD/ticker`;
+const changeAmount = new Intl.NumberFormat("zh-CN", {
+  minimumFractionDigits:2, maximumFractionDigits:3, signDisplay:"exceptZero"
+});
+const changePercent = new Intl.NumberFormat("zh-CN", {
+  style:"percent", minimumFractionDigits:2, maximumFractionDigits:2, signDisplay:"exceptZero"
+});
+
+async function getQuoteJson(url) {
   const response = await fetch(url, {cache:"no-store", credentials:"omit", signal:AbortSignal.timeout(10000)});
   if (!response.ok) throw new Error("报价暂不可用");
-  const data = await response.json();
-  const price = Number(data.price);
-  const time = Date.parse(metal ? data.updatedAt : data.time);
-  if (!(Number.isFinite(price) && price > 0 && Number.isFinite(time)) ||
-      (metal && (data.symbol !== asset.code || (data.currency && data.currency !== "USD")))) {
-    throw new Error("报价字段无效");
-  }
-  return {price, time};
+  return response.json();
+}
+
+function spotQuote(price, time, baseline) {
+  if (!Number.isFinite(price) || price <= 0 || !Number.isFinite(time)) throw new Error("报价字段无效");
+  const change = Number.isFinite(baseline) && baseline > 0 ? price - baseline : null;
+  return {price, time, change, ratio:change === null ? null : change / baseline};
+}
+
+async function readCoinbase(asset) {
+  const url = `https://api.exchange.coinbase.com/products/${asset.code}-USD`;
+  const [ticker, stats] = await Promise.all([
+    getQuoteJson(`${url}/ticker`),
+    getQuoteJson(`${url}/stats`).catch(() => null)
+  ]);
+  return spotQuote(Number(ticker.price), Date.parse(ticker.time), Number(stats?.open));
+}
+
+async function readBullion(asset, feed) {
+  const quotes = await feed;
+  const metal = quotes.metals?.find(quote => quote.symbol === asset.code);
+  if (quotes.unit !== "USD per troy ounce") throw new Error("报价单位无效");
+  return spotQuote(metal?.ask, Date.parse(quotes.updated), metal?.open);
 }
 
 const indexHistory = new Set(marketGroups[0].instruments.map(([symbol]) => symbol));
@@ -117,7 +136,9 @@ export function startAssetBoard(app) {
       <div class="spot-quotes">${spotAssets.map(a => `<article class="spot-quote">
         <a class="spot-detail" href="${a.history || a.url}" aria-label="查看${a.name}走势">
         <header><h3>${a.name}</h3><small>${a.code}</small></header>
-        <strong class="spot-price">—</strong><span>${a.unit}</span></a>
+        <strong class="spot-price">—</strong><span>${a.unit}${a.symbol ? "" : " · 经销商卖价"}</span></a>
+        <div class="spot-change"><span class="change-basis">${a.baseline}</span>
+          <strong class="change-values">—</strong></div>
         <div class="spot-source"><a href="${a.url}" target="_blank" rel="noopener noreferrer">${a.source}</a> <time></time></div>
         <small class="quote-state">读取中</small></article>`).join("")}</div>
     </section>
@@ -165,14 +186,18 @@ export function startAssetBoard(app) {
   async function refresh() {
     if (loading || document.hidden) return;
     loading = true;
+    const bullion = getQuoteJson("https://standardbullion.com/spot-prices.json");
     await Promise.all(spotAssets.map(async (asset, index) => {
       const row = rows[index];
       const state = row.querySelector(".quote-state");
       try {
-        const next = await readSpot(asset);
+        const next = await (asset.symbol ? readCoinbase(asset) : readBullion(asset, bullion));
         if (!latest.has(asset.code) || next.time >= latest.get(asset.code).time) latest.set(asset.code, next);
-        const {price, time} = latest.get(asset.code);
+        const {price, time, change, ratio} = latest.get(asset.code);
         row.querySelector(".spot-price").textContent = quotePrice.format(price);
+        const values = row.querySelector(".change-values");
+        values.textContent = change === null ? "涨跌暂不可用" : `${changePercent.format(ratio)}（${changeAmount.format(change)}）`;
+        values.dataset.direction = change > 0 ? "up" : change < 0 ? "down" : "flat";
         const stamp = row.querySelector("time");
         stamp.dateTime = new Date(time).toISOString();
         stamp.textContent = quoteTime.format(time);
