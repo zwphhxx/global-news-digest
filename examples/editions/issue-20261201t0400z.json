@@ -1,0 +1,38 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261201t0400z",
+  "label": "四小时简报",
+  "windowStart": "2026-12-01T00:00:00Z",
+  "windowEnd": "2026-12-01T04:00:00Z",
+  "publishedAt": "2026-12-01T04:02:00Z",
+  "total": 1,
+  "counts": {
+    "S": 0,
+    "A": 1,
+    "B": 0,
+    "C": 0
+  },
+  "story_ids": [
+    "library-04"
+  ],
+  "stories": [
+    {
+      "id": "library-04",
+      "title": "演示｜城市图书馆公布夜间开放试点",
+      "summary": "虚构案例中的两家分馆计划试行夜间开放。",
+      "details": [
+        "本条为仓库自带的合成样例。"
+      ],
+      "source": "示例来源",
+      "url": "https://example.org/",
+      "channel": "社会与公共政策",
+      "region": "演示城市",
+      "topic": {
+        "id": "library-hours",
+        "label": "公共图书馆夜间服务"
+      },
+      "level": "A",
+      "watch": "试点结束后的使用人数与后续安排。"
+    }
+  ]
+}
