@@ -1,0 +1,532 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261208t1355z",
+  "windowStart": "2026-12-08T13:00:00Z",
+  "windowEnd": "2026-12-08T13:55:43Z",
+  "label": "12月8日22时版",
+  "total": 4,
+  "counts": {
+    "S": 0,
+    "A": 2,
+    "B": 2,
+    "C": 0
+  },
+  "story_ids": [
+    "us-october-trade-deficit-20261208",
+    "us-q3-productivity-revised-20261208",
+    "canada-october-merchandise-trade-20261208",
+    "kenya-china-kiambu-highway-loan-20261208"
+  ],
+  "crossWindowCount": 0,
+  "coverage": {
+    "channels": {
+      "国际政治与外交": {
+        "status": "incomplete",
+        "windowStart": "2026-12-08T13:00:00Z",
+        "windowEnd": "2026-12-08T13:55:43Z",
+        "lastCheckedThrough": "2026-12-05T21:53:16Z",
+        "note": "检索欧洲、联合国及地区政治新闻；默茨对州长选举回应等线索尚未充分核验。"
+      },
+      "战争与国际安全": {
+        "status": "incomplete",
+        "windowStart": "2026-12-08T13:00:00Z",
+        "windowEnd": "2026-12-08T13:55:43Z",
+        "lastCheckedThrough": "2026-12-05T21:53:16Z",
+        "note": "检查俄乌、中东及南亚动态，未完成新增事件的独立核验。"
+      },
+      "宏观经济": {
+        "status": "incomplete",
+        "windowStart": "2026-12-08T13:00:00Z",
+        "windowEnd": "2026-12-08T13:55:43Z",
+        "lastCheckedThrough": "2026-12-04T21:31:05Z",
+        "note": "核验BEA、BLS和加拿大统计局12月8日新发布数据；历史缺口仍未完整覆盖。"
+      },
+      "全球资本市场": {
+        "status": "incomplete",
+        "windowStart": "2026-12-08T13:00:00Z",
+        "windowEnd": "2026-12-08T13:55:43Z",
+        "lastCheckedThrough": "2026-12-05T01:30:53Z",
+        "note": "检查Reuters市场报道及央行日程；普通盘中波动不另成稿。"
+      },
+      "商业与企业": {
+        "status": "incomplete",
+        "windowStart": "2026-12-08T13:00:00Z",
+        "windowEnd": "2026-12-08T13:55:43Z",
+        "lastCheckedThrough": "2026-12-05T13:32:43Z",
+        "note": "检索国际贸易、融资及公司动态；核验肯尼亚公路贷款报道。"
+      },
+      "人工智能与软件": {
+        "status": "incomplete",
+        "windowStart": "2026-12-08T13:00:00Z",
+        "windowEnd": "2026-12-08T13:55:43Z",
+        "lastCheckedThrough": "2026-12-06T09:28:08Z",
+        "note": "检索AI及软件监管和公司新闻，未完成全部候选核验。"
+      },
+      "半导体与先进制造": {
+        "status": "incomplete",
+        "windowStart": "2026-12-08T13:00:00Z",
+        "windowEnd": "2026-12-08T13:55:43Z",
+        "lastCheckedThrough": "2026-12-06T09:28:08Z",
+        "note": "检索芯片与制造业新闻，未完成全部候选核验。"
+      },
+      "能源与大宗商品": {
+        "status": "incomplete",
+        "windowStart": "2026-12-08T13:00:00Z",
+        "windowEnd": "2026-12-08T13:55:43Z",
+        "lastCheckedThrough": "2026-12-05T17:24:01Z",
+        "note": "检索石油、能源与航油市场报道，未完成增量筛查。"
+      },
+      "科学与前沿技术": {
+        "status": "incomplete",
+        "windowStart": "2026-12-08T13:00:00Z",
+        "windowEnd": "2026-12-08T13:55:43Z",
+        "lastCheckedThrough": "2026-12-05T01:30:53Z",
+        "note": "检查研究机构公开新闻，若干线索尚待论文及时间核验。"
+      },
+      "医学与生命科学": {
+        "status": "incomplete",
+        "windowStart": "2026-12-08T13:00:00Z",
+        "windowEnd": "2026-12-08T13:55:43Z",
+        "lastCheckedThrough": "2026-12-05T13:32:43Z",
+        "note": "检索WHO与临床研究；刚果（金）埃博拉防控线索尚待独立核实。"
+      },
+      "环境与气候": {
+        "status": "incomplete",
+        "windowStart": "2026-12-08T13:00:00Z",
+        "windowEnd": "2026-12-08T13:55:43Z",
+        "lastCheckedThrough": "2026-12-05T05:25:37Z",
+        "note": "检索灾害、环境与气候新闻；未完成连续覆盖。"
+      },
+      "社会、文化与公共政策": {
+        "status": "incomplete",
+        "windowStart": "2026-12-08T13:00:00Z",
+        "windowEnd": "2026-12-08T13:55:43Z",
+        "lastCheckedThrough": "2026-12-05T05:25:37Z",
+        "note": "检索教育、法律及地区公共政策；未完成连续覆盖。"
+      }
+    },
+    "regions": {
+      "全球": {
+        "status": "incomplete",
+        "windowStart": "2026-12-08T13:00:00Z",
+        "windowEnd": "2026-12-08T13:55:43Z",
+        "lastCheckedThrough": "2026-12-04T21:31:05Z",
+        "note": "国际贸易及多国新闻定向检索"
+      },
+      "中国": {
+        "status": "incomplete",
+        "windowStart": "2026-12-08T13:00:00Z",
+        "windowEnd": "2026-12-08T13:55:43Z",
+        "lastCheckedThrough": "2026-12-05T17:24:01Z",
+        "note": "国际贸易、肯尼亚融资与制造业线索"
+      },
+      "北美": {
+        "status": "incomplete",
+        "windowStart": "2026-12-08T13:00:00Z",
+        "windowEnd": "2026-12-08T13:55:43Z",
+        "lastCheckedThrough": "2026-12-05T17:24:01Z",
+        "note": "BEA、BLS、加拿大统计局及Reuters"
+      },
+      "欧洲": {
+        "status": "incomplete",
+        "windowStart": "2026-12-08T13:00:00Z",
+        "windowEnd": "2026-12-08T13:55:43Z",
+        "lastCheckedThrough": "2026-12-05T21:53:16Z",
+        "note": "欧洲政治、市场及行业新闻定向检索"
+      },
+      "日韩": {
+        "status": "incomplete",
+        "windowStart": "2026-12-08T13:00:00Z",
+        "windowEnd": "2026-12-08T13:55:43Z",
+        "lastCheckedThrough": "2026-12-05T05:25:37Z",
+        "note": "地区新闻及制造业线索"
+      },
+      "东南亚": {
+        "status": "incomplete",
+        "windowStart": "2026-12-08T13:00:00Z",
+        "windowEnd": "2026-12-08T13:55:43Z",
+        "lastCheckedThrough": "2026-12-05T17:24:01Z",
+        "note": "Bernama地区新闻、菲律宾媒体线索"
+      },
+      "南亚": {
+        "status": "incomplete",
+        "windowStart": "2026-12-08T13:00:00Z",
+        "windowEnd": "2026-12-08T13:55:43Z",
+        "lastCheckedThrough": "2026-12-05T13:32:43Z",
+        "note": "印度及巴基斯坦媒体定向检索"
+      },
+      "中东": {
+        "status": "incomplete",
+        "windowStart": "2026-12-08T13:00:00Z",
+        "windowEnd": "2026-12-08T13:55:43Z",
+        "lastCheckedThrough": "2026-12-05T17:24:01Z",
+        "note": "AP及地区媒体线索"
+      },
+      "非洲": {
+        "status": "incomplete",
+        "windowStart": "2026-12-08T13:00:00Z",
+        "windowEnd": "2026-12-08T13:55:43Z",
+        "lastCheckedThrough": "2026-12-05T13:32:43Z",
+        "note": "肯尼亚融资与刚果（金）疫情线索"
+      },
+      "拉美": {
+        "status": "incomplete",
+        "windowStart": "2026-12-08T13:00:00Z",
+        "windowEnd": "2026-12-08T13:55:43Z",
+        "lastCheckedThrough": "2026-12-05T13:32:43Z",
+        "note": "定向搜索地区新闻，未完成进一步原文核验"
+      },
+      "大洋洲": {
+        "status": "incomplete",
+        "windowStart": "2026-12-08T13:00:00Z",
+        "windowEnd": "2026-12-08T13:55:43Z",
+        "lastCheckedThrough": "2026-12-05T13:32:43Z",
+        "note": "市场及澳大利亚新闻线索，未完成独立覆盖"
+      }
+    },
+    "channelsCompleted": 0,
+    "regionsCompleted": 0,
+    "note": "针对12月8日发布的公开来源检索，结果亦包含12月7日报道；本期以13:00至13:55:43 UTC为收录窗口。连续历史缺口尚未完整覆盖，保留原有水位。"
+  },
+  "stories": [
+    {
+      "id": "us-october-trade-deficit-20261208",
+      "level": "A",
+      "channel": "宏观经济",
+      "category": "经济商业",
+      "region": "北美、全球",
+      "title": "美国10月贸易逆差扩大至1203亿美元，资本品进口明显增加",
+      "summary": "美国经济分析局和人口普查局公布10月货物与服务贸易数据：进口环比增长5.8%，快于出口的2.8%，逆差较修订后的9月扩大15.0%。",
+      "source": "BEA／美国人口普查局",
+      "url": "https://www.bea.gov/news/2026/us-international-trade-goods-and-services-october-2026",
+      "reported": "2026-12-08T13:30:00Z",
+      "reportedAt": "2026-12-08T13:30:00Z",
+      "event": "2026年12月8日公布10月统计",
+      "eventAt": "2026-12-08T13:30:00Z",
+      "topic": {
+        "id": "us-trade-balance",
+        "label": "美国对外贸易"
+      },
+      "update": "发布10月统计，同时修订9月逆差，披露资本品进口及主要贸易伙伴分项。",
+      "crossWindow": false,
+      "sections": [
+        {
+          "title": "货物逆差扩大，服务顺差有所缩小",
+          "paragraphs": [
+            "12月8日美国官方发布的10月统计显示，进口额4516亿美元，出口额3314亿美元。与9月相比，进口增加248亿美元，出口增加91亿美元。9月逆差从此前公布的1050亿美元修订为1045亿美元；10月逆差增加157亿美元。数据已作季节调整，但并未剔除价格变动。",
+            "从构成看，货物贸易逆差达到1503亿美元，服务贸易顺差300亿美元。剔除价格因素后，以2017年不变美元计算的货物逆差为1280亿美元，环比增幅6.7%，小于对应名义口径的10.7%。因此，价格与实际贸易数量的变化需要分别分析。"
+          ]
+        },
+        {
+          "title": "资本品进口推动增量，贸易伙伴表现分化",
+          "paragraphs": [
+            "货物进口增加230亿美元，其中资本品进口增加145亿美元，占货物进口增量约六成。计算机配件进口增加68亿美元，半导体增加22亿美元，电信设备增加15亿美元。这组数据反映相关产品进口需求，但不能单独据此确定全部增量来自人工智能投资。",
+            "按海关货物口径，美国对越南逆差增加83亿美元至337亿美元，对中国台湾地区逆差增至253亿美元，对欧盟逆差则降至108亿美元。尽管10月总体逆差扩大，2026年前10个月累计货物和服务逆差仍较2025年同期下降1.3%。单月变化与累计趋势并不相同。"
+          ]
+        }
+      ],
+      "background": "美国9月货物与服务逆差初值为1050亿美元，本期统计对4月至9月数据进行了修订。",
+      "why": "资本品进口分项揭示设备需求强度，贸易余额变化有助于观察美国国内需求及国际供应链。",
+      "impact": "若实际进口增速持续超过出口，净出口可能拖累四季度GDP；但消费和投资等其他分项可抵消部分拖累，不能仅凭一个月数据预测增长。",
+      "watch": [
+        "2027年1月7日公布11月贸易统计",
+        "后续GDP及资本品进口分项"
+      ],
+      "evidence": "美国经济分析局与人口普查局联合官方统计；Reuters同期报道交叉核对总量。季调名义金额，除特别注明外未作价格调整。",
+      "sources": [
+        {
+          "source": "Reuters",
+          "name": "Reuters",
+          "url": "https://www.reuters.com/business/us-trade-deficit-widens-october-imports-surge-record-high-2026-12-08/",
+          "note": "核对贸易总额及背景"
+        },
+        {
+          "source": "BEA 9月原始统计",
+          "name": "BEA 9月原始统计",
+          "url": "https://www.bea.gov/news/2026/us-international-trade-goods-and-services-september-2026",
+          "note": "核对9月初值"
+        }
+      ],
+      "glossary": [
+        {
+          "term": "贸易差额",
+          "definition": "一定时期内一国出口和进口价值的差额；进口大于出口时形成贸易逆差。",
+          "url": "https://en.wikipedia.org/wiki/Balance_of_trade"
+        }
+      ],
+      "exhibits": [
+        {
+          "title": "10月美国贸易主要指标",
+          "unit": "亿美元（环比）",
+          "items": [
+            {
+              "label": "出口",
+              "value": "3314（+2.8%）"
+            },
+            {
+              "label": "进口",
+              "value": "4516（+5.8%）"
+            },
+            {
+              "label": "逆差",
+              "value": "1203（+15.0%）"
+            }
+          ],
+          "source": {
+            "name": "BEA 10月贸易统计",
+            "url": "https://www.bea.gov/news/2026/us-international-trade-goods-and-services-october-2026"
+          },
+          "note": "季节调整后名义值，四舍五入可能造成尾差。"
+        }
+      ],
+      "photo": {
+        "kind": "reference-photo",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Port_of_Los_Angeles_Aerial.jpg/960px-Port_of_Los_Angeles_Aerial.jpg",
+        "label": "资料图 · 洛杉矶港航拍，2014年5月11日",
+        "alt": "洛杉矶港航拍，2014年5月11日",
+        "credit": "antoine fleitz",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Port_of_Los_Angeles_Aerial.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "sha256": "1b75e7367fb7c54f33b63dadef7c04292a3fe40d4514fb074ffac70502f0eea7",
+        "width": 960,
+        "height": 640,
+        "date": "2014-05-11"
+      },
+      "details": [
+        "12月8日美国官方发布的10月统计显示，进口额4516亿美元，出口额3314亿美元。与9月相比，进口增加248亿美元，出口增加91亿美元。9月逆差从此前公布的1050亿美元修订为1045亿美元；10月逆差增加157亿美元。数据已作季节调整，但并未剔除价格变动。",
+        "从构成看，货物贸易逆差达到1503亿美元，服务贸易顺差300亿美元。剔除价格因素后，以2017年不变美元计算的货物逆差为1280亿美元，环比增幅6.7%，小于对应名义口径的10.7%。因此，价格与实际贸易数量的变化需要分别分析。",
+        "货物进口增加230亿美元，其中资本品进口增加145亿美元，占货物进口增量约六成。计算机配件进口增加68亿美元，半导体增加22亿美元，电信设备增加15亿美元。这组数据反映相关产品进口需求，但不能单独据此确定全部增量来自人工智能投资。",
+        "按海关货物口径，美国对越南逆差增加83亿美元至337亿美元，对中国台湾地区逆差增至253亿美元，对欧盟逆差则降至108亿美元。尽管10月总体逆差扩大，2026年前10个月累计货物和服务逆差仍较2025年同期下降1.3%。单月变化与累计趋势并不相同。"
+      ]
+    },
+    {
+      "id": "us-q3-productivity-revised-20261208",
+      "level": "A",
+      "channel": "宏观经济",
+      "category": "经济商业",
+      "region": "北美",
+      "title": "美国三季度劳动生产率年化增幅上修至4.9%，制造业数据反向修订",
+      "summary": "美国劳工统计局将非农商业部门三季度劳动生产率年化增幅由3.6%上修至4.9%，单位劳动成本降幅由0.7%扩大至2.0%。制造业生产率则从初值增长0.3%修订为下降0.5%。",
+      "source": "美国劳工统计局（BLS）",
+      "url": "https://www.bls.gov/news.release/archives/prod2_12082026.htm",
+      "reported": "2026-12-08T13:30:00Z",
+      "reportedAt": "2026-12-08T13:30:00Z",
+      "event": "2026年12月8日公布三季度修订数据",
+      "eventAt": "2026-12-08T13:30:00Z",
+      "topic": {
+        "id": "us-labor-productivity",
+        "label": "美国劳动生产率与成本"
+      },
+      "update": "三季度生产率和单位劳动成本从11月初值修订，同时披露制造业及非金融公司部门差异。",
+      "crossWindow": false,
+      "sections": [
+        {
+          "title": "非农商业部门产出上修，工时基本持平",
+          "paragraphs": [
+            "12月8日发布的修订统计显示，三季度非农商业部门实际产出按季调年率增长4.9%，工时持平。由此计算的每小时产出增幅为2020年三季度以来最高。较去年同期的生产率增幅为2.4%，与环比折算年率不是同一口径。",
+            "本次修订主要来自纳入11月公布的就业、工时、产出及报酬资料：产出增幅较初值提高1.2个百分点，工时增幅下调0.1个百分点。单位劳动成本同比仍增加1.8%，尽管环比年化下降2.0%。真实小时报酬环比年化增长1.0%，同比增长0.7%。"
+          ]
+        },
+        {
+          "title": "制造业与非金融企业呈现不同方向",
+          "paragraphs": [
+            "制造业生产率初值为增长0.3%，现修订为下降0.5%；其单位劳动成本上升4.1%。耐用品制造业生产率增长1.4%，非耐用品制造业下降2.1%。劳工统计局说明，制造业产出与非农商业部门使用的统计概念并不完全相同，不能直接将两者的增长率相减解释为服务业贡献。",
+            "非金融公司部门生产率年化增长8.9%，单位劳动成本下降4.9%。非农商业部门劳动报酬占产出的比重为52.7%，是该统计自1947年起的最低值。总量生产率改善并不意味着所有行业、企业或员工都同样受益，尚无足够材料把当季全部改善归因于AI技术。"
+          ]
+        }
+      ],
+      "background": "11月5日初值为非农商业部门生产率增长3.6%，单位劳动成本下降0.7%。",
+      "why": "生产率和劳动成本是评估潜在产出、企业经营效率及工资成本压力的重要数据。",
+      "impact": "持续的生产率改善可以缓解单位产出的劳动成本压力，但制造业成本上升与其他通胀因素仍需单独观察。本次数据不能决定美联储政策结果。",
+      "watch": [
+        "12月9日美联储利率决议（美国东部时间）",
+        "2027年2月4日公布四季度生产率初值"
+      ],
+      "evidence": "BLS官方修订报告及Reuters同期报道；季度变化均为季调年率，另列同比变化。",
+      "sources": [
+        {
+          "source": "Reuters",
+          "name": "Reuters",
+          "url": "https://www.reuters.com/business/us-third-quarter-worker-productivity-revised-sharply-higher-2026-12-08/",
+          "note": "核对修订幅度"
+        },
+        {
+          "source": "BLS发布日程",
+          "name": "BLS发布日程",
+          "url": "https://www.bls.gov/schedule/news_release/prod2.htm",
+          "note": "核对发布日期"
+        }
+      ],
+      "glossary": [
+        {
+          "term": "劳动生产率",
+          "definition": "衡量一定劳动投入产生多少产出的指标，常用实际产出与工作时间之比表示。",
+          "url": "https://en.wikipedia.org/wiki/Workforce_productivity"
+        }
+      ],
+      "exhibits": [
+        {
+          "title": "三季度初值与修订值",
+          "unit": "环比季调年率",
+          "items": [
+            {
+              "label": "非农商业生产率",
+              "value": "+3.6% → +4.9%"
+            },
+            {
+              "label": "非农商业单位劳动成本",
+              "value": "−0.7% → −2.0%"
+            },
+            {
+              "label": "制造业生产率",
+              "value": "+0.3% → −0.5%"
+            }
+          ],
+          "source": {
+            "name": "BLS修订报告",
+            "url": "https://www.bls.gov/news.release/archives/prod2_12082026.htm"
+          }
+        }
+      ],
+      "photo": {
+        "kind": "reference-photo",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Allentown_Project_042.jpg/960px-Allentown_Project_042.jpg",
+        "label": "资料图 · 美国宾夕法尼亚州阿伦敦物流仓库内的叉车与托盘",
+        "alt": "美国宾夕法尼亚州阿伦敦物流仓库内的叉车与托盘",
+        "credit": "Chrisking",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Allentown_Project_042.jpg",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "sha256": "b4ac178adbf0bb3a190621daa77beda1b792e7d654d650dc993932acbf71acba",
+        "width": 960,
+        "height": 720
+      },
+      "details": [
+        "12月8日发布的修订统计显示，三季度非农商业部门实际产出按季调年率增长4.9%，工时持平。由此计算的每小时产出增幅为2020年三季度以来最高。较去年同期的生产率增幅为2.4%，与环比折算年率不是同一口径。",
+        "本次修订主要来自纳入11月公布的就业、工时、产出及报酬资料：产出增幅较初值提高1.2个百分点，工时增幅下调0.1个百分点。单位劳动成本同比仍增加1.8%，尽管环比年化下降2.0%。真实小时报酬环比年化增长1.0%，同比增长0.7%。",
+        "制造业生产率初值为增长0.3%，现修订为下降0.5%；其单位劳动成本上升4.1%。耐用品制造业生产率增长1.4%，非耐用品制造业下降2.1%。劳工统计局说明，制造业产出与非农商业部门使用的统计概念并不完全相同，不能直接将两者的增长率相减解释为服务业贡献。",
+        "非金融公司部门生产率年化增长8.9%，单位劳动成本下降4.9%。非农商业部门劳动报酬占产出的比重为52.7%，是该统计自1947年起的最低值。总量生产率改善并不意味着所有行业、企业或员工都同样受益，尚无足够材料把当季全部改善归因于AI技术。"
+      ]
+    },
+    {
+      "id": "canada-october-merchandise-trade-20261208",
+      "level": "B",
+      "channel": "宏观经济",
+      "category": "经济商业",
+      "region": "北美",
+      "title": "加拿大10月货物贸易顺差降至约45亿加元",
+      "summary": "加拿大统计局公布10月货物出口环比下降1.6%，进口下降0.2%，货物贸易顺差由9月约57亿加元缩小至约45亿加元。",
+      "source": "加拿大统计局",
+      "url": "https://www150.statcan.gc.ca/n1/daily-quotidien/261208/dq261208a-eng.htm",
+      "reported": "2026-12-08",
+      "event": "2026年12月8日公布10月货物贸易",
+      "topic": {
+        "id": "canada-merchandise-trade",
+        "label": "加拿大货物贸易"
+      },
+      "update": "公布10月贸易总量及产品分项。",
+      "crossWindow": false,
+      "details": [
+        "10月加拿大货物出口约774亿加元，进口约728亿加元。实际出口量下降2.0%，飞机及其他运输设备和零件出口下降23.2%，金属与非金属矿物制品出口下降4.4%。加拿大统计局指出，加元相对美元贬值会影响按加元计价的贸易金额。",
+        "Reuters同期报道加拿大对美出口下降5.4%，而对美国以外市场出口增长7.3%。这一分化值得跟踪，但尚不足以判断长期市场结构已经改变。"
+      ],
+      "evidence": "加拿大统计局官方数据及Reuters同期报道；采用加元名义货物贸易口径，顺差为官方四舍五入值。",
+      "sources": [
+        {
+          "source": "Reuters",
+          "name": "Reuters",
+          "url": "https://www.reuters.com/world/americas/canadas-trade-surplus-narrows-october-stays-strong-energy-prices-2026-12-08/",
+          "note": "核对对美及非美贸易分项"
+        }
+      ],
+      "watch": [
+        "下一期官方货物贸易统计"
+      ],
+      "photo": {
+        "kind": "reference-photo",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Vancouver_port_terminal.jpg/960px-Vancouver_port_terminal.jpg",
+        "label": "资料图 · 温哥华港码头，2019年8月13日",
+        "alt": "温哥华港码头，2019年8月13日",
+        "credit": "Ymblanter",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Vancouver_port_terminal.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "sha256": "0634233d936f2043fb6c244f0ec77de9ddfdb243e49baefa6e3db0f9c1a87892",
+        "width": 960,
+        "height": 640,
+        "date": "2019-08-13"
+      }
+    },
+    {
+      "id": "kenya-china-kiambu-highway-loan-20261208",
+      "level": "B",
+      "channel": "商业与企业",
+      "category": "经济商业",
+      "region": "非洲、中国",
+      "title": "肯尼亚与中国签署16.8亿元人民币等值公路扩建贷款",
+      "summary": "据Reuters引述肯尼亚财政部门，双方签署约合2.5052亿美元的优惠贷款，用于扩建内罗毕与基安布之间的公路。",
+      "source": "Reuters",
+      "url": "https://www.reuters.com/world/africa/kenya-signs-loan-deal-worth-250-million-with-china-highway-expansion-2026-12-08/",
+      "reported": "2026-12-08T13:42:00Z",
+      "reportedAt": "2026-12-08T13:42:00Z",
+      "event": "2026年12月8日财政部门披露",
+      "topic": {
+        "id": "kenya-infrastructure-finance",
+        "label": "肯尼亚基础设施融资"
+      },
+      "update": "财政部门披露新签贷款金额和建设用途。",
+      "crossWindow": false,
+      "details": [
+        "肯尼亚财政部门以人民币口径披露贷款金额16.8亿元，约合327亿肯尼亚先令，并称采用优惠利率。项目拟缓解内罗毕至基安布交通拥堵、改善道路安全与区域连通。",
+        "报道未取得财政部门对实际计价币种的进一步确认，利率水平、期限及宽限期等具体条款也未披露。因此，不能仅凭人民币金额认定该贷款必然以人民币偿付，签署融资协议也不等于工程已经开工。"
+      ],
+      "evidence": "Reuters已打开全文，引述肯尼亚财政部门声明；尚未取得独立的完整协议和正式贷款条款。",
+      "watch": [
+        "财政部门后续贷款文件及道路工程招标、开工信息"
+      ],
+      "sources": [],
+      "photo": {
+        "kind": "reference-photo",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Match_day_traffic_in_Nairobi.jpg/960px-Match_day_traffic_in_Nairobi.jpg",
+        "label": "资料图 · 内罗毕北部基安布公路车流，2025年8月10日",
+        "alt": "内罗毕北部基安布公路车流，2025年8月10日",
+        "credit": "Daniel Case",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Match_day_traffic_in_Nairobi.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "sha256": "46408b7855ffd729b2e986ece272760de8b7f5c9ed80184f8b6fb273bf934a07",
+        "width": 960,
+        "height": 689,
+        "date": "2025-08-10"
+      }
+    }
+  ],
+  "calendar": [
+    {
+      "time": "2026-12-10T03:00:00+08:00",
+      "title": "美联储利率决议",
+      "url": "https://www.federalreserve.gov/newsevents/2026-December.htm"
+    },
+    {
+      "time": "2026-12-10T03:30:00+08:00",
+      "title": "美联储新闻发布会",
+      "url": "https://www.federalreserve.gov/newsevents/2026-December.htm"
+    },
+    {
+      "time": "2026-12-10T21:30:00+08:00",
+      "title": "美国11月CPI及实际工资",
+      "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm"
+    },
+    {
+      "time": "2026-12-15T21:30:00+08:00",
+      "title": "美国11月PPI",
+      "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm"
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 4
+  },
+  "publishedAt": "2026-12-08T14:03:30Z"
+}
