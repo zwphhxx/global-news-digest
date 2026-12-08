@@ -21,8 +21,8 @@ const marketGroups = [
 const spotAssets = [
   {name:"黄金", code:"XAU", unit:"美元／金衡盎司", source:"Gold API", url:"https://gold-api.com/assets/gold"},
   {name:"白银", code:"XAG", unit:"美元／金衡盎司", source:"Gold API", url:"https://gold-api.com/assets/silver"},
-  {name:"比特币", code:"BTC", symbol:"COINBASE:BTCUSD", unit:"美元／枚", source:"Coinbase", url:"https://exchange.coinbase.com/trade/BTC-USD"},
-  {name:"以太坊", code:"ETH", symbol:"COINBASE:ETHUSD", unit:"美元／枚", source:"Coinbase", url:"https://exchange.coinbase.com/trade/ETH-USD"}
+  {name:"比特币", code:"BTC", symbol:"COINBASE:BTCUSD", unit:"美元／枚", source:"Coinbase", url:"https://www.coinbase.com/price/bitcoin"},
+  {name:"以太坊", code:"ETH", symbol:"COINBASE:ETHUSD", unit:"美元／枚", source:"Coinbase", url:"https://www.coinbase.com/price/ethereum"}
 ];
 const quoteTime = new Intl.DateTimeFormat("zh-CN", {
   timeZone:"Asia/Shanghai", year:"numeric", month:"2-digit", day:"2-digit",
@@ -56,11 +56,13 @@ const assetPath = symbol => historySource(symbol) || `./?view=assets&symbol=${en
 const chartAssets = new Map(marketGroups.flatMap(({label, instruments}) =>
   instruments.map(([symbol, name]) => [symbol, {name, label}])
 ));
-for (const asset of spotAssets.filter(asset => asset.symbol)) {
-  chartAssets.set(asset.symbol, {name:asset.name, label:`Coinbase · ${asset.unit}`});
-}
 
 function showChart(app, symbol) {
+  const spot = spotAssets.find(asset => asset.symbol === symbol);
+  if (spot) {
+    location.replace(spot.url);
+    return;
+  }
   const asset = chartAssets.get(symbol);
   const back = '<a class="back" href="./?view=assets">返回资产面板</a>';
   if (!asset) {
@@ -113,7 +115,7 @@ export function startAssetBoard(app) {
     <section class="spot-section" aria-labelledby="spot-heading">
       <div class="market-heading"><h2 id="spot-heading">贵金属与加密资产</h2><span>每 30 秒查询 · 北京时间</span></div>
       <div class="spot-quotes">${spotAssets.map(a => `<article class="spot-quote">
-        <a class="spot-detail" href="${a.symbol ? assetPath(a.symbol) : a.url}" aria-label="查看${a.name}走势">
+        <a class="spot-detail" href="${a.url}" aria-label="查看${a.name}走势">
         <header><h3>${a.name}</h3><small>${a.code}</small></header>
         <strong class="spot-price">—</strong><span>${a.unit}</span></a>
         <div class="spot-source"><a href="${a.url}" target="_blank" rel="noopener noreferrer">${a.source}</a> <time></time></div>
