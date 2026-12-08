@@ -74,13 +74,21 @@ function startNews(archive) {
     .flatMap(edition => asArray(edition.stories).map((story, index) => ({story, edition, index, time: readTime(edition.publishedAt) ?? readTime(edition.windowEnd)})))
     .filter(entry => entry.time !== null && entry.story.id)
     .sort((first, second) => second.time - first.time || first.index - second.index);
+  const topicEntries = new Map();
+  for (const entry of allEntries) {
+    const id = topicId(entry.story);
+    if (!id) continue;
+    if (!topicEntries.has(id)) topicEntries.set(id, []);
+    topicEntries.get(id).push(entry);
+  }
+  for (const [id, entries] of topicEntries) topicEntries.set(id, unique(entries));
   const currentTime = archive.demo && allEntries.length ? allEntries[0].time : Math.max(Date.now(), allEntries[0]?.time || 0);
   const today = dateOf(currentTime);
   const yesterday = dateOf(currentTime - dayMs);
   const dayBefore = dateOf(currentTime - 2 * dayMs);
   const params = () => new URLSearchParams(location.search);
   const accessKey = entry => JSON.stringify([entry.edition.id, entry.story.id]);
-  const seriesFor = id => unique(allEntries.filter(entry => topicId(entry.story) === id));
+  const seriesFor = id => topicEntries.get(id) || [];
   const selectDay = value => /^\d{4}-\d{2}-\d{2}$/.test(value || "") && (readTime(value) !== null) && new Date(value).toISOString().slice(0, 10) === value ? value : "";
   const rangeFor = query => rangeNames.has(query.get("r")) ? query.get("r") : query.get("r") === "date" && selectDay(query.get("day")) ? "date" : "24h";
   const href = query => `?${esc(query.toString())}`;
@@ -230,11 +238,28 @@ function startNews(archive) {
       if (!id || topics.has(id)) continue;
       const count = seriesFor(id).length;
       if (count > 1) topics.set(id, {label:topicLabel(story), count});
-      if (topics.size === 4) break;
     }
     if (!topics.size) return "";
-    return `<aside class="topic-rail" aria-labelledby="topic-box-heading"><h2 id="topic-box-heading">专题追踪</h2>
-      <ul class="topic-list">${[...topics].map(([id, info]) => `<li><a href="${topicUrl(id)}"><strong>${esc(info.label)}</strong><span>${info.count} 条进展</span></a></li>`).join("")}</ul></aside>`;
+    return `<aside class="topic-rail" aria-labelledby="topic-box-heading">
+      <header><h2 id="topic-box-heading">专题追踪</h2><button class="topic-toggle" type="button" aria-controls="topic-list" aria-expanded="false" hidden></button></header>
+      <ul id="topic-list" class="topic-list">${[...topics].map(([id, info]) => `<li><a href="${topicUrl(id)}"><strong>${esc(info.label)}</strong><span>${info.count} 条进展</span></a></li>`).join("")}</ul></aside>`;
+  }
+
+  let topicPanel;
+  let topicsExpanded = false;
+  function updateTopicPreview() {
+    if (!topicPanel) return;
+    const {list, items, toggle} = topicPanel;
+    // Measure uncropped rows so the collapsed view never cuts a topic in two.
+    for (const item of items) item.hidden = false;
+    const previewHeight = parseFloat(getComputedStyle(list).getPropertyValue("--topic-preview-height"));
+    const limit = Math.max(list.getBoundingClientRect().top + previewHeight, items[0].getBoundingClientRect().bottom);
+    const overflow = items.filter(item => item.getBoundingClientRect().bottom > limit + 0.5);
+    if (!topicsExpanded && overflow.some(item => item.contains(document.activeElement))) topicsExpanded = true;
+    for (const item of overflow) item.hidden = !topicsExpanded;
+    toggle.hidden = !overflow.length;
+    toggle.setAttribute("aria-expanded", String(topicsExpanded));
+    toggle.textContent = topicsExpanded ? "收起专题" : `展开全部（${items.length}）`;
   }
   function searchForm(query) {
     return `<form class="search-form" id="history-search">
@@ -494,6 +519,15 @@ function startNews(archive) {
     else if (dailyView) renderDaily(query);
     else if (archiveView) renderArchive();
     else renderFeed(query);
+    const list = app.querySelector("#topic-list");
+    topicPanel = list ? {list, items:[...list.children], toggle:app.querySelector(".topic-toggle")} : null;
+    if (topicPanel) {
+      topicPanel.toggle.addEventListener("click", () => {
+        topicsExpanded = !topicsExpanded;
+        updateTopicPreview();
+      });
+      updateTopicPreview();
+    }
     document.title = (app.querySelector("h1")?.textContent || "新闻流") + " · 全球新闻动态";
     if (restore && !query.get("story")) restorePosition(history.state?.readingPosition);
   }
@@ -576,6 +610,7 @@ function startNews(archive) {
     render();
     window.scrollTo(0, 0);
   });
+  window.addEventListener("resize", updateTopicPreview);
   window.addEventListener("popstate", () => render({restore: true}));
   render({restore: true});
 }

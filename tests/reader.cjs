@@ -38,3 +38,17 @@ location.search='?r=24h';
 vm.runInContext('startNews(data)',script);
 assert.match(app.innerHTML,/新闻列表/);
 console.log('Daily dates, topic grouping, sources, detail links, and legacy navigation passed.');
+
+const topicIds = Array.from({length: 8}, (_, index) => `topic-${index + 1}`);
+ctx.topicArchive = {
+  demo: true,
+  editions: [
+    {id:'current', publishedAt:'2026-12-08T03:00:00Z', stories:[
+      ...topicIds.map(id => mk(`current-${id}`, 'A', id)), mk('one-story', 'B', 'standalone')
+    ]},
+    {id:'previous', publishedAt:'2026-12-08T02:00:00Z', stories:topicIds.map(id => mk(`prior-${id}`, 'B', id))}
+  ]
+};
+vm.runInContext('startNews(topicArchive)', script);
+assert.deepEqual([...app.innerHTML.matchAll(/href="\?topic=([^"]+)"/g)].map(match => match[1]), topicIds);
+console.log('All qualifying topics are rendered once and in order.');
