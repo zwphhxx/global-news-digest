@@ -17,11 +17,7 @@ jobs:
       - run: python3 backend/build.py
       - run: node --check frontend/app.js
       - run: node tests/reader.cjs
-      - run: npm ci --ignore-scripts --prefix wire-worker
-      - run: node --check wire-worker/worker.js && node tests/wire-feeds.mjs
       - run: python3 backend/prepare_reader.py
-        env:
-          WIRE_ENDPOINT: ${{ vars.WIRE_ENDPOINT }}
       - run: python3 backend/check_release.py
         if: github.ref == 'refs/heads/main'
       - uses: actions/upload-pages-artifact@v3

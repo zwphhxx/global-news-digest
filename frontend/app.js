@@ -441,7 +441,7 @@ function startNews(archive) {
     });
   }
   let wireViewState;
-  const backupWire = "https://raw.githubusercontent.com/zwphhxx/global-news-digest/headlines/headlines.json";
+  const wireEndpoint = "https://raw.githubusercontent.com/zwphhxx/global-news-digest/headlines/headlines.json";
   async function fetchWire(endpoint) {
     const response = await fetch(endpoint, {cache:"no-store", signal:AbortSignal.timeout(15000)});
     if (!response.ok) throw new Error(response.status);
@@ -462,18 +462,7 @@ function startNews(archive) {
     if (!state || state.loading || !state.items.isConnected) return;
     state.loading = true;
     try {
-      const primary = document.documentElement.dataset.wireUrl;
-      let data;
-      try {
-        data = await fetchWire(primary || backupWire);
-        if (primary && Date.now() - Date.parse(data.checkedAt) > 5 * 60_000) {
-          const backup = await fetchWire(backupWire).catch(() => null);
-          if (backup && Date.parse(backup.checkedAt) > Date.parse(data.checkedAt)) data = backup;
-        }
-      } catch (error) {
-        if (!primary) throw error;
-        data = await fetchWire(backupWire);
-      }
+      const data = await fetchWire(wireEndpoint + "?window=" + Math.floor(Date.now() / 300_000));
       if (!state.items.isConnected) return;
       state.status.textContent = `最近检查 ${timeText(readTime(data.checkedAt))}（北京时间）`;
       if (!state.displayed) showWire(state, data);
@@ -498,7 +487,7 @@ function startNews(archive) {
   }
   if (typeof window.setInterval === "function") {
     const refresh = () => { if (params().get("view") === "wire" && !document.hidden) checkWire(); };
-    window.setInterval(refresh, 60_000);
+    window.setInterval(refresh, 300_000);
     document.addEventListener("visibilitychange", refresh);
   }
   function render({restore = false} = {}) {

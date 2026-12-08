@@ -1,9 +1,0 @@
-{
-  "name": "global-news-minute-wire",
-  "main": "worker.js",
-  "compatibility_date": "2026-11-01",
-  "workers_dev": true,
-  "triggers": { "crons": ["* * * * *"] },
-  "durable_objects": { "bindings": [{"name":"STORE","class_name":"WireStore"}] },
-  "migrations": [{"tag":"v1","new_sqlite_classes":["WireStore"]}]
-}
