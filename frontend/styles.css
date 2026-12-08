@@ -22,7 +22,6 @@
   .shell { width: min(1180px, calc(100% - 64px)); margin: auto }
   .masthead { border-bottom: 1px solid var(--rule) }
   .masthead .shell { display: flex; justify-content: space-between; align-items: center; min-height: 70px; gap: 18px }
-  .brand { font: 800 25px var(--serif); white-space: nowrap }
   nav { display: flex; align-items: center; flex-wrap: wrap; gap: 25px; font-size: 14px; white-space: nowrap }
   nav a { color: var(--muted); padding: 8px 0 }
   nav a[aria-current] { color: var(--accent); background:var(--accent-tint); font-weight: 650 }
@@ -129,7 +128,6 @@
   @media (max-width: 560px) {
     .shell { width: calc(100% - 32px) }
     .masthead .shell { min-height: 59px; flex-wrap: wrap; justify-content: flex-start; column-gap: 20px; row-gap: 0; padding: 12px 0 7px }
-    .brand { font-size: 20px }
     nav { gap: 1px 16px; font-size: 13px }
     .section-head { padding-top: 26px }
     .highlights { display: block; padding: 19px 0 9px }
@@ -144,7 +142,23 @@
 :root { --paper:#fcfbf8; --ink:#201f1d; --accent:#883b30; --accent-tint:#f3e8e0; --muted:#625e58; --rule:#dbd6cc }
 .masthead { border-top:4px solid var(--ink); border-bottom:1px solid var(--ink) }
 .masthead .shell { min-height:78px }
-.brand { font-size:clamp(26px,3vw,40px); letter-spacing:-.055em }
+.brand {
+  display:inline-flex;
+  align-items:center;
+  gap:.13em;
+  font:700 clamp(26px,3.4vw,38px)/1 Georgia,"Times New Roman",serif;
+  letter-spacing:-.065em;
+}
+.brand-mark {
+  display:grid;
+  place-items:center;
+  width:1.18em;
+  height:1.18em;
+  padding-block-end:.035em;
+  background:var(--accent);
+  color:var(--paper);
+  letter-spacing:0;
+}
 .section-head:has(.edition-line) { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; padding:12px 0; gap:8px 12px }
 .edition-line,.byline { display:flex; flex-wrap:wrap; align-items:center; gap:12px; font-size:13px; color:var(--muted) }
 .edition-line { flex:1; min-width:0; gap:2px 12px }
