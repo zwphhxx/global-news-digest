@@ -23,14 +23,10 @@
 | 同一事件在日报出现多次 | 检查连续报道是否沿用同一专题 ID，以及是否重复导入一期 |
 | 本地演示正常，自己的数据为空 | 核对 windowEnd、publishedAt 的时区，尝试按日归档。普通输入按真实时间筛选近 24 小时 |
 
-### 构建待发布预览
+### 正式出刊
 
-在 previous 目录放入上一版完整静态站，包括历史归档与媒体。payload 目录放入 edition.json、所需 media 文件及可选的两个增补 JSON。运行以下命令，新目录 preview 即为完整候选版本。
+每个新期次向 main 提交一个 `content/editions/<issue-id>.json` 文件，使用 NEWS_V2 整期对象并保留全部采编字段。插画及可转载原照存入 `content/media/<sha256>.webp`，正文中的地址为 `/media/<sha256>.webp`。同一批次的媒体与新闻一次提交。合规直链可以直接使用。重试时先读已存在的期号文件，内容一致则检查其部署记录。
 
-~~~sh
-python3 backend/stage_edition.py previous payload preview
-~~~
+历史补图使用 `content/additions/photo/<issue-id>/<story-id>.json`，单行记录包含 editionId、storyId、photo。正文增补使用 editorial 子目录和同样的定位字段。构建时合并保留下来的历史归档、每期稿件及增补。运行 `python3 backend/prepare_reader.py` 可本地验证。正式任务以 GitHub Pages 公网归档中的期号、稿件数和实际封面作为出刊依据。
 
-命令会报告期号、总期数和验证过的本地媒体数。缺文件、重复期号但正文不一致、同名媒体内容冲突时退出，保留上次发布。重试时沿用冻结稿。预览验证后可将整个目录交给部署工具。阅读站使用 main 自动部署，发布前另行回读正式归档及最新期的同站图片。
-
-小时采编保留实际核过的永久链接和专题 ID。有合适材料时，按事实为长稿分节。插画与实拍分别统计，历史补图通过原期号和报道 ID 归位。
+发布失败时先查本期 Git 提交及 Verify 工作流。修正构建错误或重试失败部署后再次回读公网。原稿已进 Git 的期次可按同一提交恢复。

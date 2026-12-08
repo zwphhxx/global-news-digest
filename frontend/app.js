@@ -11,7 +11,7 @@ const esc = value => String(value ?? "").replace(/[&<>"']/g, char => ({"&": "&am
 const safeUrl = (value, allowLocal = false) => {
   if (typeof value !== "string") return "";
   try {
-    const url = allowLocal && value.startsWith("/") && !value.startsWith("//") ? new URL(value, production) : new URL(value);
+    const url = allowLocal && value.startsWith("/") && !value.startsWith("//") ? new URL(archiveOrigin ? value : "." + value, archiveOrigin || document.baseURI || location.origin) : new URL(value);
     if (allowLocal && value.startsWith("/") && url.origin === production) return url.href;
     return url.protocol === "https:" ? url.href : "";
   } catch {

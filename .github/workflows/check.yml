@@ -1,10 +1,15 @@
 name: Verify
 on: [push, pull_request, workflow_dispatch]
+concurrency:
+  group: verify-${{ github.ref }}
+  cancel-in-progress: false
 permissions:
   contents: read
 jobs:
   verify:
     runs-on: ubuntu-latest
+    outputs:
+      archive_sha: ${{ steps.digest.outputs.sha }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -19,8 +24,8 @@ jobs:
       - run: node --check frontend/assets.js
       - run: node tests/reader.cjs
       - run: python3 backend/prepare_reader.py
-      - run: python3 backend/check_release.py
-        if: github.ref == 'refs/heads/main'
+      - id: digest
+        run: echo "sha=$(sha256sum reader-dist/news-data.json | cut -d ' ' -f1)" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-pages-artifact@v3
         if: github.ref == 'refs/heads/main'
         with:
@@ -42,3 +47,16 @@ jobs:
       - name: Publish reader
         id: publish
         uses: actions/deploy-pages@v4
+      - name: Verify published news archive
+        env:
+          PAGES_URL: ${{ steps.publish.outputs.page_url }}
+          EXPECTED_SHA: ${{ needs.verify.outputs.archive_sha }}
+        run: |
+          for attempt in {1..12}; do
+            if curl -fsSL --max-time 15 "${PAGES_URL%/}/news-data.json?revision=${GITHUB_SHA}&check=${attempt}" -o /tmp/news-data.json &&
+               echo "$EXPECTED_SHA  /tmp/news-data.json" | sha256sum -c -; then
+              exit 0
+            fi
+            sleep 5
+          done
+          exit 1
