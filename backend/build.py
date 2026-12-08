@@ -4,7 +4,7 @@ import json
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
-from shutil import copyfile
+from shutil import copyfile, copytree
 from tempfile import NamedTemporaryFile
 from urllib.parse import urlsplit
 
@@ -61,6 +61,7 @@ def build(source, output, demo=False):
     output.mkdir(parents=True, exist_ok=True)
     for asset in ("index.html", "styles.css", "app.js", "corrections.json"):
         copyfile(ROOT / "frontend" / asset, output / asset)
+    copytree(ROOT / "frontend" / "art", output / "art", dirs_exist_ok=True)
     for filename, body in (
         ("news-photo-additions.json", {"schema": "NEWS_PHOTO_ADDITIONS_V1", "photos": []}),
         ("news-editorial-additions.json", {"schema": "NEWS_EDITORIAL_ADDITIONS_V1", "stories": []}),
