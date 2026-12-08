@@ -59,7 +59,7 @@ def build(source, output, demo=False):
     if demo:
         archive["demo"] = True
     output.mkdir(parents=True, exist_ok=True)
-    for asset in ("index.html", "styles.css", "app.js"):
+    for asset in ("index.html", "styles.css", "app.js", "corrections.json"):
         copyfile(ROOT / "frontend" / asset, output / asset)
     for filename, body in (
         ("news-photo-additions.json", {"schema": "NEWS_PHOTO_ADDITIONS_V1", "photos": []}),

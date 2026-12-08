@@ -1,5 +1,6 @@
 "use strict";
-const production = location.origin;
+const archiveOrigin = document.documentElement?.dataset.archiveOrigin || "";
+const production = archiveOrigin || location.origin;
 function startNews(archive) {
   const editions = archive.editions;
   const app = document.getElementById("app");
@@ -123,13 +124,11 @@ function startNews(archive) {
     return entries.filter(({story}) => story.level === "S" || story.level === "A")
       .sort((a, b) => rankOrder.indexOf(a.story.level) - rankOrder.indexOf(b.story.level) || b.time - a.time)
       .filter((entry, index, items) => !topicId(entry.story) || items.findIndex(item => topicId(item.story) === topicId(entry.story)) === index)
-      .slice(0, 4);
+      .slice(0, 3);
   }
   function storyMeta({story, time}) {
-    const source = story.source ? `<span>${esc(story.source)}</span>` : "";
-    const badge = story.level ? `<span class="rank" data-rank="${esc(story.level)}" aria-label="${esc(story.level)} 级">${esc(story.level)}</span>` : "";
-    const update = story.crossWindow === true ? '<span class="update-label">补报／时间待定</span>' : "";
-    return `<div class="tagline">${badge}<span>${esc(story.channel || story.category)}</span>${source}<time datetime="${new Date(time).toISOString()}" title="本站收录时间">${timeText(time)} 收录</time>${update}</div>`;
+    const date = /^\d{4}-\d{2}-\d{2}$/.test(story.reported) ? story.reported : "";
+    return `<div class="tagline"><span class="desk">${esc(story.channel || story.category)}</span><span>${esc(story.source)}</span><time>${date ? esc(date) : timeText(time) + " 收录"}</time></div>`;
   }
   function mediaCaption(value) {
     if (typeof value !== "string") return "";
@@ -152,7 +151,7 @@ function startNews(archive) {
     const photo = story.photo;
     const url = safeUrl(photo?.url, true);
     const priority = photoPriority(photo);
-    if (!url || !priority) return "";
+    if (!url || priority !== 2) return "";
     const label = esc(mediaCaption(photo.label) || "新闻配图");
     const badge = `<figcaption>${priority === 2 ? "现场照片" : "资料图"}</figcaption>`;
     return `<figure class="thumb-frame"><img class="thumb" src="${esc(url)}" alt="${label}" title="${label}" loading="lazy" decoding="async">${badge}</figure>`;
@@ -161,12 +160,12 @@ function startNews(archive) {
     const [first, ...others] = entries;
     if (!first) return "";
     const art = others.length ? `<ul class="top-list">${others.map(entry => `<li><article><div>${storyMeta(entry)}<h3>${titledLink(entry, query)}</h3><p>${esc(entry.story.update || entry.story.summary)}</p></div>${thumbnail(entry.story)}</article></li>`).join("")}</ul>` : "";
-    return `<section class="highlights" aria-label="头条"><article class="lead">${storyMeta(first)}<h2>${titledLink(first, query)}</h2><p>${esc(first.story.summary)}</p>${picture(first.story)}</article>${art}</section>`;
+    return `<section class="highlights" aria-label="头条"><article class="lead">${storyMeta(first)}<h2>${titledLink(first, query)}</h2><p>${esc(first.story.summary)}</p>${photoPriority(first.story.photo) === 2 ? picture(first.story) : ""}</article>${art}</section>`;
   }
   function row(entry, query) {
     const {story} = entry;
     return `<li class="news-row"><article>${storyMeta(entry)}<h3>${titledLink(entry, query)}</h3><div class="summary-line"><p class="summary">${esc(story.summary)}</p>${thumbnail(story)}</div>
-      <a class="story-more" href="${storyUrl(entry, query)}" data-open-story aria-label="阅读全文 · ${esc(story.title)}">阅读全文</a></article></li>`;
+      </article></li>`;
   }
   function options(label, field, values, query) {
     return `<select aria-label="${label}" name="${field}"><option value="">${label}</option>${values.map(value => `<option value="${esc(value)}"${query.get(field) === value ? " selected" : ""}>${esc(value)}${field === "level" ? " 级" : ""}</option>`).join("")}</select>`;
@@ -222,11 +221,11 @@ function startNews(archive) {
     const edition = query.get("edition") || query.get("issue");
     const searching = isSearch(query);
     const heading = searching ? "历史搜索" : topic ? topicLabel(entries[0]?.story || {}) || "专题" : edition ? entries[0]?.edition.label || "简报" : "全球新闻";
+    const general = !searching && !topic && !edition;
     const caption = searching ? `${entriesShown.length} 条结果 · 日期按北京时间收录` : topic || edition ? `${entries.length} 条 · 按本站收录时间倒序` : rangeCaption(query, entries);
-    app.innerHTML = `<header class="section-head">${topic || edition ? '<a class="back" href="?r=24h">← 返回新闻流</a>' : ""}<h1>${esc(heading)}</h1>
-      <p class="range-caption">${esc(caption)}</p>${searching ? searchForm(query) : topic || edition ? "" : rangeBar(query)}</header>${highlights(heads, query)}
+    app.innerHTML = `<header class="section-head">${topic || edition ? '<a class="back" href="?r=24h">← 返回新闻流</a>' : ""}${general ? `<div class="edition-line"><time>${esc(dayText(today))}</time><span>北京</span></div>` : `<h1>${esc(heading)}</h1>`}
+      ${general ? "" : `<p class="range-caption">${esc(caption)}</p>`}${searching ? searchForm(query) : ""}<details class="edition-tools"${["channel","region","level"].some(key => query.has(key)) ? " open" : ""}><summary>筛选新闻</summary>${general ? rangeBar(query) : ""}${filters(entries, query)}</details></header>${highlights(heads, query)}
       <div class="feed"><section aria-label="新闻列表"><div class="feed-meta"><h2>${searching ? "搜索结果" : topic ? "报道进展" : heads.length ? "更多新闻" : "全部新闻"}</h2><span class="count">${rest.length} 条</span></div>
-      ${filters(entries, query)}
       ${rest.length ? `<ul class="news-list">${rest.map(entry => row(entry, query)).join("")}</ul>` : `<p class="empty">${entriesShown.length ? "本时段的新闻已在上方列出。" : "当前范围没有匹配的新闻。"}</p>`}
       </section>${sideTopics(entriesShown, query)}</div>`;
   }
@@ -244,7 +243,7 @@ function startNews(archive) {
   }
   function defaultDailyDay() {
     const days = archiveDays();
-    return days.find(([day]) => day < today)?.[0] || days[0]?.[0] || today;
+    return days[0]?.[0] || today;
   }
   const dailyEntries = day => unique(allEntries.filter(entry => dateOf(entry.time) === day));
   function dailySelection(entries) {
@@ -283,9 +282,9 @@ function startNews(archive) {
     const related = earlier.length ? `<details class="daily-related" data-entry="${esc(accessKey(lead))}"><summary>同日相关报道（${earlier.length}）</summary><ul>${earlier.map(entry => `<li>${titledLink(entry, query)}</li>`).join("")}</ul></details>` : "";
     return `<li class="daily-item"><article>${storyMeta(lead)}<h2>${titledLink(lead, query)}</h2>
       <p>${esc(story.summary || story.update)}</p>
-      ${importance ? `<p class="daily-importance"><strong>为什么重要</strong> ${esc(importance)}</p>` : ""}
-      <div class="daily-links"><a href="${storyUrl(lead, query)}" data-open-story aria-label="站内详情 · ${esc(story.title)}">站内详情</a>
-      ${original ? `<a href="${esc(original)}" target="_blank" rel="noopener noreferrer" aria-label="原始来源 · ${esc(story.title)}">原始来源${story.source ? ` · ${esc(story.source)}` : ""} ↗</a>` : ""}</div>
+      ${importance ? `<p class="daily-importance">${esc(importance)}</p>` : ""}
+      <div class="daily-links">
+      ${original ? `<a href="${esc(original)}" target="_blank" rel="noopener noreferrer" aria-label="原始来源 · ${esc(story.title)}">${esc(story.source || "来源报道")} ↗</a>` : ""}</div>
       ${related}</article></li>`;
   }
   function renderDaily(query) {
@@ -294,9 +293,8 @@ function startNews(archive) {
     const entries = dailyEntries(day);
     const selected = dailySelection(entries);
     const context = dailyQuery(day);
-    const issueCount = new Set(entries.map(entry => entry.edition.id)).size;
     app.innerHTML = `<header class="section-head"><h1>每日全球重大事件</h1>
-      <p class="range-caption"><time datetime="${day}">${dayText(day)}</time> · 北京时间${day === today ? " · 今日持续更新" : ""} · 从 ${issueCount} 期 ${entries.length} 条报道中精选 ${selected.length} 项</p>
+      <p class="range-caption"><time datetime="${day}">${dayText(day)}</time> · ${day === today ? "持续更新" : "当日回顾"}</p>
       <div class="daily-controls"><form id="daily-date">
         <select name="day" aria-label="简报日期">${dates.map(date => `<option value="${date}"${date === day ? " selected" : ""}>${dayText(date)}${date === today ? "（今天）" : ""}</option>`).join("")}</select>
         <button type="submit">查看</button></form>
@@ -340,23 +338,12 @@ function startNews(archive) {
     const explainer = story.explainerImage;
     const supportingImage = explainer?.credit && explainer.license && ["concept-illustration", "data-visual", "ai-illustration"].includes(explainer.kind)
       ? picture(story, true, explainer) : "";
-    if (story.level === "C" || !rankOrder.includes(story.level)) {
-      const text = textList(story.details);
-      return `${text.length ? `<h2>新闻正文</h2>${articleParagraphs(text)}` : ""}
-        ${supportingImage}${exhibitTables(story)}${articleNotes(story).map(([label, parts]) => `<h2>${label}</h2>${articleParagraphs(parts)}`).join("")}`;
-    }
     const seen = new Set(textList(story.summary).map(paragraphKey));
-    const major = story.level === "S" || story.level === "A";
-    const notes = major ? articleNotes(story, seen) : [];
-    const text = newText(story.details, seen);
-    const facts = text.length ? `<h2>${major ? "事件经过与关键事实" : "关键事实"}</h2>${articleParagraphs(text)}` : "";
-    if (!major) {
-      const context = articleNotes(story, seen);
-      const compact = context.length ? `<dl class="article-notes">${context.map(([label, parts]) => `<div><dt>${label}</dt><dd>${articleParagraphs(parts)}</dd></div>`).join("")}</dl>` : "";
-      return facts + supportingImage + exhibitTables(story) + compact;
-    }
-    const analysis = notes.map(([label, parts]) => `<h2>${label}</h2>${articleParagraphs(parts)}`).join("");
-    return facts + supportingImage + exhibitTables(story) + analysis + articleTimeline(entry, query);
+    const facts = articleParagraphs(newText(story.details, seen));
+    const notes = articleNotes(story, seen);
+    const body = notes.map(([, paragraphs]) => articleParagraphs(paragraphs)).join("");
+    const timeline = ["A", "S"].includes(story.level) ? articleTimeline(entry, query) : "";
+    return facts + exhibitTables(story) + supportingImage + body + timeline;
   }
   function exhibitTables(story) {
     return asArray(story.exhibits).map(exhibit => {
@@ -417,8 +404,8 @@ function startNews(archive) {
     const reported = textList(story.reported)[0] || (readTime(story.reportedAt) !== null ? `${timeText(readTime(story.reportedAt))}（北京时间）` : "");
     const sameContext = history.state?.reader === true;
     app.innerHTML = `<article class="article"><a class="back" href="${href(back)}"${sameContext ? " data-back-feed" : ""}>← 返回${isDaily(back) ? "每日重大事件" : isSearch(back) ? "搜索结果" : query.get("topic") ? "专题" : back.has("edition") ? "本期简报" : "新闻流"}</a>
-      ${storyMeta(entry)}<h1>${esc(story.title)}</h1><p class="dek">${esc(story.summary)}</p>${reported ? `<p class="count">原报道时间 · ${esc(reported)}</p>` : ""}${picture(story, true)}
-      <div class="body">${articleContent(entry, back)}${supportingVisuals(story)}${articleGlossary(story)}
+      <div class="desk">${esc(story.channel || story.category)}</div><h1>${esc(story.title)}</h1><div class="byline">${safeUrl(story.url) ? `<a target="_blank" rel="noopener noreferrer" href="${esc(safeUrl(story.url))}">${esc(story.source || "来源报道")} ↗</a>` : ""}${reported ? `<span>${esc(reported)}</span>` : ""}</div><p class="dek">${esc(story.summary)}</p>${photoPriority(story.photo) === 2 ? picture(story, true) : ""}
+      <div class="body">${articleContent(entry, back)}${photoPriority(story.photo) === 1 ? picture(story, true) : ""}${supportingVisuals(story)}${articleGlossary(story)}
       ${sources ? `<h2>原文与来源</h2><ul class="all-links">${sources}</ul>` : ""}
       <p class="all-links">${topic ? `<a href="${topicUrl(topic)}">专题 · ${esc(topicLabel(story))}</a> · ` : ""}<a href="${editionUrl(entry.edition.id)}">查看本期简报</a></p></div>
       ${prev || next ? `<nav class="pager" aria-label="连续阅读"><div>${prev ? `<small>上一条</small>${titledLink(prev, back)}` : ""}</div><div>${next ? `<small>下一条</small>${titledLink(next, back)}` : ""}</div></nav>` : ""}</article>`;
@@ -437,20 +424,40 @@ function startNews(archive) {
       target?.focus({preventScroll: true});
     });
   }
+  async function renderWire() {
+    app.innerHTML = '<header class="section-head"><h1>来源快讯</h1></header><section id="wire-items" aria-live="polite">正在读取…</section>';
+    const panel = document.getElementById("wire-items");
+    try {
+      const response = await fetch("https://raw.githubusercontent.com/zwphhxx/global-news-digest/headlines/headlines.json", {cache:"no-cache"});
+      if (!response.ok) throw new Error(response.status);
+      const wire = await response.json();
+      panel.innerHTML = `<p class="range-caption">最近检查 ${timeText(readTime(wire.checkedAt))}（北京时间） · ${esc(wire.sources.join(" / "))}</p><ul class="news-list">${wire.items.filter(item => safeUrl(item.url)).map(item => `<li class="news-row"><div class="tagline">${esc(item.source)} · ${timeText(readTime(item.publishedAt))}</div><h3><a href="${esc(safeUrl(item.url))}" target="_blank" rel="noopener noreferrer">${esc(item.title)} ↗</a></h3></li>`).join("")}</ul>`;
+    } catch {
+      panel.textContent = "快讯暂时无法读取，请稍后刷新。";
+    }
+  }
+  if (typeof window.setInterval === "function") {
+    window.setInterval(() => {
+      if (params().get("view") === "wire" && !document.hidden) renderWire();
+    }, 15 * 60 * 1000);
+  }
   function render({restore = false} = {}) {
     const query = params();
+    const wireView = query.get("view") === "wire";
     const archiveView = query.get("view") === "archive" || query.has("archive");
     const dailyView = isDaily(query);
     const searchView = isSearch(query) && !archiveView && !dailyView;
-    for (const [id, active] of [["nav-feed", !archiveView && !searchView && !dailyView], ["nav-daily", dailyView], ["nav-archive", archiveView], ["nav-search", searchView]]) {
+    for (const [id, active] of [["nav-wire", wireView], ["nav-feed", !wireView && !archiveView && !searchView && !dailyView], ["nav-daily", dailyView], ["nav-archive", archiveView], ["nav-search", searchView]]) {
       const link = document.getElementById(id);
       if (active) link.setAttribute("aria-current", "page");
       else link.removeAttribute("aria-current");
     }
     if (query.get("story")) renderDetail(query);
+    else if (wireView) renderWire();
     else if (dailyView) renderDaily(query);
     else if (archiveView) renderArchive();
     else renderFeed(query);
+    document.title = (app.querySelector("h1")?.textContent || "新闻流") + " · 全球新闻动态";
     for (const img of app.querySelectorAll("figure img, img.thumb")) {
       img.addEventListener("error", () => (img.closest("figure") || img).setAttribute("data-empty-image", ""), {once: true});
       if (img.complete && !img.naturalWidth) (img.closest("figure") || img).setAttribute("data-empty-image", "");
@@ -566,20 +573,27 @@ function applyEditorialAdditions(archive, additions) {
   }
 }
 async function getJson(path) {
-  const response = await fetch(path, {cache: "no-cache", credentials: "same-origin"});
+  const response = await fetch(archiveOrigin ? new URL(path, archiveOrigin) : path, {cache: "no-cache", credentials: "same-origin"});
   if (!response.ok) throw new Error(response.status);
   return response.json();
 }
 async function loadNews() {
   try {
-    const [archive, additions, editorial] = await Promise.all([
+    const [archive, additions, editorial, corrections] = await Promise.all([
       getJson("./news-data.json"),
       getJson("./news-photo-additions.json").catch(() => null),
-      getJson("./news-editorial-additions.json").catch(() => null)
+      getJson("./news-editorial-additions.json").catch(() => null),
+      fetch("./corrections.json").then(response => response.json())
     ]);
     if (archive.schema !== "NEWS_MIRROR_V8" || !Array.isArray(archive.editions) || !archive.editions.length) throw new Error("Incomplete archive");
     applyPhotoAdditions(archive, additions);
     applyEditorialAdditions(archive, editorial);
+    for (const correction of corrections) {
+      const story = archive.editions.find(e => e.id === correction.edition)?.stories.find(s => s.id === correction.story);
+      if (story && story.evidence === correction.previous && story.exhibits?.some(e => e.source?.url === correction.source)) {
+        story.evidence = correction.replacement;
+      }
+    }
     startNews(archive);
   } catch {
     const app = document.getElementById("app");

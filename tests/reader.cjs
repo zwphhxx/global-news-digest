@@ -19,7 +19,7 @@ assert.match(app.innerHTML,/new专用标题/);
 assert.match(app.innerHTML,/同日相关报道（1）/);
 assert.match(app.innerHTML,/old专用标题/);
 assert.doesNotMatch(app.innerHTML,/small专用标题|next专用标题/);
-assert.match(app.innerHTML,/从 2 期 4 条报道中精选 2 项/);
+assert.match(app.innerHTML,/当日回顾/);
 assert.match(app.innerHTML,/view=daily&amp;day=2026-12-07&amp;issue=latest&amp;story=new/);
 assert.match(app.innerHTML,/https:\/\/source.example\/report/);
 assert.equal(nav.get('nav-daily')['aria-current'],'page');

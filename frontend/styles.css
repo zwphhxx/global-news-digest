@@ -157,3 +157,34 @@
     .news-row h3 { font-size: 18px }
     .article { margin-top: 22px }
   }
+
+/* Newspaper edition: a compact dateline above the lead and a quieter reading column. */
+:root { --paper:#fcfbf8; --ink:#201f1d; --accent:#883b30; --accent-tint:#f3e8e0; --muted:#625e58; --rule:#dbd6cc }
+.masthead { border-top:4px solid var(--ink); border-bottom:1px solid var(--ink) }
+.masthead .shell { min-height:78px }
+.brand { font-size:clamp(26px,3vw,40px); letter-spacing:-.055em }
+.section-head:has(.edition-line) { display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; padding:12px 0; gap:6px }
+.edition-line,.byline { display:flex; flex-wrap:wrap; align-items:center; gap:12px; font-size:13px; color:var(--muted) }
+.edition-tools { margin:0; padding:0; border:0; font-size:13px }
+.edition-tools[open] { flex-basis:100% }
+.edition-tools summary { cursor:pointer; color:var(--accent); padding:4px 0 }
+.edition-tools .filters { margin:8px 0 }
+.highlights { padding:clamp(16px,3vw,36px) 0; gap:clamp(18px,3vw,42px) }
+.lead { justify-content:flex-start }
+.lead h2 { font-size:clamp(28px,3.4vw,49px); letter-spacing:-.035em; line-height:1.25 }
+.lead p { font:17px/1.8 var(--serif); color:var(--ink) }
+.lead figure { width:100% }
+.desk { color:var(--accent); font-weight:650 }
+.news-row { padding:16px 0 }
+.byline a { text-decoration:underline; text-underline-offset:3px }
+.article .body { font:17px/1.95 var(--serif); overflow-wrap:anywhere }
+.article .body > p { margin:1em 0 }
+.article .body figure:has(img) { max-width:580px; margin-inline:auto }
+@media(max-width:700px) {
+  .masthead .shell { min-height:0; padding-block:10px; gap:5px }
+  .section-head:has(.edition-line) { padding-block:7px }
+  .top-list p { display:none }
+  .article { margin-top:20px }
+  .lead h2 { margin:7px 0 }
+  .article .body { font-size:17px }
+}
