@@ -220,8 +220,11 @@ function startNews(archive) {
   }
   function rangeBar(query) {
     const range = rangeFor(query);
-    return `<div class="range-links">${[...rangeNames].map(([id, label]) => `<a href="${rangeUrl(id)}"${range === id ? ' aria-current="page"' : ""}>${label}</a>`).join("")}
-      <form class="date-jump" id="date-jump"><input type="date" aria-label="指定日期（北京时间）" name="day" required value="${esc(range === "date" ? query.get("day") : today)}" max="${today}"><button type="submit">看这一天</button></form></div>`;
+    return `<div class="range-links" role="group" aria-label="时间范围">${[...rangeNames].map(([id, label]) => `<a href="${rangeUrl(id)}"${range === id ? ' aria-current="page"' : ""}>${label}</a>`).join("")}</div>`;
+  }
+  function dateJump(query) {
+    const date = rangeFor(query) === "date" ? query.get("day") : today;
+    return `<form class="date-jump" id="date-jump"><input type="date" aria-label="指定日期（北京时间）" name="day" required value="${esc(date)}" max="${today}"><button type="submit">看这一天</button></form>`;
   }
   function rangeCaption(query, entries) {
     const date = rangeFor(query) === "today" ? today : rangeFor(query) === "yesterday" ? yesterday : selectDay(query.get("day"));
@@ -269,6 +272,8 @@ function startNews(archive) {
       <button type="submit">搜索</button>
     </form>`;
   }
+  let filtersExpanded;
+  const filterLabel = open => open ? "收起筛选" : "筛选新闻";
   function renderFeed(query) {
     const entries = scope(query);
     const emptySearch = isSearch(query) && !["q","from","to","region","level","channel"].some(key => query.get(key));
@@ -281,11 +286,14 @@ function startNews(archive) {
     const searching = isSearch(query);
     const heading = searching ? "历史搜索" : topic ? topicLabel(entries[0]?.story || {}) || "专题" : edition ? entries[0]?.edition.label || "简报" : "全球新闻";
     const general = !searching && !topic && !edition;
+    const showFilters = filtersExpanded ?? ["channel", "region", "level"].some(key => query.has(key));
     const topicRail = sideTopics(entriesShown, query);
     const recentTime = allEntries[0]?.time;
     const caption = topic || edition ? `${entries.length} 条 · 按本站收录时间倒序` : rangeCaption(query, entries);
     app.innerHTML = `<header class="section-head">${topic || edition ? '<a class="back" href="?r=24h">返回新闻流</a>' : ""}${general ? `<div class="edition-line"><h1 class="visually-hidden">全球新闻动态</h1><time>${esc(dayText(today))}</time><span>${recentTime != null ? `最近出刊 ${timeText(recentTime)}（北京时间）` : "北京时间"}</span></div>` : `<h1>${esc(heading)}</h1>`}
-      ${general || searching ? "" : `<p class="range-caption">${esc(caption)}</p>`}${searching ? searchForm(query) : ""}<details class="edition-tools"${["channel","region","level"].some(key => query.has(key)) ? " open" : ""}><summary>筛选新闻</summary>${general ? rangeBar(query) : ""}${filters(entries, query)}</details></header>${highlights(heads, query, topicRail)}
+      ${general || searching ? "" : `<p class="range-caption">${esc(caption)}</p>`}${searching ? searchForm(query) : ""}
+      <button class="filter-toggle" type="button" aria-controls="edition-filters" aria-expanded="${showFilters}">${filterLabel(showFilters)}</button>
+      <div class="edition-filters" id="edition-filters"${showFilters ? "" : " hidden"}>${general ? rangeBar(query) : ""}${filters(entries, query)}${general ? dateJump(query) : ""}</div></header>${highlights(heads, query, topicRail)}
       <div class="feed"><section aria-label="新闻列表">${emptySearch ? "" : `<div class="feed-meta"><h2>${searching ? "搜索结果" : topic ? "报道进展" : heads.length ? "更多新闻" : "全部新闻"}</h2><span class="count">${rest.length} 条</span></div>`}
       ${rest.length ? `<ul class="news-list">${rest.map(entry => topic ? `<li class="progress-row"><time datetime="${new Date(entry.time).toISOString()}">${timeText(entry.time)} 收录</time><article><h3>${titledLink(entry,query)}</h3><p>${esc(entry.story.update || entry.story.summary)}</p></article>${thumbnail(entry.story)}</li>` : row(entry, query)).join("")}</ul>` : `<p class="empty">${entriesShown.length ? "本时段的新闻已在上方列出。" : emptySearch ? "输入关键词，或选择日期、频道、地区。" : "当前范围没有匹配的新闻。"}</p>`}
       </section></div>`;
@@ -558,6 +566,7 @@ function startNews(archive) {
     }
     const url = anchor.getAttribute("href");
     if (!url?.startsWith("?")) return;
+    const fromRange = anchor.closest(".range-links");
     const toDetail = anchor.hasAttribute("data-open-story");
     if (toDetail && !fromDetail) retainPosition(anchor);
     event.preventDefault();
@@ -567,6 +576,16 @@ function startNews(archive) {
     render();
     window.scrollTo(0, 0);
     if (toDetail) app.querySelector("h1")?.focus({preventScroll: true});
+    if (fromRange) app.querySelector(".range-links [aria-current]")?.focus({preventScroll: true});
+  });
+  app.addEventListener("click", event => {
+    const toggle = event.target.closest(".filter-toggle");
+    if (!toggle) return;
+    const panel = app.querySelector("#edition-filters");
+    filtersExpanded = panel.hidden;
+    panel.hidden = !filtersExpanded;
+    toggle.setAttribute("aria-expanded", String(filtersExpanded));
+    toggle.textContent = filterLabel(filtersExpanded);
   });
   app.addEventListener("change", event => {
     if (!event.target.matches("#filters select")) return;
@@ -609,6 +628,7 @@ function startNews(archive) {
     history.pushState({}, "", `?r=date&day=${value}`);
     render();
     window.scrollTo(0, 0);
+    app.querySelector("#date-jump button")?.focus({preventScroll: true});
   });
   window.addEventListener("resize", updateTopicPreview);
   window.addEventListener("popstate", () => render({restore: true}));

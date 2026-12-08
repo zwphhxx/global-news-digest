@@ -29,12 +29,7 @@
   .section-head { padding: 35px 0 19px; border-bottom: 1px solid var(--rule) }
   .section-head h1 { margin: 0 0 8px; font: 800 clamp(32px, 5vw, 53px)/1.15 var(--serif) }
   .range-caption { color: var(--muted); margin: 0; font-size: 13px }
-  .range-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 22px 0 0 }
-  .range-links a, .date-jump button { display: inline-flex; align-items: center; min-height: 39px; border: 1px solid var(--rule); border-radius: 4px; padding: 6px 13px; font-size: 14px }
-  .range-links a[aria-current], .date-jump button { color: white; background: var(--accent); border-color: var(--accent); font-weight: 650 }
-  .date-jump { display: flex; align-items: center; gap: 6px; margin-left: auto }
-  .date-jump input, .filters select, .search-form input { min-height: 38px; border: 1px solid var(--rule); background: transparent; border-radius: 4px; padding: 5px 8px; font-size: 13px }
-  .date-jump input { width: 140px }
+  .search-form input { min-height: 38px; border: 1px solid var(--rule); background: transparent; border-radius: 4px; padding: 5px 8px; font-size: 13px }
   .search-form { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px }
   .search-form input[type="search"] { flex: 1 1 230px; max-width: 420px }
   .search-form input[type="date"] { width: 139px }
@@ -68,8 +63,6 @@
   .feed-meta { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-bottom: 12px }
   .feed h2 { font: 800 25px var(--serif); margin: 0 }
   .count { color: var(--muted); font-size: 13px }
-  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 13px }
-  .filters select { max-width: 100% }
   .news-list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--rule) }
   .news-row { border-bottom: 1px solid var(--rule); padding: 13px 0 11px }
   .news-row.is-returned { scroll-margin-top: 14px }
@@ -139,14 +132,10 @@
     .brand { font-size: 20px }
     nav { gap: 1px 16px; font-size: 13px }
     .section-head { padding-top: 26px }
-    .date-jump { margin-left: 0; width: 100%; margin-top: 3px }
-    .date-jump input { width: 139px }
     .highlights { display: block; padding: 19px 0 9px }
     .lead { border-right: 0; padding: 0 0 12px }
     .top-list { border-top: 1px solid var(--rule) }
     .lead figure { width: 100% }
-    .filters { gap: 5px }
-    .filters select { max-width: 46% }
     .news-row h3 { font-size: 18px }
     .article { margin-top: 22px }
   }
@@ -156,12 +145,32 @@
 .masthead { border-top:4px solid var(--ink); border-bottom:1px solid var(--ink) }
 .masthead .shell { min-height:78px }
 .brand { font-size:clamp(26px,3vw,40px); letter-spacing:-.055em }
-.section-head:has(.edition-line) { display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; padding:12px 0; gap:6px }
+.section-head:has(.edition-line) { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; padding:12px 0; gap:8px 12px }
 .edition-line,.byline { display:flex; flex-wrap:wrap; align-items:center; gap:12px; font-size:13px; color:var(--muted) }
-.edition-tools { margin:0; padding:0; border:0; font-size:13px }
-.edition-tools[open] { flex-basis:100% }
-.edition-tools summary { cursor:pointer; color:var(--accent); padding:4px 0 }
-.edition-tools .filters { margin:8px 0 }
+.edition-line { flex:1; min-width:0; gap:2px 12px }
+.filter-toggle { min-height:42px; margin-top:12px; padding:0 17px; border:1px solid var(--accent); border-radius:4px; background:var(--accent); color:white; font-size:14px; font-weight:700; white-space:nowrap }
+.filter-toggle:hover { filter:brightness(.9) }
+.edition-line + .filter-toggle { margin-top:0 }
+.edition-filters { width:100%; padding-top:8px; border-top:1px solid var(--rule); font-size:13px }
+.filter-toggle + .edition-filters { margin-top:10px }
+.edition-line ~ .edition-filters { margin-top:0 }
+.edition-filters:not([hidden]) { display:flex; align-items:center; flex-wrap:wrap; gap:8px 18px }
+.range-links, .filters, .date-jump { display:grid; align-items:stretch; gap:6px }
+.range-links { grid-template-columns:repeat(4,max-content) }
+.filters { grid-template-columns:minmax(116px,1.3fr) minmax(82px,1fr) minmax(82px,.9fr); max-width:100% }
+.date-jump { grid-template-columns:133px max-content }
+.range-links a, .filters select, .date-jump input, .date-jump button { min-width:0; min-height:42px; padding:5px 9px; border:1px solid var(--rule); border-radius:4px; background:transparent }
+.range-links a, .date-jump button { display:inline-flex; justify-content:center; align-items:center; white-space:nowrap }
+.range-links a[aria-current], .date-jump button { border-color:var(--accent); color:var(--accent); background:var(--accent-tint); font-weight:650 }
+.filters select { width:100%; text-overflow:ellipsis }
+@media(max-width:620px) {
+  .range-links, .filters, .date-jump { width:100% }
+  .range-links { grid-template-columns:1.55fr 1fr 1fr 1.1fr }
+  .filters { grid-template-columns:minmax(0,1.3fr) repeat(2,minmax(0,1fr)) }
+  .date-jump { grid-template-columns:minmax(0,1fr) max-content }
+  .range-links a, .filters select { padding-inline:5px }
+  .filter-toggle { padding-inline:12px }
+}
 .highlights { padding:clamp(16px,3vw,36px) 0; gap:clamp(18px,3vw,42px) }
 .lead { justify-content:flex-start }
 .lead h2 { font-size:clamp(28px,3.4vw,49px); letter-spacing:-.035em; line-height:1.25 }
