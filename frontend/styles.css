@@ -144,39 +144,56 @@
 .masthead .shell { min-height:78px }
 .brand {
   display:inline-flex;
+  flex:0 0 auto;
   align-items:center;
-  gap:.13em;
+  column-gap:var(--brand-gap, 0em);
+  color:var(--ink);
   font:700 clamp(26px,3.4vw,38px)/1 Georgia,"Times New Roman",serif;
-  letter-spacing:-.065em;
+  letter-spacing:-.045em;
+  white-space:nowrap;
+  transition:column-gap 360ms cubic-bezier(.2,.7,.3,1);
 }
+.brand-word { display:inline-flex; align-items:center }
 .brand-mark {
   display:grid;
   place-items:center;
-  width:1.18em;
   height:1.18em;
-  padding-block-end:.035em;
-  background:var(--accent);
-  color:var(--paper);
-  letter-spacing:0;
+  padding-inline:var(--brand-mark-inset, .18em);
+  margin-inline-end:var(--brand-mark-gap, .13em);
+  background:var(--brand-mark-background, var(--accent));
+  color:var(--brand-mark-ink, var(--paper));
+  transition:padding-inline 360ms ease, margin-inline-end 360ms ease, background-color 220ms ease, color 220ms ease;
 }
-.brand-letters { position:relative; white-space:nowrap }
-.brand-short { display:block; transition:opacity 150ms ease-out }
-.brand-long {
-  position:absolute;
-  inset:0 auto auto 0;
-  letter-spacing:-.04em;
-  opacity:0;
-  clip-path:inset(0 100% 0 0);
-  transition:clip-path 320ms cubic-bezier(.2,.7,.3,1), opacity 160ms ease-out;
+.brand-tail {
+  display:inline-grid;
+  grid-template-columns:var(--brand-reveal, 0fr);
+  opacity:var(--brand-opacity, 0);
+  transition:grid-template-columns 360ms cubic-bezier(.2,.7,.3,1), opacity 200ms ease;
 }
-.brand:focus-visible .brand-short { opacity:0 }
-.brand:focus-visible .brand-long { opacity:1; clip-path:inset(0) }
+.brand-tail > span { min-width:0; overflow:hidden; padding-block:.08em }
+.brand:focus-visible {
+  --brand-reveal:1fr;
+  --brand-opacity:1;
+  --brand-gap:.22em;
+  --brand-mark-inset:0em;
+  --brand-mark-gap:0em;
+  --brand-mark-background:transparent;
+  --brand-mark-ink:var(--ink);
+}
 @media(hover:hover) {
-  .brand:hover .brand-short { opacity:0 }
-  .brand:hover .brand-long { opacity:1; clip-path:inset(0) }
+  .brand:hover {
+    --brand-reveal:1fr;
+    --brand-opacity:1;
+    --brand-gap:.22em;
+    --brand-mark-inset:0em;
+    --brand-mark-gap:0em;
+    --brand-mark-background:transparent;
+    --brand-mark-ink:var(--ink);
+    color:var(--ink);
+  }
 }
 @media(prefers-reduced-motion:reduce) {
-  .brand-short,.brand-long { transition:none }
+  .brand,.brand-mark,.brand-tail { transition:none }
 }
 @media(max-width:940px) {
   .masthead nav { column-gap:12px }
