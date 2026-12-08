@@ -53,6 +53,7 @@ function startNews(archive) {
   const isDaily = query => query.get("view") === "daily";
   const dailyQuery = day => new URLSearchParams({view: "daily", day});
   const feedQuery = query => {
+    if (query.get("view") === "saved") return new URLSearchParams({view:"saved"});
     if (isDaily(query)) return dailyQuery(selectDay(query.get("day")) || defaultDailyDay());
     const copy = new URLSearchParams();
     if (isSearch(query)) copy.set("search", "1");
@@ -213,7 +214,8 @@ function startNews(archive) {
   }
   function renderFeed(query) {
     const entries = scope(query);
-    const entriesShown = matching(entries, query);
+    const emptySearch = isSearch(query) && !["q","from","to","region","level","channel"].some(key => query.get(key));
+    const entriesShown = emptySearch ? [] : matching(entries, query);
     const heads = featured(entriesShown, query);
     const headKeys = new Set(heads.map(accessKey));
     const rest = entriesShown.filter(entry => !headKeys.has(accessKey(entry)));
@@ -226,7 +228,7 @@ function startNews(archive) {
     app.innerHTML = `<header class="section-head">${topic || edition ? '<a class="back" href="?r=24h">← 返回新闻流</a>' : ""}${general ? `<div class="edition-line"><time>${esc(dayText(today))}</time><span>北京</span></div>` : `<h1>${esc(heading)}</h1>`}
       ${general ? "" : `<p class="range-caption">${esc(caption)}</p>`}${searching ? searchForm(query) : ""}<details class="edition-tools"${["channel","region","level"].some(key => query.has(key)) ? " open" : ""}><summary>筛选新闻</summary>${general ? rangeBar(query) : ""}${filters(entries, query)}</details></header>${highlights(heads, query)}
       <div class="feed"><section aria-label="新闻列表"><div class="feed-meta"><h2>${searching ? "搜索结果" : topic ? "报道进展" : heads.length ? "更多新闻" : "全部新闻"}</h2><span class="count">${rest.length} 条</span></div>
-      ${rest.length ? `<ul class="news-list">${rest.map(entry => row(entry, query)).join("")}</ul>` : `<p class="empty">${entriesShown.length ? "本时段的新闻已在上方列出。" : "当前范围没有匹配的新闻。"}</p>`}
+      ${rest.length ? `<ul class="news-list">${rest.map(entry => row(entry, query)).join("")}</ul>` : `<p class="empty">${entriesShown.length ? "本时段的新闻已在上方列出。" : emptySearch ? "输入关键词，或选择日期、频道、地区。" : "当前范围没有匹配的新闻。"}</p>`}
       </section>${sideTopics(entriesShown, query)}</div>`;
   }
   function archiveDays() {
@@ -302,7 +304,7 @@ function startNews(archive) {
       ${selected.length ? `<ul class="daily-list" aria-label="精选事件">${selected.map(group => dailyItem(group, context)).join("")}</ul>` : '<p class="empty">这一天暂无可纳入简报的重大事件。</p>'}`;
   }
   function renderArchive() {
-    app.innerHTML = '<header class="section-head"><h1>按日归档</h1><p class="range-caption">点击日期补读全天。需要查看原期次时展开当日简报。</p></header>'
+    app.innerHTML = '<header class="section-head"><h1>按日归档</h1></header>'
       + `<section class="archive-days" aria-label="归档日期">${archiveDays().map(([day, items]) => {
         const uniqueCount = new Set(items.flatMap(({edition}) => asArray(edition.stories).map(story => story.id))).size;
         return `<div class="day-summary"><a href="${rangeUrl("date", day)}">${dayText(day)}</a><span class="count">${items.length} 期 / ${uniqueCount} 条 · <a class="daily-archive-link" href="${href(dailyQuery(day))}">重大事件</a></span></div>
@@ -376,6 +378,20 @@ function startNews(archive) {
     }).filter(Boolean);
     return entries.length ? `<h2>名词解释</h2><dl class="article-glossary">${entries.join("")}</dl>` : "";
   }
+  const savedKey = "global-news-saved-v1";
+  function savedArticles() {
+    try {
+      const list = JSON.parse(window.localStorage.getItem(savedKey) || "[]");
+      return new Set(Array.isArray(list) ? list : []);
+    } catch { return new Set(); }
+  }
+  function renderSaved() {
+    const saved = savedArticles();
+    const entries = allEntries.filter(entry => saved.has(accessKey(entry)));
+    app.innerHTML = `<header class="section-head"><h1>稍后读</h1></header>${entries.length
+      ? `<ul class="news-list">${entries.map(entry => row(entry, new URLSearchParams({view:"saved"}))).join("")}</ul>`
+      : '<p class="empty">在报道标题下点「收藏」，即可在这台设备上继续阅读。</p>'}`;
+  }
   function renderDetail(query) {
     const entry = allEntries.find(item => item.edition.id === query.get("issue") && item.story.id === query.get("story"));
     const back = feedQuery(query);
@@ -403,8 +419,8 @@ function startNews(archive) {
     const topic = topicId(story);
     const reported = textList(story.reported)[0] || (readTime(story.reportedAt) !== null ? `${timeText(readTime(story.reportedAt))}（北京时间）` : "");
     const sameContext = history.state?.reader === true;
-    app.innerHTML = `<article class="article"><a class="back" href="${href(back)}"${sameContext ? " data-back-feed" : ""}>← 返回${isDaily(back) ? "每日重大事件" : isSearch(back) ? "搜索结果" : query.get("topic") ? "专题" : back.has("edition") ? "本期简报" : "新闻流"}</a>
-      <div class="desk">${esc(story.channel || story.category)}</div><h1>${esc(story.title)}</h1><div class="byline">${safeUrl(story.url) ? `<a target="_blank" rel="noopener noreferrer" href="${esc(safeUrl(story.url))}">${esc(story.source || "来源报道")} ↗</a>` : ""}${reported ? `<span>${esc(reported)}</span>` : ""}</div><p class="dek">${esc(story.summary)}</p>${photoPriority(story.photo) === 2 ? picture(story, true) : ""}
+    app.innerHTML = `<article class="article"><a class="back" href="${href(back)}"${sameContext ? " data-back-feed" : ""}>← 返回${back.get("view") === "saved" ? "稍后读" : isDaily(back) ? "每日重大事件" : isSearch(back) ? "搜索结果" : query.get("topic") ? "专题" : back.has("edition") ? "本期简报" : "新闻流"}</a>
+      <div class="desk">${esc(story.channel || story.category)}</div><h1>${esc(story.title)}</h1><div class="byline">${safeUrl(story.url) ? `<a target="_blank" rel="noopener noreferrer" href="${esc(safeUrl(story.url))}">${esc(story.source || "来源报道")} ↗</a>` : ""}${reported ? `<span>${esc(reported)}</span>` : ""}<button class="save-story" type="button" data-save="${esc(accessKey(entry))}" aria-pressed="${savedArticles().has(accessKey(entry))}">${savedArticles().has(accessKey(entry)) ? "已收藏" : "收藏"}</button></div><p class="dek">${esc(story.summary)}</p>${photoPriority(story.photo) === 2 ? picture(story, true) : ""}
       <div class="body">${articleContent(entry, back)}${photoPriority(story.photo) === 1 ? picture(story, true) : ""}${supportingVisuals(story)}${articleGlossary(story)}
       ${sources ? `<h2>原文与来源</h2><ul class="all-links">${sources}</ul>` : ""}
       <p class="all-links">${topic ? `<a href="${topicUrl(topic)}">专题 · ${esc(topicLabel(story))}</a> · ` : ""}<a href="${editionUrl(entry.edition.id)}">查看本期简报</a></p></div>
@@ -424,35 +440,81 @@ function startNews(archive) {
       target?.focus({preventScroll: true});
     });
   }
-  async function renderWire() {
-    app.innerHTML = '<header class="section-head"><h1>来源快讯</h1></header><section id="wire-items" aria-live="polite">正在读取…</section>';
-    const panel = document.getElementById("wire-items");
+  let wireViewState;
+  const backupWire = "https://raw.githubusercontent.com/zwphhxx/global-news-digest/headlines/headlines.json";
+  async function fetchWire(endpoint) {
+    const response = await fetch(endpoint, {cache:"no-store", signal:AbortSignal.timeout(15000)});
+    if (!response.ok) throw new Error(response.status);
+    const data = await response.json();
+    if (!Array.isArray(data.items) || !Number.isFinite(Date.parse(data.checkedAt))) throw new Error("Invalid wire");
+    return data;
+  }
+  function showWire(state, data) {
+    state.items.innerHTML = data.items.filter(item => safeUrl(item.url)).map(item => {
+      const time = readTime(item.publishedAt);
+      return `<li class="wire-row"><time>${esc(timeText(time))}</time><article><div class="desk">${esc(item.source)}</div><h2><a href="${esc(safeUrl(item.url))}" target="_blank" rel="noopener noreferrer">${esc(item.title)} ↗</a></h2></article></li>`;
+    }).join("");
+    state.displayed = new Map(data.items.map(item => [item.url, item.title]));
+    state.button.hidden = true;
+  }
+  async function checkWire() {
+    const state = wireViewState;
+    if (!state || state.loading || !state.items.isConnected) return;
+    state.loading = true;
     try {
-      const response = await fetch("https://raw.githubusercontent.com/zwphhxx/global-news-digest/headlines/headlines.json", {cache:"no-cache"});
-      if (!response.ok) throw new Error(response.status);
-      const wire = await response.json();
-      panel.innerHTML = `<p class="range-caption">最近检查 ${timeText(readTime(wire.checkedAt))}（北京时间） · ${esc(wire.sources.join(" / "))}</p><ul class="news-list">${wire.items.filter(item => safeUrl(item.url)).map(item => `<li class="news-row"><div class="tagline">${esc(item.source)} · ${timeText(readTime(item.publishedAt))}</div><h3><a href="${esc(safeUrl(item.url))}" target="_blank" rel="noopener noreferrer">${esc(item.title)} ↗</a></h3></li>`).join("")}</ul>`;
+      const primary = document.documentElement.dataset.wireUrl;
+      let data;
+      try {
+        data = await fetchWire(primary || backupWire);
+        if (primary && Date.now() - Date.parse(data.checkedAt) > 5 * 60_000) {
+          const backup = await fetchWire(backupWire).catch(() => null);
+          if (backup && Date.parse(backup.checkedAt) > Date.parse(data.checkedAt)) data = backup;
+        }
+      } catch (error) {
+        if (!primary) throw error;
+        data = await fetchWire(backupWire);
+      }
+      if (!state.items.isConnected) return;
+      state.status.textContent = `最近检查 ${timeText(readTime(data.checkedAt))}（北京时间）`;
+      if (!state.displayed) showWire(state, data);
+      else {
+        const added = data.items.filter(item => state.displayed.get(item.url) !== item.title).length;
+        state.button.hidden = !added;
+        if (added) {
+          state.button.textContent = `查看 ${added} 条更新`;
+          state.button.onclick = () => { showWire(state, data); state.items.scrollIntoView({block:"start"}); };
+        }
+      }
     } catch {
-      panel.textContent = "快讯暂时无法读取，请稍后刷新。";
+      state.status.textContent = state.displayed ? "暂时无法更新，仍可阅读已载入的快讯" : "快讯暂时无法读取，稍后自动重试";
+    } finally {
+      state.loading = false;
     }
   }
+  function renderWire() {
+    app.innerHTML = '<header class="section-head"><h1>快讯</h1><p class="range-caption" id="wire-status" role="status">正在读取…</p></header><button class="wire-updates" id="wire-updates" hidden></button><ul class="news-list wire-list" id="wire-items"></ul>';
+    wireViewState = {items:document.getElementById("wire-items"), button:document.getElementById("wire-updates"), status:document.getElementById("wire-status")};
+    checkWire();
+  }
   if (typeof window.setInterval === "function") {
-    window.setInterval(() => {
-      if (params().get("view") === "wire" && !document.hidden) renderWire();
-    }, 15 * 60 * 1000);
+    const refresh = () => { if (params().get("view") === "wire" && !document.hidden) checkWire(); };
+    window.setInterval(refresh, 60_000);
+    document.addEventListener("visibilitychange", refresh);
   }
   function render({restore = false} = {}) {
     const query = params();
+    const savedView = query.get("view") === "saved";
     const wireView = query.get("view") === "wire";
     const archiveView = query.get("view") === "archive" || query.has("archive");
     const dailyView = isDaily(query);
     const searchView = isSearch(query) && !archiveView && !dailyView;
-    for (const [id, active] of [["nav-wire", wireView], ["nav-feed", !wireView && !archiveView && !searchView && !dailyView], ["nav-daily", dailyView], ["nav-archive", archiveView], ["nav-search", searchView]]) {
+    for (const [id, active] of [["nav-saved", savedView], ["nav-wire", wireView], ["nav-feed", !savedView && !wireView && !archiveView && !searchView && !dailyView], ["nav-daily", dailyView], ["nav-archive", archiveView], ["nav-search", searchView]]) {
       const link = document.getElementById(id);
       if (active) link.setAttribute("aria-current", "page");
       else link.removeAttribute("aria-current");
     }
     if (query.get("story")) renderDetail(query);
+    else if (savedView) renderSaved();
     else if (wireView) renderWire();
     else if (dailyView) renderDaily(query);
     else if (archiveView) renderArchive();
@@ -468,6 +530,19 @@ function startNews(archive) {
   const latestTime = allEntries[0]?.time;
   if (latestTime != null) document.getElementById("footer-date").textContent = `最近出刊 ${dateOf(latestTime)} ${timeOf(latestTime)}（北京时间）`;
   document.addEventListener("click", event => {
+    const save = event.target.closest("button[data-save]");
+    if (save) {
+      const saved = savedArticles();
+      if (saved.has(save.dataset.save)) saved.delete(save.dataset.save);
+      else saved.add(save.dataset.save);
+      try {
+        window.localStorage.setItem(savedKey, JSON.stringify([...saved]));
+        const active = saved.has(save.dataset.save);
+        save.textContent = active ? "已收藏" : "收藏";
+        save.setAttribute("aria-pressed", String(active));
+      } catch { save.textContent = "当前浏览器无法保存"; }
+      return;
+    }
     const anchor = event.target.closest("a");
     if (!anchor || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     const fromDetail = params().has("story");
