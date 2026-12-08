@@ -7,6 +7,28 @@ from build import ROOT, timestamp, validate
 from check_release import verify_media
 
 
+def validate_feature_articles(edition):
+    # Earlier frozen editions predate the sectioned feature format.
+    if timestamp(edition["windowEnd"]) < timestamp("2026-12-08T08:59:59Z"):
+        return
+    for story in edition["stories"]:
+        if story["level"] not in ("S", "A"):
+            continue
+        seen = {story["summary"].strip()}
+        headings = set()
+        for section in story.get("sections", []):
+            heading = section.get("title", "").strip()
+            paragraphs = {
+                part.strip() for part in section.get("paragraphs", [])
+                if isinstance(part, str) and part.strip()
+            }
+            if heading and paragraphs - seen:
+                headings.add(heading)
+                seen.update(paragraphs)
+        if len(headings) < 2 or len(seen) < 4:
+            raise ValueError(f'{story["id"]}: feature requires two sections and three distinct paragraphs')
+
+
 def prepare(content, output):
     baseline = content / "baseline"
     copytree(ROOT / "frontend", output, dirs_exist_ok=True)
@@ -16,6 +38,7 @@ def prepare(content, output):
     for path in sorted((content / "editions").glob("*.json")):
         edition = json.loads(path.read_text())
         validate(edition)
+        validate_feature_articles(edition)
         if path.stem != edition["id"] or edition["id"] in issues:
             raise ValueError(f"Duplicate or misnamed edition: {path.name}")
         issues[path.stem] = edition

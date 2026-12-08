@@ -30,3 +30,7 @@
 历史补图使用 `content/additions/photo/<issue-id>/<story-id>.json`，单行记录包含 editionId、storyId、photo。正文增补使用 editorial 子目录和同样的定位字段。构建时合并保留下来的历史归档、每期稿件及增补。运行 `python3 backend/prepare_reader.py` 可本地验证。正式任务以 GitHub Pages 公网归档中的期号、稿件数和实际封面作为出刊依据。
 
 发布失败时先查本期 Git 提交及 Verify 工作流。修正构建错误或重试失败部署后再次回读公网。原稿已进 Git 的期次可按同一提交恢复。
+
+### S、A 级报道详情
+
+逐条读原文与相关一手材料，为每个故事 ID 单独完成正文再提交整期。首页使用 summary，详情用 sections 数组，每节含 title 和 paragraphs。至少两节、三个与摘要不同的事实段落。编辑核对各节是否补充了具体进展、比较口径、当事方回应或后续节点。重要结论附可访问来源。若证据不足，核实后再补发。网页构建检查正文结构，编辑负责事实核验。
