@@ -46,7 +46,13 @@ async function readSpot(asset) {
   return {price, time};
 }
 
-const assetPath = symbol => `./?view=assets&symbol=${encodeURIComponent(symbol)}`;
+const indexHistory = new Set(marketGroups[0].instruments.map(([symbol]) => symbol));
+function historySource(symbol) {
+  if (indexHistory.has(symbol)) return `https://www.tradingview.com/symbols/${symbol.replace(":", "-")}/`;
+  if (symbol.startsWith("FRED:")) return `https://fred.stlouisfed.org/series/${symbol.slice(5)}`;
+  return "";
+}
+const assetPath = symbol => historySource(symbol) || `./?view=assets&symbol=${encodeURIComponent(symbol)}`;
 const chartAssets = new Map(marketGroups.flatMap(({label, instruments}) =>
   instruments.map(([symbol, name]) => [symbol, {name, label}])
 ));
@@ -61,16 +67,19 @@ function showChart(app, symbol) {
     app.innerHTML = `<header class="section-head">${back}<h1>未收录此资产</h1></header>`;
     return;
   }
+  const external = historySource(symbol);
+  if (external) {
+    location.replace(external);
+    return;
+  }
   const fullChart = `https://www.tradingview.com/chart/?symbol=${encodeURIComponent(symbol)}`;
-  const daily = ["SSE:000300", "SSE:000001", "HSI:HSI", "XETR:DAX"].includes(symbol) || symbol.startsWith("FRED:");
-  const ranges = [...(daily ? [] : [["1D", "分时"], ["1M", "近一月"]]),
-    ["6M", "近半年"], ["1Y", "近一年"], ["ALL", "全部"]];
-  const initial = daily ? "1Y" : "1M";
+  const ranges = [["1D", "分时"], ["1M", "近一月"], ["6M", "近半年"], ["1Y", "近一年"], ["ALL", "全部"]];
+  const initial = "1M";
   document.title = `${asset.name}走势 · 全球新闻动态`;
   app.innerHTML = `<header class="section-head">${back}<h1>${asset.name}</h1>
     <p class="range-caption">${asset.label} · ${symbol}</p></header>
     <section class="world-markets" aria-labelledby="chart-heading">
-      <div class="market-heading"><h2 id="chart-heading">${symbol.startsWith("FRED:") ? "收益率走势" : "价格走势"}</h2>
+      <div class="market-heading"><h2 id="chart-heading">价格走势</h2>
         <a href="${fullChart}" target="_blank" rel="noopener noreferrer">查看完整行情</a></div>
       <div class="range-links chart-ranges" role="group" aria-label="走势区间">${ranges.map(([value, text]) =>
         `<button type="button" data-period="${value}" aria-pressed="${value === initial}">${text}</button>`).join("")}</div>
