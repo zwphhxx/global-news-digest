@@ -154,6 +154,15 @@
   transition:column-gap 360ms cubic-bezier(.2,.7,.3,1);
 }
 .brand-word { display:inline-flex; align-items:center }
+@media(prefers-reduced-motion:no-preference) {
+  .brand-word { animation:brand-enter 360ms cubic-bezier(.2,.7,.3,1) both }
+  .brand-word:nth-child(2) { animation-delay:65ms }
+  .brand-word:nth-child(3) { animation-delay:130ms }
+}
+@keyframes brand-enter {
+  from { opacity:0; transform:translateY(.24em) }
+  to { opacity:1; transform:translateY(0) }
+}
 .brand-mark {
   display:grid;
   place-items:center;
