@@ -282,3 +282,13 @@ tv-market-data[hidden] { display:none }
   .spot-quote:nth-child(odd) { border-inline-start:0 }
   .spot-quote:nth-child(n+3) { border-top:1px solid var(--rule) }
 }
+.spot-detail { display:block }
+.spot-detail > span { color:var(--muted); font-size:12px }
+.spot-detail:hover,.spot-detail:focus-visible { color:var(--accent) }
+.market-jump { display:inline-flex; align-items:center; gap:12px; margin:0 0 14px; font-size:14px }
+.market-jump select,.chart-ranges button { min-height:40px; border:1px solid var(--rule); background:var(--paper); padding:6px 12px; border-radius:4px }
+.market-jump select { appearance:auto }
+.chart-ranges { display:flex; margin:12px 0 16px; flex-wrap:wrap }
+.chart-ranges button[aria-pressed="true"] { background:var(--accent); border-color:var(--accent); color:white }
+tv-mini-chart { display:block; width:100%; height:clamp(310px,55vh,540px) }
+tv-mini-chart[hidden] { display:none }
