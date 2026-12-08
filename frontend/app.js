@@ -712,4 +712,16 @@ if (initialRoute.get("view") === "wire") {
   const query = initialRoute.toString() || "r=24h";
   history.replaceState(history.state, "", `?${query}`);
 }
-loadNews();
+if (initialRoute.get("view") === "assets") {
+  document.title = "重要资产价格 · 全球新闻动态";
+  document.getElementById("nav-assets").setAttribute("aria-current", "page");
+  const app = document.getElementById("app");
+  app.innerHTML = '<p class="empty" role="status">正在打开行情面板…</p>';
+  import(document.querySelector("script[data-assets-src]").dataset.assetsSrc)
+    .then(module => module.startAssetBoard(app))
+    .catch(() => {
+      app.innerHTML = '<p class="empty" role="alert">行情面板暂时无法打开。<a href="./?view=assets">重新加载</a></p>';
+    });
+} else {
+  loadNews();
+}

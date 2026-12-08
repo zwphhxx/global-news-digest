@@ -12,7 +12,7 @@ if __name__ == "__main__":
         '<html lang="zh-CN">',
         '<html lang="zh-CN" data-archive-origin="https://global-news-vercel.vercel.app">',
     )
-    for filename in ("styles.css", "app.js"):
+    for filename in ("styles.css", "app.js", "assets.js"):
         version = sha256((output / filename).read_bytes()).hexdigest()[:12]
         html = html.replace(f'"./{filename}"', f'"./{filename}?v={version}"')
     page.write_text(html, encoding="utf-8")

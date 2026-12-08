@@ -59,7 +59,7 @@ def build(source, output, demo=False):
     if demo:
         archive["demo"] = True
     output.mkdir(parents=True, exist_ok=True)
-    for asset in ("index.html", "styles.css", "app.js", "corrections.json"):
+    for asset in ("index.html", "styles.css", "app.js", "assets.js", "corrections.json"):
         copyfile(ROOT / "frontend" / asset, output / asset)
     copytree(ROOT / "frontend" / "art", output / "art", dirs_exist_ok=True)
     for filename, body in (

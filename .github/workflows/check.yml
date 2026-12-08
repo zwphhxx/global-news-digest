@@ -16,6 +16,7 @@ jobs:
       - run: python3 -m unittest discover -s tests -v
       - run: python3 backend/build.py
       - run: node --check frontend/app.js
+      - run: node --check frontend/assets.js
       - run: node tests/reader.cjs
       - run: python3 backend/prepare_reader.py
       - run: python3 backend/check_release.py

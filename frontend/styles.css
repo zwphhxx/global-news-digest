@@ -260,3 +260,25 @@ figure img,.thumb { border-radius:0 }
   .topic-rail { padding:12px }
   .topic-list li + li { border-top:1px solid var(--rule) }
 }
+
+.market-heading, .spot-quote header { display:flex; align-items:baseline; flex-wrap:wrap; justify-content:space-between; gap:4px 14px }
+.market-heading h2 { margin:0; font:750 24px/1.5 var(--serif) }
+.market-heading span,.market-heading a,.market-note { font-size:13px; color:var(--muted) }
+.market-heading a,.spot-source a { color:var(--accent) }
+.spot-section,.world-markets { margin:24px 0 34px }
+.spot-quotes { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); border-block:1px solid var(--rule); margin-top:12px }
+.spot-quote { padding:16px clamp(10px,2vw,24px); min-width:0; border-inline-start:1px solid var(--rule) }
+.spot-quote:first-child { border-inline-start:0 }
+.spot-quote h3 { margin:0; font:700 20px var(--serif) }
+.spot-quote small,.spot-quote > span,.spot-source { color:var(--muted); font-size:12px }
+.spot-price { display:block; margin-top:8px; font:600 clamp(23px,3vw,38px)/1.25 var(--serif); font-variant-numeric:lining-nums tabular-nums }
+.spot-source { display:flex; flex-wrap:wrap; gap:0 8px; margin-top:12px; font-variant-numeric:tabular-nums }
+.quote-state:empty { display:none }
+.market-note { margin:5px 0 15px }
+tv-market-data { display:block; width:100%; height:870px }
+tv-market-data[hidden] { display:none }
+@media(max-width:740px){
+  .spot-quotes { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .spot-quote:nth-child(odd) { border-inline-start:0 }
+  .spot-quote:nth-child(n+3) { border-top:1px solid var(--rule) }
+}

@@ -2,7 +2,7 @@
 
 面向需要跟踪全球市场、政策和产业变化的读者。每小时筛选值得跟进的新进展，按重要程度组织中文报道。读者可以从每日重大事件进入专题，回看前几期的变化，并打开原始报道核对依据。
 
-[阅读线上新闻](https://zwphhxx.github.io/global-news-digest/) · [每小时编辑与发布任务](docs/scheduler.md)
+[阅读线上新闻](https://zwphhxx.github.io/global-news-digest/) · [重要资产价格](https://zwphhxx.github.io/global-news-digest/?view=assets) · [每小时编辑与发布任务](docs/scheduler.md)
 
 ## 本地体验
 
@@ -14,6 +14,8 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
 ~~~
 
 默认载入两期虚构的图书馆新闻，演示时钟固定在最后一期。先打开「每日重大事件」，查看同一专题如何合并两次进展，再进入详情或按日归档。线上站点展示真实报道。
+
+行情面板在浏览器内独立运行。Gold API 提供金银现货，Coinbase 提供最近成交价，页面每 30 秒查询一次并显示来源时间。股指、外汇、原油和美债收益率由 TradingView 提供，各标的按来源的实时、延时或日终口径更新。
 
 ## 项目结构
 
