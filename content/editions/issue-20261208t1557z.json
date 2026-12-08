@@ -1,0 +1,512 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261208t1557z",
+  "windowStart": "2026-12-08T14:58:29Z",
+  "windowEnd": "2026-12-08T15:57:33Z",
+  "publishedAt": "2026-12-08T16:02:43Z",
+  "label": "12月9日0时版（增量补报）",
+  "total": 5,
+  "counts": {
+    "S": 0,
+    "A": 3,
+    "B": 2,
+    "C": 0
+  },
+  "story_ids": [
+    "brazil-fiscal-balance-constitutional-amendment-20261207",
+    "nhn-payco-data-breach-confirmed-20261208",
+    "drc-ebola-ituri-response-disruption-20261208",
+    "github-copilot-fusion-ga-20261207",
+    "cohere-transcribe-2-nano-open-weights-20261207"
+  ],
+  "coverage": {
+    "channels": {
+      "国际政治与外交": {
+        "status": "incomplete",
+        "windowStart": "2026-12-08T14:58:29Z",
+        "windowEnd": "2026-12-08T15:57:33Z",
+        "lastCheckedThrough": "2026-12-05T21:53:16Z",
+        "note": "定向检索，连续覆盖未确认。"
+      },
+      "战争与国际安全": {
+        "status": "incomplete",
+        "windowStart": "2026-12-08T14:58:29Z",
+        "windowEnd": "2026-12-08T15:57:33Z",
+        "lastCheckedThrough": "2026-12-05T21:53:16Z",
+        "note": "定向检索，连续覆盖未确认。"
+      },
+      "宏观经济": {
+        "status": "incomplete",
+        "windowStart": "2026-12-08T14:58:29Z",
+        "windowEnd": "2026-12-08T15:57:33Z",
+        "lastCheckedThrough": "2026-12-04T21:31:05Z",
+        "note": "定向检索，连续覆盖未确认。"
+      },
+      "全球资本市场": {
+        "status": "incomplete",
+        "windowStart": "2026-12-08T14:58:29Z",
+        "windowEnd": "2026-12-08T15:57:33Z",
+        "lastCheckedThrough": "2026-12-05T01:30:53Z",
+        "note": "定向检索，连续覆盖未确认。"
+      },
+      "商业与企业": {
+        "status": "incomplete",
+        "windowStart": "2026-12-08T14:58:29Z",
+        "windowEnd": "2026-12-08T15:57:33Z",
+        "lastCheckedThrough": "2026-12-05T13:32:43Z",
+        "note": "定向检索，连续覆盖未确认。"
+      },
+      "人工智能与软件": {
+        "status": "incomplete",
+        "windowStart": "2026-12-08T14:58:29Z",
+        "windowEnd": "2026-12-08T15:57:33Z",
+        "lastCheckedThrough": "2026-12-06T09:28:08Z",
+        "note": "定向检索，连续覆盖未确认。"
+      },
+      "半导体与先进制造": {
+        "status": "incomplete",
+        "windowStart": "2026-12-08T14:58:29Z",
+        "windowEnd": "2026-12-08T15:57:33Z",
+        "lastCheckedThrough": "2026-12-06T09:28:08Z",
+        "note": "定向检索，连续覆盖未确认。"
+      },
+      "能源与大宗商品": {
+        "status": "incomplete",
+        "windowStart": "2026-12-08T14:58:29Z",
+        "windowEnd": "2026-12-08T15:57:33Z",
+        "lastCheckedThrough": "2026-12-05T17:24:01Z",
+        "note": "定向检索，连续覆盖未确认。"
+      },
+      "科学与前沿技术": {
+        "status": "incomplete",
+        "windowStart": "2026-12-08T14:58:29Z",
+        "windowEnd": "2026-12-08T15:57:33Z",
+        "lastCheckedThrough": "2026-12-05T01:30:53Z",
+        "note": "定向检索，连续覆盖未确认。"
+      },
+      "医学与生命科学": {
+        "status": "incomplete",
+        "windowStart": "2026-12-08T14:58:29Z",
+        "windowEnd": "2026-12-08T15:57:33Z",
+        "lastCheckedThrough": "2026-12-05T13:32:43Z",
+        "note": "定向检索，连续覆盖未确认。"
+      },
+      "环境与气候": {
+        "status": "incomplete",
+        "windowStart": "2026-12-08T14:58:29Z",
+        "windowEnd": "2026-12-08T15:57:33Z",
+        "lastCheckedThrough": "2026-12-05T05:25:37Z",
+        "note": "定向检索，连续覆盖未确认。"
+      },
+      "社会、文化与公共政策": {
+        "status": "incomplete",
+        "windowStart": "2026-12-08T14:58:29Z",
+        "windowEnd": "2026-12-08T15:57:33Z",
+        "lastCheckedThrough": "2026-12-05T05:25:37Z",
+        "note": "定向检索，连续覆盖未确认。"
+      }
+    },
+    "regions": {
+      "全球": {
+        "status": "incomplete",
+        "windowStart": "2026-12-08T14:58:29Z",
+        "windowEnd": "2026-12-08T15:57:33Z",
+        "lastCheckedThrough": "2026-12-04T21:31:05Z",
+        "note": "定向检索，连续覆盖未确认。"
+      },
+      "中国": {
+        "status": "incomplete",
+        "windowStart": "2026-12-08T14:58:29Z",
+        "windowEnd": "2026-12-08T15:57:33Z",
+        "lastCheckedThrough": "2026-12-05T17:24:01Z",
+        "note": "定向检索，连续覆盖未确认。"
+      },
+      "北美": {
+        "status": "incomplete",
+        "windowStart": "2026-12-08T14:58:29Z",
+        "windowEnd": "2026-12-08T15:57:33Z",
+        "lastCheckedThrough": "2026-12-05T17:24:01Z",
+        "note": "定向检索，连续覆盖未确认。"
+      },
+      "欧洲": {
+        "status": "incomplete",
+        "windowStart": "2026-12-08T14:58:29Z",
+        "windowEnd": "2026-12-08T15:57:33Z",
+        "lastCheckedThrough": "2026-12-05T21:53:16Z",
+        "note": "定向检索，连续覆盖未确认。"
+      },
+      "日韩": {
+        "status": "incomplete",
+        "windowStart": "2026-12-08T14:58:29Z",
+        "windowEnd": "2026-12-08T15:57:33Z",
+        "lastCheckedThrough": "2026-12-05T05:25:37Z",
+        "note": "定向检索，连续覆盖未确认。"
+      },
+      "东南亚": {
+        "status": "incomplete",
+        "windowStart": "2026-12-08T14:58:29Z",
+        "windowEnd": "2026-12-08T15:57:33Z",
+        "lastCheckedThrough": "2026-12-05T17:24:01Z",
+        "note": "定向检索，连续覆盖未确认。"
+      },
+      "南亚": {
+        "status": "incomplete",
+        "windowStart": "2026-12-08T14:58:29Z",
+        "windowEnd": "2026-12-08T15:57:33Z",
+        "lastCheckedThrough": "2026-12-05T13:32:43Z",
+        "note": "定向检索，连续覆盖未确认。"
+      },
+      "中东": {
+        "status": "incomplete",
+        "windowStart": "2026-12-08T14:58:29Z",
+        "windowEnd": "2026-12-08T15:57:33Z",
+        "lastCheckedThrough": "2026-12-05T17:24:01Z",
+        "note": "定向检索，连续覆盖未确认。"
+      },
+      "非洲": {
+        "status": "incomplete",
+        "windowStart": "2026-12-08T14:58:29Z",
+        "windowEnd": "2026-12-08T15:57:33Z",
+        "lastCheckedThrough": "2026-12-05T13:32:43Z",
+        "note": "定向检索，连续覆盖未确认。"
+      },
+      "拉美": {
+        "status": "incomplete",
+        "windowStart": "2026-12-08T14:58:29Z",
+        "windowEnd": "2026-12-08T15:57:33Z",
+        "lastCheckedThrough": "2026-12-05T13:32:43Z",
+        "note": "定向检索，连续覆盖未确认。"
+      },
+      "大洋洲": {
+        "status": "incomplete",
+        "windowStart": "2026-12-08T14:58:29Z",
+        "windowEnd": "2026-12-08T15:57:33Z",
+        "lastCheckedThrough": "2026-12-05T13:32:43Z",
+        "note": "定向检索，连续覆盖未确认。"
+      }
+    },
+    "channelsCompleted": 0,
+    "regionsCompleted": 0,
+    "note": "实际补查12月7—8日公开资料；各频道历史连续缺口尚未闭合，保留核验水位。"
+  },
+  "crossWindowCount": 5,
+  "stories": [
+    {
+      "id": "brazil-fiscal-balance-constitutional-amendment-20261207",
+      "level": "A",
+      "channel": "宏观经济",
+      "category": "经济商业",
+      "region": "拉美",
+      "title": "巴西提出财政约束修宪方案，拟收紧实际支出增长上限",
+      "source": "巴西政府",
+      "url": "https://www.gov.br/secom/pt-br/acompanhe-a-secom/noticias/2026/12/nova-etapa-de-plano-fiscal-equilibra-contas-e-amplia-investimentos-sem-cortar-direitos",
+      "reported": "2026-12-07T15:52:00-03:00",
+      "reportedAt": "2026-12-07T15:52:00-03:00",
+      "event": "2026年12月7日",
+      "topic": {
+        "id": "brazil-fiscal-policy",
+        "label": "巴西财政政策"
+      },
+      "update": "政府公布第二阶段财政方案及拟议债务触发机制。",
+      "summary": "巴西政府提出宪法修正案，拟在公共债务占GDP比重上升时将实际支出年增幅限制在1.8%以下，并调整部分预算项目。措施仍待国会批准。",
+      "sections": [
+        {
+          "title": "以债务占GDP比重作为约束触发条件",
+          "paragraphs": [
+            "根据12月7日公布的方案，触发条件是公共债务相对于国内生产总值的比重较上年增加。触发后，政府总支出的实际年度增幅须低于1.8%，直到债务比例稳定。政府同时提出对部分议员预算拨款、政党和选举基金及联邦行政经费实施30%的削减，卫生和教育行政经费除外。",
+            "以2027年预算为例，是否触发约束以2025年债务结果为依据。因此，即使修宪程序在2027年前完成，机制也不是单纯等到下一年度新增债务数据公布后才开始实施。"
+          ]
+        },
+        {
+          "title": "节省资金的用途及立法前提",
+          "paragraphs": [
+            "方案包括对司法判决形成的政府应付款开展协商、合规复核和债务抵销。政府预计此前11月通过的补充法律可改善2027年财政状况，第二阶段另包含税收措施及行政法令，不能把各阶段的预期节省都归为本次修宪的效果。",
+            "政府计划将部分节省的资源用于基础设施和生产性投资，另一部分用于财政平衡。当前披露的是方案而非执行结果，实际财政效果取决于国会通过的条文和年度预算执行。"
+          ]
+        }
+      ],
+      "background": "此前财政框架允许政府实际支出在特定条件下增长，新增提案旨在加强债务稳定约束。",
+      "why": "规则改变可能影响巴西主权风险预期、财政空间及公共投资安排。",
+      "impact": "若获批准，预算项目之间的资源配置可能发生变化；不能将预计节省额直接视为已经减少的债务。",
+      "watch": "国会审议文本、2027年预算和实际债务数据。",
+      "evidence": "巴西政府正式政策说明；Reuters独立报道为补充，媒体转载正文的可访问性有限。",
+      "sources": [
+        {
+          "name": "Reuters报道（转载）",
+          "url": "https://in.marketscreener.com/news/brazil-unveils-plans-to-save-13-8-billion-in-cut-to-spending-growth-ce7851d3da8af722",
+          "note": "独立报道对财政框架收紧的核对"
+        }
+      ],
+      "glossary": [
+        {
+          "term": "财政政策",
+          "definition": "政府通过税收和公共支出影响经济活动的政策安排。",
+          "url": "https://en.wikipedia.org/wiki/Fiscal_policy"
+        }
+      ],
+      "crossWindow": true,
+      "details": [
+        "根据12月7日公布的方案，触发条件是公共债务相对于国内生产总值的比重较上年增加。触发后，政府总支出的实际年度增幅须低于1.8%，直到债务比例稳定。政府同时提出对部分议员预算拨款、政党和选举基金及联邦行政经费实施30%的削减，卫生和教育行政经费除外。",
+        "以2027年预算为例，是否触发约束以2025年债务结果为依据。因此，即使修宪程序在2027年前完成，机制也不是单纯等到下一年度新增债务数据公布后才开始实施。",
+        "方案包括对司法判决形成的政府应付款开展协商、合规复核和债务抵销。政府预计此前11月通过的补充法律可改善2027年财政状况，第二阶段另包含税收措施及行政法令，不能把各阶段的预期节省都归为本次修宪的效果。",
+        "政府计划将部分节省的资源用于基础设施和生产性投资，另一部分用于财政平衡。当前披露的是方案而非执行结果，实际财政效果取决于国会通过的条文和年度预算执行。"
+      ],
+      "photo": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Esplanada_dos_Minist%C3%A9rios_-_49964552227.jpg/960px-Esplanada_dos_Minist%C3%A9rios_-_49964552227.jpg",
+        "label": "资料图 · 巴西利亚原经济部大楼，2020年5月31日",
+        "credit": "Leonardo Sá/Agência Senado",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Esplanada_dos_Minist%C3%A9rios_-_49964552227.jpg",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "date": "2020-05-31",
+        "kind": "reference-photo",
+        "alt": "资料图 · 巴西利亚原经济部大楼，2020年5月31日",
+        "width": 960,
+        "height": 640,
+        "sha256": "6ac71ce2a24797117030a886f3e38a9778929eab80d7f8211a0f96b79b40ffc1"
+      }
+    },
+    {
+      "id": "nhn-payco-data-breach-confirmed-20261208",
+      "level": "A",
+      "channel": "人工智能与软件",
+      "category": "科技创新",
+      "region": "日韩",
+      "title": "韩国PAYCO确认数据泄露涉及约570万个人会员及36万商户会员",
+      "source": "韩联社",
+      "url": "https://www.yna.co.kr/view/AKR20261208106300017",
+      "reported": "2026-12-08T13:50:00+09:00",
+      "reportedAt": "2026-12-08T13:50:00+09:00",
+      "event": "2026年12月5日发生安全事件，12月8日公开披露",
+      "topic": {
+        "id": "korea-digital-payment-security",
+        "label": "韩国数字支付安全"
+      },
+      "update": "公司公开确认受影响会员范围及信息类别。",
+      "summary": "韩国数字支付平台NHN PAYCO披露网络安全事件，约570万个人会员及36万商户会员的信息受到影响；公司称暂未发现登录凭据、支付密码和银行卡信息泄露。",
+      "sections": [
+        {
+          "title": "泄露范围与支付凭据的区别",
+          "paragraphs": [
+            "韩联社12月8日报道，公司确认12月5日发生安全事件，涉及个人和商户两类会员。泄露信息包括姓名、电话号码、银行账户号码以及部分会员的居民登记号码。部分数据涉及身份识别，但银行账户号码与银行卡支付凭据并非相同类别。",
+            "韩国KBS同日引述公司调查称，目前未发现登录账号和密码、支付密码及银行卡资料被泄露。公司还表示关键个人信息以加密形式外泄，解密密钥没有被泄露。该判断是公司目前调查结论，不能视为已经排除全部后续风险。"
+          ]
+        },
+        {
+          "title": "处置与监管调查",
+          "paragraphs": [
+            "公司表示已经阻断受影响服务器的连接，清除恶意软件并修补相关软件漏洞，同时向个人信息保护委员会及金融监管部门报告。事件后续调查将涉及实际受影响信息范围及是否存在进一步损害。"
+          ]
+        }
+      ],
+      "why": "金融平台不仅需要防止支付凭据被盗，还要保护可用于身份识别的个人资料。",
+      "impact": "泄露范围与实际资金损失不是同一指标；身份资料暴露可能增加后续欺诈风险，仍需监管调查确认。",
+      "watch": "公司后续通知、监管调查及信息类别是否修订。",
+      "evidence": "韩联社和KBS分别引述公司公开说明；未直接取得完整公司原始事故调查报告。",
+      "sources": [
+        {
+          "name": "KBS WORLD",
+          "url": "https://rki.kbs.co.kr/service/news_view.htm?Seq_Code=206084&lang=e",
+          "note": "核对会员数量、资料种类与加密密钥声明"
+        },
+        {
+          "name": "Reuters",
+          "url": "https://www.reuters.com/world/asia-pacific/south-koreas-nhn-payco-says-data-breach-affects-more-than-57-million-users-2026-12-08/",
+          "note": "核对受影响范围与监管通报"
+        }
+      ],
+      "glossary": [
+        {
+          "term": "数据泄露",
+          "definition": "未经授权的人取得或接触原本应受保护的数据，可能涉及个人资料、商业信息或其他敏感内容。",
+          "url": "https://en.wikipedia.org/wiki/Data_breach"
+        }
+      ],
+      "crossWindow": true,
+      "details": [
+        "韩联社12月8日报道，公司确认12月5日发生安全事件，涉及个人和商户两类会员。泄露信息包括姓名、电话号码、银行账户号码以及部分会员的居民登记号码。部分数据涉及身份识别，但银行账户号码与银行卡支付凭据并非相同类别。",
+        "韩国KBS同日引述公司调查称，目前未发现登录账号和密码、支付密码及银行卡资料被泄露。公司还表示关键个人信息以加密形式外泄，解密密钥没有被泄露。该判断是公司目前调查结论，不能视为已经排除全部后续风险。",
+        "公司表示已经阻断受影响服务器的连接，清除恶意软件并修补相关软件漏洞，同时向个人信息保护委员会及金融监管部门报告。事件后续调查将涉及实际受影响信息范围及是否存在进一步损害。"
+      ]
+    },
+    {
+      "id": "drc-ebola-ituri-response-disruption-20261208",
+      "level": "A",
+      "channel": "医学与生命科学",
+      "category": "科学健康",
+      "region": "非洲",
+      "title": "WHO警告伊图里部分地区埃博拉防控中断，逾千名接触者失访",
+      "source": "Reuters",
+      "url": "https://www.reuters.com/business/healthcare-pharmaceuticals/who-warns-ebola-flare-up-parts-eastern-congo-after-fighting-2026-12-08/",
+      "reported": "2026-12-08（时分未确认）",
+      "event": "2026年12月8日WHO官员公开通报",
+      "topic": {
+        "id": "drc-ebola-outbreak",
+        "label": "刚果（金）埃博拉疫情"
+      },
+      "update": "在12月6日抗疫物资运输人员安全事件之后，WHO进一步披露七个卫生区补给中断和接触者追踪受阻的范围。",
+      "summary": "WHO官员表示，刚果（金）伊图里省冲突令七个卫生区约两周未获外部补给和援助，逾千名接触者失访。此前病例呈下降趋势的部分地区面临再次反弹的风险。",
+      "sections": [
+        {
+          "title": "具体防控环节受到影响",
+          "paragraphs": [
+            "WHO埃博拉事件负责人12月8日向媒体说明，伊图里省部分卫生区的补给和外部支援受到冲突阻断。Nizi和Lita地区的病例检测、社区安全安葬及接触者随访均面临严重困难。WHO预期病例可能反弹，这是一项风险判断，不是已经观察到的新病例增长统计。",
+            "WHO此前12月4日疫情公报显示，截至12月2日全国已有69个卫生区报告确诊病例，其中44个卫生区在此前21天仍有新增病例。伊图里及北基伍是近期传播最集中的地区。这次通报补充的是当地响应能力的变化。"
+          ]
+        },
+        {
+          "title": "防控恢复仍取决于安全通达",
+          "paragraphs": [
+            "根据WHO此前公报，疫苗及治疗临床研究仍在推进，包括针对本迪布焦病毒的候选疫苗评估。这些试验不等于已经证明可普遍使用的疫苗疗效。公共卫生部门仍需要持续监测、实验室检测和隔离治疗。"
+          ]
+        }
+      ],
+      "why": "防控受阻可能同时导致病例发现不足和传播风险增加。",
+      "impact": "短期病例统计可能低估受影响地区实际传播；尚无足够数据估算中断导致的新增感染人数。",
+      "watch": "WHO更新卫生区通达、追踪覆盖率及疫情曲线。",
+      "evidence": "Reuters报道WHO官员当日记者会，WHO 12月4日正式公报用于核对历史疫情口径；尚未取得当日记者会逐字稿。",
+      "sources": [
+        {
+          "name": "WHO 12月4日疫情公报",
+          "url": "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON632",
+          "note": "卫生区范围、病例统计和临床研究背景"
+        }
+      ],
+      "glossary": [
+        {
+          "term": "埃博拉病毒病",
+          "definition": "由埃博拉病毒属中某些病毒引起的严重传染病，可通过接触感染者的体液等途径传播。",
+          "url": "https://en.wikipedia.org/wiki/Ebola"
+        }
+      ],
+      "crossWindow": true,
+      "details": [
+        "WHO埃博拉事件负责人12月8日向媒体说明，伊图里省部分卫生区的补给和外部支援受到冲突阻断。Nizi和Lita地区的病例检测、社区安全安葬及接触者随访均面临严重困难。WHO预期病例可能反弹，这是一项风险判断，不是已经观察到的新病例增长统计。",
+        "WHO此前12月4日疫情公报显示，截至12月2日全国已有69个卫生区报告确诊病例，其中44个卫生区在此前21天仍有新增病例。伊图里及北基伍是近期传播最集中的地区。这次通报补充的是当地响应能力的变化。",
+        "根据WHO此前公报，疫苗及治疗临床研究仍在推进，包括针对本迪布焦病毒的候选疫苗评估。这些试验不等于已经证明可普遍使用的疫苗疗效。公共卫生部门仍需要持续监测、实验室检测和隔离治疗。"
+      ],
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/SECRETARY-GENERAL%E2%80%99S_VISIT_TO_THE_DEMOCRATIC_REPUBLIC_OF_THE_CONGO_%2848710362351%29.jpg/960px-SECRETARY-GENERAL%E2%80%99S_VISIT_TO_THE_DEMOCRATIC_REPUBLIC_OF_THE_CONGO_%2848710362351%29.jpg",
+        "label": "资料图 · 刚果（金）Mangina埃博拉治疗中心，2019年9月1日，非本次受阻设施",
+        "credit": "MONUSCO Photos",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:SECRETARY-GENERAL%E2%80%99S_VISIT_TO_THE_DEMOCRATIC_REPUBLIC_OF_THE_CONGO_(48710362351).jpg",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+        "date": "2019-09-01",
+        "kind": "reference-photo",
+        "alt": "资料图 · 刚果（金）Mangina埃博拉治疗中心，2019年9月1日，非本次受阻设施",
+        "width": 960,
+        "height": 640,
+        "sha256": "db57a1e8b14d787bf336d27f32ba2c61ed0034f519c519cb0ce0065bb72e4d6c"
+      }
+    },
+    {
+      "id": "github-copilot-fusion-ga-20261207",
+      "level": "B",
+      "channel": "人工智能与软件",
+      "category": "科技创新",
+      "region": "北美、全球",
+      "title": "GitHub正式推出多模型编排工具Copilot Fusion",
+      "source": "GitHub Blog",
+      "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
+      "reported": "2026-12-07（具体时分未确认）",
+      "event": "2026年12月7日公告",
+      "topic": {
+        "id": "ai-coding-agents",
+        "label": "AI编程代理"
+      },
+      "update": "从研究预览进入正式可用阶段。",
+      "summary": "GitHub宣布Copilot Fusion正式开放，支持按任务步骤自动选择模型与推理强度，并提供三档努力级别。",
+      "details": [
+        "GitHub称该功能由Project HydraFusion演进而来，在代理执行任务的各轮次之间调整模型和协作方式，用户则选择Standard、High或Max。公司公布的Terminal-Bench 4.1评测中，Max档任务解决率为71.2%。",
+        "官方说明按实际调用模型的标准费率计费，付费套餐在12月底前享受模型成本折扣。基准测试成本不等于个人账户实际账单，实际表现取决于任务和可用模型。"
+      ],
+      "evidence": "厂商发布说明，引用第三方基准结果；未独立复跑评测。",
+      "watch": "实际复杂项目上的准确率、耗时、模型成本与企业控制能力。",
+      "sources": [],
+      "crossWindow": true,
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/GithubAWSTorontoSummit.jpg/960px-GithubAWSTorontoSummit.jpg",
+        "label": "资料图 · GitHub在多伦多AWS峰会的展位，2018年9月20日",
+        "credit": "Raysonho @ Open Grid Scheduler / Grid Engine",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:GithubAWSTorontoSummit.jpg",
+        "license": "CC0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "date": "2018-09-20",
+        "kind": "reference-photo",
+        "alt": "资料图 · GitHub在多伦多AWS峰会的展位，2018年9月20日",
+        "width": 960,
+        "height": 636,
+        "sha256": "64a770b0ddc99e615f9eddb513ac376689bce45090019ef7bbc294b1330be83c"
+      }
+    },
+    {
+      "id": "cohere-transcribe-2-nano-open-weights-20261207",
+      "level": "B",
+      "channel": "人工智能与软件",
+      "category": "科技创新",
+      "region": "北美、全球",
+      "title": "Cohere发布两款Apache 2.0授权语音转写模型",
+      "source": "Cohere",
+      "url": "https://docs.cohere.com/changelog/transcribe-2",
+      "reported": "2026-12-07（具体时分未确认）",
+      "event": "2026年12月7日公告",
+      "topic": {
+        "id": "open-weight-speech-recognition",
+        "label": "开放权重语音识别"
+      },
+      "update": "公开Transcribe 2及Nano模型，增加词级时间戳等能力。",
+      "summary": "Cohere推出20亿及4.5亿参数两款开放权重语音转写模型，支持14种语言。",
+      "details": [
+        "官方文档列明两款模型均可返回词级时间戳、自动检测语种并选择保留或清理口语赘词，权重采用Apache 2.0许可证。官方基准中，两款模型在英文开放ASR评测的词错误率分别为4.39%与5.22%。",
+        "当前模型不提供多说话人身份区分或语音翻译，API单次请求文件大小上限为25MB。评测数据来自厂商文档，尚未独立验证实际场景表现。"
+      ],
+      "sources": [
+        {
+          "name": "Cohere模型文档",
+          "url": "https://docs.cohere.com/docs/transcribe",
+          "note": "基准结果和功能限制"
+        }
+      ],
+      "evidence": "厂商公开技术资料，非独立复测。",
+      "watch": "开放权重本地推理的准确率和资源需求。",
+      "crossWindow": true,
+      "photo": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Close_up_view_of_a_microphone_set_up_in_a_recording_studio.jpg/500px-Close_up_view_of_a_microphone_set_up_in_a_recording_studio.jpg",
+        "label": "资料图 · 录音室麦克风，2026年1月24日，非该模型测试现场",
+        "credit": "Shixart1985",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Close_up_view_of_a_microphone_set_up_in_a_recording_studio.jpg",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "date": "2026-01-24",
+        "kind": "reference-photo",
+        "alt": "资料图 · 录音室麦克风，2026年1月24日，非该模型测试现场",
+        "width": 500,
+        "height": 750,
+        "sha256": "a3171bb5dc5abc3c466255c75ad6ef5a194962b66fd16c3bc48bc5fc9db3539c"
+      }
+    }
+  ],
+  "market": [],
+  "calendar": [
+    {
+      "time": "2026-12-09（加拿大当地日期）",
+      "title": "加拿大央行利率决议",
+      "url": "https://www.bankofcanada.ca/2026/12/bank-of-canada-interest-rate-announcement-2026-12-9/"
+    },
+    {
+      "time": "2026-12-09（美国当地日期）",
+      "title": "美联储利率决议与经济预测",
+      "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 5
+  },
+  "photoStatus": {
+    "eventPhotos": 0,
+    "referencePhotos": 4,
+    "total": 4
+  }
+}
