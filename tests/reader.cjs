@@ -52,3 +52,14 @@ ctx.topicArchive = {
 vm.runInContext('startNews(topicArchive)', script);
 assert.deepEqual([...app.innerHTML.matchAll(/href="\?topic=([^"]+)"/g)].map(match => match[1]), topicIds);
 console.log('All qualifying topics are rendered once and in order.');
+
+const coverPhoto = {kind:'editorial-illustration', url:'/media/news.webp', alt:'港口等待出口的乘用车', label:'AI 主题插画 · 汽车出口', credit:'OpenAI ImageGen', license:'本站原创插画'};
+const story = data.editions[0].stories[0];
+ctx.addition = {schema:'NEWS_PHOTO_ADDITIONS_V1',photos:[{editionId:'latest',storyId:story.id,photo:coverPhoto}]};
+location.search='?view=daily&day=2026-12-07&issue=latest&story=new';
+vm.runInContext('applyPhotoAdditions(data, addition); startNews(data)',script);
+assert.match(app.innerHTML,/src="https:\/\/example.org\/media\/news.webp"/);
+assert.match(app.innerHTML,/AI 主题插画/);
+story.photo={...coverPhoto, kind:'reference-photo', label:'资料图', url:'/media/photo.webp'};
+vm.runInContext('applyPhotoAdditions(data, addition)',script);
+assert.equal(story.photo.url,'/media/photo.webp');

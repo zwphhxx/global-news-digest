@@ -19,42 +19,9 @@ const safeUrl = (value, allowLocal = false) => {
   }
 };
 
-function themeFor(story) {
-  const subject = `${story.title || ""} ${story.channel || ""} ${story.source || ""}`;
-  const themes = [
-    ["technology", "硅片", /芯片|半导体|人工智能|科技|chip|semiconductor|software|\bAI\b/i],
-    ["energy", "输电线路", /能源|原油|石油|核电|电网|oil|energy|power grid/i],
-    ["health", "显微镜", /医疗|卫生|疫苗|药物|疫情|病毒|health|vaccine|virus|hospital/i],
-    ["environment", "河流", /环境|气候|海温|台风|洪水|climate|weather|storm|flood/i],
-    ["science", "望远镜", /航天|火星|月球|科学|NASA|space|astronom|moon/i],
-    ["industry", "厂房", /制造|汽车|工厂|电池|产业链|factory|plant|industrial/i],
-    ["economy", "贸易港口", /金融|经济|央行|联储|通胀|贸易|GDP|出口|market|econom|trade|federal reserve|rate cut/i],
-    ["diplomacy", "会议桌", /外交|谈判|峰会|条约|联合国|总统|diploma|summit|treaty|minister/i]
-  ];
-  const [name, label] = themes.find(([, , pattern]) => pattern.test(subject)) || ["society", "城市街景"];
-  return {path:`./art/${name}.webp`, caption:`主题插画 · ${label}`, label};
-}
-
-function illustratedFigure(story, small = false) {
-  const art = themeFor(story);
-  return `<figure class="${small ? "thumb-frame" : "cover"} theme-art"><img class="${small ? "thumb" : ""}" src="${art.path}" alt="${art.caption}" loading="${small ? "lazy" : "eager"}" decoding="async"><figcaption>${small ? "主题插画" : `${art.caption}，AI 绘制`}</figcaption></figure>`;
-}
-
 function watchImages(app) {
   app.addEventListener?.("error", event => {
-    const img = event.target;
-    if (img.tagName !== "IMG") return;
-    const frame = img.closest("figure");
-    if (!frame) return;
-    if (!img.dataset.theme) {
-      frame.setAttribute("data-empty-image", "");
-      return;
-    }
-    img.alt = img.dataset.themeCaption;
-    frame.querySelector("figcaption").textContent = frame.classList.contains("thumb-frame") ? "主题插画" : img.alt + "，AI 绘制";
-    frame.classList.add("theme-art");
-    img.src = img.dataset.theme;
-    delete img.dataset.theme;
+    if (event.target.tagName === "IMG") event.target.closest("figure")?.setAttribute("data-empty-image", "");
   }, true);
 }
 
@@ -187,16 +154,15 @@ function startNews(archive) {
   function picture(story, withCredit = false, photo = story.photo, small = false) {
     const url = safeUrl(photo?.url, true);
     const cover = photo === story.photo;
-    if (!url || (cover && !photoPriority(photo))) return cover ? illustratedFigure(story, small) : "";
+    if (!url || (cover && !photoPriority(photo))) return "";
     const caption = mediaCaption(photo.label);
     const source = safeUrl(photo.creditUrl);
     const licenseLink = safeUrl(photo.licenseUrl);
     const ref = (url, name) => url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(name)}</a>` : esc(name);
     const credit = photo.credit ? ` · ${ref(withCredit ? source : "", photo.credit)}` : "";
     const licence = withCredit && photo.license ? ` · ${ref(licenseLink, photo.license)}` : "";
-    const kind = photoPriority(photo) === 2 ? "现场照片" : "资料图";
-    const fallback = cover ? ` data-theme="${themeFor(story).path}" data-theme-caption="${themeFor(story).caption}"` : "";
-    return `<figure class="${small ? "thumb-frame" : "cover"}"><img class="${small ? "thumb" : ""}" src="${esc(url)}" alt="${esc(mediaCaption(photo.alt) || caption || kind)}"${fallback} loading="${small ? "lazy" : "eager"}" decoding="async"><figcaption>${small ? kind : esc(caption || kind) + credit + licence}</figcaption></figure>`;
+    const kind = photo.kind === "editorial-illustration" ? "AI 主题插画" : photoPriority(photo) === 2 ? "现场照片" : "资料图";
+    return `<figure class="${small ? "thumb-frame" : "cover"}"><img class="${small ? "thumb" : ""}" src="${esc(url)}" alt="${esc(mediaCaption(photo.alt) || caption || kind)}" loading="${small ? "lazy" : "eager"}" decoding="async"><figcaption>${small ? kind : esc(caption || kind) + credit + licence}</figcaption></figure>`;
   }
   const titledLink = (entry, context) => `<a href="${storyUrl(entry, context)}" data-open-story>${esc(entry.story.title)}</a>`;
   const thumbnail = story => picture(story, false, story.photo, true);
@@ -638,6 +604,7 @@ function startNews(archive) {
 function photoPriority(photo) {
   if (!photo?.url || !photo.credit || !photo.license) return 0;
   const label = photo.label || "";
+  if (photo.kind === "editorial-illustration" && photo.alt && /^AI\s*主题插画/u.test(label)) return 0.5;
   if (/数据图|海温图|图表|图解|截图|要点图|要点卡|摘要卡|信息图|文字卡|示意图/u.test(label)) return 0;
   if (photo.kind === "event-photo" || (!photo.kind && /现场/u.test(label) && !/非现场|非本/u.test(label))) return 2;
   if (photo.kind === "reference-photo" || photo.kind === "reference" || (!photo.kind && /资料图/u.test(label))) return 1;
