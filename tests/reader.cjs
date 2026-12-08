@@ -38,32 +38,3 @@ location.search='?r=24h';
 vm.runInContext('startNews(data)',script);
 assert.match(app.innerHTML,/新闻列表/);
 console.log('Daily dates, topic grouping, sources, detail links, and legacy navigation passed.');
-
-// A direct wire request must work even if the entire editorial archive is offline.
-const wireRequests = [];
-const wireElements = new Map();
-const wireDocument = {
-  getElementById(id) {
-    if (!wireElements.has(id)) wireElements.set(id, {isConnected:true, setAttribute() {}});
-    return wireElements.get(id);
-  }
-};
-const wireContext = vm.createContext({
-  ...ctx,
-  document: wireDocument,
-  location: {origin:location.origin, search:"?view=wire"},
-  AbortSignal,
-  fetch: async url => {
-    wireRequests.push(url);
-    if (!url.includes("/headlines/headlines.json")) throw new Error("Archive unavailable");
-    return {ok:true, json:async () => ({checkedAt:"2026-12-08T01:30:00Z", items:[
-      {title:"Source report", source:"Publisher", publishedAt:"2026-12-08T01:24:00Z", url:"https://example.org/item"}
-    ]})};
-  }
-});
-vm.runInContext(fs.readFileSync("frontend/app.js","utf8"), wireContext);
-setImmediate(() => {
-  assert.equal(wireRequests.length, 1);
-  assert.match(wireDocument.getElementById("wire-items").innerHTML, /Source report/);
-  console.log("Wire direct entry works independently of the archive.");
-});

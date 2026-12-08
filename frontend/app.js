@@ -40,27 +40,6 @@ function illustratedFigure(story, small = false) {
   return `<figure class="${small ? "thumb-frame" : "cover"} theme-art"><img class="${small ? "thumb" : ""}" src="${art.path}" alt="${art.caption}" loading="${small ? "lazy" : "eager"}" decoding="async"><figcaption>${small ? "主题插画" : `${art.caption}，AI 绘制`}</figcaption></figure>`;
 }
 
-async function latestWire() {
-  const endpoint = "https://raw.githubusercontent.com/zwphhxx/global-news-digest/headlines/headlines.json";
-  const response = await fetch(`${endpoint}?window=${Math.floor(Date.now()/300_000)}`, {cache:"no-store", signal:AbortSignal.timeout(15000)});
-  if (!response.ok) throw new Error(response.status);
-  const data = await response.json();
-  if (!Array.isArray(data.items) || readTime(data.checkedAt) === null) throw new Error("Invalid wire");
-  return data;
-}
-
-function wireRow(item) {
-  const url = safeUrl(item.url);
-  const time = readTime(item.publishedAt);
-  if (!url || time === null || !item.title) return "";
-  const report = item.report?.issue && item.report?.story;
-  const photo = photoPriority(item.photo) && safeUrl(item.photo.url, true);
-  const art = themeFor(item);
-  const visual = photo ? `<figure class="thumb-frame"><img class="thumb" data-theme="${art.path}" data-theme-caption="${art.caption}" src="${esc(photo)}" alt="${esc(item.photo.alt || item.photo.label || "新闻配图")}" loading="lazy"><figcaption>${photoPriority(item.photo) === 2 ? "现场照片" : "资料图"}</figcaption></figure>` : illustratedFigure(item, true);
-  const related = report ? `<a class="related-report" href="?${esc(new URLSearchParams({view:"wire", issue:item.report.issue, story:item.report.story}).toString())}">阅读本站报道</a>` : "";
-  return `<li class="wire-row"><time datetime="${esc(item.publishedAt)}">${timeText(time)}</time><article><div class="desk">${esc(item.source)}</div><h2><a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(item.title)}</a></h2>${related}</article>${visual}</li>`;
-}
-
 function watchImages(app) {
   app.addEventListener?.("error", event => {
     const img = event.target;
@@ -77,53 +56,6 @@ function watchImages(app) {
     img.src = img.dataset.theme;
     delete img.dataset.theme;
   }, true);
-}
-
-function startWire() {
-  const app = document.getElementById("app");
-  let wireViewState;
-  const wireVersion = item => JSON.stringify([item.title, item.report?.issue, item.report?.story, item.photo?.url]);
-  function showWire(state, data) {
-    state.items.innerHTML = data.items.map(wireRow).join("");
-    state.displayed = new Map(data.items.map(item => [item.url, wireVersion(item)]));
-    state.button.hidden = true;
-  }
-  async function checkWire() {
-    const state = wireViewState;
-    if (!state || state.loading || !state.items.isConnected) return;
-    state.loading = true;
-    try {
-      const data = await latestWire();
-      if (!state.items.isConnected) return;
-      state.status.textContent = `最近检查 ${timeText(readTime(data.checkedAt))}（北京时间）${data.unavailable?.length ? " · 部分来源暂未更新" : ""}`;
-      if (!state.displayed) showWire(state, data);
-      else {
-        const added = data.items.filter(item => state.displayed.get(item.url) !== wireVersion(item)).length;
-        state.button.hidden = !added;
-        if (added) {
-          state.button.textContent = `查看 ${added} 条更新`;
-          state.button.onclick = () => { showWire(state, data); state.items.scrollIntoView({block:"start"}); };
-        }
-      }
-    } catch {
-      state.status.textContent = state.displayed ? "暂时无法更新，仍可阅读已载入的快讯" : "快讯暂时无法读取，稍后自动重试";
-    } finally {
-      state.loading = false;
-    }
-  }
-  function renderWire() {
-    app.innerHTML = '<header class="section-head"><h1>快讯</h1><p class="range-caption" id="wire-status" role="status">正在读取…</p></header><button class="wire-updates" id="wire-updates" hidden></button><ul class="news-list wire-list" id="wire-items"></ul>';
-    wireViewState = {items:document.getElementById("wire-items"), button:document.getElementById("wire-updates"), status:document.getElementById("wire-status")};
-    checkWire();
-  }
-  if (typeof window.setInterval === "function") {
-    const refresh = () => { if (!document.hidden) checkWire(); };
-    window.setInterval(refresh, 300_000);
-    document.addEventListener("visibilitychange", refresh);
-  }
-  document.getElementById("nav-wire").setAttribute("aria-current", "page");
-  document.title = "快讯 · 全球新闻动态";
-  renderWire();
 }
 
 function startNews(archive) {
@@ -161,7 +93,6 @@ function startNews(archive) {
   const isDaily = query => query.get("view") === "daily";
   const dailyQuery = day => new URLSearchParams({view: "daily", day});
   const feedQuery = query => {
-    if (query.get("view") === "wire") return new URLSearchParams({view:"wire"});
     if (query.get("view") === "saved") return new URLSearchParams({view:"saved"});
     if (isDaily(query)) return dailyQuery(selectDay(query.get("day")) || defaultDailyDay());
     const copy = new URLSearchParams();
@@ -269,8 +200,7 @@ function startNews(archive) {
   }
   function row(entry, query) {
     const {story} = entry;
-    return `<li class="news-row"><article>${storyMeta(entry)}<h3>${titledLink(entry, query)}</h3><div class="summary-line"><p class="summary">${esc(story.summary)}</p>${thumbnail(story)}</div>
-      </article></li>`;
+    return `<li class="news-row"><article><div>${storyMeta(entry)}<h3>${titledLink(entry, query)}</h3><p class="summary">${esc(story.summary)}</p></div>${thumbnail(story)}</article></li>`;
   }
   function options(label, field, values, query) {
     return `<select aria-label="${label}" name="${field}"><option value="">${label}</option>${values.map(value => `<option value="${esc(value)}"${query.get(field) === value ? " selected" : ""}>${esc(value)}${field === "level" ? " 级" : ""}</option>`).join("")}</select>`;
@@ -294,20 +224,17 @@ function startNews(archive) {
   }
   function sideTopics(entries, query) {
     if (query.get("topic") || isSearch(query)) return "";
-    const groups = new Map();
+    const topics = new Map();
     for (const {story} of entries) {
       const id = topicId(story);
-      if (id) {
-        const info = groups.get(id) || {label: topicLabel(story), count: 0};
-        info.count++;
-        groups.set(id, info);
-      }
+      if (!id || topics.has(id)) continue;
+      const count = seriesFor(id).length;
+      if (count > 1) topics.set(id, {label:topicLabel(story), count});
+      if (topics.size === 4) break;
     }
-    const topics = [...groups].filter(([id, info]) => info.count > 1 || seriesFor(id).length > 1)
-      .sort(([, a], [, b]) => b.count - a.count).slice(0, 6);
-    if (!topics.length) return "";
-    return `<aside class="topic-rail" aria-label="专题与归档"><div class="aside-head"><h2>专题追踪</h2></div><ul class="topic-list">${topics.map(([id, info]) => `<li><a href="${topicUrl(id)}">${esc(info.label)}<span>${seriesFor(id).length} 条进展</span></a></li>`).join("")}</ul>
-    <div class="aside-links"><a href="?view=archive">查看按日归档</a><a href="${rangeUrl("date", yesterday)}">回看 ${dayText(yesterday)}</a></div></aside>`;
+    if (!topics.size) return "";
+    return `<aside class="topic-rail" aria-labelledby="topic-box-heading"><h2 id="topic-box-heading">专题追踪</h2>
+      <ul class="topic-list">${[...topics].map(([id, info]) => `<li><a href="${topicUrl(id)}"><strong>${esc(info.label)}</strong><span>${info.count} 条进展</span></a></li>`).join("")}</ul></aside>`;
   }
   function searchForm(query) {
     return `<form class="search-form" id="history-search">
@@ -329,23 +256,19 @@ function startNews(archive) {
     const searching = isSearch(query);
     const heading = searching ? "历史搜索" : topic ? topicLabel(entries[0]?.story || {}) || "专题" : edition ? entries[0]?.edition.label || "简报" : "全球新闻";
     const general = !searching && !topic && !edition;
-    const showWire = general && !archive.demo && rangeFor(query) === "24h" && !["channel","region","level"].some(key => query.has(key));
-    const analysis = showWire && rest.find(({story}) => /宏观|金融|市场|经济|资本|产业|企业/.test(story.channel || story.category) && textList(story.impact || story.why).length);
+    const frontPage = general && !archive.demo && rangeFor(query) === "24h" && !["channel","region","level"].some(key => query.has(key));
+    const analysis = frontPage && rest.find(({story}) => /宏观|金融|市场|经济|资本|产业|企业/.test(story.channel || story.category) && textList(story.impact || story.why).length);
     if (analysis) rest = rest.filter(entry => entry !== analysis);
     const topicRail = sideTopics(entriesShown, query);
     const recentTime = allEntries[0]?.time;
     const caption = topic || edition ? `${entries.length} 条 · 按本站收录时间倒序` : rangeCaption(query, entries);
     app.innerHTML = `<header class="section-head">${topic || edition ? '<a class="back" href="?r=24h">返回新闻流</a>' : ""}${general ? `<div class="edition-line"><h1 class="visually-hidden">全球新闻动态</h1><time>${esc(dayText(today))}</time><span>${recentTime != null ? `最近出刊 ${timeText(recentTime)}（北京时间）` : "北京时间"}</span></div>` : `<h1>${esc(heading)}</h1>`}
       ${general || searching ? "" : `<p class="range-caption">${esc(caption)}</p>`}${searching ? searchForm(query) : ""}<details class="edition-tools"${["channel","region","level"].some(key => query.has(key)) ? " open" : ""}><summary>筛选新闻</summary>${general ? rangeBar(query) : ""}${filters(entries, query)}</details></header>${highlights(heads, query)}
-      ${showWire && topicRail ? `<div class="front-topics">${topicRail}</div>` : ""}
-      ${showWire ? `<div class="front-columns"><section class="wire-preview"><header><h2>最新快讯</h2><a href="?view=wire">全部快讯</a></header><ul class="news-list" id="wire-preview"></ul></section>${analysis ? `<section class="market-read"><h2>市场观察</h2>${thumbnail(analysis.story)}<h3>${titledLink(analysis,query)}</h3><p>${esc(textList(analysis.story.impact || analysis.story.why)[0])}</p></section>` : ""}</div>` : ""}
-      <div class="feed">${showWire ? "" : topicRail}<section aria-label="新闻列表">${emptySearch ? "" : `<div class="feed-meta"><h2>${searching ? "搜索结果" : topic ? "报道进展" : heads.length ? "更多新闻" : "全部新闻"}</h2><span class="count">${rest.length} 条</span></div>`}
+      ${topicRail}
+      ${analysis ? `<section class="market-read" aria-labelledby="market-heading"><h2 id="market-heading">市场观察</h2><article><div><h3>${titledLink(analysis, query)}</h3><p>${esc(textList(analysis.story.impact || analysis.story.why)[0])}</p></div>${thumbnail(analysis.story)}</article></section>` : ""}
+      <div class="feed"><section aria-label="新闻列表">${emptySearch ? "" : `<div class="feed-meta"><h2>${searching ? "搜索结果" : topic ? "报道进展" : heads.length ? "更多新闻" : "全部新闻"}</h2><span class="count">${rest.length} 条</span></div>`}
       ${rest.length ? `<ul class="news-list">${rest.map(entry => topic ? `<li class="progress-row"><time datetime="${new Date(entry.time).toISOString()}">${timeText(entry.time)} 收录</time><article><h3>${titledLink(entry,query)}</h3><p>${esc(entry.story.update || entry.story.summary)}</p></article>${thumbnail(entry.story)}</li>` : row(entry, query)).join("")}</ul>` : `<p class="empty">${entriesShown.length ? "本时段的新闻已在上方列出。" : emptySearch ? "输入关键词，或选择日期、频道、地区。" : "当前范围没有匹配的新闻。"}</p>`}
       </section></div>`;
-    const panel = showWire && app.querySelector("#wire-preview");
-    if (panel) latestWire().then(data => {
-      if (panel.isConnected) panel.innerHTML = data.items.slice(0,3).map(wireRow).join("");
-    }).catch(() => { if (panel.isConnected) panel.innerHTML = '<li class="empty">快讯暂时无法读取。</li>'; });
   }
   function archiveDays() {
     const dated = new Map();
@@ -539,7 +462,7 @@ function startNews(archive) {
     const topic = topicId(story);
     const reported = textList(story.reported)[0] || (readTime(story.reportedAt) !== null ? `${timeText(readTime(story.reportedAt))}（北京时间）` : "");
     const sameContext = history.state?.reader === true;
-    app.innerHTML = `<article class="article"><a class="back" href="${href(back)}"${sameContext ? " data-back-feed" : ""}>返回${back.get("view") === "wire" ? "快讯" : back.get("view") === "saved" ? "稍后读" : isDaily(back) ? "每日重大事件" : isSearch(back) ? "搜索结果" : query.get("topic") ? "专题" : back.has("edition") ? "本期简报" : "新闻流"}</a>
+    app.innerHTML = `<article class="article"><a class="back" href="${href(back)}"${sameContext ? " data-back-feed" : ""}>返回${back.get("view") === "saved" ? "稍后读" : isDaily(back) ? "每日重大事件" : isSearch(back) ? "搜索结果" : query.get("topic") ? "专题" : back.has("edition") ? "本期简报" : "新闻流"}</a>
       <div class="desk">${esc(story.channel || story.category)}</div><h1 tabindex="-1">${esc(story.title)}</h1><div class="byline">${safeUrl(story.url) ? `<a target="_blank" rel="noopener noreferrer" href="${esc(safeUrl(story.url))}">${esc(story.source || "来源报道")}</a>` : ""}${reported ? `<span>${esc(reported)}</span>` : ""}<button class="save-story" type="button" data-save="${esc(accessKey(entry))}" aria-pressed="${savedArticles().has(accessKey(entry))}">${savedArticles().has(accessKey(entry)) ? "已收藏" : "收藏"}</button></div><p class="dek">${esc(story.summary)}</p>${picture(story, true)}
       <div class="body">${articleContent(entry, back)}${supportingVisuals(story)}${articleGlossary(story)}
       ${sources ? `<h2>原文与来源</h2><ul class="all-links">${sources}</ul>` : ""}
@@ -605,8 +528,7 @@ function startNews(archive) {
       return;
     }
     const url = anchor.getAttribute("href");
-    if (url === "?view=wire") return;
-    if (!url?.startsWith("?") || anchor.id === "nav-wire") return;
+    if (!url?.startsWith("?")) return;
     const toDetail = anchor.hasAttribute("data-open-story");
     if (toDetail && !fromDetail) retainPosition(anchor);
     event.preventDefault();
@@ -734,5 +656,10 @@ async function loadNews() {
 }
 watchImages(document.getElementById("app"));
 const initialRoute = new URLSearchParams(location.search);
-if (initialRoute.get("view") === "wire" && !initialRoute.has("story")) startWire();
-else loadNews();
+// Old dispatch links may include an article destination. Keep its original IDs.
+if (initialRoute.get("view") === "wire") {
+  initialRoute.delete("view");
+  const query = initialRoute.toString() || "r=24h";
+  history.replaceState(history.state, "", `?${query}`);
+}
+loadNews();
