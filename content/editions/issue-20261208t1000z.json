@@ -1,0 +1,89 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261208t1000z",
+  "windowStart": "2026-12-08T08:59:59Z",
+  "windowEnd": "2026-12-08T10:00:00Z",
+  "publishedAt": "2026-12-08T10:23:39+00:00",
+  "label": "12月8日18时版（补发）",
+  "counts": {
+    "S": 0,
+    "A": 1,
+    "B": 1,
+    "C": 0
+  },
+  "total": 2,
+  "story_ids": [
+    "germany-october-industrial-production-autos-20261208",
+    "ftse100-intraday-record-11025-20261208"
+  ],
+  "stories": [
+    {
+      "id": "germany-october-industrial-production-autos-20261208",
+      "level": "A",
+      "channel": "宏观经济",
+      "region": "欧洲",
+      "source": "德国联邦统计局",
+      "url": "https://www.destatis.de/EN/Press/2026/12/PE26_426_421.html",
+      "title": "德国10月工业产出环比下降2.8%，汽车生产回落拖累总量",
+      "summary": "德国联邦统计局12月8日公布的初值显示，10月实际工业产出低于9月，也比上年同期低2.4%。汽车生产在9月大幅反弹后回落，机械设备制造则逆势增长。",
+      "reported": "2026-12-08",
+      "update": "跨窗口补报：10月实际产出数据已经公布。",
+      "photo": {
+        "url": "/media/7cdfc0afd8beadbb122db6a85f3bcbf9e0f0d2c5e992346510799695aadc515f.webp",
+        "kind": "reference-photo",
+        "label": "资料图 · 德国大众汽车德累斯顿工厂，2019年资料照",
+        "alt": "德国大众汽车德累斯顿工厂，2019年资料照",
+        "credit": "Bybbisch94, Christian Gebhardt",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:20190616.VW-Manufaktur.-010.jpg"
+      },
+      "sections": [
+        {
+          "title": "汽车业从9月反弹转为10月回落",
+          "paragraphs": [
+            "汽车是德国最大的工业分支。9月汽车产出环比增长16.6%，10月又比9月下降12.3%。统计局将汽车列为本月工业产出下滑的主要原因。两个月的变化分别以上一个月为基准，不能直接相加。",
+            "其他行业的方向并不一致。能源生产下降5.3%，金属制品制造下降4.7%，机械设备制造增长2.5%。剔除能源和建筑后，工业产出仍下降3.0%。其中资本品产出下降4.4%，跌幅大于消费品和中间品。"
+          ]
+        },
+        {
+          "title": "把观察期拉长，三个月产出下降0.1%",
+          "paragraphs": [
+            "统计局将9月工业产出环比增速从初报的0.7%上修至1.2%，10月的环比降幅是在这一较高基数上计算的。若比较8月至10月与此前三个月的实际产出，降幅为0.1%。这一读数把9月的反弹和10月的回落都纳入了比较。",
+            "这份统计反映已经生产出来的产品，采用剔除价格影响的指数。月度比较作季节和日历调整，同比比较作日历调整。此前发布的新订单衡量接单情况，两项指标的时间和含义不同；判断10月的回落是否延续，还要看后续实际产出。"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "路透社关于10月工业生产的报道",
+          "url": "https://www.reuters.com/markets/europe/german-industrial-output-falls-more-than-expected-october-2026-12-08/"
+        }
+      ]
+    },
+    {
+      "id": "ftse100-intraday-record-11025-20261208",
+      "level": "B",
+      "channel": "全球资本市场",
+      "region": "欧洲",
+      "source": "The Guardian",
+      "url": "https://www.theguardian.com/business/live/2026/dec/08/ai-demand-china-trade-surplus-record-high-us-europe-oil-ftse-100-pound-latest-news-updates",
+      "title": "英国富时100指数早盘触及11,025点，再创盘中新高",
+      "summary": "伦敦股市12月8日早盘，富时100指数触及约11,025点，刷新盘中纪录。该指数在此前几个交易日首次突破11,000点。",
+      "reported": "2026-12-08 09:14 GMT 更新",
+      "details": [
+        "上涨幅度在个股之间分化。到伦敦时间9时44分，IT设备与服务供应商Computacenter上涨约2.8%；超市股则在英国杂货销售数据公布后走弱。11,025点是当天早盘一度达到的点位，收盘表现要到交易结束后才能确定。"
+      ],
+      "photo": {
+        "url": "/media/4e5443ffc687ab372079d0f42a67cfccc9959e0a760a3c6c7ed2634ae07fcbcf.webp",
+        "kind": "reference-photo",
+        "label": "资料图 · 伦敦证券交易所资料照",
+        "alt": "伦敦证券交易所资料照",
+        "credit": "Paul Trafford",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Corner_of_the_London_Stock_Exchange_(28061584473).jpg"
+      }
+    }
+  ]
+}
