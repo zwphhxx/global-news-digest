@@ -1,0 +1,55 @@
+name: Cover batch acceptance
+on:
+  push:
+    branches: [codex/cover-batch-acceptance]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'Pillow==12.2.0'
+      - name: Verify two independent covers from one image response
+        env:
+          GND_OPENAI_API_KEY: ${{ secrets.GND_OPENAI_API_KEY }}
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          from hashlib import sha256
+          from pathlib import Path
+          import sys
+          sys.path.insert(0, 'backend')
+          import cloud_covers
+          from cloud_publish import request_openai
+          edition=json.loads(Path('content/editions/issue-20261209t0204z.json').read_text())
+          stories=[story for story in edition['stories'] if story['id'].startswith(('china-november','japan-reuters'))]
+          image_calls=[]
+          def api(endpoint, payload, secret, timeout):
+              reply=request_openai(endpoint,payload,secret,timeout)
+              if endpoint=='images/generations':
+                  image_calls.append(payload['size'])
+                  usage=reply.get('usage') or {}
+                  count=usage.get('output_tokens')
+                  print(f"One image response at {payload['size']}; output_tokens={count if type(count) is int else 'unreported'}")
+              return reply
+          covers=cloud_covers.draw_panels(api,os.environ['GND_OPENAI_API_KEY'],stories)
+          assert image_calls == ['1280x1728'] and len(covers)==2
+          digests=set()
+          for story,result in zip(stories,covers):
+              if result is None:
+                  print(f"Visual review rejected panel for {story['id']}")
+                  continue
+              photo,data,suffix=result
+              image,fmt=cloud_covers.as_image(data)
+              assert fmt=='WEBP' and suffix=='webp' and min(image.size)>=720
+              digests.add(sha256(data).hexdigest())
+              print(story['id'], image.size, photo['alt'])
+          assert len(digests)==2, 'Two panels must independently pass visual review and differ'
+          print('Two distinct image files accepted from a single generation.')
+          PY
