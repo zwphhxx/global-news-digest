@@ -1,0 +1,128 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261209t0258z",
+  "windowStart": "2026-12-09T02:04:42Z",
+  "windowEnd": "2026-12-09T02:58:09Z",
+  "publishedAt": "2026-12-09T03:04:52Z",
+  "label": "12月9日11时版（增量补报）",
+  "total": 3,
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 3,
+    "C": 0
+  },
+  "story_ids": [
+    "taipei-shanghai-city-forum-december-16-confirmed-20261209",
+    "south-korea-trade-minister-us-chip-investment-autonomy-20261209",
+    "woolworths-unfulfilled-online-orders-refunds-20261209"
+  ],
+  "stories": [
+    {
+      "id": "taipei-shanghai-city-forum-december-16-confirmed-20261209",
+      "level": "B",
+      "channel": "国际政治与外交",
+      "category": "城市交流",
+      "region": "中国",
+      "title": "台北上海城市论坛定于12月16日举行",
+      "summary": "台北市政府公布论坛日期。上海市将组团出席，两市拟签署时尚产业和交通交流两项合作备忘录。",
+      "source": "台北市政府",
+      "url": "https://www.gov.taipei/News_Content.aspx?n=F0DDAF49B89E9413&s=C71A51010907048E&sms=72544237BBE4C5F6",
+      "reported": "2026-12-09",
+      "event": "2026-12-16（计划）",
+      "topic": {
+        "id": "taipei-shanghai-city-forum",
+        "label": "台北上海城市论坛"
+      },
+      "update": "主办方公开具体日期、三场分论坛议题及两项拟签备忘录。",
+      "evidence": "台北市政府新闻稿与中央社报道交叉核对。",
+      "details": [
+        "台北市今年主办第17届论坛。三场分论坛涉及水治理、职业技能培训和智慧健康照护。备忘录列入拟签安排，正式签署情况以论坛发布为准。"
+      ],
+      "sources": [
+        {
+          "name": "中央社",
+          "url": "https://www.cna.com.tw/news/aloc/202612090033.aspx"
+        }
+      ],
+      "crossWindow": true
+    },
+    {
+      "id": "south-korea-trade-minister-us-chip-investment-autonomy-20261209",
+      "level": "B",
+      "channel": "半导体与先进制造",
+      "category": "跨境投资",
+      "region": "日韩、北美",
+      "title": "韩国贸易部长称赴美芯片追加投资应由企业决定",
+      "summary": "韩国贸易部长回答媒体提问时表示，半导体工厂资本开支规模庞大，企业应按自身战略判断是否扩大在美产能。",
+      "source": "Reuters",
+      "url": "https://www.reuters.com/world/asia-pacific/south-korean-trade-minister-says-us-chip-investment-decisions-should-be-left-2026-12-09/",
+      "reported": "2026-12-09T00:04:16Z",
+      "reportedAt": "2026-12-09T00:04:16Z",
+      "event": "2026-12-09（韩国当地日期）",
+      "topic": {
+        "id": "ai-capex-returns",
+        "label": "AI及半导体资本开支"
+      },
+      "update": "新增韩国贸易部长对企业投资决定的公开回应。",
+      "evidence": "路透社记者在场报道韩国贸易部长公开答问，属于政策立场表述。",
+      "details": [
+        "贸易部长以动态随机存取存储器（DRAM）工厂为例，说明厂商需要自行评估资金需求与产能策略。个别在美项目是否调整，仍由各公司分别公告。"
+      ],
+      "crossWindow": true
+    },
+    {
+      "id": "woolworths-unfulfilled-online-orders-refunds-20261209",
+      "level": "B",
+      "channel": "商业与企业",
+      "category": "零售运营",
+      "region": "大洋洲",
+      "title": "Woolworths开始为未履行的线上订单退款",
+      "summary": "澳大利亚零售商Woolworths已开始处理未履行的线上订单退款。部分线上购物和取货服务仍暂停，实体门店继续营业。",
+      "source": "The Guardian",
+      "url": "https://www.theguardian.com/business/2026/dec/09/woolworths-customers-refunded-for-online-orders-amid-second-cyber-attack-this-month",
+      "reported": "2026-12-09T02:18:19Z",
+      "reportedAt": "2026-12-09T02:18:19Z",
+      "event": "2026-12-09（澳大利亚当地日期）",
+      "topic": {
+        "id": "retail-data-security",
+        "label": "零售数据安全"
+      },
+      "update": "在此前暂停线上购物服务基础上，新增处理未履行订单退款。",
+      "evidence": "媒体援引公司当日说明核实退款进展，公司正式公告核实线上与门店服务状态。",
+      "details": [
+        "退款针对已经下单而尚未履行的线上订单。集团公告显示零售门店仍营业，线上购物、送货和部分取货服务尚待恢复。"
+      ],
+      "sources": [
+        {
+          "name": "Woolworths Group",
+          "url": "https://www.woolworthsgroup.com.au/au/en/our-newsroom/media-releases/latest-news/2026/woolworths-group-cyber-incident.html"
+        },
+        {
+          "name": "Inside Retail",
+          "url": "https://insideretail.com.au/digital/woolworths-refunds-online-orders-as-websites-remain-down-202612"
+        }
+      ],
+      "crossWindow": false
+    }
+  ],
+  "market": [],
+  "calendar": [],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 3
+  },
+  "coverage": {
+    "status": "incomplete",
+    "actualSearchRange": "2026-12-09T00:00:00Z—02:58:09Z",
+    "note": "对本期已核实进展作针对性补报。部分频道和地区未完成连续覆盖，不更新已核验水位。",
+    "channelsSearched": [
+      "国际政治与外交",
+      "半导体与先进制造",
+      "商业与企业"
+    ],
+    "channelsCompleted": 0,
+    "regionsCompleted": 0
+  },
+  "crossWindowCount": 2
+}
