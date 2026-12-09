@@ -1,0 +1,350 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261209t0356z",
+  "windowStart": "2026-12-09T02:58:09Z",
+  "windowEnd": "2026-12-09T03:56:03Z",
+  "publishedAt": "2026-12-09T03:56:03Z",
+  "label": "12月9日12时版（增量补报）",
+  "total": 4,
+  "counts": {
+    "S": 0,
+    "A": 3,
+    "B": 1,
+    "C": 0
+  },
+  "story_ids": [
+    "us-senate-saudi-civil-nuclear-disapproval-vote-20261208",
+    "gold-fields-northern-star-bid-withdrawn-20261208",
+    "indonesia-us-tariff-agreement-target-december-january-20261208",
+    "australia-post-breach-notification-investigation-20261209"
+  ],
+  "coverage": {
+    "status": "incomplete",
+    "actualSearchRange": "2026-12-08至2026-12-09T03:56:03Z；含更早背景。",
+    "channelsCompleted": 0,
+    "regionsCompleted": 0,
+    "channelsSearched": [
+      "国际政治与外交",
+      "战争与国际安全",
+      "宏观经济",
+      "全球资本市场",
+      "商业与企业",
+      "人工智能与软件",
+      "半导体与先进制造",
+      "能源与大宗商品",
+      "科学与前沿技术",
+      "医学与生命科学",
+      "环境与气候",
+      "社会、文化与公共政策"
+    ],
+    "note": "分项与组合检索，连续覆盖和地区专项复核未完成；本期均为补报，不推进历史连续检索水位。"
+  },
+  "crossWindowCount": 4,
+  "stories": [
+    {
+      "id": "us-senate-saudi-civil-nuclear-disapproval-vote-20261208",
+      "level": "A",
+      "channel": "国际政治与外交",
+      "region": "北美、中东",
+      "title": "美国参议院以49票对50票否决推进反对美沙民用核合作的议案",
+      "source": "Reuters",
+      "url": "https://www.reuters.com/world/us/us-senate-blocks-bid-stop-trumps-saudi-nuclear-deal-2026-12-08/",
+      "reported": "2026-12-09T00:36:00Z",
+      "reportedAt": "2026-12-09T00:36:00Z",
+      "event": "2026-12-08（美国东部时间）",
+      "eventAt": "2026-12-08T18:46:00-05:00",
+      "topic": {
+        "id": "us-saudi-civil-nuclear-cooperation",
+        "label": "美沙民用核合作"
+      },
+      "summary": "美国参议院未同意推进反对美沙民用核合作协议的议案；协议仍需完成双方外交照会等实施程序。",
+      "update": "参议院完成程序性表决，反对协议的议案未获推进。",
+      "sections": [
+        {
+          "title": "表决未能阻止协议推进",
+          "paragraphs": [
+            "美国参议院12月8日就S.J.Res.221的推进动议举行表决，49票赞成、50票反对。三名共和党参议员支持推进动议，一名民主党参议员未投票。议案因此未获推进，而非参议院重新批准一份已经生效的核电工程合同。",
+            "据美联社报道，双方于7月签署的合作安排期限为30年，预计12月14日生效，但需交换确认实施条件已经满足的外交照会。相关核电项目并未立即开工。"
+          ]
+        },
+        {
+          "title": "能源合作与防扩散争议",
+          "paragraphs": [
+            "支持者认为，与美国合作可帮助沙特多元化发电结构并为美国核电企业提供市场。反对者则认为协议未要求沙特接受国际原子能机构《附加议定书》，担忧核扩散风险。美方称另外商定的监督保障安排足以满足要求；美联社报道国际原子能机构负责人认可相关检查安排。",
+            "路透社报道，协议要求沙特先开展为期两年的商业可行性研究，在任何铀浓缩技术或设施获批前评估必要性。民主党提案人表示将在明年1月新一届国会继续处理相关议题。"
+          ]
+        }
+      ],
+      "why": "国会监督进程与民用核能出口的防扩散条件直接相关。",
+      "impact": "若协议落实，可能带动跨境核电工程与服务需求；实际合同、许可及核安全条件仍未确定。",
+      "watch": "12月14日拟议生效节点、双方外交照会、下一届国会后续提案。",
+      "evidence": "参议院日程及会议记录摘要、Reuters与AP独立报道；未取得协议完整文本。",
+      "sources": [
+        {
+          "name": "美国参议院新闻办公室",
+          "url": "https://www.dailypress.senate.gov/tuesday-december-8-2026/",
+          "note": "程序性议案和表决安排"
+        },
+        {
+          "name": "Reuters",
+          "url": "https://www.reuters.com/world/us/us-senate-blocks-bid-stop-trumps-saudi-nuclear-deal-2026-12-08/",
+          "note": "结果、条件及争议"
+        },
+        {
+          "name": "AP",
+          "url": "https://apnews.com/article/saudi-nuclear-deal-senate-vote-trump-917b545384a26f5c5f8a606d5962f81a",
+          "note": "生效安排、各方说法"
+        }
+      ],
+      "glossary": [
+        {
+          "term": "123协议",
+          "definition": "美国《1954年原子能法》第123条要求，美国与其他国家开展核合作前须建立相应合作协议。",
+          "url": "https://en.wikipedia.org/wiki/Section_123_Agreement"
+        }
+      ],
+      "category": "国际政治与外交",
+      "details": [
+        "美国参议院12月8日就S.J.Res.221的推进动议举行表决，49票赞成、50票反对。三名共和党参议员支持推进动议，一名民主党参议员未投票。议案因此未获推进，而非参议院重新批准一份已经生效的核电工程合同。",
+        "据美联社报道，双方于7月签署的合作安排期限为30年，预计12月14日生效，但需交换确认实施条件已经满足的外交照会。相关核电项目并未立即开工。",
+        "支持者认为，与美国合作可帮助沙特多元化发电结构并为美国核电企业提供市场。反对者则认为协议未要求沙特接受国际原子能机构《附加议定书》，担忧核扩散风险。美方称另外商定的监督保障安排足以满足要求；美联社报道国际原子能机构负责人认可相关检查安排。",
+        "路透社报道，协议要求沙特先开展为期两年的商业可行性研究，在任何铀浓缩技术或设施获批前评估必要性。民主党提案人表示将在明年1月新一届国会继续处理相关议题。"
+      ],
+      "crossWindow": true
+    },
+    {
+      "id": "gold-fields-northern-star-bid-withdrawn-20261208",
+      "level": "A",
+      "channel": "商业与企业",
+      "region": "大洋洲、非洲",
+      "title": "Gold Fields撤回393亿澳元收购Northern Star的修订提议",
+      "source": "Gold Fields交易所公告",
+      "url": "https://www.listcorp.com/jse/gfi/gold-fields-limited/news/gold-fields-withdraws-its-improved-non-binding-indicative-and-conditional-proposal-to-acquire-northern-star-improved-proposal-and-withdrawal-of-cautionary-3449379.html",
+      "reported": "2026-12-08",
+      "event": "2026-12-08",
+      "topic": {
+        "id": "gold-fields-northern-star",
+        "label": "Gold Fields收购Northern Star"
+      },
+      "summary": "Northern Star董事会拒绝继续磋商及开放尽调后，Gold Fields撤回非约束性收购提议，交易未进入正式实施阶段。",
+      "update": "此前报道的修订报价已被目标公司董事会拒绝，收购方随后正式撤回提议。",
+      "sections": [
+        {
+          "title": "修订报价仍未获得董事会认可",
+          "paragraphs": [
+            "Northern Star于12月8日公告，董事会一致决定不继续与南非矿业公司Gold Fields接洽，也不向后者提供重大非公开资料。Gold Fields随后在交易所披露撤回提议及相关提示性公告，理由是缺少目标公司配合，无法进一步推进。",
+            "修订方案为每股9.75澳元现金及0.3125股Gold Fields股份。较9月方案增加每股2.50澳元现金，换股比例不变。Northern Star以12月7日相关股价和汇率计算的隐含报价为每股27.62澳元，其中约64%为股票对价。路透社据此估算方案总额约393亿澳元；该金额随换股估值变化，并非固定现金价款。"
+          ]
+        },
+        {
+          "title": "目标公司聚焦独立经营",
+          "paragraphs": [
+            "Northern Star称，现阶段优先任务是完成西澳KCGM选矿厂扩建后的产能爬坡。公司公告显示，该项目11月生产2.62万金衡盎司黄金，集团2027财年黄金销售量指引仍为150万至165万盎司。",
+            "此前的提议还以双方股东批准、澳大利亚等地监管许可及双方满意的尽调结果为条件。撤回意味着这一轮潜在合并终止，不能视作已产生并购协同或改变黄金供给。"
+          ]
+        }
+      ],
+      "why": "大型黄金矿业整合计划未能跨越目标公司估值及尽调门槛。",
+      "impact": "两家企业继续独立经营；目标公司股东价值将更多取决于经营改善和资本配置。",
+      "watch": "Northern Star下一次产量与财务披露，以及是否出现新的正式交易提议。",
+      "evidence": "收购方交易所披露转载全文、目标公司12月8日ASX公告原始PDF、Reuters与WSJ交叉核对。",
+      "sources": [
+        {
+          "name": "Northern Star",
+          "url": "https://www.nsrltd.com/media/zr4d0so2/northern-star-rejects-gold-fields-revised-proposal-08-12-2026.pdf",
+          "note": "董事会决定、对价、生产指引"
+        },
+        {
+          "name": "Gold Fields交易所披露",
+          "url": "https://www.listcorp.com/jse/gfi/gold-fields-limited/news/gold-fields-withdraws-its-improved-non-binding-indicative-and-conditional-proposal-to-acquire-northern-star-improved-proposal-and-withdrawal-of-cautionary-3449379.html",
+          "note": "撤回提议"
+        },
+        {
+          "name": "Reuters",
+          "url": "https://www.reuters.com/world/asia-pacific/australias-northern-star-rejects-revised-259-billion-gold-fields-takeover-bid-2026-12-07/",
+          "note": "交易估值及撤回"
+        },
+        {
+          "name": "WSJ",
+          "url": "https://www.wsj.com/business/deals/northern-star-rejects-latest-25-billion-bid-by-gold-fields-declines-to-talk-a9473396",
+          "note": "独立报道"
+        }
+      ],
+      "glossary": [
+        {
+          "term": "收购",
+          "definition": "一家公司购买另一家公司、取得其所有权或控制权的交易。",
+          "url": "https://en.wikipedia.org/wiki/Takeover"
+        }
+      ],
+      "category": "商业与企业",
+      "details": [
+        "Northern Star于12月8日公告，董事会一致决定不继续与南非矿业公司Gold Fields接洽，也不向后者提供重大非公开资料。Gold Fields随后在交易所披露撤回提议及相关提示性公告，理由是缺少目标公司配合，无法进一步推进。",
+        "修订方案为每股9.75澳元现金及0.3125股Gold Fields股份。较9月方案增加每股2.50澳元现金，换股比例不变。Northern Star以12月7日相关股价和汇率计算的隐含报价为每股27.62澳元，其中约64%为股票对价。路透社据此估算方案总额约393亿澳元；该金额随换股估值变化，并非固定现金价款。",
+        "Northern Star称，现阶段优先任务是完成西澳KCGM选矿厂扩建后的产能爬坡。公司公告显示，该项目11月生产2.62万金衡盎司黄金，集团2027财年黄金销售量指引仍为150万至165万盎司。",
+        "此前的提议还以双方股东批准、澳大利亚等地监管许可及双方满意的尽调结果为条件。撤回意味着这一轮潜在合并终止，不能视作已产生并购协同或改变黄金供给。"
+      ],
+      "crossWindow": true
+    },
+    {
+      "id": "indonesia-us-tariff-agreement-target-december-january-20261208",
+      "level": "A",
+      "channel": "商业与企业",
+      "region": "东南亚、北美",
+      "title": "印尼拟于12月或明年1月完成对美关税协定谈判",
+      "source": "ANTARA",
+      "url": "https://en.antaranews.com/news/448599/indonesia-eyes-us-reciprocal-tariff-deal-by-december-or-january",
+      "reported": "2026-12-09T07:02:00+07:00",
+      "reportedAt": "2026-12-09T07:02:00+07:00",
+      "event": "2026-12-08",
+      "topic": {
+        "id": "indonesia-us-reciprocal-trade",
+        "label": "印尼与美国贸易谈判"
+      },
+      "summary": "印尼经济统筹部长表示，力争今明两个月完成谈判，拟对1819种产品争取零关税待遇；协定尚未最终落实。",
+      "update": "印尼部长在内阁会议后公布拟完成谈判的时间窗口及拟议免税产品范围。",
+      "sections": [
+        {
+          "title": "拟议免税清单与谈判进度",
+          "paragraphs": [
+            "印尼经济统筹部长艾尔朗加12月8日在雅加达总统府内阁会议后表示，印尼希望在2026年12月或2027年1月结束与美方的对等关税协定谈判，并为批准程序做好准备。印尼安塔拉通讯社及当地财经媒体均报道了这次发言。",
+            "部长表示，拟议待遇涉及1819种产品，包括棕榈油、咖啡和可可。纺织、鞋履、太阳能板和电子产品等部分工业品仍涉及关税。不同产品应以最终正式清单和执行文件为准。"
+          ]
+        },
+        {
+          "title": "美国贸易调查仍处于后续程序",
+          "paragraphs": [
+            "美国贸易代表办公室11月25日公布针对14个经济体制造业结构性产能问题的调查决定及拟议措施。对印尼的方案包括考虑征收最高18%的关税，并结合既有301及232条款关税、谈判和相关产品豁免作调整。",
+            "美国公告规定书面意见提交期限为2027年1月5日，拟于1月25日召开听证会。印尼部长所称完成双边谈判的目标时间与美方贸易调查程序是不同事项，不能将谈判预期当作已执行的关税表。"
+          ]
+        }
+      ],
+      "why": "新的谈判时间预期有助于出口企业评估订单安排，但最终税率仍不确定。",
+      "impact": "若相关产品获豁免，可能改善印尼农产品进入美国市场的竞争条件；制造业产品则须核对各自税则。",
+      "watch": "双边协定正式文本、产品清单、批准程序及USTR听证。",
+      "evidence": "印尼部长公开发言由ANTARA和Bisnis分别报道；美国贸易代表办公室原始公告核对，美方未确认新协定完成。",
+      "sources": [
+        {
+          "name": "ANTARA",
+          "url": "https://en.antaranews.com/news/448599/indonesia-eyes-us-reciprocal-tariff-deal-by-december-or-january",
+          "note": "部长最新表态"
+        },
+        {
+          "name": "Bisnis Indonesia",
+          "url": "https://ekonomi.bisnis.com/read/20261208/9/2027908/airlangga-targetkan-agreement-tarif-resiprokal-dengan-as-rampung-desember-2026-atau-januari-2027",
+          "note": "当地媒体报道"
+        },
+        {
+          "name": "USTR",
+          "url": "https://ustr.gov/about/policy-offices/press-office/press-releases/2026/november/ustr-makes-determinations-and-proposes-actions-14-section-301-investigations-relating-structural",
+          "note": "美国拟议措施及听证程序"
+        }
+      ],
+      "glossary": [],
+      "category": "商业与企业",
+      "details": [
+        "印尼经济统筹部长艾尔朗加12月8日在雅加达总统府内阁会议后表示，印尼希望在2026年12月或2027年1月结束与美方的对等关税协定谈判，并为批准程序做好准备。印尼安塔拉通讯社及当地财经媒体均报道了这次发言。",
+        "部长表示，拟议待遇涉及1819种产品，包括棕榈油、咖啡和可可。纺织、鞋履、太阳能板和电子产品等部分工业品仍涉及关税。不同产品应以最终正式清单和执行文件为准。",
+        "美国贸易代表办公室11月25日公布针对14个经济体制造业结构性产能问题的调查决定及拟议措施。对印尼的方案包括考虑征收最高18%的关税，并结合既有301及232条款关税、谈判和相关产品豁免作调整。",
+        "美国公告规定书面意见提交期限为2027年1月5日，拟于1月25日召开听证会。印尼部长所称完成双边谈判的目标时间与美方贸易调查程序是不同事项，不能将谈判预期当作已执行的关税表。"
+      ],
+      "crossWindow": true
+    },
+    {
+      "id": "australia-post-breach-notification-investigation-20261209",
+      "level": "B",
+      "channel": "人工智能与软件",
+      "region": "大洋洲",
+      "title": "澳大利亚政府调查邮政数据泄露事件的报告时效",
+      "source": "ABC News",
+      "url": "https://www.abc.net.au/news/2026-12-09/government-investigating-australia-post-reporting-cyber-attack/107478526",
+      "reported": "2026-12-09",
+      "event": "2026-12-09",
+      "topic": {
+        "id": "australia-post-data-security",
+        "label": "澳大利亚邮政数据安全"
+      },
+      "summary": "澳大利亚政府确认调查邮政公司是否及时履行数据泄露报告义务；公司表示已按规定通知相关机构。",
+      "update": "从披露数据泄露范围推进至政府调查通知时效和企业公开回应。",
+      "sections": [
+        {
+          "title": "通知时效受到审查",
+          "paragraphs": [
+            "澳大利亚司法部长12月9日接受采访时表示，她通过媒体得知事件。ABC报道称，联邦政府正调查澳大利亚邮政是否违反报告指引。公司于12月4日发现异常，12月8日开始通知受影响人群。",
+            "公司首席执行官表示已遵守通知程序，核心系统及配送服务仍正常运行。公司官方说明称客户数据涉及姓名、地址和电子邮箱，不包括银行账户或银行卡资料。调查尚无结论，不能认定公司已违反法律。"
+          ]
+        }
+      ],
+      "why": "大规模数据泄露后的通知义务和治理责任受到监管关注。",
+      "impact": "调查可能促使政府进一步明确国有企业的数据事件通知流程。",
+      "watch": "政府调查结果、隐私监管机构公告与公司后续通知。",
+      "evidence": "司法部长官方采访、公司官方说明和ABC报道；尚无监管认定。",
+      "sources": [
+        {
+          "name": "澳大利亚司法部长",
+          "url": "https://ministers.ag.gov.au/media-centre/transcripts/television-interview-today-show-09-12-2026",
+          "note": "采访原文"
+        },
+        {
+          "name": "澳大利亚邮政",
+          "url": "https://auspost.com.au/disruptions-and-updates/domestic-service-updates/cyber-security-incident",
+          "note": "事件及数据类型"
+        },
+        {
+          "name": "ABC News",
+          "url": "https://www.abc.net.au/news/2026-12-09/government-investigating-australia-post-reporting-cyber-attack/107478526",
+          "note": "调查及公司回应"
+        }
+      ],
+      "glossary": [],
+      "category": "人工智能与软件",
+      "details": [
+        "澳大利亚司法部长12月9日接受采访时表示，她通过媒体得知事件。ABC报道称，联邦政府正调查澳大利亚邮政是否违反报告指引。公司于12月4日发现异常，12月8日开始通知受影响人群。",
+        "公司首席执行官表示已遵守通知程序，核心系统及配送服务仍正常运行。公司官方说明称客户数据涉及姓名、地址和电子邮箱，不包括银行账户或银行卡资料。调查尚无结论，不能认定公司已违反法律。"
+      ],
+      "crossWindow": true
+    }
+  ],
+  "market": [],
+  "calendar": [
+    {
+      "time": "2026-12-09T22:45:00+08:00",
+      "title": "加拿大央行利率决议",
+      "url": "https://www.bankofcanada.ca/2026/12/bank-of-canada-interest-rate-announcement-2026-12-9/"
+    },
+    {
+      "time": "2026-12-10T03:00:00+08:00",
+      "title": "美联储利率决议",
+      "url": "https://www.federalreserve.gov/newsevents/2026-december.htm"
+    },
+    {
+      "time": "2026-12-10T03:30:00+08:00",
+      "title": "美联储新闻发布会",
+      "url": "https://www.federalreserve.gov/newsevents/2026-december.htm"
+    },
+    {
+      "time": "2026-12-10T21:30:00+08:00",
+      "title": "美国11月CPI",
+      "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm"
+    },
+    {
+      "time": "2026-12-15T21:30:00+08:00",
+      "title": "美国11月PPI",
+      "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm"
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 4
+  },
+  "photoStatus": {
+    "total": 4,
+    "ready": 0,
+    "pending": [
+      "us-senate-saudi-civil-nuclear-disapproval-vote-20261208",
+      "gold-fields-northern-star-bid-withdrawn-20261208",
+      "indonesia-us-tariff-agreement-target-december-january-20261208",
+      "australia-post-breach-notification-investigation-20261209"
+    ]
+  }
+}
