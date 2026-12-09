@@ -56,7 +56,7 @@
 云执行器的 GitHub CLI 调用示例，`GH_TOKEN` 由执行器的密钥配置提供：
 
 ```sh
-jq -c '{edition_json:tojson, publish:true}' edition.json |
+jq -c '{edition_json:tojson, publish:"true"}' edition.json |
   gh workflow run cloud-publish.yml --repo zwphhxx/global-news-digest --ref main --json
 ```
 
