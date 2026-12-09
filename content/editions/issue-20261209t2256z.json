@@ -1,0 +1,214 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261209t2256z",
+  "windowStart": "2026-12-09T21:55:11Z",
+  "windowEnd": "2026-12-09T22:56:22Z",
+  "publishedAt": "2026-12-09T22:56:22Z",
+  "label": "12月10日7时版",
+  "total": 2,
+  "counts": {
+    "S": 0,
+    "A": 2,
+    "B": 0,
+    "C": 0
+  },
+  "story_ids": [
+    "nvidia-delayed-10q-filed-20261209",
+    "drc-ebola-who-security-council-truce-20261209"
+  ],
+  "coverage": "政治外交、战争安全、宏观、市场、商业贸易、AI软件、半导体、能源、科学、医学、环境及公共政策组合和专项检索；未完成各频道及11地区独立连续覆盖，历史缺口未消除。两条均为跨窗口补报；媒体首次发布时分未确认。",
+  "crossWindowCount": 2,
+  "stories": [
+    {
+      "id": "nvidia-delayed-10q-filed-20261209",
+      "level": "A",
+      "channel": "半导体与先进制造",
+      "category": "半导体与先进制造",
+      "region": "北美、中国、全球",
+      "title": "英伟达补交季度报告，披露出口合规潜在罚款及内控整改安排",
+      "summary": "英伟达在延长期内提交10-Q，表示台湾部分受管制产品交付正接受合规复查，潜在处罚可能重大，暂不能估计金额。",
+      "source": "美国SEC（英伟达10-Q）",
+      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm",
+      "reported": "2026-12-09",
+      "reportedAt": "2026-12-09T21:41:29Z",
+      "event": "2026-12-09",
+      "eventAt": "2026-12-09T21:41:29Z",
+      "topic": {
+        "id": "ai-chip-export-controls",
+        "label": "AI芯片出口管制与公司治理"
+      },
+      "update": "相对12月4日延迟通知，新增正式季度报告、潜在处罚风险及同期8-K薪酬安排。",
+      "evidence": "SEC申报索引、10-Q及8-K正文已回读；Reuters与AP独立报道。公司风险判断不代表监管机构已认定违法。",
+      "crossWindow": true,
+      "sections": [
+        {
+          "title": "正式补交季报，内控重大缺陷尚未消除",
+          "paragraphs": [
+            "SEC申报索引显示，截至10月25日季度的10-Q于12月9日21:41:29 UTC获接收。公司此前11月17日发布季度业绩，12月4日提交延迟通知，说明董事会调查发现财务报告内部控制存在重大缺陷。此次补交解决了当期报告提交事项，但并非整改完成。",
+            "管理层在本次季报中说明，为编制季度简明合并财务报表实施了额外程序，并认为报表在所有重大方面符合美国公认会计原则。该结论与内部控制有效性属于两个不同问题；公司此前撤回了相关年度内部控制及前两季披露控制的有效性结论。"
+          ]
+        },
+        {
+          "title": "出口合规风险与治理整改",
+          "paragraphs": [
+            "公司正在重新评估台湾地区涉及某客户的部分受管制产品交付；若发现违规，将向监管机构报告。公司认为由此产生的罚款及处罚存在合理可能性且可能重大，但因调查尚处早期，无法估计可能损失金额或区间。",
+            "季报列出拟强化高管合规培训及配置首席合规官等措施，整改时点及有效性仍不确定。同期提交的8-K还披露，黄仁勋年度基本薪酬降至1美元（文件所列福利扣款另计），至2028财年末不参与现金激励计划，且不获预计2027年3月年度薪酬评定中的新增股权奖励。"
+          ]
+        }
+      ],
+      "why": "报告提交消除一项短期披露不确定性，但监管调查、潜在损失及内控有效性仍须分别评估。",
+      "impact": "如出口违规得到认定，处罚、客户审查和供货限制可能影响业务；目前并无已确定罚款金额。",
+      "watch": "后续SEC申报、内控整改进展及有关监管机关正式决定。",
+      "sources": [
+        {
+          "name": "SEC申报索引",
+          "url": "https://data.sec.gov/submissions/CIK0001045810.json"
+        },
+        {
+          "name": "SEC 12月4日延迟通知",
+          "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/q3fy27nt10-q.htm"
+        },
+        {
+          "name": "SEC 8-K",
+          "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000100/nvda-20261207.htm"
+        },
+        {
+          "name": "Reuters",
+          "url": "https://www.reuters.com/world/china/nvidia-files-delayed-quarterly-report-governance-china-chip-scrutiny-mounts-2026-12-09/"
+        },
+        {
+          "name": "AP",
+          "url": "https://apnews.com/article/4d11f1f603f376e65ce56a45adeed408"
+        }
+      ],
+      "glossary": [
+        {
+          "term": "内部控制",
+          "definition": "组织为合理保证经营效率、财务报告可靠性及守法合规而建立的流程与监督机制。",
+          "url": "https://en.wikipedia.org/wiki/Internal_control"
+        }
+      ],
+      "photo": {
+        "kind": "reference-photo",
+        "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Nvidia_sign.jpg/960px-Nvidia_sign.jpg",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Nvidia_sign.jpg",
+        "credit": "Will Buckner",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "label": "美国圣克拉拉英伟达办公园区标识，2020年10月31日资料照",
+        "alt": "美国圣克拉拉英伟达办公园区标识，2020年10月31日资料照",
+        "url": "/media/cf09e97f014908704f6c4bd4a11c60d82f354d521d1cae91ae0890c0d544444e.webp",
+        "width": 960,
+        "height": 781
+      },
+      "details": [
+        "SEC申报索引显示，截至10月25日季度的10-Q于12月9日21:41:29 UTC获接收。公司此前11月17日发布季度业绩，12月4日提交延迟通知，说明董事会调查发现财务报告内部控制存在重大缺陷。此次补交解决了当期报告提交事项，但并非整改完成。",
+        "管理层在本次季报中说明，为编制季度简明合并财务报表实施了额外程序，并认为报表在所有重大方面符合美国公认会计原则。该结论与内部控制有效性属于两个不同问题；公司此前撤回了相关年度内部控制及前两季披露控制的有效性结论。",
+        "公司正在重新评估台湾地区涉及某客户的部分受管制产品交付；若发现违规，将向监管机构报告。公司认为由此产生的罚款及处罚存在合理可能性且可能重大，但因调查尚处早期，无法估计可能损失金额或区间。",
+        "季报列出拟强化高管合规培训及配置首席合规官等措施，整改时点及有效性仍不确定。同期提交的8-K还披露，黄仁勋年度基本薪酬降至1美元（文件所列福利扣款另计），至2028财年末不参与现金激励计划，且不获预计2027年3月年度薪酬评定中的新增股权奖励。"
+      ]
+    },
+    {
+      "id": "drc-ebola-who-security-council-truce-20261209",
+      "level": "A",
+      "channel": "医学与生命科学",
+      "category": "医学与生命科学",
+      "region": "非洲、全球",
+      "title": "世卫组织呼吁刚果（金）疫情地区至少停火六个月，以保障埃博拉防控",
+      "summary": "谭德塞向安理会通报超过12700例确诊、超过6300例死亡，并请求保障持续人道准入。",
+      "source": "世界卫生组织",
+      "url": "https://www.who.int/news-room/speeches/item/who-director-general-s-remarks-at-united-nations-security-council-briefing-on-ebola-in-the-democratic-republic-of-the-congo---9-december-2026",
+      "reported": "2026-12-09",
+      "event": "2026-12-09",
+      "topic": {
+        "id": "drc-ebola-outbreak",
+        "label": "刚果（金）埃博拉疫情"
+      },
+      "update": "相对12月8日防控中断报道，新增安理会正式通报、六个月停火请求及最新疫情累计口径。",
+      "evidence": "WHO讲话全文、联合国午间简报及AP独立现场报道。病例及死亡统计源自WHO通报，非独立重复统计。",
+      "crossWindow": true,
+      "sections": [
+        {
+          "title": "安全条件制约疫情防控",
+          "paragraphs": [
+            "世界卫生组织总干事谭德塞12月9日在联合国安理会会议上通报，刚果（金）累计报告超过12700例确诊病例、超过6300例死亡，约3600人康复。疫情波及东北部八个省，世卫组织称四个没有持续暴力的省份已阻断传播，另外四个仍有传播。",
+            "WHO自5月疫情暴发以来核实119起针对医疗服务的袭击。约六成死亡发生在治疗中心之外，提示病例发现、转诊及社区信任仍存在严重不足。法国、肯尼亚、尼日利亚及乌干达报告过输入病例，WHO称这些国家已阻止或迅速控制后续传播。"
+          ]
+        },
+        {
+          "title": "六个月停火请求尚待安理会决定",
+          "paragraphs": [
+            "谭德塞提出至少六个月的停火窗口，以确保医疗及人道工作者持续进入疫区。联合国刚果（金）稳定特派团负责人詹姆斯·斯旺也表示，多个外交进程尚未终止东部敌对行动。",
+            "此次疫情由本迪布焦病毒引起，疫苗及治疗研究仍在推进，不能将试验进展视为已有获批产品。安理会是否接受停火请求、冲突各方能否落实、医疗运输及接触者追踪能否恢复，是后续实际控制疫情的关键。"
+          ]
+        }
+      ],
+      "why": "该次通报将公共卫生问题与安理会停火及人道准入议题直接联系。",
+      "impact": "若能保障持续准入，检测、治疗和接触者追踪可能恢复；若暴力持续，区域传播风险仍存。",
+      "watch": "安理会后续决议、MONUSCO授权及WHO疫情更新。",
+      "sources": [
+        {
+          "name": "联合国12月9日午间简报",
+          "url": "https://www.un.org/sg/fr/node/401528"
+        },
+        {
+          "name": "AP",
+          "url": "https://apnews.com/article/acdcbabd36a5d450cea2a2efb2dbe17d"
+        },
+        {
+          "name": "WHO 12月4日疫情通报",
+          "url": "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON632"
+        }
+      ],
+      "glossary": [
+        {
+          "term": "本迪布焦病毒",
+          "definition": "一种与扎伊尔埃博拉病毒关系密切的丝状病毒，能够引起人类埃博拉病毒病，名称源自乌干达最初发现该病毒的地区。",
+          "url": "https://en.wikipedia.org/wiki/Bundibugyo_virus"
+        }
+      ],
+      "photo": {
+        "kind": "reference-photo",
+        "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Ebola_virus_virion.jpg/960px-Ebola_virus_virion.jpg",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Ebola_virus_virion.jpg",
+        "credit": "CDC / Cynthia Goldsmith",
+        "license": "Public domain",
+        "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "label": "埃博拉病毒颗粒的着色透射电镜资料图，非本轮疫情样本",
+        "alt": "埃博拉病毒颗粒的着色透射电镜资料图，非本轮疫情样本",
+        "url": "/media/8817aa0c11efd0869132c4baa8e380f2ab8b2e809ed7333a9368f35287088330.webp",
+        "width": 960,
+        "height": 442
+      },
+      "details": [
+        "世界卫生组织总干事谭德塞12月9日在联合国安理会会议上通报，刚果（金）累计报告超过12700例确诊病例、超过6300例死亡，约3600人康复。疫情波及东北部八个省，世卫组织称四个没有持续暴力的省份已阻断传播，另外四个仍有传播。",
+        "WHO自5月疫情暴发以来核实119起针对医疗服务的袭击。约六成死亡发生在治疗中心之外，提示病例发现、转诊及社区信任仍存在严重不足。法国、肯尼亚、尼日利亚及乌干达报告过输入病例，WHO称这些国家已阻止或迅速控制后续传播。",
+        "谭德塞提出至少六个月的停火窗口，以确保医疗及人道工作者持续进入疫区。联合国刚果（金）稳定特派团负责人詹姆斯·斯旺也表示，多个外交进程尚未终止东部敌对行动。",
+        "此次疫情由本迪布焦病毒引起，疫苗及治疗研究仍在推进，不能将试验进展视为已有获批产品。安理会是否接受停火请求、冲突各方能否落实、医疗运输及接触者追踪能否恢复，是后续实际控制疫情的关键。"
+      ]
+    }
+  ],
+  "market": "本轮不重复上一期美国收盘报价；未取得新的统一时点交叉核验行情。",
+  "calendar": [
+    {
+      "date": "2026-12-10 21:30",
+      "event": "美国11月CPI与实际收入",
+      "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm"
+    },
+    {
+      "date": "2026-12-10 23:00",
+      "event": "美联储公开理事会会议",
+      "url": "https://www.federalreserve.gov/newsevents/2026-december.htm"
+    },
+    {
+      "date": "2026-12-15 21:30",
+      "event": "美国11月PPI",
+      "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm"
+    },
+    {
+      "date": "2026-12-16 22:15",
+      "event": "美国工业生产与产能利用率",
+      "url": "https://www.federalreserve.gov/newsevents/2026-december.htm"
+    }
+  ]
+}
