@@ -1,0 +1,96 @@
+name: Cloud news publisher
+on:
+  schedule:
+    - cron: '25 * * * *'
+  workflow_dispatch:
+    inputs:
+      edition_json:
+        description: 'Reviewed NEWS_V2 JSON with END_NEWS_V2. Leave blank for cover recovery.'
+        type: string
+      issue_id:
+        description: 'Limit cover recovery to this issue. Blank uses the backlog.'
+        type: string
+      max_images:
+        description: 'Maximum cover candidates, 1–12. Blank uses the repository default.'
+        type: string
+      publish:
+        description: 'Allow API calls and publishing. Unchecked validates and plans only.'
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: cloud-news-publisher
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || vars.GND_CLOUD_ENABLED == 'true')
+    runs-on: ubuntu-latest
+    timeout-minutes: 23
+    permissions:
+      contents: write
+      actions: write
+    env:
+      GND_IMAGE_MODEL: ${{ vars.GND_IMAGE_MODEL }}
+      GND_VISION_MODEL: ${{ vars.GND_VISION_MODEL }}
+      GND_MAX_IMAGES: ${{ vars.GND_MAX_IMAGES }}
+      GND_PREVIEW: ${{ github.event_name == 'workflow_dispatch' && inputs.publish == false }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Record checkout base
+        id: base
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install image decoder
+        if: env.GND_PREVIEW != 'true'
+        run: python -m pip install 'Pillow==12.2.0'
+      - name: Validate frozen issue and prepare covers
+        env:
+          GND_OPENAI_API_KEY: ${{ env.GND_PREVIEW != 'true' && secrets.GND_OPENAI_API_KEY || '' }}
+        run: |
+          args=()
+          if [[ "$GND_PREVIEW" == true ]]; then args+=(--preview); fi
+          python backend/cloud_publish.py "$GITHUB_EVENT_PATH" "$RUNNER_TEMP/news-manifest.json" "${args[@]}"
+      - name: Run the production build
+        run: python backend/prepare_reader.py
+      - name: Commit validated news and media
+        if: env.GND_PREVIEW != 'true'
+        run: |
+          git add -- content/editions content/media
+          if [[ -d content/additions/photo ]]; then git add -- content/additions/photo; fi
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -m 'Publish validated cloud news and covers'
+          git push origin HEAD:main
+      - name: Request and verify public deployment
+        if: env.GND_PREVIEW != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          pending=$(python backend/cloud_publish.py "$GITHUB_EVENT_PATH" "$RUNNER_TEMP/news-manifest.json" --check-pending)
+          if [[ "$pending" == true ]]; then
+            gh workflow run check.yml --repo "$GITHUB_REPOSITORY" --ref main
+          fi
+          python backend/cloud_publish.py "$GITHUB_EVENT_PATH" "$RUNNER_TEMP/news-manifest.json" --verify
+      - name: Save recovery payload for an interrupted push
+        if: failure() && env.GND_PREVIEW != 'true' && steps.base.outputs.sha != ''
+        env:
+          BASE_SHA: ${{ steps.base.outputs.sha }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/news-recovery"
+          git add -N -- content/editions content/media
+          if [[ -d content/additions/photo ]]; then git add -N -- content/additions/photo; fi
+          git diff --binary "$BASE_SHA" -- content/editions content/additions/photo content/media > "$RUNNER_TEMP/news-recovery/news.patch"
+          if [[ -f "$RUNNER_TEMP/news-manifest.json" ]]; then
+            cp "$RUNNER_TEMP/news-manifest.json" "$RUNNER_TEMP/news-recovery/"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: failure() && env.GND_PREVIEW != 'true'
+        with:
+          name: cloud-news-recovery
+          path: ${{ runner.temp }}/news-recovery
+          retention-days: 7
