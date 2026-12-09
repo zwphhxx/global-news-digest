@@ -348,21 +348,25 @@ def panel_crops(image, count):
 def panel_subjects(api, secret, stories):
     """Give the image model only physical objects, with no statistics to render."""
     schema = caption_schema({"panels": {"type": "array", "items": caption_schema({
-        "position": {"type": "integer"}, "objects": {"type": "string"},
+        "position": {"type": "integer"}, "objects": {"type": "array", "items": {"type": "string"}},
     })}})
     result = response_json(api, secret,
                            "For every story, list two specific inanimate physical objects to illustrate. Return "
-                           "only short Chinese noun phrases, with no events, names, logos, text, arrows, "
+                           "the objects as separate short Chinese noun phrases, with no events, names, logos, text, arrows, "
                            "acronyms, dates or numbers. Shopping basket and steel rolls are examples of objects.",
                            [message([{"position": i, "news": context(s)} for i, s in enumerate(stories, 1)])],
                            schema)
-    plans = {row["position"]: row["objects"].strip() for row in result["panels"]}
+    plans = {row["position"]: row["objects"] for row in result["panels"]}
     if sorted(plans) != list(range(1, len(stories) + 1)) or len(plans) != len(result["panels"]):
         raise ValueError("Illustration panel plan does not match story count")
-    for objects in plans.values():
-        if not re.fullmatch(r"[\u3400-\u9fff、，和与 ]{4,60}", objects) or not safe_illustration_caption(objects):
-            raise ValueError("Illustration plan contains unsafe or ungrounded scene details")
-    return [{"panel": i, "objects": plans[i]} for i in sorted(plans)]
+    panels = []
+    for position, objects in sorted(plans.items()):
+        shapes = [re.sub(r"[^\u3400-\u9fff ]", "", item).strip() for item in objects]
+        checked = [item for item in shapes if 2 <= len(item) <= 22 and safe_illustration_caption(item)]
+        if not checked:
+            raise ValueError("Illustration panel has no permissible object")
+        panels.append({"panel": position, "objects": checked[:2]})
+    return panels
 
 
 def draw_panels(api, secret, stories):
