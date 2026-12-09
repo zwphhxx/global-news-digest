@@ -1,0 +1,382 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261209t1355z",
+  "windowStart": "2026-12-09T12:56:28Z",
+  "windowEnd": "2026-12-09T13:55:44Z",
+  "publishedAt": "2026-12-09T13:55:44Z",
+  "label": "12月9日22时版",
+  "total": 4,
+  "counts": {
+    "S": 0,
+    "A": 3,
+    "B": 1,
+    "C": 0
+  },
+  "story_ids": [
+    "us-senate-stopgap-text-20261208",
+    "eu-meta-behavioural-ads-judgment-20261209",
+    "uk-national-cyber-action-plan-20261209",
+    "mexico-november-inflation-20261209"
+  ],
+  "coverage": {
+    "status": "incomplete",
+    "actualSearchRange": "12月8日至12月9日13:55 UTC，重点12:56:28—13:55:44 UTC",
+    "channelsCompleted": 0,
+    "regionsCompleted": 0,
+    "channelsSearched": [
+      "国际政治与外交",
+      "战争与国际安全",
+      "宏观经济",
+      "全球资本市场",
+      "商业与企业",
+      "人工智能与软件",
+      "半导体与先进制造",
+      "能源与大宗商品",
+      "科学与前沿技术",
+      "医学与生命科学",
+      "环境与气候",
+      "社会、文化与公共政策"
+    ],
+    "note": "已对照70期453条归档；分项检索覆盖12频道，结果不完整；11地区连续覆盖未完成，不推进连续水位。全部为跨窗口补报。"
+  },
+  "crossWindowCount": 4,
+  "stories": [
+    {
+      "id": "us-senate-stopgap-text-20261208",
+      "level": "A",
+      "channel": "宏观经济",
+      "region": "北美",
+      "title": "美国参议院公布临时拨款文本，两院方案仍有差异",
+      "summary": "参议院公布续拨款及两项全年拨款法案；两院均拟将多数政府机构的资金延长至2027年3月19日，停摆风险尚未解除。",
+      "source": "美国参议院拨款委员会",
+      "url": "https://www.appropriations.senate.gov/news/majority/senate-appropriations-committee-releases-continuing-resolution-two-full-year-funding-bills",
+      "reported": "2026-12-08",
+      "event": "2026-12-08",
+      "topic": {
+        "id": "us-federal-budget-2026",
+        "label": "美国联邦预算与停摆风险"
+      },
+      "update": "继众议院宣布表决计划后，参议院公布具体文本，12月9日媒体进一步报道两院方案差异。",
+      "sections": [
+        {
+          "title": "参议院正式公开续拨款文本",
+          "paragraphs": [
+            "参议院拨款委员会12月8日发布继续拨款决议、军事建设及退伍军人事务拨款法案和立法部门拨款法案。委员会称，两项全年拨款文本与众议院此前公布版本基本一致，另有技术调整及续拨款的第176条例外规定。",
+            "众议院拨款委员会同日公布两党协商方案，拟将多数政府部门的经费延长至2027年3月19日，并为军事建设、退伍军人事务和国会部门提供全年资金。该方案旨在避免年底一次性通过涵盖所有剩余部门的综合拨款法案。"
+          ]
+        },
+        {
+          "title": "两院如何处理临时资金与其他议题",
+          "paragraphs": [
+            "路透社12月9日报道，参议院的续拨款安排包含125亿美元联邦航空管理局资金，众议院版本则包括海军造船、军事网络安全及人工智能等项目的额外安排。参议院还试图结合其他年底议题推进更广泛的立法。",
+            "现行临时资金即将于美国东部时间12月11日午夜届满。参议院方面就伊朗战争支出限制等问题仍有分歧。即便众议院通过其版本，两院仍须就相同文本达成一致并完成总统签署，才可以避免资金中断。"
+          ]
+        }
+      ],
+      "background": "此前已报道众议院拟于12月9日表决续拨款。",
+      "why": "参议院文本公布使两院谈判的具体差异更加明确。",
+      "impact": "若无法在资金届满前完成立法，依赖年度拨款的政府服务可能受到影响；尚非已发生停摆。",
+      "watch": "12月9日两院表决、最终共同文本以及总统签署。",
+      "evidence": "两院拨款委员会原始公告及Reuters独立报道；截至本期尚未确认通过结果。",
+      "sources": [
+        {
+          "name": "美国众议院拨款委员会",
+          "url": "https://appropriations.house.gov/news/press-releases/committee-releases-bipartisan-measure-keep-government-open-enact-two-full-year",
+          "note": "众议院原始方案"
+        },
+        {
+          "name": "Reuters",
+          "url": "https://www.reuters.com/legal/transactional/us-house-tees-up-vote-avert-shutdown-senate-pursues-different-approach-2026-12-09/",
+          "note": "两院差异与表决计划"
+        },
+        {
+          "name": "Reuters全文转载",
+          "url": "https://www.investing.com/news/economy-news/us-house-tees-up-vote-avert-shutdown-but-senate-pursues-a-different-approach-5075996",
+          "note": "同一报道正文"
+        }
+      ],
+      "glossary": [
+        {
+          "term": "继续拨款决议",
+          "definition": "美国国会在正式拨款法案尚未完成时，用于暂时维持政府机构资金供应的一种拨款立法。",
+          "url": "https://en.wikipedia.org/wiki/Continuing_resolution"
+        }
+      ],
+      "photoCandidate": {
+        "kind": "reference-photo",
+        "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/View_of_the_U.S._Capitol%27s_East_Front_Before_Dawn_%2851748646131%29.jpg/960px-View_of_the_U.S._Capitol%27s_East_Front_Before_Dawn_%2851748646131%29.jpg",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:View_of_the_U.S._Capitol%27s_East_Front_Before_Dawn_(51748646131).jpg",
+        "credit": "Architect of the Capitol",
+        "license": "Public domain (US federal government work)",
+        "label": "美国国会大厦东侧，2021年12月15日资料照",
+        "alt": "美国国会大厦东侧，2021年12月15日资料照",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/View_of_the_U.S._Capitol%27s_East_Front_Before_Dawn_%2851748646131%29.jpg/960px-View_of_the_U.S._Capitol%27s_East_Front_Before_Dawn_%2851748646131%29.jpg"
+      },
+      "category": "宏观经济",
+      "crossWindow": true,
+      "details": [
+        "参议院拨款委员会12月8日发布继续拨款决议、军事建设及退伍军人事务拨款法案和立法部门拨款法案。委员会称，两项全年拨款文本与众议院此前公布版本基本一致，另有技术调整及续拨款的第176条例外规定。",
+        "众议院拨款委员会同日公布两党协商方案，拟将多数政府部门的经费延长至2027年3月19日，并为军事建设、退伍军人事务和国会部门提供全年资金。该方案旨在避免年底一次性通过涵盖所有剩余部门的综合拨款法案。",
+        "路透社12月9日报道，参议院的续拨款安排包含125亿美元联邦航空管理局资金，众议院版本则包括海军造船、军事网络安全及人工智能等项目的额外安排。参议院还试图结合其他年底议题推进更广泛的立法。",
+        "现行临时资金即将于美国东部时间12月11日午夜届满。参议院方面就伊朗战争支出限制等问题仍有分歧。即便众议院通过其版本，两院仍须就相同文本达成一致并完成总统签署，才可以避免资金中断。"
+      ],
+      "photo": {
+        "kind": "reference-photo",
+        "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/View_of_the_U.S._Capitol%27s_East_Front_Before_Dawn_%2851748646131%29.jpg/960px-View_of_the_U.S._Capitol%27s_East_Front_Before_Dawn_%2851748646131%29.jpg",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:View_of_the_U.S._Capitol%27s_East_Front_Before_Dawn_(51748646131).jpg",
+        "credit": "Architect of the Capitol",
+        "license": "Public domain (US federal government work)",
+        "label": "美国国会大厦东侧，2021年12月15日资料照",
+        "alt": "美国国会大厦东侧，2021年12月15日资料照",
+        "url": "/media/086dd423e2cabc9a71f2d0bdc82b99a10de822049ce62629f97b5e6469adcc38.webp"
+      }
+    },
+    {
+      "id": "eu-meta-behavioural-ads-judgment-20261209",
+      "level": "A",
+      "channel": "社会、文化与公共政策",
+      "region": "欧洲、北美",
+      "title": "欧盟普通法院维持对Meta行为广告数据处理的监管决定",
+      "summary": "法院驳回Meta对欧洲数据保护委员会2023年紧急约束性决定的诉讼，确认合同必要性及合法利益不能为涉案处理提供依据。",
+      "source": "欧盟法院",
+      "url": "https://curia.europa.eu/site/upload/docs/application/pdf/2026-12/cp260176en.pdf",
+      "reported": "2026-12-09",
+      "event": "2026-12-09",
+      "topic": {
+        "id": "eu-digital-platform-regulation",
+        "label": "欧盟数字平台监管"
+      },
+      "update": "欧盟普通法院就T-8/24案作出判决，补报本日较早公布的裁判。",
+      "sections": [
+        {
+          "title": "从爱尔兰监管决定到跨欧洲经济区禁令",
+          "paragraphs": [
+            "争议涉及Facebook和Instagram以用户行为为基础的广告个性化。2022年12月，爱尔兰数据保护机构要求Meta调整有关数据处理。Meta随后于2023年4月表示，将以合法利益作为新的处理依据。挪威监管机构认为问题持续存在，采取临时措施并将案件提交欧洲数据保护委员会。",
+            "欧洲数据保护委员会于2023年10月27日要求爱尔兰监管机构在整个欧洲经济区禁止Meta依据合同履行必要性或合法利益进行相关行为广告数据处理。Meta向欧盟普通法院提起撤销诉讼，认为委员会越权。"
+          ]
+        },
+        {
+          "title": "判决明确紧急干预权限与数据处理边界",
+          "paragraphs": [
+            "法院认为，紧急程序可以产生跨欧洲经济区的最终监管措施，并不限于提出请求的国家。法院同时认定，个性化广告不是提供社交平台服务不可缺少的合同义务，Meta也未证明其商业利益不能通过侵入性更低的方式实现。",
+            "法院指出，涉案处理影响数以百万计的用户，在合规期限过后仍持续数月，因此存在紧急干预的理由。Meta向路透社表示，判决针对2023年11月以前的处理依据，而非目前以同意为基础的模式，公司将评估上诉选项。"
+          ]
+        }
+      ],
+      "background": "该案案号T-8/24，针对2023年的监管决定。",
+      "why": "判决确认了欧洲数据保护委员会在跨境数据处理问题上的紧急执法权限。",
+      "impact": "平台在评估个性化广告的数据处理依据时，需要独立证明必要性及权利平衡；判决并未全面禁止所有个性化广告。",
+      "watch": "Meta是否在判决送达后两个月零十天内就法律问题提出上诉。",
+      "evidence": "欧盟法院两页正式新闻稿及Reuters独立报道；新闻稿非完整裁判文书，尚未核查全文。",
+      "sources": [
+        {
+          "name": "Reuters",
+          "url": "https://www.reuters.com/business/media-telecom/eu-court-dismisses-meta-challenge-against-eu-ban-targeted-advertising-2026-12-09/",
+          "note": "判决及公司回应"
+        },
+        {
+          "name": "Reuters全文转载",
+          "url": "https://uk.marketscreener.com/news/meta-loses-court-fight-against-eu-ban-on-targeted-advertising-ce7850dad180f62c",
+          "note": "同一报道，含公司回应"
+        }
+      ],
+      "glossary": [
+        {
+          "term": "欧洲数据保护委员会",
+          "definition": "由欧洲各国数据保护监管机构代表组成的独立机构，负责促进欧盟数据保护规则的一致适用。",
+          "url": "https://en.wikipedia.org/wiki/European_Data_Protection_Board"
+        }
+      ],
+      "photoCandidate": {
+        "kind": "reference-photo",
+        "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Court_of_Justice_of_the_European_Union_Luxembourg_01.jpg/960px-Court_of_Justice_of_the_European_Union_Luxembourg_01.jpg",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Court_of_Justice_of_the_European_Union_Luxembourg_01.jpg",
+        "credit": "FrDr / Wikimedia Commons",
+        "license": "CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+        "label": "卢森堡欧盟法院建筑，2026年9月27日资料照",
+        "alt": "卢森堡欧盟法院建筑，2026年9月27日资料照",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Court_of_Justice_of_the_European_Union_Luxembourg_01.jpg/960px-Court_of_Justice_of_the_European_Union_Luxembourg_01.jpg"
+      },
+      "category": "社会、文化与公共政策",
+      "crossWindow": true,
+      "details": [
+        "争议涉及Facebook和Instagram以用户行为为基础的广告个性化。2022年12月，爱尔兰数据保护机构要求Meta调整有关数据处理。Meta随后于2023年4月表示，将以合法利益作为新的处理依据。挪威监管机构认为问题持续存在，采取临时措施并将案件提交欧洲数据保护委员会。",
+        "欧洲数据保护委员会于2023年10月27日要求爱尔兰监管机构在整个欧洲经济区禁止Meta依据合同履行必要性或合法利益进行相关行为广告数据处理。Meta向欧盟普通法院提起撤销诉讼，认为委员会越权。",
+        "法院认为，紧急程序可以产生跨欧洲经济区的最终监管措施，并不限于提出请求的国家。法院同时认定，个性化广告不是提供社交平台服务不可缺少的合同义务，Meta也未证明其商业利益不能通过侵入性更低的方式实现。",
+        "法院指出，涉案处理影响数以百万计的用户，在合规期限过后仍持续数月，因此存在紧急干预的理由。Meta向路透社表示，判决针对2023年11月以前的处理依据，而非目前以同意为基础的模式，公司将评估上诉选项。"
+      ],
+      "photo": {
+        "kind": "reference-photo",
+        "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Court_of_Justice_of_the_European_Union_Luxembourg_01.jpg/960px-Court_of_Justice_of_the_European_Union_Luxembourg_01.jpg",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Court_of_Justice_of_the_European_Union_Luxembourg_01.jpg",
+        "credit": "FrDr / Wikimedia Commons",
+        "license": "CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+        "label": "卢森堡欧盟法院建筑，2026年9月27日资料照",
+        "alt": "卢森堡欧盟法院建筑，2026年9月27日资料照",
+        "url": "/media/2eaee22d9cc402fb0d2b0dccd0d5657a83f99aa1c1d1a073e7af86db9b8dd7cb.webp"
+      }
+    },
+    {
+      "id": "uk-national-cyber-action-plan-20261209",
+      "level": "A",
+      "channel": "人工智能与软件",
+      "region": "欧洲",
+      "title": "英国发布国家网络安全行动计划，拟限制关键机构支付勒索赎金",
+      "summary": "英国政府提出逾40项网络安全措施，包括勒索赎金支付限制、AI防御体系和网络漏洞监测中心。",
+      "source": "英国政府内阁办公室",
+      "url": "https://www.gov.uk/government/publications/national-cyber-action-plan/national-cyber-action-plan-html",
+      "reported": "2026-12-09",
+      "event": "2026-12-09",
+      "topic": {
+        "id": "public-sector-cyber-resilience",
+        "label": "公共基础设施网络安全"
+      },
+      "update": "公布国家行动计划全文及投资安排，补报本日较早发布。",
+      "sections": [
+        {
+          "title": "拟议立法覆盖勒索支付和事故报告",
+          "paragraphs": [
+            "英国政府12月9日发布国家网络安全行动计划。拟通过立法禁止公共部门和部分关键国家基础设施机构支付勒索软件赎金，并要求大中型机构报告勒索事件和赎金支付情况。小型机构则将被鼓励自愿报告。",
+            "计划还拟改革《计算机滥用法》，增加部分犯罪的刑罚及执法部门的数据保存权限，并为网络安全行业提供法定抗辩机制。相关安排属于拟议立法，具体对象、适用例外及实施日期仍取决于正式法律。"
+          ]
+        },
+        {
+          "title": "投入AI防御和全国漏洞监测",
+          "paragraphs": [
+            "行动计划提出6000万英镑用于第一阶段Cyber Shield建设，发展基于智能体的网络防御能力；其中2500万英镑拟用于AI与网络安全创新基金，并探索监管沙盒。该基金属于上述6000万英镑投入的一部分。",
+            "政府还拟设立7000万英镑的全国暴露面及实时漏洞中心，借助AI和数据识别、排序并推动修复关键基础设施和经济部门的漏洞；另计划投入2400万英镑扩大公共部门AI防御项目。ITV报道，安全事务大臣在发布活动中呼吁企业主动加强自身防御。"
+          ]
+        }
+      ],
+      "background": "英国政府将国家支持、企业治理和关键基础设施韧性纳入同一行动框架。",
+      "why": "政策同时针对勒索活动的经济激励与公共部门防御能力。",
+      "impact": "如立法落实，受监管机构将需要调整应急预案、供应商管理和报告流程；资金安排尚不等于已支付或已部署。",
+      "watch": "赎金限制及报告义务的具体法案、Cyber Shield及漏洞中心的实施安排。",
+      "evidence": "英国政府正式计划全文及ITV独立报道；立法措施尚未生效。",
+      "sources": [
+        {
+          "name": "英国政府发布稿",
+          "url": "https://www.gov.uk/government/news/security-minister-issues-call-to-action-at-a-moment-of-national-reckoning-on-cyber-security-as-government-launches-national-cyber-action-plan",
+          "note": "措施概览"
+        },
+        {
+          "name": "ITV News",
+          "url": "https://www.itv.com/news/2026-12-09/uk-to-show-actions-have-consequences-by-boosting-cyber-attack-capability",
+          "note": "发布活动及部长表态"
+        }
+      ],
+      "glossary": [
+        {
+          "term": "勒索软件",
+          "definition": "一种恶意软件，通常通过限制系统或数据访问来索取赎金，也可能伴随数据窃取及泄露威胁。",
+          "url": "https://en.wikipedia.org/wiki/Ransomware"
+        }
+      ],
+      "photoCandidate": {
+        "kind": "reference-photo",
+        "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Cabinet_Office%2C_Whitehall%2C_London%2C_UK_-_20130629-02.jpg/960px-Cabinet_Office%2C_Whitehall%2C_London%2C_UK_-_20130629-02.jpg",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Cabinet_Office,_Whitehall,_London,_UK_-_20130629-02.jpg",
+        "credit": "Smuconlaw / Wikimedia Commons",
+        "license": "CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/",
+        "label": "英国伦敦白厅内阁办公室入口，2013年6月29日资料照",
+        "alt": "英国伦敦白厅内阁办公室入口，2013年6月29日资料照",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Cabinet_Office%2C_Whitehall%2C_London%2C_UK_-_20130629-02.jpg/960px-Cabinet_Office%2C_Whitehall%2C_London%2C_UK_-_20130629-02.jpg"
+      },
+      "category": "人工智能与软件",
+      "crossWindow": true,
+      "details": [
+        "英国政府12月9日发布国家网络安全行动计划。拟通过立法禁止公共部门和部分关键国家基础设施机构支付勒索软件赎金，并要求大中型机构报告勒索事件和赎金支付情况。小型机构则将被鼓励自愿报告。",
+        "计划还拟改革《计算机滥用法》，增加部分犯罪的刑罚及执法部门的数据保存权限，并为网络安全行业提供法定抗辩机制。相关安排属于拟议立法，具体对象、适用例外及实施日期仍取决于正式法律。",
+        "行动计划提出6000万英镑用于第一阶段Cyber Shield建设，发展基于智能体的网络防御能力；其中2500万英镑拟用于AI与网络安全创新基金，并探索监管沙盒。该基金属于上述6000万英镑投入的一部分。",
+        "政府还拟设立7000万英镑的全国暴露面及实时漏洞中心，借助AI和数据识别、排序并推动修复关键基础设施和经济部门的漏洞；另计划投入2400万英镑扩大公共部门AI防御项目。ITV报道，安全事务大臣在发布活动中呼吁企业主动加强自身防御。"
+      ],
+      "photo": {
+        "kind": "reference-photo",
+        "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Cabinet_Office%2C_Whitehall%2C_London%2C_UK_-_20130629-02.jpg/960px-Cabinet_Office%2C_Whitehall%2C_London%2C_UK_-_20130629-02.jpg",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Cabinet_Office,_Whitehall,_London,_UK_-_20130629-02.jpg",
+        "credit": "Smuconlaw / Wikimedia Commons",
+        "license": "CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/",
+        "label": "英国伦敦白厅内阁办公室入口，2013年6月29日资料照",
+        "alt": "英国伦敦白厅内阁办公室入口，2013年6月29日资料照",
+        "url": "/media/0fbaab8127656bf266cf2eff65e883aecc9d5f7979fff61f7e1669a2ac74e2a5.webp"
+      }
+    },
+    {
+      "id": "mexico-november-inflation-20261209",
+      "level": "B",
+      "channel": "宏观经济",
+      "region": "拉美",
+      "title": "墨西哥11月通胀升至3.88%，核心通胀回落",
+      "summary": "墨西哥统计局公布11月CPI同比3.88%、环比0.78%，核心通胀同比降至3.65%。",
+      "source": "墨西哥国家统计和地理研究所（INEGI）",
+      "url": "https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2026/inpc/inpc_2q2026_12.pdf",
+      "reported": "2026-12-09",
+      "event": "2026-12-09",
+      "topic": {
+        "id": "mexico-inflation",
+        "label": "墨西哥通胀与货币政策"
+      },
+      "update": "发布11月完整月度CPI，补报本日较早数据。",
+      "details": [
+        "11月总体通胀同比由10月的3.75%升至3.88%，核心通胀由3.80%降至3.65%，总体通胀继续接近央行目标容许区间上限4%。",
+        "统计局数据显示，非核心价格环比上涨3.33%，其中水果蔬菜上涨7.78%，能源及政府定价项目上涨2.50%；部分城市夏季电价补贴结束是重要原因。核心价格仅环比上涨0.04%，其中商品下降0.15%，服务上涨0.22%。"
+      ],
+      "why": "总体与核心通胀走势不同，反映波动性商品及季节性电价因素。",
+      "impact": "央行需要区分短期价格扰动和持久通胀压力。",
+      "watch": "2027年1月7日下一次月度CPI发布。",
+      "evidence": "统计局788/26号公告原始数据及Reuters独立报道。",
+      "sources": [
+        {
+          "name": "Reuters",
+          "url": "https://www.reuters.com/world/americas/mexicos-headline-inflation-accelerates-again-november-2026-12-09/",
+          "note": "前值及央行目标"
+        }
+      ],
+      "glossary": [],
+      "photoCandidate": {
+        "kind": "reference-photo",
+        "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Frutas_y_vegetales_de_M%C3%A9xico_en_mercado.jpg/500px-Frutas_y_vegetales_de_M%C3%A9xico_en_mercado.jpg",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Frutas_y_vegetales_de_M%C3%A9xico_en_mercado.jpg",
+        "credit": "ProtoplasmaKid / Wikimedia Commons",
+        "license": "CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+        "label": "墨西哥城市场的水果与蔬菜，2011年5月17日资料照",
+        "alt": "墨西哥城市场的水果与蔬菜，2011年5月17日资料照",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Frutas_y_vegetales_de_M%C3%A9xico_en_mercado.jpg/500px-Frutas_y_vegetales_de_M%C3%A9xico_en_mercado.jpg"
+      },
+      "category": "宏观经济",
+      "crossWindow": true,
+      "photo": {
+        "kind": "reference-photo",
+        "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Frutas_y_vegetales_de_M%C3%A9xico_en_mercado.jpg/500px-Frutas_y_vegetales_de_M%C3%A9xico_en_mercado.jpg",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Frutas_y_vegetales_de_M%C3%A9xico_en_mercado.jpg",
+        "credit": "ProtoplasmaKid / Wikimedia Commons",
+        "license": "CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+        "label": "墨西哥城市场的水果与蔬菜，2011年5月17日资料照",
+        "alt": "墨西哥城市场的水果与蔬菜，2011年5月17日资料照",
+        "url": "/media/b796ae027293c73c687eb9e6e6bc1e7fea303fb387edee0a9bca390a2bb8e1cd.webp"
+      }
+    }
+  ],
+  "market": [],
+  "calendar": [
+    {
+      "time": "2026-12-09T22:45:00+08:00",
+      "title": "加拿大央行利率决议",
+      "url": "https://www.bankofcanada.ca/2026/12/bank-of-canada-interest-rate-announcement-2026-12-9/"
+    },
+    {
+      "time": "2026-12-10T03:00:00+08:00",
+      "title": "美联储利率决议",
+      "url": "https://www.federalreserve.gov/newsevents/2026-december.htm"
+    },
+    {
+      "time": "2026-12-10T03:30:00+08:00",
+      "title": "美联储新闻发布会",
+      "url": "https://www.federalreserve.gov/newsevents/2026-december.htm"
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 4
+  }
+}
