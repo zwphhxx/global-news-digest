@@ -49,8 +49,8 @@
 
 1. 合并云发布 PR 后，在仓库 Actions 打开 **Cloud news publisher**。第一次用 10 时版 `issue-20261209t0204z` 验证。填期号，保持 **publish** 未勾选。工作流检查当前缺图和生产构建。
 2. 在仓库 **Settings → Secrets and variables → Actions → Secrets** 保存仅供本仓库使用的 OpenAI 项目凭证，名称为 `GND_OPENAI_API_KEY`。项目需要图像生成及视觉复核模型权限。默认用 `gpt-image-2.6-flare` 和 `gpt-4.1-mini`，可通过变量 `GND_IMAGE_MODEL`、`GND_VISION_MODEL` 调整。
-3. 对 10 时版再次运行，勾选 **publish**，先用 `max_images=1` 验收。工作流优先复用稿内或补图清单中已有的合格封面。缺图项实际生成并复核画面，与原期号和报道 ID 绑定，保存独立 WebP 和补图记录。格式不合格、生成失败或画面复核失败会记录待补 ID。现有正文仍按期发布。
-4. 成功后检查 GitHub Actions 摘要、Pages 补图清单、图片字节哈希和正式详情页。将仓库变量 `GND_CLOUD_ENABLED` 设为 `true`，每小时第 25 分钟检查待补队列。默认每轮最多尝试 6 张，优先最近 48 小时的重点稿；可用变量 `GND_MAX_IMAGES` 在 1 至 12 之间调整。工作流的通常重试以最新 `main` 为准。并发推送导致失败时，下载运行记录中的恢复包并对照最新提交，保留已验收的图像。
+3. 对 10 时版再次运行，勾选 **publish**，先用 `max_images=1` 验收。工作流依次复用已核验封面、检查部分原发站点明确标注可转载许可的原文图、检索 Wikimedia Commons。稿件可在 `photoCandidates` 中提供 Commons 文件页链接（`sourceUrl`）让其先查许可。源图保留作者、来源和许可，无法明确核实关系或许可的图片跳过。剩余缺图按 2–4 条合成一张插画图，按固定分格裁切，逐张复核内容、边界和对应报道。合格的图分别保存并绑定原期号和报道 ID，跨稿去重。每张失败项记录待补 ID，现有正文仍按期发布。
+4. 成功后检查 GitHub Actions 摘要、Pages 补图清单、图片字节哈希和正式详情页。将仓库变量 `GND_CLOUD_ENABLED` 设为 `true`，每小时第 25 分钟检查待补队列。默认每轮最多尝试 6 张，优先最近 48 小时的重点稿；可用变量 `GND_MAX_IMAGES` 在 1 至 12 之间调整。每组最多四张缺图只调用一次生图接口。单图失败不影响该组通过验收的其他图片。工作流的通常重试以最新 `main` 为准。并发推送导致失败时，下载运行记录中的恢复包并对照最新提交，保留已验收的图像。
 5. 完成正文交稿的云端授权。给负责交稿的云端执行器配置只安装在本仓库的 GitHub App，使用短期安装令牌，通过 **Cloud news publisher** 的 `workflow_dispatch` 输入提交完整冻结稿。调用者只需 Actions 写入权限，由工作流自己的 `GITHUB_TOKEN` 完成仓库写入。授权前请确认云端执行器支持安全保存凭证并实际调用 GitHub API。也可通过已授权的同仓库 GitHub 写入通道直接提交正文，由定时补图接续。ChatGPT 任务附件本身不会触发 GitHub。只有实际完成冻结稿至 GitHub 的自动交接，Mac 离线时的正文发布才算启用。
 
 云执行器的 GitHub CLI 调用示例，`GH_TOKEN` 由执行器的密钥配置提供：
