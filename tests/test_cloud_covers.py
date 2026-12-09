@@ -56,6 +56,12 @@ class CloudCovers(unittest.TestCase):
         self.assertFalse(covers.safe_illustration_caption("韩国贸易部长在讲台上讲话，背景为国旗"))
         self.assertTrue(covers.safe_illustration_caption("硅晶圆与芯片制造设备的编辑插画"))
 
+    def test_reference_office_must_match_covered_subject(self):
+        index = {"title": "日本制造业景气调查", "url": "https://www.reuters.com/"}
+        self.assertFalse(covers.grounded_photo_caption(index, "位于东京丰洲的IHI大楼外观"))
+        institution = {"title": "亚洲开发银行公布经济展望", "url": "https://www.adb.org/"}
+        self.assertTrue(covers.grounded_photo_caption(institution, "菲律宾马尼拉亚洲开发银行总部大门"))
+
     def test_duplicate_media_does_not_bind_twice(self):
         with TemporaryDirectory() as root:
             store = set()
