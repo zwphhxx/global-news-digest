@@ -1,0 +1,264 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261208t2100z",
+  "label": "12月9日5时版",
+  "windowStart": "2026-12-08T20:02:46Z",
+  "windowEnd": "2026-12-08T21:00:56Z",
+  "publishedAt": "2026-12-08T21:04:18Z",
+  "total": 3,
+  "counts": {
+    "S": 0,
+    "A": 2,
+    "B": 1,
+    "C": 0
+  },
+  "story_ids": [
+    "kenya-us-health-pact-high-court-nullification-20261208",
+    "us-401k-investment-selection-final-rule-20261208",
+    "nobel-disarmament-advocates-ai-red-lines-letter-20261208"
+  ],
+  "crossWindowCount": 2,
+  "coverage": {
+    "status": "partial",
+    "searchDates": [
+      "2026-12-08"
+    ],
+    "channelsSearched": [
+      "国际政治与外交",
+      "战争与国际安全",
+      "宏观经济",
+      "全球资本市场",
+      "商业与企业",
+      "人工智能与软件",
+      "半导体与先进制造",
+      "能源与大宗商品",
+      "科学与前沿技术",
+      "医学与生命科学",
+      "环境与气候",
+      "社会、文化与公共政策"
+    ],
+    "continuousCoverageConfirmed": 0,
+    "regionalCoverageConfirmed": 0,
+    "gaps": "定向及组合检索，地区和历史缺口未完整覆盖；正式公网归档未成功读取，仅比对已知新闻和本地待发原稿。"
+  },
+  "stories": [
+    {
+      "id": "kenya-us-health-pact-high-court-nullification-20261208",
+      "level": "A",
+      "channel": "医学与生命科学",
+      "region": "非洲、北美",
+      "title": "肯尼亚高等法院裁定美肯卫生合作协议无效",
+      "summary": "肯尼亚高等法院认定两国卫生合作框架及数据共享安排违反宪法；原协议总额约24.5亿美元，政府拟上诉。",
+      "source": "Reuters",
+      "url": "https://www.reuters.com/business/healthcare-pharmaceuticals/kenyan-court-says-us-health-funding-deal-inconsistent-with-constitution-2026-12-08/",
+      "reported": "2026-12-08",
+      "event": "2026-12-08",
+      "topic": {
+        "id": "kenya-us-health-cooperation",
+        "label": "美肯卫生合作"
+      },
+      "update": "补报：法院撤销既有协议，政府宣布研究上诉。",
+      "evidence": "Reuters、AP、安纳多卢通讯社独立报道；未取得判决全文，金额为原承诺而非已支付额。",
+      "sections": [
+        {
+          "title": "法院的决定与程序争议",
+          "paragraphs": [
+            "高等法院认为，行政部门达成协议的过程不符合肯尼亚宪法第10条所规定的治理原则。法院同时判定相关医疗数据共享协议违宪。肯尼亚政府曾请求暂停裁决30天以进行协商，但法院没有同意。",
+            "政府方面此前认为并未发生医疗数据转移，并称未来共享内容不会识别具体患者。法院认为，相关法律保障必须在达成此类安排之前落实。争议由民间组织提起，核心在公众参与、程序透明及敏感健康信息保护。 肯尼亚当地媒体Citizen Digital还报道称，法院认定签约前未进行数据保护影响评估。"
+          ]
+        },
+        {
+          "title": "资金安排与政府回应",
+          "paragraphs": [
+            "两国于2025年12月签订为期五年的合作框架。AP报道，美国承诺提供16亿美元，肯尼亚承诺投入8.5亿美元，两者合计24.5亿美元。计划涉及艾滋病、疟疾、结核病防治及医疗体系建设。",
+            "肯尼亚卫生部长表示将与总检察长办公室研究裁决并准备上诉，在此期间遵守法院命令。美国国务院表示继续重视合作并关注诉讼进展。"
+          ]
+        }
+      ],
+      "details": [
+        "高等法院认为，行政部门达成协议的过程不符合肯尼亚宪法第10条所规定的治理原则。法院同时判定相关医疗数据共享协议违宪。肯尼亚政府曾请求暂停裁决30天以进行协商，但法院没有同意。",
+        "政府方面此前认为并未发生医疗数据转移，并称未来共享内容不会识别具体患者。法院认为，相关法律保障必须在达成此类安排之前落实。争议由民间组织提起，核心在公众参与、程序透明及敏感健康信息保护。 肯尼亚当地媒体Citizen Digital还报道称，法院认定签约前未进行数据保护影响评估。",
+        "两国于2025年12月签订为期五年的合作框架。AP报道，美国承诺提供16亿美元，肯尼亚承诺投入8.5亿美元，两者合计24.5亿美元。计划涉及艾滋病、疟疾、结核病防治及医疗体系建设。",
+        "肯尼亚卫生部长表示将与总检察长办公室研究裁决并准备上诉，在此期间遵守法院命令。美国国务院表示继续重视合作并关注诉讼进展。"
+      ],
+      "sources": [
+        {
+          "name": "AP",
+          "url": "https://apnews.com/article/kenya-us-health-deal-america-first-trump-5a425c813ff3891261a349809506328f",
+          "note": "双方承诺及资金用途"
+        },
+        {
+          "name": "安纳多卢通讯社",
+          "url": "https://www.aa.com.tr/en/africa/kenyan-court-strikes-down-16b-health-agreement-with-us/4151649",
+          "note": "法院拒绝暂停裁决及数据争议"
+        },
+        {
+          "name": "Citizen Digital",
+          "url": "https://citizen.digital/article/court-nullifies-us-kenya-health-deal-for-non-compliance-with-constitution-data-laws-n395266",
+          "note": "当地报道：数据保护影响评估缺失"
+        },
+        {
+          "name": "KELIN Kenya",
+          "url": "https://www.kelinkenya.org/high-court-further-postpones-judgment-in-petition-challenging-the-kenya-united-states-health-cooperation-framework/",
+          "note": "12月1日公布此前判决延期及原定审理安排，非本次判决文本"
+        }
+      ],
+      "why": "此案同时涉及公共卫生融资、行政程序和数据治理。",
+      "impact": "若裁决维持且缺乏替代安排，原计划资金交付及合作机制可能受影响；尚不能认定服务已中断。",
+      "watch": "上诉文件、法院后续命令及卫生部有关服务连续性的正式安排。",
+      "glossary": [
+        {
+          "term": "公共卫生",
+          "definition": "通过组织化的社会行动预防疾病、促进健康和改善人群生活条件的领域。",
+          "url": "https://zh.wikipedia.org/wiki/公共衛生"
+        }
+      ],
+      "photo": null,
+      "crossWindow": true
+    },
+    {
+      "id": "us-401k-investment-selection-final-rule-20261208",
+      "level": "A",
+      "channel": "全球资本市场",
+      "region": "北美",
+      "title": "美国敲定退休计划投资选择规则，允许审慎纳入私募资产",
+      "summary": "美国劳工部最终规则为401(k)等退休计划投资选择提供程序性指引，私募股权、私募信贷等可能获得更多进入渠道，但并非强制配置。",
+      "source": "Reuters",
+      "url": "https://www.reuters.com/legal/government/us-allows-private-assets-be-included-401k-retirement-plans-2026-12-08/",
+      "reported": "2026-12-08",
+      "event": "2026-12-08",
+      "topic": {
+        "id": "us-retirement-plan-alternative-assets",
+        "label": "美国退休计划与另类资产"
+      },
+      "update": "补报：最终规则已公布，区别于此前征求意见阶段。",
+      "evidence": "Reuters、WSJ及美国退休行业协会媒体报道；尚未取得联邦公报最终文本，具体实施以原文为准。",
+      "sections": [
+        {
+          "title": "投资选择的规则变化",
+          "paragraphs": [
+            "劳工部最终规则的重点在于明确退休计划受托人的投资筛选程序，而不是为某一资产类别规定最低比例。行业组织美国退休协会指出，该框架对资产类别保持中立，并延续受托人审慎履职的原则。 这一制度调整延续了劳工部3月30日公布的征求意见方案，当时该部门已提出通过明确投资选择程序降低审慎履职的诉讼风险。",
+            "受托人需考虑六类因素：投资表现、费用、流动性、估值、比较基准与复杂性。规则旨在减少合规程序不明确所带来的诉讼顾虑，但不意味着投资决策可以免于审查。"
+          ]
+        },
+        {
+          "title": "市场进入与退休储蓄风险",
+          "paragraphs": [
+            "WSJ报道，潜在受影响的是规模约15万亿美元的美国退休市场。私募资产管理机构可能获得新的资金来源，但雇主是否把这些资产纳入计划仍取决于产品设计与受托人判断。",
+            "行业支持者强调资产配置多元化的机会；投资者权益倡导者则关注非上市资产估值难度、赎回限制以及费用对长期回报的影响。行业媒体称最终规则将在联邦公报刊登后65天生效，确切日期仍待原文确认。"
+          ]
+        }
+      ],
+      "details": [
+        "劳工部最终规则的重点在于明确退休计划受托人的投资筛选程序，而不是为某一资产类别规定最低比例。行业组织美国退休协会指出，该框架对资产类别保持中立，并延续受托人审慎履职的原则。 这一制度调整延续了劳工部3月30日公布的征求意见方案，当时该部门已提出通过明确投资选择程序降低审慎履职的诉讼风险。",
+        "受托人需考虑六类因素：投资表现、费用、流动性、估值、比较基准与复杂性。规则旨在减少合规程序不明确所带来的诉讼顾虑，但不意味着投资决策可以免于审查。",
+        "WSJ报道，潜在受影响的是规模约15万亿美元的美国退休市场。私募资产管理机构可能获得新的资金来源，但雇主是否把这些资产纳入计划仍取决于产品设计与受托人判断。",
+        "行业支持者强调资产配置多元化的机会；投资者权益倡导者则关注非上市资产估值难度、赎回限制以及费用对长期回报的影响。行业媒体称最终规则将在联邦公报刊登后65天生效，确切日期仍待原文确认。"
+      ],
+      "sources": [
+        {
+          "name": "NAPA",
+          "url": "https://www.napa-net.org/news/2026/12/breaking-dol-releases-final-investment-selection-rule/",
+          "note": "六项因素、资产中立、生效规则；检索可读文本，后续打开失败"
+        },
+        {
+          "name": "WSJ",
+          "url": "https://www.wsj.com/livecoverage/stock-market-today-dow-sp-500-nasdaq-12-08-2026/card/trump-administration-finalizes-rule-to-open-401-k-s-to-private-credit-DFJraCLs4cTSnXXZap2d",
+          "note": "市场规模及规则背景"
+        },
+        {
+          "name": "美国劳工部",
+          "url": "https://www.dol.gov/newsroom/releases/ebsa/ebsa20260330",
+          "note": "2026年3月30日征求意见阶段官方公告，非最终规则"
+        }
+      ],
+      "why": "政策改变的是受托人选择投资的合规框架。",
+      "impact": "可能扩大私募管理机构的潜在客户群，但实际资金流入受产品流动性、费用和雇主采纳速度约束。",
+      "watch": "联邦公报正式文本、生效日期及退休计划供应商产品公告。",
+      "glossary": [
+        {
+          "term": "401(k)",
+          "definition": "美国雇主提供的固定缴款型退休储蓄计划，员工通常从工资中定期缴款，雇主也可能配比缴款。",
+          "url": "https://en.wikipedia.org/wiki/401(k)"
+        }
+      ],
+      "photo": null,
+      "crossWindow": true,
+      "reportedAt": "2026-12-08T19:36:00Z"
+    },
+    {
+      "id": "nobel-disarmament-advocates-ai-red-lines-letter-20261208",
+      "level": "B",
+      "channel": "人工智能与软件",
+      "region": "全球、北美",
+      "title": "诺贝尔和平奖相关人士呼吁AI研发人员设定安全底线",
+      "summary": "逾35名科学家、医生及和平倡议人士签署公开信，呼吁AI实验室员工事先明确不可逾越的研发风险界限。",
+      "source": "Reuters",
+      "url": "https://www.reuters.com/legal/litigation/nobel-laureates-urge-ai-lab-employees-define-limits-ai-development-2026-12-08/",
+      "reported": "2026-12-08",
+      "event": "2026-12-08",
+      "topic": {
+        "id": "ai-security-governance",
+        "label": "AI安全与监管"
+      },
+      "update": "新增公开信：倡议由企业政策延伸至研发人员的个人责任。",
+      "evidence": "Reuters及华盛顿邮报独立报道；倡议不是监管决定，未取得公开信原始全文。",
+      "sections": [
+        {
+          "title": "公开信与倡议内容",
+          "paragraphs": [
+            "签署者包括诺贝尔和平奖得主德米特里·穆拉托夫以及多个核裁军组织的代表。公开信希望AI研发人员预先记录自己认为不可接受的技术风险条件，并在企业越过这些界限时提出异议或离开。",
+            "《华盛顿邮报》报道，倡议借鉴核技术发展史中的科学家伦理责任讨论。其重点是员工能否在危险能力形成前影响研发决策，而非宣告某项技术已经失控。"
+          ]
+        }
+      ],
+      "details": [
+        "签署者包括诺贝尔和平奖得主德米特里·穆拉托夫以及多个核裁军组织的代表。公开信希望AI研发人员预先记录自己认为不可接受的技术风险条件，并在企业越过这些界限时提出异议或离开。",
+        "《华盛顿邮报》报道，倡议借鉴核技术发展史中的科学家伦理责任讨论。其重点是员工能否在危险能力形成前影响研发决策，而非宣告某项技术已经失控。"
+      ],
+      "sources": [
+        {
+          "name": "The Washington Post",
+          "url": "https://www.washingtonpost.com/national-security/2026/12/08/nuclear-arms-control-advocates-have-warning-ai-researchers/",
+          "note": "独立报道、组织背景"
+        }
+      ],
+      "why": "将AI治理讨论拓展到研发人员的风险判断与内部发声机制。",
+      "impact": "不直接改变产品功能或法律义务。",
+      "watch": "公开信原文及实验室是否正式回应。",
+      "glossary": [],
+      "photo": null,
+      "crossWindow": false,
+      "reportedAt": "2026-12-08T20:04:00Z"
+    }
+  ],
+  "market": {
+    "status": "未取得统一时点独立核验报价"
+  },
+  "calendar": [
+    {
+      "time": "2026-12-10T03:00:00+08:00",
+      "title": "美联储利率决议",
+      "url": "https://www.federalreserve.gov/newsevents/2026-december.htm"
+    },
+    {
+      "time": "2026-12-10T03:30:00+08:00",
+      "title": "美联储新闻发布会",
+      "url": "https://www.federalreserve.gov/newsevents/2026-december.htm"
+    },
+    {
+      "time": "2026-12-10T21:30:00+08:00",
+      "title": "美国11月CPI及实际工资",
+      "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm"
+    },
+    {
+      "time": "2026-12-15T21:30:00+08:00",
+      "title": "美国11月PPI",
+      "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm"
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 3
+  }
+}

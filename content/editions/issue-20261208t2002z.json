@@ -1,0 +1,368 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261208t2002z",
+  "label": "12月9日4时版",
+  "windowStart": "2026-12-08T19:01:41Z",
+  "windowEnd": "2026-12-08T20:02:46Z",
+  "publishedAt": "2026-12-08T20:06:28Z",
+  "total": 4,
+  "counts": {
+    "S": 0,
+    "A": 2,
+    "B": 2,
+    "C": 0
+  },
+  "story_ids": [
+    "anthropic-cryptanalysis-safeguards-20261208",
+    "gaza-flood-tent-damage-update-20261207",
+    "meta-velox-linux-foundation-20261207",
+    "gobi-velociraptor-fossil-species-20261207"
+  ],
+  "coverage": {
+    "status": "incomplete",
+    "actualSearchRange": "2026-12-07至2026-12-08，重点检索19:01:41—20:02:46 UTC",
+    "channels": {
+      "国际政治与外交": {
+        "status": "incomplete",
+        "note": "定向检索，未确认完整连续覆盖"
+      },
+      "战争与国际安全": {
+        "status": "incomplete",
+        "note": "定向检索，未确认完整连续覆盖"
+      },
+      "宏观经济": {
+        "status": "incomplete",
+        "note": "定向检索，未确认完整连续覆盖"
+      },
+      "全球资本市场": {
+        "status": "incomplete",
+        "note": "定向检索，未确认完整连续覆盖"
+      },
+      "商业与企业": {
+        "status": "incomplete",
+        "note": "定向检索，未确认完整连续覆盖"
+      },
+      "人工智能与软件": {
+        "status": "incomplete",
+        "note": "定向检索，未确认完整连续覆盖"
+      },
+      "半导体与先进制造": {
+        "status": "incomplete",
+        "note": "定向检索，未确认完整连续覆盖"
+      },
+      "能源与大宗商品": {
+        "status": "incomplete",
+        "note": "定向检索，未确认完整连续覆盖"
+      },
+      "科学与前沿技术": {
+        "status": "incomplete",
+        "note": "定向检索，未确认完整连续覆盖"
+      },
+      "医学与生命科学": {
+        "status": "incomplete",
+        "note": "定向检索，未确认完整连续覆盖"
+      },
+      "环境与气候": {
+        "status": "incomplete",
+        "note": "定向检索，未确认完整连续覆盖"
+      },
+      "社会、文化与公共政策": {
+        "status": "incomplete",
+        "note": "综合新闻中涉及，未完成专项检索"
+      }
+    },
+    "regions": {
+      "全球": {
+        "status": "incomplete",
+        "note": "未确认连续完整覆盖"
+      },
+      "中国": {
+        "status": "incomplete",
+        "note": "未确认连续完整覆盖"
+      },
+      "北美": {
+        "status": "incomplete",
+        "note": "未确认连续完整覆盖"
+      },
+      "欧洲": {
+        "status": "incomplete",
+        "note": "未确认连续完整覆盖"
+      },
+      "日韩": {
+        "status": "incomplete",
+        "note": "未确认连续完整覆盖"
+      },
+      "东南亚": {
+        "status": "incomplete",
+        "note": "未确认连续完整覆盖"
+      },
+      "南亚": {
+        "status": "incomplete",
+        "note": "未确认连续完整覆盖"
+      },
+      "中东": {
+        "status": "incomplete",
+        "note": "未确认连续完整覆盖"
+      },
+      "非洲": {
+        "status": "incomplete",
+        "note": "未确认连续完整覆盖"
+      },
+      "拉美": {
+        "status": "incomplete",
+        "note": "未确认连续完整覆盖"
+      },
+      "大洋洲": {
+        "status": "incomplete",
+        "note": "未确认连续完整覆盖"
+      }
+    },
+    "channelsCompleted": 0,
+    "regionsCompleted": 0
+  },
+  "crossWindowCount": 3,
+  "stories": [
+    {
+      "id": "anthropic-cryptanalysis-safeguards-20261208",
+      "level": "A",
+      "channel": "人工智能与软件",
+      "region": "北美、全球",
+      "title": "Anthropic收紧Claude密码分析使用政策，美国NSA否认拖慢相关技术研究",
+      "summary": "Anthropic禁止客户使用Claude研发破解广泛使用的密码技术的新方法；美国国家安全局则表示，与AI实验室合作旨在保护研究成果和人员，并非拖慢技术发展。",
+      "source": "Politico",
+      "url": "https://www.politico.com/news/2026/12/08/nsa-ai-encryption-research-foreign-spies-01199052",
+      "reported": "2026-12-08 14:32 EST",
+      "event": "2026-12-08",
+      "topic": {
+        "id": "ai-security-governance",
+        "label": "AI安全与监管"
+      },
+      "update": "相较12月6日关于NSA考虑限制研究的报道，本次新增NSA公开回应及Anthropic明确的客户使用限制。",
+      "evidence": "Politico报道并引述NSA声明；Reuters独立报道公司政策；12月5日两家公司联合声明可核对既有迁移计划。未取得12月8日公司政策页面完整正文。",
+      "sections": [
+        {
+          "title": "客户使用限制已经扩大",
+          "paragraphs": [
+            "路透社12月8日报道，新的使用限制并非仅针对未经验证的普通账户，已通过专业网络安全验证计划的客户也在适用范围内。报道指出，相关防护已在Claude Opus 5.5、Fable 5.2和Mythos 5.2启用。政策针对研发破解广泛采用的密码技术的新方法或改进方法。",
+            "这与企业此前披露的研究管理措施有区别。12月5日，Anthropic与OpenAI表示，两家公司在测试未发布模型时分别发现现行密码体系的数学弱点，已通知美国政府并加强模型防护。双方当时表示，这些发现不影响NIST后量子密码标准，也不构成即时公共威胁。"
+          ]
+        },
+        {
+          "title": "NSA回应与技术迁移",
+          "paragraphs": [
+            "Politico于美国东部时间12月8日14时32分刊发的报道引述NSA声明称，其正与主要AI实验室开展合作，防范外国情报机构针对模型、研究和人员的活动，同时推进国家安全相关研究。NSA否认其在拖慢技术进展。",
+            "两家公司此前表示，内部系统向后量子密码迁移的时间将提前至2027年上半年，关键系统会更早完成。这一时间表属于企业自身安排，不意味着金融机构、政府及其他互联网服务将同步完成升级。"
+          ]
+        }
+      ],
+      "details": [
+        "路透社12月8日报道，新的使用限制并非仅针对未经验证的普通账户，已通过专业网络安全验证计划的客户也在适用范围内。报道指出，相关防护已在Claude Opus 5.5、Fable 5.2和Mythos 5.2启用。政策针对研发破解广泛采用的密码技术的新方法或改进方法。",
+        "这与企业此前披露的研究管理措施有区别。12月5日，Anthropic与OpenAI表示，两家公司在测试未发布模型时分别发现现行密码体系的数学弱点，已通知美国政府并加强模型防护。双方当时表示，这些发现不影响NIST后量子密码标准，也不构成即时公共威胁。",
+        "Politico于美国东部时间12月8日14时32分刊发的报道引述NSA声明称，其正与主要AI实验室开展合作，防范外国情报机构针对模型、研究和人员的活动，同时推进国家安全相关研究。NSA否认其在拖慢技术进展。",
+        "两家公司此前表示，内部系统向后量子密码迁移的时间将提前至2027年上半年，关键系统会更早完成。这一时间表属于企业自身安排，不意味着金融机构、政府及其他互联网服务将同步完成升级。"
+      ],
+      "background": "12月初企业已经公开密码研究进展；12月6日媒体披露NSA考虑相关限制。",
+      "why": "本次政策涉及安全研究者对商用AI工具的使用边界。",
+      "impact": "可能改变获准安全研究的工具选择；具体影响须以政策实施范围与研究者实际反馈为准。",
+      "watch": "关注Claude正式政策更新、适用例外及NIST迁移指引。",
+      "sources": [
+        {
+          "name": "Reuters",
+          "url": "https://www.reuters.com/legal/litigation/anthropic-bars-claude-use-new-methods-break-encryption-2026-12-08/"
+        },
+        {
+          "name": "Anthropic与OpenAI联合声明",
+          "url": "https://www.anthropic.com/news/joint-statement-cryptography"
+        }
+      ],
+      "glossary": [
+        {
+          "term": "后量子密码学",
+          "definition": "研究被认为能够抵御量子计算机密码分析攻击的算法，通常涉及公钥密码；其安全性并非绝对保证。",
+          "url": "https://en.wikipedia.org/wiki/Post-quantum_cryptography"
+        }
+      ],
+      "crossWindow": false,
+      "reportedAt": "2026-12-08T14:32:00-05:00"
+    },
+    {
+      "id": "gaza-flood-tent-damage-update-20261207",
+      "level": "A",
+      "channel": "环境与气候",
+      "region": "中东",
+      "title": "加沙地方部门公布新一轮暴雨灾情，约10.36万顶帐篷受损",
+      "summary": "当地部门称过去一周暴雨和大风造成逾千处流离失所者安置点受灾，约22万人受到影响。联合国指出冬季避难物资和资金仍有严重缺口。",
+      "source": "Reuters",
+      "url": "https://www.reuters.com/business/environment/rain-turns-1000-gaza-displacement-camps-into-disaster-areas-2026-12-07/",
+      "reported": "2026-12-07",
+      "event": "2026-12-07公布过去一周灾情",
+      "topic": {
+        "id": "gaza-humanitarian-health",
+        "label": "加沙人道与公共卫生"
+      },
+      "update": "相较12月5日营地积水报道，本次新增地方部门受灾规模统计及联合国救援进度。",
+      "evidence": "Reuters与Guardian报道地方部门统计；OCHA既有报告和UN News核实救援及资金缺口。不同机构时间和统计范围不完全一致。",
+      "sections": [
+        {
+          "title": "受灾范围与应急需求",
+          "paragraphs": [
+            "根据当地部门在12月7日公布的统计，约103600顶临时帐篷因风雨受损或被淹。地方政府部门要求增加排水设备、燃料和可用于搭建更耐久住所的物资。该数据是地方部门报告的估计，并非逐户独立核查结果。",
+            "联合国新闻12月7日报道，从本轮降雨开始，救援机构已实施超过550项防洪应对行动。联合国儿童基金会在南部一处蓄水设施安装排水泵；北部另一处蓄水设施的紧急维修设备已获准进入，后续排水工作预计需要数周。"
+          ]
+        },
+        {
+          "title": "过冬资金与物资缺口",
+          "paragraphs": [
+            "联合国人道事务协调厅12月4日发布的情况报告估计，近29.5万户家庭需要过冬住所及生活用品支持。按11月25日的统计，实际送达援助对应的价值仅覆盖最低需求的约一成；若在途物资全部落实，仍存在约1.44亿美元的资金缺口。",
+            "以色列负责协调物资进入的机构COGAT表示，已经协助运入逾11.4万顶帐篷及大批冬季物资。联合国则强调需允许更耐久的住所材料及修复设备进入。两方所列交付与需求指标并非同一口径，不能直接相减计算覆盖率。"
+          ]
+        }
+      ],
+      "details": [
+        "根据当地部门在12月7日公布的统计，约103600顶临时帐篷因风雨受损或被淹。地方政府部门要求增加排水设备、燃料和可用于搭建更耐久住所的物资。该数据是地方部门报告的估计，并非逐户独立核查结果。",
+        "联合国新闻12月7日报道，从本轮降雨开始，救援机构已实施超过550项防洪应对行动。联合国儿童基金会在南部一处蓄水设施安装排水泵；北部另一处蓄水设施的紧急维修设备已获准进入，后续排水工作预计需要数周。",
+        "联合国人道事务协调厅12月4日发布的情况报告估计，近29.5万户家庭需要过冬住所及生活用品支持。按11月25日的统计，实际送达援助对应的价值仅覆盖最低需求的约一成；若在途物资全部落实，仍存在约1.44亿美元的资金缺口。",
+        "以色列负责协调物资进入的机构COGAT表示，已经协助运入逾11.4万顶帐篷及大批冬季物资。联合国则强调需允许更耐久的住所材料及修复设备进入。两方所列交付与需求指标并非同一口径，不能直接相减计算覆盖率。"
+      ],
+      "background": "此前降雨已对排水、卫生及临时居所造成压力。",
+      "why": "新的受灾统计表明救援需求继续扩大。",
+      "impact": "若排水与避难条件持续不足，受灾家庭可能面临更严重的生活和公共卫生风险。",
+      "watch": "关注OCHA下一次情况报告、维修及过冬物资交付数据。",
+      "sources": [
+        {
+          "name": "Guardian",
+          "url": "https://www.theguardian.com/world/2026/dec/07/gaza-severe-weather-flooding-displaced-palestinians-tents"
+        },
+        {
+          "name": "OCHA",
+          "url": "https://www.ochaopt.org/content/humanitarian-situation-report-3-december-2026"
+        },
+        {
+          "name": "UN News转载",
+          "url": "https://www.globalissues.org/news/2026/12/07/44788"
+        }
+      ],
+      "glossary": [
+        {
+          "term": "联合国人道事务协调厅（OCHA）",
+          "definition": "联合国秘书处负责协调国际人道救援的机构，参与应急协调、资金募集、政策与信息交流。",
+          "url": "https://en.wikipedia.org/wiki/United_Nations_Office_for_the_Coordination_of_Humanitarian_Affairs"
+        }
+      ],
+      "crossWindow": true
+    },
+    {
+      "id": "meta-velox-linux-foundation-20261207",
+      "level": "B",
+      "channel": "人工智能与软件",
+      "region": "北美、日韩、全球",
+      "title": "Meta将开源数据执行引擎Velox交给Linux基金会治理",
+      "summary": "Linux基金会宣布接收Velox项目，并拟成立专门基金会，支持跨厂商数据处理基础设施。",
+      "source": "Linux Foundation",
+      "url": "https://www.linuxfoundation.org/press/linux-foundation-announces-intent-to-launch-velox-foundation",
+      "reported": "2026-12-07",
+      "event": "2026-12-07东京开源峰会",
+      "topic": {
+        "id": "velox-open-source-data-engine",
+        "label": "Velox开源治理"
+      },
+      "update": "项目治理从Meta主导进一步转向中立开源组织。",
+      "evidence": "基金会与Meta双方正式公告；性能改善未独立复测。",
+      "sections": [
+        {
+          "title": "共同执行层",
+          "paragraphs": [
+            "Velox于2022年公开，旨在让不同数据系统复用底层执行组件，而不必为各自的分析引擎重复实现。基金会拟支持其生态中的相关接口及项目，逐步纳入更多组件。",
+            "支持方包括蚂蚁集团、IBM、谷歌、微软、英伟达和Uber等。公告确认了项目贡献及成立专门基金会的意向，并未确认所有治理工作已经完成。"
+          ]
+        }
+      ],
+      "details": [
+        "Velox于2022年公开，旨在让不同数据系统复用底层执行组件，而不必为各自的分析引擎重复实现。基金会拟支持其生态中的相关接口及项目，逐步纳入更多组件。",
+        "支持方包括蚂蚁集团、IBM、谷歌、微软、英伟达和Uber等。公告确认了项目贡献及成立专门基金会的意向，并未确认所有治理工作已经完成。"
+      ],
+      "background": "Velox用于数据管理和分析基础设施。",
+      "why": "共享执行组件可以减少重复开发。",
+      "impact": "中立治理可能扩大跨厂商参与，实际效果取决于治理章程和项目采用。",
+      "watch": "基金会章程与成员安排。",
+      "sources": [
+        {
+          "name": "Meta工程博客",
+          "url": "https://engineering.fb.com/2026/12/07/open-source/meta-is-contributing-velox-to-the-linux-foundation/"
+        }
+      ],
+      "glossary": [],
+      "crossWindow": true
+    },
+    {
+      "id": "gobi-velociraptor-fossil-species-20261207",
+      "level": "B",
+      "channel": "科学与前沿技术",
+      "region": "北美、全球",
+      "title": "戈壁化石重分类研究识别四种不同恐龙",
+      "summary": "研究团队用新的统计方法重新分析此前归为蒙古伶盗龙的化石，认为其属于四种恐龙，其中三种属于Velociraptor属。",
+      "source": "American Museum of Natural History",
+      "url": "https://www.amnh.org/explore/news-blogs/velociraptor-mongoliensis",
+      "reported": "2026-12-07 15:00（原文未标时区）",
+      "event": "2026-12-07论文及研究机构公开",
+      "topic": {
+        "id": "dinosaur-fossil-taxonomy",
+        "label": "恐龙化石分类"
+      },
+      "update": "研究提出新物种边界识别方法及化石分类结果。",
+      "evidence": "美国自然历史博物馆和石溪大学研究团队公开材料，论文发表于PNAS；未独立复核完整论文及命名有效性。",
+      "sections": [
+        {
+          "title": "分类方法",
+          "paragraphs": [
+            "化石形态差异可能源于年龄、个体差异，也可能代表不同物种。研究人员着重比较生长早期形成、后续较为稳定的颅骨特征，并利用现代动物的数据建立统计分类方法。",
+            "研究把此前归为蒙古伶盗龙的一组化石区分为三个伶盗龙属物种及另一个不同属的物种。该结论属于研究团队提出的分类方案，而不是已经得到所有古生物学者接受的定论。"
+          ]
+        }
+      ],
+      "details": [
+        "化石形态差异可能源于年龄、个体差异，也可能代表不同物种。研究人员着重比较生长早期形成、后续较为稳定的颅骨特征，并利用现代动物的数据建立统计分类方法。",
+        "研究把此前归为蒙古伶盗龙的一组化石区分为三个伶盗龙属物种及另一个不同属的物种。该结论属于研究团队提出的分类方案，而不是已经得到所有古生物学者接受的定论。"
+      ],
+      "background": "研究所用不少化石来自1990年代戈壁地区考察。",
+      "why": "新方法尝试减少仅凭主观形态判断物种边界的问题。",
+      "impact": "若得到其他化石及现代动物研究验证，可能改善古生物多样性估计。",
+      "watch": "其他团队复核分类及正式命名。",
+      "sources": [
+        {
+          "name": "石溪大学",
+          "url": "https://news.stonybrook.edu/newsroom/press-release/medical/multiple-species-of-the-fearsome-velociraptor-existed/"
+        }
+      ],
+      "glossary": [],
+      "crossWindow": true
+    }
+  ],
+  "market": [],
+  "calendar": [
+    {
+      "time": "2026-12-09T22:45:00+08:00",
+      "title": "加拿大央行利率决议",
+      "url": "https://www.bankofcanada.ca/2026/12/bank-of-canada-interest-rate-announcement-2026-12-9/"
+    },
+    {
+      "time": "2026-12-09T23:30:00+08:00",
+      "title": "加拿大央行记者会",
+      "url": "https://www.bankofcanada.ca/2026/12/bank-of-canada-interest-rate-announcement-2026-12-9/"
+    },
+    {
+      "time": "2026-12-10T03:00:00+08:00",
+      "title": "美联储利率决议",
+      "url": "https://www.federalreserve.gov/newsevents/2026-december.htm"
+    },
+    {
+      "time": "2026-12-10T03:30:00+08:00",
+      "title": "美联储记者会",
+      "url": "https://www.federalreserve.gov/newsevents/2026-december.htm"
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 4
+  }
+}

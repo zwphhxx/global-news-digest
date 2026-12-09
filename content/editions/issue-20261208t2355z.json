@@ -1,0 +1,207 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261208t2355z",
+  "windowStart": "2026-12-08T22:56:31Z",
+  "windowEnd": "2026-12-08T23:55:30Z",
+  "publishedAt": "2026-12-08T23:55:30Z",
+  "label": "12月9日8时版",
+  "total": 2,
+  "counts": {
+    "S": 0,
+    "A": 1,
+    "B": 1,
+    "C": 0
+  },
+  "story_ids": [
+    "france-eight-additional-epr2-sites-20261208",
+    "antarctic-ozone-hole-season-closure-20261207"
+  ],
+  "coverage": {
+    "status": "partial",
+    "actualSearchRange": "2026-12-07至2026-12-08T23:55:30Z；搜索以12月8日为主，回补早于本窗口的已核实事件。",
+    "channelsSearched": [
+      "国际政治与外交",
+      "战争与国际安全",
+      "宏观经济",
+      "全球资本市场",
+      "商业与企业",
+      "人工智能与软件",
+      "半导体与先进制造",
+      "能源与大宗商品",
+      "科学与前沿技术",
+      "医学与生命科学",
+      "环境与气候",
+      "社会、文化与公共政策"
+    ],
+    "continuousCoverageConfirmed": 0,
+    "regionalCoverageConfirmed": 0,
+    "gaps": "分项及组合检索，日韩、东南亚、南亚、中东、非洲、拉美及大洋洲等地区未完整逐源覆盖；正式站及两份增补无法读取，仅与可见历史及七期待发稿去重，未推进历史检索水位。"
+  },
+  "crossWindowCount": 2,
+  "stories": [
+    {
+      "id": "france-eight-additional-epr2-sites-20261208",
+      "level": "A",
+      "channel": "能源与大宗商品",
+      "category": "核能",
+      "region": "欧洲",
+      "title": "法国明确八座新增EPR2反应堆选址，目标2030年作出最终投资决定",
+      "source": "法国总统府",
+      "url": "https://www.elysee.fr/emmanuel-macron/2026/12/08/annonces-importantes-pour-lavenir",
+      "reported": "2026-12-08",
+      "reportedAt": null,
+      "event": "2026-12-08",
+      "topic": {
+        "id": "france-nuclear-expansion",
+        "label": "法国核电扩建"
+      },
+      "update": "核电政策委员会明确第二批八座反应堆的四处选址，并设定投资决策节点。",
+      "summary": "法国核电政策委员会决定启动八座额外EPR2反应堆的准备阶段，在四处厂址各规划两座，目标于2030年作出最终投资决定；新机组预计自2050年起陆续投运。",
+      "sections": [
+        {
+          "title": "第二批项目明确选址与时间表",
+          "paragraphs": [
+            "12月8日，法国总统主持核电政策委员会会议，将第二批核电扩建计划落实到希农、塞纳河畔诺让、布莱耶及克雷斯-梅皮厄四处厂址。各址拟建两座机组。法国政府要求EDF进一步确定工程计划、融资安排及标准化建设能够带来的成本改善。政府目标是到2030年具备作出最终投资决定的条件，并非本日已批准全部施工。",
+            "此前首批六座EPR2计划布局在庞利、格拉沃利讷和比热。此次选址决定使两批项目合计达到14座。法国还要求研究进一步扩建的可能性，后续项目不能与已经明确选址的两批等同。"
+          ]
+        },
+        {
+          "title": "投资规模与长期水资源约束",
+          "paragraphs": [
+            "据路透社报道，欧盟委员会已原则同意首批六座机组的国家援助安排，该批项目估算投资为728亿欧元，以2020年价格计算。第二批八座尚未公布投资估算，因此不能用首批成本直接推算法国最终财政负担。总统府要求EDF争取通过系列化建设降低成本，目标幅度为20%至30%，实际结果仍取决于工程设计、采购与建设进度。",
+            "四处新增选址均涉及河流水资源，未来高温、枯水条件下的冷却能力是项目可行性需要评估的因素。EDF拟采用新的冷却设施，但相关用水影响仍须通过技术论证和许可程序确认。项目从准备到投运时间很长，短期不会形成新增发电量。"
+          ]
+        }
+      ],
+      "background": "2022年法国已提出核电重启方向；此次新增的是第二批具体厂址及准备工作的决策安排。",
+      "why": "第二批项目进入明确选址的阶段，为核电设备、工程服务及长期融资形成更可观察的项目储备。",
+      "impact": "若最终投资决定和许可顺利完成，设备制造、土建及专业劳动力需求可能扩大；成本和冷却用水风险尚未消除。",
+      "watch": "EDF最终投资决定、正式融资及成本估算、公众咨询与许可文件。",
+      "evidence": "总统府正式公告与法国原子能和替代能源委员会公告；路透社独立报道。投资与投运节点均是计划，非已完成建设。",
+      "sources": [
+        {
+          "name": "法国总统府",
+          "url": "https://www.elysee.fr/emmanuel-macron/2026/12/08/annonces-importantes-pour-lavenir",
+          "note": "决策、选址、成本目标与投资节点"
+        },
+        {
+          "name": "CEA",
+          "url": "https://www.cea.fr/presse/Pages/actualites-communiques/energies/preparer-nucleaire-de-demain.aspx",
+          "note": "核电政策委员会决定"
+        },
+        {
+          "name": "Reuters",
+          "url": "https://www.reuters.com/business/energy/french-president-macron-unveils-plan-eight-new-nuclear-reactors-2026-12-08/",
+          "note": "首批融资、成本及水资源风险"
+        }
+      ],
+      "glossary": [
+        {
+          "term": "EPR2",
+          "definition": "EPR压水堆设计的改进型号，主要通过简化工程结构及部件设计，力求降低建设成本和工期。",
+          "url": "https://en.wikipedia.org/wiki/EPR_(nuclear_reactor)"
+        }
+      ],
+      "crossWindow": true,
+      "details": [
+        "12月8日，法国总统主持核电政策委员会会议，将第二批核电扩建计划落实到希农、塞纳河畔诺让、布莱耶及克雷斯-梅皮厄四处厂址。各址拟建两座机组。法国政府要求EDF进一步确定工程计划、融资安排及标准化建设能够带来的成本改善。政府目标是到2030年具备作出最终投资决定的条件，并非本日已批准全部施工。",
+        "此前首批六座EPR2计划布局在庞利、格拉沃利讷和比热。此次选址决定使两批项目合计达到14座。法国还要求研究进一步扩建的可能性，后续项目不能与已经明确选址的两批等同。",
+        "据路透社报道，欧盟委员会已原则同意首批六座机组的国家援助安排，该批项目估算投资为728亿欧元，以2020年价格计算。第二批八座尚未公布投资估算，因此不能用首批成本直接推算法国最终财政负担。总统府要求EDF争取通过系列化建设降低成本，目标幅度为20%至30%，实际结果仍取决于工程设计、采购与建设进度。",
+        "四处新增选址均涉及河流水资源，未来高温、枯水条件下的冷却能力是项目可行性需要评估的因素。EDF拟采用新的冷却设施，但相关用水影响仍须通过技术论证和许可程序确认。项目从准备到投运时间很长，短期不会形成新增发电量。"
+      ]
+    },
+    {
+      "id": "antarctic-ozone-hole-season-closure-20261207",
+      "level": "B",
+      "channel": "环境与气候",
+      "category": "大气环境",
+      "region": "全球、南极",
+      "title": "南极臭氧空洞于12月5日闭合，今年峰值面积为监测序列第三大",
+      "source": "Euronews",
+      "url": "https://www.euronews.com/2026/12/08/encouraging-sign-antarcticas-near-record-ozone-hole-closes-as-the-polar-vortex-weakens",
+      "reported": "2026-12-08 17:02 GMT+1",
+      "reportedAt": "2026-12-08T17:02:00+01:00",
+      "event": "2026-12-05",
+      "topic": {
+        "id": "antarctic-ozone-recovery",
+        "label": "南极臭氧层恢复"
+      },
+      "update": "欧洲哥白尼大气监测服务确认本年度空洞已经闭合。",
+      "summary": "欧洲哥白尼大气监测服务报告2026年南极臭氧空洞于12月5日闭合；该机构测得峰值面积2744万平方公里，但臭氧损耗程度接近常年。",
+      "details": [
+        "哥白尼监测机构12月7日公布本年度空洞闭合结果。按其自1979年开始的记录，今年峰值面积为2744万平方公里，仅2000年和2015年更大。持续至11月末的强平流层极涡及低温有利于空洞扩大；12月初极涡减弱后，空洞迅速闭合。",
+        "NASA与NOAA此前独立监测得到9月18日峰值约2710万平方公里，季节平均面积约2500万平方公里。两套观测的统计口径并不相同，不应将峰值排名与季节平均排名混用。单年较大的空洞不意味着长期恢复趋势逆转。"
+      ],
+      "background": "南极臭氧空洞具有明显季节性。",
+      "why": "年度闭合信息更新了今年臭氧消耗季节的完整观测。",
+      "impact": "长期恢复仍需持续观察，不应从单年峰值或闭合推断臭氧层已完全恢复。",
+      "watch": "NASA Ozone Watch和哥白尼后续年度监测数据。",
+      "evidence": "Euronews原文与NASA、NOAA官方监测互相补充；哥白尼原始公告搜索结果可见完整关键数据，但直接打开失败，峰值及闭合日期以Euronews引述的哥白尼口径为准。",
+      "sources": [
+        {
+          "name": "Copernicus CAMS",
+          "url": "https://atmosphere.copernicus.eu/copernicus-third-largest-ozone-hole-record-closes-fast",
+          "note": "12月7日原始公告，直接访问未确认"
+        },
+        {
+          "name": "NASA",
+          "url": "https://science.nasa.gov/earth/2026-ozone-hole/",
+          "note": "11月4日独立监测，峰值与季均口径"
+        },
+        {
+          "name": "NASA Ozone Watch",
+          "url": "https://ozonewatch.gsfc.nasa.gov/Scripts/big_image.php?date=2026-12-05&hem=S&section=HOME",
+          "note": "12月5日臭氧观测图"
+        }
+      ],
+      "glossary": [],
+      "crossWindow": true
+    }
+  ],
+  "market": {
+    "note": "本窗口未取得独立交叉核验的新增统一时点报价，不重复前期收盘行情。"
+  },
+  "calendar": [
+    {
+      "time": "2026-12-09T22:45:00+08:00",
+      "title": "加拿大央行利率决议",
+      "url": "https://www.bankofcanada.ca/2026/12/bank-of-canada-interest-rate-announcement-2026-12-9/"
+    },
+    {
+      "time": "2026-12-09T23:30:00+08:00",
+      "title": "加拿大央行记者会",
+      "url": "https://www.bankofcanada.ca/2026/12/bank-of-canada-interest-rate-announcement-2026-12-9/"
+    },
+    {
+      "time": "2026-12-10T03:00:00+08:00",
+      "title": "美联储利率决议",
+      "url": "https://www.federalreserve.gov/newsevents/2026-december.htm"
+    },
+    {
+      "time": "2026-12-10T03:30:00+08:00",
+      "title": "美联储新闻发布会",
+      "url": "https://www.federalreserve.gov/newsevents/2026-december.htm"
+    },
+    {
+      "time": "2026-12-10T21:30:00+08:00",
+      "title": "美国11月CPI及实际工资",
+      "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm"
+    },
+    {
+      "time": "2026-12-15T21:30:00+08:00",
+      "title": "美国11月PPI",
+      "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm"
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 2
+  },
+  "photoStatus": {
+    "verified": 0,
+    "pending": [
+      "france-eight-additional-epr2-sites-20261208",
+      "antarctic-ozone-hole-season-closure-20261207"
+    ]
+  }
+}
