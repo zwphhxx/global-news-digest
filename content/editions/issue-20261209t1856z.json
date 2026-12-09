@@ -1,0 +1,229 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261209t1856z",
+  "windowStart": "2026-12-09T18:01:45Z",
+  "windowEnd": "2026-12-09T18:56:09Z",
+  "publishedAt": "2026-12-09T18:56:09Z",
+  "label": "12月10日3时版",
+  "total": 3,
+  "counts": {
+    "S": 0,
+    "A": 1,
+    "B": 2,
+    "C": 0
+  },
+  "story_ids": [
+    "us-house-stopgap-passage-20261209",
+    "us-eia-petroleum-stocks-20261204",
+    "inventiva-nativ3-biopsy-read-delay-20261208"
+  ],
+  "coverage": "本期进行了外交安全、宏观、市场、商业、AI与芯片、能源、科学、医学、环境、社会政策及部分亚洲地区组合检索；未完成各频道与地区独立连续覆盖及历史缺口全量补查。",
+  "crossWindowCount": 2,
+  "stories": [
+    {
+      "id": "us-house-stopgap-passage-20261209",
+      "level": "A",
+      "channel": "宏观经济",
+      "region": "北美",
+      "title": "美国众议院通过临时拨款法案，参议院仍寻求更广泛方案",
+      "summary": "众议院以344票赞成、74票反对通过临时拨款方案，拟将多数联邦机构资金延至2027年3月19日；尚需参议院通过相同文本及总统签署。",
+      "source": "The Guardian",
+      "url": "https://www.theguardian.com/us-news/live/2026/dec/09/donald-trump-fed-reserve-interest-rates-supreme-court-deportations-third-countries-shutdowns-latest-news-updates",
+      "reported": "2026-12-09",
+      "reportedAt": "2026-12-09T18:50:00Z",
+      "event": "2026-12-09",
+      "topic": {
+        "id": "us-federal-budget-2026",
+        "label": "美国联邦预算与停摆风险"
+      },
+      "update": "此前报道为参议院公布文本；本次确认众议院表决通过。",
+      "evidence": "Guardian实时报道确认票数；AP独立报道及众议院拨款委员会12月8日原始法案说明。正式唱名表未取得；表决确切时分未确认。",
+      "crossWindow": false,
+      "sections": [
+        {
+          "title": "众议院以跨党派多数通过拨款方案",
+          "paragraphs": [
+            "12月9日，众议院表决通过延长联邦机构资金供应的法案。英国《卫报》在18:50 UTC的实时报道中确认表决结果为344票对74票。此次表决把此前公布的草案推进到众议院已经通过的阶段。",
+            "众议院拨款委员会8日公布的方案还包括立法部门、军事建设及退伍军人事务的全年拨款。其余尚未取得全年拨款的多数机构则拟继续获得临时资金，期限至2027年3月19日。现行资金授权将在美国当地12月11日结束。"
+          ]
+        },
+        {
+          "title": "参议院方案范围更广，停摆风险仍未解除",
+          "paragraphs": [
+            "参议院领导层寻求将年底多项立法安排合并推进，包括农业政策以及相关国防和监控授权事项。参议院拨款委员会公布的临时拨款文本另含125亿美元航空交通管理资金，显示两院并非已经就全部支出条款达成一致。",
+            "众议院议长约翰逊此前表示，众议院会先推进自身方案，再由参议院继续审议。两院必须就同一文本完成立法，并经总统签署，才能确保相关联邦机构继续获得资金。若不能在现行授权到期前完成，部分机构仍可能暂停非必要业务；本次投票本身并未消除这一风险。"
+          ]
+        }
+      ],
+      "why": "两院对支出范围和是否合并其他年底立法议题仍存在分歧。",
+      "impact": "若临时方案最终生效，多数机构短期资金中断风险将降低，但全年预算仍待落实。",
+      "watch": "美国当地12月11日资金到期前的参议院表决、两院文本协调及总统签署。",
+      "sources": [
+        {
+          "name": "众议院拨款委员会",
+          "url": "https://appropriations.house.gov/news/press-releases/committee-releases-bipartisan-measure-keep-government-open-enact-two-full-year"
+        },
+        {
+          "name": "CBS News",
+          "url": "https://www.cbsnews.com/news/government-shutdown-house-senate-bills/?intcid=CNR-01-0623"
+        },
+        {
+          "name": "AP",
+          "url": "https://apnews.com/article/5d2a74b96dc631f635f292c504b1c45b"
+        }
+      ],
+      "glossary": [
+        {
+          "term": "临时拨款决议",
+          "definition": "美国国会在常规拨款法案尚未生效时，为联邦部门和项目在特定期限内延续资金授权的立法安排。",
+          "url": "https://en.wikipedia.org/wiki/Continuing_resolution"
+        }
+      ],
+      "category": "宏观经济",
+      "details": [
+        "12月9日，众议院表决通过延长联邦机构资金供应的法案。英国《卫报》在18:50 UTC的实时报道中确认表决结果为344票对74票。此次表决把此前公布的草案推进到众议院已经通过的阶段。",
+        "众议院拨款委员会8日公布的方案还包括立法部门、军事建设及退伍军人事务的全年拨款。其余尚未取得全年拨款的多数机构则拟继续获得临时资金，期限至2027年3月19日。现行资金授权将在美国当地12月11日结束。",
+        "参议院领导层寻求将年底多项立法安排合并推进，包括农业政策以及相关国防和监控授权事项。参议院拨款委员会公布的临时拨款文本另含125亿美元航空交通管理资金，显示两院并非已经就全部支出条款达成一致。",
+        "众议院议长约翰逊此前表示，众议院会先推进自身方案，再由参议院继续审议。两院必须就同一文本完成立法，并经总统签署，才能确保相关联邦机构继续获得资金。若不能在现行授权到期前完成，部分机构仍可能暂停非必要业务；本次投票本身并未消除这一风险。"
+      ],
+      "photo": {
+        "kind": "reference-photo",
+        "url": "/media/e1104a5802cab47ec2dd2830abadb2f61369ee8c6da42520d46682ce540992ec.webp",
+        "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/2/20/Flickr_-_USCapitol_-_The_West_Front_of_the_U.S._Capitol.jpg",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Flickr_-_USCapitol_-_The_West_Front_of_the_U.S._Capitol.jpg",
+        "credit": "Architect of the Capitol",
+        "license": "Public domain",
+        "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "label": "华盛顿美国国会大厦西侧，2011年8月25日资料照",
+        "alt": "华盛顿美国国会大厦西侧，2011年8月25日资料照"
+      }
+    },
+    {
+      "id": "us-eia-petroleum-stocks-20261204",
+      "level": "B",
+      "channel": "能源与大宗商品",
+      "region": "北美、全球",
+      "title": "美国原油及成品油库存同步增加，商业原油库存达4.246亿桶",
+      "summary": "截至12月4日当周，商业原油库存增加240万桶，汽油及馏分油库存分别增加440万桶和590万桶。",
+      "source": "美国能源信息署",
+      "url": "https://www.eia.gov/petroleum/supply/weekly/",
+      "reported": "2026-12-09",
+      "reportedAt": "2026-12-09T15:30:00Z",
+      "event": "2026-12-04",
+      "topic": {
+        "id": "us-petroleum-inventories",
+        "label": "美国石油库存与供需"
+      },
+      "update": "公布截至12月4日当周库存及炼厂数据，补报。",
+      "evidence": "EIA周报摘要及Reuters、Dow Jones独立报道；库存为官方周度估算。",
+      "crossWindow": true,
+      "details": [
+        "美国能源信息署12月9日发布周报，商业原油库存不含战略石油储备，较前周增加240万桶，仍比五年同期均值低1%。汽油库存增加440万桶，馏分油增加590万桶；两者分别高于和低于五年同期均值1%及5%。",
+        "当周炼厂加工量约1740万桶/日，产能利用率97.7%；原油进口增至640万桶/日。商业石油总库存增加660万桶。库存增加反映供需与进口等因素共同变化，不能单凭该数据判断全球供应过剩。"
+      ],
+      "why": "周度原油进口增加，成品油库存增幅也超出媒体调查预期。",
+      "impact": "库存数据可能削弱短期油价支撑，但地缘政治及运输风险仍会影响价格。",
+      "watch": "12月16日下一期EIA周报。",
+      "sources": [
+        {
+          "name": "Reuters",
+          "url": "https://boereport.com/2026/12/09/us-crude-stocks-gasoline-and-distillate-inventories-rise-eia-says-2/"
+        },
+        {
+          "name": "Dow Jones",
+          "url": "https://in.marketscreener.com/news/u-s-crude-oil-inventories-rise-by-2-4-million-barrels-in-week-to-dec-4-ce7850dbdb8df324"
+        }
+      ],
+      "category": "能源与大宗商品",
+      "glossary": [],
+      "photo": {
+        "kind": "reference-photo",
+        "url": "/media/3b88177a601ab13772f0c683c0bc633fd8a68cad47abb4e8d8a34270b165d3fe.webp",
+        "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/8/83/Pumpjacks_in_Texas.JPG",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Pumpjacks_in_Texas.JPG",
+        "credit": "ErgoSum88",
+        "license": "Public domain",
+        "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "label": "美国得克萨斯州米德兰附近抽油机，2006年7月5日资料照",
+        "alt": "美国得克萨斯州米德兰附近抽油机，2006年7月5日资料照"
+      }
+    },
+    {
+      "id": "inventiva-nativ3-biopsy-read-delay-20261208",
+      "level": "B",
+      "channel": "医学与生命科学",
+      "region": "欧洲、北美",
+      "title": "Inventiva推迟脂肪性肝炎候选药三期试验结果，拟与FDA协商重读切片",
+      "summary": "NATiV3研究肝组织病理评分无法可靠解释，原定2026年第四季度公布的主要结果延期。",
+      "source": "Inventiva（SEC披露）",
+      "url": "https://www.sec.gov/Archives/edgar/data/1756594/000117184326007960/exh_991.htm",
+      "reported": "2026-12-08",
+      "event": "2026-12-08",
+      "topic": {
+        "id": "inventiva-mash-lanifibranor",
+        "label": "Inventiva脂肪性肝炎药物研发"
+      },
+      "update": "公司公告及12月9日独立媒体跟进，补报。",
+      "evidence": "公司正式证券披露与Fierce Biotech、Reuters独立报道；尚无可解释的三期疗效结果。",
+      "crossWindow": true,
+      "details": [
+        "法国生物科技企业Inventiva与研究共同负责人认为，NATiV3试验的肝组织病理读片结果无法可靠解释。该研究评估候选药lanifibranor用于伴中重度纤维化的成人代谢功能障碍相关脂肪性肝炎（MASH）。",
+        "公司拟向美国FDA咨询切片重读方案，预计2027年第一季度更新结果披露时间。公司称试验仍在进行，延期与安全问题无关；现有资金预计支持运营至2027年第二季度末。此次公告未公布药物是否达到主要疗效终点。"
+      ],
+      "why": "病理评分可靠性不足影响主要结果的有效解释。",
+      "impact": "研发时间和融资安排的不确定性增加，不等于已经证明候选药无效。",
+      "watch": "FDA沟通及2027年第一季度时间表更新。",
+      "sources": [
+        {
+          "name": "Fierce Biotech",
+          "url": "https://www.fiercebiotech.com/biotech/inventiva-delays-phase-3-mash-readout-over-uninterpretable-biopsy-readings"
+        },
+        {
+          "name": "Reuters",
+          "url": "https://www.reuters.com/legal/litigation/inventiva-shares-halted-seen-down-73-after-delay-trial-results-2026-12-09/"
+        }
+      ],
+      "category": "医学与生命科学",
+      "glossary": [],
+      "photo": {
+        "kind": "reference-photo",
+        "url": "/media/99f836077899e22a35ec78ed0f7533d2d4ff7c6cf42a61da727afddc50f69fdb.webp",
+        "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Steatohepatitis_high_mag.jpg",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Steatohepatitis_high_mag.jpg",
+        "credit": "Nephron",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "label": "脂肪性肝炎肝组织显微图，非本次试验切片",
+        "alt": "脂肪性肝炎肝组织显微图，非本次试验切片"
+      }
+    }
+  ],
+  "market": "未取得统一时点的交叉核验行情。",
+  "calendar": [
+    {
+      "date": "2026-12-10 03:00",
+      "event": "美联储利率决议",
+      "url": "https://www.federalreserve.gov/newsevents/2026-december.htm"
+    },
+    {
+      "date": "2026-12-10 03:30",
+      "event": "美联储新闻发布会",
+      "url": "https://www.federalreserve.gov/newsevents/2026-december.htm"
+    },
+    {
+      "date": "2026-12-10 23:00",
+      "event": "美联储公开理事会会议",
+      "url": "https://www.federalreserve.gov/newsevents/2026-december.htm"
+    },
+    {
+      "date": "2026-12-11 01:00",
+      "event": "美国金融账户统计",
+      "url": "https://www.federalreserve.gov/newsevents/2026-december.htm"
+    },
+    {
+      "date": "2026-12-16 22:15",
+      "event": "美国工业生产及产能利用率",
+      "url": "https://www.federalreserve.gov/newsevents/2026-december.htm"
+    }
+  ]
+}
