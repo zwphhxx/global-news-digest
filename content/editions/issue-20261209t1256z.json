@@ -1,0 +1,327 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261209t1256z",
+  "windowStart": "2026-12-09T11:55:08Z",
+  "windowEnd": "2026-12-09T12:56:28Z",
+  "publishedAt": "2026-12-09T12:56:28Z",
+  "label": "12月9日21时版",
+  "total": 3,
+  "counts": {
+    "S": 0,
+    "A": 2,
+    "B": 1,
+    "C": 0
+  },
+  "story_ids": [
+    "australia-tiktok-first-age-restriction-penalty-20261209",
+    "switzerland-federal-council-chiesa-election-20261209",
+    "libya-cyrene-stolen-statue-head-return-20261209"
+  ],
+  "coverage": {
+    "status": "incomplete",
+    "actualSearchRange": "12月8日至12月9日12:56 UTC；重点检查11:55:08—12:56:28 UTC",
+    "channelsCompleted": 0,
+    "regionsCompleted": 0,
+    "channelsSearched": [
+      "国际政治与外交",
+      "战争与国际安全",
+      "宏观经济",
+      "全球资本市场",
+      "商业与企业",
+      "人工智能与软件",
+      "半导体与先进制造",
+      "能源与大宗商品",
+      "科学与前沿技术",
+      "医学与生命科学",
+      "环境与气候",
+      "社会、文化与公共政策"
+    ],
+    "note": "12频道与部分地区分项、组合检索，11地区完整连续覆盖及历史缺口未完成；对照69期450条归档及补图、编辑增补清单。"
+  },
+  "crossWindowCount": 2,
+  "stories": [
+    {
+      "id": "australia-tiktok-first-age-restriction-penalty-20261209",
+      "level": "A",
+      "channel": "社会、文化与公共政策",
+      "region": "大洋洲",
+      "title": "澳大利亚首次依据社交媒体年龄限制制度向TikTok发出罚款通知",
+      "summary": "监管机构就涉嫌未提交合规资料向TikTok发出36.4万澳元罚款通知，针对的是信息提交义务，而非已经认定平台违反年龄限制本身。",
+      "source": "ABC News",
+      "url": "https://www.abc.net.au/news/2026-12-09/tiktok-fined-for-failing-to-comply-under-social-media-crackdown/107481112",
+      "reported": "2026-12-09",
+      "event": "2026-12-09",
+      "crossWindow": true,
+      "topic": {
+        "id": "australia-social-media-minimum-age",
+        "label": "澳大利亚社交媒体年龄限制"
+      },
+      "update": "监管调查首次进入罚款通知阶段；补报本日较早报道。",
+      "sections": [
+        {
+          "title": "处罚针对信息提交义务",
+          "paragraphs": [
+            "澳大利亚网络安全监管机构eSafety向TikTok发出36.4万澳元的违规通知。ABC报道，监管机构认为该平台未按要求提供文件，这些材料用于评估平台是否采取合理措施阻止未满16岁的用户持有账户。该金额是当前信息提交违规通知的法定上限，不是平台违反年龄限制实质义务的最高处罚。",
+            "TikTok表示重视相关法律义务，并继续配合监管机构满足文件提交要求。ABC称，若平台不缴纳罚款，监管机构可能采取进一步法律行动。本次通知不能视为法院已经认定平台存在系统性违规。"
+          ]
+        },
+        {
+          "title": "监管从账户限制转向可核查的执行",
+          "paragraphs": [
+            "澳大利亚规定自2025年12月10日起生效。eSafety的公开指引要求受监管平台识别现有未成年人账户、阻止新账户注册、处理规避行为，并设置纠正误判的程序；责任主要由平台承担，并非处罚儿童或家长。",
+            "澳大利亚政府9月14日公布的修法说明显示，监管机构获得向平台及第三方索取资料、传召相关人员的更强权限。政府文件将36.4万澳元列为不履行信息收集通知的罚款上限，与年龄限制实体义务的处罚不同。3月监管机构曾表示，五家平台的合规情况存在重大疑虑，正在继续收集证据。"
+          ]
+        }
+      ],
+      "background": "2025年12月10日起，澳大利亚受监管社交平台须采取合理措施阻止未满16岁用户创建或保留账户。",
+      "why": "首次罚款通知显示监管机构开始实际使用信息收集执法工具。",
+      "impact": "若后续执法扩大，平台可能增加年龄核验、审计与合规成本；实际保护效果仍需要持续评估。",
+      "watch": "eSafety后续执法通知、TikTok是否缴纳罚款以及其他平台调查结论。",
+      "evidence": "ABC、Reuters和Politico分别报道监管通知；政府9月修法文件与监管指引核实法律依据。未获得此次通知原件。Reuters与官方资料对系统性违规最高罚款数字不一致，正文不引用该数字。",
+      "sources": [
+        {
+          "name": "Reuters",
+          "url": "https://www.reuters.com/world/asia-pacific/australia-hits-tiktok-with-first-fine-over-social-media-ban-2026-12-09/",
+          "note": "处罚与公司回应"
+        },
+        {
+          "name": "澳大利亚政府",
+          "url": "https://www.infrastructure.gov.au/department/media/news/stronger-online-safety-laws-pass",
+          "note": "9月修法及罚款上限"
+        },
+        {
+          "name": "eSafety",
+          "url": "https://www.esafety.gov.au/about-us/industry-regulation/social-media-age-restrictions/faqs",
+          "note": "平台义务"
+        },
+        {
+          "name": "eSafety",
+          "url": "https://www.esafety.gov.au/newsroom/media-releases/five-social-media-platforms-flagged-for-compliance-issues",
+          "note": "3月调查"
+        },
+        {
+          "name": "Politico",
+          "url": "https://www.politico.com/news/2026/12/09/tiktok-fined-by-australias-esafety-regulator-over-teen-social-media-ban-01200911",
+          "note": "独立报道"
+        }
+      ],
+      "glossary": [
+        {
+          "term": "澳大利亚《2021年网络安全法》",
+          "definition": "澳大利亚联邦层面关于网络安全的法律，建立网络安全专员的监管框架并规定处理网络伤害的相关机制。",
+          "url": "https://en.wikipedia.org/wiki/Online_Safety_Act_2021"
+        }
+      ],
+      "photoCandidate": {
+        "kind": "reference-photo",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Parliament_House,_Canberra_-_front_exterior.jpg/960px-Parliament_House,_Canberra_-_front_exterior.jpg",
+        "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Parliament_House,_Canberra_-_front_exterior.jpg/960px-Parliament_House,_Canberra_-_front_exterior.jpg",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Parliament_House,_Canberra_-_front_exterior.jpg",
+        "credit": "Joseph Fox",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "label": "资料图 · 澳大利亚堪培拉国会大厦，2012年1月22日",
+        "alt": "澳大利亚国会大厦正面，非执法现场"
+      },
+      "category": "社会、文化与公共政策",
+      "details": [
+        "澳大利亚网络安全监管机构eSafety向TikTok发出36.4万澳元的违规通知。ABC报道，监管机构认为该平台未按要求提供文件，这些材料用于评估平台是否采取合理措施阻止未满16岁的用户持有账户。该金额是当前信息提交违规通知的法定上限，不是平台违反年龄限制实质义务的最高处罚。",
+        "TikTok表示重视相关法律义务，并继续配合监管机构满足文件提交要求。ABC称，若平台不缴纳罚款，监管机构可能采取进一步法律行动。本次通知不能视为法院已经认定平台存在系统性违规。",
+        "澳大利亚规定自2025年12月10日起生效。eSafety的公开指引要求受监管平台识别现有未成年人账户、阻止新账户注册、处理规避行为，并设置纠正误判的程序；责任主要由平台承担，并非处罚儿童或家长。",
+        "澳大利亚政府9月14日公布的修法说明显示，监管机构获得向平台及第三方索取资料、传召相关人员的更强权限。政府文件将36.4万澳元列为不履行信息收集通知的罚款上限，与年龄限制实体义务的处罚不同。3月监管机构曾表示，五家平台的合规情况存在重大疑虑，正在继续收集证据。"
+      ],
+      "photo": {
+        "kind": "reference-photo",
+        "url": "/media/2813f6c9e26de9ef5cf9ee50d51d0c3269ed2e3cc13c92000402d8aa4c2c5f91.webp",
+        "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Parliament_House,_Canberra_-_front_exterior.jpg/960px-Parliament_House,_Canberra_-_front_exterior.jpg",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Parliament_House,_Canberra_-_front_exterior.jpg",
+        "credit": "Joseph Fox",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "label": "资料图 · 澳大利亚堪培拉国会大厦，2012年1月22日",
+        "alt": "澳大利亚国会大厦正面，非执法现场"
+      }
+    },
+    {
+      "id": "switzerland-federal-council-chiesa-election-20261209",
+      "level": "A",
+      "channel": "国际政治与外交",
+      "region": "欧洲",
+      "title": "瑞士议会选出马尔科·基耶萨接任联邦委员会委员",
+      "summary": "瑞士议会第三轮投票以132票选出瑞士人民党前主席Marco Chiesa，接替年底卸任的Guy Parmelin。",
+      "source": "瑞士议会",
+      "url": "https://www.parlament.ch/it/ratsbetrieb/elezioni/elezioni-cf-parmelin",
+      "reported": "2026-12-09",
+      "event": "2026-12-09",
+      "crossWindow": true,
+      "topic": {
+        "id": "swiss-federal-council",
+        "label": "瑞士联邦政府"
+      },
+      "update": "议会公布最终投票结果；补报本日较早选举。",
+      "sections": [
+        {
+          "title": "第三轮投票确定人选",
+          "paragraphs": [
+            "瑞士联邦议会官方记录显示，三轮投票的有效票均为244张，当选所需票数为123。基耶萨首轮获82票、第二轮114票，均未达到门槛，第三轮以132票胜出。竞争对手托马斯·埃施获78票，塞利娜·阿莫德吕获34票。",
+            "官方选举说明显示，空缺来自盖伊·帕尔默兰的辞职。瑞士人民党最初提出埃施与基耶萨两名候选人，绿党也提出候选人德尔菲娜·克洛普芬施泰因·布罗吉尼，她在首轮取得35票，之后退出竞争。"
+          ]
+        },
+        {
+          "title": "政府构成与部门分工",
+          "paragraphs": [
+            "瑞士联邦政府由七名委员集体负责决策，议会选出的是联邦委员会成员，而非某个特定部门部长。瑞士政府明确说明，新委员当选后，具体部门由联邦委员会内部商定，并可在今后重新分配。",
+            "此次选举使意大利语州提契诺州在联邦委员会拥有两名代表。路透社报道，基耶萨此前担任瑞士人民党主席，瑞士与欧盟深化双边经济关系的协议仍面临本国政治程序。新委员的当选不等于瑞士已经改变对欧盟的政策，相关协议是否获得议会支持仍有待观察。"
+          ]
+        }
+      ],
+      "background": "瑞士政府实行七人合议制度，议会选举联邦委员会成员。",
+      "why": "内阁人事发生变化，同时改变了语言地区在政府中的代表结构。",
+      "impact": "具体影响取决于部门分配、集体决策和瑞士与欧盟协议的后续审议。",
+      "watch": "联邦委员会公布部门分配；瑞士议会就双边协议的审议进展。",
+      "evidence": "瑞士议会官方投票表、瑞士政府选举说明、Reuters和瑞士广播电视SRF独立报道。",
+      "sources": [
+        {
+          "name": "瑞士政府",
+          "url": "https://www.admin.ch/en/federal-council-elections-9-december-2026",
+          "note": "选举制度与部门分配"
+        },
+        {
+          "name": "Reuters",
+          "url": "https://www.reuters.com/world/swiss-elect-marco-chiesa-new-right-winger-federal-cabinet-2026-12-09/",
+          "note": "人事与对欧关系"
+        },
+        {
+          "name": "SRF",
+          "url": "https://www.srf.ch/news/schweiz/bundesratswahl-jetzt-live-medienkonferenz-mit-neu-gewaehltem-bundesrat-chiesa",
+          "note": "选举结果"
+        }
+      ],
+      "glossary": [
+        {
+          "term": "瑞士联邦委员会",
+          "definition": "瑞士的联邦行政机构，由七名委员组成，集体行使政府行政职能。",
+          "url": "https://en.wikipedia.org/wiki/Federal_Council_(Switzerland)"
+        },
+        {
+          "term": "提契诺州",
+          "definition": "瑞士南部的一个州，官方语言为意大利语，首府为贝林佐纳。",
+          "url": "https://zh.wikipedia.org/wiki/提契諾州"
+        }
+      ],
+      "photoCandidate": {
+        "kind": "reference-photo",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Swiss_Federal_Palace.jpg/960px-Swiss_Federal_Palace.jpg",
+        "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Swiss_Federal_Palace.jpg/960px-Swiss_Federal_Palace.jpg",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Swiss_Federal_Palace.jpg",
+        "credit": "Dghosal",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "label": "资料图 · 瑞士伯尔尼联邦宫，2016年6月15日",
+        "alt": "瑞士伯尔尼联邦宫外观，非本次选举现场"
+      },
+      "category": "国际政治与外交",
+      "details": [
+        "瑞士联邦议会官方记录显示，三轮投票的有效票均为244张，当选所需票数为123。基耶萨首轮获82票、第二轮114票，均未达到门槛，第三轮以132票胜出。竞争对手托马斯·埃施获78票，塞利娜·阿莫德吕获34票。",
+        "官方选举说明显示，空缺来自盖伊·帕尔默兰的辞职。瑞士人民党最初提出埃施与基耶萨两名候选人，绿党也提出候选人德尔菲娜·克洛普芬施泰因·布罗吉尼，她在首轮取得35票，之后退出竞争。",
+        "瑞士联邦政府由七名委员集体负责决策，议会选出的是联邦委员会成员，而非某个特定部门部长。瑞士政府明确说明，新委员当选后，具体部门由联邦委员会内部商定，并可在今后重新分配。",
+        "此次选举使意大利语州提契诺州在联邦委员会拥有两名代表。路透社报道，基耶萨此前担任瑞士人民党主席，瑞士与欧盟深化双边经济关系的协议仍面临本国政治程序。新委员的当选不等于瑞士已经改变对欧盟的政策，相关协议是否获得议会支持仍有待观察。"
+      ],
+      "photo": {
+        "kind": "reference-photo",
+        "url": "/media/28740a5a674843eada54f6d630319b052fa7758df4a661741144caf2421797dc.webp",
+        "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Swiss_Federal_Palace.jpg/960px-Swiss_Federal_Palace.jpg",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Swiss_Federal_Palace.jpg",
+        "credit": "Dghosal",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "label": "资料图 · 瑞士伯尔尼联邦宫，2016年6月15日",
+        "alt": "瑞士伯尔尼联邦宫外观，非本次选举现场"
+      }
+    },
+    {
+      "id": "libya-cyrene-stolen-statue-head-return-20261209",
+      "level": "B",
+      "channel": "科学与前沿技术",
+      "region": "非洲、欧洲",
+      "title": "英国私人收藏家庭向利比亚归还失窃36年的古罗马时期雕像头像",
+      "summary": "利比亚文物官员确认，一件1990年从沙哈特博物馆失窃的雕像头像已被归还。",
+      "source": "Reuters",
+      "url": "https://www.reuters.com/world/africa/britain-returns-stolen-roman-era-statue-head-libya-2026-12-09/",
+      "reported": "2026-12-09",
+      "reportedAt": "2026-12-09T12:47:00Z",
+      "event": "2026-12-09",
+      "crossWindow": false,
+      "topic": {
+        "id": "libya-cultural-heritage-restitution",
+        "label": "利比亚文化遗产返还"
+      },
+      "update": "失窃文物实物已返还利比亚。",
+      "sections": [
+        {
+          "title": "失窃文物回归",
+          "paragraphs": [
+            "利比亚两名文物主管人员向路透社确认，一件古罗马时期的大理石雕像头像于12月9日回到利比亚。当地博物馆负责人表示，英国一个家庭购得文物，后来准备转售时发现其失窃历史，遂联系利比亚使馆安排归还。",
+            "该头像属于一组表现三名年轻女性的雕像，具有希腊化时期艺术风格，文物官员估计距今约1800至2200年。该雕像原有三件组成部分，1990年2月28日其中两件被盗。本次仅确认头像归还。"
+          ]
+        }
+      ],
+      "background": "昔兰尼遗址位于利比亚沙哈特，保留古希腊及罗马时期遗迹。",
+      "why": "长期流失的考古文物实物回归。",
+      "impact": "有助于恢复藏品完整性与研究条件；不能据此认定其余失窃部分已找到。",
+      "watch": "当地文物机构后续公布的收藏、修复及其余失窃部分追索进展。",
+      "evidence": "Reuters直接采访两名利比亚文物主管人员；尚无独立馆方公告。年代为文物官员估计。",
+      "sources": [],
+      "glossary": [],
+      "photoCandidate": {
+        "kind": "reference-photo",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Cyrene6.jpg/960px-Cyrene6.jpg",
+        "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Cyrene6.jpg/960px-Cyrene6.jpg",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Cyrene6.jpg",
+        "credit": "Maher27777",
+        "license": "Public domain",
+        "licenseUrl": "https://commons.wikimedia.org/wiki/File:Cyrene6.jpg",
+        "label": "资料图 · 利比亚昔兰尼遗址，2010年1月16日",
+        "alt": "昔兰尼考古遗址，非返还雕像实物"
+      },
+      "category": "科学与前沿技术",
+      "details": [
+        "利比亚两名文物主管人员向路透社确认，一件古罗马时期的大理石雕像头像于12月9日回到利比亚。当地博物馆负责人表示，英国一个家庭购得文物，后来准备转售时发现其失窃历史，遂联系利比亚使馆安排归还。",
+        "该头像属于一组表现三名年轻女性的雕像，具有希腊化时期艺术风格，文物官员估计距今约1800至2200年。该雕像原有三件组成部分，1990年2月28日其中两件被盗。本次仅确认头像归还。"
+      ],
+      "photo": {
+        "kind": "reference-photo",
+        "url": "/media/67ab95663a1bde8df375b0438300dc214b8d441586681216eb2113457657127b.webp",
+        "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Cyrene6.jpg/960px-Cyrene6.jpg",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Cyrene6.jpg",
+        "credit": "Maher27777",
+        "license": "Public domain",
+        "licenseUrl": "https://commons.wikimedia.org/wiki/File:Cyrene6.jpg",
+        "label": "资料图 · 利比亚昔兰尼遗址，2010年1月16日",
+        "alt": "昔兰尼考古遗址，非返还雕像实物"
+      }
+    }
+  ],
+  "market": [],
+  "calendar": [
+    {
+      "time": "2026-12-09T22:45:00+08:00",
+      "title": "加拿大央行利率决议",
+      "url": "https://www.bankofcanada.ca/2026/12/bank-of-canada-interest-rate-announcement-2026-12-9/"
+    },
+    {
+      "time": "2026-12-10T03:00:00+08:00",
+      "title": "美联储利率决议",
+      "url": "https://www.federalreserve.gov/newsevents/2026-december.htm"
+    },
+    {
+      "time": "2026-12-10T03:30:00+08:00",
+      "title": "美联储新闻发布会",
+      "url": "https://www.federalreserve.gov/newsevents/2026-december.htm"
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 3
+  }
+}
