@@ -1,0 +1,229 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261209t0501z",
+  "windowStart": "2026-12-09T03:56:03Z",
+  "windowEnd": "2026-12-09T05:01:42Z",
+  "publishedAt": "2026-12-09T05:01:42Z",
+  "label": "12月9日13时版（增量补报）",
+  "total": 2,
+  "counts": {
+    "S": 0,
+    "A": 1,
+    "B": 1,
+    "C": 0
+  },
+  "story_ids": [
+    "south-korea-q3-gdp-preliminary-revision-20261209",
+    "singapore-drink-driving-alcohol-limit-20261208"
+  ],
+  "coverage": {
+    "status": "incomplete",
+    "actualSearchRange": "2026-12-08至2026-12-09T05:01:42Z（按来源公布时间筛选，含历史背景）",
+    "channelsCompleted": 0,
+    "regionsCompleted": 0,
+    "channelsSearched": [
+      "国际政治与外交",
+      "战争与国际安全",
+      "宏观经济",
+      "全球资本市场",
+      "商业与企业",
+      "人工智能与软件",
+      "半导体与先进制造",
+      "能源与大宗商品",
+      "科学与前沿技术",
+      "医学与生命科学",
+      "环境与气候",
+      "社会、文化与公共政策"
+    ],
+    "note": "分项与组合检索；未完成全部地区逐项复核，未确认连续历史水位。两条均为跨窗口补报。"
+  },
+  "crossWindowCount": 2,
+  "stories": [
+    {
+      "id": "south-korea-q3-gdp-preliminary-revision-20261209",
+      "level": "A",
+      "channel": "宏观经济",
+      "region": "日韩",
+      "title": "韩国三季度GDP环比增速上修至1.1%，投资和出口增长、消费转弱",
+      "summary": "韩国央行将三季度实际GDP环比增速由1.0%修订为1.1%，同比增速由3.4%修订为3.5%。设备投资和出口增长，私人消费环比下降。",
+      "source": "韩国央行",
+      "url": "https://www.bok.or.kr/eng/bbs/E0000634/view.do?depth=400069&menuNo=400069&nttId=11067595&oldMenuNo=400007&programType=newsDataEng&relate=Y",
+      "reported": "2026-12-09",
+      "reportedAt": "2026-12-09T08:00:00+09:00",
+      "event": "2026-12-09（三季度初步核算公布）",
+      "topic": {
+        "id": "south-korea-economic-growth",
+        "label": "韩国经济增长"
+      },
+      "update": "12月9日公布三季度初步核算，较10月GDP初值上修0.1个百分点。",
+      "background": "韩国2025年GDP增长1%；2026年前两个季度实际GDP分别环比增长1.8%和0.6%。",
+      "sections": [
+        {
+          "title": "新核算结果较10月初值上修",
+          "paragraphs": [
+            "韩国央行12月9日公布三季度国民收入初步核算结果，实际国内生产总值较二季度增加1.1%，高于10月公布的1.0%初值。按同比口径，韩联社报道实际GDP增速从此前估算的3.4%上修至3.5%。这一统计仍属于初步核算，未来可以继续修订，并非全年增长率。",
+            "实际国民总收入（GNI）环比增加3.8%，高于同期实际GDP增长幅度。GNI与GDP分别侧重国民收入与境内生产，两种增长率并非同一指标，不能把国民收入增速直接当作生产扩张速度。"
+          ]
+        },
+        {
+          "title": "设备投资和出口拉动增长，居民消费表现分化",
+          "paragraphs": [
+            "从支出项目看，三季度出口环比增长2.9%，进口增长3.2%，设备投资增加4.6%，建筑投资增加1.2%，政府支出增加1.8%；私人消费则减少0.2%。出口与进口同时增长，不能仅依据出口增速判断净出口对GDP的贡献。",
+            "韩国央行11月26日曾预测2026年和2027年经济分别增长3.9%和4.1%，并将2027年预测从8月的2.9%显著上调，主要依据是半导体出口表现。上述数字属于此前央行预测，不是本次三季度的实际结果。三季度数据提供了观察投资、外贸和消费能否同步改善的依据。"
+          ]
+        }
+      ],
+      "why": "修订后的国民账户数据显示，外向型产业及企业投资较强，并未伴随私人消费同步扩张。",
+      "impact": "若全球芯片需求继续增长，设备投资与出口可能获得支撑；但消费疲弱、外需变动及能源成本可能影响增长的持续性。",
+      "watch": "12月15日韩国进出口价格指数、后续消费数据及四季度GDP初值。",
+      "evidence": "韩国央行公开统计摘要及发布日程；韩联社与韩国中央日报原文。分项与同比数据由媒体引述央行；未逐表核对附件。",
+      "sources": [
+        {
+          "name": "韩国央行",
+          "url": "https://www.bok.or.kr/eng/bbs/E0000634/view.do?depth=400069&menuNo=400069&nttId=11067595&oldMenuNo=400007&programType=newsDataEng&relate=Y",
+          "note": "实际GDP修订及实际GNI增速"
+        },
+        {
+          "name": "韩联社",
+          "url": "https://en.yna.co.kr/view/AEN20261209001152320",
+          "note": "同比、分项和前期预测"
+        },
+        {
+          "name": "韩国中央日报",
+          "url": "https://www.koreajoongangdaily.com/business/exports-lift-koreas-q3-growth-above-forecasts/13013521",
+          "note": "当地媒体对分项独立报道"
+        },
+        {
+          "name": "韩国央行统计日程",
+          "url": "https://www.bok.or.kr/eng/stats/statsPublictSchdul/listCldr.do?date=2026-12&menuNo=400359",
+          "note": "公布时间和后续数据日程"
+        }
+      ],
+      "glossary": [
+        {
+          "term": "实际GDP",
+          "definition": "扣除价格水平变化后衡量境内最终产品和服务产出的指标，便于比较不同期间的生产规模。",
+          "url": "https://zh.wikipedia.org/wiki/%E5%9C%8B%E5%85%A7%E7%94%9F%E7%94%A2%E7%B8%BD%E5%80%BC"
+        },
+        {
+          "term": "国民总收入（GNI）",
+          "definition": "衡量一国居民取得的总收入，包含境内生产所产生的收入及来自境外的净初次收入。",
+          "url": "https://en.wikipedia.org/wiki/Gross_national_income"
+        }
+      ],
+      "crossWindow": true,
+      "category": "宏观经济",
+      "details": [
+        "韩国央行12月9日公布三季度国民收入初步核算结果，实际国内生产总值较二季度增加1.1%，高于10月公布的1.0%初值。按同比口径，韩联社报道实际GDP增速从此前估算的3.4%上修至3.5%。这一统计仍属于初步核算，未来可以继续修订，并非全年增长率。",
+        "实际国民总收入（GNI）环比增加3.8%，高于同期实际GDP增长幅度。GNI与GDP分别侧重国民收入与境内生产，两种增长率并非同一指标，不能把国民收入增速直接当作生产扩张速度。",
+        "从支出项目看，三季度出口环比增长2.9%，进口增长3.2%，设备投资增加4.6%，建筑投资增加1.2%，政府支出增加1.8%；私人消费则减少0.2%。出口与进口同时增长，不能仅依据出口增速判断净出口对GDP的贡献。",
+        "韩国央行11月26日曾预测2026年和2027年经济分别增长3.9%和4.1%，并将2027年预测从8月的2.9%显著上调，主要依据是半导体出口表现。上述数字属于此前央行预测，不是本次三季度的实际结果。三季度数据提供了观察投资、外贸和消费能否同步改善的依据。"
+      ],
+      "photo": {
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Busan_Container_Terminal_2006.jpg",
+        "credit": "Niels Johannes",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "label": "资料图 · 韩国釜山集装箱码头，2006年3月29日",
+        "alt": "釜山港的集装箱船与装卸起重机",
+        "kind": "reference-photo",
+        "url": "/media/dbba80b6c35c40df1ff35ac8ca36fe6ddfea8db8e96989ab2afa0a926fae6df8.webp",
+        "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/7/70/Busan_Container_Terminal_2006.jpg",
+        "modifications": "仅调整分辨率与编码，不改变画面内容"
+      }
+    },
+    {
+      "id": "singapore-drink-driving-alcohol-limit-20261208",
+      "level": "B",
+      "channel": "社会、文化与公共政策",
+      "region": "东南亚",
+      "title": "新加坡将于2027年3月1日下调酒驾法定酒精浓度上限",
+      "summary": "新加坡政府宣布，自2027年3月1日起，血液酒精浓度法定上限由每100毫升80毫克降至30毫克，呼气酒精浓度上限也将下调。",
+      "source": "新加坡内政部",
+      "url": "https://www.mha.gov.sg/media-room/newsroom/national-road-safety-anti-drink-drive-campaign/",
+      "reported": "2026-12-08",
+      "event": "2026-12-08",
+      "topic": {
+        "id": "singapore-road-safety-policy",
+        "label": "新加坡道路安全政策"
+      },
+      "update": "部长在12月8日道路安全活动上明确调整数值及实施日期。",
+      "sections": [
+        {
+          "title": "新标准及生效时间",
+          "paragraphs": [
+            "新加坡律政部长兼内政部第二部长唐振辉12月8日宣布，2027年3月1日起，呼气酒精浓度法定上限将从每100毫升35微克降至15微克，血液酒精浓度上限将从每100毫升80毫克降至30毫克。CNA报道，现行标准自1985年实施。",
+            "内政部披露，2026年上半年有888人因酒驾被捕，上年同期为874人。政府将通过交通警察执法及餐饮场所宣传加强预防。新标准尚未到实施日，驾驶者不应将法定上限理解为饮酒后驾车的安全界限。"
+          ]
+        }
+      ],
+      "why": "调整同时覆盖呼气和血液检测标准，影响所有在新加坡驾驶的道路使用者。",
+      "impact": "执法界限将降低，司机需避免饮酒后驾驶；政策实际效果仍需由实施后的事故及执法数据评估。",
+      "watch": "2027年3月1日实施及后续执法数据。",
+      "evidence": "新加坡内政部部长讲话原文及CNA独立报道。",
+      "sources": [
+        {
+          "name": "新加坡内政部",
+          "url": "https://www.mha.gov.sg/media-room/newsroom/national-road-safety-anti-drink-drive-campaign/",
+          "note": "官方宣布日期、数值及执法安排"
+        },
+        {
+          "name": "CNA",
+          "url": "https://www.channelnewsasia.com/singapore/lower-prescribed-alcohol-limits-drink-driving-edwin-tong-6618111",
+          "note": "当地媒体报道及原标准历史"
+        }
+      ],
+      "glossary": [],
+      "crossWindow": true,
+      "category": "社会、文化与公共政策",
+      "details": [
+        "新加坡律政部长兼内政部第二部长唐振辉12月8日宣布，2027年3月1日起，呼气酒精浓度法定上限将从每100毫升35微克降至15微克，血液酒精浓度上限将从每100毫升80毫克降至30毫克。CNA报道，现行标准自1985年实施。",
+        "内政部披露，2026年上半年有888人因酒驾被捕，上年同期为874人。政府将通过交通警察执法及餐饮场所宣传加强预防。新标准尚未到实施日，驾驶者不应将法定上限理解为饮酒后驾车的安全界限。"
+      ],
+      "photo": {
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Car_traveling_along_road_in_Singapore.jpg",
+        "credit": "Teojincheng",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "label": "资料图 · 新加坡Cantonment Road，2023年10月7日",
+        "alt": "新加坡城市道路上一辆行驶中的汽车",
+        "kind": "reference-photo",
+        "url": "/media/39f4365b3b1d7d202a5efe605f015d49d47656d9459b6376ed8cf672abcda22f.webp",
+        "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0e/Car_traveling_along_road_in_Singapore.jpg",
+        "modifications": "仅调整分辨率与编码，不改变画面内容"
+      }
+    }
+  ],
+  "market": [],
+  "calendar": [
+    {
+      "time": "2026-12-09T22:45:00+08:00",
+      "title": "加拿大央行利率决议",
+      "url": "https://www.bankofcanada.ca/2026/12/bank-of-canada-interest-rate-announcement-2026-12-9/"
+    },
+    {
+      "time": "2026-12-10T03:00:00+08:00",
+      "title": "美联储利率决议",
+      "url": "https://www.federalreserve.gov/newsevents/2026-december.htm"
+    },
+    {
+      "time": "2026-12-10T03:30:00+08:00",
+      "title": "美联储新闻发布会",
+      "url": "https://www.federalreserve.gov/newsevents/2026-december.htm"
+    },
+    {
+      "time": "2026-12-15T05:00:00+08:00",
+      "title": "韩国11月进出口价格指数",
+      "url": "https://www.bok.or.kr/eng/stats/statsPublictSchdul/listCldr.do?date=2026-12&menuNo=400359"
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 2
+  },
+  "photoStatus": {
+    "total": 2,
+    "ready": 2,
+    "pending": []
+  }
+}
