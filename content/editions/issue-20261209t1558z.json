@@ -1,0 +1,205 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261209t1558z",
+  "windowStart": "2026-12-09T15:00:55Z",
+  "windowEnd": "2026-12-09T15:58:54Z",
+  "publishedAt": "2026-12-09T15:58:54Z",
+  "label": "12月10日0时版",
+  "total": 2,
+  "counts": {
+    "S": 0,
+    "A": 1,
+    "B": 1,
+    "C": 0
+  },
+  "story_ids": [
+    "us-supreme-court-third-country-removals-hearing-20261209",
+    "france-2027-presidential-election-date-consultations-20261209"
+  ],
+  "coverage": "12频道分项及组合检索；重点覆盖北美、欧洲、日韩、南亚、中东、非洲；各地区独立连续覆盖及历史缺口仍不完整。",
+  "crossWindowCount": 1,
+  "stories": [
+    {
+      "id": "us-supreme-court-third-country-removals-hearing-20261209",
+      "level": "A",
+      "channel": "社会、文化与公共政策",
+      "region": "北美、拉美、非洲",
+      "title": "美国最高法院开始审理第三国遣返政策争议",
+      "summary": "美国最高法院12月9日就联邦政府将移民遣送至非原籍国的程序是否合法举行口头辩论，案件涉及行政权限、司法审查和遣返前的保护程序，尚无最终判决。",
+      "source": "美国最高法院",
+      "url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26-426.html",
+      "reported": "2026-12-09",
+      "event": "2026-12-09",
+      "topic": {
+        "id": "us-third-country-removals",
+        "label": "美国第三国遣返政策"
+      },
+      "update": "最高法院开始实体争议的口头辩论，区别于此前临时中止下级法院判决的程序性决定。",
+      "crossWindow": false,
+      "sections": [
+        {
+          "title": "案件进入实体审理",
+          "paragraphs": [
+            "最高法院案号26-426，申请方为美国国土安全部等，答辩方为D.V.D.等。马萨诸塞州联邦地区法院于2月25日作出判决，第一巡回上诉法院于9月18日作出相关裁决；9月29日最高法院暂停执行地区法院判决，并同意受理上诉。10月1日确定12月9日举行口头辩论。",
+            "最高法院要求双方陈述三个核心问题：地区法院是否拥有管辖权，是否有权作出适用于整个诉讼群体的宣告性救济并撤销行政措施，以及政府的遣返指引是否符合移民法、宪法正当程序和禁止酷刑相关法律及实施规定。这意味着法院不仅审查具体遣返程序，也将处理司法救济范围。"
+          ]
+        },
+        {
+          "title": "政府与移民代理人的争议",
+          "paragraphs": [
+            "政府主张遣返安排属于行政部门的法定裁量，额外程序可能阻碍执行。移民一方则认为，即使目的地不是原籍国，当事人也应获得充分通知及提出受迫害或酷刑风险的机会。美联社报道，部分移民不能返回原籍国，是因为当地不接收或存在人身安全风险。",
+            "9月29日的暂停执行决定在最高法院发出本案裁判结果前继续有效，三名大法官当时不同意给予该项临时救济。现阶段不能从口头辩论推定最终裁判方向。遣返程序是否需要调整，取决于法院对上述法律问题的认定。"
+          ]
+        }
+      ],
+      "background": "案件源于2025年第三国遣返程序的集体诉讼。",
+      "why": "法院将同时处理行政裁量、移民保护程序及下级法院救济权限。",
+      "impact": "若裁判要求加强事先通知或风险审查，相关移民遣返程序可能需要调整；若维持现行政策，则行政机关的程序裁量可能继续保留。",
+      "watch": "最高法院案号26-426的口头辩论记录及最终判决，判决时间未公布。",
+      "evidence": "最高法院公开案卷与Reuters、AP独立报道；辩论尚未结束时的报道，不把双方主张或法官提问当作裁判结论。不同机构对遣返规模的估计口径不一致，未引用。",
+      "sources": [
+        {
+          "name": "Reuters",
+          "url": "https://www.reuters.com/legal/government/supreme-court-weighs-trump-deportations-countries-where-migrants-have-no-ties-2026-12-09/",
+          "note": "确认当天已开始辩论及双方争议"
+        },
+        {
+          "name": "AP",
+          "url": "https://apnews.com/article/ab08364cec3d629a7e49fdf93676d9ac",
+          "note": "独立报道及背景"
+        },
+        {
+          "name": "Immigration Equality",
+          "url": "https://immigrationequality.org/press/press-releases-2/media-advisory-scotus-to-hear-arguments-on-trump-admins-cruel-forced-deportations-to-third-countries-impacting-refugees-including-lgbtq-immigrants/",
+          "note": "确认当天预定辩论时间，系参与方公开说明"
+        }
+      ],
+      "glossary": [
+        {
+          "term": "正当法律程序",
+          "definition": "国家行使权力时须遵循适用的法律规则和原则，尊重个人依法享有的权利。",
+          "url": "https://en.wikipedia.org/wiki/Due_process"
+        }
+      ],
+      "photo": {
+        "kind": "reference-photo",
+        "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/U.S._Supreme_Court_building-m.jpg/960px-U.S._Supreme_Court_building-m.jpg",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:U.S._Supreme_Court_building-m.jpg",
+        "credit": "Carol M. Highsmith / Library of Congress, Prints and Photographs Division",
+        "license": "公共领域（PD-Highsmith）",
+        "label": "美国华盛顿最高法院大楼，1980—2006年间资料照",
+        "alt": "美国最高法院大楼正面",
+        "url": "/media/5a7ed18e71c25469212012abb8f0d6e1775a65ff008e47e63a77bff3ee9b58d6.webp"
+      },
+      "category": "社会、文化与公共政策",
+      "details": [
+        "最高法院案号26-426，申请方为美国国土安全部等，答辩方为D.V.D.等。马萨诸塞州联邦地区法院于2月25日作出判决，第一巡回上诉法院于9月18日作出相关裁决；9月29日最高法院暂停执行地区法院判决，并同意受理上诉。10月1日确定12月9日举行口头辩论。",
+        "最高法院要求双方陈述三个核心问题：地区法院是否拥有管辖权，是否有权作出适用于整个诉讼群体的宣告性救济并撤销行政措施，以及政府的遣返指引是否符合移民法、宪法正当程序和禁止酷刑相关法律及实施规定。这意味着法院不仅审查具体遣返程序，也将处理司法救济范围。",
+        "政府主张遣返安排属于行政部门的法定裁量，额外程序可能阻碍执行。移民一方则认为，即使目的地不是原籍国，当事人也应获得充分通知及提出受迫害或酷刑风险的机会。美联社报道，部分移民不能返回原籍国，是因为当地不接收或存在人身安全风险。",
+        "9月29日的暂停执行决定在最高法院发出本案裁判结果前继续有效，三名大法官当时不同意给予该项临时救济。现阶段不能从口头辩论推定最终裁判方向。遣返程序是否需要调整，取决于法院对上述法律问题的认定。"
+      ]
+    },
+    {
+      "id": "france-2027-presidential-election-date-consultations-20261209",
+      "level": "B",
+      "channel": "国际政治与外交",
+      "region": "欧洲",
+      "title": "法国总统要求重新磋商2027年总统选举日期",
+      "summary": "法国政府发言人12月9日宣布，马克龙要求内政部长就总统选举日期与候选人及政党重新磋商，现行选举日期尚未改变。",
+      "source": "Reuters（Boursorama转载）",
+      "url": "https://www.boursorama.com/actualite-economique/actualites/france-des-consultations-sur-les-dates-de-la-presidentielle-annonce-lefevre-e60f693e6b78f92de19d80534a22da01",
+      "reported": "2026-12-09",
+      "reportedAt": "2026-12-09T12:18:00+01:00",
+      "event": "2026-12-09",
+      "topic": {
+        "id": "france-2027-presidential-election",
+        "label": "法国2027年总统选举"
+      },
+      "update": "政府由此前维持原日期的立场转为组织新一轮磋商。",
+      "crossWindow": true,
+      "details": [
+        "法国政府7月公布的日程规定，本土首轮投票为2027年4月18日，第二轮为5月2日；部分海外地区提前一天投票。",
+        "第二轮紧邻五一劳动节，多名政治人士要求将两轮投票分别提前到4月11日和25日。政府发言人表示将听取候选人与各政党意见，未承诺修改日期。"
+      ],
+      "background": "现行日期由2026年7月1日部长会议确定。",
+      "why": "五一活动与选举安排相邻，引发部分政治人士对组织及公共秩序的担忧。",
+      "impact": "若日期最终调整，竞选活动及选举组织安排可能相应变化；目前仍以正式公布的日程为准。",
+      "watch": "法国政府是否发布新的选举日程。",
+      "evidence": "Reuters与AFP分别报道同一政府发布会，政府公共服务网站核验现行日程；并非正式改期决定。",
+      "sources": [
+        {
+          "name": "AFP（Boursorama转载）",
+          "url": "https://www.boursorama.com/actualite-economique/actualites/macron-a-demande-a-nunez-de-nouvelles-consultations-sur-les-dates-de-la-presidentielle-9f9852972d4a21cedfa0731ca6aaa1a4",
+          "note": "独立报道"
+        },
+        {
+          "name": "法国政府公共服务网站",
+          "url": "https://www.service-public.gouv.fr/particuliers/actualites/A15053",
+          "note": "核验原定投票日期及海外地区安排"
+        }
+      ],
+      "glossary": [],
+      "photo": {
+        "kind": "reference-photo",
+        "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Palais_de_l%27Elys%C3%A9e_-_Grille_d%27honneur.JPG/960px-Palais_de_l%27Elys%C3%A9e_-_Grille_d%27honneur.JPG",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Palais_de_l%27Elys%C3%A9e_-_Grille_d%27honneur.JPG",
+        "credit": "Erwmat",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "label": "巴黎爱丽舍宫正门，2013年9月3日资料照",
+        "alt": "巴黎爱丽舍宫正门与法国国旗",
+        "url": "/media/7bbea4d80d5556f009708c77b2e66f97277566f1fc4242a1c22d23a66fefbfd2.webp"
+      },
+      "category": "国际政治与外交"
+    }
+  ],
+  "market": [],
+  "calendar": [
+    {
+      "date": "2026-12-10",
+      "time": "03:00",
+      "title": "美联储利率决议",
+      "url": "https://www.federalreserve.gov/newsevents/2026-december.htm"
+    },
+    {
+      "date": "2026-12-10",
+      "time": "03:30",
+      "title": "美联储新闻发布会",
+      "url": "https://www.federalreserve.gov/newsevents/2026-december.htm"
+    },
+    {
+      "date": "2026-12-10",
+      "time": "23:00",
+      "title": "美联储公开理事会会议",
+      "url": "https://www.federalreserve.gov/newsevents/2026-december.htm"
+    },
+    {
+      "date": "2026-12-11",
+      "time": "01:00",
+      "title": "美国金融账户统计",
+      "url": "https://www.federalreserve.gov/newsevents/2026-december.htm"
+    },
+    {
+      "date": "2026-12-12",
+      "time": "03:00",
+      "title": "美联储理事沃勒参加支付主题讨论",
+      "url": "https://www.federalreserve.gov/newsevents/2026-december.htm"
+    },
+    {
+      "date": "2026-12-12",
+      "time": "03:15",
+      "title": "美联储理事库克发表金融稳定主题讲话",
+      "url": "https://www.federalreserve.gov/newsevents/2026-december.htm"
+    },
+    {
+      "date": "2026-12-16",
+      "time": "22:15",
+      "title": "美国工业生产和产能利用率",
+      "url": "https://www.federalreserve.gov/newsevents/2026-december.htm"
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 2
+  }
+}
