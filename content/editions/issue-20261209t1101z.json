@@ -1,0 +1,454 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261209t1101z",
+  "windowStart": "2026-12-09T10:04:03Z",
+  "windowEnd": "2026-12-09T11:01:16Z",
+  "publishedAt": "2026-12-09T11:01:16Z",
+  "label": "12月9日19时版",
+  "total": 5,
+  "counts": {
+    "S": 0,
+    "A": 2,
+    "B": 2,
+    "C": 1
+  },
+  "story_ids": [
+    "north-korea-ballistic-launch-20261209",
+    "volkswagen-restructuring-guidance-20261208",
+    "tui-fy2026-results-20261209",
+    "latvia-vdd-espionage-prosecution-request-20261209",
+    "iraq-gta-vi-distribution-ban-20261209"
+  ],
+  "coverage": {
+    "status": "incomplete",
+    "actualSearchRange": "12月8日至12月9日11:01 UTC，分项与组合检索；本窗口重点核对",
+    "channelsCompleted": 0,
+    "regionsCompleted": 0,
+    "channelsSearched": [
+      "国际政治与外交",
+      "战争与国际安全",
+      "宏观经济",
+      "全球资本市场",
+      "商业与企业",
+      "人工智能与软件",
+      "半导体与先进制造",
+      "能源与大宗商品",
+      "科学与前沿技术",
+      "医学与生命科学",
+      "环境与气候",
+      "社会、文化与公共政策"
+    ],
+    "note": "正式归档67期及两份增补已回读；未完成各地区独立连续覆盖；未推进历史连续水位。"
+  },
+  "crossWindowCount": 4,
+  "stories": [
+    {
+      "id": "north-korea-ballistic-launch-20261209",
+      "level": "A",
+      "channel": "战争与国际安全",
+      "category": "战争与国际安全",
+      "region": "日韩",
+      "title": "韩国军方通报朝鲜发射多枚短程弹道导弹，韩方召开紧急安全会议",
+      "summary": "韩国总统府要求有关部门加强监测并维持应对准备，日本亦报告疑似导弹发射。",
+      "source": "韩联社",
+      "url": "https://en.yna.co.kr/view/AEN20261209010600315",
+      "reported": "2026-12-09",
+      "event": "2026-12-09",
+      "topic": {
+        "id": "korean-peninsula-security",
+        "label": "朝鲜半岛安全"
+      },
+      "update": "韩国军方公布发射情况及总统府紧急会议结果。",
+      "sections": [
+        {
+          "title": "韩日通报及应对",
+          "paragraphs": [
+            "韩联社17:05北京时间报道，总统府国家安保室召开紧急会议，国防部及联合参谋本部相关人员参加。会议评估了安全形势及韩军应对准备，并要求有关部门继续密切关注动态。",
+            "日本也发布疑似导弹发射通知。路透社援引日本海上保安厅称，首次发现的目标似乎落在日本专属经济区之外；具体情况仍在评估。美联社另从首尔和东京报道韩日通报。"
+          ]
+        },
+        {
+          "title": "外交背景与证据边界",
+          "paragraphs": [
+            "美联社称，这是朝鲜约40天以来首次公开报道的弹道导弹发射。此前朝鲜领导人已访问中国。韩国军方表示正与美国和日本交换信息，韩方呼吁停止相关活动。",
+            "韩国总统府认为此次发射违反联合国安理会决议。路透社报道，朝鲜长期反对相关限制，主张其国防权利。目前没有朝方就本次活动发布的可核实说明，亦无证据证明此事已导致外交会谈取消。"
+          ]
+        }
+      ],
+      "details": [
+        "韩联社17:05北京时间报道，总统府国家安保室召开紧急会议，国防部及联合参谋本部相关人员参加。会议评估了安全形势及韩军应对准备，并要求有关部门继续密切关注动态。",
+        "日本也发布疑似导弹发射通知。路透社援引日本海上保安厅称，首次发现的目标似乎落在日本专属经济区之外；具体情况仍在评估。美联社另从首尔和东京报道韩日通报。",
+        "美联社称，这是朝鲜约40天以来首次公开报道的弹道导弹发射。此前朝鲜领导人已访问中国。韩国军方表示正与美国和日本交换信息，韩方呼吁停止相关活动。",
+        "韩国总统府认为此次发射违反联合国安理会决议。路透社报道，朝鲜长期反对相关限制，主张其国防权利。目前没有朝方就本次活动发布的可核实说明，亦无证据证明此事已导致外交会谈取消。"
+      ],
+      "background": "美朝2019年谈判未能达成协议，后续接触仍存在分歧。",
+      "why": "韩日安全部门需要更新对朝鲜军事活动的判断。",
+      "impact": "短期影响主要表现为安全监测与外交协调；不能将其等同于已经发生的武装冲突。",
+      "watch": "韩日官方后续评估、朝方通报及外交接触。",
+      "evidence": "韩联社引述总统府发布内容；Reuters、AP独立报道并引用韩日当局，尚未获得朝方原始公告。",
+      "sources": [
+        {
+          "name": "Reuters",
+          "url": "https://www.reuters.com/world/asia-pacific/north-korea-fires-unidentified-projectile-toward-sea-off-its-east-coast-seoul-2026-12-09/",
+          "note": "韩日通报及外交背景"
+        },
+        {
+          "name": "AP",
+          "url": "https://apnews.com/article/korea-south-north-launch-projectile-65dd6b7732aff84d1dcbe4ee7421bd8f",
+          "note": "韩国、日本回应与背景"
+        }
+      ],
+      "glossary": [
+        {
+          "term": "弹道导弹",
+          "definition": "一种飞行过程主要遵循弹道轨迹的导弹。",
+          "url": "https://zh.wikipedia.org/wiki/%E5%BC%B9%E9%81%93%E5%AF%BC%E5%BC%B9"
+        }
+      ],
+      "crossWindow": true,
+      "photoCandidate": {
+        "kind": "reference-photo",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/d/d8/Koreanpeninsula.png",
+        "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d8/Koreanpeninsula.png",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Koreanpeninsula.png",
+        "credit": "Andrewssi2",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "label": "资料图 · 朝鲜半岛地理图，2013年",
+        "alt": "朝鲜半岛地理示意，不表示发射位置或路径"
+      },
+      "reportedAt": "2026-12-09T09:05:00Z",
+      "photo": {
+        "kind": "reference-photo",
+        "url": "/media/59a88f11d2d6ace84561e5619da1b2496ed01d93e1b49c679f869663d52bbe1c.webp",
+        "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d8/Koreanpeninsula.png",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Koreanpeninsula.png",
+        "credit": "Andrewssi2",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "label": "资料图 · 朝鲜半岛地理图，2013年",
+        "alt": "朝鲜半岛地理示意，不表示发射位置或路径"
+      }
+    },
+    {
+      "id": "volkswagen-restructuring-guidance-20261208",
+      "level": "A",
+      "channel": "半导体与先进制造",
+      "category": "半导体与先进制造",
+      "region": "欧洲",
+      "title": "大众汽车加快德国人员调整，预计新增35亿欧元重组费用",
+      "summary": "计划涉及约1.5万名员工；出售Everllence控股权预计年内交割，全年收入预期下调至3100亿欧元。",
+      "source": "Volkswagen Group",
+      "url": "https://www.volkswagen-group.com/en/press-releases/volkswagen-group-accelerates-implementation-of-future-plan-and-raises-forecast-for-2026-20906",
+      "reported": "2026-12-08",
+      "event": "2026-12-08",
+      "topic": {
+        "id": "volkswagen-restructuring",
+        "label": "大众汽车集团经营重组"
+      },
+      "update": "集团发布人员调整、资产处置及全年业绩指引更新。",
+      "sections": [
+        {
+          "title": "人员调整与成本确认",
+          "paragraphs": [
+            "大众汽车12月8日宣布扩大自愿离职安排，并将部分退休计划覆盖范围扩大至1970和1971年出生的员工。计划短期减少约7500个职位，另有约8000人符合新增退休安排，主要涉及德国非生产岗位。双方自愿是协议的原则，不能视为人员均已离职。",
+            "相关措施预计产生35亿欧元重组费用，于2026年确认，现金支出则主要在2027年发生。Reuters于9日补充报道市场反应，分析师对成本节约预期存在不同判断。"
+          ]
+        },
+        {
+          "title": "资产出售和业绩预测",
+          "paragraphs": [
+            "集团预计此前与贝恩资本达成的Everllence 51%股权出售可在年底前完成。公司预计交易带来约50亿欧元账面收益及汽车部门逾60亿欧元现金流入，但交割尚待有关程序完成。",
+            "全年营收预计由3150亿降至3100亿欧元。包含特殊项目的营业利润率预计约1%，剔除特殊项目则约3.5%，低于此前4%左右的预期。汽车部门净现金流预期由30亿至60亿上调至100亿至120亿欧元，主要反映拟议处置影响。"
+          ]
+        }
+      ],
+      "details": [
+        "大众汽车12月8日宣布扩大自愿离职安排，并将部分退休计划覆盖范围扩大至1970和1971年出生的员工。计划短期减少约7500个职位，另有约8000人符合新增退休安排，主要涉及德国非生产岗位。双方自愿是协议的原则，不能视为人员均已离职。",
+        "相关措施预计产生35亿欧元重组费用，于2026年确认，现金支出则主要在2027年发生。Reuters于9日补充报道市场反应，分析师对成本节约预期存在不同判断。",
+        "集团预计此前与贝恩资本达成的Everllence 51%股权出售可在年底前完成。公司预计交易带来约50亿欧元账面收益及汽车部门逾60亿欧元现金流入，但交割尚待有关程序完成。",
+        "全年营收预计由3150亿降至3100亿欧元。包含特殊项目的营业利润率预计约1%，剔除特殊项目则约3.5%，低于此前4%左右的预期。汽车部门净现金流预期由30亿至60亿上调至100亿至120亿欧元，主要反映拟议处置影响。"
+      ],
+      "background": "集团6月已宣布出售Everllence多数股权协议。",
+      "why": "费用确认、现金支付及资产出售是三个不同口径，影响盈利质量和流动性分析。",
+      "impact": "如果人员措施与处置顺利执行，现金流可能改善，但资产出售收益不代表持续经营利润改善。",
+      "watch": "2026年底资产交割、2027年现金支出及全年财务报告。",
+      "evidence": "公司正式公告与Reuters独立报道；未来业绩、重组及处置效应均为管理层预计。",
+      "sources": [
+        {
+          "name": "Reuters",
+          "url": "https://www.reuters.com/markets/europe/porsche-se-revises-up-2026-profit-guidance-after-volkswagens-everllence-deal-2026-12-08/",
+          "note": "独立报道重组及业绩调整"
+        },
+        {
+          "name": "Reuters",
+          "url": "https://www.reuters.com/markets/stocks/volkswagen-shares-gain-after-group-flags-38-billion-job-cut-costs-2026-12-09/",
+          "note": "市场及分析师回应"
+        }
+      ],
+      "glossary": [
+        {
+          "term": "营业利润率",
+          "definition": "营业利润与营业收入的比率，用于衡量经营获利水平。",
+          "url": "https://en.wikipedia.org/wiki/Operating_margin"
+        }
+      ],
+      "crossWindow": true,
+      "photoCandidate": {
+        "kind": "reference-photo",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/VW-factory-wolfsburg_hg.jpg/960px-VW-factory-wolfsburg_hg.jpg",
+        "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/VW-factory-wolfsburg_hg.jpg/960px-VW-factory-wolfsburg_hg.jpg",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:VW-factory-wolfsburg_hg.jpg",
+        "credit": "Hannes Grobe",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+        "label": "资料图 · 大众汽车沃尔夫斯堡旧主楼，2008年",
+        "alt": "沃尔夫斯堡大众汽车厂区旧主楼"
+      },
+      "photo": {
+        "kind": "reference-photo",
+        "url": "/media/38c4df388878ea70fae9d0e721b31e204e6721468056960046e854d2cb24a435.webp",
+        "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/VW-factory-wolfsburg_hg.jpg/960px-VW-factory-wolfsburg_hg.jpg",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:VW-factory-wolfsburg_hg.jpg",
+        "credit": "Hannes Grobe",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+        "label": "资料图 · 大众汽车沃尔夫斯堡旧主楼，2008年",
+        "alt": "沃尔夫斯堡大众汽车厂区旧主楼"
+      }
+    },
+    {
+      "id": "tui-fy2026-results-20261209",
+      "level": "B",
+      "channel": "商业与企业",
+      "category": "商业与企业",
+      "region": "欧洲、全球",
+      "title": "旅游集团TUI公布全年业绩，调整后营业利润12.8亿欧元",
+      "summary": "拟提高每股股息至0.18欧元，邮轮表现强劲，旅行运营与航空业务利润下滑。",
+      "source": "TUI Group",
+      "url": "https://www.tuigroup.com/en/newsroom/news/tui-annual-results-underlying-ebit-of-128-billion-euros-at-the-upper-end-of-guidance-dividend-to-rise-from-010-euros-to-018-euros",
+      "reported": "2026-12-09",
+      "event": "2026-12-09",
+      "topic": {
+        "id": "tui-travel-results",
+        "label": "TUI经营与旅游需求"
+      },
+      "update": "公布截至9月30日的财年结果和下一年度指引。",
+      "sections": [
+        {
+          "title": "财年业绩及分部",
+          "paragraphs": [
+            "2026财年营收235亿欧元，按固定汇率同比下降3%；调整后营业利润12.8亿欧元，位于此前12亿至13亿欧元指引区间上端。邮轮业务调整后营业利润5.2亿欧元，同比增8%；旅行运营与航空分部由2亿降至4000万欧元。",
+            "管理层拟将每股股息由0.10欧元提高至0.18欧元，须待2027年2月9日股东大会审议。下一财年调整后营业利润预计13亿至15亿欧元，属于公司预测。"
+          ]
+        }
+      ],
+      "details": [
+        "2026财年营收235亿欧元，按固定汇率同比下降3%；调整后营业利润12.8亿欧元，位于此前12亿至13亿欧元指引区间上端。邮轮业务调整后营业利润5.2亿欧元，同比增8%；旅行运营与航空分部由2亿降至4000万欧元。",
+        "管理层拟将每股股息由0.10欧元提高至0.18欧元，须待2027年2月9日股东大会审议。下一财年调整后营业利润预计13亿至15亿欧元，属于公司预测。"
+      ],
+      "background": "财年截至2026年9月30日。",
+      "why": "旅行需求与航空燃油成本的变化在不同分部表现不一。",
+      "impact": "邮轮扩张和成本控制可能缓冲航空及旅行运营压力。",
+      "watch": "2027年2月9日股东大会及后续预订数据。",
+      "evidence": "公司公告及交易所信息；独立旅行行业报道补充背景。",
+      "sources": [
+        {
+          "name": "EQS/TradingView",
+          "url": "https://www.tradingview.com/news/eqs%3A47643a3e2094b%3A0-tui-group-full-year-results-to-30-september-2026/",
+          "note": "发行人财报披露时间"
+        },
+        {
+          "name": "TTG",
+          "url": "https://www.ttgmedia.com/travel-industry-news/tui-writes-2026-abnormal-year-travel-earnings-dip-10",
+          "note": "行业媒体业绩报道"
+        }
+      ],
+      "glossary": [],
+      "crossWindow": true,
+      "photoCandidate": {
+        "kind": "reference-photo",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/TUI_Airways_B737-800_%28G-FDZJ%29_%40_MAN%2C_Aug_2017.jpg/960px-TUI_Airways_B737-800_%28G-FDZJ%29_%40_MAN%2C_Aug_2017.jpg",
+        "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/TUI_Airways_B737-800_%28G-FDZJ%29_%40_MAN%2C_Aug_2017.jpg/960px-TUI_Airways_B737-800_%28G-FDZJ%29_%40_MAN%2C_Aug_2017.jpg",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:TUI_Airways_B737-800_%28G-FDZJ%29_%40_MAN%2C_Aug_2017.jpg",
+        "credit": "Riik@mctr",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+        "label": "资料图 · TUI客机在曼彻斯特机场，2017年8月25日",
+        "alt": "TUI Airways客机在曼彻斯特机场降落"
+      },
+      "reportedAt": "2026-12-09T06:00:00Z",
+      "photo": {
+        "kind": "reference-photo",
+        "url": "/media/f6e770a6110168767a6c989a47ac6154358af072285bfb28a8cb8dfc3955052c.webp",
+        "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/TUI_Airways_B737-800_%28G-FDZJ%29_%40_MAN%2C_Aug_2017.jpg/960px-TUI_Airways_B737-800_%28G-FDZJ%29_%40_MAN%2C_Aug_2017.jpg",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:TUI_Airways_B737-800_%28G-FDZJ%29_%40_MAN%2C_Aug_2017.jpg",
+        "credit": "Riik@mctr",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+        "label": "资料图 · TUI客机在曼彻斯特机场，2017年8月25日",
+        "alt": "TUI Airways客机在曼彻斯特机场降落"
+      }
+    },
+    {
+      "id": "latvia-vdd-espionage-prosecution-request-20261209",
+      "level": "B",
+      "channel": "战争与国际安全",
+      "category": "战争与国际安全",
+      "region": "欧洲",
+      "title": "拉脱维亚国家安全部门请求检方对两名涉嫌间谍活动人员启动刑事追诉",
+      "summary": "两名嫌疑人此前被拘留，国家安全部门已完成调查并移交追诉请求。",
+      "source": "Latvian State Security Service",
+      "url": "https://vdd.gov.lv/en/news/press-releases/vdd-seeks-criminal-prosecution-against-two-persons-for-espionage-on-behalf-of-russias-gru",
+      "reported": "2026-12-09",
+      "event": "2026-12-09",
+      "topic": {
+        "id": "europe-hybrid-threat-cooperation",
+        "label": "欧洲安全与社会韧性"
+      },
+      "update": "VDD公开调查结案及请求追诉的新进展。",
+      "sections": [
+        {
+          "title": "调查移交",
+          "paragraphs": [
+            "拉脱维亚国家安全局称，案件于6月27日立案，两名拉脱维亚公民因涉嫌为外国情报部门搜集国防信息被拘留，调查于12月4日结束。12月9日，VDD公布已请求检察机关启动刑事追诉。",
+            "Reuters报道俄罗斯使馆未立即回应，记者也未能联系嫌疑人或其律师。安全机构披露的是调查指控，尚非法院定罪。"
+          ]
+        }
+      ],
+      "details": [
+        "拉脱维亚国家安全局称，案件于6月27日立案，两名拉脱维亚公民因涉嫌为外国情报部门搜集国防信息被拘留，调查于12月4日结束。12月9日，VDD公布已请求检察机关启动刑事追诉。",
+        "Reuters报道俄罗斯使馆未立即回应，记者也未能联系嫌疑人或其律师。安全机构披露的是调查指控，尚非法院定罪。"
+      ],
+      "background": "拉脱维亚为欧盟及北约成员国。",
+      "why": "跨境情报活动与关键设施保护相关。",
+      "impact": "案件后续可能影响地区安全政策，但不等同于已证实的其他事件。",
+      "watch": "检方是否正式起诉及法院公开程序。",
+      "evidence": "VDD原始公告及Reuters独立报道；案件尚未判决。",
+      "sources": [
+        {
+          "name": "Reuters",
+          "url": "https://www.reuters.com/world/europe/latvia-seeks-prosecution-two-people-spying-behalf-russia-2026-12-09/",
+          "note": "独立报道及回应情况"
+        }
+      ],
+      "glossary": [],
+      "crossWindow": true,
+      "photoCandidate": {
+        "kind": "reference-photo",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Saeima_in_Riga.jpg/960px-Saeima_in_Riga.jpg",
+        "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Saeima_in_Riga.jpg/960px-Saeima_in_Riga.jpg",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Saeima_in_Riga.jpg",
+        "credit": "Barnos",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "label": "资料图 · 拉脱维亚里加议会建筑，2022年7月",
+        "alt": "里加议会建筑外观，非案件现场"
+      },
+      "photo": {
+        "kind": "reference-photo",
+        "url": "/media/d786eb98c60006f0c59b70f1345f5c2abb3b9a12a6f6ed30266e5a824d883c49.webp",
+        "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Saeima_in_Riga.jpg/960px-Saeima_in_Riga.jpg",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Saeima_in_Riga.jpg",
+        "credit": "Barnos",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "label": "资料图 · 拉脱维亚里加议会建筑，2022年7月",
+        "alt": "里加议会建筑外观，非案件现场"
+      }
+    },
+    {
+      "id": "iraq-gta-vi-distribution-ban-20261209",
+      "level": "C",
+      "channel": "社会、文化与公共政策",
+      "category": "社会、文化与公共政策",
+      "region": "中东",
+      "title": "伊拉克媒体监管机构宣布禁止GTA VI传播",
+      "summary": "监管机构以保护未成年人免受有害数字内容影响为由，警告不要销售或分发该游戏。",
+      "source": "Reuters",
+      "url": "https://www.reuters.com/world/middle-east/iraqs-media-regulator-bans-grand-theft-auto-vi-state-media-reports-2026-12-09/",
+      "reported": "2026-12-09",
+      "event": "2026-12-09",
+      "topic": {
+        "id": "iraq-digital-content-regulation",
+        "label": "伊拉克数字内容监管"
+      },
+      "update": "伊拉克媒体披露监管决定。",
+      "sections": [
+        {
+          "title": "监管决定",
+          "paragraphs": [
+            "伊拉克通信与媒体委员会宣布禁止游戏《侠盗猎车手VI》在当地销售、流通。当地媒体称，监管机构将依据电子游戏监管规定处理违规分发行为。"
+          ]
+        }
+      ],
+      "details": [
+        "伊拉克通信与媒体委员会宣布禁止游戏《侠盗猎车手VI》在当地销售、流通。当地媒体称，监管机构将依据电子游戏监管规定处理违规分发行为。"
+      ],
+      "background": "",
+      "why": "涉及数字内容与未成年人保护政策。",
+      "impact": "影响游戏当地分发，具体执行情况待观察。",
+      "watch": "监管机构执行公告。",
+      "evidence": "Reuters引述国家通讯社，Baghdad Today转述监管声明；未取得监管网站原文。",
+      "sources": [
+        {
+          "name": "Baghdad Today",
+          "url": "https://baghdadtoday.news/307857-gta-vi-30.html",
+          "note": "当地媒体转述监管机构声明"
+        }
+      ],
+      "glossary": [],
+      "crossWindow": false,
+      "photoCandidate": {
+        "kind": "reference-photo",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Grand_Theft_Auto_Logo.png/960px-Grand_Theft_Auto_Logo.png",
+        "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Grand_Theft_Auto_Logo.png/960px-Grand_Theft_Auto_Logo.png",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Grand_Theft_Auto_Logo.png",
+        "credit": "Rockstar Games",
+        "license": "Public domain (simple text logo); trademark",
+        "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-textlogo",
+        "label": "资料图 · Grand Theft Auto系列标识，2023年",
+        "alt": "Grand Theft Auto系列标识，非游戏画面"
+      },
+      "reportedAt": "2026-12-09T10:23:00Z",
+      "photo": {
+        "kind": "reference-photo",
+        "url": "/media/15f2e889bbf39972ef8b9a562297ce3d7b8e65665225f8f085a836fb1e73da26.webp",
+        "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Grand_Theft_Auto_Logo.png/960px-Grand_Theft_Auto_Logo.png",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Grand_Theft_Auto_Logo.png",
+        "credit": "Rockstar Games",
+        "license": "Public domain (simple text logo); trademark",
+        "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-textlogo",
+        "label": "资料图 · Grand Theft Auto系列标识，2023年",
+        "alt": "Grand Theft Auto系列标识，非游戏画面"
+      }
+    }
+  ],
+  "market": [],
+  "calendar": [
+    {
+      "time": "2026-12-09T22:45:00+08:00",
+      "title": "加拿大央行利率决议",
+      "url": "https://www.bankofcanada.ca/2026/12/bank-of-canada-interest-rate-announcement-2026-12-9/"
+    },
+    {
+      "time": "2026-12-10T03:00:00+08:00",
+      "title": "美联储利率决议",
+      "url": "https://www.federalreserve.gov/newsevents/2026-december.htm"
+    },
+    {
+      "time": "2026-12-10T03:30:00+08:00",
+      "title": "美联储新闻发布会",
+      "url": "https://www.federalreserve.gov/newsevents/2026-december.htm"
+    },
+    {
+      "time": "2026-12-16T22:15:00+08:00",
+      "title": "美国工业生产及产能利用率",
+      "url": "https://www.federalreserve.gov/newsevents/2026-december.htm"
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 5
+  }
+}
