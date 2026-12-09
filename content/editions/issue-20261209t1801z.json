@@ -1,0 +1,325 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261209t1801z",
+  "windowStart": "2026-12-09T16:56:14Z",
+  "windowEnd": "2026-12-09T18:01:45Z",
+  "publishedAt": "2026-12-09T18:01:45Z",
+  "label": "12月10日2时版",
+  "total": 4,
+  "counts": {
+    "S": 0,
+    "A": 4,
+    "B": 0,
+    "C": 0
+  },
+  "story_ids": [
+    "ecb-ai-quantum-bank-supervision-20261209",
+    "aap-measles-early-mmr-travel-20261209",
+    "ubisoft-tencent-448m-financing-20261209",
+    "paraguay-storm-emergency-20261209"
+  ],
+  "coverage": "本期实际检索包括宏观、市场、商业、科技、医学、环境、外交安全、贸易监管等组合；未完成12频道和11地区各自独立连续检索。",
+  "crossWindowCount": 3,
+  "stories": [
+    {
+      "id": "ecb-ai-quantum-bank-supervision-20261209",
+      "level": "A",
+      "channel": "全球资本市场",
+      "region": "欧洲、全球",
+      "title": "欧洲央行评估银行AI与量子安全准备情况，明年将检查数据中心贷款",
+      "summary": "欧洲央行监管负责人披露银行AI安全行动计划评估进度，并明确2027年将对数据中心融资开展专项检查。",
+      "source": "欧洲央行",
+      "url": "https://www.ecb.europa.eu/press/key/date/2026/html/ecb.sp261209~e64049f200.en.html",
+      "reported": "2026-12-09",
+      "event": "2026-12-09",
+      "topic": {
+        "id": "bank-ai-quantum-risk",
+        "label": "银行AI与量子安全监管"
+      },
+      "update": "披露行动计划审阅进展、行业沟通及数据中心贷款专项检查安排。",
+      "evidence": "欧洲央行正式讲话及Reuters独立报道；17:32 UTC为Reuters报道时点，讲话具体时分未确认。",
+      "crossWindow": false,
+      "sections": [
+        {
+          "title": "监管从风险提示转向专项检查",
+          "paragraphs": [
+            "欧洲央行执行委员会成员兼监管委员会副主席埃尔德森在意大利奥斯塔表示，监管部门正在审阅大型银行针对AI网络安全风险制定的行动计划。这些计划是今年7月要求银行管理层提交的，截止时间为10月底。监管方将与银行讨论落实情况，并计划在2027年初组织行业交流，第一季度公布跨机构观察结果。",
+            "银行对云服务、软件和AI模型供应商的依赖也受到关注。埃尔德森指出，重要银行根据欧盟数字运营韧性法规报告的重大事件中，约40%源于第三方服务商。单一供应商的服务中断可能同时影响多家机构。"
+          ]
+        },
+        {
+          "title": "量子密码及AI融资风险",
+          "paragraphs": [
+            "欧洲央行已经开始与银行接触，了解后量子密码迁移准备情况。现有公钥密码体系可能在未来受到足够强大的量子计算机挑战；完成系统迁移需要多年，但技术威胁何时达到实际水平仍不确定。监管部门强调应提前建立可持续更新密码系统的能力。",
+            "2027年监管机构还计划对数据中心贷款开展深入审查和现场检查，重点关注超大规模云服务商相关敞口。讲话脚注显示，2026年第二季度估计的AI相关银行贷款约620亿欧元，占欧元区银行已承诺企业信贷敞口1.2%；该估计涵盖多个AI相关行业，且不包含间接融资及部分房地产分类的数据中心。"
+          ]
+        }
+      ],
+      "why": "技术供应商集中以及AI投资的债务融资增加，使技术和信贷风险可能跨机构传导。",
+      "impact": "银行可能增加安全升级及授信审查投入；尚未出台新的统一资本要求。",
+      "watch": "2027年初行业研讨、第一季度公开观察、2027年现场检查。",
+      "sources": [
+        {
+          "name": "Reuters",
+          "url": "https://www.reuters.com/legal/litigation/ecb-reviews-banks-readiness-ai-quantum-era-encryption-risks-2026-12-09/"
+        }
+      ],
+      "glossary": [
+        {
+          "term": "后量子密码",
+          "definition": "旨在抵抗量子计算机攻击的一类密码学算法，可在传统计算机上实现。",
+          "url": "https://en.wikipedia.org/wiki/Post-quantum_cryptography"
+        }
+      ],
+      "category": "全球资本市场",
+      "details": [
+        "欧洲央行执行委员会成员兼监管委员会副主席埃尔德森在意大利奥斯塔表示，监管部门正在审阅大型银行针对AI网络安全风险制定的行动计划。这些计划是今年7月要求银行管理层提交的，截止时间为10月底。监管方将与银行讨论落实情况，并计划在2027年初组织行业交流，第一季度公布跨机构观察结果。",
+        "银行对云服务、软件和AI模型供应商的依赖也受到关注。埃尔德森指出，重要银行根据欧盟数字运营韧性法规报告的重大事件中，约40%源于第三方服务商。单一供应商的服务中断可能同时影响多家机构。",
+        "欧洲央行已经开始与银行接触，了解后量子密码迁移准备情况。现有公钥密码体系可能在未来受到足够强大的量子计算机挑战；完成系统迁移需要多年，但技术威胁何时达到实际水平仍不确定。监管部门强调应提前建立可持续更新密码系统的能力。",
+        "2027年监管机构还计划对数据中心贷款开展深入审查和现场检查，重点关注超大规模云服务商相关敞口。讲话脚注显示，2026年第二季度估计的AI相关银行贷款约620亿欧元，占欧元区银行已承诺企业信贷敞口1.2%；该估计涵盖多个AI相关行业，且不包含间接融资及部分房地产分类的数据中心。"
+      ],
+      "photo": {
+        "kind": "reference-photo",
+        "url": "/media/319cdf0ae73846dbb376a5c20f018f26a21d7b9a40c2b23d1eb4c679e48b924d.webp",
+        "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/a/aa/European_Central_Bank_building%2C_Frankfurt.jpg",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:European_Central_Bank_building%2C_Frankfurt.jpg",
+        "credit": "acediscovery",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "label": "德国法兰克福欧洲央行总部，2019年7月19日资料照",
+        "alt": "欧洲央行总部"
+      }
+    },
+    {
+      "id": "aap-measles-early-mmr-travel-20261209",
+      "level": "A",
+      "channel": "医学与生命科学",
+      "region": "北美",
+      "title": "美国儿科学会扩大婴儿麻疹疫苗提前接种建议",
+      "summary": "6至11个月且暴露风险较高的婴儿，包括部分美国境内长途旅行者，可在医生评估后考虑提前接种。",
+      "source": "美国儿科学会（AAP）",
+      "url": "https://www.aap.org/en/news-room/news-releases/aap/2026/aap-recommends-earlier-measles-vaccination-for-some-infants-amid-widespread-u.s.-transmission",
+      "reported": "2026-12-09",
+      "event": "2026-12-09",
+      "topic": {
+        "id": "measles-resurgence",
+        "label": "麻疹疫情"
+      },
+      "update": "专业学会扩大提前接种的适用情形，纳入美国境内高暴露风险旅行。",
+      "evidence": "AAP正式公告，ABC News及STAT独立报道；ABC页面11:04 AM报道，列跨窗口补报。",
+      "crossWindow": true,
+      "sections": [
+        {
+          "title": "适用范围扩大到部分国内旅行",
+          "paragraphs": [
+            "AAP此次更新并非要求所有婴儿提前接种。过去国际旅行或处于疫情地区的婴儿已可能接受早期疫苗；新建议将美国及其领地境内的部分长途公共交通旅行和高传播地区旅行纳入风险评估范围。对于符合条件的6至11个月婴儿，家长可与儿科医生商议是否增加一次早期接种。",
+            "AAP公告称2026年美国已报告近7000例麻疹病例，其中19岁及以下人群占58%，约96%的患者未接种或接种状态不明。不同监测系统的病例统计时间和口径存在差异，实际感染人数可能更高。"
+          ]
+        },
+        {
+          "title": "早期接种不替代常规免疫",
+          "paragraphs": [
+            "早期接种被称为第零剂，不计入常规两剂程序。学会建议高风险儿童在满12个月且与第零剂间隔至少28天后接种第一剂，第二剂可按风险在第一剂之后至少28天接种。普通低风险儿童仍沿用12至15个月及4至6岁的常规安排。",
+            "学会同时指出，在1岁前接种尤其是6至8个月时，后续长期免疫应答可能受到一定影响，必须权衡暴露风险。未满6个月的婴儿无法按此建议接种，家庭成员维持完整免疫以及减少不必要的高风险接触有助于保护他们。"
+          ]
+        }
+      ],
+      "why": "美国麻疹持续传播使部分婴儿在常规接种年龄之前面临更高暴露风险。",
+      "impact": "扩大儿科医生评估早期接种的适用场景；这属于专业学会建议，不是CDC统一接种程序改变。",
+      "watch": "AAP Red Book后续更新及CDC麻疹监测。",
+      "sources": [
+        {
+          "name": "ABC News",
+          "url": "https://abcnews.com/Health/pediatrics-group-recommends-infants-6-months-early-mmr/story?id=138783439"
+        },
+        {
+          "name": "STAT",
+          "url": "https://www.statnews.com/2026/12/09/early-measles-vaccine-infants-new-recommendation-aap/"
+        }
+      ],
+      "glossary": [
+        {
+          "term": "MMR疫苗",
+          "definition": "同时预防麻疹、腮腺炎及风疹的联合疫苗。",
+          "url": "https://en.wikipedia.org/wiki/MMR_vaccine"
+        }
+      ],
+      "category": "医学与生命科学",
+      "details": [
+        "AAP此次更新并非要求所有婴儿提前接种。过去国际旅行或处于疫情地区的婴儿已可能接受早期疫苗；新建议将美国及其领地境内的部分长途公共交通旅行和高传播地区旅行纳入风险评估范围。对于符合条件的6至11个月婴儿，家长可与儿科医生商议是否增加一次早期接种。",
+        "AAP公告称2026年美国已报告近7000例麻疹病例，其中19岁及以下人群占58%，约96%的患者未接种或接种状态不明。不同监测系统的病例统计时间和口径存在差异，实际感染人数可能更高。",
+        "早期接种被称为第零剂，不计入常规两剂程序。学会建议高风险儿童在满12个月且与第零剂间隔至少28天后接种第一剂，第二剂可按风险在第一剂之后至少28天接种。普通低风险儿童仍沿用12至15个月及4至6岁的常规安排。",
+        "学会同时指出，在1岁前接种尤其是6至8个月时，后续长期免疫应答可能受到一定影响，必须权衡暴露风险。未满6个月的婴儿无法按此建议接种，家庭成员维持完整免疫以及减少不必要的高风险接触有助于保护他们。"
+      ],
+      "photo": {
+        "kind": "reference-photo",
+        "url": "/media/bf985cd2fc218d6e58a424d681e0846ee454d1513162f876da6458c36148cf3b.webp",
+        "sourceUrl": "https://wwwn.cdc.gov/phil/PHIL_Images/19431/19431_lores.jpg",
+        "creditUrl": "https://wwwn.cdc.gov/phil/Details.aspx?pid=19431",
+        "credit": "CDC / Terri Hyde",
+        "license": "公共领域",
+        "licenseUrl": "https://wwwn.cdc.gov/phil/Details.aspx?pid=19431",
+        "label": "2014年缅甸婴儿接受麻疹疫苗接种，资料照，非美国本次疫情现场",
+        "alt": "医护人员为婴儿接种麻疹疫苗"
+      }
+    },
+    {
+      "id": "ubisoft-tencent-448m-financing-20261209",
+      "level": "A",
+      "channel": "商业与企业",
+      "region": "欧洲、中国",
+      "title": "腾讯与育碧签署4.48亿欧元融资协议，包含两级可转债",
+      "summary": "腾讯将通过子公司增资及两级可转债提供资金，育碧称仍将控制Vantage Studios。",
+      "source": "育碧（GlobeNewswire发布）",
+      "url": "https://www.globenewswire.com/news-release/2026/12/09/3418564/0/en/ubisoft-announces-a-c-450-million-investment-from-tencent-supporting-ubisoft-s-strategic-roadmap.html",
+      "reported": "2026-12-09",
+      "reportedAt": "2026-12-09T16:40:00Z",
+      "event": "2026-12-09",
+      "topic": {
+        "id": "ubisoft-tencent-financing",
+        "label": "育碧与腾讯战略融资"
+      },
+      "update": "公布具有约束力的新一轮融资协议及具体条款。",
+      "evidence": "育碧正式公告及Reuters独立报道；公司公告16:40 UTC，Reuters于17:25 UTC报道，列跨窗口补报。",
+      "crossWindow": true,
+      "sections": [
+        {
+          "title": "4.48亿欧元分三部分实施",
+          "paragraphs": [
+            "协议安排为三项同时交割的交易：Vantage Studios发行1.75亿欧元普通股、发行1.75亿欧元可转换为普通股的债券，以及母公司Ubisoft Entertainment发行9800万欧元可转换或交换股份的债券。育碧董事会12月8日根据独立董事委员会的建议批准投资。",
+            "Vantage Studios本轮增资前估值为38亿欧元。按照公司公告，腾讯目前持有该子公司26.32%的经济权益；普通股增资完成后持股29.56%，若子公司可转债全部转股，则增至32.53%。母公司发行的9800万欧元债券属于另一层级，不能直接计入子公司持股比例。"
+          ]
+        },
+        {
+          "title": "治理约束和资金用途",
+          "paragraphs": [
+            "根据协议，双方将调整既有股东协议，育碧保持子公司多数投票权和股本的约定期限由两年延长至四年，自2025年交易完成起计算。腾讯还将获得对子公司及其下属企业在连续12个月内超过1.5亿欧元的部分债务安排以及相关担保事项的额外同意权。",
+            "此次融资主要用于再融资及集团经营用途。育碧希望缓解即将到期的债务压力、支持游戏开发并于2027至2028财年恢复自由现金流。管理层表示Vantage Studios仍由育碧独家控制并纳入合并财务报表；融资完成尚须适用的监管审查。"
+          ]
+        }
+      ],
+      "why": "育碧需要改善流动性及债务期限结构，同时维持核心游戏业务的控制权。",
+      "impact": "股权及可转债融资可能缓解流动性压力；未来转股稀释与治理权安排仍需结合最终交割判断。",
+      "watch": "监管审查、三项融资交割、后续财务报告和现金流。",
+      "sources": [
+        {
+          "name": "Reuters",
+          "url": "https://www.reuters.com/markets/europe/assassins-creed-maker-ubisoft-signs-448-million-tencent-investment-deal-2026-12-09/"
+        }
+      ],
+      "glossary": [
+        {
+          "term": "可转换债券",
+          "definition": "持有人可根据约定价格和期间将债券转换为发行公司股份的混合融资工具。",
+          "url": "https://zh.wikipedia.org/wiki/可转换债券"
+        }
+      ],
+      "category": "商业与企业",
+      "details": [
+        "协议安排为三项同时交割的交易：Vantage Studios发行1.75亿欧元普通股、发行1.75亿欧元可转换为普通股的债券，以及母公司Ubisoft Entertainment发行9800万欧元可转换或交换股份的债券。育碧董事会12月8日根据独立董事委员会的建议批准投资。",
+        "Vantage Studios本轮增资前估值为38亿欧元。按照公司公告，腾讯目前持有该子公司26.32%的经济权益；普通股增资完成后持股29.56%，若子公司可转债全部转股，则增至32.53%。母公司发行的9800万欧元债券属于另一层级，不能直接计入子公司持股比例。",
+        "根据协议，双方将调整既有股东协议，育碧保持子公司多数投票权和股本的约定期限由两年延长至四年，自2025年交易完成起计算。腾讯还将获得对子公司及其下属企业在连续12个月内超过1.5亿欧元的部分债务安排以及相关担保事项的额外同意权。",
+        "此次融资主要用于再融资及集团经营用途。育碧希望缓解即将到期的债务压力、支持游戏开发并于2027至2028财年恢复自由现金流。管理层表示Vantage Studios仍由育碧独家控制并纳入合并财务报表；融资完成尚须适用的监管审查。"
+      ],
+      "photo": {
+        "kind": "reference-photo",
+        "url": "/media/cf561d5871e853b233f4cd957f7adb7f1c359f96f021374fc191ae4e9f592fc0.webp",
+        "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e3/Ubisoft_Montreal.jpg",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Ubisoft_Montreal.jpg",
+        "credit": "Shuichi Aizawa",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "label": "加拿大蒙特利尔育碧办公室，2009年8月22日资料照",
+        "alt": "育碧蒙特利尔办公室"
+      }
+    },
+    {
+      "id": "paraguay-storm-emergency-20261209",
+      "level": "A",
+      "channel": "环境与气候",
+      "region": "拉美",
+      "title": "巴拉圭强风暴造成至少11人死亡，首都都会区大范围停电",
+      "summary": "风暴破坏供电、供水与交通，政府宣布首都及五个行政区进入30天紧急状态。",
+      "source": "Reuters",
+      "url": "https://www.reuters.com/business/environment/deadly-storm-rocks-paraguay-massive-blackouts-capital-2026-12-09/",
+      "reported": "2026-12-09",
+      "event": "2026-12-08/2026-12-09",
+      "topic": {
+        "id": "paraguay-december-storm-2026",
+        "label": "巴拉圭12月风暴"
+      },
+      "update": "消防部门死亡统计由初期8人上调至11人，政府启动紧急应对。",
+      "evidence": "Reuters、AP及当地ABC Color独立采写，死亡统计均归因于当地部门，非独立计数；紧急状态文件原件未取得。",
+      "crossWindow": true,
+      "sections": [
+        {
+          "title": "人员损失和应急措施",
+          "paragraphs": [
+            "12月8日晚至9日的强对流天气波及巴拉圭首都亚松森及中央省等地。当地消防部门负责人向媒体确认遇难人数已增至11人，早期警方统计为8人。当地ABC Color亦报道了更新数字，后续仍可能修订。",
+            "总统佩德罗·阿利亚纳取消原定赴梵蒂冈的行程，协调应急行动。Reuters报道，政府宣布亚松森和五个行政区进入为期30天的紧急状态，以加快救灾和基本服务恢复。亚松森市长表示，河水上涨导致超过3000户家庭疏散。"
+          ]
+        },
+        {
+          "title": "城市基础设施受到连锁影响",
+          "paragraphs": [
+            "国有电力企业向媒体提供的统计显示，亚松森都会区约80%的居民一度失去电力供应，国内其他地区亦受到波及。树木倒伏及受损输电设施阻塞多条道路，持续停电还影响了供水、移动通信及互联网服务。AP的报道亦确认了大范围公共服务中断。",
+            "巴拉圭气象部门负责人称机场观测站测得风速达到每小时101公里，并预计本周仍有降雨。当地气象部门解释此次并非龙卷风或飓风。12月9日该机构再次向北部及西部部分地区发出强对流天气预警。"
+          ]
+        }
+      ],
+      "why": "强风及暴雨同时破坏电网、道路及供水，公共服务相互依赖放大了灾害影响。",
+      "impact": "受灾地区需恢复供电供水及交通，后续降雨可能影响修复进度。",
+      "watch": "巴拉圭气象预警、消防部门更新、国家电力企业修复公告。",
+      "sources": [
+        {
+          "name": "AP",
+          "url": "https://apnews.com/article/a8c49ac0373811f0172a8c92c8662159"
+        },
+        {
+          "name": "ABC Color",
+          "url": "https://www.abc.com.py/policiales/2026/12/09/temporal-sube-a-11-la-cifra-de-fallecidos-y-revelan-como-murieron/"
+        },
+        {
+          "name": "巴拉圭气象部门",
+          "url": "https://www.meteorologia.gov.py/avisos//"
+        }
+      ],
+      "glossary": [],
+      "category": "环境与气候",
+      "details": [
+        "12月8日晚至9日的强对流天气波及巴拉圭首都亚松森及中央省等地。当地消防部门负责人向媒体确认遇难人数已增至11人，早期警方统计为8人。当地ABC Color亦报道了更新数字，后续仍可能修订。",
+        "总统佩德罗·阿利亚纳取消原定赴梵蒂冈的行程，协调应急行动。Reuters报道，政府宣布亚松森和五个行政区进入为期30天的紧急状态，以加快救灾和基本服务恢复。亚松森市长表示，河水上涨导致超过3000户家庭疏散。",
+        "国有电力企业向媒体提供的统计显示，亚松森都会区约80%的居民一度失去电力供应，国内其他地区亦受到波及。树木倒伏及受损输电设施阻塞多条道路，持续停电还影响了供水、移动通信及互联网服务。AP的报道亦确认了大范围公共服务中断。",
+        "巴拉圭气象部门负责人称机场观测站测得风速达到每小时101公里，并预计本周仍有降雨。当地气象部门解释此次并非龙卷风或飓风。12月9日该机构再次向北部及西部部分地区发出强对流天气预警。"
+      ]
+    }
+  ],
+  "market": "未取得统一时点的交叉核验行情。",
+  "calendar": [
+    {
+      "date": "2026-12-10 03:00",
+      "event": "美联储利率决议",
+      "url": "https://www.federalreserve.gov/newsevents/2026-december.htm"
+    },
+    {
+      "date": "2026-12-10 03:30",
+      "event": "美联储新闻发布会",
+      "url": "https://www.federalreserve.gov/newsevents/2026-december.htm"
+    },
+    {
+      "date": "2026-12-10 23:00",
+      "event": "美联储公开理事会会议",
+      "url": "https://www.federalreserve.gov/newsevents/2026-december.htm"
+    },
+    {
+      "date": "2026-12-11 01:00",
+      "event": "美国金融账户统计",
+      "url": "https://www.federalreserve.gov/newsevents/2026-december.htm"
+    },
+    {
+      "date": "2026-12-16 22:15",
+      "event": "美国工业生产及产能利用率",
+      "url": "https://www.federalreserve.gov/newsevents/2026-december.htm"
+    }
+  ]
+}
