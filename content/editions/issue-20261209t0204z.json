@@ -1,0 +1,464 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261209t0204z",
+  "windowStart": "2026-12-09T01:00:31Z",
+  "windowEnd": "2026-12-09T02:04:42Z",
+  "publishedAt": "2026-12-09T02:15:03Z",
+  "label": "12月9日10时增量与补报",
+  "total": 6,
+  "counts": {
+    "S": 0,
+    "A": 4,
+    "B": 2,
+    "C": 0
+  },
+  "story_ids": [
+    "china-november-cpi-ppi-20261209",
+    "new-zealand-ocr-hike-20261209",
+    "nigeria-state-police-amendment-signed-20261208",
+    "adb-december-2026-asia-outlook-20261209",
+    "japan-reuters-tankan-december-20261209",
+    "bilayer-mos2-interlayer-exciton-2p-20261208"
+  ],
+  "coverage": {
+    "status": "incomplete",
+    "actualSearchRange": "2026-12-08至2026-12-09T02:04:42Z；定向补查较早背景",
+    "channelsCompleted": 0,
+    "regionsCompleted": 0,
+    "channelsSearched": [
+      "国际政治与外交",
+      "战争与国际安全",
+      "宏观经济",
+      "全球资本市场",
+      "商业与企业",
+      "人工智能与软件",
+      "半导体与先进制造",
+      "能源与大宗商品",
+      "科学与前沿技术",
+      "医学与生命科学",
+      "环境与气候",
+      "社会、文化与公共政策"
+    ],
+    "note": "定向及组合搜索；各地区连续覆盖未确认，历史检索水位不推进。"
+  },
+  "crossWindowCount": 5,
+  "stories": [
+    {
+      "id": "china-november-cpi-ppi-20261209",
+      "level": "A",
+      "channel": "宏观经济",
+      "category": "宏观经济",
+      "region": "中国",
+      "title": "中国11月CPI同比上涨0.6%，PPI涨幅回落至5.3%",
+      "source": "国家统计局",
+      "url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261209_1966049.html",
+      "reported": "2026-12-09T01:30:00Z",
+      "event": "2026年11月价格数据，12月9日公布",
+      "topic": {
+        "id": "china-price-inflation",
+        "label": "中国11月CPI同比上涨0.6%"
+      },
+      "update": "11月居民消费价格同比上涨0.6%、环比下降0.2%；工业生产者出厂价格同比上涨5.3%、环比下降0.3%。",
+      "summary": "11月居民消费价格同比上涨0.6%、环比下降0.2%；工业生产者出厂价格同比上涨5.3%、环比下降0.3%。",
+      "sections": [
+        {
+          "title": "居民消费价格与工业价格走势分化",
+          "paragraphs": [
+            "居民消费价格同比增幅较10月降低0.1个百分点。界面新闻转述统计局数据称，食品价格同比下降3.7%，非食品上涨1.6%，服务上涨1.0%。鲜菜和猪肉价格分别下降23.6%和9.0%，不同类别商品价格的变化幅度存在较大差异。",
+            "工业生产端价格同比增幅由10月的5.7%降至5.3%，环比则由上涨0.7%转为下降0.3%。生产资料同比上涨6.8%，生活资料下降0.4%，工业品价格上涨主要集中在上游生产环节。"
+          ]
+        },
+        {
+          "title": "购进成本仍高于上年同期",
+          "paragraphs": [
+            "工业生产者购进价格同比上涨8.4%、环比上涨0.4%。其中燃料动力、化工原料购进价格同比上涨21.8%和19.0%，有色金属材料及电线价格上涨12.6%。采购成本增速高于出厂价格增速，但两项指数覆盖范围和权重不同，不能直接把差额作为工业企业利润率降幅。",
+            "统计局公布的1—11月平均出厂价格增幅为2.9%，购进价格增幅为4.4%。后续工业利润及分行业收入成本数据将有助于判断成本向下游的实际传导。"
+          ]
+        }
+      ],
+      "details": [
+        "居民消费价格同比增幅较10月降低0.1个百分点。界面新闻转述统计局数据称，食品价格同比下降3.7%，非食品上涨1.6%，服务上涨1.0%。鲜菜和猪肉价格分别下降23.6%和9.0%，不同类别商品价格的变化幅度存在较大差异。",
+        "工业生产端价格同比增幅由10月的5.7%降至5.3%，环比则由上涨0.7%转为下降0.3%。生产资料同比上涨6.8%，生活资料下降0.4%，工业品价格上涨主要集中在上游生产环节。",
+        "工业生产者购进价格同比上涨8.4%、环比上涨0.4%。其中燃料动力、化工原料购进价格同比上涨21.8%和19.0%，有色金属材料及电线价格上涨12.6%。采购成本增速高于出厂价格增速，但两项指数覆盖范围和权重不同，不能直接把差额作为工业企业利润率降幅。",
+        "统计局公布的1—11月平均出厂价格增幅为2.9%，购进价格增幅为4.4%。后续工业利润及分行业收入成本数据将有助于判断成本向下游的实际传导。"
+      ],
+      "why": "上游成本与终端价格的不同变化值得关注。",
+      "impact": "可能使议价能力较弱的加工企业面临成本传导压力，具体影响取决于采购合同、库存及销售结构。",
+      "watch": "关注12月15日国民经济数据与后续工业利润报告。",
+      "evidence": "PPI原始公告已核验；CPI通过界面新闻和Reuters核对，当前CPI官方独立页面未取得。",
+      "sources": [
+        {
+          "name": "国家统计局",
+          "url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261209_1966049.html",
+          "note": ""
+        },
+        {
+          "name": "Reuters",
+          "url": "https://www.reuters.com/markets/europe/chinas-producer-price-inflation-eases-november-2026-12-09/",
+          "note": ""
+        },
+        {
+          "name": "界面新闻",
+          "url": "https://www.jiemian.com/article/15424769.html",
+          "note": ""
+        },
+        {
+          "name": "国家统计局10月PPI",
+          "url": "https://www.stats.gov.cn/sj/zxfbhjd/202611/t20261109_1965794.html",
+          "note": ""
+        }
+      ],
+      "glossary": [
+        {
+          "term": "生产者价格指数",
+          "definition": "衡量生产者出售商品或服务所获得价格随时间变化的指标。",
+          "url": "https://en.wikipedia.org/wiki/Producer_price_index"
+        }
+      ],
+      "crossWindow": false,
+      "reportedAt": "2026-12-09T01:30:00Z"
+    },
+    {
+      "id": "new-zealand-ocr-hike-20261209",
+      "level": "A",
+      "channel": "宏观经济",
+      "category": "宏观经济",
+      "region": "大洋洲",
+      "title": "新西兰央行加息25个基点至3%，提示仍可能继续收紧",
+      "source": "新西兰储备银行",
+      "url": "https://www.rbnz.govt.nz/en/news-and-events/news/2026/12/ocr-increased-by-25-basis-points-to-3-percent",
+      "reported": "2026-12-09T01:00:00Z",
+      "event": "2026-12-09 14:00 NZDT",
+      "topic": {
+        "id": "new-zealand-monetary-policy",
+        "label": "新西兰央行加息25个基点至3%"
+      },
+      "update": "新西兰储备银行将官方现金利率由2.75%提高至3%，预计短期通胀仍将偏高。",
+      "summary": "新西兰储备银行将官方现金利率由2.75%提高至3%，预计短期通胀仍将偏高。",
+      "sections": [
+        {
+          "title": "利率决策与通胀预测",
+          "paragraphs": [
+            "货币政策委员会一致同意上调政策利率，这是中东冲突扰动国际能源市场以来第三次加息。央行预计2026年第四季度通胀为4.3%，高于第三季度实际值3.7%及1%至3%的政策目标区间。",
+            "央行预计通胀将在2027年年中回归目标区间，并于年末接近2%。上述路径建立在能源价格影响逐渐消退、货币政策进一步收紧和通胀预期保持稳定的假设之上。"
+          ]
+        },
+        {
+          "title": "经济复苏尚不均衡",
+          "paragraphs": [
+            "出口相关行业受出口价格、旅游及汇率支持，但家庭消费、房地产和就业市场仍较弱。央行指出，企业并未完全向消费者转嫁投入成本，经济闲置产能和较低工资增幅仍在限制价格上涨。",
+            "Reuters报道，27名受访经济学家中有25人预期本次加息。央行此前10月曾维持利率不变，本次决定并不意味着每次会议都将继续加息。"
+          ]
+        }
+      ],
+      "details": [
+        "货币政策委员会一致同意上调政策利率，这是中东冲突扰动国际能源市场以来第三次加息。央行预计2026年第四季度通胀为4.3%，高于第三季度实际值3.7%及1%至3%的政策目标区间。",
+        "央行预计通胀将在2027年年中回归目标区间，并于年末接近2%。上述路径建立在能源价格影响逐渐消退、货币政策进一步收紧和通胀预期保持稳定的假设之上。",
+        "出口相关行业受出口价格、旅游及汇率支持，但家庭消费、房地产和就业市场仍较弱。央行指出，企业并未完全向消费者转嫁投入成本，经济闲置产能和较低工资增幅仍在限制价格上涨。",
+        "Reuters报道，27名受访经济学家中有25人预期本次加息。央行此前10月曾维持利率不变，本次决定并不意味着每次会议都将继续加息。"
+      ],
+      "why": "此次决定显示央行在防范能源冲击引起持续通胀与支持复苏之间作出权衡。",
+      "impact": "政策利率调整可经银行贷款利率和存款利率影响家庭及企业融资；传导存在时滞。",
+      "watch": "关注2027年2月10日下一次货币政策会议及后续通胀数据。",
+      "evidence": "央行声明、会议记录及Reuters报道。决议时间略早于本期窗口，补报。",
+      "sources": [
+        {
+          "name": "新西兰储备银行",
+          "url": "https://www.rbnz.govt.nz/en/news-and-events/news/2026/12/ocr-increased-by-25-basis-points-to-3-percent",
+          "note": ""
+        },
+        {
+          "name": "货币政策声明",
+          "url": "https://www.rbnz.govt.nz/monetary-policy/monetary-policy-statement/monetary-policy-statements/2026/dec-12-09/monetary-policy-statement-december-2026",
+          "note": ""
+        },
+        {
+          "name": "Reuters",
+          "url": "https://www.reuters.com/world/asia-pacific/new-zealand-central-bank-raises-cash-rate-25-basis-points-30-flags-further-hikes-2026-12-09/",
+          "note": ""
+        }
+      ],
+      "glossary": [
+        {
+          "term": "官方现金利率",
+          "definition": "新西兰储备银行用于影响银行体系短期利率及整体货币条件的政策利率。",
+          "url": "https://en.wikipedia.org/wiki/Official_cash_rate"
+        }
+      ],
+      "crossWindow": true,
+      "reportedAt": "2026-12-09T01:00:00Z"
+    },
+    {
+      "id": "nigeria-state-police-amendment-signed-20261208",
+      "level": "A",
+      "channel": "社会、文化与公共政策",
+      "category": "社会、文化与公共政策",
+      "region": "非洲",
+      "title": "尼日利亚签署宪法修正案，为设立州级警察机构提供法律依据",
+      "source": "尼日利亚总统府",
+      "url": "https://statehouse.gov.ng/president-tinubu-signs-into-law-the-state-police-bill/",
+      "reported": "2026-12-08",
+      "event": "2026-12-08",
+      "topic": {
+        "id": "nigeria-policing-reform",
+        "label": "尼日利亚签署宪法修正案"
+      },
+      "update": "尼日利亚总统签署第六次宪法修正案，允许各州依法设立警察机构，联邦警察继续运行。",
+      "summary": "尼日利亚总统签署第六次宪法修正案，允许各州依法设立警察机构，联邦警察继续运行。",
+      "sections": [
+        {
+          "title": "从联邦专属权限转向共享权限",
+          "paragraphs": [
+            "总统府公告称，修正案调整警务事项在宪法立法权限清单中的归属，允许州级机构参与警务。联邦警察并未因此撤销；在某州依法建立并确认州级警察具备运作条件前，联邦警察仍承担当地默认执法职责。",
+            "此项修正针对长期存在的地方警力不足与安全治理问题。美联社同时指出，部分批评者担忧州政府可能利用地方警力打压政治反对者，监督机制因此是改革的重要组成部分。"
+          ]
+        },
+        {
+          "title": "后续立法决定改革如何落地",
+          "paragraphs": [
+            "总统要求司法部长在14日内提交全国警务法草案，以便进一步明确双层警务体系的运行规则。总统府强调国家最低标准、人权保障与监督安排仍需在实施过程中落实。",
+            "对于各州批准票数，官方公告称36州一致批准，而Reuters援引国民议会消息称28州批准；两种说法均超过宪法修正所需的24州门槛，但确切数字应以正式立法档案为准。"
+          ]
+        }
+      ],
+      "details": [
+        "总统府公告称，修正案调整警务事项在宪法立法权限清单中的归属，允许州级机构参与警务。联邦警察并未因此撤销；在某州依法建立并确认州级警察具备运作条件前，联邦警察仍承担当地默认执法职责。",
+        "此项修正针对长期存在的地方警力不足与安全治理问题。美联社同时指出，部分批评者担忧州政府可能利用地方警力打压政治反对者，监督机制因此是改革的重要组成部分。",
+        "总统要求司法部长在14日内提交全国警务法草案，以便进一步明确双层警务体系的运行规则。总统府强调国家最低标准、人权保障与监督安排仍需在实施过程中落实。",
+        "对于各州批准票数，官方公告称36州一致批准，而Reuters援引国民议会消息称28州批准；两种说法均超过宪法修正所需的24州门槛，但确切数字应以正式立法档案为准。"
+      ],
+      "why": "该修正改变了长期集中于联邦层面的警务治理权限。",
+      "impact": "地方响应能力与政治滥用风险取决于具体法律、预算、人事任免及独立监督安排。",
+      "watch": "关注全国警务法草案、正式宪法文本及各州设立程序。",
+      "evidence": "总统府、Reuters及AP确认签署；州批准数存在来源差异，保留两种口径。",
+      "sources": [
+        {
+          "name": "尼日利亚总统府",
+          "url": "https://statehouse.gov.ng/president-tinubu-signs-into-law-the-state-police-bill/",
+          "note": ""
+        },
+        {
+          "name": "Reuters",
+          "url": "https://www.reuters.com/world/africa/nigerias-tinubu-signs-state-police-amendment-bill-into-law-2026-12-08/",
+          "note": ""
+        },
+        {
+          "name": "Reuters转载全文",
+          "url": "https://ktwb.com/2026/12/08/nigerias-tinubu-signs-state-police-amendment-bill-into-law/",
+          "note": ""
+        },
+        {
+          "name": "AP",
+          "url": "https://apnews.com/article/14e28b2a7c0964c969be6d428ed50345",
+          "note": ""
+        },
+        {
+          "name": "Punch",
+          "url": "https://punchng.com/tinubu-orders-national-policing-bill-in-14-days/?amp=",
+          "note": ""
+        }
+      ],
+      "glossary": [],
+      "crossWindow": true
+    },
+    {
+      "id": "adb-december-2026-asia-outlook-20261209",
+      "level": "A",
+      "channel": "宏观经济",
+      "category": "宏观经济",
+      "region": "中国、日韩、东南亚、全球",
+      "title": "亚行维持发展中亚太2026年增长预测，调低2027年预测至5%",
+      "source": "Reuters",
+      "url": "https://www.reuters.com/markets/asia/adb-sees-developing-asia-growth-steady-5-through-2027-despite-risks-2026-12-09/",
+      "reported": "2026-12-09",
+      "event": "2026-12-09",
+      "topic": {
+        "id": "adb-asian-economic-outlook",
+        "label": "亚行维持发展中亚太2026年增长预测"
+      },
+      "update": "亚洲开发银行12月预测发展中亚太2026年与2027年GDP均增长5.0%，2027年预测较9月降低0.1个百分点。",
+      "summary": "亚洲开发银行12月预测发展中亚太2026年与2027年GDP均增长5.0%，2027年预测较9月降低0.1个百分点。",
+      "sections": [
+        {
+          "title": "地区预测调整",
+          "paragraphs": [
+            "Reuters报道，亚行将中国2026年和2027年增长预测分别从4.6%、4.5%调至4.5%、4.4%，同时把发展中东南亚2026年预测由4.7%调高至5.0%。这些预测为地区经济整体增速，不代表每个经济体均以相同速度增长。",
+            "韩国方面，韩联社报道，亚行将韩国2026年和2027年预测分别调至3.8%和3.2%，比此前预测高0.6和0.9个百分点。半导体出口和AI相关投资是其报告强调的支撑因素，同时也意味着经济对AI投资周期的敏感性增加。"
+          ]
+        },
+        {
+          "title": "能源与食品价格推高通胀预测",
+          "paragraphs": [
+            "Reuters报道，亚行把发展中亚太2026年通胀预测从4.2%提高至4.3%，2027年从3.5%提高至3.7%。地区预测受到能源和食品价格的持续影响。",
+            "与亚行9月公开报告相比，12月整体增长预测变化较小，但国家和地区间调整方向并不一致。上述数值均为预测，不是已实现的GDP或物价增速。"
+          ]
+        }
+      ],
+      "details": [
+        "Reuters报道，亚行将中国2026年和2027年增长预测分别从4.6%、4.5%调至4.5%、4.4%，同时把发展中东南亚2026年预测由4.7%调高至5.0%。这些预测为地区经济整体增速，不代表每个经济体均以相同速度增长。",
+        "韩国方面，韩联社报道，亚行将韩国2026年和2027年预测分别调至3.8%和3.2%，比此前预测高0.6和0.9个百分点。半导体出口和AI相关投资是其报告强调的支撑因素，同时也意味着经济对AI投资周期的敏感性增加。",
+        "Reuters报道，亚行把发展中亚太2026年通胀预测从4.2%提高至4.3%，2027年从3.5%提高至3.7%。地区预测受到能源和食品价格的持续影响。",
+        "与亚行9月公开报告相比，12月整体增长预测变化较小，但国家和地区间调整方向并不一致。上述数值均为预测，不是已实现的GDP或物价增速。"
+      ],
+      "why": "区域总量稳定可能掩盖经济体之间差异。",
+      "impact": "依赖能源进口的经济体面临较高成本，AI出口相关经济体的增长对全球投资需求较敏感。",
+      "watch": "关注12月正式报告全文与下一次预测更新。",
+      "evidence": "Reuters与韩联社对当前报告的报道及亚行9月原始报告核对；12月原报告全文尚未取得。本条属前窗口补报。",
+      "sources": [
+        {
+          "name": "Reuters",
+          "url": "https://www.reuters.com/markets/asia/adb-sees-developing-asia-growth-steady-5-through-2027-despite-risks-2026-12-09/",
+          "note": ""
+        },
+        {
+          "name": "Reuters转载时间",
+          "url": "https://ae.marketscreener.com/news/adb-sees-developing-asia-growth-steady-at-5-through-2027-despite-risks-ce7850dadf8bf524",
+          "note": ""
+        },
+        {
+          "name": "韩联社",
+          "url": "https://en.yna.co.kr/view/AEN20261209001700320",
+          "note": ""
+        },
+        {
+          "name": "亚行9月原始预测",
+          "url": "https://www.adb.org/outlook/editions/september-2026",
+          "note": ""
+        }
+      ],
+      "glossary": [],
+      "crossWindow": true
+    },
+    {
+      "id": "japan-reuters-tankan-december-20261209",
+      "level": "B",
+      "channel": "宏观经济",
+      "category": "宏观经济",
+      "region": "日韩",
+      "title": "日本12月Reuters制造业景气调查指数由+27降至+23",
+      "source": "Reuters",
+      "url": "https://www.reuters.com/markets/asia/japan-manufacturers-confidence-eases-five-year-high-december-2026-12-09/",
+      "reported": "2026-12-09",
+      "event": "2026年11月25日至12月4日调查",
+      "topic": {
+        "id": "japan-business-confidence",
+        "label": "日本12月Reuters制造业景气调查指数由+27降至+23"
+      },
+      "update": "制造业景气调查指数从五年高点回落，非制造业指数维持+35。",
+      "summary": "制造业景气调查指数从五年高点回落，非制造业指数维持+35。",
+      "sections": [
+        {
+          "title": "调查结果",
+          "paragraphs": [
+            "Reuters调查覆盖507家企业，收到217份回复。制造业指数降至+23，受成本上涨及国内需求偏弱影响；半导体相关需求仍提供支撑。非制造业指数维持+35。受访企业预计次年3月两项指数分别为+21和+30。"
+          ]
+        }
+      ],
+      "details": [
+        "Reuters调查覆盖507家企业，收到217份回复。制造业指数降至+23，受成本上涨及国内需求偏弱影响；半导体相关需求仍提供支撑。非制造业指数维持+35。受访企业预计次年3月两项指数分别为+21和+30。"
+      ],
+      "why": "调查反映企业对成本与需求的担忧。",
+      "impact": "指数并非产出或利润统计，也不是日本央行官方短观调查。",
+      "watch": "关注日本央行短观及后续企业实际经营数据。",
+      "evidence": "Reuters原始调查及转载时间，跨窗口补报。",
+      "sources": [
+        {
+          "name": "Reuters",
+          "url": "https://www.reuters.com/markets/asia/japan-manufacturers-confidence-eases-five-year-high-december-2026-12-09/",
+          "note": ""
+        },
+        {
+          "name": "Reuters转载",
+          "url": "https://new.streetinsider.com/Reuters/Japan%2Bmanufacturers%27%2Bconfidence%2Beases%2Bfrom%2Bfive-year%2Bhigh%2Bin%2BDecember%3A%2BReuters%2Bpoll/27452807.html",
+          "note": ""
+        }
+      ],
+      "glossary": [],
+      "crossWindow": true
+    },
+    {
+      "id": "bilayer-mos2-interlayer-exciton-2p-20261208",
+      "level": "B",
+      "channel": "科学与前沿技术",
+      "category": "科学与前沿技术",
+      "region": "北美、日韩、中国台湾",
+      "title": "二维二硫化钼材料中观测到层间激子的2p轨道态",
+      "source": "加州大学河滨分校",
+      "url": "https://news.ucr.edu/articles/2026/12/08/hidden-quantum-state-identified-2d-materials",
+      "reported": "2026-12-08",
+      "event": "2026-12-08研究公告",
+      "topic": {
+        "id": "two-dimensional-quantum-materials",
+        "label": "二维二硫化钼材料中观测到层间激子的2p轨道态"
+      },
+      "update": "研究团队通过电场使双层二硫化钼中原本难以观测的激子轨道态变得可探测。",
+      "summary": "研究团队通过电场使双层二硫化钼中原本难以观测的激子轨道态变得可探测。",
+      "sections": [
+        {
+          "title": "实验发现",
+          "paragraphs": [
+            "团队利用两层二硫化钼构成的器件，让电子和空穴分处不同原子层形成层间激子。通过施加电场，使2p态与能够吸收光的另一状态发生耦合，从而检测到此前难以直接观测的轨道状态。研究机构称论文发表于Nature Physics。"
+          ]
+        }
+      ],
+      "details": [
+        "团队利用两层二硫化钼构成的器件，让电子和空穴分处不同原子层形成层间激子。通过施加电场，使2p态与能够吸收光的另一状态发生耦合，从而检测到此前难以直接观测的轨道状态。研究机构称论文发表于Nature Physics。"
+      ],
+      "why": "研究拓展了二维材料量子态的实验观测能力。",
+      "impact": "未来可能用于探索量子信息编码，但尚无实用量子计算器件证明。",
+      "watch": "关注论文完整方法、后续独立复现实验。",
+      "evidence": "高校研究公告；期刊链接已确认但全文读取失败，未独立复核论文。补报，准确时分未确认。",
+      "sources": [
+        {
+          "name": "加州大学河滨分校",
+          "url": "https://news.ucr.edu/articles/2026/12/08/hidden-quantum-state-identified-2d-materials",
+          "note": ""
+        },
+        {
+          "name": "Nature Physics论文链接",
+          "url": "https://www.nature.com/articles/s41567-026-03536-5",
+          "note": "当前全文未取得"
+        }
+      ],
+      "glossary": [],
+      "crossWindow": true
+    }
+  ],
+  "market": [],
+  "calendar": [
+    {
+      "time": "2026-12-09T22:45:00+08:00",
+      "title": "加拿大央行利率决议",
+      "url": "https://www.bankofcanada.ca/2026/12/bank-of-canada-interest-rate-announcement-2026-12-9/"
+    },
+    {
+      "time": "2026-12-10T03:00:00+08:00",
+      "title": "美联储利率决议",
+      "url": "https://www.federalreserve.gov/newsevents/2026-december.htm"
+    },
+    {
+      "time": "2026-12-10T03:30:00+08:00",
+      "title": "美联储新闻发布会",
+      "url": "https://www.federalreserve.gov/newsevents/2026-december.htm"
+    },
+    {
+      "time": "2026-12-10T21:30:00+08:00",
+      "title": "美国11月CPI",
+      "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm"
+    },
+    {
+      "time": "2026-12-15T21:30:00+08:00",
+      "title": "美国11月PPI",
+      "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm"
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 6
+  },
+  "photoStatus": {
+    "total": 0,
+    "eventPhotos": 0,
+    "referencePhotos": 0
+  }
+}
