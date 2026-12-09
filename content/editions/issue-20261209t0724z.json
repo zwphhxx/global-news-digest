@@ -1,0 +1,334 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261209t0724z",
+  "windowStart": "2026-12-09T05:58:48Z",
+  "windowEnd": "2026-12-09T07:24:02Z",
+  "publishedAt": "2026-12-09T07:24:02Z",
+  "label": "12月9日15时版（增量及补报）",
+  "total": 3,
+  "counts": {
+    "S": 0,
+    "A": 3,
+    "B": 0,
+    "C": 0
+  },
+  "story_ids": [
+    "vietnam-us-trade-negotiations-completed-20261209",
+    "dangote-africa-investment-plan-2030-20261209",
+    "rsf-2026-annual-journalist-safety-report-20261209"
+  ],
+  "coverage": {
+    "status": "incomplete",
+    "actualSearchRange": "2026-12-08至2026-12-09T07:24:02Z；含跨窗口补查",
+    "channelsCompleted": 0,
+    "regionsCompleted": 0,
+    "channelsSearched": [
+      "国际政治与外交",
+      "战争与国际安全",
+      "宏观经济",
+      "全球资本市场",
+      "商业与企业",
+      "人工智能与软件",
+      "半导体与先进制造",
+      "能源与大宗商品",
+      "科学与前沿技术",
+      "医学与生命科学",
+      "环境与气候",
+      "社会、文化与公共政策"
+    ],
+    "note": "分项及组合检索，未完成全地区独立覆盖。已回读63期432条及两份增补清单，核对相关专题；未推进连续历史检索水位。"
+  },
+  "crossWindowCount": 1,
+  "stories": [
+    {
+      "id": "vietnam-us-trade-negotiations-completed-20261209",
+      "level": "A",
+      "channel": "商业与企业",
+      "region": "东南亚、北美",
+      "title": "越南总理称对美贸易协定谈判已完成，双方将公布结果",
+      "summary": "越南总理黎明兴在河内企业论坛上宣布谈判结束。具体条款和生效安排尚未公布，美方暂未确认。",
+      "source": "Reuters",
+      "url": "https://www.reuters.com/world/asia-pacific/vietnam-says-talks-trade-deal-with-us-are-completed-2026-12-09/",
+      "reported": "2026-12-09",
+      "reportedAt": "2026-12-09T06:58:00Z",
+      "event": "2026-12-09（河内当地上午）",
+      "topic": {
+        "id": "vietnam-trade",
+        "label": "越南贸易及制造业"
+      },
+      "update": "从此前仅剩技术问题推进至越方宣布谈判完成。",
+      "sections": [
+        {
+          "title": "越方宣布谈判阶段结束",
+          "paragraphs": [
+            "12月9日上午，越南总理黎明兴在河内举行的年度越南企业论坛上表示，越南已完成与美国的对等、公平和平衡贸易协定谈判，预计双方将对外公布结果。越南国家电视台于当地时间13:26报道了讲话。路透社随后报道，美方驻河内使馆当时未能立即回应。",
+            "越南政府10月曾表示，自2025年4月起已举行七轮正式谈判，并开展多次部长级和技术层面的磋商。当时双方仅剩部分技术细节需要解决。越南外交部11月26日仍称有少量技术问题未结，因此本次表态意味着越方对谈判阶段的描述发生了变化。"
+          ]
+        },
+        {
+          "title": "美国此前提出的关税条件",
+          "paragraphs": [
+            "美国贸易代表办公室11月公布针对制造业结构性产能问题的拟议措施，其中越南商品拟适用最高35%的关税，部分商品可豁免；若双方达成符合调查认定要求的对等贸易协定，美国拟考虑按20%的税率及有关承诺调整措施。该文件属于拟议措施，并非12月9日公布的最终协议。",
+            "企业论坛上，黎明兴还指出外资企业与本土企业联系不足，越南本地创造的附加值与出口规模不相称。他提出改善制度可预期性及重大政策的企业咨询。贸易协议的签署和落实将与这些国内营商环境问题并行推进。"
+          ]
+        }
+      ],
+      "why": "越南是面向美国市场的重要制造基地，谈判结果将影响出口企业的政策预期。",
+      "impact": "若最终协议降低拟议关税水平，出口商可能面临较低的不确定性；具体成本取决于最终税率、豁免、原产地及实施规则。",
+      "watch": "双方联合声明、正式文本、关税清单及生效日期。",
+      "evidence": "越南总理公开讲话经VTV和Reuters分别报道；USTR原始文件为此前的拟议措施。美方未确认最终条款。",
+      "sources": [
+        {
+          "name": "Reuters",
+          "url": "https://www.reuters.com/world/asia-pacific/vietnam-says-talks-trade-deal-with-us-are-completed-2026-12-09/",
+          "note": "总理表态及美方使馆未立即回应"
+        },
+        {
+          "name": "VTV",
+          "url": "https://vtv.vn/thu-tuong-viet-nam-da-hoan-tat-dam-phan-hiep-dinh-thuong-mai-doi-ung-voi-hoa-ky-100261209131147835.htm",
+          "note": "当地报道及论坛讲话"
+        },
+        {
+          "name": "越南政府门户",
+          "url": "https://en.baochinhphu.vn/viet-nam-us-basically-complete-negotiations-on-reciprocal-trade-agreement-111261008090126213.htm",
+          "note": "10月谈判背景"
+        },
+        {
+          "name": "Tuoi Tre",
+          "url": "https://news.tuoitre.vn/vietnam-us-trade-negotiations-nearly-complete-with-only-few-technical-issues-remaining-ministry-103261126192322413.htm",
+          "note": "11月26日进度"
+        },
+        {
+          "name": "USTR",
+          "url": "https://ustr.gov/about/policy-offices/press-office/press-releases/2026/november/ustr-makes-determinations-and-proposes-actions-14-section-301-investigations-relating-structural",
+          "note": "此前关税拟议方案"
+        }
+      ],
+      "glossary": [
+        {
+          "term": "原产地规则",
+          "definition": "用于确定货物经济国籍的标准，在关税待遇、贸易统计及其他贸易政策中发挥作用。",
+          "url": "https://en.wikipedia.org/wiki/Rules_of_origin"
+        }
+      ],
+      "crossWindow": false,
+      "category": "商业与企业",
+      "background": "",
+      "details": [
+        "12月9日上午，越南总理黎明兴在河内举行的年度越南企业论坛上表示，越南已完成与美国的对等、公平和平衡贸易协定谈判，预计双方将对外公布结果。越南国家电视台于当地时间13:26报道了讲话。路透社随后报道，美方驻河内使馆当时未能立即回应。",
+        "越南政府10月曾表示，自2025年4月起已举行七轮正式谈判，并开展多次部长级和技术层面的磋商。当时双方仅剩部分技术细节需要解决。越南外交部11月26日仍称有少量技术问题未结，因此本次表态意味着越方对谈判阶段的描述发生了变化。",
+        "美国贸易代表办公室11月公布针对制造业结构性产能问题的拟议措施，其中越南商品拟适用最高35%的关税，部分商品可豁免；若双方达成符合调查认定要求的对等贸易协定，美国拟考虑按20%的税率及有关承诺调整措施。该文件属于拟议措施，并非12月9日公布的最终协议。",
+        "企业论坛上，黎明兴还指出外资企业与本土企业联系不足，越南本地创造的附加值与出口规模不相称。他提出改善制度可预期性及重大政策的企业咨询。贸易协议的签署和落实将与这些国内营商环境问题并行推进。"
+      ],
+      "photo": {
+        "kind": "reference-photo",
+        "url": "/media/9b5a5af29d3be44eef7ffc4af573f3295a8f18ff894b6671bea0aaccbd68c469.webp",
+        "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Container_Ship_at_the_Hai_Phong_International_Container_Terminal_01.jpg/960px-Container_Ship_at_the_Hai_Phong_International_Container_Terminal_01.jpg",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Container_Ship_at_the_Hai_Phong_International_Container_Terminal_01.jpg",
+        "credit": "Nathan.cima",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "label": "资料图 · 越南海防国际集装箱码头，2022年7月27日",
+        "alt": "海防港集装箱船及码头",
+        "modifications": "调整图片尺寸与编码"
+      }
+    },
+    {
+      "id": "dangote-africa-investment-plan-2030-20261209",
+      "level": "A",
+      "channel": "能源与大宗商品",
+      "region": "非洲",
+      "title": "丹格特集团提出2030年前至少680亿美元非洲扩张计划",
+      "summary": "集团管理层披露扩张计划，重点是炼油，并拟进入埃及炼油市场、扩大尼日利亚产能；投资与融资尚待落实。",
+      "source": "Reuters",
+      "url": "https://www.reuters.com/business/energy/nigerias-dangote-group-plans-68-billion-expansion-across-africa-2026-12-09/",
+      "reported": "2026-12-09",
+      "reportedAt": "2026-12-09T06:34:00Z",
+      "event": "2026-12-08（拉各斯当地晚间）",
+      "topic": {
+        "id": "dangote-africa-industrial-expansion",
+        "label": "丹格特集团非洲产业扩张"
+      },
+      "update": "首次披露此次集团整体投资规模、埃及拟建炼厂规模及融资安排。",
+      "sections": [
+        {
+          "title": "炼油成为扩张核心",
+          "paragraphs": [
+            "尼日利亚丹格特集团管理层12月8日在拉各斯企业活动上披露，到2030年计划投入至少680亿美元，覆盖炼油、化肥、水泥、矿业和电力等领域。路透社12月9日报道了上述计划。炼油业务是资金配置重点，约占计划投资的三分之二以上。",
+            "集团战略负责人表示，拟在埃及建设日处理70万桶原油的炼厂，与已经规划的肯尼亚炼厂规模相同。尼日利亚拉各斯现有炼厂的扩建预计明年加快，目标日处理能力为140万桶。埃及总统府12月6日曾确认与集团讨论新投资，但当时并未披露炼厂规模及项目投资金额。"
+          ]
+        },
+        {
+          "title": "融资计划仍依赖经营与市场",
+          "paragraphs": [
+            "集团还计划发展电力、矿业和西非成品油输送基础设施。财务负责人在同一活动上称，集团预计过半投资支出由自身经营产生的现金承担，其余拟通过债券及股票等资本市场渠道筹集，包括利用绿色债券支持化肥项目。",
+            "集团的尼日利亚炼油业务上周完成上市。管理层预计集团年底拥有131亿美元现金和82亿美元债务，但这些是管理层预测，并非本期审计财务数据。大规模扩产仍需逐项落实资本预算、资金安排、审批及建设计划。"
+          ]
+        }
+      ],
+      "why": "非洲本地炼油能力增长可能改变成品油供应结构。",
+      "impact": "若项目如期投产，区域内成品油供应可能增加，但供给效果取决于建设进度、原油采购和实际利用率。",
+      "watch": "公司项目公告、埃及和肯尼亚审批、融资文件及拉各斯扩产进度。",
+      "evidence": "投资和产能数字来自Reuters对管理层活动的报道；埃及总统府证实合作意向但未确认金额，暂未取得集团完整资本开支计划。",
+      "sources": [
+        {
+          "name": "Reuters",
+          "url": "https://www.reuters.com/business/energy/nigerias-dangote-group-plans-68-billion-expansion-across-africa-2026-12-09/",
+          "note": "管理层披露计划与融资"
+        },
+        {
+          "name": "埃及总统府",
+          "url": "https://www.presidency.eg/en/%D9%82%D8%B3%D9%85-%D8%A7%D9%84%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1-%D8%B1%D8%A6%D8%A7%D8%B3%D9%8A%D8%A9/news06122026-2/",
+          "note": "12月6日确认讨论投资"
+        },
+        {
+          "name": "Ahram Online",
+          "url": "https://english.ahram.org.eg/NewsContent/3/12/585220/Business/Economy/Nigeria%E2%80%99s-Dangote-Group-outlines-new-investment-pl.aspx",
+          "note": "当地媒体报道此前会谈"
+        }
+      ],
+      "glossary": [
+        {
+          "term": "炼油厂",
+          "definition": "对原油进行分离及加工，生产汽油、柴油等石油产品的工业设施。",
+          "url": "https://en.wikipedia.org/wiki/Oil_refinery"
+        }
+      ],
+      "crossWindow": false,
+      "category": "能源与大宗商品",
+      "background": "",
+      "details": [
+        "尼日利亚丹格特集团管理层12月8日在拉各斯企业活动上披露，到2030年计划投入至少680亿美元，覆盖炼油、化肥、水泥、矿业和电力等领域。路透社12月9日报道了上述计划。炼油业务是资金配置重点，约占计划投资的三分之二以上。",
+        "集团战略负责人表示，拟在埃及建设日处理70万桶原油的炼厂，与已经规划的肯尼亚炼厂规模相同。尼日利亚拉各斯现有炼厂的扩建预计明年加快，目标日处理能力为140万桶。埃及总统府12月6日曾确认与集团讨论新投资，但当时并未披露炼厂规模及项目投资金额。",
+        "集团还计划发展电力、矿业和西非成品油输送基础设施。财务负责人在同一活动上称，集团预计过半投资支出由自身经营产生的现金承担，其余拟通过债券及股票等资本市场渠道筹集，包括利用绿色债券支持化肥项目。",
+        "集团的尼日利亚炼油业务上周完成上市。管理层预计集团年底拥有131亿美元现金和82亿美元债务，但这些是管理层预测，并非本期审计财务数据。大规模扩产仍需逐项落实资本预算、资金安排、审批及建设计划。"
+      ],
+      "photo": {
+        "kind": "reference-photo",
+        "url": "/media/425729ad64bdcdfd95c9c7a77e74de8399f0ad5c9dc30030b561e4fa2e915f4a.webp",
+        "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Lagos-Nigeria-Dangote-refinery-aug-2026-IMG_6874.jpg/960px-Lagos-Nigeria-Dangote-refinery-aug-2026-IMG_6874.jpg",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Lagos-Nigeria-Dangote-refinery-aug-2026-IMG_6874.jpg",
+        "credit": "FrankvEck",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "label": "资料图 · 尼日利亚拉各斯丹格特炼油厂，2026年",
+        "alt": "丹格特炼油厂工业设施",
+        "modifications": "调整图片尺寸与编码"
+      }
+    },
+    {
+      "id": "rsf-2026-annual-journalist-safety-report-20261209",
+      "level": "A",
+      "channel": "社会、文化与公共政策",
+      "region": "全球、拉美、欧洲",
+      "title": "无国界记者组织发布年度报告：因工作遇害记者减少，其他威胁仍突出",
+      "summary": "RSF称过去12个月全球35名记者因工作遇害，同比减少49%，但截至12月1日仍有474名记者被拘押。",
+      "source": "无国界记者组织（RSF）",
+      "url": "https://rsf.org/en/fewer-journalists-killed-2026-deceptive-sign-progress",
+      "reported": "2026-12-09",
+      "event": "2026-12-09（年度报告发布）",
+      "topic": {
+        "id": "global-press-freedom",
+        "label": "全球新闻自由与记者安全"
+      },
+      "update": "发布2026年度记者安全统计。",
+      "sections": [
+        {
+          "title": "遇害人数下降但地区风险不同",
+          "paragraphs": [
+            "无国界记者组织12月9日公布年度统计，覆盖2025年12月1日至2026年12月1日前后的12个月。报告记录35名新闻工作者因其职业活动遇害，较上一统计期下降49%，为该组织20年统计以来最低。报告认为，冲突地区遇害人数减少是变化的重要原因。",
+            "报告同时指出，拉丁美洲仍面临有组织犯罪相关的新闻安全威胁。统计以职业活动相关死亡为口径，并不是所有记者死亡的总和，也不能直接据此衡量各国全部新闻自由状况。"
+          ]
+        },
+        {
+          "title": "拘押与报道受阻仍需关注",
+          "paragraphs": [
+            "截至12月1日，报告记录46个国家共有474名记者被拘押。RSF还关注采访限制、诉讼、经济压力和网络骚扰等非致命威胁，认为记者遇害人数的下降并不意味着新闻环境同步改善。",
+            "Reuters在报道中引述RSF统计称，2026年28个国家至少有451名记者在报道示威活动时遭遇暴力或采访阻碍。法国记录的83起相关人员受影响案例发生于9月29日至11月21日，其中56起被归因于执法人员。报告提醒，这一统计更容易覆盖允许示威和公开报道的地区，不能将缺少记录直接视作安全。"
+          ]
+        }
+      ],
+      "why": "年度死亡、拘押和采访受阻是不同指标，需分别观察。",
+      "impact": "新闻机构的人员安全保障、法律支持及采访通道仍可能受到压力；数据不是政府统一统计。",
+      "watch": "RSF后续个案更新、记者保护组织独立统计、有关政府回应。",
+      "evidence": "RSF原始年度报告，Reuters独立报道但统计来自同一报告；未将转述视作独立数据集。",
+      "sources": [
+        {
+          "name": "RSF",
+          "url": "https://rsf.org/en/fewer-journalists-killed-2026-deceptive-sign-progress",
+          "note": "年度原始统计与口径"
+        },
+        {
+          "name": "Reuters",
+          "url": "https://www.reuters.com/business/media-telecom/deadly-attacks-journalists-fall-worldwide-although-protest-related-violence-2026-12-09/",
+          "note": "示威报道统计及口径限制"
+        },
+        {
+          "name": "RSF德国分部",
+          "url": "https://www.reporter-ohne-grenzen.de/artikel/pressemitteilungen/4342/jahresbilanz-2026-weniger-journalistinnen-getotet-eine-entwicklung-die-tauscht",
+          "note": "当地时间05:00发布；同机构来源"
+        }
+      ],
+      "glossary": [
+        {
+          "term": "无国界记者组织",
+          "definition": "总部位于巴黎的国际非营利非政府组织，以保护信息自由和记者权利为目标。",
+          "url": "https://en.wikipedia.org/wiki/Reporters_Without_Borders"
+        }
+      ],
+      "crossWindow": true,
+      "category": "社会、文化与公共政策",
+      "background": "",
+      "details": [
+        "无国界记者组织12月9日公布年度统计，覆盖2025年12月1日至2026年12月1日前后的12个月。报告记录35名新闻工作者因其职业活动遇害，较上一统计期下降49%，为该组织20年统计以来最低。报告认为，冲突地区遇害人数减少是变化的重要原因。",
+        "报告同时指出，拉丁美洲仍面临有组织犯罪相关的新闻安全威胁。统计以职业活动相关死亡为口径，并不是所有记者死亡的总和，也不能直接据此衡量各国全部新闻自由状况。",
+        "截至12月1日，报告记录46个国家共有474名记者被拘押。RSF还关注采访限制、诉讼、经济压力和网络骚扰等非致命威胁，认为记者遇害人数的下降并不意味着新闻环境同步改善。",
+        "Reuters在报道中引述RSF统计称，2026年28个国家至少有451名记者在报道示威活动时遭遇暴力或采访阻碍。法国记录的83起相关人员受影响案例发生于9月29日至11月21日，其中56起被归因于执法人员。报告提醒，这一统计更容易覆盖允许示威和公开报道的地区，不能将缺少记录直接视作安全。"
+      ],
+      "photo": {
+        "kind": "reference-photo",
+        "url": "/media/df099eea4cf59e876213f841879bbf0c105ff95c0283b4ce886d0a4d8bcf914c.webp",
+        "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/News_Microphones_at_Press_Conference.jpg/960px-News_Microphones_at_Press_Conference.jpg",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:News_Microphones_at_Press_Conference.jpg",
+        "credit": "Tony Webster",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "label": "资料图 · 美国明尼阿波利斯新闻发布会话筒，2019年4月30日",
+        "alt": "新闻发布会现场的媒体话筒",
+        "modifications": "调整图片尺寸与编码"
+      }
+    }
+  ],
+  "market": [],
+  "calendar": [
+    {
+      "time": "2026-12-09T22:45:00+08:00",
+      "title": "加拿大央行利率决议",
+      "url": "https://www.bankofcanada.ca/2026/12/bank-of-canada-interest-rate-announcement-2026-12-9/"
+    },
+    {
+      "time": "2026-12-10T03:00:00+08:00",
+      "title": "美联储利率决议",
+      "url": "https://www.federalreserve.gov/newsevents/2026-december.htm"
+    },
+    {
+      "time": "2026-12-10T03:30:00+08:00",
+      "title": "美联储新闻发布会",
+      "url": "https://www.federalreserve.gov/newsevents/2026-december.htm"
+    },
+    {
+      "time": "2026-12-16T22:15:00+08:00",
+      "title": "美国工业生产及产能利用率",
+      "url": "https://www.federalreserve.gov/newsevents/2026-december.htm"
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 3
+  },
+  "photoStatus": {
+    "total": 3,
+    "ready": 3,
+    "pending": []
+  }
+}
