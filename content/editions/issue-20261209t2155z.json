@@ -1,0 +1,361 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261209t2155z",
+  "windowStart": "2026-12-09T21:02:02Z",
+  "windowEnd": "2026-12-09T21:55:11Z",
+  "publishedAt": "2026-12-09T21:55:11Z",
+  "label": "12月10日6时版",
+  "total": 5,
+  "counts": {
+    "S": 0,
+    "A": 4,
+    "B": 1,
+    "C": 0
+  },
+  "story_ids": [
+    "us-house-connected-vehicle-security-act-passage-20261209",
+    "adobe-fy2026-results-20261209",
+    "broadcom-fy2026-q4-results-20261209",
+    "eu-farm-animal-welfare-proposal-20261209",
+    "iata-middle-east-airspace-study-20261208"
+  ],
+  "coverage": "组合检索政治安全、宏观、资本市场、企业贸易、AI软件、半导体、能源、科学、医学、环境及公共政策；未完成十二频道各自独立连续覆盖及十一个地区逐一检索；亚洲开发银行预测与巴拉圭灾害已见历史归档，未重复收录。美国汽车法案为窗口内报道，航空研究为跨窗口补报，其余准确首发分钟未核实。",
+  "crossWindowCount": 1,
+  "stories": [
+    {
+      "id": "us-house-connected-vehicle-security-act-passage-20261209",
+      "level": "A",
+      "channel": "半导体与先进制造",
+      "region": "北美、中国、全球",
+      "title": "美国众议院通过联网汽车安全法案，拟长期限制中国关联车辆进入美国市场",
+      "summary": "众议院以口头表决通过H.R.8730；法案拟限制特定外国关联整车及软硬件，仍须参议院审议。",
+      "source": "Reuters",
+      "url": "https://www.reuters.com/world/us-house-approves-chinese-car-ban-bill-fate-is-uncertain-senate-2026-12-09/",
+      "reported": "2026-12-09",
+      "reportedAt": "2026-12-09T21:31:00Z",
+      "event": "2026-12-09",
+      "topic": {
+        "id": "us-connected-vehicle-security",
+        "label": "美国联网汽车进口与安全监管"
+      },
+      "update": "本次新增众议院通过法案的进展，而非此前跨党派协议。",
+      "evidence": "Reuters现场报道、众议院委员会12月3日政策说明及GovInfo初始法案记录。正式更新后的议会表决记录尚未取得；不代表已成为法律。",
+      "crossWindow": false,
+      "sections": [
+        {
+          "title": "从跨党派协议进入众议院通过阶段",
+          "paragraphs": [
+            "美国国会两党议员12月3日公布围绕《2026年联网汽车安全法案》的跨院协议，编号H.R.8730的法案原于5月11日提出。12月9日，路透社报道众议院以口头表决方式通过该案。此前的协商承诺因而进入新的立法阶段，但参议院仍需采取行动，相关规定并未因此自动生效。",
+            "众议院特别委员会说明指出，立法对象并非单纯电动汽车，而是与法案界定的外国关切主体或覆盖国家存在关联的车辆及联网软硬件；涉及中国、俄罗斯、朝鲜和伊朗。支持者认为车辆数据安全以及美国制造业竞争力需要受到保护。"
+          ]
+        },
+        {
+          "title": "限制拟分阶段实施，参议院仍存在阻力",
+          "paragraphs": [
+            "按照12月3日公布的方案，整车进口、制造或销售限制拟从2027年1月1日起实施；联网软件拟从2027车型年度起限制，硬件主要从2030年起分阶段纳入。委员会还提出按违规交易价值计算的民事处罚机制。实际适用范围和例外应以最终获通过的法律文本为准。",
+            "路透社称，参议员莫雷诺和斯洛特金希望推动快速通过，但参议员兰德·保罗反对，当前届国会结束前能否完成程序仍不确定。若成法，美国汽车企业及其跨国供应商可能需要核验整车设计、制造主体、软件与硬件来源，而不仅是产品原产地。"
+          ]
+        }
+      ],
+      "why": "进口限制与联网软硬件限制叠加，可能扩大汽车产业链合规范围。",
+      "impact": "是否产生新的市场准入限制取决于参议院、最终文本及实施规则；现阶段尚未生效。",
+      "watch": "参议院对H.R.8730的处理、最终文本及监管部门的实施文件。",
+      "sources": [
+        {
+          "name": "美国众议院特别委员会（12月3日方案）",
+          "url": "https://chinaselectcommittee.house.gov/media/press-releases/moolenaar-dingell-lead-bipartisan-bicameral-agreement-to-ban-chinese-vehicles-from-the-us-strengthen-american-auto-industry"
+        },
+        {
+          "name": "GovInfo初始法案记录",
+          "url": "https://www.govinfo.gov/app/details/BILLS-119hr8730ih"
+        },
+        {
+          "name": "Reuters（有时间戳的转载）",
+          "url": "https://www.aol.com/articles/us-house-approves-chinese-car-213124000.html"
+        }
+      ],
+      "glossary": [
+        {
+          "term": "联网汽车",
+          "definition": "可以与车外设备、网络或其他车辆交换数据的汽车，联网功能可支持信息服务以及车辆系统协作。",
+          "url": "https://en.wikipedia.org/wiki/Connected_car"
+        }
+      ],
+      "category": "半导体与先进制造",
+      "details": [
+        "美国国会两党议员12月3日公布围绕《2026年联网汽车安全法案》的跨院协议，编号H.R.8730的法案原于5月11日提出。12月9日，路透社报道众议院以口头表决方式通过该案。此前的协商承诺因而进入新的立法阶段，但参议院仍需采取行动，相关规定并未因此自动生效。",
+        "众议院特别委员会说明指出，立法对象并非单纯电动汽车，而是与法案界定的外国关切主体或覆盖国家存在关联的车辆及联网软硬件；涉及中国、俄罗斯、朝鲜和伊朗。支持者认为车辆数据安全以及美国制造业竞争力需要受到保护。",
+        "按照12月3日公布的方案，整车进口、制造或销售限制拟从2027年1月1日起实施；联网软件拟从2027车型年度起限制，硬件主要从2030年起分阶段纳入。委员会还提出按违规交易价值计算的民事处罚机制。实际适用范围和例外应以最终获通过的法律文本为准。",
+        "路透社称，参议员莫雷诺和斯洛特金希望推动快速通过，但参议员兰德·保罗反对，当前届国会结束前能否完成程序仍不确定。若成法，美国汽车企业及其跨国供应商可能需要核验整车设计、制造主体、软件与硬件来源，而不仅是产品原产地。"
+      ]
+    },
+    {
+      "id": "adobe-fy2026-results-20261209",
+      "level": "A",
+      "channel": "人工智能与软件",
+      "region": "北美、全球",
+      "title": "Adobe全年营收266.4亿美元，2027财年指引低于市场预期",
+      "summary": "Adobe公布新CEO上任后首份财报：四季度营收增长11%，下一财年营收预计279亿至281亿美元。",
+      "source": "Adobe（Business Wire）",
+      "url": "https://www.businesswire.com/news/home/20261209515451/en/Adobe-Closes-FY26-With-Record-Revenue-and-Operating-Cash-Flow",
+      "reported": "2026-12-09",
+      "event": "2026-12-09",
+      "topic": {
+        "id": "adobe-ai-business-transition",
+        "label": "Adobe人工智能业务转型"
+      },
+      "update": "公布实际年度和季度业绩、新财年指引及订阅业务报告口径。",
+      "evidence": "公司正式财报与WSJ、Barron's独立报道。披露为美股盘后，确切分钟未核实；公司指引并非实现结果。",
+      "crossWindow": null,
+      "sections": [
+        {
+          "title": "收入创新高，订阅业务增长分化",
+          "paragraphs": [
+            "截至11月27日的2026财年，Adobe录得266.4亿美元营收，同比增长12%，经营现金流104.5亿美元，GAAP净利润72.9亿美元。第四季度营收为68.7亿美元，调整后每股收益6.38美元。公司期末年化经常性收入为281亿美元，同比增长9.5%。",
+            "按照公司拟在新财年采用的分类，第四季度创意类订阅收入30.1亿美元，同比增长6%；生产力类19.5亿美元，同比增长14%；客户体验编排类16.9亿美元，同比增长20%。这说明不同业务线的增速存在差异，公司将从2027财年起按上述三个方向披露订阅收入。"
+          ]
+        },
+        {
+          "title": "新财年多一周，增长指引仍受关注",
+          "paragraphs": [
+            "公司预计2027财年营收279亿至281亿美元，调整后每股收益28至28.20美元。公司特别提示，新财年包含53周，第一季度多出的一周预计贡献约5.2亿美元收入。以全年指引中点计算，报告口径收入增长约5.1%；简单扣除额外一周贡献后约3.2%，这不是公司正式发布的可比增长率。",
+            "公司称2026财年AI优先产品收入超过4.5亿美元，较上年增加至三倍以上。与公司约266亿美元的全年整体收入相比，这一统计口径下的AI产品收入仍较小。新CEO阿尼尔·查克拉瓦蒂提出面向智能体时代调整产品及商业模式。市场关注AI业务新增收入是否能够弥补传统产品增速放缓；这属于待验证的商业前景。"
+          ]
+        }
+      ],
+      "why": "软件企业需要同时维持现有订阅收入并将生成式AI产品转化为新增收入。",
+      "impact": "新财年收入指引低于独立媒体援引的分析师预期，显示投资者对AI商业化速度及传统业务增长存在较大分歧。",
+      "watch": "2027财年首季正式业绩；三大订阅类别增速、AI优先收入及经常性收入的变化。",
+      "sources": [
+        {
+          "name": "WSJ",
+          "url": "https://www.wsj.com/business/earnings/adobe-reports-higher-profit-in-first-release-under-new-ceo-5131bdfe"
+        },
+        {
+          "name": "Barron's",
+          "url": "https://www.barrons.com/articles/adobe-earnings-stock-price-7c4d98ac"
+        }
+      ],
+      "glossary": [
+        {
+          "term": "经常性收入",
+          "definition": "企业在持续提供订阅或服务等情况下，可以重复取得的收入，与一次性交易收入不同。",
+          "url": "https://en.wikipedia.org/wiki/Revenue_stream"
+        }
+      ],
+      "category": "人工智能与软件",
+      "details": [
+        "截至11月27日的2026财年，Adobe录得266.4亿美元营收，同比增长12%，经营现金流104.5亿美元，GAAP净利润72.9亿美元。第四季度营收为68.7亿美元，调整后每股收益6.38美元。公司期末年化经常性收入为281亿美元，同比增长9.5%。",
+        "按照公司拟在新财年采用的分类，第四季度创意类订阅收入30.1亿美元，同比增长6%；生产力类19.5亿美元，同比增长14%；客户体验编排类16.9亿美元，同比增长20%。这说明不同业务线的增速存在差异，公司将从2027财年起按上述三个方向披露订阅收入。",
+        "公司预计2027财年营收279亿至281亿美元，调整后每股收益28至28.20美元。公司特别提示，新财年包含53周，第一季度多出的一周预计贡献约5.2亿美元收入。以全年指引中点计算，报告口径收入增长约5.1%；简单扣除额外一周贡献后约3.2%，这不是公司正式发布的可比增长率。",
+        "公司称2026财年AI优先产品收入超过4.5亿美元，较上年增加至三倍以上。与公司约266亿美元的全年整体收入相比，这一统计口径下的AI产品收入仍较小。新CEO阿尼尔·查克拉瓦蒂提出面向智能体时代调整产品及商业模式。市场关注AI业务新增收入是否能够弥补传统产品增速放缓；这属于待验证的商业前景。"
+      ],
+      "photo": {
+        "kind": "reference-photo",
+        "url": "/media/a60ee21087a8a62f86a2f8e4ef1bdb3c26837205fbbfb0e35bc45b50bee23dcd.webp",
+        "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/8/86/Adobe_Building.jpg",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Adobe_Building.jpg",
+        "credit": "Mountain",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "label": "美国加州圣何塞Adobe总部，2009年4月5日资料照",
+        "alt": "美国加州圣何塞Adobe总部，2009年4月5日资料照"
+      }
+    },
+    {
+      "id": "broadcom-fy2026-q4-results-20261209",
+      "level": "A",
+      "channel": "半导体与先进制造",
+      "region": "北美、全球",
+      "title": "博通第四财季营收354.4亿美元，下季营收指引高于预期",
+      "summary": "博通盘后披露业绩，第四财季收入与调整后每股收益超出市场预期，下一季度营收指引387亿美元。",
+      "source": "Reuters",
+      "url": "https://www.reuters.com/business/broadcom-forecasts-first-quarter-revenue-above-estimates-ai-demand-2026-12-09/",
+      "reported": "2026-12-09",
+      "event": "2026-12-09",
+      "topic": {
+        "id": "broadcom-ai-semiconductor-growth",
+        "label": "博通AI芯片及网络业务"
+      },
+      "update": "从财报预期进入实际业绩及下一季度指引。",
+      "evidence": "Reuters原文及Investor's Business Daily、WSJ独立报道。公司已确认盘后财报安排，但实际财报公告原文尚未取得，具体披露分钟未核实；指引为预测。",
+      "crossWindow": null,
+      "sections": [
+        {
+          "title": "季度营收接近翻倍，业绩超预期",
+          "paragraphs": [
+            "路透社报道，截至11月1日的第四财季，博通营收354.4亿美元，较LSEG统计的市场平均预测348.8亿美元高约1.6%。调整后每股收益3.91美元，高于上季的3.32美元以及市场预测的3.81美元。Investor's Business Daily亦确认营收及调整后每股收益，并称上年同期营收为180.2亿美元。",
+            "据《华尔街日报》报道，本季AI半导体收入达223亿美元，约占总收入63%，同比增长245%。董事会还授权最高200亿美元的股份回购，并提高季度股息至每股0.72美元。回购授权并不等于公司已完成全部回购。"
+          ]
+        },
+        {
+          "title": "下一季增长来自定制芯片及网络基础设施",
+          "paragraphs": [
+            "公司预计下一财季营收约387亿美元，超过路透社报道的市场平均预测372.1亿美元；公司尚未提供全财年营收指引。博通为大型云服务商和AI实验室设计定制加速处理器，同时供应连接数据中心内部处理器的网络芯片，并拥有源于VMware的软件业务。",
+            "大型客户采用定制处理器为AI计算采购提供了不同于通用GPU的选择。路透社报道，博通与Google今年4月确认了持续至至少2031年的处理器及网络供应协议。客户集中、数据中心供电条件及供应链能力仍会影响实际交付。未来收入是否达到指引，需要等待后续财报，不能仅由当季业绩推定。"
+          ]
+        }
+      ],
+      "why": "定制加速器与高速网络芯片同时受益于AI基础设施扩建，但客户数量相对集中。",
+      "impact": "业绩为大型云客户的芯片需求提供新的参考；不代表整个半导体行业未来增速一致。",
+      "watch": "公司原始财报、北京时间06:00投资者电话会，以及下一财季实际AI半导体销售。",
+      "sources": [
+        {
+          "name": "Investor's Business Daily",
+          "url": "https://www.investors.com/news/technology/broadcom-stock-avgo-fiscal-q4-2026-earnings/"
+        },
+        {
+          "name": "WSJ",
+          "url": "https://www.wsj.com/business/earnings/broadcom-gets-20-billion-buyback-authorization-as-ai-demand-boosts-revenue-f6365c16"
+        },
+        {
+          "name": "博通官方财报日程",
+          "url": "https://investors.broadcom.com/news-releases/news-release-details/broadcom-inc-announce-fourth-quarter-and-fiscal-year-2026"
+        }
+      ],
+      "glossary": [],
+      "category": "半导体与先进制造",
+      "details": [
+        "路透社报道，截至11月1日的第四财季，博通营收354.4亿美元，较LSEG统计的市场平均预测348.8亿美元高约1.6%。调整后每股收益3.91美元，高于上季的3.32美元以及市场预测的3.81美元。Investor's Business Daily亦确认营收及调整后每股收益，并称上年同期营收为180.2亿美元。",
+        "据《华尔街日报》报道，本季AI半导体收入达223亿美元，约占总收入63%，同比增长245%。董事会还授权最高200亿美元的股份回购，并提高季度股息至每股0.72美元。回购授权并不等于公司已完成全部回购。",
+        "公司预计下一财季营收约387亿美元，超过路透社报道的市场平均预测372.1亿美元；公司尚未提供全财年营收指引。博通为大型云服务商和AI实验室设计定制加速处理器，同时供应连接数据中心内部处理器的网络芯片，并拥有源于VMware的软件业务。",
+        "大型客户采用定制处理器为AI计算采购提供了不同于通用GPU的选择。路透社报道，博通与Google今年4月确认了持续至至少2031年的处理器及网络供应协议。客户集中、数据中心供电条件及供应链能力仍会影响实际交付。未来收入是否达到指引，需要等待后续财报，不能仅由当季业绩推定。"
+      ]
+    },
+    {
+      "id": "eu-farm-animal-welfare-proposal-20261209",
+      "level": "A",
+      "channel": "社会、文化与公共政策",
+      "region": "欧洲、全球",
+      "title": "欧盟委员会拟禁止家禽笼养，并推动皮草养殖业2033年底前自愿退出",
+      "summary": "欧盟提出家禽福利新规及进口等效标准，同时呼吁皮草行业自愿转型，后者并非现行强制禁令。",
+      "source": "欧盟委员会",
+      "url": "https://commission.europa.eu/news-and-media/news/higher-animal-welfare-standards-eu-2026-12-09_en",
+      "reported": "2026-12-09",
+      "event": "2026-12-09",
+      "topic": {
+        "id": "eu-farm-animal-welfare",
+        "label": "欧盟农场动物福利政策"
+      },
+      "update": "正式提出家禽养殖福利改革及皮草行业自愿退出方案。",
+      "evidence": "欧盟委员会官方新闻、Reuters及EUobserver报道。Reuters在本窗口跟进，官方公告具体发布时间未核实；家禽规则为立法提案，皮草退出为政策建议。",
+      "crossWindow": null,
+      "sections": [
+        {
+          "title": "家禽养殖标准拟扩展至进口产品",
+          "paragraphs": [
+            "欧盟委员会12月9日公布提高动物福利水平的新措施。对家禽产业，拟逐步淘汰笼养、限制对刚孵化雄性雏鸡的系统性淘汰，并保留有限例外，给予养殖企业调整生产设施的过渡时间。同时拟设立以动物实际福利状况为基础的统一指标。",
+            "提案拟要求来自欧盟境外的家禽及相关产品达到欧盟本地养殖相同或等效的福利要求。欧委会表示，共同标准能够减少成员国之间的制度差异。规则须经欧盟立法程序；具体过渡期限与进口证明要求仍需根据最终法规确定。"
+          ]
+        },
+        {
+          "title": "皮草养殖采用自愿退出而非立即立法禁止",
+          "paragraphs": [
+            "欧委会呼吁皮草行业最迟于2033年底自愿停止养殖业务，并建议仍允许生产的成员国扶持相关地区经济转型。欧委会指出，已有23个成员国实施某种形式的皮草养殖禁令。路透社援引研究称，该行业在欧盟提供约1,955个岗位，上一年相关出口约6亿欧元，主要流向中国与美国。",
+            "动物保护组织认为，自愿机制无法保证企业退出，批评公共资金可能承担转型成本。欧盟委员会拟于2033年底评估政策成效，2027年另提出生猪福利方案。皮草行业建议与家禽笼养立法提案性质不同，目前不能理解为欧盟已实施全面皮草禁令。"
+          ]
+        }
+      ],
+      "why": "统一福利规则可能将生产方式纳入进口产品准入条件；皮草行业面临转型压力。",
+      "impact": "欧盟家禽养殖企业可能增加设施投资，出口商可能面临新的标准证明成本，具体取决于立法与过渡安排。",
+      "watch": "欧盟议会及理事会审议家禽福利提案；2027年生猪福利提案与2033年皮草退出评估。",
+      "sources": [
+        {
+          "name": "Reuters",
+          "url": "https://www.reuters.com/world/china/eu-proposes-voluntary-fur-industry-phase-out-by-2033-2026-12-09/"
+        },
+        {
+          "name": "EUobserver",
+          "url": "https://euobserver.com/254947/eu-finally-plans-caged-chicken-ban-and-fur-farm-phase-out-but-meps-criticise-implementation-of-up-to-12-years/"
+        }
+      ],
+      "glossary": [
+        {
+          "term": "动物福利",
+          "definition": "关注动物的身体、心理状况及其生活环境是否满足基本需求，包括健康、免受不必要痛苦和表现自然行为的机会。",
+          "url": "https://zh.wikipedia.org/wiki/動物福利"
+        }
+      ],
+      "category": "社会、文化与公共政策",
+      "details": [
+        "欧盟委员会12月9日公布提高动物福利水平的新措施。对家禽产业，拟逐步淘汰笼养、限制对刚孵化雄性雏鸡的系统性淘汰，并保留有限例外，给予养殖企业调整生产设施的过渡时间。同时拟设立以动物实际福利状况为基础的统一指标。",
+        "提案拟要求来自欧盟境外的家禽及相关产品达到欧盟本地养殖相同或等效的福利要求。欧委会表示，共同标准能够减少成员国之间的制度差异。规则须经欧盟立法程序；具体过渡期限与进口证明要求仍需根据最终法规确定。",
+        "欧委会呼吁皮草行业最迟于2033年底自愿停止养殖业务，并建议仍允许生产的成员国扶持相关地区经济转型。欧委会指出，已有23个成员国实施某种形式的皮草养殖禁令。路透社援引研究称，该行业在欧盟提供约1,955个岗位，上一年相关出口约6亿欧元，主要流向中国与美国。",
+        "动物保护组织认为，自愿机制无法保证企业退出，批评公共资金可能承担转型成本。欧盟委员会拟于2033年底评估政策成效，2027年另提出生猪福利方案。皮草行业建议与家禽笼养立法提案性质不同，目前不能理解为欧盟已实施全面皮草禁令。"
+      ]
+    },
+    {
+      "id": "iata-middle-east-airspace-study-20261208",
+      "level": "B",
+      "channel": "商业与企业",
+      "region": "中东、全球",
+      "title": "IATA测算中东空域中断期间受影响航线多飞7330万公里",
+      "summary": "国际航协研究显示，2026年3至10月受影响航班相对月度基准平均多飞152公里。",
+      "source": "国际航空运输协会（IATA）",
+      "url": "https://www.iata.org/en/pressroom/2026-releases/12-08-iata-study-finds-73-million-extra-kilometers-flown-during-middle-east-airspace-disruption/",
+      "reported": "2026-12-08",
+      "event": "2026-12-08",
+      "topic": {
+        "id": "global-airline-profitability",
+        "label": "全球航空业盈利与成本"
+      },
+      "update": "新增空域中断后实际飞行距离及时间的研究数据，不重复上一期盈利预测。",
+      "evidence": "IATA研究官方摘要及Reuters 12月9日独立报道；样本排除取消航班，增量含天气等因素，不是战争纯因果效应估计。",
+      "crossWindow": true,
+      "details": [
+        "IATA根据482,358次航班观测估计，2026年3至10月受影响航线累计较各月参考值多飞7,330万公里。另一组460,067次航班样本显示累计增加68,605飞行小时。3月平均距离增加461公里，到10月缩小为19公里。",
+        "研究覆盖原先穿越伊朗、伊拉克、科威特、巴林、卡塔尔或阿联酋空域的航线，排除已取消航班。统计未直接估算燃油量、实际成本和旅客延误，不能把全部距离增量归因于空域限制。"
+      ],
+      "why": "绕飞及航路重新分配可能提高飞行成本。",
+      "impact": "航空公司面临更多燃油消耗和机队时间占用，但具体成本尚未量化。",
+      "watch": "IATA后续空域研究及航空公司实际经营数据。",
+      "sources": [
+        {
+          "name": "Reuters",
+          "url": "https://www.reuters.com/world/middle-east/iran-war-airspace-curbs-forced-airlines-fly-extra-733-million-kilometers-iata-2026-12-09/"
+        }
+      ],
+      "glossary": [],
+      "category": "商业与企业",
+      "photo": {
+        "kind": "reference-photo",
+        "url": "/media/743b12e0c23916cd40df5a8272cf4b6feb1ce88000aa04c1b7bd1b6c10222f0a.webp",
+        "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Airliner_Contrail.jpg",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Airliner_Contrail.jpg",
+        "credit": "Noah Wulf",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "label": "美国拉斯维加斯上空的客机，2017年10月28日资料照，非中东空域现场",
+        "alt": "美国拉斯维加斯上空的客机，2017年10月28日资料照，非中东空域现场"
+      }
+    }
+  ],
+  "market": "北京时间12月10日05:00美股常规收盘：标普500 7258.07（+0.01%），道指50735.17（-0.01%），纳指24063.38（+0.16%），罗素2000 2734.85（+0.7%）；Reuters与AP交叉核验前三项，罗素数据来自AP。来源：https://www.reuters.com/business/us-stock-futures-edge-down-after-recovery-fed-focus-2026-12-09/ 及 https://apnews.com/article/wall-street-stocks-dow-nasdaq-462bbf048c25bf89daa57e629a7ef3ca",
+  "calendar": [
+    {
+      "time": "12月10日21:30",
+      "event": "美国11月CPI及实际收入",
+      "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm"
+    },
+    {
+      "time": "12月10日23:00",
+      "event": "美联储公开理事会会议",
+      "url": "https://www.federalreserve.gov/newsevents/2026-december.htm"
+    },
+    {
+      "time": "12月11日01:00",
+      "event": "美国金融账户统计",
+      "url": "https://www.federalreserve.gov/newsevents/2026-december.htm"
+    },
+    {
+      "time": "12月15日21:30",
+      "event": "美国11月PPI",
+      "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm"
+    },
+    {
+      "time": "12月16日22:15",
+      "event": "美国工业生产及产能利用率",
+      "url": "https://www.federalreserve.gov/newsevents/2026-december.htm"
+    }
+  ]
+}
