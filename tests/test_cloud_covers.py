@@ -52,6 +52,10 @@ class CloudCovers(unittest.TestCase):
         self.assertEqual(row[0], "https://www.nasa.gov/licensed.jpg")
         self.assertEqual(row[2]["credit"], "Photographer")
 
+    def test_illustration_caption_rejects_invented_official_scenes(self):
+        self.assertFalse(covers.safe_illustration_caption("韩国贸易部长在讲台上讲话，背景为国旗"))
+        self.assertTrue(covers.safe_illustration_caption("硅晶圆与芯片制造设备的编辑插画"))
+
     def test_duplicate_media_does_not_bind_twice(self):
         with TemporaryDirectory() as root:
             store = set()
