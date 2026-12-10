@@ -7,7 +7,7 @@ import argparse
 import re
 import shutil
 import unicodedata
-from urllib.request import urlopen
+from urllib.request import Request, urlopen
 from zipfile import BadZipFile, ZipFile
 
 MODELS = {
@@ -21,6 +21,7 @@ JAPANESE = re.compile(r"[\u3040-\u30ff]")
 BENGALI = re.compile(r"[\u0980-\u09ff]")
 LATIN = re.compile(r"[A-Za-zÀ-ÿ]")
 NAMES = {"Andy Bruce": "安迪·布鲁斯", "Mike Stone": "迈克·斯通", "Paul Krugman": "保罗·克鲁格曼"}
+MODEL_MIRRORS = ("https://data.argosopentech.com/argospm/v1", "https://argos-net.com/v1")
 
 
 def prepare_models(directory):
@@ -31,11 +32,18 @@ def prepare_models(directory):
         folder = directory / f"{source}_{target}"
         if (folder / ".ready").is_file():
             return
-        archive_url = f"https://argos-net.com/v1/{package}.argosmodel"
         archive_path = directory / f"{package}.zip"
         try:
-            with urlopen(archive_url, timeout=40) as response, archive_path.open("wb") as output:
-                shutil.copyfileobj(response, output)
+            for mirror in MODEL_MIRRORS:
+                request = Request(f"{mirror}/{package}.argosmodel", headers={"User-Agent": "GlobalNewsDigest/1.0"})
+                try:
+                    with urlopen(request, timeout=40) as response, archive_path.open("wb") as output:
+                        shutil.copyfileobj(response, output)
+                    break
+                except OSError as error:
+                    print(f"{package}: {mirror}: {error}", flush=True)
+            else:
+                raise OSError(f"Could not download {package}")
             with ZipFile(archive_path) as archive:
                 for member in archive.namelist():
                     parts = Path(member).parts
