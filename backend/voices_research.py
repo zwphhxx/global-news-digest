@@ -15,6 +15,7 @@ OFFICIAL_HOSTS = {
     "www.nasa.gov": "NASA", "www.esa.int": "欧洲航天局", "www.gov.uk": "英国政府",
     "www.who.int": "世界卫生组织", "commission.europa.eu": "欧盟委员会",
     "www.fda.gov": "美国食品药品监督管理局", "www.sec.gov": "美国证券交易委员会",
+    "www.bls.gov": "美国劳工统计局", "www.bea.gov": "美国经济分析局",
 }
 PUBLISHERS = {
     "apnews.com": "美联社", "www.bbc.com": "BBC", "www.bbc.co.uk": "BBC",
@@ -90,7 +91,8 @@ def complete_sentences(paragraphs):
             for part in re.split(r"(?<=[.!?])\s+", sentence):
                 text = part.strip()
                 if (45 <= len(text) <= 165 and not re.search(r"https?://|记者[：:]|cookie|privacy", text, re.I)
-                    and text.endswith((".", "。")) and len(text.split()) <= 24):
+                    and text.endswith((".", "。")) and len(text.split()) <= 24
+                    and not re.search(r"^(thank you|welcome|this session|subscribe|read more)", text, re.I)):
                     yield text
 
 
@@ -163,20 +165,22 @@ def research(items, translate, fetch):
             links = [row["url"] for row in item.get("related", [])]
             if item["kind"] in STATEMENT_KINDS:
                 links.append(item["url"])
-            document = next((url for url in links if evidence_host(url) and link_key(url) not in keys), None)
-            if document:
-                jobs.append((item, document))
-                if document:
-                    keys.add(link_key(document))
+            documents = {}
+            for url in links:
+                if evidence_host(url) and (key := link_key(url)) not in keys:
+                    documents[key] = url
+            if documents:
+                chosen = list(documents.items())[:2 if item["kind"] == TREND else 1]
+                jobs.append((item, [url for _, url in chosen]))
+                keys.update(key for key, _ in chosen)
                 count += 1
             if count == 3:
                 break
 
     def read(job):
-        item, document = job
+        item, documents = job
         results = []
-        operations = []
-        operations.append(lambda: document_evidence(document))
+        operations = [lambda url=url: document_evidence(url) for url in documents]
         if item["kind"] == DISCUSSION:
             operations.append(lambda: discussion_evidence(item, fetch))
         for read_evidence in operations:

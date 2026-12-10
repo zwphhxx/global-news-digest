@@ -99,11 +99,17 @@ def topic_section(group, article):
             if copy and len(paragraphs) < 2:
                 paragraphs.append(copy)
                 sources.append({"label": item["source"], "url": item["url"]})
-    for finding in documents[:1]:
-        if not any(finding["text"] in paragraph for paragraph in paragraphs):
-            label = f"据{finding['label']}报道" if finding["kind"] == "reporting" else f"{finding['label']}的公开资料提到"
-            paragraphs.append(f"{label}，{finding['text']}")
-            sources.append(finding)
+    primary = [row for row in documents if row["kind"] == "primary"]
+    supporting = [row for row in documents if row["kind"] == "reporting"]
+    if not story:
+        for finding in primary[:1]:
+            if not any(finding["text"] in paragraph for paragraph in paragraphs):
+                paragraphs.append(f"{finding['label']}的公开资料提到，{finding['text']}")
+                sources.append(finding)
+        if len({row["label"] for row in supporting}) >= 2:
+            for finding in supporting[:2]:
+                paragraphs.append(f"据{finding['label']}报道，{finding['text']}")
+                sources.append(finding)
     if comments and (story or statements or documents):
         finding = comments[0]
         paragraphs.append(f"Hacker News 上有一位参与者这样描述自己的看法：{finding['text']}")
@@ -149,12 +155,15 @@ def make_report(data, previous, items, editions, photos=()):
 
     selected = []
     covered = set()
+    primary_documents = set()
     for entry in candidates:
-        _, article, _ = entry
+        _, article, section = entry
+        first_source = section["sources"][0]["label"] if section["sources"] else ""
         identity = article["relatedNews"][0]["story"] if article["relatedNews"] else article["title"]
-        if identity not in covered:
+        if identity not in covered and (article["relatedNews"] or first_source not in primary_documents):
             selected.append(entry)
             covered.add(identity)
+            primary_documents.add(first_source)
         if len(selected) == 3:
             break
 
