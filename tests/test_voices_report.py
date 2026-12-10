@@ -86,14 +86,39 @@ class HourlyVoicesReport(unittest.TestCase):
         edition["stories"][0].update(title=original["titleZh"], url="https://example.org/other-source")
         self.assertEqual(make_report(data, None, [original], [edition])["sections"], [])
 
-    def test_trend_with_only_media_coverage_does_not_become_a_report(self):
-        trend = lead("trend", "地区搜索趋势", "地区搜索热词",
-                     url="https://trends.google.com/trending?geo=JP&q=topic", region="日本",
-                     research=[{"label": "新闻媒体", "url": "https://news.example.com/story",
-                                "kind": "reporting", "text": "这是一篇新闻媒体先前发布的文章。"}])
-        data = snapshot(trends=("ok", [trend]))
-        self.assertEqual(make_report(data, None, [trend], [])["sections"], [])
+    def test_media_headline_enriches_a_local_trend_without_original_source(self):
+        trend = lead("trend", "地区搜索趋势", "新加坡高峰期交通安排", region="新加坡",
+                     url="https://trends.google.com/trending?geo=SG&q=traffic",
+                     related=[{"url": "https://news.example.com/story",
+                               "titleZh": "市区多条公交线路调整高峰发车频率"}])
+        report = make_report(snapshot(trends=("ok", [trend])), None, [trend], [])
+        section, = report["sections"]
+        self.assertEqual(section["kind"], "trend")
+        self.assertIn("新加坡", report["summary"])
+        self.assertIn("线路调整", section["paragraphs"][1])
+        self.assertIn("https://news.example.com/story", {link["url"] for link in section["sources"]})
 
+    def test_cross_region_search_remains_eligible_if_main_news_covered_the_event(self):
+        title = "两国签署月球居住舱合作协议"
+        trends = [
+            lead(region, "地区搜索趋势", title, region=region, topicKey="lunar",
+                 url=f"https://trends.google.com/trending?geo={geo}&q=lunar", related=[{"url": OFFICIAL}])
+            for region, geo in (("英国", "GB"), ("日本", "JP"))
+        ]
+        data = snapshot(trends=("ok", trends))
+        edition = {"windowEnd": START, "stories": [{"title": title, "url": OFFICIAL}]}
+        report = make_report(data, None, trends, [edition])
+        self.assertEqual(report["coverage"]["excludedNewsTopics"], 1)
+        self.assertEqual(len(report["sections"]), 1)
+        self.assertIn("英国", report["summary"])
+        self.assertIn("日本", report["summary"])
+
+    def test_specific_search_without_a_link_can_be_reported_as_a_search(self):
+        item = lead("trend", "地区搜索趋势", "东京国际马拉松报名开放时间", region="日本",
+                    url="https://trends.google.com/trending?geo=JP&q=marathon")
+        report = make_report(snapshot(trends=("ok", [item])), None, [item], [])
+        self.assertEqual(report["sections"][0]["kind"], "trend")
+        self.assertIn("搜索热榜", report["summary"])
 
     def test_multiple_verified_desks_are_selected_before_repeat_topics(self):
         statements = [
