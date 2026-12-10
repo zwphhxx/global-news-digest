@@ -238,7 +238,7 @@ def add_reading_aids(report, media, editions):
                         entries.setdefault(entry["term"], entry)
         body = "\n".join(paragraph for section in report["sections"] for paragraph in section["paragraphs"])
         report["glossary"] = [
-            {key: entry[key] for key in ("term", "url", "aliases") if key in entry}
+            {key: entry[key] for key in ("term", "url", "aliases", "definition") if key in entry}
             for entry in entries.values()
             if any(term and term in body for term in [entry["term"], *(entry.get("aliases") or [])])
         ]
@@ -356,12 +356,24 @@ def load_news(content: Path):
 
 
 def prepare_reports(directory, output):
+    catalog = directory / "visual-references.json"
+    definitions = {}
+    if catalog.is_file():
+        definitions = {
+            entry["term"]: entry
+            for entry in json.loads(catalog.read_text(encoding="utf-8"))["glossary"]
+            if entry.get("definition")
+        }
     entries = []
     for path in reports(directory):
         report = read_report(path)
         if not report["sections"]:
             continue
         del report["observedIds"]
+        for entry in report.get("glossary", []):
+            if not entry.get("definition") and entry["term"] in definitions:
+                definition = definitions[entry["term"]]
+                entry.update(definition=definition["definition"], url=definition["url"])
         entries.append(report)
     output.write_text(json.dumps({"schema": ARCHIVE_SCHEMA, "reports": entries}, ensure_ascii=False,
                                  separators=(",", ":")), encoding="utf-8")

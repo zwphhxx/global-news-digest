@@ -206,46 +206,6 @@ function cover(photo, section = false) {
   return figure;
 }
 
-function glossaryLinks(entries) {
-  const names = new Map();
-  const used = new Set();
-  for (const entry of entries ?? []) {
-    try {
-      const url = new URL(entry.url);
-      if (url.protocol !== "https:" || !/^(zh|en)\.wikipedia\.org$/u.test(url.host) ||
-          url.username || url.password || !/^\/wiki\/[^/]/u.test(url.pathname)) continue;
-      for (const name of [entry.term, ...(entry.aliases ?? [])]) {
-        if (typeof name === "string" && name.trim() && !names.has(name)) names.set(name, {entry, url: url.href});
-      }
-    } catch { /* Omit entries without a valid Wikipedia article link. */ }
-  }
-  if (!names.size) return text => node("p", text);
-  const terms = [...names.keys()].sort((a, b) => b.length - a.length)
-    .map(term => term.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&"));
-  const pattern = new RegExp(terms.join("|"), "gu");
-  const word = /^[a-zA-Z0-9_]$/u;
-  return text => {
-    const paragraph = node("p");
-    let offset = 0;
-    for (const match of text.matchAll(pattern)) {
-      const [name] = match;
-      const end = match.index + name.length;
-      if (word.test(name[0]) && word.test(text.charAt(match.index - 1))) continue;
-      if (word.test(name.at(-1)) && word.test(text.charAt(end))) continue;
-      const {entry, url} = names.get(name);
-      if (used.has(entry.term)) continue;
-      used.add(entry.term);
-      const termLink = sourceLink({label: name, url});
-      termLink.className = "voices-term";
-      termLink.title = "在维基百科查看";
-      paragraph.append(document.createTextNode(text.slice(offset, match.index)), termLink);
-      offset = end;
-    }
-    paragraph.append(document.createTextNode(text.slice(offset)));
-    return paragraph;
-  };
-}
-
 function sectionContent(section, report, context, index, paragraph) {
   const block = node("section", "", "voices-section");
   const title = node("h2", section.title);
@@ -269,7 +229,7 @@ function sectionContent(section, report, context, index, paragraph) {
   return block;
 }
 
-export function renderVoices(app, query, data) {
+export function renderVoices(app, query, data, createTextRenderer) {
   if (data.schema !== "GLOBAL_VOICE_REPORTS_V1" || !Array.isArray(data.reports)) throw new Error("Incomplete voices reports");
   const reports = data.reports;
   const index = reports.findIndex(report => report.id === query.get("voiceIssue"));
@@ -293,7 +253,12 @@ export function renderVoices(app, query, data) {
   if (photo) article.append(photo);
 
   const body = node("div", "", "body");
-  const paragraph = glossaryLinks(report.glossary);
+  const renderText = createTextRenderer(report);
+  const paragraph = text => {
+    const element = node("p");
+    element.innerHTML = renderText(text);
+    return element;
+  };
   report.sections.forEach((section, index) => body.append(sectionContent(section, report, query, index, paragraph)));
   article.append(body);
 

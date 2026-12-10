@@ -728,7 +728,7 @@ function startNews(archive, loadHistory) {
       const moduleUrl = document.querySelector("script[data-voices-src]").dataset.voicesSrc;
       voicesRequest ||= Promise.all([import(moduleUrl), getJson("./voices-reports.json")]).then(([module, data]) => {
         if (data.schema !== "GLOBAL_VOICE_REPORTS_V1") throw new Error("Incomplete voices data");
-        voicesPage = () => module.renderVoices(app, params(), data);
+        voicesPage = () => module.renderVoices(app, params(), data, report => termHighlighter(glossaryEntries(report)));
       }).catch(error => {
         voicesRequest = null;
         throw error;
