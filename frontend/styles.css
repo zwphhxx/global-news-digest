@@ -300,21 +300,17 @@ figure img,.thumb { border-radius:0 }
   .progress-row h3 { font-size:17px }
 }
 
-/* The topic box wraps as a normal list at every width. */
+/* Full-width topic tracking beneath the headlines. */
 .topic-rail { min-width:0; margin:22px 0 0; padding:14px 18px; border:1px solid var(--rule) }
 .topic-rail header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; column-gap:12px; margin-bottom:7px }
 .topic-rail h2 { margin:0; font:750 18px var(--serif) }
 .topic-toggle { min-height:38px; padding:0 2px; border:0; background:none; color:var(--accent); font-size:13px }
-.topic-list { --topic-preview-height:144px; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr)); gap:2px 20px; margin:0; padding:0; list-style:none; border:0 }
+.topic-list { --topic-preview-height:144px; display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr)); gap:2px 20px; margin:0; padding:0; list-style:none; border:0 }
 .topic-list li { min-width:0; padding:0; border:0 }
 .topic-list a { display:grid; gap:2px; min-height:44px; padding:6px 0; overflow-wrap:anywhere }
 .topic-list strong { font-weight:650 }
 .topic-list span { color:var(--muted); font-size:12px }
 .highlights-side { min-width:0 }
-.highlights-side .topic-rail { margin-top:12px }
-@media(min-width:701px) {
-  .highlights-side .topic-list { grid-template-columns:repeat(2,minmax(0,1fr)) }
-}
 @media(max-width:700px) {
   .highlights { grid-template-columns:minmax(0,1fr) }
   .highlights .lead { border-right:0; padding:0 }
@@ -324,7 +320,7 @@ figure img,.thumb { border-radius:0 }
 @media(max-width:560px) {
   .highlights { padding-bottom:18px }
   .topic-rail { padding:12px }
-  .topic-list li + li { border-top:1px solid var(--rule) }
+  .topic-list { grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:12px }
 }
 
 .market-heading, .spot-quote header { display:flex; align-items:baseline; flex-wrap:wrap; justify-content:space-between; gap:4px 14px }
