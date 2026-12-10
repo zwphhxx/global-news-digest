@@ -6,6 +6,7 @@ import re
 from urllib.parse import parse_qs, urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
+from voices_report import editorial_desk
 from voices_topics import DISCUSSION, STATEMENT_KINDS, link_key
 from voices_zh import usable_chinese
 
@@ -16,6 +17,9 @@ OFFICIAL_HOSTS = {
     "www.who.int": "世界卫生组织", "commission.europa.eu": "欧盟委员会",
     "www.fda.gov": "美国食品药品监督管理局", "www.sec.gov": "美国证券交易委员会",
     "www.bls.gov": "美国劳工统计局", "www.bea.gov": "美国经济分析局",
+    "www.ungeneva.org": "联合国日内瓦办事处", "ec.europa.eu": "欧盟委员会",
+    "www.beehive.govt.nz": "新西兰政府", "connect.unevoc.unesco.org": "联合国教科文组织职业教育中心",
+    "www.jpl.nasa.gov": "NASA 喷气推进实验室", "www.noaa.gov": "美国国家海洋和大气管理局",
 }
 ORIGINAL_ORGANIZATIONS = {
     "blog.cloudflare.com": "Cloudflare", "deepmind.google": "Google DeepMind",
@@ -149,8 +153,13 @@ def discussion_evidence(item, fetch):
 
 
 def research(items, translate, fetch):
-    statements = sorted((item for item in items if item["kind"] in STATEMENT_KINDS),
-                        key=lambda item: item["time"], reverse=True)[:4]
+    ordered = sorted((item for item in items if item["kind"] in STATEMENT_KINDS),
+                     key=lambda item: (bool(evidence_host(item["url"])), item["time"]), reverse=True)
+    # Reserve original-source reads for different desks before taking seconds.
+    by_desk = {}
+    for item in ordered:
+        by_desk.setdefault(editorial_desk([item]), []).append(item)
+    statements = [rows[index] for index in range(2) for rows in by_desk.values() if index < len(rows)][:12]
     discussions = sorted((item for item in items if item["kind"] == DISCUSSION and item.get("comments", 0) >= 4),
                          key=lambda item: (item["comments"], item["time"]), reverse=True)[:4]
 
@@ -177,5 +186,5 @@ def research(items, translate, fetch):
     for item, results in readbacks:
         for result in results:
             translated = translate(result.pop("text"))
-            if usable_chinese(translated) and translated != item.get("summaryZh"):
+            if usable_chinese(translated):
                 item.setdefault("research", []).append({**result, "text": translated})

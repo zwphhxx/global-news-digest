@@ -17,11 +17,22 @@ from voices_report import hour_id, load_news, make_report, new_items, read_repor
 
 ROOT = Path(__file__).resolve().parents[1]
 MAX_BYTES = 2_000_000
-REGIONS = {"US": "美国", "GB": "英国", "JP": "日本", "IN": "印度", "BR": "巴西", "HK": "香港", "TW": "台湾"}
+REGIONS = {
+    "US": "美国", "GB": "英国", "JP": "日本", "IN": "印度", "BR": "巴西", "HK": "香港", "TW": "台湾",
+    "SG": "新加坡", "ZA": "南非", "AU": "澳大利亚",
+}
 OFFICIAL = {
-    "fed": ("美联储", "https://www.federalreserve.gov/feeds/speeches.xml"),
-    "ecb": ("欧洲央行", "https://www.ecb.europa.eu/rss/press.html"),
-    "boj": ("日本央行", "https://www.boj.or.jp/en/rss/whatsnew.xml"),
+    "fed": ("美联储", "https://www.federalreserve.gov/feeds/speeches.xml", "economy"),
+    "fed-policy": ("美联储货币政策", "https://www.federalreserve.gov/feeds/press_monetary.xml", "economy"),
+    "ecb": ("欧洲央行", "https://www.ecb.europa.eu/rss/press.html", "economy"),
+    "boj": ("日本央行", "https://www.boj.or.jp/en/rss/whatsnew.xml", "economy"),
+    "bls": ("美国劳工统计局", "https://www.bls.gov/feed/bls_latest.rss", "economy"),
+    "un-geneva": ("联合国日内瓦办事处", "https://www.ungeneva.org/news-media/press-releases-list/rss.xml", "world"),
+    "eu": ("欧盟委员会", "https://ec.europa.eu/commission/presscorner/api/rss?language=en", "world"),
+    "nz": ("新西兰政府", "https://www.beehive.govt.nz/releases/feed", "world"),
+    "unevoc": ("联合国教科文组织职业教育中心", "https://connect.unevoc.unesco.org/unevoc_rss.xml", "society"),
+    "noaa": ("美国国家海洋和大气管理局", "https://www.noaa.gov/rss.xml", "environment"),
+    "jpl": ("NASA 喷气推进实验室", "https://www.jpl.nasa.gov/feeds/news/", "science"),
 }
 PROFILES = {
     "bruceandy.bsky.social": "Andy Bruce", "michaelstone.bsky.social": "Mike Stone",
@@ -110,7 +121,7 @@ def rss(url):
     return items
 
 
-def official(name, url, key):
+def official(name, url, key, desk):
     rows = []
     for item in rss(url)[:30]:
         title, link = clean(item.findtext("title")), safe_url(item.findtext("link"))
@@ -121,14 +132,51 @@ def official(name, url, key):
             continue
         if key == "boj" and not any(segment in link for segment in ("/koen/", "/kaiken/")):
             continue
-        when = date(published)
+        try:
+            when = date(published)
+        except (ValueError, TypeError):
+            continue
         if not within_window(when):
             continue
+        description = clean(item.findtext("description"))
         rows.append({
             "id": link, "title": title, "url": link, "source": name,
-            "time": when, "kind": "官方原文",
-            "excerpt": excerpt(clean(item.findtext("description"))) or statement_excerpt(link, key),
+            "time": when, "kind": "官方原文", "desk": desk,
+            "excerpt": excerpt(description) or statement_excerpt(link, key),
         })
+    return rows
+
+
+def who_news():
+    base = "https://www.who.int"
+    query = urlencode({
+        "sf_culture": "en", "$top": 24, "$orderby": "PublicationDateAndTime desc",
+        "$select": "Title,ItemDefaultUrl,PublicationDateAndTime",
+    })
+    data = json.loads(fetch(f"{base}/api/news/newsitems?{query}"))
+    entries = data["value"] if isinstance(data, dict) else data
+    rows = []
+    for item in entries:
+        path = item.get("ItemDefaultUrl") or ""
+        link = safe_url(urljoin(base, path))
+        title = clean(item.get("Title"))
+        published = item.get("PublicationDateAndTime")
+        if not title or not published or not link.startswith(base + "/"):
+            continue
+        path = urlsplit(link).path
+        if path.startswith("/item/"):
+            link = base + "/news" + path
+        elif not path.startswith("/news/item/"):
+            continue
+        try:
+            when = date(published)
+        except (ValueError, TypeError):
+            continue
+        if within_window(when):
+            rows.append({
+                "id": link, "title": title, "url": link, "source": "世界卫生组织",
+                "time": when, "kind": "官方原文", "desk": "health",
+            })
     return rows
 
 
@@ -149,7 +197,7 @@ def mfa():
         link = urljoin(MFA_URL, path)
         rows.append({
             "id": link, "title": clean(label).split("（")[0], "url": link, "source": "中国外交部",
-            "time": published, "day": day, "kind": "官方原文", "excerpt": statement_excerpt(link, "mfa"),
+            "time": published, "day": day, "kind": "官方原文", "desk": "world", "excerpt": statement_excerpt(link, "mfa"),
         })
     return rows
 
@@ -234,8 +282,9 @@ def hacker_news():
 
 def collect(previous):
     configs = {
-        **{key: (name, "voices", official, (name, url, key)) for key, (name, url) in OFFICIAL.items()},
+        **{key: (name, "voices", official, (name, url, key, desk)) for key, (name, url, desk) in OFFICIAL.items()},
         "mfa": ("中国外交部", "voices", mfa, ()),
+        "who": ("世界卫生组织", "voices", who_news, ()),
         **{f"bsky-{handle}": (f"Bluesky · {name}", "voices", bluesky, (handle, name))
            for handle, name in PROFILES.items()},
         **{f"trends-{region}": (f"Google Trends · {name}", "topics", trends, (region,))
@@ -287,7 +336,9 @@ def main():
     selected = new_items(data, previous_report)
     research(selected, translator, fetch)
     editions = load_news(arguments.content)
-    report = make_report(data, previous_report, selected, editions)
+    media_path = arguments.reports / "visual-references.json"
+    media = json.loads(media_path.read_text(encoding="utf-8")) if media_path.exists() else None
+    report = make_report(data, previous_report, selected, editions, media)
     arguments.reports.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
