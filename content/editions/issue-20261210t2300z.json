@@ -1,0 +1,209 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261210t2300z",
+  "windowStart": "2026-12-10T22:00:00Z",
+  "windowEnd": "2026-12-10T23:00:00Z",
+  "publishedAt": "2026-12-10T23:00:05Z",
+  "label": "北京时间12月11日07时全球新闻动态",
+  "counts": {
+    "S": 0,
+    "A": 2,
+    "B": 0,
+    "C": 0
+  },
+  "total": 2,
+  "story_ids": [
+    "ukraine-kyiv-infrastructure-missile-strike-20261210",
+    "us-stock-market-close-broad-selloff-20261210"
+  ],
+  "crossWindowCount": 2,
+  "coverage": "欧洲安全与北美资本市场有确认新增，72小时和多地区覆盖仍有缺口。",
+  "stories": [
+    {
+      "level": "A",
+      "sections": [
+        {
+          "title": "基辅四人住院，部分地铁和供水中断",
+          "paragraphs": [
+            "基辅市政府的通报显示，当地时间12月10日20时01分发布导弹警报，稍后报告基础设施受损。到23时，市政府确认四名伤者均已送往市内医院。",
+            "市政府通报，跨第聂伯河的南桥遇袭，左岸与右岸部分地区供水出现问题。部分地铁设施受损，斯拉武季奇至红色农庄区间一度停运，瑟雷茨至维杜比奇区间继续行车。"
+          ],
+          "sourceUrls": [
+            "https://kyivcity.gov.ua/news/vorozha_ataka_na_stolitsyu_v_nich_proti_11_grudnya_informatsiya_onovlyuyetsya/"
+          ]
+        },
+        {
+          "title": "多座城市报告遭袭",
+          "paragraphs": [
+            "路透社记者在基辅听到爆炸。乌克兰总统泽连斯基称，俄军在不到一小时内向基辅和第聂伯罗方向发射16枚导弹。第聂伯罗地方官员称，人员正在检查受击地点。",
+            "路透社引述扎波罗热州官员称，当地一处住宅区有16人受伤。敖德萨也报告5人受伤、数座建筑损毁。各地数据来自不同时间点的调查和通报，伤情可能更新。"
+          ],
+          "sourceUrls": [
+            "https://www.investing.com/news/world-news/russian-ballistic-missiles-attack-kyiv-hit-infrastructure-target-mayor-says-5080169"
+          ]
+        }
+      ],
+      "details": [
+        "基辅市政府的通报显示，当地时间12月10日20时01分发布导弹警报，稍后报告基础设施受损。到23时，市政府确认四名伤者均已送往市内医院。",
+        "市政府通报，跨第聂伯河的南桥遇袭，左岸与右岸部分地区供水出现问题。部分地铁设施受损，斯拉武季奇至红色农庄区间一度停运，瑟雷茨至维杜比奇区间继续行车。",
+        "路透社记者在基辅听到爆炸。乌克兰总统泽连斯基称，俄军在不到一小时内向基辅和第聂伯罗方向发射16枚导弹。第聂伯罗地方官员称，人员正在检查受击地点。",
+        "路透社引述扎波罗热州官员称，当地一处住宅区有16人受伤。敖德萨也报告5人受伤、数座建筑损毁。各地数据来自不同时间点的调查和通报，伤情可能更新。"
+      ],
+      "id": "ukraine-kyiv-infrastructure-missile-strike-20261210",
+      "channel": "战争与国际安全",
+      "region": "欧洲",
+      "title": "基辅遇袭四人住院，部分地铁和供水中断",
+      "summary": "基辅市政府通报，12月10日晚袭击造成首都四人住院，南桥及部分地铁设施受损，一些地区供水中断。乌克兰其他城市同晚也报告遇袭。",
+      "source": "基辅市政府",
+      "url": "https://kyivcity.gov.ua/news/vorozha_ataka_na_stolitsyu_v_nich_proti_11_grudnya_informatsiya_onovlyuyetsya/",
+      "reported": "2026-12-10",
+      "event": "基辅当地时间2026-12-10晚间",
+      "topic": {
+        "id": "russia-ukraine-war",
+        "label": "俄乌战争与和平谈判"
+      },
+      "crossWindow": true,
+      "update": "跨窗口补报。基辅市政府确认四名伤者均住院，地铁部分区间和供水受到影响。",
+      "background": "据路透社，基辅南桥自10月以来已数次遇袭。",
+      "why": "交通和供水同时受损，影响城市通勤与居民日常用水。",
+      "impactScope": "受影响范围包括基辅第聂伯河左岸和部分右岸地区，以及部分地铁区间。",
+      "impact": "部分区间暂停列车运行，一些地区供水中断。恢复时间尚待市政府通报。",
+      "watch": "基辅市政府后续公布的交通和供水恢复进展。",
+      "evidence": "伤者与公共服务数据来自基辅市政府。路透社记者在基辅听到爆炸，其他城市数字为当地官员通报。",
+      "sources": [
+        {
+          "name": "路透社／Investing.com",
+          "url": "https://www.investing.com/news/world-news/russian-ballistic-missiles-attack-kyiv-hit-infrastructure-target-mayor-says-5080169"
+        }
+      ],
+      "glossary": [
+        {
+          "term": "基辅地铁",
+          "definition": "乌克兰首都基辅的城市轨道交通系统。",
+          "url": "https://zh.wikipedia.org/wiki/基輔地鐵"
+        }
+      ],
+      "photo": {
+        "kind": "editorial-illustration",
+        "url": "/media/12ba0cb520e52fe18fa255921aaf9a653c1eaddacae3bd7d77af9604ad21c2a8.webp",
+        "alt": "空地铁站台、河桥和供水阀门的示意画面",
+        "label": "AI 主题插画 · 基辅地铁与供水",
+        "credit": "OpenAI ImageGen",
+        "license": "本站原创插画使用说明",
+        "width": 685,
+        "height": 457
+      }
+    },
+    {
+      "level": "A",
+      "sections": [
+        {
+          "title": "三大指数收低，行业跌势广泛",
+          "paragraphs": [
+            "纽约当地时间12月10日收盘，道指跌3.13%至49,148.59点，标普500指数跌2.91%至7,046.57点，纳斯达克综合指数跌3.03%至23,334.34点。路透社与 CNBC 公布的收盘点位一致。",
+            "标普500指数的11个主要行业全线下跌。路透社报道，材料板块跌3.9%，信息技术板块跌3.8%，工业板块跌3.6%。必需消费品和能源相对抗跌，均跌约1.6%。芝加哥期权交易所波动率指数 VIX 上升5.5点，收于26.23。"
+          ],
+          "sourceUrls": [
+            "https://www.investing.com/news/economy-news/wall-st-futures-drop-as-nvidia-warning-hawkish-fed-sap-sentiment-5078748",
+            "https://apnews.com/article/wall-street-stocks-dow-nasdaq-e236400c210bfe20ab0fd642a35c89a8"
+          ]
+        },
+        {
+          "title": "融资与利率预期同时影响交易",
+          "paragraphs": [
+            "路透社称，数据中心开发商 Nscale 在寻求融资期间暂停了西弗吉尼亚州工地建设。设备供应商卡特彼勒跌7.8%，云计算企业 CoreWeave 与 Nebius 分别跌6.4%及9.9%。博通在提高人工智能芯片收入预期后上涨约2%。",
+            "此前一天，美联储上调政策利率25个基点，其预测显示2027年可能再加息两次。路透社引述投资策略人士称，紧缩预期与数据中心融资担忧共同影响了市场。"
+          ],
+          "sourceUrls": [
+            "https://www.investing.com/news/economy-news/wall-st-futures-drop-as-nvidia-warning-hawkish-fed-sap-sentiment-5078748"
+          ]
+        }
+      ],
+      "details": [
+        "纽约当地时间12月10日收盘，道指跌3.13%至49,148.59点，标普500指数跌2.91%至7,046.57点，纳斯达克综合指数跌3.03%至23,334.34点。路透社与 CNBC 公布的收盘点位一致。",
+        "标普500指数的11个主要行业全线下跌。路透社报道，材料板块跌3.9%，信息技术板块跌3.8%，工业板块跌3.6%。必需消费品和能源相对抗跌，均跌约1.6%。芝加哥期权交易所波动率指数 VIX 上升5.5点，收于26.23。",
+        "路透社称，数据中心开发商 Nscale 在寻求融资期间暂停了西弗吉尼亚州工地建设。设备供应商卡特彼勒跌7.8%，云计算企业 CoreWeave 与 Nebius 分别跌6.4%及9.9%。博通在提高人工智能芯片收入预期后上涨约2%。",
+        "此前一天，美联储上调政策利率25个基点，其预测显示2027年可能再加息两次。路透社引述投资策略人士称，紧缩预期与数据中心融资担忧共同影响了市场。"
+      ],
+      "id": "us-stock-market-close-broad-selloff-20261210",
+      "channel": "全球资本市场",
+      "region": "北美",
+      "title": "美国三大股指收盘跌约3%，标普500各行业全线下跌",
+      "summary": "美国股市12月10日大幅收低，道指跌3.13%，标普500跌2.91%，纳斯达克综合指数跌3.03%。",
+      "source": "美联社",
+      "url": "https://apnews.com/article/wall-street-stocks-dow-nasdaq-e236400c210bfe20ab0fd642a35c89a8",
+      "reported": "2026-12-10",
+      "event": "纽约当地时间2026-12-10收盘",
+      "eventAt": "2026-12-10T16:00:00-05:00",
+      "topic": {
+        "id": "ai-market-valuation",
+        "label": "AI产业估值与风险"
+      },
+      "crossWindow": true,
+      "update": "跨窗口补报。12月10日收盘确认三大股指同步大跌，标普500各主要行业均下跌。",
+      "background": "美联储在前一交易日上调利率25个基点。",
+      "why": "大盘和全部标普500行业同时走低，显示当日卖盘扩散到科技股以外。",
+      "impactScope": "涉及美国三大股指和标普500所有11个主要行业。",
+      "impact": "股指及多数板块收跌；前一日加息已发生，未来政策路径仍取决于数据及决策。",
+      "evidence": "路透社与 CNBC 收盘点位一致，美联社报道相同量级的跌幅，市场原因来自记者分析及所引受访者。",
+      "sources": [
+        {
+          "name": "路透社／Investing.com",
+          "url": "https://www.investing.com/news/economy-news/wall-st-futures-drop-as-nvidia-warning-hawkish-fed-sap-sentiment-5078748"
+        },
+        {
+          "name": "CNBC",
+          "url": "https://www.cnbc.com/2026/12/09/stock-market-today-live-updates.html"
+        }
+      ],
+      "glossary": [
+        {
+          "term": "波动率指数",
+          "definition": "VIX根据标普500指数期权价格计算，反映市场对未来30天波动程度的预期。",
+          "url": "https://en.wikipedia.org/wiki/VIX",
+          "aliases": [
+            "VIX"
+          ]
+        }
+      ],
+      "photo": {
+        "kind": "editorial-illustration",
+        "url": "/media/54375cbb29d3e8eccce213ca790cf5b3714294ad8ee4ee3e94d47c1bfa5243d5.webp",
+        "alt": "交易桌上放着晶圆，上方有三道向下弯曲的红线",
+        "label": "AI 主题插画 · 晶圆与三道下行曲线",
+        "credit": "OpenAI ImageGen",
+        "license": "本站原创插画使用说明",
+        "width": 685,
+        "height": 386
+      }
+    }
+  ],
+  "market": [
+    {
+      "label": "道琼斯工业平均指数（收盘）",
+      "value": "49,148.59",
+      "change": "−3.13%",
+      "asOf": "2026-12-10T21:00:00Z",
+      "url": "https://www.cnbc.com/2026/12/09/stock-market-today-live-updates.html"
+    },
+    {
+      "label": "标普500指数（收盘）",
+      "value": "7,046.57",
+      "change": "−2.91%",
+      "asOf": "2026-12-10T21:00:00Z",
+      "url": "https://www.cnbc.com/2026/12/09/stock-market-today-live-updates.html"
+    },
+    {
+      "label": "纳斯达克综合指数（收盘）",
+      "value": "23,334.34",
+      "change": "−3.03%",
+      "asOf": "2026-12-10T21:00:00Z",
+      "url": "https://www.cnbc.com/2026/12/09/stock-market-today-live-updates.html"
+    }
+  ],
+  "schedule": [],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 2
+  }
+}
