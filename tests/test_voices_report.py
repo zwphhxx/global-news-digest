@@ -1,7 +1,13 @@
 import json
+import sys
+from datetime import datetime
+from types import SimpleNamespace
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import Mock, patch
+
+from backend.collect_voices import fill_topic_photos, official
 
 from backend.voices_report import add_reading_aids, make_report, new_items, prepare_reports
 
@@ -157,3 +163,49 @@ class HourlyVoicesReport(unittest.TestCase):
             output = root / "public.json"
             prepare_reports(root, output)
             self.assertEqual(json.loads(output.read_text())["reports"], [])
+
+    def test_official_atom_uses_alternate_link_and_published_timestamp(self):
+        feed = b"""<feed xmlns="http://www.w3.org/2005/Atom"><entry>
+          <title>Economic indicators</title>
+          <link rel="self" href="https://example.org/raw"/>
+          <link rel="alternate" href="/official-release"/>
+          <published>2026-12-10T14:05:00Z</published>
+          <updated>2026-12-10T16:05:00Z</updated>
+          <summary>Local activity expanded in November.</summary>
+        </entry></feed>"""
+        with patch("backend.collect_voices.fetch", return_value=feed), patch(
+            "backend.collect_voices.NOW", datetime.fromisoformat(NOW)
+        ):
+            row, = official("Statistics agency", "https://example.org/feed", "statcan", "economy")
+        self.assertEqual(row["url"], "https://example.org/official-release")
+        self.assertEqual(row["time"], "2026-12-10T14:05:00+00:00")
+        self.assertEqual(row["excerpt"], "Local activity expanded in November.")
+
+    def test_shared_cover_service_only_fills_topics_missing_a_picture(self):
+        earlier_photo = {"url": "https://thumb.wikimedia.org/verified"}
+        new_photo = {"url": "/media/new.webp", "kind": "editorial-illustration", "alt": "示意内容"}
+        report = {"id": "voices-20261210t14z", "sections": [
+            {"title": "第一条", "photo": earlier_photo},
+            {"title": "第二条", "paragraphs": ["第二条的原文已经核对。", "更多细节。"], "sources": [
+                {"url": "https://example.org/forum"},
+                {"url": "https://www.nasa.gov/news-release/example"},
+            ]},
+        ]}
+
+        def render(root, jobs, secret, api, existing, save):
+            (_, report_id, story), = jobs
+            self.assertEqual(report_id, report["id"])
+            self.assertEqual(story["id"], "topic-2")
+            self.assertEqual(story["url"], "https://www.nasa.gov/news-release/example")
+            self.assertEqual(existing, [earlier_photo])
+            save({"storyId": story["id"], "photo": new_photo})
+
+        renderer = Mock(side_effect=render)
+        with patch.dict("os.environ", {"GND_OPENAI_API_KEY": "test"}), patch.dict(sys.modules, {
+            "cloud_covers": SimpleNamespace(PUBLISHER_HOSTS={"www.nasa.gov"}, render_covers=renderer),
+            "cloud_publish": SimpleNamespace(request_openai=object()),
+        }):
+            fill_topic_photos(report, Path("content"))
+        renderer.assert_called_once()
+        self.assertIs(report["sections"][0]["photo"], earlier_photo)
+        self.assertEqual(report["sections"][1]["photo"], {**new_photo, "label": "示意内容"})
