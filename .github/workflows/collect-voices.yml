@@ -2,7 +2,12 @@ name: Update Global Voices
 on:
   schedule:
     - cron: '17 * * * *'
+    - cron: '43 * * * *'
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - content/editions/**
 concurrency:
   group: global-voices
   cancel-in-progress: false
@@ -24,17 +29,23 @@ jobs:
         with:
           path: ${{ runner.temp }}/voices-models
           key: voices-models-${{ hashFiles('backend/voices_zh.py') }}
+      - name: Check for hours awaiting publication
+        id: slots
+        run: python3 backend/collect_voices.py --check-due >> "$GITHUB_OUTPUT"
       - name: Prepare offline translator
+        if: steps.slots.outputs.due == 'true'
         run: |
           python3 -m pip install -r backend/voices-requirements.txt 'Pillow==12.2.0'
           python3 backend/voices_zh.py "$RUNNER_TEMP/voices-models"
       - name: Collect public sources and prepare topic images
+        if: steps.slots.outputs.due == 'true'
         env:
           GND_OPENAI_API_KEY: ${{ secrets.GND_OPENAI_API_KEY }}
           GND_IMAGE_MODEL: ${{ vars.GND_IMAGE_MODEL }}
           GND_VISION_MODEL: ${{ vars.GND_VISION_MODEL }}
         run: python3 backend/collect_voices.py --model-dir "$RUNNER_TEMP/voices-models"
       - name: Publish snapshot and request Pages deployment
+        if: steps.slots.outputs.due == 'true' || github.event_name == 'workflow_dispatch'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

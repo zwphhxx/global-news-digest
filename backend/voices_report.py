@@ -367,8 +367,6 @@ def prepare_reports(directory, output):
     entries = []
     for path in reports(directory):
         report = read_report(path)
-        if not report["sections"]:
-            continue
         del report["observedIds"]
         for entry in report.get("glossary", []):
             if not entry.get("definition") and entry["term"] in definitions:

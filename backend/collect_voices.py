@@ -370,40 +370,106 @@ def fill_topic_photos(report, content):
     print(f"Voices images: {sum(bool(section.get('photo')) for _, section in pending)}/{len(pending)} prepared.")
 
 
+def due_hours(now, archive):
+    current = now.replace(minute=0, second=0, microsecond=0)
+    start = current - timedelta(hours=23)
+    if archive:
+        first = datetime.fromisoformat(min(row["windowEnd"] for row in archive.values()))
+        first = first.replace(minute=0, second=0, microsecond=0)
+        start = max(start, first + timedelta(hours=1))
+    else:
+        start = current
+    return [end for offset in range((current - start) // timedelta(hours=1) + 1)
+            if hour_id(end := start + timedelta(hours=offset)) not in archive]
+
+
+def replay_snapshot(data, previous):
+    sources = {}
+    for key, source in data["sources"].items():
+        saved = previous.get("sources", {}).get(key, {})
+        items = {item["id"]: item for item in saved.get("items", [])
+                 if saved.get("status") == "ok" and within_window(item["time"])}
+        if source["status"] == "ok":
+            items.update((item["id"], item) for item in source["items"])
+        sources[key] = {**source, "items": list(items.values()),
+                        "status": "ok" if items else source["status"]}
+    return {**data, "sources": sources}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=ROOT / "frontend/voices-data.json")
-    parser.add_argument("--model-dir", type=Path, required=True)
+    parser.add_argument("--model-dir", type=Path)
     parser.add_argument("--content", type=Path, default=ROOT / "content")
     parser.add_argument("--reports", type=Path, default=ROOT / "content" / "voices")
+    parser.add_argument("--check-due", action="store_true")
     arguments = parser.parse_args()
-    path = arguments.output
-    report_path = arguments.reports / f"{hour_id(NOW)}.json"
-    if report_path.exists() and read_report(report_path)["sections"]:
-        print(f"{report_path.stem} already frozen")
+    archive = {path.stem: read_report(path) for path in reports(arguments.reports)}
+    ends = due_hours(NOW, archive)
+    if arguments.check_due:
+        print(f"due={str(bool(ends)).lower()}")
         return
-    archive = reports(arguments.reports)
+    if not ends:
+        print("No Global Voices hours awaiting publication")
+        return
+    if not arguments.model_dir:
+        parser.error("--model-dir is required when collecting sources")
+    path = arguments.output
     previous = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
-    checkpoints = [previous.get("reportCursor"), read_report(archive[0]) if archive else None]
-    previous_report = max((item for item in checkpoints if item), key=lambda item: item["windowEnd"], default=None)
     data = collect(previous)
     if not any(row["status"] == "ok" for row in data["sources"].values()):
         raise SystemExit("All sources failed. Previous data preserved.")
     translator = chinese_translator(arguments.model_dir)
     data = localize(data, previous, translator)
-    selected = new_items(data, previous_report)
-    research(selected, translator, fetch)
+    replay = replay_snapshot(data, previous)
     editions = load_news(arguments.content)
     media_path = arguments.reports / "visual-references.json"
     media = json.loads(media_path.read_text(encoding="utf-8")) if media_path.exists() else None
-    report = make_report(data, previous_report, selected, editions, media)
     arguments.reports.mkdir(parents=True, exist_ok=True)
-    data["reportCursor"] = {key: report[key] for key in ("windowEnd", "observedIds")}
-    path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    if report["sections"]:
-        fill_topic_photos(report, arguments.content)
+    current = NOW.replace(minute=0, second=0, microsecond=0)
+    published_links = {row["url"] for report in archive.values()
+                       for section in report["sections"] for row in section["sources"]}
+    frozen = []
+    for end in ends:
+        before = archive.get(hour_id(end - timedelta(hours=1)))
+        after = archive.get(hour_id(end + timedelta(hours=1)))
+        start = datetime.fromisoformat(before["windowEnd"]) if before else end - timedelta(hours=1)
+        if after:
+            next_start = datetime.fromisoformat(after["windowStart"])
+            if next_start > end and hour_id(next_start) == hour_id(end):
+                end = next_start
+        if start >= end:
+            start = end - timedelta(hours=1)
+        cursor = {"windowEnd": start.isoformat(timespec="seconds"), "observedIds": before["observedIds"] if before else []}
+        recovered = hour_id(end) != hour_id(current)
+        snapshot = {**(replay if recovered else data), "checkedAt": end.isoformat(timespec="seconds")}
+        selected = [item for item in new_items(snapshot, cursor)
+                    if item["url"] not in published_links and (not recovered or not item.get("day"))]
+        research(selected, translator, fetch)
+        report = make_report(snapshot, cursor, selected, editions, media)
+        if recovered:
+            report["recoveredAt"] = data["checkedAt"]
+            if not report["sections"]:
+                report["headline"] = "本时段暂无可核实的补发内容"
+                report["summary"] = "本期为事后补档。已回查有时间记录的公开来源，未能恢复足够的选题材料。"
+        else:
+            frozen.append(report)
+        archive[report["id"]] = report
+        published_links.update(row["url"] for section in report["sections"] for row in section["sources"])
+        report_path = arguments.reports / f"{report['id']}.json"
         report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"{report_path.stem}: {len(report['sections'])} sections, {report['coverage']['followUps']} follow-up findings")
+        print(f"{report_path.stem}: {len(report['sections'])} sections, {report['coverage']['followUps']} follow-up findings")
+    latest = archive[max(archive)]
+    data["reportCursor"] = {key: latest[key] for key in ("windowEnd", "observedIds")}
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    # Keep automatic image generation bounded while replaying a long gap.
+    for report in frozen:
+        try:
+            fill_topic_photos(report, arguments.content)
+        except (OSError, RuntimeError, ValueError) as error:
+            print(f"Voices topic images unavailable: {type(error).__name__}")
+        report_path = arguments.reports / f"{report['id']}.json"
+        report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
