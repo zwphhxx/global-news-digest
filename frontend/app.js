@@ -97,7 +97,7 @@ function startNews(archive, loadHistory) {
     if (isDaily(query)) return dailyQuery(selectDay(query.get("day")) || defaultDailyDay());
     if (isVoices(query)) {
       const copy = new URLSearchParams({view: "voices"});
-      for (const key of ["voiceView", "hours", "voiceTopic"]) if (query.has(key)) copy.set(key, query.get(key));
+      for (const key of ["voiceView", "hours", "voiceTopic", "voicePage"]) if (query.has(key)) copy.set(key, query.get(key));
       return copy;
     }
     const copy = new URLSearchParams();
@@ -802,7 +802,7 @@ function startNews(archive, loadHistory) {
     }
     const position = restore && history.state?.readingPosition;
     if (position && restorePosition(position)) return;
-    const voiceFocus = restore && voicesView && !query.has("story") && app.querySelector("[data-voice-focused] summary");
+    const voiceFocus = restore && voicesView && !query.has("story") && app.querySelector("[data-voice-focused] .voice-card-actions :is(button, a)");
     if (voiceFocus) {
       focusFragment(voiceFocus);
       return;

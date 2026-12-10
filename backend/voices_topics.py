@@ -109,6 +109,39 @@ def reusable_photo(original, addition):
     return {key: chosen[key] for key in ("url", "kind", "alt", "label", "credit", "creditUrl", "license", "licenseUrl") if key in chosen}
 
 
+def verified_brief(story):
+    """Build a brief from sourced editorial copy, excluding repeated or shallow material."""
+    sections = []
+    seen = {story.get("summary", "").strip()}
+    sources = {row["url"]: row.get("name") or row["url"] for row in story.get("sources", [])
+               if isinstance(row, dict) and row.get("url")}
+    if story.get("url"):
+        sources.setdefault(story["url"], story.get("source") or "报道原始来源")
+
+    def add(title, paragraphs, urls, minimum):
+        paragraphs = list(dict.fromkeys(
+            text.strip() for text in paragraphs if isinstance(text, str)
+            and len(text.strip()) >= minimum and text.strip() not in seen and usable_chinese(text)
+        ))
+        if not paragraphs or not title:
+            return
+        references = [{"url": url, "label": sources[url]} for url in dict.fromkeys(urls) if url in sources]
+        sections.append({"title": title, "paragraphs": paragraphs, "sources": references})
+        seen.update(paragraphs)
+
+    for section in story.get("sections", []):
+        add(section.get("title"), section.get("paragraphs", []), section.get("sourceUrls", []), 35)
+    if len(sections) < 2 or sum(len(text) for section in sections for text in section["paragraphs"]) < 160 or not sources:
+        return []
+    for key, label in (
+        ("background", "事件背景"), ("why", "为什么值得关注"), ("impactScope", "影响范围"),
+        ("impact", "可能影响"), ("watch", "接下来关注"), ("evidence", "目前能确认什么"),
+    ):
+        value = story.get(key)
+        add(label, [value], (story.get("contextSources") or {}).get(key) or [], 12)
+    return sections
+
+
 def archive_index(editions, checked, photos):
     latest = checked + timedelta(hours=48)
     cutoff = checked - timedelta(hours=72)
@@ -122,7 +155,12 @@ def archive_index(editions, checked, photos):
             urls.extend(source.get("url", "") for source in story.get("sources", []) if isinstance(source, dict))
             entries.append((
                 {"edition": edition["id"], "story": story["id"], "title": story["title"], "summary": story.get("summary", ""),
-                 "photo": reusable_photo(story.get("photo"), additions.get((edition["id"], story["id"])))},
+                 "photo": reusable_photo(story.get("photo"), additions.get((edition["id"], story["id"]))),
+                 "brief": verified_brief(story),
+                 "sources": [{"url": row["url"], "label": row.get("name") or row["url"]}
+                             for row in story.get("sources", []) if isinstance(row, dict) and row.get("url")] +
+                            ([{"url": story["url"], "label": story.get("source") or "报道原始来源"}]
+                             if story.get("url") else [])},
                 {key for url in urls if (key := link_key(url))},
                 terms(story["title"]),
             ))
@@ -192,6 +230,15 @@ def summarize(group, archive):
         sources.setdefault(item["url"], label)
         for reference in item.get("related", []):
             sources.setdefault(reference["url"], "关联原文")
+    brief = []
+    if matched and matched[0]["brief"]:
+        brief = matched[0]["brief"]
+        # Search and comment activity describes attention. It does not corroborate what happened.
+        activity = [part["text"] for part in paragraphs if part["label"] in {"各地搜索趋势", "社区讨论"}]
+        if activity:
+            brief = [*brief, {"title": "这个话题在哪里受到关注", "paragraphs": activity, "sources": []}]
+        for row in matched[0]["sources"]:
+            sources[row["url"]] = row["label"]
     ids = [article_id(item.get("topicKey") or item["id"]) for item in group]
     kind = lead["kind"]
     return {
@@ -199,7 +246,11 @@ def summarize(group, archive):
         "time": newest[0]["time"], "day": newest[0].get("day"),
         "section": "voices" if statements else "topics", "kind": SIGNAL_LABELS[kind],
         "summary": paragraphs[0]["text"] if paragraphs else f"{lead['source']}发布的{SIGNAL_LABELS[kind]}。",
-        "paragraphs": paragraphs, "signals": len(group),
+        "brief": brief, "signals": len(group),
+        "primarySource": {"url": lead["url"], "label": {
+            "官方原文": "官方原文", "本人公开帖": "原帖", TREND: "查看热榜", DISCUSSION: "原讨论",
+        }[kind]},
+        "sourceNote": next((part["text"] for part in paragraphs if part["label"] == DISCUSSION), ""),
         "photo": next((entry["photo"] for entry in matched if entry["photo"]), None),
         "sources": [{"url": url, "label": label} for url, label in sources.items()],
         "relatedNews": [{key: entry[key] for key in ("edition", "story", "title")} for entry in matched],
@@ -216,10 +267,21 @@ def prepare_voices(snapshot_path: Path, output_path: Path, editions, photos=()):
     groups = cluster(relevant.values())
     archive = archive_index(editions, utc(data["checkedAt"]), photos)
     articles = [summarize(group, archive) for group in groups]
-    articles.sort(key=lambda item: (bool(item["relatedNews"]), item["signals"], utc(item["time"])), reverse=True)
+    articles.sort(key=lambda item: (bool(item["brief"]), item["signals"], utc(item["time"])), reverse=True)
+    briefs = {}
+    for article in articles:
+        sections = article.pop("brief")
+        sources = article.pop("sources")
+        article["hasBrief"] = bool(sections)
+        if sections:
+            briefs[article["id"]] = {"sections": sections, "sources": sources}
+    revision = sha256(json.dumps(briefs, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
+    output_path.with_name("voices-briefs.json").write_text(json.dumps({
+        "schema": "GLOBAL_VOICE_BRIEFS_V1", "revision": revision, "briefs": briefs,
+    }, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     statuses = [{key: source[key] for key in ("name", "status", "updatedAt")} for source in data["sources"].values()]
     pending = sum(not usable_chinese(item.get("titleZh", "")) for source in data["sources"].values() for item in source["items"])
     output_path.write_text(json.dumps({
-        "schema": "GLOBAL_VOICE_ARTICLES_V1", "checkedAt": data["checkedAt"],
+        "schema": "GLOBAL_VOICE_ARTICLES_V1", "checkedAt": data["checkedAt"], "briefRevision": revision,
         "sources": statuses, "pending": pending, "articles": articles,
     }, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")

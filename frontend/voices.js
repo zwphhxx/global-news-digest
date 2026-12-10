@@ -36,9 +36,10 @@ function sourceLink(label, url) {
   }
 }
 
-function voicesUrl(view, hours, topic) {
+function voicesUrl(view, hours, topic, page = 1) {
   const query = new URLSearchParams({view: "voices", voiceView: view, hours});
   if (topic) query.set("voiceTopic", topic);
+  if (page > 1) query.set("voicePage", page);
   return `?${query}`;
 }
 
@@ -65,7 +66,7 @@ function picture(photo, variant) {
 
 function referenceList(name, values, renderLink) {
   const section = node("section", "", "voice-references");
-  section.append(node("h4", name));
+  section.append(node("h3", name));
   const list = node("ul");
   for (const value of values) {
     const row = node("li");
@@ -76,35 +77,113 @@ function referenceList(name, values, renderLink) {
   return section;
 }
 
-function detail(item, state) {
+let briefRevision, briefRequest;
+
+async function loadBrief(item, revision) {
+  if (briefRevision !== revision) {
+    briefRevision = revision;
+    briefRequest = null;
+  }
+  briefRequest ||= fetch(`./voices-briefs.json?v=${encodeURIComponent(revision)}`, {cache: "no-cache"})
+    .then(response => {
+      if (!response.ok) throw new Error("Brief unavailable");
+      return response.json();
+    }).then(data => {
+      if (data.schema !== "GLOBAL_VOICE_BRIEFS_V1" || data.revision !== revision) {
+        throw new Error("Brief version differs from list");
+      }
+      return data.briefs;
+    }).catch(error => {
+      if (briefRevision === revision) briefRequest = null;
+      throw error;
+    });
+  const brief = (await briefRequest)[item.id];
+  if (!brief?.sections.length) throw new Error("Brief missing");
+  return brief;
+}
+
+function relatedLink(value, state, item) {
+  const query = new URLSearchParams(voicesUrl(state.mode.id, state.hours, item.id, state.page));
+  query.set("issue", value.edition);
+  query.set("story", value.story);
+  const anchor = link(value.title, `?${query}`);
+  anchor.dataset.openStory = "";
+  return anchor;
+}
+
+function detail(item, state, brief) {
   const panel = node("div", "", "voice-detail");
-  if (!item.paragraphs.length) panel.append(node("p", item.summary));
-  for (const paragraph of item.paragraphs) {
-    const section = node("section");
-    section.append(node("h4", paragraph.label), node("p", paragraph.text));
-    panel.append(section);
+  for (const section of brief.sections) {
+    const block = node("section");
+    block.append(node("h3", section.title), ...section.paragraphs.map(text => node("p", text)));
+    if (section.sources.length) {
+      const refs = node("p", "", "voice-section-sources");
+      for (const value of section.sources) refs.append(sourceLink(value.label, value.url));
+      block.append(refs);
+    }
+    panel.append(block);
   }
-  if (item.relatedNews.length) {
-    panel.append(referenceList("相关新闻", item.relatedNews, value => {
-      const query = new URLSearchParams(voicesUrl(state.mode.id, state.hours, item.id).slice(1));
-      query.set("issue", value.edition);
-      query.set("story", value.story);
-      const anchor = link(value.title, `?${query}`);
-      anchor.dataset.openStory = "";
-      return anchor;
-    }));
-  }
-  panel.append(referenceList("来源", item.sources, value => sourceLink(value.label, value.url)));
+  if (item.relatedNews.length) panel.append(referenceList("全球新闻报道", item.relatedNews, value => relatedLink(value, state, item)));
+  panel.append(referenceList("原文与来源", brief.sources, value => sourceLink(value.label, value.url)));
+  return panel;
+}
+
+function openBrief(item, state) {
+  const dialog = node("dialog", "", "voice-brief");
+  dialog.setAttribute("aria-labelledby", "voice-brief-title");
+  const top = node("header", "", "voice-brief-bar");
+  const close = node("button", "关闭", "voice-action");
+  close.type = "button";
+  close.autofocus = true;
+  close.addEventListener("click", () => dialog.close());
+  top.append(node("span", "全球声音"), close);
+  const article = node("article", "", "voice-brief-article");
+  const title = node("h2", item.title);
+  title.id = "voice-brief-title";
+  article.append(dateMeta(item), title, node("p", item.summary, "voice-brief-intro"));
   const photo = item.photo;
-  if (photo) {
-    const credit = node("p", "", "voice-credit");
+  const image = picture(photo, "brief");
+  if (image) {
+    const credit = node("figcaption", "", "voice-credit");
     const description = photo.kind === "editorial-illustration" ? "AI 主题插画" :
       photo.kind === "event-photo" ? "现场照片" : "资料照";
     credit.append(document.createTextNode(`${description} · ${photo.label || photo.alt} · `),
       sourceLink(photo.credit, photo.creditUrl), document.createTextNode(" · "), sourceLink(photo.license, photo.licenseUrl));
-    panel.append(credit);
+    image.append(credit);
+    article.append(image);
   }
-  return panel;
+  const content = node("div");
+  article.append(content);
+  dialog.append(top, article);
+  dialog.addEventListener("close", () => {
+    dialog.remove();
+    if (!state.view.isConnected || !state.topic) return;
+    const query = new URLSearchParams(location.search);
+    if (query.get("voiceTopic") === state.topic) {
+      query.delete("voiceTopic");
+      history.replaceState(history.state, "", `?${query}`);
+    }
+  }, {once: true});
+  state.view.append(dialog);
+  dialog.showModal();
+  async function read() {
+    const status = node("p", "正在读取深读…", "empty");
+    status.setAttribute("role", "status");
+    content.replaceChildren(status);
+    try {
+      const brief = await loadBrief(item, state.briefRevision);
+      if (dialog.open) content.replaceChildren(detail(item, state, brief));
+    } catch {
+      if (!dialog.open) return;
+      const error = node("p", "深读暂时无法读取。", "empty");
+      error.setAttribute("role", "alert");
+      const retry = node("button", "重试", "voice-action");
+      retry.type = "button";
+      retry.addEventListener("click", read, {once: true});
+      content.replaceChildren(error, retry);
+    }
+  }
+  read();
 }
 
 function card(item, state, variant = "row") {
@@ -115,13 +194,30 @@ function card(item, state, variant = "row") {
     article.append(image);
   }
   const copy = node("div", "", "voice-card-copy");
-  const disclosure = node("details", "", "voice-disclosure");
-  disclosure.open = state.topic === item.id || item.aliases.includes(state.topic);
-  if (disclosure.open) article.dataset.voiceFocused = "";
-  const summary = node("summary", "", "voice-headline");
-  summary.append(node("h3", item.title));
-  disclosure.append(summary, detail(item, state));
-  copy.append(dateMeta(item), disclosure, node("p", item.summary, "voice-teaser"));
+  if (state.topic === item.id || item.aliases.includes(state.topic)) article.dataset.voiceFocused = "";
+  copy.append(dateMeta(item), node("h3", item.title, "voice-headline"));
+  if (item.summary && item.summary !== item.title) copy.append(node("p", item.summary, "voice-teaser"));
+  if (item.sourceNote && item.sourceNote !== item.summary && !item.hasBrief) {
+    copy.append(node("p", item.sourceNote, "voice-teaser"));
+  }
+  const actions = node("div", "", "voice-card-actions");
+  if (item.hasBrief) {
+    const read = node("button", "阅读全文", "voice-action");
+    read.type = "button";
+    read.setAttribute("aria-haspopup", "dialog");
+    read.setAttribute("aria-label", `阅读全文：${item.title}`);
+    read.addEventListener("click", () => openBrief(item, state));
+    actions.append(read);
+  } else {
+    const source = item.primarySource || item.sources?.[0];
+    if (source) actions.append(sourceLink(source.label, source.url));
+    if (item.relatedNews.length) {
+      const related = relatedLink(item.relatedNews[0], state, item);
+      related.textContent = "全球新闻报道";
+      actions.append(related);
+    }
+  }
+  copy.append(actions);
   article.append(copy);
   return article;
 }
@@ -132,26 +228,32 @@ function laneSection(lane, items, state, preview = false) {
   heading.append(node("h2", lane.label));
   if (preview) heading.append(link("查看全部", voicesUrl(lane.id, state.hours)));
   section.append(heading);
-  const visible = items.slice(0, preview ? 2 : 10);
+  const perPage = 12;
+  const pages = Math.max(1, Math.ceil(items.length / perPage));
+  const focused = items.findIndex(item => item.id === state.topic || item.aliases.includes(state.topic));
+  const page = focused >= 0 ? Math.floor(focused / perPage) + 1 : Math.min(state.page, pages);
+  if (!preview) state.page = page;
+  const visible = preview ? items.slice(0, 2) : items.slice((page - 1) * perPage, page * perPage);
   if (!visible.length) {
     section.append(node("p", "这个时间范围内暂无可展示的主题。", "empty"));
   } else {
     section.append(...visible.map(item => card(item, state, preview ? "compact" : "row")));
   }
-  if (!preview && items.length > visible.length) {
-    const rest = items.slice(visible.length);
-    const more = node("details", "", "voice-more");
-    more.open = rest.some(item => item.id === state.topic || item.aliases.includes(state.topic));
-    more.append(node("summary", `展开其余 ${rest.length} 篇`), ...rest.map(item => card(item, state)));
-    section.append(more);
+  if (!preview && pages > 1) {
+    const pagination = node("nav", "", "voice-pagination");
+    pagination.setAttribute("aria-label", "主题分页");
+    if (page > 1) pagination.append(link("上一页", voicesUrl(lane.id, state.hours, null, page - 1)));
+    pagination.append(node("span", `第 ${page} / ${pages} 页`));
+    if (page < pages) pagination.append(link("下一页", voicesUrl(lane.id, state.hours, null, page + 1)));
+    section.append(pagination);
   }
   return section;
 }
 
 function featured(items, state) {
   const content = document.createDocumentFragment();
-  const lead = items.find(item => item.photo && item.relatedNews.length) ||
-    items.find(item => item.relatedNews.length) || items.find(lanes[0].matches) || items[0];
+  const lead = items.find(item => item.photo && item.hasBrief) ||
+    items.find(item => item.hasBrief) || items.find(lanes[0].matches) || items[0];
   if (!lead) return node("p", "这个时间范围内暂无主题文章。", "empty");
 
   const stage = node("section", "", "voice-featured");
@@ -210,6 +312,8 @@ export function renderVoices(app, query, data) {
     mode: modes.find(mode => mode.id === query.get("voiceView")) || modes[0],
     hours: query.get("hours") === "48" ? "48" : "24",
     topic: query.get("voiceTopic"),
+    page: Math.max(1, parseInt(query.get("voicePage"), 10) || 1),
+    briefRevision: data.briefRevision,
   };
   const focused = state.topic && data.articles.find(item => item.id === state.topic || item.aliases.includes(state.topic));
   if (focused && state.mode.id !== "featured" && !state.mode.matches(focused)) {
@@ -224,16 +328,10 @@ export function renderVoices(app, query, data) {
   const heading = node("header", "", "section-head voice-head");
   heading.append(node("h1", "全球声音"), node("p", updated, "range-caption"));
 
-  const status = node("details", "", "voice-source-status");
-  const list = node("ul");
-  for (const source of data.sources) {
-    const updatedAt = source.updatedAt ? formatTime(source.updatedAt) : "暂无成功记录";
-    list.append(node("li", `${source.name} · ${updatedAt}${source.status === "unavailable" ? "（暂未更新）" : ""}`));
-  }
-  status.append(node("summary", "查看来源与更新时间"), list);
   const body = state.mode.id === "featured" ? featured(items, state) :
     laneSection(state.mode, items.filter(state.mode.matches), state);
-  const view = node("div", "", "voices-view");
-  view.append(heading, controls(state), body, status);
-  app.replaceChildren(view);
+  state.view = node("div", "", "voices-view");
+  state.view.append(heading, controls(state), body);
+  app.replaceChildren(state.view);
+  if (focused?.hasBrief) openBrief(focused, state);
 }
