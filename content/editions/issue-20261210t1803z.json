@@ -1,0 +1,156 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261210t1803z",
+  "windowStart": "2026-12-10T17:05:00Z",
+  "windowEnd": "2026-12-10T18:03:00Z",
+  "publishedAt": "2026-12-10T18:03:44Z",
+  "label": "北京时间12月11日02时全球新闻动态",
+  "counts": {
+    "S": 0,
+    "A": 1,
+    "B": 1,
+    "C": 0
+  },
+  "total": 2,
+  "story_ids": [
+    "north-korea-second-day-ballistic-launch-20261210",
+    "globalfoundries-us-silicon-photonics-award-20261209"
+  ],
+  "crossWindowCount": 2,
+  "coverage": "日韩安全及北美先进制造有两项跨窗口补报。72小时和其他地区、频道覆盖仍有缺口。",
+  "stories": [
+    {
+      "id": "north-korea-second-day-ballistic-launch-20261210",
+      "level": "A",
+      "channel": "战争与国际安全",
+      "region": "日韩",
+      "title": "朝鲜连续第二天发射弹道导弹，日本发布航行提示",
+      "summary": "日本防卫省通报，朝鲜12月10日下午至少发射两枚弹道导弹，估计落入日本海。韩国军方也报告侦测到发射，韩国总统办公室随后召开紧急安全会议。",
+      "source": "日本防卫省及内阁官房",
+      "url": "https://www.mod.go.jp/j/press/news/2026/12/10d.html",
+      "reported": "2026-12-10",
+      "event": "2026-12-10 北京时间约15:04和15:16（日方估算）",
+      "eventAt": "2026-12-10T15:04:00+08:00",
+      "topic": {
+        "id": "korean-peninsula-security",
+        "label": "朝鲜半岛安全"
+      },
+      "crossWindow": true,
+      "update": "跨窗口补报。继本站报道12月9日发射后，日本和韩国通报12月10日下午的另一次发射。",
+      "evidence": "日本防卫省的公告、时事通讯社对韩日通报的交叉报道，以及半岛电视台对韩国政府回应的报道。飞行距离、落点和弹数是当局初步评估。",
+      "sections": [
+        {
+          "title": "日本通报两次发射，韩日仍在分析",
+          "paragraphs": [
+            "日本防卫省称，12月10日当地时间16时04分及16时16分左右，朝鲜从西岸附近分别发射弹道导弹。日方估计两枚最高飞行高度均约70公里，飞行距离分别超过560公里和590公里。韩国联合参谋本部也通报侦测到多枚短程弹道导弹。",
+            "时事通讯社报道，韩国军方估计其侦测的导弹飞行超过900公里。日方表示，美日韩正在共同分析，飞行轨迹可能存在变化。两国通报的数量和距离属于各自估算，目前公开资料不足以将两套数据逐枚对应。"
+          ],
+          "sourceUrls": [
+            "https://www.mod.go.jp/j/press/news/2026/12/10d.html",
+            "https://www.nippon.com/en/articles/-/58733"
+          ]
+        },
+        {
+          "title": "日本发出航行提示，韩国召开安全会议",
+          "paragraphs": [
+            "日本政府向附近航行的飞机和船舶发出信息，并在首相官邸危机管理中心汇集各部门通报、召集应急小组。日方通报时尚未接到损害报告，估计落点位于日本海，也未确认有导弹进入日本领土或专属经济区。",
+            "半岛电视台引述韩国方面通报称，韩国总统办公室在发射后召开紧急安全会议，并要求朝鲜立即停止导弹试射。日本政府也提出抗议，并表示将继续与美国、韩国交换分析结果。"
+          ],
+          "sourceUrls": [
+            "https://www.mod.go.jp/j/press/news/2026/12/10d.html",
+            "https://www.aljazeera.com/news/2026/12/10/north-korea-spends-second-day-launching-ballistic-missiles"
+          ]
+        }
+      ],
+      "details": [
+        "日本防卫省称，12月10日当地时间16时04分及16时16分左右，朝鲜从西岸附近分别发射弹道导弹。日方估计两枚最高飞行高度均约70公里，飞行距离分别超过560公里和590公里。韩国联合参谋本部也通报侦测到多枚短程弹道导弹。",
+        "时事通讯社报道，韩国军方估计其侦测的导弹飞行超过900公里。日方表示，美日韩正在共同分析，飞行轨迹可能存在变化。两国通报的数量和距离属于各自估算，目前公开资料不足以将两套数据逐枚对应。",
+        "日本政府向附近航行的飞机和船舶发出信息，并在首相官邸危机管理中心汇集各部门通报、召集应急小组。日方通报时尚未接到损害报告，估计落点位于日本海，也未确认有导弹进入日本领土或专属经济区。",
+        "半岛电视台引述韩国方面通报称，韩国总统办公室在发射后召开紧急安全会议，并要求朝鲜立即停止导弹试射。日本政府也提出抗议，并表示将继续与美国、韩国交换分析结果。"
+      ],
+      "background": "前一日两国也通报过朝鲜发射。12月10日，日本防卫省先以疑似弹道导弹通报，随后公布至少两枚的评估。",
+      "why": "连续两天的发射使周边国家需要持续向民航和船只发出提示，并共享多次侦测数据，以确认航道风险和落点。",
+      "impactScope": "监测及通知涉及日本海周边的民航和海上交通。日方通报时尚无飞机或船舶受损报告。",
+      "impact": "日本已向附近飞机和船舶传达信息，韩日均启动政府协调。飞行参数仍待进一步比对。",
+      "watch": "日本防卫省表示，如取得需公开的新信息将发布后续通报。",
+      "sources": [
+        {
+          "name": "时事通讯社／Nippon.com",
+          "url": "https://www.nippon.com/en/articles/-/58733"
+        },
+        {
+          "name": "半岛电视台",
+          "url": "https://www.aljazeera.com/news/2026/12/10/north-korea-spends-second-day-launching-ballistic-missiles"
+        },
+        {
+          "name": "日本防卫省最初通报",
+          "url": "https://www.mod.go.jp/j/press/news/2026/12/10b.html"
+        }
+      ],
+      "glossary": [
+        {
+          "term": "专属经济区",
+          "definition": "沿海国在领海以外依法享有自然资源开发等权利的海域，从领海基线起最远可达200海里。其他国家仍享有航行和飞越自由。",
+          "url": "https://zh.wikipedia.org/wiki/專屬經濟區",
+          "aliases": [
+            "EEZ"
+          ]
+        }
+      ],
+      "photo": {
+        "kind": "editorial-illustration",
+        "url": "/media/8611c2257ba171eb02bb082f342327976fa27ae9d792e67f3a7cfa689c3396ad.webp",
+        "alt": "海面上的货轮和示意警戒波纹，远处是朝鲜半岛与日本的轮廓",
+        "label": "AI 主题插画 · 海上货轮与航行提示",
+        "credit": "OpenAI ImageGen",
+        "license": "本站原创插画使用说明",
+        "width": 690,
+        "height": 460
+      }
+    },
+    {
+      "id": "globalfoundries-us-silicon-photonics-award-20261209",
+      "level": "B",
+      "channel": "半导体与先进制造",
+      "region": "北美",
+      "title": "格芯敲定美国硅光子研发协议，五年资助上限3亿美元",
+      "summary": "格芯12月9日宣布已与美国商务部达成协议，按研发里程碑获得最高3亿美元资助。",
+      "source": "格芯",
+      "url": "https://gf.com/news-and-events/news/globalfoundries-and-u-s-department-of-commerce-finalize-300-million-rd-award-to-advance-american-silicon-photonics-leadership/",
+      "reported": "2026-12-09",
+      "event": "2026-12-09 宣布协议",
+      "topic": {
+        "id": "us-silicon-photonics-manufacturing",
+        "label": "美国硅光子制造"
+      },
+      "crossWindow": true,
+      "update": "跨窗口补报。格芯确认达成正式研发协议，资助资格与五年期里程碑挂钩。",
+      "details": [
+        "协议将支持建立美国光子技术中心，研发新一代硅光子、光学材料与先进封装。格芯拟发展近封装光学和共封装光学，把光连接移近芯片以提高数据传输带宽和能效。公司把相较现有技术提高能效列为目标，尚待验证。"
+      ],
+      "evidence": "格芯公告公布了协议、金额上限和期限，《Photonics Spectra》另有行业报道。",
+      "sources": [
+        {
+          "name": "Photonics Spectra",
+          "url": "https://www.photonics.com/Articles/GlobalFoundries-Finalizes-300M-CHIPS-Act-Award/p5/a72832"
+        }
+      ],
+      "photo": {
+        "kind": "editorial-illustration",
+        "url": "/media/74c119293b9c5213c8f2ff9a9eb2424fa6e40f3f07a3c490162217f9cbc9b295.webp",
+        "alt": "硅片上的光路与光纤连接到一枚芯片",
+        "label": "AI 主题插画 · 硅片光路与光纤",
+        "credit": "OpenAI ImageGen",
+        "license": "本站原创插画使用说明",
+        "width": 690,
+        "height": 460
+      }
+    }
+  ],
+  "market": [],
+  "schedule": [],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 2
+  }
+}
