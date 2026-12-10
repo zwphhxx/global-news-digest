@@ -280,6 +280,8 @@ def prepare_reports(directory, output):
     entries = []
     for path in reports(directory):
         report = read_report(path)
+        if not report["sections"]:
+            continue
         del report["observedIds"]
         entries.append(report)
     output.write_text(json.dumps({"schema": ARCHIVE_SCHEMA, "reports": entries}, ensure_ascii=False,
