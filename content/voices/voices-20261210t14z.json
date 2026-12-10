@@ -89,7 +89,14 @@
     "https://news.ycombinator.com/item?id=50835970",
     "https://news.ycombinator.com/item?id=50832741",
     "https://news.ycombinator.com/item?id=50829167",
-    "https://news.ycombinator.com/item?id=50831882"
+    "https://news.ycombinator.com/item?id=50831882",
+    "https://www.fmprc.gov.cn/web/fyrbt_673021/202612/t20261210_12076983.shtml",
+    "https://www.who.int/news-room/events/detail/2026/12/10/default-calendar/guidance-for-national-and-global-assessment-of-the-healthiness-of-diets",
+    "https://www.who.int/publications/i/item/9789240125360",
+    "https://www.unesco.org/en/articles/three-women-researchers-caribbean-receive-unesco-2026-wings-fellowships",
+    "https://www.undp.org/speeches/statement-undp-administrator-human-rights-day-10-december-2026",
+    "https://www.quirinale.it/it/comunicato/statement-by-president-mattarella-occasion-human-rights-day-2026",
+    "https://blog.cloudflare.com/1111-withdrawal-from-belgium/"
   ],
   "coverage": {
     "statements": 3,
@@ -103,50 +110,203 @@
   "photo": null,
   "sections": [
     {
-      "title": "公共 DNS 停用时，用户怎样知道发生了什么",
+      "title": "马来西亚东海岸铁路首段定于 12 月 12 日启动",
       "paragraphs": [
-        "Cloudflare 在原文中说，部分设备可能预先写入 1.1.1.1，而且用户未必知道自己的请求由谁解析。因此，即便公告提前发布，真正遇到问题的人也可能只看到网站加载失败。",
-        "一位 Hacker News 参与者质疑，公司把按地区执行屏蔽描述为技术难题，是否也考虑了类似要求继续增加的风险。另一位参与者把注意力放在用户侧，追问能否让受影响的人先看到一条清楚的服务说明。两条评论分别指向服务方的决策依据和用户的知情问题，相关方案是否可行仍待说明。"
+        "中国外交部 12 月 10 日宣布，应马方邀请，全国人大常委会副委员长肖捷将赴马来西亚出席东海岸铁路运营启动仪式。马来西亚《星报》报道，首段从雪兰莪州鹅唛通往吉兰丹州哥打巴鲁，全长约 523 公里，设 16 个商业运营站点。马来西亚总理安瓦尔计划在启动日乘车往返鹅唛与文冬。",
+        "据《星报》，鹅唛至哥打巴鲁预计约四小时，公路行程约七小时。首段连通巴生谷与东海岸，缩短了两地之间的长途出行时间。通车后可继续观察实际班次、票价以及沿线接驳。"
       ],
       "sources": [
         {
-          "label": "Cloudflare 原文",
+          "label": "中国外交部记者会原文",
+          "url": "https://www.fmprc.gov.cn/web/fyrbt_673021/202612/t20261210_12076983.shtml"
+        },
+        {
+          "label": "马来西亚《星报》报道",
+          "url": "https://www.thestar.com.my/news/nation/2026/12/10/pm-to-take-ecrl-to-bentong-on-launch-day"
+        }
+      ],
+      "relatedNews": [],
+      "photo": {
+        "kind": "reference-photo",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/MRL_East_Coast_Rail_Link_construction_site_of_Sungai_Tua_20250125_120820.jpg/960px-MRL_East_Coast_Rail_Link_construction_site_of_Sungai_Tua_20250125_120820.jpg",
+        "width": 960,
+        "height": 720,
+        "alt": "2025 年施工期间的马来西亚东海岸铁路 Sungai Tua 工地",
+        "label": "2025 年施工期间的马来西亚东海岸铁路 Sungai Tua 工地",
+        "credit": "Wiki Farazi",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:MRL_East_Coast_Rail_Link_construction_site_of_Sungai_Tua_20250125_120820.jpg",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+    },
+    {
+      "title": "世界卫生组织等机构公开解读如何衡量饮食质量",
+      "paragraphs": [
+        "世界卫生组织、联合国粮农组织和联合国儿童基金会合作编制的饮食评估指南于 12 月 2 日发布，12 月 10 日举行公开说明会，议程涉及如何把指标纳入已有调查。指南适用于两岁及以上人群，建议从摄入是否充足、膳食多样性以及某些食物是否过量三个方面评估，使用标准化问卷记录 29 类食物。",
+        "指南建议至少每十年采集一次具有全国代表性的定量膳食数据，并至少每三年做一次负担较低的补充调查。现有调查能否纳入这些问题，将影响各国能否持续追踪饮食结构变化，并用同一套口径比较结果。"
+      ],
+      "sources": [
+        {
+          "label": "世界卫生组织说明会",
+          "url": "https://www.who.int/news-room/events/detail/2026/12/10/default-calendar/guidance-for-national-and-global-assessment-of-the-healthiness-of-diets"
+        },
+        {
+          "label": "三家联合国机构联合指南",
+          "url": "https://www.who.int/publications/i/item/9789240125360"
+        }
+      ],
+      "relatedNews": [],
+      "photo": {
+        "kind": "reference-photo",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Fresh_vegetables_and_fruits_at_the_market.jpg/960px-Fresh_vegetables_and_fruits_at_the_market.jpg",
+        "width": 960,
+        "height": 713,
+        "alt": "市场出售的多种水果和蔬菜",
+        "label": "市场出售的多种水果和蔬菜",
+        "credit": "Fran Hogan",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Fresh_vegetables_and_fruits_at_the_market.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    },
+    {
+      "title": "加勒比三位研究者获资助，研究包装材料、气候参与和珊瑚礁",
+      "paragraphs": [
+        "联合国教科文组织加勒比地区办公室公布 WINGS 研究资助结果。65 份申请来自 14 个加勒比国家和地区，最终三位研究者各获 1 万美元，项目期最长 12 个月。",
+        "圭亚那的研究项目探索用本地植物胶制作可降解的食品保鲜材料。特立尼达和多巴哥的项目计划编制工具包，帮助年轻女性参与气候政策讨论。牙买加的项目则将持续监测珊瑚礁附近的海洋酸化，并参与建立珊瑚礁脆弱性指数。"
+      ],
+      "sources": [
+        {
+          "label": "联合国教科文组织加勒比地区办公室原文",
+          "url": "https://www.unesco.org/en/articles/three-women-researchers-caribbean-receive-unesco-2026-wings-fellowships"
+        }
+      ],
+      "relatedNews": [],
+      "photo": {
+        "kind": "reference-photo",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Coral_Reef_from_Above_1.jpg/960px-Coral_Reef_from_Above_1.jpg",
+        "width": 960,
+        "height": 640,
+        "alt": "加勒比海浅水珊瑚礁",
+        "label": "加勒比海浅水珊瑚礁",
+        "credit": "Paul Harrison",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Coral_Reef_from_Above_1.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    },
+    {
+      "title": "国际人权日，联合国开发计划署呼吁保护人权捍卫者",
+      "paragraphs": [
+        "联合国开发计划署署长亚历山大·德克罗在国际人权日声明中说，上一年至少有 357 名人权捍卫者遇害。他提到，开发计划署与各国政府及合作伙伴推动建立法律保护机制，并支持人权捍卫者所依赖的组织网络和国家人权机构。",
+        "意大利总统塞尔焦·马塔雷拉同日发表声明，点名战争、迫害和基本自由受限对人权的威胁，呼吁维护负责保护人权和追究严重侵害责任的国际机构。"
+      ],
+      "sources": [
+        {
+          "label": "联合国开发计划署署长声明",
+          "url": "https://www.undp.org/speeches/statement-undp-administrator-human-rights-day-10-december-2026"
+        },
+        {
+          "label": "意大利总统府声明",
+          "url": "https://www.quirinale.it/it/comunicato/statement-by-president-mattarella-occasion-human-rights-day-2026"
+        }
+      ],
+      "relatedNews": [],
+      "photo": {
+        "kind": "reference-photo",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/UN_Geneva_Human_Rights_and_Alliance_of_Civilizations_Room.jpg/960px-UN_Geneva_Human_Rights_and_Alliance_of_Civilizations_Room.jpg",
+        "width": 960,
+        "height": 640,
+        "alt": "联合国日内瓦办事处的人权与文明联盟厅",
+        "label": "联合国日内瓦办事处的人权与文明联盟厅",
+        "credit": "Ludovic Courtès",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:UN_Geneva_Human_Rights_and_Alliance_of_Civilizations_Room.jpg",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    },
+    {
+      "title": "Cloudflare 公告退出比利时公共 DNS 服务，用户如何得知中断",
+      "paragraphs": [
+        "Cloudflare 表示，受布鲁塞尔法语商业法院命令影响，自 2027 年 1 月 2 日起，其公共 DNS 服务 1.1.1.1 将停止向 IP 被定位到比利时的请求提供正常解析。公司已就法院命令提起上诉。仍只依赖这项服务的用户可能发现网站或应用打不开，部分预先写入该地址的设备也可能受影响。",
+        "Hacker News 上有人追问，服务停止时是否能先给受影响用户一条明白的说明。另一条评论则质疑，类似地区屏蔽要求将来是否会继续增加。两条意见分别涉及停服通知和企业决策，具体通知机制仍待明确。"
+      ],
+      "sources": [
+        {
+          "label": "Cloudflare 公告",
           "url": "https://blog.cloudflare.com/1111-withdrawal-from-belgium/"
         },
         {
-          "label": "讨论：服务方的取舍",
-          "url": "https://news.ycombinator.com/item?id=50836337"
-        },
-        {
-          "label": "讨论：用户如何得知中断",
+          "label": "Hacker News 关于停服通知的讨论",
           "url": "https://news.ycombinator.com/item?id=50836932"
-        }
-      ],
-      "relatedNews": []
-    },
-    {
-      "title": "少一台完整数据库备机，故障切换会怎样",
-      "paragraphs": [
-        "ClickHouse 工程团队介绍了一个仍处于公开测试阶段的方案：保留一台完整备机，把另一台备机的一部分工作交给轻量组件，由它保存写入日志。这个设计针对的是维持同步复制所需的机器成本。",
-        "Hacker News 上有参与者指出，单独保存日志的组件不能接替主库工作，故障后可立即接手的节点更少。另有参与者问，如果完整备机落后、必须先补齐并重放日志，实际恢复时间会随积压量增加多少。对使用者来说，两条意见区分了两个问题：已确认的数据能否保住，以及服务多久能恢复。"
-      ],
-      "sources": [
-        {
-          "label": "ClickHouse 工程团队原文",
-          "url": "https://clickhouse.com/blog/why-postgres-synchronous-replication-doesnt-have-to-cost-3x"
         },
         {
-          "label": "讨论：故障后的冗余",
-          "url": "https://news.ycombinator.com/item?id=50838289"
-        },
-        {
-          "label": "讨论：日志积压与恢复时间",
-          "url": "https://news.ycombinator.com/item?id=50837143"
+          "label": "Hacker News 关于企业决策的讨论",
+          "url": "https://news.ycombinator.com/item?id=50836337"
         }
       ],
-      "relatedNews": []
+      "relatedNews": [],
+      "photo": {
+        "kind": "reference-photo",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Close-up_of_the_internet_router.jpg/960px-Close-up_of_the_internet_router.jpg",
+        "width": 960,
+        "height": 641,
+        "alt": "家用路由器，作为公共 DNS 议题的资料照",
+        "label": "家用路由器，作为公共 DNS 议题的资料照",
+        "credit": "Nenad Stojković",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Close-up_of_the_internet_router.jpg",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+      }
     }
   ],
-  "headline": "从公共 DNS 到数据库，技术社区怎样看服务中断",
-  "summary": "Cloudflare 宣布将在比利时停止提供 1.1.1.1 后，Hacker News 读者追问，服务中断时该怎样告知用户。另一场讨论围绕 ClickHouse 的 PostgreSQL 高可用方案，关注的是减少一台完整备机后，故障切换还能有多快。"
+  "headline": "马来西亚东海岸铁路首段拟启用，三家联合国机构讨论如何衡量饮食质量",
+  "summary": "马来西亚东海岸铁路进入首段开通倒计时，世卫组织等机构介绍了如何把饮食质量纳入全国调查。加勒比三位研究者获资助，分别研究食品包装、气候决策和珊瑚礁监测。本期也关注国际人权日发言，以及 Cloudflare 在比利时停用公共 DNS 后如何通知用户。",
+  "glossary": [
+    {
+      "term": "东海岸铁路",
+      "url": "https://en.wikipedia.org/wiki/MRL_East_Coast_Rail_Link",
+      "aliases": [
+        "东海岸衔接铁道",
+        "ECRL"
+      ]
+    },
+    {
+      "term": "膳食多样性",
+      "url": "https://en.wikipedia.org/wiki/Dietary_diversity",
+      "aliases": []
+    },
+    {
+      "term": "海洋酸化",
+      "url": "https://zh.wikipedia.org/wiki/%E6%B5%B7%E6%B4%8B%E9%85%B8%E5%8C%96",
+      "aliases": []
+    },
+    {
+      "term": "国际人权日",
+      "url": "https://zh.wikipedia.org/wiki/%E5%9B%BD%E9%99%85%E4%BA%BA%E6%9D%83%E6%97%A5",
+      "aliases": [
+        "世界人权日"
+      ]
+    },
+    {
+      "term": "公共 DNS",
+      "url": "https://zh.wikipedia.org/wiki/%E5%9F%9F%E5%90%8D%E7%B3%BB%E7%BB%9F",
+      "aliases": [
+        "DNS",
+        "域名系统"
+      ]
+    },
+    {
+      "term": "联合国开发计划署",
+      "url": "https://zh.wikipedia.org/wiki/%E8%81%94%E5%90%88%E5%9B%BD%E5%BC%80%E5%8F%91%E8%AE%A1%E5%88%92%E7%BD%B2",
+      "aliases": [
+        "UNDP"
+      ]
+    },
+    {
+      "term": "珊瑚礁",
+      "url": "https://zh.wikipedia.org/wiki/%E7%8F%8A%E7%91%9A%E7%A4%81",
+      "aliases": []
+    }
+  ]
 }
