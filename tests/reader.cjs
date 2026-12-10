@@ -36,7 +36,8 @@ vm.runInContext('startNews(data)',script);
 assert.match(app.innerHTML,/view=daily&amp;day=2026-12-07/);
 location.search='?r=24h';
 vm.runInContext('startNews(data)',script);
-assert.match(app.innerHTML,/新闻列表/);
+assert.match(app.innerHTML,/过去 24 小时要闻/);
+assert.match(app.innerHTML,/r=24h&amp;view=all/);
 console.log('Daily dates, topic grouping, sources, detail links, and legacy navigation passed.');
 
 const topicIds = Array.from({length: 8}, (_, index) => `topic-${index + 1}`);
@@ -50,8 +51,23 @@ ctx.topicArchive = {
   ]
 };
 vm.runInContext('startNews(topicArchive)', script);
-assert.deepEqual([...app.innerHTML.matchAll(/href="\?topic=([^"]+)"/g)].map(match => match[1]), topicIds);
-console.log('All qualifying topics are rendered once and in order.');
+const topicList = app.innerHTML.split('id="topic-list"')[1];
+assert.deepEqual([...topicList.matchAll(/href="\?topic=([^"]+)"/g)].map(match => match[1]), topicIds);
+assert.match(app.innerHTML,/精选 5 条/);
+assert.match(app.innerHTML,/查看全部 17 条新闻/);
+assert.doesNotMatch(app.innerHTML,/one-story专用标题|prior-topic-1专用标题/);
+
+location.search='?r=24h&view=all';
+vm.runInContext('startNews(topicArchive)', script);
+assert.match(app.innerHTML,/全部新闻/);
+assert.match(app.innerHTML,/one-story专用标题/);
+assert.match(app.innerHTML,/prior-topic-1专用标题/);
+assert.match(app.innerHTML,/view=all&amp;r=24h&amp;issue=current&amp;story=current-topic-1/);
+location.search='?topic=topic-1';
+vm.runInContext('startNews(topicArchive)', script);
+assert.match(app.innerHTML,/完整专题时间线/);
+assert.ok(app.innerHTML.indexOf('current-topic-1专用标题') < app.innerHTML.indexOf('prior-topic-1专用标题'));
+console.log('The five-story cap, topic tracking, all-news entry and topic timeline passed.');
 
 const coverPhoto = {kind:'editorial-illustration', url:'/media/news.webp', alt:'港口等待出口的乘用车', label:'AI 主题插画 · 汽车出口', credit:'OpenAI ImageGen', license:'本站原创插画'};
 const story = data.editions[0].stories[0];
@@ -63,3 +79,23 @@ assert.match(app.innerHTML,/AI 主题插画/);
 story.photo={...coverPhoto, kind:'reference-photo', label:'资料图', url:'/media/photo.webp'};
 vm.runInContext('applyPhotoAdditions(data, addition)',script);
 assert.equal(story.photo.url,'/media/photo.webp');
+
+const primary = ctx.topicArchive.editions[0].stories[0];
+Object.assign(primary, {
+  update:'新的程序表决已经完成', status:'等待正式审议', watch:'观察下次会议安排',
+  background:'此前规定适用于联邦机构', impactScope:'覆盖拨款到期的相关部门',
+  impact:'项目支出拨付可能延后', evidence:'目前仅有程序表决结果',
+  sections:[{title:'这次表决的内容', paragraphs:['会期安排已经公告'], sourceUrls:[primary.url, 'https://unlisted.example/other']}],
+  sources:[{url:'https://source.example/background',name:'委员会原文'}],
+  contextSources:{background:['https://source.example/background']}
+});
+location.search='?r=24h&view=all&issue=current&story=current-topic-1';
+vm.runInContext('startNews(topicArchive)', script);
+for (const label of ['本次新增','当前进展','下一个观察节点','事件背景','为什么重要','影响范围','可能影响','证据边界','查看完整专题']) {
+  assert.ok(app.innerHTML.includes(label), label);
+}
+assert.match(app.innerHTML,/href="#source-2"/);
+assert.match(app.innerHTML,/id="source-2" tabindex="-1"><a href="https:\/\/source.example\/background"/);
+assert.doesNotMatch(app.innerHTML,/unlisted.example/);
+assert.match(app.innerHTML,/返回全部新闻/);
+console.log('Article context fields, valid source jumps and return to all news passed.');

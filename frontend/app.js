@@ -59,19 +59,24 @@ function startNews(archive) {
   const selectDay = value => /^\d{4}-\d{2}-\d{2}$/.test(value || "") && (readTime(value) !== null) && new Date(value).toISOString().slice(0, 10) === value ? value : "";
   const rangeFor = query => rangeNames.has(query.get("r")) ? query.get("r") : query.get("r") === "date" && selectDay(query.get("day")) ? "date" : "24h";
   const href = query => `?${esc(query.toString())}`;
-  const rangeUrl = (range, date) => {
+  const rangeUrl = (range, date, all = false) => {
     const query = new URLSearchParams({r: range});
+    if (all) query.set("view", "all");
     if (range === "date") query.set("day", date);
     return href(query);
   };
   const isSearch = query => query.has("search");
   const isDaily = query => query.get("view") === "daily";
+  const isAllNews = query => query.get("view") === "all" ||
+    (!query.has("view") && query.get("r") === "date") ||
+    ["channel", "region", "level"].some(key => query.get(key));
   const dailyQuery = day => new URLSearchParams({view: "daily", day});
   const feedQuery = query => {
     if (query.get("view") === "saved") return new URLSearchParams({view:"saved"});
     if (isDaily(query)) return dailyQuery(selectDay(query.get("day")) || defaultDailyDay());
     const copy = new URLSearchParams();
     if (isSearch(query)) copy.set("search", "1");
+    else if (query.get("view") === "all") copy.set("view", "all");
     for (const name of ["r", "day", "channel", "region", "level", "topic", "edition", "q", "from", "to"]) {
       if (query.get(name)) copy.set(name, query.get(name));
     }
@@ -131,16 +136,25 @@ function startNews(archive) {
       if (region && !splitRegions(story.region).includes(region)) return false;
       if (level && story.level !== level) return false;
       if (!words.length) return true;
-      const text = [story.title, story.summary, story.update, story.source, topicLabel(story), ...textList(story.details), ...asArray(story.sections).flatMap(section => section ? [section.title,...textList(section.paragraphs)] : [])].filter(Boolean).join(" ").toLowerCase();
+      const text = [story.title, story.summary, story.update, story.source, topicLabel(story), ...textList(story.details), ...textList(story.background), ...textList(story.why), ...textList(story.impactScope), ...textList(story.impact), ...asArray(story.sections).flatMap(section => section ? [section.title,...textList(section.paragraphs)] : [])].filter(Boolean).join(" ").toLowerCase();
       return words.every(word => text.includes(word));
     });
   }
-  function featured(entries, query) {
-    if (isSearch(query) || ["topic", "edition", "issue", "channel", "region", "level"].some(key => query.get(key))) return [];
-    return [...entries]
-      .sort((a, b) => rankOrder.indexOf(a.story.level) - rankOrder.indexOf(b.story.level) || b.time - a.time)
-      .filter((entry, index, items) => !topicId(entry.story) || items.findIndex(item => topicId(item.story) === topicId(entry.story)) === index)
-      .slice(0, 4);
+  function featured(entries) {
+    const groups = new Map();
+    for (const entry of entries) {
+      const {story} = entry;
+      const rank = rankOrder.indexOf(story.level);
+      if (rank < 0 || rank > 2) continue;
+      const key = topicId(story) ? `topic:${topicId(story)}` : `story:${story.id}`;
+      const priority = [1, 2, 3].includes(story.homepagePriority) ? story.homepagePriority : 0;
+      const group = groups.get(key) || {latest: entry, rank, priority};
+      group.rank = Math.min(group.rank, rank);
+      group.priority = Math.max(group.priority, priority);
+      groups.set(key, group);
+    }
+    return [...groups.values()].sort((a, b) => a.rank - b.rank || b.priority - a.priority || b.latest.time - a.latest.time)
+      .slice(0, 5).map(group => group.latest);
   }
   function storyMeta({story, time}) {
     const date = /^\d{4}-\d{2}-\d{2}$/.test(story.reported) ? story.reported : "";
@@ -166,11 +180,24 @@ function startNews(archive) {
   }
   const titledLink = (entry, context) => `<a href="${storyUrl(entry, context)}" data-open-story>${esc(entry.story.title)}</a>`;
   const thumbnail = story => picture(story, false, story.photo, true);
+  function topicLink(story, label) {
+    const id = topicId(story);
+    const count = seriesFor(id).length;
+    return count > 1 ? `<a class="reading-link" href="${topicUrl(id)}">${label || `查看 ${count} 条专题进展`}</a>` : "";
+  }
+  function highlightNotes(story) {
+    const update = textList(story.update)[0] || textList(story.summary)[0];
+    const why = textList(story.why)[0];
+    return `${update ? `<p><strong>本次新增</strong> ${esc(update)}</p>` : ""}${why && paragraphKey(why) !== paragraphKey(update || "") ? `<p><strong>为什么重要</strong> ${esc(why)}</p>` : ""}`;
+  }
   function highlights(entries, query) {
     const [first, ...others] = entries;
-    if (!first) return "";
-    const sidebar = others.length ? `<div class="highlights-side"><ul class="top-list">${others.map(entry => `<li><article><div>${storyMeta(entry)}<h3>${titledLink(entry, query)}</h3><p>${esc(entry.story.update || entry.story.summary)}</p></div>${thumbnail(entry.story)}</article></li>`).join("")}</ul></div>` : "";
-    return `<section class="highlights" aria-label="头条"><article class="lead">${storyMeta(first)}<h2>${titledLink(first, query)}</h2><p>${esc(first.story.summary)}</p>${picture(first.story)}</article>${sidebar}</section>`;
+    if (!first) return '<p class="empty">当前时段没有可展示的要闻。</p>';
+    const {story} = first;
+    const sidebar = others.length ? `<ul class="featured-list">${others.map(entry => `<li><article>${storyMeta(entry)}<h3>${titledLink(entry, query)}</h3>${highlightNotes(entry.story)}${topicLink(entry.story)}</article></li>`).join("")}</ul>` : "";
+    return `<section aria-label="新闻列表"><article class="featured-lead">
+      <div>${storyMeta(first)}<h2>${titledLink(first, query)}</h2>${highlightNotes(story)}${topicLink(story)}</div>${picture(story)}
+    </article>${sidebar}</section>`;
   }
   function row(entry, query) {
     const {story} = entry;
@@ -186,7 +213,7 @@ function startNews(archive) {
   }
   function rangeBar(query) {
     const range = rangeFor(query);
-    return `<div class="range-links" role="group" aria-label="时间范围">${[...rangeNames].map(([id, label]) => `<a href="${rangeUrl(id)}"${range === id ? ' aria-current="page"' : ""}>${label}</a>`).join("")}</div>`;
+    return `<div class="range-links" role="group" aria-label="时间范围">${[...rangeNames].map(([id, label]) => `<a href="${rangeUrl(id, "", isAllNews(query))}"${range === id ? ' aria-current="page"' : ""}>${label}</a>`).join("")}</div>`;
   }
   function dateJump(query) {
     const date = rangeFor(query) === "date" ? query.get("day") : today;
@@ -240,27 +267,57 @@ function startNews(archive) {
   }
   let filtersExpanded;
   const filterLabel = open => open ? "收起筛选" : "筛选新闻";
+  function viewTabs(query, all) {
+    const range = rangeFor(query);
+    const day = query.get("day");
+    const featuredRange = range === "date" ? "24h" : range;
+    return `<nav class="feed-tabs" aria-label="阅读视图"><a href="${rangeUrl(featuredRange)}"${all ? "" : ' aria-current="page"'}>要闻</a><a href="${rangeUrl(range, day, true)}"${all ? ' aria-current="page"' : ""}>全部新闻</a></nav>`;
+  }
+  function renderTopic(query, entries) {
+    const [latest] = entries;
+    const heading = topicLabel(latest?.story || {}) || "专题";
+    const story = latest?.story;
+    const facts = story ? readingFacts([
+      ["最新进展", story.update || story.summary],
+      ["当前状态", story.status || story.summary],
+      ["下一步看什么", story.watch]
+    ]) : "";
+    app.innerHTML = `<article class="topic-page"><header class="section-head">
+      <a class="back" href="?r=24h">返回要闻</a><h1>${esc(heading)}</h1><p class="range-caption">${entries.length} 条进展 · 按本站收录时间倒序</p>
+      ${facts}${latest ? `<p class="topic-latest">最新报道　${titledLink(latest, query)}</p>` : ""}
+    </header><section class="feed" aria-label="专题时间线"><div class="feed-meta"><h2>完整专题时间线</h2></div>
+      ${entries.length ? `<ol class="news-list">${entries.map(entry => `<li class="progress-row"><time datetime="${new Date(entry.time).toISOString()}">${timeText(entry.time)} 收录</time><article><h3>${titledLink(entry, query)}</h3><p>${esc(entry.story.update || entry.story.summary)}</p></article>${thumbnail(entry.story)}</li>`).join("")}</ol>` : '<p class="empty">目前没有可展示的专题报道。</p>'}
+    </section></article>`;
+  }
   function renderFeed(query) {
     const entries = scope(query);
+    if (query.get("topic")) return renderTopic(query, entries);
     const emptySearch = isSearch(query) && !["q","from","to","region","level","channel"].some(key => query.get(key));
     const entriesShown = emptySearch ? [] : matching(entries, query);
-    const heads = query.has("topic") ? entriesShown.slice(0,1) : featured(entriesShown, query);
-    const headKeys = new Set(heads.map(accessKey));
-    const rest = entriesShown.filter(entry => !headKeys.has(accessKey(entry)));
-    const topic = query.get("topic");
     const edition = query.get("edition") || query.get("issue");
     const searching = isSearch(query);
-    const heading = searching ? "历史搜索" : topic ? topicLabel(entries[0]?.story || {}) || "专题" : edition ? entries[0]?.edition.label || "简报" : "全球新闻";
-    const general = !searching && !topic && !edition;
-    const showFilters = filtersExpanded ?? ["channel", "region", "level"].some(key => query.has(key));
+    const general = !searching && !edition;
+    const all = isAllNews(query);
+    const showFilters = filtersExpanded ?? true;
     const recentTime = allEntries[0]?.time;
-    const caption = topic || edition ? `${entries.length} 条 · 按本站收录时间倒序` : rangeCaption(query, entries);
-    app.innerHTML = `<header class="section-head">${topic || edition ? '<a class="back" href="?r=24h">返回新闻流</a>' : ""}${general ? `<div class="edition-line"><h1 class="visually-hidden">全球新闻动态</h1><time>${esc(dayText(today))}</time><span>${recentTime != null ? `最近出刊 ${timeText(recentTime)}（北京时间）` : "北京时间"}</span></div>` : `<h1>${esc(heading)}</h1>`}
-      ${general || searching ? "" : `<p class="range-caption">${esc(caption)}</p>`}${searching ? searchForm(query) : ""}
+    if (general && !all) {
+      const headlines = featured(entriesShown);
+      const range = rangeFor(query);
+      app.innerHTML = `${viewTabs(query, false)}<header class="featured-header">
+        <h1>${rangeNames.get(range) || "过去 24 小时"}要闻</h1>
+        <p class="range-caption">精选 ${headlines.length} 条${recentTime != null ? ` · 最近出刊 ${timeText(recentTime)}（北京时间）` : ""}</p>
+      </header>${highlights(headlines, query)}${renderTopics(entriesShown, query)}
+      <p class="all-news-link"><a class="reading-link" href="${rangeUrl(range, query.get("day"), true)}">查看全部 ${entries.length} 条新闻</a></p>`;
+      return;
+    }
+    const heading = searching ? "历史搜索" : edition ? entries[0]?.edition.label || "简报" : "全部新闻";
+    const caption = edition ? `${entries.length} 条 · 按本站收录时间倒序` : rangeCaption(query, entries);
+    app.innerHTML = `${general ? viewTabs(query, true) : ""}<header class="section-head list-header">${edition ? '<a class="back" href="?r=24h">返回要闻</a>' : ""}
+      <h1>${esc(heading)}</h1>${searching ? searchForm(query) : `<p class="range-caption">${esc(caption)}</p>`}
       <button class="filter-toggle" type="button" aria-controls="edition-filters" aria-expanded="${showFilters}">${filterLabel(showFilters)}</button>
-      <div class="edition-filters" id="edition-filters"${showFilters ? "" : " hidden"}>${general ? rangeBar(query) : ""}${filters(entries, query)}${general ? dateJump(query) : ""}</div></header>${highlights(heads, query)}${renderTopics(entriesShown, query)}
-      <div class="feed"><section aria-label="新闻列表">${emptySearch ? "" : `<div class="feed-meta"><h2>${searching ? "搜索结果" : topic ? "报道进展" : heads.length ? "更多新闻" : "全部新闻"}</h2><span class="count">${rest.length} 条</span></div>`}
-      ${rest.length ? `<ul class="news-list">${rest.map(entry => topic ? `<li class="progress-row"><time datetime="${new Date(entry.time).toISOString()}">${timeText(entry.time)} 收录</time><article><h3>${titledLink(entry,query)}</h3><p>${esc(entry.story.update || entry.story.summary)}</p></article>${thumbnail(entry.story)}</li>` : row(entry, query)).join("")}</ul>` : `<p class="empty">${entriesShown.length ? "本时段的新闻已在上方列出。" : emptySearch ? "输入关键词，或选择日期、频道、地区。" : "当前范围没有匹配的新闻。"}</p>`}
+      <div class="edition-filters" id="edition-filters"${showFilters ? "" : " hidden"}>${general ? rangeBar(query) : ""}${filters(entries, query)}${general ? dateJump(query) : ""}</div></header>
+      <div class="feed"><section aria-label="新闻列表">${emptySearch ? "" : `<div class="feed-meta"><h2>${searching ? "搜索结果" : "报道列表"}</h2><span class="count">${entriesShown.length} 条</span></div>`}
+      ${entriesShown.length ? `<ul class="news-list">${entriesShown.map(entry => row(entry, query)).join("")}</ul>` : `<p class="empty">${emptySearch ? "输入关键词，或选择日期、频道、地区。" : "当前范围没有匹配的新闻。"}</p>`}
       </section></div>`;
   }
   function archiveDays() {
@@ -343,9 +400,25 @@ function startNews(archive) {
           <details><summary>查看原期次</summary><ul>${items.sort((a, b) => b.time - a.time).map(({edition, time}) => `<li><a href="${editionUrl(edition.id)}">${timeOf(time)} · ${esc(edition.label || edition.id)}</a></li>`).join("")}</ul></details>`;
       }).join("")}</section>`;
   }
-  function articleNotes(story, alreadyShown) {
-    const fields = [["本次更新", story.update], ["事件背景", story.background], ["为什么重要", story.why], ["可能影响", story.impact], ["后续观察", story.watch], ["证据边界", story.evidence]];
-    return fields.map(([label, value]) => [label, alreadyShown ? newText(value, alreadyShown) : textList(value)]).filter(([, parts]) => parts.length);
+  function readingFacts(fields, seen = new Set()) {
+    const rows = fields.map(([label, value]) => [label, newText(value, seen)]).filter(([, paragraphs]) => paragraphs.length);
+    return rows.length ? `<dl class="reading-facts">${rows.map(([label, paragraphs]) =>
+      `<div><dt>${esc(label)}</dt><dd>${articleParagraphs(paragraphs)}</dd></div>`).join("")}</dl>` : "";
+  }
+  function articleSources(story) {
+    const indexed = new Map();
+    for (const source of [{url: story.url, name: story.source || "原始报道"}, ...asArray(story.sources)]) {
+      const url = safeUrl(source?.url);
+      if (!url || indexed.has(url)) continue;
+      indexed.set(url, {index: indexed.size + 1, name: source.name || source.label || source.source || url});
+    }
+    function links(urls) {
+      const numbers = new Set(asArray(urls).map(url => indexed.get(safeUrl(url))?.index).filter(Boolean));
+      return numbers.size ? `<p class="article-citations">${[...numbers].map(index =>
+        `<a href="#source-${index}" aria-label="查看来源 ${index}">[${index}]</a>`).join("")}</p>` : "";
+    }
+    const list = [...indexed].map(([url, {index, name}]) => `<li id="source-${index}" tabindex="-1"><a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(name)}</a></li>`).join("");
+    return {links, list};
   }
   const articleParagraphs = parts => parts.map(part => `<p>${esc(part)}</p>`).join("");
   const paragraphKey = part => part.trim().replace(/[\s。．.!！?？；;]+$/gu, "");
@@ -367,21 +440,21 @@ function startNews(archive) {
       <time datetime="${new Date(other.time).toISOString()}">${timeText(other.time)} 收录</time>
       ${titledLink(other, query)}${other.story.summary ? `<p>${esc(other.story.summary)}</p>` : ""}</li>`).join("")}</ol>`;
   }
-  function articleContent(entry, query) {
-    const {story} = entry;
+  function articleContent(story, seen, citations) {
     const explainer = story.explainerImage;
     const supportingImage = explainer?.credit && explainer.license && ["concept-illustration", "data-visual", "ai-illustration"].includes(explainer.kind)
       ? picture(story, true, explainer) : "";
-    const seen = new Set(textList(story.summary).map(paragraphKey));
     const sections = asArray(story.sections).filter(section => section?.title).map(section => {
       const paragraphs = newText(section.paragraphs, seen);
-      return paragraphs.length ? `<h2>${esc(section.title)}</h2>${articleParagraphs(paragraphs)}` : "";
+      return paragraphs.length ? `<h2>${esc(section.title)}</h2>${articleParagraphs(paragraphs)}${citations(section.sourceUrls)}` : "";
     }).join("");
     const facts = sections + articleParagraphs(newText(story.details, seen));
-    const notes = articleNotes(story, seen);
-    const body = notes.map(([, paragraphs]) => articleParagraphs(paragraphs)).join("");
-    const timeline = ["A", "S"].includes(story.level) ? articleTimeline(entry, query) : "";
-    return facts + exhibitTables(story) + supportingImage + body + timeline;
+    const fields = [["事件背景", "background"], ["为什么重要", "why"], ["影响范围", "impactScope"], [textList(story.impactScope).length ? "可能影响" : "影响范围与可能影响", "impact"], ["证据边界", "evidence"]];
+    const context = fields.map(([label, key]) => {
+      const paragraphs = newText(story[key], seen);
+      return paragraphs.length ? `<h2>${label}</h2>${articleParagraphs(paragraphs)}${citations(story.contextSources?.[key])}` : "";
+    }).join("");
+    return facts + exhibitTables(story) + supportingImage + context;
   }
   function exhibitTables(story) {
     return asArray(story.exhibits).map(exhibit => {
@@ -438,27 +511,30 @@ function startNews(archive) {
     const {story} = entry;
     const inDaily = isDaily(back);
     const entries = inDaily ? dailySelection(dailyEntries(back.get("day"))).flatMap(group => [group.lead, ...group.earlier]) : matching(scope(back), back);
-    const heads = inDaily ? [] : featured(entries, back);
-    const headKeys = new Set(heads.map(accessKey));
-    const ordered = [...heads, ...entries.filter(item => !headKeys.has(accessKey(item)))];
+    const curated = !inDaily && !isSearch(back) && !isAllNews(back) && !["topic", "edition", "issue", "view"].some(key => back.has(key));
+    const ordered = curated ? featured(entries) : entries;
     const position = ordered.findIndex(item => accessKey(item) === accessKey(entry));
     const prev = position > 0 ? ordered[position - 1] : null;
     const next = position >= 0 ? ordered[position + 1] : null;
-    const refs = [{url: story.url, name: story.source || "原始报道"}, ...asArray(story.sources)];
-    const visited = new Set();
-    const sources = refs.map(source => {
-      const url = safeUrl(source?.url);
-      if (!url || visited.has(url)) return "";
-      visited.add(url);
-      return `<li><a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(source.name || source.label || source.source || url)}</a></li>`;
-    }).join("");
+    const citations = articleSources(story);
+    const seen = new Set();
+    const keyPoints = ["S", "A"].includes(story.level) ? readingFacts([
+      ["本次新增", story.update], ["当前进展", story.status || story.summary], ["下一个观察节点", story.watch]
+    ], seen) : "";
+    const summary = newText(story.summary, seen);
+    const quickNotes = keyPoints || readingFacts([
+      ["本次新增", story.update], ["当前进展", story.status], ["下一个观察节点", story.watch]
+    ], seen);
     const topic = topicId(story);
+    const series = seriesFor(topic);
+    const timeline = ["A", "S"].includes(story.level) ? articleTimeline(entry, back) : "";
     const reported = textList(story.reported)[0] || (readTime(story.reportedAt) !== null ? `${timeText(readTime(story.reportedAt))}（北京时间）` : "");
     const sameContext = history.state?.reader === true;
-    app.innerHTML = `<article class="article"><a class="back" href="${href(back)}"${sameContext ? " data-back-feed" : ""}>返回${back.get("view") === "saved" ? "稍后读" : isDaily(back) ? "每日重大事件" : isSearch(back) ? "搜索结果" : query.get("topic") ? "专题" : back.has("edition") ? "本期简报" : "新闻流"}</a>
-      <div class="desk">${esc(story.channel || story.category)}</div><h1 tabindex="-1">${esc(story.title)}</h1><div class="byline">${safeUrl(story.url) ? `<a target="_blank" rel="noopener noreferrer" href="${esc(safeUrl(story.url))}">${esc(story.source || "来源报道")}</a>` : ""}${reported ? `<span>${esc(reported)}</span>` : ""}<button class="save-story" type="button" data-save="${esc(accessKey(entry))}" aria-pressed="${savedArticles().has(accessKey(entry))}">${savedArticles().has(accessKey(entry)) ? "已收藏" : "收藏"}</button></div><p class="dek">${esc(story.summary)}</p>${picture(story, true)}
-      <div class="body">${articleContent(entry, back)}${supportingVisuals(story)}${articleGlossary(story)}
-      ${sources ? `<h2>原文与来源</h2><ul class="all-links">${sources}</ul>` : ""}
+    app.innerHTML = `<article class="article"><a class="back" href="${href(back)}"${sameContext ? " data-back-feed" : ""}>返回${back.get("view") === "saved" ? "稍后读" : isDaily(back) ? "每日重大事件" : isSearch(back) ? "搜索结果" : query.get("topic") ? "专题" : back.has("edition") ? "本期简报" : isAllNews(back) ? "全部新闻" : "要闻"}</a>
+      <div class="desk">${esc(story.channel || story.category)}</div><h1 tabindex="-1">${esc(story.title)}</h1><div class="byline">${safeUrl(story.url) ? `<a target="_blank" rel="noopener noreferrer" href="${esc(safeUrl(story.url))}">${esc(story.source || "来源报道")}</a>` : ""}${reported ? `<span>${esc(reported)}</span>` : ""}<button class="save-story" type="button" data-save="${esc(accessKey(entry))}" aria-pressed="${savedArticles().has(accessKey(entry))}">${savedArticles().has(accessKey(entry)) ? "已收藏" : "收藏"}</button></div>${summary.length ? `<div class="dek">${articleParagraphs(summary)}</div>` : ""}${quickNotes}
+      ${topicLink(story, `查看完整专题 · ${series.length} 条进展`)}${picture(story, true)}
+      <div class="body">${articleContent(story, seen, citations.links)}${supportingVisuals(story)}${articleGlossary(story)}
+      ${citations.list ? `<h2>原文与来源</h2><ol class="all-links">${citations.list}</ol>` : ""}${timeline}
       <p class="all-links">${topic ? `<a href="${topicUrl(topic)}">专题 · ${esc(topicLabel(story))}</a> · ` : ""}<a href="${editionUrl(entry.edition.id)}">查看本期简报</a></p></div>
       ${prev || next ? `<nav class="pager" aria-label="连续阅读"><div>${prev ? `<small>上一条</small>${titledLink(prev, back)}` : ""}</div><div>${next ? `<small>下一条</small>${titledLink(next, back)}` : ""}</div></nav>` : ""}</article>`;
   }
@@ -502,6 +578,9 @@ function startNews(archive) {
       updateTopicPreview();
     }
     document.title = (app.querySelector("h1")?.textContent || "新闻流") + " · 全球新闻动态";
+    if (restore && query.has("story") && /^#source-\d+$/u.test(location.hash || "")) {
+      requestAnimationFrame(() => document.getElementById(location.hash.slice(1))?.scrollIntoView());
+    }
     if (restore && !query.get("story")) restorePosition(history.state?.readingPosition);
   }
   history.scrollRestoration = "manual";
@@ -590,7 +669,7 @@ function startNews(archive) {
     event.preventDefault();
     const value = selectDay(new FormData(event.target).get("day"));
     if (!value) return;
-    history.pushState({}, "", `?r=date&day=${value}`);
+    history.pushState({}, "", `?view=all&r=date&day=${value}`);
     render();
     window.scrollTo(0, 0);
     app.querySelector("#date-jump button")?.focus({preventScroll: true});
@@ -628,13 +707,20 @@ function applyEditorialAdditions(archive, additions) {
     for (const story of edition.stories || []) {
       const update = updates.get(JSON.stringify([edition.id, story.id]));
       if (!update) continue;
-      for (const field of ["details", "background", "impact", "watch"]) {
+      for (const field of ["details", "background", "why", "impactScope", "impact", "watch"]) {
         if (strings(update[field]).length) story[field] = [...new Set([...strings(story[field]), ...strings(update[field])])];
       }
       for (const [field, key] of [["sources", "url"], ["exhibits", "title"], ["glossary", "term"]]) {
         if (!Array.isArray(update[field])) continue;
         const current = Array.isArray(story[field]) ? story[field] : [];
         story[field] = [...new Map([...current, ...update[field]].filter(row => row?.[key]).map(row => [row[key], row])).values()];
+      }
+      for (const key of ["background", "why", "impactScope", "impact", "evidence"]) {
+        const links = strings(update.contextSources?.[key]);
+        if (links.length) {
+          story.contextSources ||= {};
+          story.contextSources[key] = [...new Set([...strings(story.contextSources[key]), ...links])];
+        }
       }
       if (Array.isArray(update.sections) && update.sections.length) story.sections = update.sections;
       if (update.explainerImage && !story.explainerImage) story.explainerImage = update.explainerImage;
