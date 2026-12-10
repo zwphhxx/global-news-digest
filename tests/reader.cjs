@@ -93,7 +93,7 @@ Object.assign(primary, {
   update:'新的程序表决已经完成', status:'等待正式审议', watch:'观察下次会议安排',
   background:'此前规定适用于联邦机构', impactScope:'覆盖拨款到期的相关部门',
   impact:'项目支出拨付可能延后', evidence:'目前仅有程序表决结果',
-  sections:[{title:'这次表决的内容', paragraphs:['会期安排已经公告'], sourceUrls:[primary.url, 'https://unlisted.example/other']}],
+  sections:[{title:'这次表决的内容', paragraphs:['委员会已经公布新的会议安排与下一轮表决日期。待正式通知。'], sourceUrls:[primary.url, 'https://unlisted.example/other']}],
   sources:[{url:'https://source.example/background',name:'委员会原文'}],
   contextSources:{background:['https://source.example/background']}
 });
@@ -103,6 +103,10 @@ for (const label of ['本次新增','当前进展','下一个观察节点','事�
   assert.ok(app.innerHTML.includes(label), label);
 }
 assert.match(app.innerHTML,/href="#source-2"/);
+assert.match(app.innerHTML,/<a href="#article-section-1">这次表决的内容<\/a>/);
+assert.match(app.innerHTML,/<strong class="article-lead-sentence">委员会已经公布新的会议安排与下一轮表决日期。<\/strong>待正式通知。/);
+assert.match(app.innerHTML,/<section class="article-section article-importance"><h2[^>]+>为什么重要<\/h2>/);
+assert.match(app.innerHTML,/<section class="article-section article-evidence"><h2[^>]+>证据边界<\/h2>/);
 assert.match(app.innerHTML,/id="source-2" tabindex="-1"><a href="https:\/\/source.example\/background"/);
 assert.doesNotMatch(app.innerHTML,/unlisted.example/);
 assert.match(app.innerHTML,/返回全部新闻/);
@@ -132,7 +136,7 @@ primary.glossary[1].key = true;
 primary.exhibits = [{title:'FERC 预算对照',unit:'S.5848',items:[{label:'FERC',value:100}]}];
 vm.runInContext('startNews(topicArchive)',script);
 assert.match(app.innerHTML, /<h1[^>]*>S\.5848 的表决<\/h1>/);
-assert.match(app.innerHTML, /<h2>FERC 与 S\.5848<\/h2>/);
+assert.match(app.innerHTML, /<h2 id="article-section-1" tabindex="-1">FERC 与 S\.5848<\/h2>/);
 assert.match(app.innerHTML, /<h2>FERC 预算对照<\/h2>/);
 assert.match(app.innerHTML, /<th scope="col">S\.5848<\/th>/);
 assert.match(app.innerHTML, /与 <span class="article-term-wrap"><button[^>]+aria-controls="term-bubble-0" aria-describedby="term-bubble-0">S\.5848<\/button>/);

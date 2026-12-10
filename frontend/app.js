@@ -454,6 +454,14 @@ function startNews(archive, loadHistory) {
     return {links, list};
   }
   const articleParagraphs = (parts, renderText = esc) => parts.map(part => `<p>${renderText(part)}</p>`).join("");
+  function articleReportParagraphs(parts, renderText) {
+    if (!parts.length) return "";
+    const [opening, ...rest] = parts;
+    const lead = /^[^。！？\r\n]{18,62}[。！？][”’」』）】]?/u.exec(opening)?.[0];
+    if (!lead) return articleParagraphs(parts, renderText);
+    return `<p><strong class="article-lead-sentence">${renderText(lead)}</strong>${renderText(opening.slice(lead.length))}</p>`
+      + articleParagraphs(rest, renderText);
+  }
   const paragraphKey = part => part.trim().replace(/[\s。．.!！?？；;]+$/gu, "");
   function newText(value, seen) {
     return textList(value).filter(part => {
@@ -474,21 +482,31 @@ function startNews(archive, loadHistory) {
       ${titledLink(other, query)}${other.story.summary ? `<p>${esc(other.story.summary)}</p>` : ""}</li>`).join("")}</ol>`;
   }
   function articleContent(story, seen, citations, renderText) {
+    const headings = [];
+    const section = (label, copy, sourceUrls, style = "") => {
+      if (!copy) return "";
+      const id = `article-section-${headings.length + 1}`;
+      headings.push({label, id});
+      return `<section class="article-section${style}"><h2 id="${id}" tabindex="-1">${esc(label)}</h2>${copy}${citations(sourceUrls)}</section>`;
+    };
     const explainer = story.explainerImage;
     const supportingImage = explainer?.credit && explainer.license && ["concept-illustration", "data-visual", "ai-illustration"].includes(explainer.kind)
       ? picture(story, true, explainer) : "";
-    const sections = asArray(story.sections).filter(section => section?.title).map(section => {
-      const paragraphs = newText(section.paragraphs, seen);
-      return paragraphs.length ? `<h2>${esc(section.title)}</h2>${articleParagraphs(paragraphs, renderText)}${citations(section.sourceUrls)}` : "";
+    const sections = asArray(story.sections).filter(part => part?.title).map(part => {
+      const paragraphs = newText(part.paragraphs, seen);
+      return section(part.title, articleReportParagraphs(paragraphs, renderText), part.sourceUrls);
     }).join("");
-    const facts = sections + articleParagraphs(newText(story.details, seen), renderText);
+    const details = newText(story.details, seen);
+    const facts = sections + (sections ? articleParagraphs(details, renderText) : articleReportParagraphs(details, renderText));
     const exhibits = exhibitTables(story, renderText);
     const fields = [["事件背景", "background"], ["为什么重要", "why"], ["影响范围", "impactScope"], [textList(story.impactScope).length ? "可能影响" : "影响范围与可能影响", "impact"], ["证据边界", "evidence"]];
     const context = fields.map(([label, key]) => {
       const paragraphs = newText(story[key], seen);
-      return paragraphs.length ? `<h2>${label}</h2>${articleParagraphs(paragraphs, renderText)}${citations(story.contextSources?.[key])}` : "";
+      const style = key === "why" ? " article-importance" : key === "evidence" ? " article-evidence" : "";
+      return section(label, articleParagraphs(paragraphs, renderText), story.contextSources?.[key], style);
     }).join("");
-    return facts + exhibits + supportingImage + context;
+    const outline = headings.length >= 4 ? `<nav class="article-outline" aria-label="本篇导读"><ul>${headings.map(({label, id}) => `<li><a href="#${id}">${esc(label)}</a></li>`).join("")}</ul></nav>` : "";
+    return {body: facts + exhibits + supportingImage + context, outline};
   }
   function exhibitTables(story, renderText) {
     return asArray(story.exhibits).map(exhibit => {
@@ -644,7 +662,7 @@ function startNews(archive, loadHistory) {
     const quickNotes = readingFacts(keyPoints.length ? keyPoints : factRows([
       ["本次新增", story.update], ["当前进展", story.status], ["下一个观察节点", story.watch]
     ], seen), renderText);
-    const body = articleContent(story, seen, citations.links, renderText);
+    const {body, outline} = articleContent(story, seen, citations.links, renderText);
     const topic = topicId(story);
     const series = seriesFor(topic);
     const timeline = ["A", "S"].includes(story.level) ? articleTimeline(entry, back) : "";
@@ -652,7 +670,7 @@ function startNews(archive, loadHistory) {
     const sameContext = history.state?.reader === true;
     app.innerHTML = `<article class="article"><a class="back" href="${href(back)}"${sameContext ? " data-back-feed" : ""}>返回${back.get("view") === "saved" ? "稍后读" : isDaily(back) ? "每日重大事件" : isSearch(back) ? "搜索结果" : query.get("topic") ? "专题" : back.has("edition") ? "本期简报" : isAllNews(back) ? "全部新闻" : "要闻"}</a>
       <div class="desk">${esc(story.channel || story.category)}</div><h1 tabindex="-1">${esc(story.title)}</h1><div class="byline">${safeUrl(story.url) ? `<a target="_blank" rel="noopener noreferrer" href="${esc(safeUrl(story.url))}">${esc(story.source || "来源报道")}</a>` : ""}${reported ? `<span>${esc(reported)}</span>` : ""}<button class="save-story" type="button" data-save="${esc(accessKey(entry))}" aria-pressed="${savedArticles().has(accessKey(entry))}">${savedArticles().has(accessKey(entry)) ? "已收藏" : "收藏"}</button></div>${dek}${quickNotes}
-      ${topicLink(story, `查看完整专题 · ${series.length} 条进展`)}${picture(story, true)}
+      ${outline}${topicLink(story, `查看完整专题 · ${series.length} 条进展`)}${picture(story, true)}
       <div class="body">${body}${supportingVisuals(story)}${articleGlossary(terms)}
       ${citations.list ? `<h2>原文与来源</h2><ol class="all-links">${citations.list}</ol>` : ""}${timeline}
       <p class="all-links">${topic ? `<a href="${topicUrl(topic)}">专题 · ${esc(topicLabel(story))}</a> · ` : ""}<a href="${editionUrl(entry.edition.id)}">查看本期简报</a></p></div>
@@ -674,6 +692,11 @@ function startNews(archive, loadHistory) {
   let archiveRequest;
   let renderVersion = 0;
   let renderedSearch;
+  const articleFragment = hash => /^#(?:source|article-section)-\d+$/u.test(hash || "") && document.getElementById(hash.slice(1));
+  function focusFragment(target) {
+    target.scrollIntoView();
+    target.focus({preventScroll: true});
+  }
   function render({restore = false, focus, scroll = false} = {}) {
     closeTerm();
     const query = params();
@@ -731,10 +754,9 @@ function startNews(archive, loadHistory) {
     const heading = app.querySelector("h1");
     if (heading) heading.tabIndex = -1;
     document.title = (heading?.textContent || "新闻流") + " · 全球新闻动态";
-    const source = restore && query.has("story") && /^#source-\d+$/u.test(location.hash || "") && document.getElementById(location.hash.slice(1));
-    if (source) {
-      source.scrollIntoView();
-      source.focus({preventScroll: true});
+    const fragment = restore && query.has("story") && articleFragment(location.hash);
+    if (fragment) {
+      focusFragment(fragment);
       return;
     }
     const position = restore && history.state?.readingPosition;
@@ -775,6 +797,13 @@ function startNews(archive, loadHistory) {
       return;
     }
     const url = anchor.getAttribute("href");
+    const fragment = fromDetail && articleFragment(url);
+    if (fragment) {
+      event.preventDefault();
+      history.replaceState(history.state, "", url);
+      focusFragment(fragment);
+      return;
+    }
     if (!url?.startsWith("?")) return;
     const fromRange = anchor.closest(".range-links");
     const toDetail = anchor.hasAttribute("data-open-story");
