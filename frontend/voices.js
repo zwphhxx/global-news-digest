@@ -171,13 +171,32 @@ function renderArchive(app, context, reports) {
   app.replaceChildren(view);
 }
 
-function cover(photo) {
-  if (!photo || !/^\/media\/[0-9a-f]{64}\.(webp|png|jpe?g)$/i.test(photo.url)) return null;
-  const figure = node("figure", "", "voices-cover");
+function imageUrl(photo) {
+  if (!photo?.alt || !photo.credit || !photo.license) return "";
+  if (/^\/media\/[0-9a-f]{64}\.(webp|png|jpe?g)$/i.test(photo.url)) return "." + photo.url;
+  try {
+    const url = new URL(photo.url);
+    if (photo.kind === "reference-photo" && url.protocol === "https:" && url.host === "thumb.wikimedia.org" &&
+        /^\/wikipedia\/commons\/thumb\//u.test(url.pathname) && !url.username && !url.password) return url.href;
+  } catch { /* An unpublished image may have no URL yet. */ }
+  return "";
+}
+
+function cover(photo, section = false) {
+  const url = imageUrl(photo);
+  if (!url) return null;
+  const figure = node("figure", "", section ? "voices-cover voices-section-photo" : "voices-cover");
   const image = node("img");
-  image.src = "." + photo.url;
+  image.src = url;
   image.alt = photo.alt;
+  image.loading = section ? "lazy" : "eager";
   image.decoding = "async";
+  if ([photo.width, photo.height].every(value => Number.isInteger(value) && value > 0)) {
+    image.width = photo.width;
+    image.height = photo.height;
+  }
+  image.addEventListener("error", () => { figure.hidden = true; }, {once: true});
+
   const type = photo.kind === "editorial-illustration" ? "AI 主题插画" : photo.kind === "event-photo" ? "现场照片" : "资料照";
   const caption = node("figcaption");
   caption.append(document.createTextNode(`${type} · ${photo.label || photo.alt} · `),
@@ -187,12 +206,55 @@ function cover(photo) {
   return figure;
 }
 
-function sectionContent(section, report, context, index) {
+function glossaryLinks(entries) {
+  const names = new Map();
+  const used = new Set();
+  for (const entry of entries ?? []) {
+    try {
+      const url = new URL(entry.url);
+      if (url.protocol !== "https:" || !/^(zh|en)\.wikipedia\.org$/u.test(url.host) ||
+          url.username || url.password || !/^\/wiki\/[^/]/u.test(url.pathname)) continue;
+      for (const name of [entry.term, ...(entry.aliases ?? [])]) {
+        if (typeof name === "string" && name.trim() && !names.has(name)) names.set(name, {entry, url: url.href});
+      }
+    } catch { /* Omit entries without a valid Wikipedia article link. */ }
+  }
+  if (!names.size) return text => node("p", text);
+  const terms = [...names.keys()].sort((a, b) => b.length - a.length)
+    .map(term => term.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&"));
+  const pattern = new RegExp(terms.join("|"), "gu");
+  const word = /^[a-zA-Z0-9_]$/u;
+  return text => {
+    const paragraph = node("p");
+    let offset = 0;
+    for (const match of text.matchAll(pattern)) {
+      const [name] = match;
+      const end = match.index + name.length;
+      if (word.test(name[0]) && word.test(text.charAt(match.index - 1))) continue;
+      if (word.test(name.at(-1)) && word.test(text.charAt(end))) continue;
+      const {entry, url} = names.get(name);
+      if (used.has(entry.term)) continue;
+      used.add(entry.term);
+      const termLink = sourceLink({label: name, url});
+      termLink.className = "voices-term";
+      termLink.title = "在维基百科查看";
+      paragraph.append(document.createTextNode(text.slice(offset, match.index)), termLink);
+      offset = end;
+    }
+    paragraph.append(document.createTextNode(text.slice(offset)));
+    return paragraph;
+  };
+}
+
+function sectionContent(section, report, context, index, paragraph) {
   const block = node("section", "", "voices-section");
   const title = node("h2", section.title);
   title.id = `article-section-${index + 1}`;
   title.tabIndex = -1;
-  block.append(title, ...section.paragraphs.map(text => node("p", text)));
+  block.append(title);
+  const photo = cover(section.photo, true);
+  if (photo) block.append(photo);
+  block.append(...section.paragraphs.map(paragraph));
   const references = node("div", "", "voices-references");
   for (const related of section.relatedNews) {
     const query = queryFor(report, context);
@@ -224,12 +286,15 @@ export function renderVoices(app, query, data) {
   const period = node("p", `${time(report.windowStart)} 至 ${time(report.windowEnd)}（北京时间）`, "range-caption");
   const header = node("header", "", "voices-report-head");
   header.append(desk, node("h1", report.headline), period);
-  article.append(header, node("p", report.summary, "dek"));
+  article.append(header);
+  const duplicateSummary = report.sections.length === 1 && report.summary === report.sections[0].paragraphs[0];
+  if (!duplicateSummary) article.append(node("p", report.summary, "dek"));
   const photo = cover(report.photo);
   if (photo) article.append(photo);
 
   const body = node("div", "", "body");
-  report.sections.forEach((section, index) => body.append(sectionContent(section, report, query, index)));
+  const paragraph = glossaryLinks(report.glossary);
+  report.sections.forEach((section, index) => body.append(sectionContent(section, report, query, index, paragraph)));
   article.append(body);
 
   const {statements, trends, discussions, sourcesRead, sourcesTotal, unavailable} = report.coverage;
