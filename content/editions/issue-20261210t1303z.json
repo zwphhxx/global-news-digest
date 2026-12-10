@@ -1,0 +1,123 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261210t1303z",
+  "windowStart": "2026-12-10T12:25:00Z",
+  "windowEnd": "2026-12-10T13:03:00Z",
+  "publishedAt": "2026-12-10T13:03:11+00:00",
+  "label": "2026年12月10日21时｜全球新闻动态",
+  "counts": {
+    "S": 0,
+    "A": 1,
+    "B": 0,
+    "C": 0
+  },
+  "total": 1,
+  "story_ids": [
+    "india-rbi-responsible-ai-guidance-20261210"
+  ],
+  "crossWindowCount": 0,
+  "coverage": "各频道及地区定向检索，覆盖不完整。",
+  "stories": [
+    {
+      "id": "india-rbi-responsible-ai-guidance-20261210",
+      "level": "A",
+      "channel": "人工智能与软件",
+      "region": "南亚",
+      "title": "印度央行发布金融业AI指引，建议明确人工审批和客户告知规则",
+      "summary": "印度储备银行发布自愿性AI采用框架，覆盖董事会治理、自动化权限、客户保护及第三方责任。",
+      "source": "印度储备银行",
+      "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64170",
+      "reported": "2026-12-10",
+      "event": "2026-12-10",
+      "topic": {
+        "id": "india-rbi-financial-ai-governance",
+        "label": "印度金融业AI治理"
+      },
+      "update": "央行公布适用于金融服务AI价值链的实践指引，并说明何时可能另行制定规则。",
+      "status": "自愿性指引已发布。",
+      "background": "央行于2024年12月启动委员会工作，2025年8月收到委员会报告。",
+      "why": "客户保护与外包问责在金融机构采用自动化系统后仍需落实到具体操作。",
+      "impactScope": "覆盖参与印度金融产品或服务所用AI系统的机构，包括机构与技术供应商。",
+      "impact": "为董事会治理、客户告知及自动化权限设置提供实践参考。",
+      "watch": "后续关注央行是否就具体用例发布监管规则。",
+      "evidence": "印度储备银行公告确认框架范围，路透社核对自愿性质和操作条款。",
+      "details": [
+        "印度储备银行12月10日发布金融领域负责任采用人工智能指引。框架建议金融机构制定经董事会批准的AI战略和政策，覆盖治理、问责、数据安全、客户保护和风险管理。它也同时面向参与开发、提供、集成和使用相关系统的机构。",
+        "对于可以自行执行任务的AI系统，指引建议机构划定自主权限，限制其可访问的数据、系统和工具，并明确哪些操作必须获得人工批准。采用第三方系统的机构仍须对客户承担责任；直接面向客户的应用应告知用户何时在与AI交互。",
+        "央行于2024年12月成立专项委员会，委员会在2025年8月提交报告。此次发布以该报告及后续咨询为基础，现阶段提供自愿、非强制的实践参考。央行表示，将根据反馈及AI应用规模和成熟度更新指引，并在必要时制定具体规则。"
+      ],
+      "sections": [
+        {
+          "title": "董事会承担治理责任",
+          "paragraphs": [
+            "印度储备银行12月10日发布金融领域负责任采用人工智能指引。框架建议金融机构制定经董事会批准的AI战略和政策，覆盖治理、问责、数据安全、客户保护和风险管理。它也同时面向参与开发、提供、集成和使用相关系统的机构。"
+          ],
+          "sourceUrls": [
+            "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64170",
+            "https://www.reuters.com/technology/indian-central-bank-issues-guidelines-financial-sector-ai-adoption-2026-12-10/"
+          ]
+        },
+        {
+          "title": "明确人工审批与外包责任",
+          "paragraphs": [
+            "对于可以自行执行任务的AI系统，指引建议机构划定自主权限，限制其可访问的数据、系统和工具，并明确哪些操作必须获得人工批准。采用第三方系统的机构仍须对客户承担责任；直接面向客户的应用应告知用户何时在与AI交互。"
+          ],
+          "sourceUrls": [
+            "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64170",
+            "https://www.reuters.com/technology/indian-central-bank-issues-guidelines-financial-sector-ai-adoption-2026-12-10/"
+          ]
+        },
+        {
+          "title": "指引先行，监管规则仍可调整",
+          "paragraphs": [
+            "央行于2024年12月成立专项委员会，委员会在2025年8月提交报告。此次发布以该报告及后续咨询为基础，现阶段提供自愿、非强制的实践参考。央行表示，将根据反馈及AI应用规模和成熟度更新指引，并在必要时制定具体规则。"
+          ],
+          "sourceUrls": [
+            "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64170",
+            "https://www.reuters.com/technology/indian-central-bank-issues-guidelines-financial-sector-ai-adoption-2026-12-10/"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "路透社",
+          "url": "https://www.reuters.com/technology/indian-central-bank-issues-guidelines-financial-sector-ai-adoption-2026-12-10/"
+        }
+      ],
+      "glossary": [
+        {
+          "term": "印度储备银行",
+          "definition": "印度的中央银行，负责发行印度卢比，并承担银行监管等职责。",
+          "url": "https://zh.wikipedia.org/wiki/印度储备银行",
+          "aliases": [
+            "印度央行",
+            "RBI"
+          ]
+        }
+      ],
+      "photo": {
+        "kind": "reference-photo",
+        "url": "/media/81cdb0831f6754ddf23d671a8eb8718e416239aaa42f9d9f040ccd9dddaac857.webp",
+        "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Reserve_Bank_of_India%2C_Mumbai_HQ_in_September_2024.jpg/960px-Reserve_Bank_of_India%2C_Mumbai_HQ_in_September_2024.jpg",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Reserve_Bank_of_India,_Mumbai_HQ_in_September_2024.jpg",
+        "credit": "DesiBoy101",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "label": "资料图 · 印度储备银行孟买总部，2024年9月22日",
+        "alt": "印度储备银行孟买总部建筑"
+      }
+    }
+  ],
+  "market": [],
+  "schedule": [
+    {
+      "date": "2026-12-11",
+      "title": "国际能源署发布12月石油市场报告",
+      "url": "https://www.iea.org/events/oil-market-report-december-2026"
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 1
+  }
+}
