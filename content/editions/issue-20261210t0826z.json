@@ -1,0 +1,191 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261210t0826z",
+  "windowStart": "2026-12-10T08:00:12Z",
+  "windowEnd": "2026-12-10T08:26:10Z",
+  "publishedAt": "2026-12-10T08:26:10Z",
+  "label": "12月10日16时补报",
+  "counts": {
+    "S": 0,
+    "A": 2,
+    "B": 0,
+    "C": 0
+  },
+  "total": 2,
+  "story_ids": [
+    "amadeus-japan-hong-kong-check-in-outage-recovery-20261210",
+    "taiwan-customs-november-trade-record-imports-20261209"
+  ],
+  "crossWindowCount": 2,
+  "coverage": "跨窗口补报，原事件及来源时间见各篇。",
+  "stories": [
+    {
+      "id": "amadeus-japan-hong-kong-check-in-outage-recovery-20261210",
+      "level": "A",
+      "channel": "商业与企业",
+      "region": "日韩、中国香港",
+      "title": "日航称值机系统已恢复，逾百班取消后部分影响延续至次日",
+      "summary": "12月9日，Amadeus系统故障波及日本及香港部分航司。日航通报系统当天恢复，次日仍可能有航班受影响。约116个国内航班取消、约1.4万人受影响，是日航的统计口径。",
+      "source": "日本航空",
+      "url": "https://www.jal.co.jp/ja-jp/news/general/2026/other/261209.html",
+      "reported": "2026-12-10",
+      "event": "2026-12-09T12:30:00+09:00 以后",
+      "topic": {
+        "id": "amadeus-passenger-service-outage",
+        "label": "Amadeus旅客系统故障"
+      },
+      "update": "跨窗口补报。12月9日发生系统故障，日航12月10日公告更新了恢复情况和次日运行预期。",
+      "sections": [
+        {
+          "title": "日航哪些业务受影响",
+          "paragraphs": [
+            "日本航空公告将故障起点定在东京时间12月9日中午12时30分过后。出问题的是日航用于值机等旅客服务的Amadeus系统。日航集团多班国内航班随后取消或延误，公告同时确认，系统已在9日内恢复。",
+            "《联合早报》引述日航9日公布的数据，约116个国内航班取消，约1.4万名旅客受影响。这个数字仅计日航国内航班。日航在次日公告中表示，10日运营仍可能受到部分影响，旅客需按具体航班查询。"
+          ]
+        },
+        {
+          "title": "香港机场改以人手办理",
+          "paragraphs": [
+            "香港电台报道，香港国际机场与东京羽田等机场均有航空公司一度改为人工办理手续。香港机场管理局表示，国泰等航司受到波及，人工处理需要较长时间。香港机场于9日下午开始恢复运作，当时仍有航班可能延误。"
+          ]
+        },
+        {
+          "title": "供应商说明故障原因",
+          "paragraphs": [
+            "Amadeus表示，其监控系统在9日发现一项基础设施配置变更引发问题，影响了部分客户。供应商随后确认系统全面恢复，并排除了网络安全事件。日航也独立确认已排除网络攻击。两份声明都没有给出各地航班积压全部消化的时刻。"
+          ]
+        }
+      ],
+      "background": "日航将旅客办理登机等环节接入同一家技术供应商的系统。不同机场的恢复情况需分别核对。",
+      "why": "同一供应商的服务故障同时影响不同地区的值机业务，并造成过百班国内航班取消。",
+      "impact": "手工值机拖长旅客处理时间，系统恢复后仍有已取消航班和延误需要处理。",
+      "watch": "日航后续公布的实际取消班次及受影响旅客终值。",
+      "evidence": "故障起点和恢复状态取自日航及Amadeus，取消数取自媒体转述日航；香港影响另以机场管理局回应及香港电台报道核对。",
+      "sources": [
+        {
+          "name": "Amadeus故障声明",
+          "url": "https://amadeus.com/en/industry-messaging/amadeus-statement-dec"
+        },
+        {
+          "name": "香港电台",
+          "url": "https://news.rthk.hk/rthk/ch/component/k2/1880917-20261209.htm"
+        },
+        {
+          "name": "联合早报",
+          "url": "https://www.zaobao.com.sg/news/world/story20261210-10132385"
+        }
+      ],
+      "glossary": [
+        {
+          "term": "值机",
+          "definition": "航司在起飞前核对旅客和航班信息、办理登机牌等手续。",
+          "url": "https://www.jal.co.jp/en-jp/"
+        }
+      ],
+      "category": "商业与企业",
+      "crossWindow": true,
+      "details": [
+        "日本航空公告将故障起点定在东京时间12月9日中午12时30分过后。出问题的是日航用于值机等旅客服务的Amadeus系统。日航集团多班国内航班随后取消或延误，公告同时确认，系统已在9日内恢复。",
+        "《联合早报》引述日航9日公布的数据，约116个国内航班取消，约1.4万名旅客受影响。这个数字仅计日航国内航班。日航在次日公告中表示，10日运营仍可能受到部分影响，旅客需按具体航班查询。",
+        "香港电台报道，香港国际机场与东京羽田等机场均有航空公司一度改为人工办理手续。香港机场管理局表示，国泰等航司受到波及，人工处理需要较长时间。香港机场于9日下午开始恢复运作，当时仍有航班可能延误。",
+        "Amadeus表示，其监控系统在9日发现一项基础设施配置变更引发问题，影响了部分客户。供应商随后确认系统全面恢复，并排除了网络安全事件。日航也独立确认已排除网络攻击。两份声明都没有给出各地航班积压全部消化的时刻。"
+      ],
+      "photo": {
+        "url": "/media/39a2e291e2547e0ff687d52f09a8498a2c546a726dce2896e736d003e6e75c9b.jpg",
+        "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d1/HND_T1_departures.JPG",
+        "width": 1100,
+        "height": 825,
+        "kind": "reference-photo",
+        "label": "东京羽田机场一号航站楼值机大厅资料照，2006年已归档。",
+        "alt": "东京羽田机场一号航站楼值机大厅资料照，2006年已归档。",
+        "credit": "Joe Jones（缩小尺寸）",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:HND_T1_departures.JPG"
+      }
+    },
+    {
+      "id": "taiwan-customs-november-trade-record-imports-20261209",
+      "level": "A",
+      "channel": "宏观经济",
+      "region": "中国台湾",
+      "title": "台湾11月进口创单月新高，出口同比增44.8%但较10月回落",
+      "summary": "12月9日公布的海关初步统计显示，台湾11月出口927.3亿美元，进口768.4亿美元。出口为历年单月第二高，进口首次达到该水平。",
+      "source": "台湾财政部门统计处",
+      "url": "https://www.mof.gov.tw/singlehtml/384fb3077bb349ea973e7fc6f13b6974?cntId=718d8f98a9444e04a7bdf995b5f44169",
+      "reported": "2026-12-09",
+      "event": "2026年11月（统计期）",
+      "topic": {
+        "id": "taiwan-merchandise-trade",
+        "label": "台湾货物贸易"
+      },
+      "update": "跨窗口补报。新增11月地区进出口总值、贸易顺差及电子零组件分类数据。",
+      "sections": [
+        {
+          "title": "进口攀升，贸易顺差收窄",
+          "paragraphs": [
+            "以美元计，11月进口同比增长59.9%、环比增长11.5%，达到768.4亿美元，为历史单月最高值。同月出口同比增长44.8%，但较10月下降4.2%。按公布金额相减，当月货物贸易顺差约158.9亿美元。出口环比回落而进口环比上升，顺差也随之收窄。"
+          ]
+        },
+        {
+          "title": "电子零组件出口刷新纪录",
+          "paragraphs": [
+            "路透社梳理同一批数据指出，电子零组件出口同比增长54.8%，达到334.9亿美元，创该类别单月纪录。对美国出口为330.1亿美元，同比增长35.2%。前者按货品、后者按目的地统计，同一批货物可以同时进入两项统计。",
+            "整体出口已经连续37个月同比增长。11月增幅仍低于路透社调查预期。主管部门提到人工智能、高性能计算与云服务需求持续，对美国扩大芯片出口限制的影响仍持审慎判断，未给出可单独归因于该因素的金额。"
+          ]
+        },
+        {
+          "title": "累计金额与下一次公布时间",
+          "paragraphs": [
+            "截至11月底，年内累计出口8,510.2亿美元，同比增长47.4%；累计进口6,465.5亿美元，同比增长46.3%。这组数据按海关货物进出口金额统计。主管部门列明，下次数据计划于2027年1月8日下午4时公布。"
+          ]
+        }
+      ],
+      "background": "出口同比增幅与环比增幅分别以上年同月、上月为比较基期。",
+      "why": "进口额和电子零组件出口额同步创纪录，为观察区域货物贸易和电子供应链提供了月度数据。",
+      "impact": "出口与进口均较上年同月增加，月内进出口方向却有分化；单月统计尚难区分价格、数量及汇率各自的影响。",
+      "watch": "12月海关数据及电子零组件出口额是否延续增长。",
+      "evidence": "金额及环比以官方美元初步统计为准。分类贸易数据与连续增长月份与路透报道交叉核对。",
+      "sources": [
+        {
+          "name": "路透社",
+          "url": "https://www.reuters.com/markets/europe/taiwan-november-exports-surge-again-miss-market-forecast-2026-12-09/"
+        }
+      ],
+      "glossary": [
+        {
+          "term": "货物贸易顺差",
+          "definition": "同一期间货物出口额减去进口额的正差额。",
+          "url": "https://www.mof.gov.tw/"
+        }
+      ],
+      "category": "宏观经济",
+      "crossWindow": true,
+      "details": [
+        "以美元计，11月进口同比增长59.9%、环比增长11.5%，达到768.4亿美元，为历史单月最高值。同月出口同比增长44.8%，但较10月下降4.2%。按公布金额相减，当月货物贸易顺差约158.9亿美元。出口环比回落而进口环比上升，顺差也随之收窄。",
+        "路透社梳理同一批数据指出，电子零组件出口同比增长54.8%，达到334.9亿美元，创该类别单月纪录。对美国出口为330.1亿美元，同比增长35.2%。前者按货品、后者按目的地统计，同一批货物可以同时进入两项统计。",
+        "整体出口已经连续37个月同比增长。11月增幅仍低于路透社调查预期。主管部门提到人工智能、高性能计算与云服务需求持续，对美国扩大芯片出口限制的影响仍持审慎判断，未给出可单独归因于该因素的金额。",
+        "截至11月底，年内累计出口8,510.2亿美元，同比增长47.4%；累计进口6,465.5亿美元，同比增长46.3%。这组数据按海关货物进出口金额统计。主管部门列明，下次数据计划于2027年1月8日下午4时公布。"
+      ],
+      "photo": {
+        "url": "/media/ae9e2c6b008b85dc1e268b5bcdec6a7ff14bc29b469c25c2cd2f375cbac7fb48.jpg",
+        "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Kaohsiung_international_container_terminal.jpg",
+        "width": 1100,
+        "height": 733,
+        "kind": "reference-photo",
+        "label": "2018年2月9日，高雄港洲际货柜中心资料照。",
+        "alt": "2018年2月9日，高雄港洲际货柜中心资料照。",
+        "credit": "Eric Deng（缩小尺寸）",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Kaohsiung_international_container_terminal.jpg"
+      }
+    }
+  ],
+  "market": [],
+  "schedule": [],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 2
+  }
+}
