@@ -1,19 +1,19 @@
 {
   "schema": "GLOBAL_VOICES_V1",
-  "checkedAt": "2026-12-10T15:23:29+00:00",
+  "checkedAt": "2026-12-10T16:05:12+00:00",
   "sources": {
     "fed": {
       "name": "美联储",
       "section": "voices",
       "status": "ok",
-      "updatedAt": "2026-12-10T15:23:29+00:00",
+      "updatedAt": "2026-12-10T16:05:12+00:00",
       "items": []
     },
     "fed-policy": {
       "name": "美联储货币政策",
       "section": "voices",
       "status": "ok",
-      "updatedAt": "2026-12-10T15:23:29+00:00",
+      "updatedAt": "2026-12-10T16:05:12+00:00",
       "items": [
         {
           "id": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
@@ -43,7 +43,7 @@
       "name": "欧洲央行",
       "section": "voices",
       "status": "ok",
-      "updatedAt": "2026-12-10T15:23:29+00:00",
+      "updatedAt": "2026-12-10T16:05:12+00:00",
       "items": [
         {
           "id": "https://www.ecb.europa.eu//press/inter/date/2026/html/ecb.in261209~58445ec832.en.html",
@@ -73,28 +73,28 @@
       "name": "日本央行",
       "section": "voices",
       "status": "ok",
-      "updatedAt": "2026-12-10T15:23:29+00:00",
+      "updatedAt": "2026-12-10T16:05:12+00:00",
       "items": []
     },
-    "bls": {
-      "name": "美国劳工统计局",
+    "statcan": {
+      "name": "加拿大统计局",
       "section": "voices",
-      "status": "unavailable",
-      "updatedAt": null,
+      "status": "ok",
+      "updatedAt": "2026-12-10T16:05:12+00:00",
       "items": []
     },
     "un-geneva": {
       "name": "联合国日内瓦办事处",
       "section": "voices",
       "status": "ok",
-      "updatedAt": "2026-12-10T15:23:29+00:00",
+      "updatedAt": "2026-12-10T16:05:12+00:00",
       "items": []
     },
     "eu": {
       "name": "欧盟委员会",
       "section": "voices",
       "status": "ok",
-      "updatedAt": "2026-12-10T15:23:29+00:00",
+      "updatedAt": "2026-12-10T16:05:12+00:00",
       "items": [
         {
           "id": "https://ec.europa.eu/commission/presscorner/detail/en/mex_26_2800",
@@ -208,39 +208,162 @@
         }
       ]
     },
-    "nz": {
-      "name": "新西兰政府",
+    "rbnz": {
+      "name": "新西兰储备银行",
       "section": "voices",
-      "status": "unavailable",
-      "updatedAt": null,
-      "items": []
+      "status": "ok",
+      "updatedAt": "2026-12-10T16:05:12+00:00",
+      "items": [
+        {
+          "id": "https://www.rbnz.govt.nz/news-and-events/news/2026/12/reserve-bank-confirms-acting-assistant-governor-appointments",
+          "url": "https://www.rbnz.govt.nz/news-and-events/news/2026/12/reserve-bank-confirms-acting-assistant-governor-appointments",
+          "source": "新西兰储备银行",
+          "time": "2026-12-09T11:00:00+00:00",
+          "kind": "官方原文",
+          "desk": "economy",
+          "translationKey": "efafc3d95e919bf0dd926f4fcbd26c622deaa19affdaa201a57233070ac6cc4d",
+          "titleZh": "储备银行确认代理行长助理的任命",
+          "summaryZh": ""
+        }
+      ]
     },
     "unevoc": {
       "name": "联合国教科文组织职业教育中心",
       "section": "voices",
       "status": "ok",
-      "updatedAt": "2026-12-10T15:23:29+00:00",
+      "updatedAt": "2026-12-10T16:05:12+00:00",
       "items": []
     },
     "noaa": {
       "name": "美国国家海洋和大气管理局",
       "section": "voices",
       "status": "ok",
-      "updatedAt": "2026-12-10T15:23:29+00:00",
+      "updatedAt": "2026-12-10T16:05:12+00:00",
       "items": []
     },
-    "jpl": {
-      "name": "NASA 喷气推进实验室",
+    "nasa": {
+      "name": "NASA",
       "section": "voices",
-      "status": "unavailable",
-      "updatedAt": null,
-      "items": []
+      "status": "ok",
+      "updatedAt": "2026-12-10T16:05:12+00:00",
+      "items": [
+        {
+          "id": "https://www.nasa.gov/centers-and-facilities/langley/nasas-hicam-project-advances-aircraft-manufacturing-technologies/",
+          "url": "https://www.nasa.gov/centers-and-facilities/langley/nasas-hicam-project-advances-aircraft-manufacturing-technologies/",
+          "source": "NASA",
+          "time": "2026-12-10T14:40:16+00:00",
+          "kind": "官方原文",
+          "desk": "science",
+          "translationKey": "53eb50b0af6a1e4752f431d2f38e2d7e87650eac2da4ab627b958d54b627c219",
+          "titleZh": "美国国家航空航天局的HICAM项目推进飞机制造技术",
+          "summaryZh": ""
+        },
+        {
+          "id": "https://science.nasa.gov/image-article/apod-2026-december-10-toward-the-galactic-center-with-roman/",
+          "url": "https://science.nasa.gov/image-article/apod-2026-december-10-toward-the-galactic-center-with-roman/",
+          "source": "NASA",
+          "time": "2026-12-10T05:05:00+00:00",
+          "kind": "官方原文",
+          "desk": "science",
+          "translationKey": "4e0ea2244a73dbb31641e38106ba3b885949d81858742317d03c7ff3d5a2a6c4",
+          "titleZh": "APOD： 2026年12月10日 – 朝银河中心罗曼",
+          "summaryZh": ""
+        },
+        {
+          "id": "https://science.nasa.gov/earth/earth-observatory/a-wet-turnaround-for-the-four-corners/",
+          "url": "https://science.nasa.gov/earth/earth-observatory/a-wet-turnaround-for-the-four-corners/",
+          "source": "NASA",
+          "time": "2026-12-10T05:01:00+00:00",
+          "kind": "官方原文",
+          "desk": "science",
+          "translationKey": "167748dba290c97f08db79f338dbd53d56d200b1a2085b9bdd975b5c76466a4f",
+          "titleZh": "四角的湿转身",
+          "summaryZh": "卫星地下水图显示，西南大部分地区降雨迅速扭转了干旱。"
+        },
+        {
+          "id": "https://science.nasa.gov/learning-resources/science-activation/nasa-science-activation-program-supports-young-scientists-from-kindergarten-through-life/",
+          "url": "https://science.nasa.gov/learning-resources/science-activation/nasa-science-activation-program-supports-young-scientists-from-kindergarten-through-life/",
+          "source": "NASA",
+          "time": "2026-12-09T23:16:19+00:00",
+          "kind": "官方原文",
+          "desk": "science",
+          "translationKey": "8cfbc0e5c1493d94e1d7285dfabcc934880da393e49e8dcb15cd8bfab5a1c13a",
+          "titleZh": "美国航天局科学启动方案支持幼稚园的年轻科学家一生",
+          "summaryZh": ""
+        },
+        {
+          "id": "https://www.nasa.gov/news-release/nasa-awards-moon-base-transportation-engineering-support-contract/",
+          "url": "https://www.nasa.gov/news-release/nasa-awards-moon-base-transportation-engineering-support-contract/",
+          "source": "NASA",
+          "time": "2026-12-09T21:58:09+00:00",
+          "kind": "官方原文",
+          "desk": "science",
+          "translationKey": "3cf74c87c6d267c3d8b0cede9f7b29e659a61cb3f191d09a57e310915e5bff88",
+          "titleZh": "NASA 授予月球基地运输工程支助合同",
+          "summaryZh": "NASA已经选择了A.i. 解决方案公司。"
+        },
+        {
+          "id": "https://science.nasa.gov/earth/nasa-upgrades-weather-models-for-weeks-months-ahead/",
+          "url": "https://science.nasa.gov/earth/nasa-upgrades-weather-models-for-weeks-months-ahead/",
+          "source": "NASA",
+          "time": "2026-12-09T20:41:16+00:00",
+          "kind": "官方原文",
+          "desk": "science",
+          "translationKey": "1fbfbe9a765358afb8b5530a91ae79e0a098056a2c5b8480657f8c2bfb193eee",
+          "titleZh": "NASA 升级天气模型，用于周、月前",
+          "summaryZh": ""
+        },
+        {
+          "id": "https://www.nasa.gov/news-release/nasa-invites-media-to-artemis-iii-short-stack-tanking-test/",
+          "url": "https://www.nasa.gov/news-release/nasa-invites-media-to-artemis-iii-short-stack-tanking-test/",
+          "source": "NASA",
+          "time": "2026-12-09T19:47:42+00:00",
+          "kind": "官方原文",
+          "desk": "science",
+          "translationKey": "f69efddca5e78de4f83f498969931b1ad54c4dad8fc8cee8968320e47da106ab",
+          "titleZh": "美国国家航空航天局邀请媒体参加阿耳忒弥斯三世短堆油罐试验",
+          "summaryZh": ""
+        },
+        {
+          "id": "https://science.nasa.gov/missions/chandra/nasas-chandra-confirms-record-breaking-black-hole-pair/",
+          "url": "https://science.nasa.gov/missions/chandra/nasas-chandra-confirms-record-breaking-black-hole-pair/",
+          "source": "NASA",
+          "time": "2026-12-09T19:46:11+00:00",
+          "kind": "官方原文",
+          "desk": "science",
+          "translationKey": "d97ed76060339dc52071cb5fc55e781f2f8cd0f401fc7ad2782da8f20f5c80d2",
+          "titleZh": "美国国家航空航天局的钱德拉确认录制的黑洞对等",
+          "summaryZh": ""
+        },
+        {
+          "id": "https://www.nasa.gov/centers-and-facilities/johnson/texas-am-university-opens-space-institute-near-nasa-johnson/",
+          "url": "https://www.nasa.gov/centers-and-facilities/johnson/texas-am-university-opens-space-institute-near-nasa-johnson/",
+          "source": "NASA",
+          "time": "2026-12-09T19:26:45+00:00",
+          "kind": "官方原文",
+          "desk": "science",
+          "translationKey": "0cc95205e50f257e191f1d83b2ba1fbdba5be277f576c20e31135e2918744945",
+          "titleZh": "德克萨斯A&M大学美国航天局约翰逊附近的开放空间研究所",
+          "summaryZh": "休斯敦空间探索的未来正在形成. 德克萨斯A&M大学空间研究所于11月开幕。"
+        },
+        {
+          "id": "https://www.nasa.gov/image-article/a-colorful-view-from-the-international-space-station/",
+          "url": "https://www.nasa.gov/image-article/a-colorful-view-from-the-international-space-station/",
+          "source": "NASA",
+          "time": "2026-12-09T18:50:48+00:00",
+          "kind": "官方原文",
+          "desk": "science",
+          "translationKey": "fa263758d72905c9c55ac36ce8e752f873bd30fb49042061018d382e1090d52a",
+          "titleZh": "国际空间站的彩色景观",
+          "summaryZh": "整个东南亚的渔船和城市的彩色灯光照亮了今年11月。"
+        }
+      ]
     },
     "mfa": {
       "name": "中国外交部",
       "section": "voices",
       "status": "ok",
-      "updatedAt": "2026-12-10T15:23:29+00:00",
+      "updatedAt": "2026-12-10T16:05:12+00:00",
       "items": [
         {
           "id": "https://www.fmprc.gov.cn/wjdt_674879/fyrbt_674889/202612/t20261210_12076983.shtml",
@@ -253,18 +376,6 @@
           "translationKey": "110713711820acc1df4cb526f6006bd211a18e1988c3e254d0d4881509318895",
           "titleZh": "2026年12月10日外交部发言人毛宁主持例行记者会",
           "summaryZh": "应马方邀请，全国人大常委会副委员长肖捷将代表中方出席12月12日在马来西亚举行的东海岸铁路运营启动仪式。"
-        },
-        {
-          "id": "https://www.fmprc.gov.cn/wjdt_674879/fyrbt_674889/202612/t20261209_12076019.shtml",
-          "url": "https://www.fmprc.gov.cn/wjdt_674879/fyrbt_674889/202612/t20261209_12076019.shtml",
-          "source": "中国外交部",
-          "time": "2026-12-08T16:00:00+00:00",
-          "day": "2026-12-09",
-          "kind": "官方原文",
-          "desk": "world",
-          "translationKey": "fcab88a19485aaaec6de1c1a9be9bad42a14e18a16bcd366095e67d532873d8c",
-          "titleZh": "2026年12月9日外交部发言人毛宁主持例行记者会",
-          "summaryZh": "毛宁：这是一个具有历史意义的里程碑，世界近五分之一人口迈上这一台阶，体现了中国式现代化的成果，也是对人类发展事业的重要贡献。"
         }
       ]
     },
@@ -272,56 +383,140 @@
       "name": "世界卫生组织",
       "section": "voices",
       "status": "ok",
-      "updatedAt": "2026-12-10T15:23:29+00:00",
+      "updatedAt": "2026-12-10T16:05:12+00:00",
       "items": []
     },
     "bsky-bruceandy.bsky.social": {
       "name": "Bluesky · Andy Bruce",
       "section": "voices",
       "status": "ok",
-      "updatedAt": "2026-12-10T15:23:29+00:00",
+      "updatedAt": "2026-12-10T16:05:12+00:00",
       "items": []
     },
     "bsky-michaelstone.bsky.social": {
       "name": "Bluesky · Mike Stone",
       "section": "voices",
       "status": "ok",
-      "updatedAt": "2026-12-10T15:23:29+00:00",
+      "updatedAt": "2026-12-10T16:05:12+00:00",
       "items": []
     },
     "bsky-pkrugman.bsky.social": {
       "name": "Bluesky · Paul Krugman",
       "section": "voices",
       "status": "ok",
-      "updatedAt": "2026-12-10T15:23:29+00:00",
+      "updatedAt": "2026-12-10T16:05:12+00:00",
       "items": []
     },
     "trends-US": {
       "name": "Google Trends · 美国",
       "section": "topics",
       "status": "ok",
-      "updatedAt": "2026-12-10T15:23:29+00:00",
+      "updatedAt": "2026-12-10T16:05:12+00:00",
       "items": [
         {
-          "id": "trend:US:act",
-          "url": "https://trends.google.com/trending?geo=US&q=act",
+          "id": "trend:US:cybersecurity tips against ai threats",
+          "url": "https://trends.google.com/trending?geo=US&q=cybersecurity+tips+against+ai+threats",
           "source": "Google Trends",
-          "time": "2026-12-10T15:10:00+00:00",
+          "time": "2026-12-10T15:50:00+00:00",
+          "kind": "地区搜索趋势",
+          "region": "美国",
+          "traffic": "200+",
+          "related": [
+            {
+              "url": "https://www.cnbc.com/2026/12/10/how-the-wealthy-are-protecting-fortunes-from-ai-hackers.html"
+            },
+            {
+              "url": "https://www.briefs.co/news/u-s-internet-crime-complaints-top-more-than-1-million-losses/"
+            }
+          ],
+          "topicKey": "eb9fcbf0f2ff282faa52dfea5b7e5d513f2c2864381473605511f6fdbbe50fb1",
+          "translationKey": "592caffc5b01c969311c792652b25702df80c411ca1b8e2f93023543f5926108",
+          "titleZh": "应对AI威胁的网络安全提示",
+          "summaryZh": "延伸报道：金条和保安补丁：富人如何保护财富免受AI黑客的伤害。"
+        },
+        {
+          "id": "trend:US:why is the stock market down today",
+          "url": "https://trends.google.com/trending?geo=US&q=why+is+the+stock+market+down+today",
+          "source": "Google Trends",
+          "time": "2026-12-10T15:40:00+00:00",
+          "kind": "地区搜索趋势",
+          "region": "美国",
+          "traffic": "5000+",
+          "related": [
+            {
+              "url": "https://www.cnbc.com/2026/12/09/stock-market-today-live-updates.html"
+            },
+            {
+              "url": "https://finance.yahoo.com/markets/live/stock-market-today-thursday-december-10-dow-sp-500-nasdaq-cpi-report-jensen-huang-135446470.html"
+            }
+          ],
+          "topicKey": "051c75e4a5f8551d24c33517ac20cef5343f21b4aae4922ec1e466b748628b1f",
+          "translationKey": "888e7381f1825a15afff6b5bbf1b7ebd9823e38fae3b0a4f2c37a54dbee6b070",
+          "titleZh": "为什么今天股市下跌了?",
+          "summaryZh": "延伸报道：Dow在AI积分和利率担忧上因售出而降低1000分：Live更新"
+        },
+        {
+          "id": "trend:US:eamonn holmes",
+          "url": "https://trends.google.com/trending?geo=US&q=eamonn+holmes",
+          "source": "Google Trends",
+          "time": "2026-12-10T15:30:00+00:00",
+          "kind": "地区搜索趋势",
+          "region": "美国",
+          "traffic": "1000+",
+          "related": [
+            {
+              "url": "https://www.theguardian.com/tv-and-radio/2026/dec/10/eamonn-holmes-breakfast-tv-host-dies"
+            },
+            {
+              "url": "https://news.sky.com/story/eamonn-holmes-broadcaster-has-died-aged-67-13619004"
+            }
+          ],
+          "topicKey": "5919256b0bffe0370859c39f71433ac41806366b7c726de5254e7bb1773f7839",
+          "translationKey": "b20ed406e0809753285bcbc2a486451990d56baa45fc55f74034973ef18008ca",
+          "titleZh": "eamon 拼图",
+          "summaryZh": "延伸报道：Eamon Holmes， 早餐电视节目主持人，67岁去世"
+        },
+        {
+          "id": "trend:US:walter payton man of the year 2026",
+          "url": "https://trends.google.com/trending?geo=US&q=walter+payton+man+of+the+year+2026",
+          "source": "Google Trends",
+          "time": "2026-12-10T15:30:00+00:00",
           "kind": "地区搜索趋势",
           "region": "美国",
           "traffic": "500+",
           "related": [
             {
-              "url": "https://www.espn.com/college-sports/story/_/id/50735636/protect-college-sports-act-moves-house-floor-key-votes"
+              "url": "https://www.nfl.com/news/nfl-unveils-2026-club-winners-for-walter-payton-nfl-man-of-the-year-award-presented-by-nationwide"
             },
             {
-              "url": "https://www.washingtonpost.com/opinions/2026/12/09/sen-cory-booker-protect-college-sports-act-will-hurt-college-athletes/"
+              "url": "https://www.buffalobills.com/news/dion-dawkins-named-bills-walter-payton-nfl-man-of-the-year-nominee-for-5th-consecutive-year"
             }
           ],
-          "topicKey": "f83f07be16e270186d35b876916c461995ebc3af5b1798f898c33285a1847dbc",
-          "translationKey": "37098929560ee7221c3e674eb32881bbfd483faa6487bff3945f31f614bd2634",
-          "titleZh": "动作",
-          "summaryZh": "延伸报道：保护学院体育法 进入众议院 获得关键选票"
+          "topicKey": "b7bf606a3eb3c857baec7f58113549253943ab7e1609a08394646f77ce7ca58d",
+          "translationKey": "c42f28eefbbc9bb727524c160cfd335a35e4e4ffa460ddbfd5b9755749b5396d",
+          "titleZh": "2026年沃尔特·皮尔顿先生",
+          "summaryZh": "延伸报道：NFL揭幕 2026俱乐部获奖者沃尔特·佩顿 NFL男排年度颁奖典礼 全国颁奖典礼"
+        },
+        {
+          "id": "trend:US:cat stock",
+          "url": "https://trends.google.com/trending?geo=US&q=cat+stock",
+          "source": "Google Trends",
+          "time": "2026-12-10T15:10:00+00:00",
+          "kind": "地区搜索趋势",
+          "region": "美国",
+          "traffic": "200+",
+          "related": [
+            {
+              "url": "https://www.barrons.com/articles/caterpillar-stock-ai-data-center-fears-overblown-chart-354b6a5e"
+            },
+            {
+              "url": "https://www.streetinsider.com/Investing/CAT+stock+falls+amid+analyst+scrutiny+on+AI+data+center+growth/27460902.html"
+            }
+          ],
+          "topicKey": "1a8cdeb67458b286c5d1cf8fa2d4b8813483313232c23577371b9c1a534bd490",
+          "translationKey": "7dacfedffb87801d7861ad094547e32a46213bd6e061c1e0535fc11c7ee6f29c",
+          "titleZh": "猫类种群",
+          "summaryZh": "延伸报道：周图：卡特彼勒AI数据中心恐惧过度"
         },
         {
           "id": "trend:US:nike hypervenom",
@@ -330,7 +525,7 @@
           "time": "2026-12-10T15:00:00+00:00",
           "kind": "地区搜索趋势",
           "region": "美国",
-          "traffic": "200+",
+          "traffic": "1000+",
           "related": [
             {
               "url": "https://www.soccerbible.com/performance/football-boots/2026/12/nike-s-latest-hypervenom-rgn-release-is-whetting-the-appetite-for-more/"
@@ -351,82 +546,19 @@
           "time": "2026-12-10T14:50:00+00:00",
           "kind": "地区搜索趋势",
           "region": "美国",
-          "traffic": "5000+",
-          "related": [
-            {
-              "url": "https://www.cnn.com/2026/12/10/us/live-news/luigi-mangione-state-trial-hearing"
-            },
-            {
-              "url": "https://www.nbcnews.com/news/us-news/judge-rejects-luigi-mangiones-bid-dismiss-state-murder-weapons-case-rcna613713"
-            }
-          ],
-          "topicKey": "832e0d0c1bf17d7e38fdd86c7c2923808377574015b6b2f6a6e67ae3631ad3cb",
-          "translationKey": "5b30c034a853515416a7418611520bd455db859af17db16e46f91ebcc908fee3",
-          "titleZh": "现场最新消息：路易吉·曼吉奥内州谋杀案庭审",
-          "summaryZh": ""
-        },
-        {
-          "id": "trend:US:taylor swift sparks widespread pregnancy speculation following recent los angeles appearances in loose and structured outfits.",
-          "url": "https://trends.google.com/trending?geo=US&q=taylor+swift+sparks+widespread+pregnancy+speculation+following+recent+los+angeles+appearances+in+loose+and+structured+outfits.",
-          "source": "Google Trends",
-          "time": "2026-12-10T14:50:00+00:00",
-          "kind": "地区搜索趋势",
-          "region": "美国",
-          "traffic": "1000+",
-          "related": [
-            {
-              "url": "https://people.com/taylor-swift-appears-at-2026-society-of-composers-and-lyricists-holiday-dinner-in-prada-dress-12360399"
-            },
-            {
-              "url": "https://www.ms.now/opinion/taylor-swift-pregnant-rumors-harmful-triggering"
-            }
-          ],
-          "topicKey": "5ad413f8057e2672602db447eedc5ec509a17e84474c7ad3cfb5ad7e18e47be9",
-          "translationKey": "ffd76f123157466561735febf943b66fa06bfee049196a8b126041ed718ed1f2",
-          "titleZh": "在最近Los天使穿着松散和结构化的服装出现后，Taylor迅速引发了广泛的怀孕猜测。",
-          "summaryZh": "延伸报道：Taylor Swift Steps Out in $5000 Prada Bib Dress 2026 作曲家和语言学家协会假日晚餐"
-        },
-        {
-          "id": "trend:US:ches",
-          "url": "https://trends.google.com/trending?geo=US&q=ches",
-          "source": "Google Trends",
-          "time": "2026-12-10T14:50:00+00:00",
-          "kind": "地区搜索趋势",
-          "region": "美国",
-          "traffic": "200+",
-          "related": [
-            {
-              "url": "https://www.theguardian.com/sport/live/2026/dec/10/chess-world-championship-gukesh-sindarov-game-13-updates"
-            },
-            {
-              "url": "https://www.thehindu.com/sport/gukesh-vs-sinarov-world-chess-championship-game-13-live-updates/article71799994.ece"
-            }
-          ],
-          "topicKey": "5ef82613e0ddd7e4b822a5ad0f8a9545f7b19e7268a632fdd1e15853cae5f731",
-          "translationKey": "0f7bf8dcf91dd899a2f595f76d51f162d31b09740c724ddf5f4ac1e4437701df",
-          "titleZh": "世界国际象棋锦标赛 2026 Game 13： Gukesh Dommaraju v Javokhir Sindarov – 现场更新",
-          "summaryZh": ""
-        },
-        {
-          "id": "trend:US:dj lagway",
-          "url": "https://trends.google.com/trending?geo=US&q=dj+lagway",
-          "source": "Google Trends",
-          "time": "2026-12-10T14:40:00+00:00",
-          "kind": "地区搜索趋势",
-          "region": "美国",
           "traffic": "2000+",
           "related": [
             {
-              "url": "https://bleacherreport.com/articles/25543662-dj-lagway-transfer-baylor-top-landing-spots-qb-portal"
+              "url": "https://www.nytimes.com/2026/12/10/nyregion/luigi-mangione-state-trial.html"
             },
             {
-              "url": "https://www.on3.com/news/baylor-qb-dj-lagway-plans-to-enter-ncaa-transfer-portal/"
+              "url": "https://www.cnn.com/2026/12/10/us/live-news/luigi-mangione-state-trial-hearing"
             }
           ],
-          "topicKey": "25015e3893b8560a390b36cc10af78f22a677e341c4379f9e175cfcd3591d159",
-          "translationKey": "a6cd9b41e26d4a84b0334273a7ca15fca4c911804d1593d72a935a546a23f5b1",
-          "titleZh": "dj 后车道",
-          "summaryZh": "延伸报道：DJ Lagway 从Baylor 传送到门户网站QB的顶端着陆点"
+          "topicKey": "832e0d0c1bf17d7e38fdd86c7c2923808377574015b6b2f6a6e67ae3631ad3cb",
+          "translationKey": "2f7dc688567e1c84c31ccb2fb43d76f38a555307a39561b96105d3ff528dd89a",
+          "titleZh": "Luigi Mangione 面对国家谋杀审判 保健主管的死亡",
+          "summaryZh": ""
         },
         {
           "id": "trend:US:ticketmaster",
@@ -441,7 +573,7 @@
               "url": "https://brooklyn.news12.com/2026/12/10/brooklyn-nets-ticketmaster-team-up-to-give-10-children-holiday-shopping-spree/6N6jtpGdPDA3yWoq6H1Grv"
             },
             {
-              "url": "https://www.nacionale.com/en/articles/ticketmaster-uk-what-tickets-go-on-sale-today-bruno-mars-backstreet-boys-ella-langley"
+              "url": "https://www.the-independent.com/bulletin/culture/bruno-mars-presale-ticketmaster-tour-uk-2027-b3100303.html"
             }
           ],
           "topicKey": "84615b1a7bd76912d29c4432f1183bfa28a3402ce421d723646858f0fdb2c088",
@@ -450,13 +582,34 @@
           "summaryZh": "延伸报道：Brooklyn Nets 票务总监团队 给10个孩子假日购物网站"
         },
         {
+          "id": "trend:US:dj lagway",
+          "url": "https://trends.google.com/trending?geo=US&q=dj+lagway",
+          "source": "Google Trends",
+          "time": "2026-12-10T14:40:00+00:00",
+          "kind": "地区搜索趋势",
+          "region": "美国",
+          "traffic": "2000+",
+          "related": [
+            {
+              "url": "https://bleacherreport.com/articles/25543662-dj-lagway-transfer-baylor-top-landing-spots-qb-portal"
+            },
+            {
+              "url": "https://247sports.com/article/baylor-qb-dj-lagway-transfer-portal-294200444/"
+            }
+          ],
+          "topicKey": "25015e3893b8560a390b36cc10af78f22a677e341c4379f9e175cfcd3591d159",
+          "translationKey": "a6cd9b41e26d4a84b0334273a7ca15fca4c911804d1593d72a935a546a23f5b1",
+          "titleZh": "dj 后车道",
+          "summaryZh": "延伸报道：DJ Lagway 从Baylor 传送到门户网站QB的顶端着陆点"
+        },
+        {
           "id": "trend:US:jamey johnson cancels shows emergency",
           "url": "https://trends.google.com/trending?geo=US&q=jamey+johnson+cancels+shows+emergency",
           "source": "Google Trends",
           "time": "2026-12-10T14:40:00+00:00",
           "kind": "地区搜索趋势",
           "region": "美国",
-          "traffic": "200+",
+          "traffic": "500+",
           "related": [
             {
               "url": "https://www.pennlive.com/entertainment/2026/12/country-music-star-cancels-shows-due-to-emergency-fans-praying-god-is-in-control.html"
@@ -469,48 +622,6 @@
           "translationKey": "865ca8c89acbea7ce6a93f26f45596e45fefde24a742ef6617d41abeebd051c1",
           "titleZh": "乡村音乐明星因紧急情况取消节目;粉丝祈祷：\"上帝在掌控中\"。",
           "summaryZh": ""
-        },
-        {
-          "id": "trend:US:australia",
-          "url": "https://trends.google.com/trending?geo=US&q=australia",
-          "source": "Google Trends",
-          "time": "2026-12-10T14:40:00+00:00",
-          "kind": "地区搜索趋势",
-          "region": "美国",
-          "traffic": "200+",
-          "related": [
-            {
-              "url": "https://www.reuters.com/world/asia-pacific/australia-hits-tiktok-with-first-fine-over-social-media-ban-2026-12-09/"
-            },
-            {
-              "url": "https://www.telegraph.co.uk/business/2026/12/10/more-children-using-tiktok-before-australia-social-ban/"
-            }
-          ],
-          "topicKey": "c585f1decb986f7ff19b8d03deba346ab8a0494cc1e4d69ad9b8acb0dfbeab6f",
-          "translationKey": "6f331262387ce997325676ecd323d02b5a4c784a6633727f4acd66c1f607eeed",
-          "titleZh": "澳洲",
-          "summaryZh": "延伸报道：澳洲在社交媒体禁令后，"
-        },
-        {
-          "id": "trend:US:jake spavital",
-          "url": "https://trends.google.com/trending?geo=US&q=jake+spavital",
-          "source": "Google Trends",
-          "time": "2026-12-10T14:30:00+00:00",
-          "kind": "地区搜索趋势",
-          "region": "美国",
-          "traffic": "1000+",
-          "related": [
-            {
-              "url": "https://247sports.com/college/arkansas/article/jake-spavital-new-arkansas-offensive-coordinator-294199954/"
-            },
-            {
-              "url": "https://www.wholehogsports.com/news/2026/dec/07/arkansas-football-coach-ryan-silverfield-fires-coordinators-in-staff-shakeup/"
-            }
-          ],
-          "topicKey": "de327e0218d027cc00304c72fcd994d7ceb7ec0bfbcf89538f10b7659fb3a37e",
-          "translationKey": "4564b30ec60ea7a4dc5c63ed7a1b91d4f988828668e691cad13c0bc982dce248",
-          "titleZh": "杰克·斯皮维特尔",
-          "summaryZh": "延伸报道：Jake Spavital 预计将在阿肯色州被聘为进攻协调员，"
         }
       ]
     },
@@ -518,217 +629,217 @@
       "name": "Google Trends · 英国",
       "section": "topics",
       "status": "ok",
-      "updatedAt": "2026-12-10T15:23:29+00:00",
+      "updatedAt": "2026-12-10T16:05:12+00:00",
       "items": [
         {
-          "id": "trend:GB:robbery",
-          "url": "https://trends.google.com/trending?geo=GB&q=robbery",
+          "id": "trend:GB:bbc news",
+          "url": "https://trends.google.com/trending?geo=GB&q=bbc+news",
           "source": "Google Trends",
-          "time": "2026-12-10T15:00:00+00:00",
+          "time": "2026-12-10T15:50:00+00:00",
           "kind": "地区搜索趋势",
           "region": "英国",
-          "traffic": "200+",
+          "traffic": "20000+",
           "related": [
             {
-              "url": "https://www.bbc.co.uk/sport/cricket/articles/c94gnykyzj2xo"
+              "url": "https://www.thetimes.com/uk/healthcare/article/the-apprentice-jessica-cunningham-made-millions-unproven-wellness-treatments-csxxgmkxf"
             },
             {
-              "url": "https://www.skysports.com/cricket/news/13622240/englands-cricketers-told-to-remain-on-alert-at-all-times-after-shooting-incident-close-to-their-team-hotel-in-south-africa"
+              "url": "https://www.bbc.co.uk/news/articles/c39m1gwwdlgo"
             }
           ],
-          "topicKey": "a27bfbf467ec343fe73cadceef9f530980c7252afa4b4b0f9fbd14150ff5ff3a",
-          "translationKey": "50fa9e5d92785cc4939eb50a77f8ab3c152114e3495f5052adfa84e9321cd009",
-          "titleZh": "抢劫",
-          "summaryZh": "延伸报道：英国说在酒店附近持械抢劫后要保持警惕"
+          "topicKey": "fab6650c2f5d4a5f3f6774b561bb47679b60d79741085490c629bd32f65898ad",
+          "translationKey": "83d2aed5e17890cab62486cab6f8c86a0d4b900ce559b0edb59578cf84afa957",
+          "titleZh": "bbc 新闻",
+          "summaryZh": "延伸报道：学徒选手从未经证实的保健治疗中赚了数百万"
         },
         {
-          "id": "trend:GB:dundee united",
-          "url": "https://trends.google.com/trending?geo=GB&q=dundee+united",
+          "id": "trend:GB:bangladesh national cricket team vs south africa national cricket team match scorecard",
+          "url": "https://trends.google.com/trending?geo=GB&q=bangladesh+national+cricket+team+vs+south+africa+national+cricket+team+match+scorecard",
           "source": "Google Trends",
-          "time": "2026-12-10T15:00:00+00:00",
-          "kind": "地区搜索趋势",
-          "region": "英国",
-          "traffic": "200+",
-          "related": [
-            {
-              "url": "https://www.bbc.co.uk/sport/football/articles/c6gm3p4rp8n2o"
-            },
-            {
-              "url": "https://www.dailyrecord.co.uk/sport/football/football-news/rangers-lyall-cameron-loan-recall-37956744"
-            }
-          ],
-          "topicKey": "ec6aadcb8dceda03b353e9cf10a1f21bf239353d4d2836fbf96a30b9d740ae08",
-          "translationKey": "c61c6cc64c073838525750b25dcc92bfa57f9af309f31cfa4d6a6159f1e96e41",
-          "titleZh": "邓迪联合",
-          "summaryZh": "延伸报道：邓迪联队准备迎接游骑兵队可能召回的莱尔·卡梅伦 - 苏格兰流言蜚语"
-        },
-        {
-          "id": "trend:GB:j. k. rowling",
-          "url": "https://trends.google.com/trending?geo=GB&q=j.+k.+rowling",
-          "source": "Google Trends",
-          "time": "2026-12-10T15:00:00+00:00",
-          "kind": "地区搜索趋势",
-          "region": "英国",
-          "traffic": "200+",
-          "related": [
-            {
-              "url": "https://aftermath.site/harry-potter-ad-universal/"
-            },
-            {
-              "url": "https://www.them.us/entertainment/tv-and-movies/harry-potter-theme-park-ad"
-            }
-          ],
-          "topicKey": "01458d9568fd965452106cedf2edc3dc7fcabc9cde34bfd532c4b2181eedf0d7",
-          "translationKey": "7952308857325b45dc1b5b2e9b8fe2852b094246b092c6d584ad7466e7ddb345",
-          "titleZh": "j.k. 划船",
-          "summaryZh": "延伸报道：哈利波特广告的地狱到底是怎么回事"
-        },
-        {
-          "id": "trend:GB:the land of nod",
-          "url": "https://trends.google.com/trending?geo=GB&q=the+land+of+nod",
-          "source": "Google Trends",
-          "time": "2026-12-10T14:50:00+00:00",
-          "kind": "地区搜索趋势",
-          "region": "英国",
-          "traffic": "200+",
-          "related": [
-            {
-              "url": "https://variety.com/2026/film/festivals/josh-safdie-producing-slate-1236963762/"
-            },
-            {
-              "url": "https://www.darkhorizons.com/first-poster-photo-the-land-of-nod/"
-            }
-          ],
-          "topicKey": "5fcf526ac0abca482b1d562f15242cc977e1798647244bc4be35c96076f2f287",
-          "translationKey": "4cbf9d976f99037a6323888f443bd6b77d1b09d38d31f72988e2235d5181bb80",
-          "titleZh": "点头之地",
-          "summaryZh": "延伸报道：包括凯尔·爱德华·鲍尔的“点头之地”："
-        },
-        {
-          "id": "trend:GB:toby collyer",
-          "url": "https://trends.google.com/trending?geo=GB&q=toby+collyer",
-          "source": "Google Trends",
-          "time": "2026-12-10T14:50:00+00:00",
-          "kind": "地区搜索趋势",
-          "region": "英国",
-          "traffic": "100+",
-          "related": [
-            {
-              "url": "https://www.bbc.co.uk/sport/football/articles/c6eq4pp5rj19o"
-            },
-            {
-              "url": "https://hayters.com/west-brom-duo-set-for-spells-out-as-morrison-admits-he-is-devastated-for-midfielder/"
-            }
-          ],
-          "topicKey": "7364f13e8fba6fbc5eb51ce40a693ffe12b86d57faa3b0e3764f177bcd40e596",
-          "translationKey": "4704df8be49c377f59c9d4024f3fb8d8f52310e96400c67bd185f6917f683215",
-          "titleZh": "托比拼贴画",
-          "summaryZh": "延伸报道：托比·科利尔：西布罗姆中场最近受伤"
-        },
-        {
-          "id": "trend:GB:white christmas forecast england",
-          "url": "https://trends.google.com/trending?geo=GB&q=white+christmas+forecast+england",
-          "source": "Google Trends",
-          "time": "2026-12-10T14:40:00+00:00",
-          "kind": "地区搜索趋势",
-          "region": "英国",
-          "traffic": "1000+",
-          "related": [
-            {
-              "url": "https://www.express.co.uk/news/weather/2272943/uk-snow-maps-show-blizzards"
-            },
-            {
-              "url": "https://www.edinburghnews.scotsman.com/news/weather/edinburgh-at-top-of-odds-list-for-a-white-christmas-9494041"
-            }
-          ],
-          "topicKey": "7afed1e98e1397a696abed073fb319474bb0c3427ec5a6065ccf58e1c6867255",
-          "translationKey": "c4317c60dae8a8c2a147e24e4edbbbf12cea8072130f54641052f9cf91c7c6e4",
-          "titleZh": "白色圣诞预测英格兰",
-          "summaryZh": "延伸报道：英国雪图显示暴风雪在圣诞节前几小时袭击了105个县——完整名单。"
-        },
-        {
-          "id": "trend:GB:bacon crisps",
-          "url": "https://trends.google.com/trending?geo=GB&q=bacon+crisps",
-          "source": "Google Trends",
-          "time": "2026-12-10T14:40:00+00:00",
+          "time": "2026-12-10T15:50:00+00:00",
           "kind": "地区搜索趋势",
           "region": "英国",
           "traffic": "500+",
           "related": [
             {
-              "url": "https://www.telegraph.co.uk/politics/2026/12/10/labour-admits-smoky-bacon-crisps-banned-brexit-reset/"
+              "url": "https://www.icc-cricket.com/tournaments/icc-cricket-world-cup-2027/news/south-africa-create-history-at-cape-town-in-cwc27-warning"
             },
             {
-              "url": "https://suaragarut.id/en/uk-eu-crisp-labeling-rules"
+              "url": "https://www.cricinfo.com/series/bangladesh-in-south-africa-2026-27-1525637/south-africa-vs-bangladesh-3rd-odi-1525666/match-report"
             }
           ],
-          "topicKey": "13b79dd24515f4b76f28b161d929721318290b649bb864da5971fcc6a28cd8d3",
-          "translationKey": "a4ba972fe9d73fe1e438007c3f78d2072ba4fad87729b7b8d962530c23bf12f3",
-          "titleZh": "培根脆饼",
-          "summaryZh": "延伸报道：工人们承认烟熏肉饼 在Brexit重置中将被禁用"
+          "topicKey": "a52498bed9419004950f4b3b26468a85d18652bef299e6ecc908c1874f283aad",
+          "translationKey": "d89de76dddaa5f487e036789d800be4d7d901f5b584939cb5982a9c8a00e9e0a",
+          "titleZh": "Bangladesh国家板球队与南部非洲国家板球队的比赛记分卡",
+          "summaryZh": "延伸报道：南非在《化学武器公约》27 警告中创造了开普敦的历史。"
         },
         {
-          "id": "trend:GB:kairat vs craiova",
-          "url": "https://trends.google.com/trending?geo=GB&q=kairat+vs+craiova",
+          "id": "trend:GB:sadiq khan",
+          "url": "https://trends.google.com/trending?geo=GB&q=sadiq+khan",
           "source": "Google Trends",
-          "time": "2026-12-10T14:40:00+00:00",
+          "time": "2026-12-10T15:50:00+00:00",
           "kind": "地区搜索趋势",
           "region": "英国",
           "traffic": "200+",
           "related": [
             {
-              "url": "https://www.bbc.co.uk/sport/football/live/cwdd1np462ept"
+              "url": "https://www.theguardian.com/politics/2026/dec/10/still-fizzing-with-ideas-sadiq-khan-plans-to-seek-fourth-term-as-london-mayor"
             },
             {
-              "url": "https://footballpredictions.com/footballpredictions/europa-conference-league-predictions/kairat-almaty-vs-universitatea-craiova-prediction-10-12-2026/"
+              "url": "https://www.cityam.com/sadiq-khan-to-run-again-for-london-mayor-in-2028/"
             }
           ],
-          "topicKey": "9de80959753fcd6539176a0dbce5fa56106c7966fd21fc71b8469cd4ec44c697",
-          "translationKey": "75e00edc77f9e6aa8eb2891d4488fb3d8873285b961d81b97d93c40073804215",
-          "titleZh": "卡伊拉特诉克拉约瓦案",
-          "summaryZh": "延伸报道：Kairat vs Universitatea Craiova：欧洲足联会议联盟统计和头对头"
+          "topicKey": "ca6791e5cdd99171dd3bc82e0929bc6e9f80a9088bfc13f78364648a72200524",
+          "translationKey": "a832a2c6f7479568196f1bd59549da706e3f5dad465244418ec1a8dd6b1aa33d",
+          "titleZh": "萨迪克·汗",
+          "summaryZh": "延伸报道：Sadiq Khan计划寻求第四任伦敦市长，"
         },
         {
-          "id": "trend:GB:belfast telegraph",
-          "url": "https://trends.google.com/trending?geo=GB&q=belfast+telegraph",
+          "id": "trend:GB:simpsons hit run remake rumor",
+          "url": "https://trends.google.com/trending?geo=GB&q=simpsons+hit+run+remake+rumor",
           "source": "Google Trends",
-          "time": "2026-12-10T14:30:00+00:00",
+          "time": "2026-12-10T15:50:00+00:00",
           "kind": "地区搜索趋势",
           "region": "英国",
           "traffic": "200+",
           "related": [
             {
-              "url": "https://www.belfasttelegraph.co.uk/news/courts/ni-woman-who-exposed-herself-to-hospital-worker-and-asked-him-to-touch-her-avoids-jail/a/165940205.html"
+              "url": "https://www.vice.com/en/article/the-simpsons-hit-and-run-remake-trailer-leak/"
             },
             {
-              "url": "https://www.belfastlive.co.uk/news/belfast-news/woman-who-exposed-herself-male-35037535"
+              "url": "https://insider-gaming.com/simpsons-hit-run-remake-trailer-registered-online/"
             }
           ],
-          "topicKey": "48b73304fd0a67b16bfc186109065602446f4062ae9113e8fc8d1fbd44e2c935",
-          "translationKey": "38edc77678f8408443ae552d2d038b98d154e68357f1bffc3e4e9234ac6be2b1",
-          "titleZh": "Belfast 电报",
-          "summaryZh": "延伸报道：NI女人，她暴露自己 医院工人，要求他触摸她 避免坐牢。"
+          "topicKey": "0d9493db08f7e4073be01c4db456e3655d90bb61a3d515df46cf0462a7815c99",
+          "translationKey": "ae7f0b10cc7817b68742800487f428168f50fca5540c5c41df4fb1c103d02c25",
+          "titleZh": "辛普森人重播谣言",
+          "summaryZh": "延伸报道：\"辛普森一家\"点击和运行 重制拖拉机漏掉的游戏奖"
         },
         {
-          "id": "trend:GB:dario amodei",
-          "url": "https://trends.google.com/trending?geo=GB&q=dario+amodei",
+          "id": "trend:GB:ea",
+          "url": "https://trends.google.com/trending?geo=GB&q=ea",
           "source": "Google Trends",
-          "time": "2026-12-10T14:20:00+00:00",
+          "time": "2026-12-10T15:50:00+00:00",
           "kind": "地区搜索趋势",
           "region": "英国",
           "traffic": "200+",
           "related": [
             {
-              "url": "https://time.com/article/2026/12/10/person-of-the-year-2026-dario-amodei/"
+              "url": "https://www.gamesindustry.biz/report-saudi-arabias-pif-nearing-deal-to-merge-electronic-arts-and-savvy-games-group"
             },
             {
-              "url": "https://www.independent.co.uk/news/world/americas/times-person-of-the-year-dario-amodei-anthropic-b3100397.html"
+              "url": "https://www.reuters.com/legal/transactional/saudi-arabia-nears-deal-merge-ea-into-savvy-games-ft-reports-2026-12-08/"
             }
           ],
-          "topicKey": "c80dd7193e8558716e7e9a3fb482d3d99ec1285719e1d1719643db75d1c472b1",
-          "translationKey": "554ccd7e5312a1b95d3922cf565040f9792e11dfb0b98b434258a562f10114c2",
-          "titleZh": "达里奥·阿莫代",
-          "summaryZh": "延伸报道：达里奥·阿莫代：2026年人物。"
+          "topicKey": "8405ae6de3ebde2abffb2531d437a163a31dc42a109c7369b66b93258c7e1d67",
+          "translationKey": "d4f1fd364834698d9ea6ef477c203ca788ba11b1108bbc626cd5cb6b2618e7e3",
+          "titleZh": "(单位a)",
+          "summaryZh": "延伸报道：报告：沙特阿拉伯的PIF接近合并EA和Savvy Games的交易"
+        },
+        {
+          "id": "trend:GB:sky news",
+          "url": "https://trends.google.com/trending?geo=GB&q=sky+news",
+          "source": "Google Trends",
+          "time": "2026-12-10T15:40:00+00:00",
+          "kind": "地区搜索趋势",
+          "region": "英国",
+          "traffic": "5000+",
+          "related": [
+            {
+              "url": "https://www.express.co.uk/showbiz/tv-radio/2273082/yvette-cooper-shows-herself-eight-words"
+            },
+            {
+              "url": "https://www.thenational.scot/news/26804476.tommy-robinson-cries-foul-sky-news-broadcast-sentencing-live/"
+            }
+          ],
+          "topicKey": "ee1804fe2bc46ba3ddc0fa2bffcd6f327ebcffd3eecfe488dc9af7f446ee4761",
+          "translationKey": "a1c43beaa14251c63385fd2e12734dcda7357126d4b85d3becd362907e5ea4e9",
+          "titleZh": "天空新闻",
+          "summaryZh": "延伸报道：Yvette Cooper在《天空新闻》的车祸中 带着8个字露面"
+        },
+        {
+          "id": "trend:GB:breaking news",
+          "url": "https://trends.google.com/trending?geo=GB&q=breaking+news",
+          "source": "Google Trends",
+          "time": "2026-12-10T15:40:00+00:00",
+          "kind": "地区搜索趋势",
+          "region": "英国",
+          "traffic": "500+",
+          "related": [
+            {
+              "url": "https://www.bbc.co.uk/news/articles/cwlympel47pjo"
+            },
+            {
+              "url": "https://www.theguardian.com/commentisfree/2026/dec/10/andy-burnham-bbc-fully-funded-speech-broadcaster-netflix-household-levy"
+            }
+          ],
+          "topicKey": "f4718fbf2d9f31454bf60d5323d38db39d7b5c699ed6e2b38ee55b767686e6b3",
+          "translationKey": "f0dcdd01221050ad25d78913eee397b7deb0c9a5b1b10d0ad0f096c122f71603",
+          "titleZh": "突发新闻",
+          "summaryZh": "延伸报道：议会警告说，把英国广播公司的税加进议会的税，就会发现不支付税的上涨。"
+        },
+        {
+          "id": "trend:GB:sky news uk",
+          "url": "https://trends.google.com/trending?geo=GB&q=sky+news+uk",
+          "source": "Google Trends",
+          "time": "2026-12-10T15:40:00+00:00",
+          "kind": "地区搜索趋势",
+          "region": "英国",
+          "traffic": "1000+",
+          "related": [
+            {
+              "url": "https://news.sky.com/story/wednesdays-newspaper-front-pages-12427754"
+            },
+            {
+              "url": "https://www.bbc.co.uk/news/articles/cxvg2mq375leo"
+            }
+          ],
+          "topicKey": "b940ed114fea2430d2a60e83dec7e5a9446fc31e9c9534cf1d04e9427144a78d",
+          "translationKey": "7802f38b3c20791c91bc786824df58f5119972ebb6ea4aa9e3eeb7737cb48394",
+          "titleZh": "天空新闻uk",
+          "summaryZh": "延伸报道：星期四的报纸头版"
+        },
+        {
+          "id": "trend:GB:cybersecurity tips against ai threats",
+          "url": "https://trends.google.com/trending?geo=GB&q=cybersecurity+tips+against+ai+threats",
+          "source": "Google Trends",
+          "time": "2026-12-10T15:30:00+00:00",
+          "kind": "地区搜索趋势",
+          "region": "英国",
+          "traffic": "200+",
+          "related": [
+            {
+              "url": "https://www.gov.uk/government/news/security-minister-issues-call-to-action-at-a-moment-of-national-reckoning-on-cyber-security-as-government-launches-national-cyber-action-plan"
+            },
+            {
+              "url": "https://www.channel4.com/news/uk-faces-a-reckoning-on-cybersecurity-and-ai-warns-government"
+            }
+          ],
+          "topicKey": "eb9fcbf0f2ff282faa52dfea5b7e5d513f2c2864381473605511f6fdbbe50fb1",
+          "translationKey": "fa19aa59c3c009eae0aa519761941334c09c2c898cfd6f7d9a45c9d9ef9eb2c9",
+          "titleZh": "应对AI威胁的网络安全提示",
+          "summaryZh": "延伸报道：安全部长发出呼吁，呼吁在“国家考虑”网络安全的时刻采取行动，因为政府启动了国家网络行动计划"
+        },
+        {
+          "id": "trend:GB:eamonn holmes",
+          "url": "https://trends.google.com/trending?geo=GB&q=eamonn+holmes",
+          "source": "Google Trends",
+          "time": "2026-12-10T15:20:00+00:00",
+          "kind": "地区搜索趋势",
+          "region": "英国",
+          "traffic": "200000+",
+          "related": [
+            {
+              "url": "https://www.bbc.co.uk/news/articles/cy74l0vgjz4o"
+            },
+            {
+              "url": "https://news.sky.com/story/eamonn-holmes-broadcaster-has-died-aged-67-13619004"
+            }
+          ],
+          "topicKey": "5919256b0bffe0370859c39f71433ac41806366b7c726de5254e7bb1773f7839",
+          "translationKey": "32576f5ff621431b8607589d5d23c388a11c52bdb0d4ec516cc1bdb60c33631b",
+          "titleZh": "eamon 拼图",
+          "summaryZh": "延伸报道：Eamonn Holmes：前\"今日早晨\"和GMTV主持人逝世67岁。"
         }
       ]
     },
@@ -736,8 +847,134 @@
       "name": "Google Trends · 日本",
       "section": "topics",
       "status": "ok",
-      "updatedAt": "2026-12-10T15:23:29+00:00",
+      "updatedAt": "2026-12-10T16:05:12+00:00",
       "items": [
+        {
+          "id": "trend:JP:本田 響 矢 芳 根 京子",
+          "url": "https://trends.google.com/trending?geo=JP&q=%E6%9C%AC%E7%94%B0+%E9%9F%BF+%E7%9F%A2+%E8%8A%B3+%E6%A0%B9+%E4%BA%AC%E5%AD%90",
+          "source": "Google Trends",
+          "time": "2026-12-10T15:50:00+00:00",
+          "kind": "地区搜索趋势",
+          "region": "日本",
+          "traffic": "200+",
+          "related": [
+            {
+              "url": "https://news.yahoo.co.jp/articles/f23fe5661f0d65f88feebda5b87a79bfcc7dd0a8"
+            },
+            {
+              "url": "https://www.oricon.co.jp/news/2498789/photo/5/"
+            }
+          ],
+          "topicKey": "b9b1dafbe24a1b0579637d7c8eddf384b1499a137a08e61e37965854c60811bb",
+          "translationKey": "371e4fce95f17bd6ed0a9822c1976608b3631ca125b85c2d6e06653f50fd4a30",
+          "titleZh": "本田 響 矢 芳 根 京子",
+          "summaryZh": "延伸报道：\"配对的欲望没有被压制\"，\"本田京雅 ~ 吉恩京子\" \"FNS Kayo Festival\"展现了\"大和之戒\"的粉丝喜悦...... \"Ubu Kyun\" 充满戏剧的情侣雕像(SmartFLASH)。"
+        },
+        {
+          "id": "trend:JP:石原さとみ",
+          "url": "https://trends.google.com/trending?geo=JP&q=%E7%9F%B3%E5%8E%9F%E3%81%95%E3%81%A8%E3%81%BF",
+          "source": "Google Trends",
+          "time": "2026-12-10T15:40:00+00:00",
+          "kind": "地区搜索趋势",
+          "region": "日本",
+          "traffic": "500+",
+          "related": [
+            {
+              "url": "https://www.fujitv.co.jp/politicalupin/story/story10.html"
+            },
+            {
+              "url": "https://www.vogue.co.jp/article/politicalupin-interview"
+            }
+          ],
+          "topicKey": "078cdf92b5f8868e6fdfe5dbe6b6e0b4ce50a4e7f0fdcd2b3a855daec95fa155",
+          "translationKey": "cfd0b156daa1866e5fd72c8c1957388acfe7865ef8b48c44be468117f3a2a32f",
+          "titleZh": "* 程珿ㄆ *",
+          "summaryZh": ""
+        },
+        {
+          "id": "trend:JP:ミューバン 2026",
+          "url": "https://trends.google.com/trending?geo=JP&q=%E3%83%9F%E3%83%A5%E3%83%BC%E3%83%90%E3%83%B3+2026",
+          "source": "Google Trends",
+          "time": "2026-12-10T15:30:00+00:00",
+          "kind": "地区搜索趋势",
+          "region": "日本",
+          "traffic": "100+",
+          "related": [
+            {
+              "url": "https://www.goal.com/jp/%E3%83%8B%E3%83%A5%E3%83%BC%E3%82%B9/music-bank-japan-2026-date-time-venue-tv-broadcast/bltaee888680f6dc012"
+            },
+            {
+              "url": "https://prtimes.jp/main/html/rd/p/000000011.000134259.html"
+            }
+          ],
+          "topicKey": "9cd9a572aa96304e4d641d1852d6b8f5071a3bbdbb614e954e511ca62d88b242",
+          "translationKey": "a66a736125f483cd4a5b7fe1530d9b504dc1debffa9cc03318d37398936dbdb7",
+          "titleZh": "Mewburn 2026 (英语).",
+          "summaryZh": "延伸报道：Mubang 2026 日本? Dates， 地点，电视广播时间表"
+        },
+        {
+          "id": "trend:JP:明日の天気 東京",
+          "url": "https://trends.google.com/trending?geo=JP&q=%E6%98%8E%E6%97%A5%E3%81%AE%E5%A4%A9%E6%B0%97+%E6%9D%B1%E4%BA%AC",
+          "source": "Google Trends",
+          "time": "2026-12-10T15:30:00+00:00",
+          "kind": "地区搜索趋势",
+          "region": "日本",
+          "traffic": "1000+",
+          "related": [
+            {
+              "url": "https://weathernews.jp/news/202612/100111/"
+            },
+            {
+              "url": "https://news.yahoo.co.jp/articles/6c0f57e10ac448bf91fb17a1a6a8f3079ec16bf7"
+            }
+          ],
+          "topicKey": "20db738c4c292be94b7a8c7ed4267422270d5242c0ff5bbcda0d23174ec767e6",
+          "translationKey": "72d33fea887da0e1e837961cb3478b95c65195ae156b2f41a6ea08fa157eb5b3",
+          "titleZh": "东京的天气",
+          "summaryZh": "延伸报道：每周天气预报 低气压和前线 一次又一次经过雨天"
+        },
+        {
+          "id": "trend:JP:mp3",
+          "url": "https://trends.google.com/trending?geo=JP&q=mp3",
+          "source": "Google Trends",
+          "time": "2026-12-10T15:20:00+00:00",
+          "kind": "地区搜索趋势",
+          "region": "日本",
+          "traffic": "100+",
+          "related": [
+            {
+              "url": "https://www.michigandaily.com/arts/digital-culture/dropout-tvs-new-show-mp3-switches-things-up/"
+            },
+            {
+              "url": "https://www.indiewire.com/features/interviews/mp3-dropout-zach-reino-jessica-mckenna-interview-1235232512/"
+            }
+          ],
+          "topicKey": "27656ffd5a01dc640a8f9d96a8684be7372800bdd618fa2311b4b85478052613",
+          "translationKey": "25595a9c5fb751608b8574b4610193dfdce15b359c1bc23ab06f1a3a47962af7",
+          "titleZh": "退学。 TV新节目“MP3”将事情切换为新节目。",
+          "summaryZh": ""
+        },
+        {
+          "id": "trend:JP:tohoシネマズ日比谷",
+          "url": "https://trends.google.com/trending?geo=JP&q=toho%E3%82%B7%E3%83%8D%E3%83%9E%E3%82%BA%E6%97%A5%E6%AF%94%E8%B0%B7",
+          "source": "Google Trends",
+          "time": "2026-12-10T15:10:00+00:00",
+          "kind": "地区搜索趋势",
+          "region": "日本",
+          "traffic": "100+",
+          "related": [
+            {
+              "url": "https://news.yahoo.co.jp/articles/f3f728dbb472c672e7ceb5ddadd615abbfde8870"
+            },
+            {
+              "url": "https://mainichi.jp/articles/20261210/orc/00m/200/145000c"
+            }
+          ],
+          "topicKey": "ba169fbcd7b5f4cb076d1de9f9a242baf4117b430441bb6ffd3ca2c717febea9",
+          "translationKey": "0057a509233de8b3eeae98fc87cf65c8683e4b1752bb8a17566d9a95591a9d6b",
+          "titleZh": "东湖电影院(日语：東湖影院)",
+          "summaryZh": "延伸报道：在首尔的米纳米山塔上的黑色废墟... Ave的巨型Logo?"
+        },
         {
           "id": "trend:JP:jr東海",
           "url": "https://trends.google.com/trending?geo=JP&q=jr%E6%9D%B1%E6%B5%B7",
@@ -790,37 +1027,16 @@
           "traffic": "200+",
           "related": [
             {
-              "url": "https://news.yahoo.co.jp/articles/65fd21d84b78ac0cb7b3c63fe6ac0c9bb94822c4"
+              "url": "https://news.yahoo.co.jp/pickup/6605765"
             },
             {
               "url": "https://www.asahi.com/articles/ASVDB3T3WVDBTIPE01DM.html"
             }
           ],
           "topicKey": "369a3d176c655b68a15a769a1e4b23be98599c335620565de6f3d17ff85c9bcc",
-          "translationKey": "2f15390d1a349eabf4300708fba49525a846e404b0579af69a04b39ec350ecea",
+          "translationKey": "732b59be5d04eb287b1721edf29e63f056dfb10dab8a87ef0ab9ac6117382a9d",
           "titleZh": "福岡県議会議員",
-          "summaryZh": "延伸报道：在韩国赌场玩3分钟"
-        },
-        {
-          "id": "trend:JP:プレイステーションポータル",
-          "url": "https://trends.google.com/trending?geo=JP&q=%E3%83%97%E3%83%AC%E3%82%A4%E3%82%B9%E3%83%86%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E3%83%9D%E3%83%BC%E3%82%BF%E3%83%AB",
-          "source": "Google Trends",
-          "time": "2026-12-10T14:50:00+00:00",
-          "kind": "地区搜索趋势",
-          "region": "日本",
-          "traffic": "100+",
-          "related": [
-            {
-              "url": "https://blog.ja.playstation.com/2026/12/10/20261210-psportal-guide-editorial-feature-s/"
-            },
-            {
-              "url": "https://news.yahoo.co.jp/articles/ba3cf4c5a2a83580e6c48475712459053e2e675f"
-            }
-          ],
-          "topicKey": "aa5277aa9d655307aeda26dc7ff1f94819d1743a3665c874aefba77a2fae754f",
-          "translationKey": "30e9092b153c06af466b6f2d537eee1144669b95275072845f26e799b8fdbfe9",
-          "titleZh": "PlayStation 门户网站",
-          "summaryZh": "延伸报道：PlayStation PortalTM 玩家启动指南"
+          "summaryZh": "延伸报道：韩国注册期间游戏到赌场的分钟数"
         },
         {
           "id": "trend:JP:忍術学園",
@@ -842,111 +1058,6 @@
           "translationKey": "afba752adecf846f0a93f3ba7ef8221209c63521cd053cf01aea6dd6b09fd68c",
           "titleZh": "忍術学園",
           "summaryZh": "延伸报道：Ninja Ramata 35年的展览\"欢迎来到Ninjutsu Gakuen! Stage!\"将举办. 参与展览，在开放校园的心情中可以享受(图片和图像1/1)。"
-        },
-        {
-          "id": "trend:JP:全銀協",
-          "url": "https://trends.google.com/trending?geo=JP&q=%E5%85%A8%E9%8A%80%E5%8D%94",
-          "source": "Google Trends",
-          "time": "2026-12-10T14:10:00+00:00",
-          "kind": "地区搜索趋势",
-          "region": "日本",
-          "traffic": "1000+",
-          "related": [
-            {
-              "url": "https://news.yahoo.co.jp/pickup/6605772"
-            },
-            {
-              "url": "https://www.sankei.com/article/20261210-UKPXY5J3DVKPZKFUFJGP2CFYUU/"
-            }
-          ],
-          "topicKey": "9ec53160830dd0558543f8d2701e150e023ba1f19244618b63a01df696d8338a",
-          "translationKey": "6e74e868a95f78220d099a0a30d4af04808936d7831bca9d4c075e9fc6e5cefe",
-          "titleZh": "全銀協",
-          "summaryZh": "延伸报道：是否泄露了如借信息?。"
-        },
-        {
-          "id": "trend:JP:厚生 労働省",
-          "url": "https://trends.google.com/trending?geo=JP&q=%E5%8E%9A%E7%94%9F+%E5%8A%B4%E5%83%8D%E7%9C%81",
-          "source": "Google Trends",
-          "time": "2026-12-10T14:00:00+00:00",
-          "kind": "地区搜索趋势",
-          "region": "日本",
-          "traffic": "2000+",
-          "related": [
-            {
-              "url": "https://news.yahoo.co.jp/articles/b87c46cf383617bcbef176eb77e9a00b7d04e7ec"
-            },
-            {
-              "url": "https://newsdig.tbs.co.jp/articles/-/3144186?page=2"
-            }
-          ],
-          "topicKey": "d0648dce328495c4b7d6aff64c4589273f755813940b65fbb6af10a1e956a4b3",
-          "translationKey": "562194c38fa329434c70c712ac88f0ecf517add53b81b21371919130b094f854",
-          "titleZh": "厚生 労働省",
-          "summaryZh": "延伸报道：在与Izumiboho先生的新党中，“不向儿童收取社会保险费”"
-        },
-        {
-          "id": "trend:JP:水銀",
-          "url": "https://trends.google.com/trending?geo=JP&q=%E6%B0%B4%E9%8A%80",
-          "source": "Google Trends",
-          "time": "2026-12-10T14:00:00+00:00",
-          "kind": "地区搜索趋势",
-          "region": "日本",
-          "traffic": "200+",
-          "related": [
-            {
-              "url": "https://news.yahoo.co.jp/pickup/6605760"
-            },
-            {
-              "url": "https://www.sankei.com/article/20261210-6MWI7XQDPJORFMXJMH7D27UCUM/"
-            }
-          ],
-          "topicKey": "c31447b2a5eb1552deefa787cc64e00d84b52a923f5cafaea34cba65ca40bbe3",
-          "translationKey": "d0181448cecf2f18b3195976bb2dbc5c0cc708fd6cad9603899500a9155be2ad",
-          "titleZh": "水銀",
-          "summaryZh": "延伸报道：在填充土地的地形中损失240克汞，对外部排水的恐惧"
-        },
-        {
-          "id": "trend:JP:うららかにめおと日和",
-          "url": "https://trends.google.com/trending?geo=JP&q=%E3%81%86%E3%82%89%E3%82%89%E3%81%8B%E3%81%AB%E3%82%81%E3%81%8A%E3%81%A8%E6%97%A5%E5%92%8C",
-          "source": "Google Trends",
-          "time": "2026-12-10T14:00:00+00:00",
-          "kind": "地区搜索趋势",
-          "region": "日本",
-          "traffic": "200+",
-          "related": [
-            {
-              "url": "https://news.yahoo.co.jp/articles/663e6c322e30d4048cd6179db355f20a935aaefc"
-            },
-            {
-              "url": "https://www.sankei.com/article/20261210-RC2CPEXRHFJDXPURVL72BHUQJA/?outputType=theme_oriconnews"
-            }
-          ],
-          "topicKey": "5a1b463154c60580f0b169fd479608d06846e6143e1c9a68e7f4fc49cfe6ee46",
-          "translationKey": "83e7695d5b17cbe78960f5b397055699033becd3e28b2800194171dae8f08632",
-          "titleZh": "",
-          "summaryZh": ""
-        },
-        {
-          "id": "trend:JP:ロト6当選番号速報",
-          "url": "https://trends.google.com/trending?geo=JP&q=%E3%83%AD%E3%83%886%E5%BD%93%E9%81%B8%E7%95%AA%E5%8F%B7%E9%80%9F%E5%A0%B1",
-          "source": "Google Trends",
-          "time": "2026-12-10T13:50:00+00:00",
-          "kind": "地区搜索趋势",
-          "region": "日本",
-          "traffic": "5000+",
-          "related": [
-            {
-              "url": "https://www.fukuishimbun.co.jp/articles/-/2769003"
-            },
-            {
-              "url": "https://www.saga-s.co.jp/articles/-/1848187"
-            }
-          ],
-          "topicKey": "ce95796c4f161a295b2b711093790754afae4c30ac306fa1cf52bce479228c4d",
-          "translationKey": "d7b29acba32a5e60942f3854c3eedc5c5ab17e37e7d0f31021ef10521bfb7fd9",
-          "titleZh": "乐透 6 胜负数快速报告",
-          "summaryZh": "延伸报道：12月10日第2162届乐透6彩票得票人，结转金额"
         }
       ]
     },
@@ -954,121 +1065,170 @@
       "name": "Google Trends · 印度",
       "section": "topics",
       "status": "ok",
-      "updatedAt": "2026-12-10T15:23:29+00:00",
+      "updatedAt": "2026-12-10T16:05:12+00:00",
       "items": [
         {
-          "id": "trend:IN:france u-17 vs italy u-17",
-          "url": "https://trends.google.com/trending?geo=IN&q=france+u-17+vs+italy+u-17",
+          "id": "trend:IN:bjorn fortuin",
+          "url": "https://trends.google.com/trending?geo=IN&q=bjorn+fortuin",
           "source": "Google Trends",
-          "time": "2026-12-10T15:00:00+00:00",
+          "time": "2026-12-10T15:50:00+00:00",
           "kind": "地区搜索趋势",
           "region": "印度",
-          "traffic": "200+",
+          "traffic": "5000+",
           "related": [
             {
-              "url": "https://www.goal.com/en-in/news/france-vs-italy-in-under-17-world-cup-semi-final-with-mancini-watching-how-to-watch-and-confirmed-line-ups/blte31b466cbad46812"
+              "url": "https://www.cricinfo.com/series/bangladesh-in-south-africa-2026-27-1525637/south-africa-vs-bangladesh-1st-t20i-1525667/match-preview"
             },
             {
-              "url": "https://sportstar.thehindu.com/football/france-vs-italy-fifa-u17-world-cup-2026-live-streaming-info-fra-v-ita-tv-channel-where-to-watch/article71798626.ece"
+              "url": "https://www.cricbuzz.com/cricket-videos/223003/match-forecast-south-africa-vs-bangladesh-1st-t20i"
             }
           ],
-          "topicKey": "4bcbc7b4fbf83b0a04f6c5aaec85657b021f2cc2d623eb51fcb6a484c86a4843",
-          "translationKey": "14383285ba5bac67a0e11ff17518789255bf2d9536cd72e4331cd172fd1f589f",
-          "titleZh": "弗朗索瓦·乌-17对伊塔利·乌-17",
-          "summaryZh": "延伸报道：法国对阵意大利的Under-17世界杯半决赛 曼西尼看：如何看和确认排位赛"
+          "topicKey": "2103599281f69861ba44c5507c6cf8c4ce64a4eefdc4d2351dd78e70071a43a4",
+          "translationKey": "1feb29d0d164ffbcc6f11e1c1049979b0cc41375ea66386ac3c1a279ad761eec",
+          "titleZh": "bjorn 堡垒",
+          "summaryZh": "延伸报道：孟加拉迫不及待地想把鸭子打碎，"
         },
         {
-          "id": "trend:IN:योगी आदित्यनाथ",
-          "url": "https://trends.google.com/trending?geo=IN&q=%E0%A4%AF%E0%A5%8B%E0%A4%97%E0%A5%80+%E0%A4%86%E0%A4%A6%E0%A4%BF%E0%A4%A4%E0%A5%8D%E0%A4%AF%E0%A4%A8%E0%A4%BE%E0%A4%A5",
+          "id": "trend:IN:liam livingstone",
+          "url": "https://trends.google.com/trending?geo=IN&q=liam+livingstone",
           "source": "Google Trends",
-          "time": "2026-12-10T15:00:00+00:00",
+          "time": "2026-12-10T15:50:00+00:00",
           "kind": "地区搜索趋势",
           "region": "印度",
           "traffic": "200+",
-          "related": [
-            {
-              "url": "https://www.aajtak.in/elections/assembly-chunav/story/yogi-government-financial-help-girls-birth-to-marriage-scooty-scheme-gorakhpur-ntc-dhrj-utrath-rpti-2718322-2026-12-09"
-            },
-            {
-              "url": "https://www.bhaskar.com/local/uttar-pradesh/lucknow/news/up-rani-lakshmibai-yojana-scooty-distribution-lucknow-meritorious-girls-139946102.html"
-            }
-          ],
-          "topicKey": "9ee9c5be391dc36effe9ab6d51116bcbe012f6e5a2153802013c0cb23f6c1645",
-          "translationKey": "494ff1d22424ad0eef3f7f5902136d837c1405b8b39817df1892428fbce780e6",
+          "related": [],
+          "topicKey": "c39a9016c81ce3390a6f0124ecbe117218667155bd2a4ea38550afed3853efdc",
+          "translationKey": "2b9626b4c656031fc795a4e91ed5dd8082cb335f94f6d9e4b5750538a4496eb5",
+          "titleZh": "利亚姆活石",
+          "summaryZh": ""
+        },
+        {
+          "id": "trend:IN:बांग्लादेश क्रिकेट टीम बनाम दक्षिण अफ़्रीका क्रिकेट टीम के मैच का स्कोरकार्ड",
+          "url": "https://trends.google.com/trending?geo=IN&q=%E0%A4%AC%E0%A4%BE%E0%A4%82%E0%A4%97%E0%A5%8D%E0%A4%B2%E0%A4%BE%E0%A4%A6%E0%A5%87%E0%A4%B6+%E0%A4%95%E0%A5%8D%E0%A4%B0%E0%A4%BF%E0%A4%95%E0%A5%87%E0%A4%9F+%E0%A4%9F%E0%A5%80%E0%A4%AE+%E0%A4%AC%E0%A4%A8%E0%A4%BE%E0%A4%AE+%E0%A4%A6%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%BF%E0%A4%A3+%E0%A4%85%E0%A4%AB%E0%A4%BC%E0%A5%8D%E0%A4%B0%E0%A5%80%E0%A4%95%E0%A4%BE+%E0%A4%95%E0%A5%8D%E0%A4%B0%E0%A4%BF%E0%A4%95%E0%A5%87%E0%A4%9F+%E0%A4%9F%E0%A5%80%E0%A4%AE+%E0%A4%95%E0%A5%87+%E0%A4%AE%E0%A5%88%E0%A4%9A+%E0%A4%95%E0%A4%BE+%E0%A4%B8%E0%A5%8D%E0%A4%95%E0%A5%8B%E0%A4%B0%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%A1",
+          "source": "Google Trends",
+          "time": "2026-12-10T15:40:00+00:00",
+          "kind": "地区搜索趋势",
+          "region": "印度",
+          "traffic": "500+",
+          "related": [],
+          "topicKey": "ca5a376d9187079c927bacc5c450877994f6c6ee272179585871f0a133f38641",
+          "translationKey": "02371947f25268c34ef3221efe59723382a74412d5fff8845e35c2aeb637cd4e",
           "titleZh": "",
           "summaryZh": ""
         },
         {
-          "id": "trend:IN:om ott release date",
-          "url": "https://trends.google.com/trending?geo=IN&q=om+ott+release+date",
+          "id": "trend:IN:17 december",
+          "url": "https://trends.google.com/trending?geo=IN&q=17+december",
           "source": "Google Trends",
-          "time": "2026-12-10T15:00:00+00:00",
+          "time": "2026-12-10T15:40:00+00:00",
+          "kind": "地区搜索趋势",
+          "region": "印度",
+          "traffic": "5000+",
+          "related": [
+            {
+              "url": "https://www.ndtv.com/india-news/spicejet-crisis-airline-extends-all-flight-cancellations-till-december-17-12443681"
+            },
+            {
+              "url": "https://legal.economictimes.indiatimes.com/news/regulators/bse-suspends-trading-in-spicejet-7-other-companies-over-non-filing-of-financial-results/136614261"
+            }
+          ],
+          "topicKey": "4e2765d30e7240907e905ef96612956be8d05b87904a662b3c31ad950e7eb97e",
+          "translationKey": "6da455c97b9d7a354fd139a78e96aba2ea30c40b3f8bb93a1cfa47033f5bf8a1",
+          "titleZh": "17个十月",
+          "summaryZh": "延伸报道：香料Jet危机：航空线将所有航班取消至12月17日"
+        },
+        {
+          "id": "trend:IN:south africa national cricket team",
+          "url": "https://trends.google.com/trending?geo=IN&q=south+africa+national+cricket+team",
+          "source": "Google Trends",
+          "time": "2026-12-10T15:40:00+00:00",
+          "kind": "地区搜索趋势",
+          "region": "印度",
+          "traffic": "200+",
+          "related": [
+            {
+              "url": "https://www.cricketworld.com/a-childhood-cricket-dream-becomes-reality-for-proteas-women-s-52nd-test-player/114731.htm"
+            },
+            {
+              "url": "https://www.cricinfo.com/series/bangladesh-in-south-africa-2026-27-1525637/south-africa-vs-bangladesh-1st-t20i-1525667/match-preview"
+            }
+          ],
+          "topicKey": "1a3b777e61f897d3eca8a0029d30bfc25dc3cde3a5c36c14fb7cd9083005254a",
+          "translationKey": "3627584f3c78749c873acd24f100f48a612362c33947913cf911d56326759ecb",
+          "titleZh": "南部非洲国家板球队",
+          "summaryZh": "延伸报道：童年板球梦成为蛋白质女子第52个测试选手的现实"
+        },
+        {
+          "id": "trend:IN:sa बनाम ban",
+          "url": "https://trends.google.com/trending?geo=IN&q=sa+%E0%A4%AC%E0%A4%A8%E0%A4%BE%E0%A4%AE+ban",
+          "source": "Google Trends",
+          "time": "2026-12-10T15:40:00+00:00",
+          "kind": "地区搜索趋势",
+          "region": "印度",
+          "traffic": "200+",
+          "related": [
+            {
+              "url": "https://www.bhaskar.com/sports/cricket/news/centurion-test-south-africa-bangladesh-rabada-jansen-wickets-139779027.html"
+            },
+            {
+              "url": "https://www.indiatv.in/sports/cricket/south-africa-clean-sweeps-bangladesh-in-odi-series-tristan-stubbs-innings-2026-12-08-1258599"
+            }
+          ],
+          "topicKey": "237cd51429a90f86f82e5b74f0d50fa083fe619c998c1953827422797ec71b7f",
+          "translationKey": "bbeae19963de87bcaf7d03eb71bf5f1788704e6e0b4ad0f04058241b4fe9745d",
+          "titleZh": "",
+          "summaryZh": ""
+        },
+        {
+          "id": "trend:IN:david miller",
+          "url": "https://trends.google.com/trending?geo=IN&q=david+miller",
+          "source": "Google Trends",
+          "time": "2026-12-10T15:30:00+00:00",
           "kind": "地区搜索趋势",
           "region": "印度",
           "traffic": "500+",
           "related": [
             {
-              "url": "https://www.deccanchronicle.com/entertainment/ott/dhanushs-om-ott-release-date-2012212"
+              "url": "https://saamtv.esakal.com/sports/will-yashasvi-jaiswal-leave-rajasthan-royals-he-himself-responds-to-the-trade-rumors-ahead-of-ipl-2027-sjk95"
             },
             {
-              "url": "https://www.hindustantimes.com/telugu/entertainment/om-ott-release-date-dhanush-mammootty-spy-thriller-movie-netflix-streaming-in-telugu-261796742654122.html"
+              "url": "https://www.lokmat.com/cricket/news/ipl-2027-yashasvi-jaiswal-trade-hits-ipl-rule-roadblock-dc-and-rr-david-miller-and-samir-rizvi-likely-to-rajasthan-royals-need-other-8-franchises-consent-report-a1004/"
             }
           ],
-          "topicKey": "0c07d347293543d6cfc5c2de76212ee00e4597122ee3f2cf41cdfd4f8933e7d1",
-          "translationKey": "b452109a06ac6032c471d1c40eeb4cfdbc4d270929484d86555d56981830a6eb",
-          "titleZh": "om 水獭释放日期",
-          "summaryZh": "延伸报道：Dhanush的OM OTT发布日期!"
+          "topicKey": "63e9ef3c9739d666b8f44f68ef37d172a2fb876b56c1a8dc1f30b05f77271f38",
+          "translationKey": "0c3ef49aa1aa737a0cd1265aa636f181867fbb2c303a4bf0be1571b1faece2eb",
+          "titleZh": "大卫磨坊机",
+          "summaryZh": ""
         },
         {
-          "id": "trend:IN:sagar kalyan",
-          "url": "https://trends.google.com/trending?geo=IN&q=sagar+kalyan",
+          "id": "trend:IN:sa vs ban",
+          "url": "https://trends.google.com/trending?geo=IN&q=sa+vs+ban",
           "source": "Google Trends",
-          "time": "2026-12-10T14:50:00+00:00",
+          "time": "2026-12-10T15:20:00+00:00",
+          "kind": "地区搜索趋势",
+          "region": "印度",
+          "traffic": "20000+",
+          "related": [
+            {
+              "url": "https://m.cricbuzz.com/live-cricket-scores/148001/ban-vs-rsa-3rd-odi-bangladesh-tour-of-south-africa-2026"
+            },
+            {
+              "url": "https://www.icc-cricket.com/tournaments/icc-cricket-world-cup-2027/news/south-africa-create-history-at-cape-town-in-cwc27-warning"
+            }
+          ],
+          "topicKey": "a4de8c95259ae38433a43a72f02d3b6adef77017b416b42429407e98493373d8",
+          "translationKey": "d5ef0a64940658158657fbde448b084be7b3749a5ebdf6dbe347ffddd858ad0b",
+          "titleZh": "sa vs 禁令",
+          "summaryZh": "延伸报道：RSA vs BAN, 3rd ODI, Bangladesh Tour of South Africa, 2026 - 评语"
+        },
+        {
+          "id": "trend:IN:gulf giants vs dubai capitals match scorecard",
+          "url": "https://trends.google.com/trending?geo=IN&q=gulf+giants+vs+dubai+capitals+match+scorecard",
+          "source": "Google Trends",
+          "time": "2026-12-10T15:20:00+00:00",
           "kind": "地区搜索趋势",
           "region": "印度",
           "traffic": "1000+",
-          "related": [
-            {
-              "url": "https://m.cricbuzz.com/live-cricket-scores/175400/mie-vs-gg-22nd-match-international-league-t20-2026"
-            },
-            {
-              "url": "https://betting.betfair.com/cricket/international-league-t20/ilt20-tips-matches-22-and-23-dutch-top-bat-blasters-at-12s-and-22s-071226-194.html"
-            }
-          ],
-          "topicKey": "9df00a2836a89726dd90f82a68e2aa9af0de61d5f13775c430a070259bd2a57e",
-          "translationKey": "25847dd4224bd1d056029f246ed761f7f131fd0887abe8b1f52421159dab1d86",
-          "titleZh": "萨加尔·卡利亚",
-          "summaryZh": "延伸报道：GG vs MIE，第22届火柴赛，国际联盟T20 2026 - 评论"
-        },
-        {
-          "id": "trend:IN:lottery sambad today",
-          "url": "https://trends.google.com/trending?geo=IN&q=lottery+sambad+today",
-          "source": "Google Trends",
-          "time": "2026-12-10T14:50:00+00:00",
-          "kind": "地区搜索趋势",
-          "region": "印度",
-          "traffic": "2000+",
-          "related": [
-            {
-              "url": "https://www.goodreturns.in/news/nagaland-state-dear-lottery-result-today-live-10-12-2026-1-pm-6-pm-8-pm-lottery-sambad-winners-list-1552789.html"
-            },
-            {
-              "url": "https://www.easternmirrornagaland.com/nagaland-state-lottery-sambad-dear-regal-wednesday-result-for-december-9-2026"
-            }
-          ],
-          "topicKey": "05efe3b1d8b536e3ff9c229e14ee04f874eed3238be332982dffab6f2875725b",
-          "translationKey": "c9132dca8ac4e8561e89141e792f996cfb0ba1d06f88c8fd8b2bbdeb94860c94",
-          "titleZh": "今天的彩票桑贝德",
-          "summaryZh": "延伸报道：Nagaland State Dear Lotery Results Today LIVE, 10-12-2026 1 PM 6 PM 8 PM 彩票 Sambad, Full Winners List"
-        },
-        {
-          "id": "trend:IN:dubai capitals vs gulf giants match scorecard",
-          "url": "https://trends.google.com/trending?geo=IN&q=dubai+capitals+vs+gulf+giants+match+scorecard",
-          "source": "Google Trends",
-          "time": "2026-12-10T14:50:00+00:00",
-          "kind": "地区搜索趋势",
-          "region": "印度",
-          "traffic": "200+",
           "related": [
             {
               "url": "https://m.cricbuzz.com/live-cricket-scores/175413/gg-vs-dcp-25th-match-international-league-t20-2026"
@@ -1077,94 +1237,28 @@
               "url": "https://www.cricketworld.com/match-predictions-international-league-t20-2026-25th-match-dubai-capitals-vs-gulf-giants-december-10th/114713.htm"
             }
           ],
-          "topicKey": "2e43375341d5a18664eebfdc87b53cf5b084047a62294beac0f6142affc59103",
-          "translationKey": "26e05767cf8630d1a5504a74a61fe6b97e4fffd64c1835ebba7ada7a120349ff",
-          "titleZh": "Dubai 首都与海湾巨头匹配计分卡",
+          "topicKey": "620af7a67ca37aa9ff0da15d79cdcecbe938365f2bde3b78c001859723fd3e2a",
+          "translationKey": "883678d7f3c6fe0a1a83d16c5dc275940ef314c1a45e8372f140e34a82cb28d4",
+          "titleZh": "海湾巨头与都拜首都匹配计分卡",
           "summaryZh": "延伸报道：DCP vs GG， 25th Match， 国际联盟 T20 2026 - 评注"
         },
         {
-          "id": "trend:IN:brand",
-          "url": "https://trends.google.com/trending?geo=IN&q=brand",
+          "id": "trend:IN:heinrich klaasen",
+          "url": "https://trends.google.com/trending?geo=IN&q=heinrich+klaasen",
           "source": "Google Trends",
-          "time": "2026-12-10T14:50:00+00:00",
-          "kind": "地区搜索趋势",
-          "region": "印度",
-          "traffic": "200+",
-          "related": [
-            {
-              "url": "https://brandequity.economictimes.indiatimes.com/news/business-of-brands/prestige-wants-to-move-beyond-its-moms-brand-image/136602523"
-            },
-            {
-              "url": "https://www.deccanchronicle.com/business/companies/pre-2012649"
-            }
-          ],
-          "topicKey": "04a9fba2f0c404565e6b9c8a4eca48d424f229222e391ab82ccfdb98958925db",
-          "translationKey": "6a4dec3220a68a41550dfef5388d6fde249af4efadbf91417a7b5751850b856b",
-          "titleZh": "品牌",
-          "summaryZh": "延伸报道：Prestige想要超越它'妈妈'的品牌形象"
-        },
-        {
-          "id": "trend:IN:भारत मौसम विज्ञान विभाग",
-          "url": "https://trends.google.com/trending?geo=IN&q=%E0%A4%AD%E0%A4%BE%E0%A4%B0%E0%A4%A4+%E0%A4%AE%E0%A5%8C%E0%A4%B8%E0%A4%AE+%E0%A4%B5%E0%A4%BF%E0%A4%9C%E0%A5%8D%E0%A4%9E%E0%A4%BE%E0%A4%A8+%E0%A4%B5%E0%A4%BF%E0%A4%AD%E0%A4%BE%E0%A4%97",
-          "source": "Google Trends",
-          "time": "2026-12-10T14:30:00+00:00",
+          "time": "2026-12-10T15:20:00+00:00",
           "kind": "地区搜索趋势",
           "region": "印度",
           "traffic": "500+",
           "related": [
             {
-              "url": "https://www.bbc.com/hindi/articles/cvde1prpg4r2o"
-            },
-            {
-              "url": "https://navbharatlive.com/india/cyclone-kaani-live-fast-growing-cyclone-kani-could-hit-several-indian-states-sdr12"
+              "url": "https://m.cricbuzz.com/player-match-performance/match/175400/player/10209/batting?inningsId=2"
             }
           ],
-          "topicKey": "c712ff5b6fd50b86be38078bb02740a4dceb85f1144be81e6e7aa9006b2dadec",
-          "translationKey": "acfc2c193d3add21c80a838b6b4c173976059783cf1bb218107836978da9864e",
-          "titleZh": "",
-          "summaryZh": ""
-        },
-        {
-          "id": "trend:IN:virat kohli",
-          "url": "https://trends.google.com/trending?geo=IN&q=virat+kohli",
-          "source": "Google Trends",
-          "time": "2026-12-10T14:30:00+00:00",
-          "kind": "地区搜索趋势",
-          "region": "印度",
-          "traffic": "500+",
-          "related": [
-            {
-              "url": "https://www.thehindu.com/sport/cricket/gambhir-if-he-stays-should-favour-pragmatism-over-drama/article71791629.ece"
-            },
-            {
-              "url": "https://indianexpress.com/article/sports/cricket/ravi-shastri-gautam-gambhir-dig-hold-a-bat-10998814/"
-            }
-          ],
-          "topicKey": "9eaadd76143195ad0a6732a8eb69be73c69355950bab5519a1a3e04df2b03e6e",
-          "translationKey": "89076bbc27d6eeddf9be570c604c1fb71f22c979678eae4feb64f8604f09da2a",
-          "titleZh": "维拉特·科赫利",
-          "summaryZh": "延伸报道：Gambhir，如果他留下来，应该偏爱实用主义而不是戏剧主义"
-        },
-        {
-          "id": "trend:IN:chennaiyin fc",
-          "url": "https://trends.google.com/trending?geo=IN&q=chennaiyin+fc",
-          "source": "Google Trends",
-          "time": "2026-12-10T14:20:00+00:00",
-          "kind": "地区搜索趋势",
-          "region": "印度",
-          "traffic": "2000+",
-          "related": [
-            {
-              "url": "https://www.indiansuperleague.com/news/churchill-look-to-halt-chennaiyin-juggernaut"
-            },
-            {
-              "url": "https://www.thehindu.com/sport/upbeat-chennaiyin-fc-braces-for-churchill-test/article71796556.ece"
-            }
-          ],
-          "topicKey": "715d1890f33e3424d771e636ad8e93e850e10271ef4b537cd56a397fee917469",
-          "translationKey": "45cd6dc44d2ce37e4e0bc270b79e03e2c0b3cb8d95e40ec09781f4962b6df033",
-          "titleZh": "fc 杂环素",
-          "summaryZh": "延伸报道：丘吉尔想阻止陈纳依·贾格纳乌特"
+          "topicKey": "eb08b7bacf3ffcbf9c67dd1f833779a461f17baf9de0ffefcd7e689ccb68641e",
+          "translationKey": "fab934e67f3a325b653ef774d68756247cc3f026fcf15c4258c9212c16462950",
+          "titleZh": "海因里希·克莱森",
+          "summaryZh": "延伸报道：Live 板球积分， 排程， 最新新闻， Stats & Videos"
         }
       ]
     },
@@ -1172,214 +1266,217 @@
       "name": "Google Trends · 巴西",
       "section": "topics",
       "status": "ok",
-      "updatedAt": "2026-12-10T15:23:29+00:00",
+      "updatedAt": "2026-12-10T16:05:12+00:00",
       "items": [
         {
-          "id": "trend:BR:vacina",
-          "url": "https://trends.google.com/trending?geo=BR&q=vacina",
+          "id": "trend:BR:rdna",
+          "url": "https://trends.google.com/trending?geo=BR&q=rdna",
           "source": "Google Trends",
-          "time": "2026-12-10T15:00:00+00:00",
+          "time": "2026-12-10T15:40:00+00:00",
           "kind": "地区搜索趋势",
           "region": "巴西",
           "traffic": "200+",
           "related": [
             {
-              "url": "https://noticias.uol.com.br/saude/ultimas-noticias/redacao/2026/12/10/vacina-brasileira-sera-testada-contra-reinfeccao-no-senegal.ghtm"
+              "url": "https://wccftech.com/amd-rdna-5-gfx13-support-advances-with-more-mesa-27-0-updates/"
             },
             {
-              "url": "https://agencia.fiocruz.br/vacina-contra-esquistossomose-avanca-para-nova-etapa-de-testes-clinicos"
+              "url": "https://videocardz.com/newz/amd-rdna-5-expands-compute-user-sgpr-capacity-and-on-chip-shared-memory"
             }
           ],
-          "topicKey": "191227bab52f7436a9b9b86825befb48b65bfaa84ea1605fb8fb268fc3af268d",
-          "translationKey": "5d2a767ca16a979e65fa05d8f184a41a21d7335a983f46891d8933e7814ed548",
-          "titleZh": "疫苗",
-          "summaryZh": "延伸报道：巴西血吸虫病疫苗将在塞内加尔测试"
+          "topicKey": "cc4bd0f0eae1d3630dced4385a2cb6924e630b8870d861a060171a961fc5de5e",
+          "translationKey": "270e03f27a0dd083553c478da0f641ffeb08497422df11400465643bbfcdeb05",
+          "titleZh": "尔纳",
+          "summaryZh": "延伸报道：AMD的 RDNA 5 GPU 将 MAL 缓存放入后期表 27.0 补丁， 但双重计算 SGPR 到 32"
         },
         {
-          "id": "trend:BR:q2 ingressos",
-          "url": "https://trends.google.com/trending?geo=BR&q=q2+ingressos",
+          "id": "trend:BR:cargo público",
+          "url": "https://trends.google.com/trending?geo=BR&q=cargo+p%C3%BAblico",
           "source": "Google Trends",
-          "time": "2026-12-10T14:50:00+00:00",
+          "time": "2026-12-10T15:40:00+00:00",
           "kind": "地区搜索趋势",
           "region": "巴西",
           "traffic": "200+",
           "related": [
             {
-              "url": "https://gshow.globo.com/multishow/premio-multishow/video/chitaozinho-xororo-falam-sobre-aposentadoria-e-retorno-de-sandy-e-junior-os-palcos-15322554.ghtml"
+              "url": "https://www.cartacapital.com.br/justica/stf-derruba-lei-do-parana-que-permitia-mudanca-de-cargo-publico-sem-concurso/"
             },
             {
-              "url": "https://www.estrelando.com.br/nota/2026/12/10/chitaozinho-&-xororo-agitam-o-pr%C3%AAmio-multishow-2026-com-apresentacao-especial-339950"
+              "url": "https://conjur.com.br/2026-dez-09/stf-invalida-regras-de-carreiras-do-parana-mas-preserva-reenquadramentos/"
             }
           ],
-          "topicKey": "a917ebdd48a09b52d50b6f41d27dab3a1164cb3564f1f552216c9360277ad756",
-          "translationKey": "3a1a29382a1f89d6210c2ed6091cd1519abad63c78d4b8eea306ad866b9d39a4",
-          "titleZh": "q2 罚单",
-          "summaryZh": "延伸报道：Chitãozinho & Xororó讲述了桑迪和Junior的退休和回归阶段。"
+          "topicKey": "fbbf3b96d566e67b65708cc02937604dcb82a18e5a246fe51f51821ae3111ac4",
+          "translationKey": "32a16c89890e468c39bef21f2aa22c0122760a7fc375a43cf544b00b2d3a2717",
+          "titleZh": "公职",
+          "summaryZh": "延伸报道：STF 推翻允许无争议地改变公职的巴拉那州法律"
         },
         {
-          "id": "trend:BR:cosan s.a.",
-          "url": "https://trends.google.com/trending?geo=BR&q=cosan+s.a.",
+          "id": "trend:BR:johan carbonero",
+          "url": "https://trends.google.com/trending?geo=BR&q=johan+carbonero",
           "source": "Google Trends",
-          "time": "2026-12-10T14:50:00+00:00",
-          "kind": "地区搜索趋势",
-          "region": "巴西",
-          "traffic": "100+",
-          "related": [
-            {
-              "url": "https://valor.globo.com/empresas/noticia/2026/12/10/cosan-vende-10-da-rumo-e-busca-novos-desinvestimentos.ghtml"
-            },
-            {
-              "url": "https://braziljournal.com/breaking-cosan-vende-10-da-rumo-a-cofco-por-r-3-4-bilhoes"
-            }
-          ],
-          "topicKey": "bf81a562d7e6da4c0162a82b0e13c7a69a24aefe43130b3461fa9e9259d374e3",
-          "translationKey": "d53f1ee210fc3efe12d17922ee7cce16d8febf7109393c3ede3bbfb48b0567e0",
-          "titleZh": "(原始内容存档于2018-09-21). Cosan S.a。",
-          "summaryZh": "延伸报道：柯桑卖了10%的鲁莫酒 并寻求新的撤资"
-        },
-        {
-          "id": "trend:BR:luiz fux",
-          "url": "https://trends.google.com/trending?geo=BR&q=luiz+fux",
-          "source": "Google Trends",
-          "time": "2026-12-10T14:40:00+00:00",
+          "time": "2026-12-10T15:40:00+00:00",
           "kind": "地区搜索趋势",
           "region": "巴西",
           "traffic": "200+",
           "related": [
             {
-              "url": "https://www.cnnbrasil.com.br/blogs/luisa-martins/politica/dino-pede-para-fachin-pautar-acao-sobre-5x2/"
+              "url": "https://www.terra.com.br/esportes/internacional/carbonero-bernabei-bruno-gomes-vitinho-alan-patrick-aguirre-villagra-paulinho-matheus-bahia-e-borre-os-10-jogadores-do-internacional-com-mais-dribles-certos-no-brasileirao-2026,86fd77cc8ac54bbc0975c884a6418b33e8shj03p.html"
             },
             {
-              "url": "https://sbtnews.sbt.com.br/noticia/politica/fim-da-6x1-fux-retira-pedido-para-julgamento-presencial-sobre-transicao"
+              "url": "https://www.terra.com.br/esportes/internacional/carbonero-bruno-gomes-vitinho-alan-patrick-villagra-matheus-bahia-bernabei-alerrandro-paulinho-e-borre-os-10-jogadores-do-internacional-que-mais-sofreram-faltas-no-brasileirao-2026,f48663eddd6bb7f942c996fc23330a35kadbcrqf.html"
             }
           ],
-          "topicKey": "4906c486dfd054fc67b281bc701a25d86058d10cf005f16ef896f0cb998bfd9a",
-          "translationKey": "fe3281bf62eba71c6a10660bf82e83fa872262f6a90edf097df2f6cb72d4515a",
-          "titleZh": "光滑绒毛",
-          "summaryZh": "延伸报道：迪诺请法钦在5x2上指导行动"
+          "topicKey": "b592794900e33d834bb39949817d874012642eeacecce6d7e852a71de6a6830e",
+          "translationKey": "99c252fb9049dbfe2deecf70003f2560a3bc43b34cb8b211655740806003bbcc",
+          "titleZh": "约汉·碳罗",
+          "summaryZh": "延伸报道：卡博内罗，伯纳贝伊，布鲁诺·戈梅斯，维廷霍，艾伦·帕特里克，阿吉雷，比利亚格拉，保林霍，马修斯·巴伊亚和博雷：2026年巴西埃朗最右倾的10名国际球员。"
         },
         {
-          "id": "trend:BR:austrália",
-          "url": "https://trends.google.com/trending?geo=BR&q=austr%C3%A1lia",
+          "id": "trend:BR:visionquest",
+          "url": "https://trends.google.com/trending?geo=BR&q=visionquest",
           "source": "Google Trends",
-          "time": "2026-12-10T14:30:00+00:00",
-          "kind": "地区搜索趋势",
-          "region": "巴西",
-          "traffic": "200+",
-          "related": [
-            {
-              "url": "https://g1.globo.com/tecnologia/noticia/2026/12/10/um-ano-apos-restricao-de-redes-sociais-para-menores-de-16-anos-na-australia-estudo-mostra-que-maioria-dos-adolescentes-ainda-navega-nelas.ghtml"
-            },
-            {
-              "url": "https://noticias.uol.com.br/internacional/ultimas-noticias/2026/12/09/tiktok-recebe-1-multa-sob-lei-australiana-que-restringe-redes-a-menores.ghtm"
-            }
-          ],
-          "topicKey": "a6fa7df2d4685ebecadc335ce12b68caa1d7c52b8b646cb532066c22e7cf0c48",
-          "translationKey": "c865d36e87fd48a323c230930fb47c2febeb78422a75dc330164b5f1ec52f015",
-          "titleZh": "澳大利亚",
-          "summaryZh": "延伸报道：在澳大利亚对16岁以下儿童进行社交媒体限制一年之后，一项研究表明，大多数青少年仍然在他们身上航行。"
-        },
-        {
-          "id": "trend:BR:emma mackey",
-          "url": "https://trends.google.com/trending?geo=BR&q=emma+mackey",
-          "source": "Google Trends",
-          "time": "2026-12-10T14:30:00+00:00",
-          "kind": "地区搜索趋势",
-          "region": "巴西",
-          "traffic": "100+",
-          "related": [
-            {
-              "url": "https://www.papelpop.com/2026/12/narnia-o-sobrinho-do-mago-com-mais-de-2-metros-de-altura-emma-mackey-se-transforma-em-versao-roqueira-de-feiticeira-branca/"
-            },
-            {
-              "url": "https://radiomixfm.com.br/narnia-emma-mackey-feiticeira-branca-vogue/"
-            }
-          ],
-          "topicKey": "98a478f54046fe23d1cb6bb5d9e95f24c4d73989a5b92315de22d2669f8fc7bd",
-          "translationKey": "f99662c993a2482cde691b095ea9c56e6908d58eeda20d68b4b0b74c3620cfae",
-          "titleZh": "爱玛 Mackey",
-          "summaryZh": "延伸报道：\"纳尼亚：巫师的侄子\"：高2米以上，艾玛·麦基成为\"白女巫\"的摇滚版本。"
-        },
-        {
-          "id": "trend:BR:sargento",
-          "url": "https://trends.google.com/trending?geo=BR&q=sargento",
-          "source": "Google Trends",
-          "time": "2026-12-10T14:30:00+00:00",
-          "kind": "地区搜索趋势",
-          "region": "巴西",
-          "traffic": "100+",
-          "related": [
-            {
-              "url": "https://g1.globo.com/mt/mato-grosso/noticia/2026/12/09/cac-e-preso-suspeito-de-matar-sargento-da-pm-apos-discussao-em-cuiaba.ghtml"
-            },
-            {
-              "url": "https://www.gazetadigital.com.br/editorias/policia/assassino-de-sargento-e-preso-em-megaoperacao-da-pm/867549"
-            }
-          ],
-          "topicKey": "e75b327e7bb0424646590a6cd9e4099b407bcda44b942ef8e2d946d628c111f5",
-          "translationKey": "99d1715d1ba9d62ad05a74837f43cd173549d80e6bacf7d43a9e3a405ade48ae",
-          "titleZh": "军士长",
-          "summaryZh": "延伸报道：CAC在Cuiabá公寓讨论后被捕，涉嫌杀害PM中士;视频"
-        },
-        {
-          "id": "trend:BR:al faisaly x al khaleej",
-          "url": "https://trends.google.com/trending?geo=BR&q=al+faisaly+x+al+khaleej",
-          "source": "Google Trends",
-          "time": "2026-12-10T14:10:00+00:00",
+          "time": "2026-12-10T15:30:00+00:00",
           "kind": "地区搜索趋势",
           "region": "巴西",
           "traffic": "500+",
           "related": [
             {
-              "url": "https://www.bbc.com/sport/football/live/cm894k3lx7y9t"
-            }
-          ],
-          "topicKey": "4049134a98faaf48a41f982e7147020904250ab6406a324f9250594da79384ec",
-          "translationKey": "826faf5df1b4da2cee83bab85394f38a6a679d899071d481c0d0753512a6b4ea",
-          "titleZh": "al-faisaly x al-khaleej 互联网档案馆的存檔，存档日期2013-12-22。",
-          "summaryZh": "延伸报道：Al Faisaly vs Al Khaleej： 沙特Pro联盟统计和头对头"
-        },
-        {
-          "id": "trend:BR:casa",
-          "url": "https://trends.google.com/trending?geo=BR&q=casa",
-          "source": "Google Trends",
-          "time": "2026-12-10T14:10:00+00:00",
-          "kind": "地区搜索趋势",
-          "region": "巴西",
-          "traffic": "500+",
-          "related": [
-            {
-              "url": "https://www.infomoney.com.br/business/minha-casa-minha-vida-abrainc-discute-nova-faixa-para-imoveis-de-ate-r-14-milhao/"
+              "url": "https://www.yahoo.com/entertainment/movies/articles/ahead-avengers-doomsday-kevin-feige-105934547.html"
             },
             {
-              "url": "https://www.estadao.com.br/economia/minha-casa-minha-vida-abrainc-retomara-conversas-com-o-governo-para-criar-faixa-5/"
+              "url": "https://collider.com/avengers-doomsday-scarlet-witch-visionquest-return-kevin-feige/"
             }
           ],
-          "topicKey": "b3813027ed2150ec3449f0716cf53c5d4a632486136365bd23e19c372884553f",
-          "translationKey": "3e777589f49633f1e3d0593c813ad1128d8406ba1b1e08ee96bb95770d6313bf",
-          "titleZh": "My Home， My Life： Abrainc讨论高达140万雷亚尔的房地产新轨迹",
+          "topicKey": "a73ec844790345cb87ecd11f268a7f9f40b5287c2da266cee5be296145f70936",
+          "translationKey": "10f00fb2835bf30b31566ada435092cceb3720167bd4a370813f5b328bc58cab",
+          "titleZh": "愿景",
+          "summaryZh": "延伸报道：\"复仇者前行：末日\" 凯文·费格终于揭晓了 他们是如何让万达回到\"视觉之旅\"决赛的"
+        },
+        {
+          "id": "trend:BR:drone",
+          "url": "https://trends.google.com/trending?geo=BR&q=drone",
+          "source": "Google Trends",
+          "time": "2026-12-10T15:30:00+00:00",
+          "kind": "地区搜索趋势",
+          "region": "巴西",
+          "traffic": "200+",
+          "related": [
+            {
+              "url": "https://www.france24.com/en/europe/20261209-ukrainian-air-strike-hits-russian-port-city-of-taganrog-local-governor-says"
+            },
+            {
+              "url": "https://kyivindependent.com/ukraine-reportedly-strikes-drone-factory-in-russias-taganrog-at-least-27-injured/"
+            }
+          ],
+          "topicKey": "79da076caae649f460e40f9b65319100a0b57230a9c44fc5c86af0b3c93cbc07",
+          "translationKey": "94c4a2e900f96e7e7a777fde17277f93a3c7ac009c0bbfc6db26f2a3f1ecc8db",
+          "titleZh": "无人驾驶飞机",
+          "summaryZh": "延伸报道：俄罗斯港口城市Taganrog遭到乌克兰致命空袭，"
+        },
+        {
+          "id": "trend:BR:marcelo teixeira",
+          "url": "https://trends.google.com/trending?geo=BR&q=marcelo+teixeira",
+          "source": "Google Trends",
+          "time": "2026-12-10T15:30:00+00:00",
+          "kind": "地区搜索趋势",
+          "region": "巴西",
+          "traffic": "100+",
+          "related": [
+            {
+              "url": "https://www.estadao.com.br/esportes/futebol/teixeira-defende-socorro-federal-e-diz-que-familia-neymar-nao-exige-o-que-o-santos-nao-suporta/"
+            },
+            {
+              "url": "https://ge.globo.com/sp/santos-e-regiao/futebol/times/santos/noticia/2026/12/07/fim-de-ciclo-veja-quem-termina-o-ano-em-baixa-no-santos-e-pode-sair.ghtml"
+            }
+          ],
+          "topicKey": "c39abc60c307df8db5fe557caeeed30a0c4ae51170a33db3f927afb4cb4e6122",
+          "translationKey": "098711ba64077ef03e8f520b60e07e18ef58368ce57462e287e120d58da57e8f",
+          "titleZh": "马尔切洛·泰克斯埃拉",
+          "summaryZh": "延伸报道：Teixeira捍卫联邦援助， 并说Neymar家庭`不需要桑托斯不支持的东西'。"
+        },
+        {
+          "id": "trend:BR:jeff machado",
+          "url": "https://trends.google.com/trending?geo=BR&q=jeff+machado",
+          "source": "Google Trends",
+          "time": "2026-12-10T15:20:00+00:00",
+          "kind": "地区搜索趋势",
+          "region": "巴西",
+          "traffic": "200+",
+          "related": [
+            {
+              "url": "https://g1.globo.com/rj/rio-de-janeiro/rj1/video/caso-jeff-machado-comeca-juri-de-produtor-acusado-de-matar-ator-para-esconder-golpe-de-r-23-mil-no-rio-15323689.ghtml"
+            },
+            {
+              "url": "https://oglobo.globo.com/rio/noticia/2026/12/10/caso-jeff-machado-que-esse-mentiroso-covarde-receba-a-pena-maxima-diz-mae-do-ator-ao-chegar-para-julgamento.ghtml"
+            }
+          ],
+          "topicKey": "0a44b88b2897172e319e30acfd133747841d1348aa38c05bc064abd9cc6d6bac",
+          "translationKey": "d2ca964090fa8164da924e41c66ea840f5264573fdb76c94ddbf3865d61f906d",
+          "titleZh": "Jeff Machado案：开始制作陪审团 被控杀害演员 掩盖在里约的2万3千卢比",
           "summaryZh": ""
         },
         {
-          "id": "trend:BR:crocodilos",
-          "url": "https://trends.google.com/trending?geo=BR&q=crocodilos",
+          "id": "trend:BR:rodovia",
+          "url": "https://trends.google.com/trending?geo=BR&q=rodovia",
           "source": "Google Trends",
-          "time": "2026-12-10T14:10:00+00:00",
+          "time": "2026-12-10T15:10:00+00:00",
+          "kind": "地区搜索趋势",
+          "region": "巴西",
+          "traffic": "500+",
+          "related": [
+            {
+              "url": "https://g1.globo.com/mt/mato-grosso/noticia/2026/12/10/batida-entre-carreta-e-caminhonete-deixa-cinco-mortos-em-rodovia-de-mt.ghtml"
+            },
+            {
+              "url": "https://imirante.com/noticias/maranhao/2026/12/10/cinco-trabalhadores-morrem-acidente-quando-voltavam-maranhao-passar-fim-ano"
+            }
+          ],
+          "topicKey": "21935d7912584a19f485bffa838fe1a789eb3fa0242b3e82b15a12170ceda806",
+          "translationKey": "9160be6d78390c1541d620cc859c7e47609a219d358171499728b492c313d12f",
+          "titleZh": "高速公路",
+          "summaryZh": "延伸报道：在马车和卡车之间被击中 造成5人死亡 在MT公路上"
+        },
+        {
+          "id": "trend:BR:centrão",
+          "url": "https://trends.google.com/trending?geo=BR&q=centr%C3%A3o",
+          "source": "Google Trends",
+          "time": "2026-12-10T15:10:00+00:00",
           "kind": "地区搜索趋势",
           "region": "巴西",
           "traffic": "200+",
           "related": [
             {
-              "url": "https://g1.globo.com/mundo/noticia/2026/12/09/equador-recupera-crocodilos-usados-por-grupo-para-desaparecer-com-vitimas.ghtml"
+              "url": "https://g1.globo.com/politica/blog/valdo-cruz/post/2026/12/10/de-olho-nas-negociacoes-por-vagas-no-lula-4-centrao-e-frente-ampla-votam-em-peso-a-favor-de-ajuste-fiscal-na-camara.ghtml"
             },
             {
-              "url": "https://www.cnnbrasil.com.br/internacional/crocodilos-sao-encontrados-em-centro-de-tortura-de-faccao-no-equador/"
+              "url": "https://www.congressoemfoco.com.br/noticia/132344/votos-do-pl-a-favor-do-ajuste-fiscal-de-lula-quase-triplicam-na-camara"
             }
           ],
-          "topicKey": "9f43b1b29ed5573f18c5b24b08ab3499f1c8f0dd7d84417347db15c38908d25e",
-          "translationKey": "ee8c376c85582c3984c989304b6fb19cf442958da797cd16640184bbadebc62d",
-          "titleZh": "鳄鱼",
-          "summaryZh": "延伸报道：厄瓜多尔恢复了被派别用来与受害者尸体一起消失的鳄鱼。"
+          "topicKey": "5978b4c5282611d7d7f7a1573332f13c7a07a5a390d1db5e10b86cd383675300",
+          "translationKey": "a5082bc03b315ee542629acd3f5885a792f0e29ce5ef2bc57c3c787ac0a85106",
+          "titleZh": "百分点",
+          "summaryZh": "延伸报道：关注卢拉4号、Centrão和Front Wide Whead 投票支持众议院财政调整"
+        },
+        {
+          "id": "trend:BR:day trading",
+          "url": "https://trends.google.com/trending?geo=BR&q=day+trading",
+          "source": "Google Trends",
+          "time": "2026-12-10T15:10:00+00:00",
+          "kind": "地区搜索趋势",
+          "region": "巴西",
+          "traffic": "100+",
+          "related": [
+            {
+              "url": "https://investinglive.com/technical-analysis/if-you-re-trading-prop-today-on-the-s-p-500-here-are-some-useful-key-price-levels-to-keep-in-mind/"
+            },
+            {
+              "url": "https://www.chinadaily.com.cn/a/202612/10/WS6b19fd3ce4b03ebf851a14fb.html"
+            }
+          ],
+          "topicKey": "94dbe22d556feac230d8b9c4e4677c0424786600e497420bb64391cde559f5d2",
+          "translationKey": "3ccb43ae1d6db499a78d39036970aa3266b6702b707b68daeb87f053b002cda5",
+          "titleZh": "每日交易",
+          "summaryZh": "延伸报道：如果你今天在S&P500上交易道具，这里有一些有用的关键价格水平来记住。"
         }
       ]
     },
@@ -1387,8 +1484,22 @@
       "name": "Google Trends · 香港",
       "section": "topics",
       "status": "ok",
-      "updatedAt": "2026-12-10T15:23:29+00:00",
+      "updatedAt": "2026-12-10T16:05:12+00:00",
       "items": [
+        {
+          "id": "trend:HK:高樂花園",
+          "url": "https://trends.google.com/trending?geo=HK&q=%E9%AB%98%E6%A8%82%E8%8A%B1%E5%9C%92",
+          "source": "Google Trends",
+          "time": "2026-12-10T15:10:00+00:00",
+          "kind": "地区搜索趋势",
+          "region": "香港",
+          "traffic": "200+",
+          "related": [],
+          "topicKey": "967fff50daba430c24af9b9fe072d9aee4339a834c855443f1a16af986d3b2c5",
+          "translationKey": "7f9f9fe7d0c4e4e6ce9fc06c9b098aa55c0f825f4fd036dfb856c7340d5d6d43",
+          "titleZh": "高樂花園",
+          "summaryZh": ""
+        },
         {
           "id": "trend:HK:定期 存款",
           "url": "https://trends.google.com/trending?geo=HK&q=%E5%AE%9A%E6%9C%9F+%E5%AD%98%E6%AC%BE",
@@ -1459,7 +1570,7 @@
           "time": "2026-12-10T13:30:00+00:00",
           "kind": "地区搜索趋势",
           "region": "香港",
-          "traffic": "100+",
+          "traffic": "200+",
           "related": [
             {
               "url": "https://www.mpweekly.com/entertainment/article/%E9%A1%8F%E5%BF%97%E6%81%92%E5%8F%B0%E6%85%B6%E4%B8%AD%E5%A4%A7%E7%8D%8E%E5%B1%A5%E8%A1%8C%E6%89%BF%E8%AB%BE%E8%AB%8B%E9%A3%9F%E9%A3%AF%E3%80%80-%E7%89%B9%E5%88%A5%E7%92%B0%E7%AF%80%E7%8D%BB%E9%BB%83"
@@ -1486,7 +1597,7 @@
               "url": "https://www.hk01.com/%E7%A4%BE%E6%9C%83%E6%96%B0%E8%81%9E/60420324/%E5%85%B6%E5%A3%AB%E9%9B%86%E5%9C%98%E7%88%AD%E7%94%A2%E6%A1%88-%E9%95%B7%E5%A5%B3%E5%91%A8%E8%8E%89%E8%8E%89%E4%B8%8D%E6%9C%8D%E7%88%B6%E8%82%A1%E4%BB%BD%E7%B5%A6%E4%BA%94%E5%A6%B9-%E6%B1%82%E6%92%A4%E9%81%BA%E5%9B%91%E6%95%97%E8%A8%B4"
             },
             {
-              "url": "https://www.kinliu.hk/template/538814.html?id=58"
+              "url": "https://www.kinliu.hk/news/%E8%B3%AA%E7%96%91%E7%88%B6%E8%A6%AA%E5%91%A8%E4%BA%A6%E5%8D%BF%E9%81%BA%E5%9B%91%E6%9C%89%E6%95%88%E6%80%A7-%E9%95%B7%E5%A5%B3%E5%91%A8%E8%8E%89%E8%8E%89%E6%95%97%E8%A8%B4-%E9%AB%98%E9%99%A2%E8%A3%81%E5%AE%9A%E6%9C%80%E5%BE%8C%E9%81%BA%E5%9B%91%E6%9C%89%E6%95%88-%E4%BA%94%E5%A5%B3%E5%91%A8%E8%95%99%E8%95%99%E7%B9%BC%E6%89%BF%E5%85%AD%E6%88%90%E5%85%B6%E5%A3%AB%E8%82%A1%E4%BB%BD/538814.html"
             }
           ],
           "topicKey": "10cddf95ad0f82f43af25f7f4372b1ad3e756f4ad10757eae0fa9cc4ab7efa59",
@@ -1507,7 +1618,7 @@
               "url": "https://www.cnbc.com/2026/12/10/cpi-inflation-report-november-2026.html"
             },
             {
-              "url": "https://www.bastillepost.com/global/article/6443872-inflation-likely-stayed-high-last-month-even-as-gas-prices-fell"
+              "url": "https://finance.yahoo.com/economy/article/november-cpi-report-is-expected-to-show-problematic-inflation-picture-212145956.html"
             }
           ],
           "topicKey": "5d2ada361b47f8411cc7140b300861fd561bc77297247b0e58de37666e5b0a7b",
@@ -1525,16 +1636,16 @@
           "traffic": "200+",
           "related": [
             {
-              "url": "https://www.theguardian.com/world/2026/dec/09/italy-build-first-homes-humans-moon-nasa-deal"
+              "url": "https://arstechnica.com/space/2026/12/nasas-mars-odyssey-orbiter-ends-record-setting-mission/"
             },
             {
-              "url": "https://www.nasa.gov/news-release/nasa-italian-space-agency-partner-to-build-launch-moon-base-habitat/"
+              "url": "https://news.lockheedmartin.com/2026-12-09-Lockheed-Martin-Celebrates-Record-Breaking-25-Year-Mars-Odyssey-Mission"
             }
           ],
           "topicKey": "724f92f8cb38408715702812909881c9089bb6873d204398178da562ba2720ac",
-          "translationKey": "da17b327eedf81724bbf686f10036c93989b3dac48d526bac7a0224b8c9a5649",
+          "translationKey": "358341287a9f915bb35870781a4504352a71f153fca3d19be5b7efd087c2db8d",
           "titleZh": "纳萨",
-          "summaryZh": "延伸报道：意大利打击Nasa，为月球上人类建造第一座家园"
+          "summaryZh": "延伸报道：美国航天局的火星奥德赛轨道器在25年后耗尽燃料"
         },
         {
           "id": "trend:HK:黎美嫻",
@@ -1546,7 +1657,7 @@
           "traffic": "2000+",
           "related": [
             {
-              "url": "https://hk.on.cc/hk/bkn/cnt/entertainment/20261210/bkn-20261210120128660-1210_00862_001_cn.html?refer=hn2"
+              "url": "https://hk.on.cc/hk/bkn/cnt/entertainment/20261210/bkn-20261210120128660-1210_00862_001_cn.html?eventid=402883479be367ad019be4b0eaff1904&eventsection=hk_entertainment"
             },
             {
               "url": "https://uniteddaily.my/zh/51b1658c-d676-4920-9003-fbc9ef92eff8"
@@ -1577,20 +1688,6 @@
           "translationKey": "1f93b9cfb956b9e0c2855fe1b164cf942bdf9cd745acd058164f8504e7eb9064",
           "titleZh": "莫 雷 拉",
           "summaryZh": "延伸报道：馬場浮世繪｜莫雷拉今早為兩駒備戰大賽 之後會否再來港？他說。"
-        },
-        {
-          "id": "trend:HK:國際刑警組織",
-          "url": "https://trends.google.com/trending?geo=HK&q=%E5%9C%8B%E9%9A%9B%E5%88%91%E8%AD%A6%E7%B5%84%E7%B9%94",
-          "source": "Google Trends",
-          "time": "2026-12-10T10:50:00+00:00",
-          "kind": "地区搜索趋势",
-          "region": "香港",
-          "traffic": "100+",
-          "related": [],
-          "topicKey": "af98200e04ba9ce917574db267987577a4329dd9a9a06f3bea72c55ee861e819",
-          "translationKey": "c4f4e7b03af21015b84a482519628fca01119a153c440a5d612d3048f3aa7fbb",
-          "titleZh": "國際刑警組織",
-          "summaryZh": ""
         }
       ]
     },
@@ -1598,8 +1695,64 @@
       "name": "Google Trends · 台湾",
       "section": "topics",
       "status": "ok",
-      "updatedAt": "2026-12-10T15:23:29+00:00",
+      "updatedAt": "2026-12-10T16:05:12+00:00",
       "items": [
+        {
+          "id": "trend:TW:美股新聞",
+          "url": "https://trends.google.com/trending?geo=TW&q=%E7%BE%8E%E8%82%A1%E6%96%B0%E8%81%9E",
+          "source": "Google Trends",
+          "time": "2026-12-10T15:50:00+00:00",
+          "kind": "地区搜索趋势",
+          "region": "台湾",
+          "traffic": "500+",
+          "related": [
+            {
+              "url": "https://tw.stock.yahoo.com/news/%E7%BE%8E%E8%82%A1%E9%96%8B%E7%9B%A4%E6%85%98%E7%B6%A0-3%E5%A4%A7%E6%8C%87%E6%95%B8%E8%B5%B0%E8%B7%8C-%E9%81%93%E7%93%8A%E4%B8%8B%E6%8C%AB%E9%80%BE424%E9%BB%9E-145913018.html"
+            },
+            {
+              "url": "https://stock.ltn.com.tw/article/cwdmmsrw39um"
+            }
+          ],
+          "topicKey": "4ad6830c5dd50c2a88600dbf61ba7b728910a1fa98afb49021f9bff1d585c828",
+          "translationKey": "ea8d5ba57ff6a27e145450b6718de69cedbf3134394f07c42fa1bd13e5a52a05",
+          "titleZh": "美股新聞",
+          "summaryZh": "延伸报道：美股開盤慘綠！3大指數走跌 道瓊下挫逾424點"
+        },
+        {
+          "id": "trend:TW:華航",
+          "url": "https://trends.google.com/trending?geo=TW&q=%E8%8F%AF%E8%88%AA",
+          "source": "Google Trends",
+          "time": "2026-12-10T15:40:00+00:00",
+          "kind": "地区搜索趋势",
+          "region": "台湾",
+          "traffic": "500+",
+          "related": [],
+          "topicKey": "2c3ba90e18db908316158f8fa84e3ad92bb60419d2e9c3890deb6b4253c675fb",
+          "translationKey": "aa741ab2c7dbb5656825901a2d7bb0c9ae474ec917201b232a784c042db84489",
+          "titleZh": "華航",
+          "summaryZh": ""
+        },
+        {
+          "id": "trend:TW:gu",
+          "url": "https://trends.google.com/trending?geo=TW&q=gu",
+          "source": "Google Trends",
+          "time": "2026-12-10T15:30:00+00:00",
+          "kind": "地区搜索趋势",
+          "region": "台湾",
+          "traffic": "200+",
+          "related": [
+            {
+              "url": "https://numero.com/en/numero-new-york/interview-eileen-gu-olympics-skiing-fashion/"
+            },
+            {
+              "url": "https://www.nytimes.com/2026/12/10/nyregion/subway-attack-liang-jiecai-family-court.html"
+            }
+          ],
+          "topicKey": "6152d43caa491abea69c0001c468166366618867baf85f1f5fc9b26e00966a24",
+          "translationKey": "73fca944cf58b2afeec2506c5847f6d4dbe874189a9d3061c1a65185156dcaa8",
+          "titleZh": "Eileen Gu分享了她对奥运会的荣耀，时尚，AI和超越滑雪的生活的看法。",
+          "summaryZh": ""
+        },
         {
           "id": "trend:TW:駐立陶宛台灣代表處",
           "url": "https://trends.google.com/trending?geo=TW&q=%E9%A7%90%E7%AB%8B%E9%99%B6%E5%AE%9B%E5%8F%B0%E7%81%A3%E4%BB%A3%E8%A1%A8%E8%99%95",
@@ -1670,40 +1823,19 @@
           "time": "2026-12-10T14:20:00+00:00",
           "kind": "地区搜索趋势",
           "region": "台湾",
-          "traffic": "200+",
+          "traffic": "500+",
           "related": [
             {
-              "url": "https://www.rti.org.tw/news?uid=3&pid=1056780"
+              "url": "https://news.pts.org.tw/article/839524"
             },
             {
-              "url": "https://news.pts.org.tw/article/839524"
+              "url": "https://www.rti.org.tw/news?uid=3&pid=1056780"
             }
           ],
           "topicKey": "cdff10c075fe4b31b5c5dcc8a2a4454f16ad134e7daee597e4385c33f869b7fb",
-          "translationKey": "e745a4f6482b06bc93939858ab72150d44451049c183b7428f8de9b21aaa7d61",
+          "translationKey": "d7b42fd348a7be868e33f342fcd110b80700a5c58ca6f3644f7c3d2e55409be8",
           "titleZh": "梁文傑",
-          "summaryZh": "延伸报道：網紅秀台灣、中國雙證件 內政部研判非台灣人且無法入境"
-        },
-        {
-          "id": "trend:TW:美國cpi數據",
-          "url": "https://trends.google.com/trending?geo=TW&q=%E7%BE%8E%E5%9C%8Bcpi%E6%95%B8%E6%93%9A",
-          "source": "Google Trends",
-          "time": "2026-12-10T14:20:00+00:00",
-          "kind": "地区搜索趋势",
-          "region": "台湾",
-          "traffic": "100+",
-          "related": [
-            {
-              "url": "https://tw.stock.yahoo.com/news/%E6%97%A5%E5%9C%93%E8%B2%B6%E5%80%BC%E4%B8%8D%E5%8F%AA%E6%98%AF%E5%88%A9%E5%B7%AE-%E6%97%A5%E6%9C%AC%E8%AD%B0%E5%93%A1%E9%BB%9E%E5%87%BA%E7%B6%93%E6%BF%9F%E7%B5%90%E6%A7%8B%E4%BA%94%E5%A4%A7%E7%97%9B%E9%BB%9E-134405706.html"
-            },
-            {
-              "url": "https://www.moneydj.com/Japan/news.djhtm?a=58a70797-59eb-49cc-b29c-9e0b23092b3f"
-            }
-          ],
-          "topicKey": "98a4caf999c6ccca1c15ba1c06a631a6ea9013f3234722a96fae24872d977418",
-          "translationKey": "95f6b51788113ac7bcd643dbd1fac247ab72e65365d8aba2637c8d9f097d3195",
-          "titleZh": "美國cpi數據",
-          "summaryZh": "延伸报道：日圓貶值不只是利差 日本議員點出經濟結構五大痛點"
+          "summaryZh": "延伸报道：網紅八炯控台灣、中國仲介聯手 誘國人赴中辦身分證"
         },
         {
           "id": "trend:TW:買一送一",
@@ -1753,48 +1885,6 @@
           "translationKey": "d53a900c9077fdcd19fa372aba15802142b3f4bd12fb10b3f49296df351f9513",
           "titleZh": "後來的我們",
           "summaryZh": "延伸报道：A-Lin重新詮釋五月天〈後來的我們〉 與《陽光女子》破億班底打造全新結局"
-        },
-        {
-          "id": "trend:TW:汽車",
-          "url": "https://trends.google.com/trending?geo=TW&q=%E6%B1%BD%E8%BB%8A",
-          "source": "Google Trends",
-          "time": "2026-12-10T13:40:00+00:00",
-          "kind": "地区搜索趋势",
-          "region": "台湾",
-          "traffic": "2000+",
-          "related": [
-            {
-              "url": "https://www.cnbc.com/2026/12/09/connected-vehicle-security-act-china-cars.html"
-            },
-            {
-              "url": "https://finance.yahoo.com/markets/article/house-passes-a-bill-to-ban-chinese-cars-until-at-least-2042-223657436.html"
-            }
-          ],
-          "topicKey": "09b3b9ec9469ff8734723e5ec47e2bc4c8561ec7f0fe97afcbb0fbe1b4934146",
-          "translationKey": "bfb85cb62173b895424332a47aada4d0a26223aaf6e38a8cdfd88d9cf178f297",
-          "titleZh": "汽車",
-          "summaryZh": "延伸报道：在美国禁止中国车辆的法案通过至少2042年"
-        },
-        {
-          "id": "trend:TW:回扣",
-          "url": "https://trends.google.com/trending?geo=TW&q=%E5%9B%9E%E6%89%A3",
-          "source": "Google Trends",
-          "time": "2026-12-10T13:40:00+00:00",
-          "kind": "地区搜索趋势",
-          "region": "台湾",
-          "traffic": "500+",
-          "related": [
-            {
-              "url": "https://tw.stock.yahoo.com/news/%E8%BE%A6%E6%88%BF%E8%B2%B8%E7%AB%9F%E6%94%B6%E4%BB%A3%E6%9B%B8%E5%9B%9E%E6%89%A3%EF%BC%81%E4%B8%AD%E4%BF%A1%E3%80%81%E5%9C%8B%E6%B3%B0%E4%B8%96%E8%8F%AF%E9%8A%80%E3%80%81%E5%8C%97%E5%AF%8C%E9%8A%8015%E5%AE%B6%E9%8A%80%E8%A1%8C%E5%90%88%E8%A8%88%E9%81%AD%E9%87%8D%E7%BD%B03800%E8%90%AC-113746166.html"
-            },
-            {
-              "url": "https://finance.ettoday.net/news/3286696"
-            }
-          ],
-          "topicKey": "68dfd6ad7d5a9df2ce9dedcbea85982b4d7f844d746df0f802208d66c00ef362",
-          "translationKey": "3133f659357c915f1182b6e932239b24bdb9b56b258e4c75a78be7aef4aa0c17",
-          "titleZh": "回扣",
-          "summaryZh": "延伸报道：辦房貸竟收代書回扣！中信、國泰世華銀、北富銀15家銀行合計遭重罰3800萬"
         }
       ]
     },
@@ -1802,8 +1892,29 @@
       "name": "Google Trends · 新加坡",
       "section": "topics",
       "status": "ok",
-      "updatedAt": "2026-12-10T15:23:29+00:00",
+      "updatedAt": "2026-12-10T16:05:12+00:00",
       "items": [
+        {
+          "id": "trend:SG:bangladesh vs south africa",
+          "url": "https://trends.google.com/trending?geo=SG&q=bangladesh+vs+south+africa",
+          "source": "Google Trends",
+          "time": "2026-12-10T15:40:00+00:00",
+          "kind": "地区搜索趋势",
+          "region": "新加坡",
+          "traffic": "500+",
+          "related": [
+            {
+              "url": "https://www.cricinfo.com/series/bangladesh-in-south-africa-2026-27-1525637/south-africa-vs-bangladesh-1st-t20i-1525667/match-preview"
+            },
+            {
+              "url": "https://www.cricbuzz.com/cricket-news/141212/preview-rattled-bangladesh-seek-salvation-in-t20i-series-vs-south-africa-cricbuzzcom"
+            }
+          ],
+          "topicKey": "3adaeafe5285628277c318bba42c43d197afa9713d0b49e5ce9fff37cba5a64d",
+          "translationKey": "72c8ee694966ec2f45d148d1edb7aa93083532452756ee668022dd5ebaed2d8a",
+          "titleZh": "Bangladesh vs 南部非洲",
+          "summaryZh": "延伸报道：孟加拉迫不及待地想把鸭子打碎，"
+        },
         {
           "id": "trend:SG:dbs ocbc uob ai risks",
           "url": "https://trends.google.com/trending?geo=SG&q=dbs+ocbc+uob+ai+risks",
@@ -1811,7 +1922,7 @@
           "time": "2026-12-10T14:50:00+00:00",
           "kind": "地区搜索趋势",
           "region": "新加坡",
-          "traffic": "200+",
+          "traffic": "500+",
           "related": [
             {
               "url": "https://www.straitstimes.com/business/companies-markets/market-on-the-move-singapore-banks-slip-after-fed-rate-hike-but-close-higher-by-noon"
@@ -1838,13 +1949,34 @@
               "url": "https://www.cnbc.com/2026/12/10/cpi-inflation-report-november-2026.html"
             },
             {
-              "url": "https://www.bloomberg.com/news/live-blog/2026-12-10/us-cpi-report-for-november-live-updates"
+              "url": "https://www.businesstimes.com.sg/international/us-consumer-prices-fall-0-1-cheaper-gas-core-cpi-eases"
             }
           ],
           "topicKey": "5d2ada361b47f8411cc7140b300861fd561bc77297247b0e58de37666e5b0a7b",
           "translationKey": "b0d1838a363fbcf79dcbb42812d9027340ddb333cf0287436f8a50187e40d24b",
           "titleZh": "CPI 语录",
           "summaryZh": "延伸报道：11月美国消费物价下跌，但年利率仍为3.7%"
+        },
+        {
+          "id": "trend:SG:theft",
+          "url": "https://trends.google.com/trending?geo=SG&q=theft",
+          "source": "Google Trends",
+          "time": "2026-12-10T12:20:00+00:00",
+          "kind": "地区搜索趋势",
+          "region": "新加坡",
+          "traffic": "2000+",
+          "related": [
+            {
+              "url": "https://www.inquirer.com/crime/retail-theft-ring-whole-foods-china-montgomery-county-20261209.html"
+            },
+            {
+              "url": "https://www.nbcphiladelphia.com/video/news/local/5-arrested-in-nearly-1-million-fraud-ring-uncovered/4509934/"
+            }
+          ],
+          "topicKey": "2daf5a7240150afc0b2265a2237d0b6edcb714dd7f88283525716581c2cf1f3e",
+          "translationKey": "5a188a2288313892977a640291ea2ed401c7263c13d694b8a936d99ec7b76638",
+          "titleZh": "盗窃",
+          "summaryZh": "延伸报道：Montco和Delco DAs说，对Wynnewood全美食品公司的一个欺诈性命令 导致警方发现了一百万美元的盗窃戒指"
         },
         {
           "id": "trend:SG:covid 19 perijove",
@@ -1901,7 +2033,7 @@
               "url": "https://www.channelnewsasia.com/singapore/bto-singles-seniors-eligibility-resale-flats-chee-hong-tat-6646771"
             },
             {
-              "url": "https://www.channelnewsasia.com/watch/st9-12-mnd-housing-supply-pkg-6708231"
+              "url": "https://www.straitstimes.com/singapore/housing/more-public-engagement-for-sites-like-maju-forest-as-spore-addresses-competing-needs-chee-hong-tat"
             }
           ],
           "topicKey": "4d92f11ce8ae47554b639be0062a83b47d90e090f6c6a48768a6efe57d46b8e3",
@@ -1916,19 +2048,19 @@
           "time": "2026-12-10T10:30:00+00:00",
           "kind": "地区搜索趋势",
           "region": "新加坡",
-          "traffic": "100+",
+          "traffic": "200+",
           "related": [
             {
-              "url": "https://www.imdb.com/news/ni66148748/?ref_=nwc_art_perm"
+              "url": "https://sg.news.yahoo.com/kelsey-grammer-draws-rebuke-hitler-153527957.html"
             },
             {
-              "url": "https://www.foxnews.com/video/6409495048112"
+              "url": "https://bleedingcool.com/tv/fox-news-avengers-doomsday-star-compares-aoc-mamdani-to-wwii-evil/"
             }
           ],
           "topicKey": "4ed7f026fdac65f0fcdb46f686b6cae4168c72c8a9596f27419ccef07755fbdb",
-          "translationKey": "14be8f96f078c9b701c809bc20558a7ccf671c565d35d32ff192d46ec0338dc5",
+          "translationKey": "367e4fe3624719060d59f565dfff546dccccbba3ab09e792048aaacf97ce9df5",
           "titleZh": "克尔西格勒默",
-          "summaryZh": "延伸报道：福克斯新闻：凯尔西·格拉姆默为美国打击斗争提供模糊的咨询"
+          "summaryZh": "延伸报道：Kelsey Grammer Draws Rebuke With ' Hitler ' Line Slamming Mamdani， AOC) 互联网档案馆的存檔，存档日期2013-04-02. 凯尔西·格拉姆默用 \" 希特勒 \" 线 slamming Mamdani， AOC"
         },
         {
           "id": "trend:SG:changi airport passenger data stolen",
@@ -1943,7 +2075,7 @@
               "url": "https://www.bbc.com/news/articles/cmde1j27l2r8o"
             },
             {
-              "url": "https://www.channelnewsasia.com/watch/cybersecurity-passport-details-17-million-passengers-stolen-in-changi-airport-group-incident-6708226"
+              "url": "https://www.businesstimes.com.sg/singapore/passport-data-1-7-million-passengers-exposed-cyberattack-changi-airport-group"
             }
           ],
           "topicKey": "8795aef2177d623864be9905ac4277c0dd8123967fc6d970c8eb9fdf2ab6eea3",
@@ -1961,58 +2093,16 @@
           "traffic": "500+",
           "related": [
             {
-              "url": "https://www.tikr.com/blog/super-micro-soars-5-as-it-pins-doj-chip-smuggling-case-on-three-rogue-individuals"
+              "url": "https://www.nbcnews.com/tech/security/super-micro-fired-employee-flagged-china-chip-deal-lawsuit-alleges-rcna613480"
             },
             {
-              "url": "https://www.fool.com/investing/2026/12/08/why-super-micro-computer-stock-slumped-today/"
+              "url": "https://www.cnbc.com/2026/12/10/supermicro-china-nvidia-chip-lawsuit.html"
             }
           ],
           "topicKey": "4a639cb888a15d75fd82ed37e9bf1c49f0ba26bbd199b71422ec4454e0b118ba",
-          "translationKey": "d93922160f18066d988523d5ecfef8ba7a1afca18fa32742fb7b04eb260ddc9c",
+          "translationKey": "1fc3d983082c8fbf16a50caf576298fd36da03ad814f0dd66a0d34ace01176d3",
           "titleZh": "超级微小",
-          "summaryZh": "延伸报道：\" 三个流氓个人 \" 的超级微型飞车5%为 \" It Pins DOJ Chip-Smoggling Case \""
-        },
-        {
-          "id": "trend:SG:house arrest",
-          "url": "https://trends.google.com/trending?geo=SG&q=house+arrest",
-          "source": "Google Trends",
-          "time": "2026-12-10T09:10:00+00:00",
-          "kind": "地区搜索趋势",
-          "region": "新加坡",
-          "traffic": "200+",
-          "related": [
-            {
-              "url": "https://theedgemalaysia.com/node/829167"
-            },
-            {
-              "url": "https://www.freemalaysiatoday.com/category/opinion/2026/12/10/najib-s-house-arrest-and-the-constitutional-integrity-of-royal-pardons"
-            }
-          ],
-          "topicKey": "124d6805cbef2160925049230e996a47a6c7738542c57d901b737620e90a4620",
-          "translationKey": "91fa6a366b8ba694a169af8ba038c13c9f5407e750d11dbf05a2a50462004bba",
-          "titleZh": "软禁",
-          "summaryZh": "延伸报道：巴尔对纳吉软禁的质疑：穆斯林律师协会申请参与诉讼。"
-        },
-        {
-          "id": "trend:SG:peng liyuan military uniform",
-          "url": "https://trends.google.com/trending?geo=SG&q=peng+liyuan+military+uniform",
-          "source": "Google Trends",
-          "time": "2026-12-10T08:40:00+00:00",
-          "kind": "地区搜索趋势",
-          "region": "新加坡",
-          "traffic": "1000+",
-          "related": [
-            {
-              "url": "https://www.scmp.com/news/china/politics/article/3377522/chinas-peng-liyuan-makes-rare-public-appearance-military-uniform"
-            },
-            {
-              "url": "https://www.zaobao.com.sg/en/news/china/peng-liyuan-attends-chinese-arts-federation-congress-military-uniform"
-            }
-          ],
-          "topicKey": "8209070c2de9c5a08539a3d6e439100d9421a7ea583c360c36191af34e232e22",
-          "translationKey": "06d38f7fec1fc221c0d81d6ae2520bb6747d06d05ee77e5f03d0a926a1701ae6",
-          "titleZh": "彭丽媛军服",
-          "summaryZh": "延伸报道：罕见的景象：中国彭丽媛公开亮相军装"
+          "summaryZh": "延伸报道：Nvidia客户Super Micro解雇员工，"
         }
       ]
     },
@@ -2020,8 +2110,43 @@
       "name": "Google Trends · 南非",
       "section": "topics",
       "status": "ok",
-      "updatedAt": "2026-12-10T15:23:29+00:00",
+      "updatedAt": "2026-12-10T16:05:12+00:00",
       "items": [
+        {
+          "id": "trend:ZA:bangladesh vs south africa",
+          "url": "https://trends.google.com/trending?geo=ZA&q=bangladesh+vs+south+africa",
+          "source": "Google Trends",
+          "time": "2026-12-10T15:50:00+00:00",
+          "kind": "地区搜索趋势",
+          "region": "南非",
+          "traffic": "2000+",
+          "related": [],
+          "topicKey": "3adaeafe5285628277c318bba42c43d197afa9713d0b49e5ce9fff37cba5a64d",
+          "translationKey": "572501ac3cf295eba043ebbcf64f842ead1c0dbdda9d0cc967fe721ea820a428",
+          "titleZh": "Bangladesh vs 南部非洲",
+          "summaryZh": ""
+        },
+        {
+          "id": "trend:ZA:sa vs ban",
+          "url": "https://trends.google.com/trending?geo=ZA&q=sa+vs+ban",
+          "source": "Google Trends",
+          "time": "2026-12-10T15:20:00+00:00",
+          "kind": "地区搜索趋势",
+          "region": "南非",
+          "traffic": "5000+",
+          "related": [
+            {
+              "url": "https://www.cricinfo.com/series/bangladesh-in-south-africa-2026-27-1525637/south-africa-vs-bangladesh-1st-t20i-1525667/match-preview"
+            },
+            {
+              "url": "https://www.citizen.co.za/sport/cricket/second-string-proteas-t20-series-bangladesh/"
+            }
+          ],
+          "topicKey": "a4de8c95259ae38433a43a72f02d3b6adef77017b416b42429407e98493373d8",
+          "translationKey": "fe64504b9d6b388974f52624e1e3d812d8e60cfdd6a86da4cb5ef096650a8b28",
+          "titleZh": "sa vs 禁令",
+          "summaryZh": "延伸报道：孟加拉迫不及待地想把鸭子打碎，"
+        },
         {
           "id": "trend:ZA:south africa",
           "url": "https://trends.google.com/trending?geo=ZA&q=south+africa",
@@ -2029,19 +2154,19 @@
           "time": "2026-12-10T15:10:00+00:00",
           "kind": "地区搜索趋势",
           "region": "南非",
-          "traffic": "1000+",
+          "traffic": "2000+",
           "related": [
             {
-              "url": "https://www.dailymaverick.co.za/article/2026-12-10-indignity-and-inequality-is-not-normal-to-see-or-not-to-see/"
+              "url": "https://businesstech.co.za/news/property/888273/new-development-launching-next-door-to-africas-boere-monaco-offering-south-africans-residency-if-they-buy-a-house-there/"
             },
             {
-              "url": "https://www.sabcnews.com/sabcnews/for-am-sa-marks-30-years-of-constitution-with-three-day-commemoration-at-constitutional-hill/"
+              "url": "https://fm.co.za/news-and-fox/2026-12-03-beyond-the-view-beyond-the-ordinary/"
             }
           ],
           "topicKey": "7a80542464c08d20997598a0382b5393e499e94ed9405cd4add66b4b0a2dbbc4",
-          "translationKey": "7901bf02f182a2199a8fe3f7b7879de2817fb6955795817b23c6953f1750f749",
+          "translationKey": "9cf61cd4e7fda90acfc96c89576a983cbe00f64a0016d72f099fd003ac78bfe1",
           "titleZh": "南部非洲",
-          "summaryZh": "延伸报道：羞辱和不平等是不正常的：看或不看"
+          "summaryZh": "延伸报道：在非洲 \" Boere Monaco \" 的隔壁发起新的发展，为南非人提供住所，如果他们在那里购买住房"
         },
         {
           "id": "trend:ZA:identity document",
@@ -2071,7 +2196,7 @@
           "time": "2026-12-10T14:20:00+00:00",
           "kind": "地区搜索趋势",
           "region": "南非",
-          "traffic": "200+",
+          "traffic": "500+",
           "related": [
             {
               "url": "https://www.timeslive.co.za/news/south-africa/2026-12-10-no-more-freebies-mashaba-backs-end-of-free-6kl-water-for-joburg-residents/"
@@ -2086,13 +2211,55 @@
           "summaryZh": "延伸报道：Joburg居民的6kl免费水结束，"
         },
         {
+          "id": "trend:ZA:jonbenet ramsey",
+          "url": "https://trends.google.com/trending?geo=ZA&q=jonbenet+ramsey",
+          "source": "Google Trends",
+          "time": "2026-12-10T14:20:00+00:00",
+          "kind": "地区搜索趋势",
+          "region": "南非",
+          "traffic": "100+",
+          "related": [
+            {
+              "url": "https://www.thetimes.com/culture/tv-radio/article/the-murder-of-jonbenet-ramsey-review-netflix-3j999gthb"
+            },
+            {
+              "url": "https://www.oxygen.com/crime-news/jonbenet-ramsey-murder-where-are-john-ramsey-patsy-ramsey-burke-ramsey"
+            }
+          ],
+          "topicKey": "21145875513d58636bd392a4b90db6c9b0b8c94a3ace63fdd0709ac35fb3f381",
+          "translationKey": "bd32dc7d00acbeca9dbf7fe2745ca4993370adcb3efd7409278e9f3c2797b5c9",
+          "titleZh": "Jonbenet 羊绒",
+          "summaryZh": "延伸报道：Jon Benét Ramsey的谋杀案评论——令人困惑的悲剧再现"
+        },
+        {
+          "id": "trend:ZA:fifa peace prize",
+          "url": "https://trends.google.com/trending?geo=ZA&q=fifa+peace+prize",
+          "source": "Google Trends",
+          "time": "2026-12-10T14:20:00+00:00",
+          "kind": "地区搜索趋势",
+          "region": "南非",
+          "traffic": "100+",
+          "related": [
+            {
+              "url": "https://www.theguardian.com/football/2026/dec/10/fifa-peace-prize-will-not-be-awarded-this-year-with-future-uncertain-after-trump-backlash"
+            },
+            {
+              "url": "https://www.usatoday.com/story/sports/soccer/2026/12/10/fifa-peace-prize-2026-donald-trump-decision-delayed/93173466007/"
+            }
+          ],
+          "topicKey": "42d563efc84237c273ba19c22a548eae17f30544104551597ded411f27334c77",
+          "translationKey": "caaa6f056a0931b862c705904878d237f175289581318aa97fb9a4b0260c89ad",
+          "titleZh": "菲法和平奖",
+          "summaryZh": "延伸报道：菲法和平奖今年将不颁发，"
+        },
+        {
           "id": "trend:ZA:cricket",
           "url": "https://trends.google.com/trending?geo=ZA&q=cricket",
           "source": "Google Trends",
           "time": "2026-12-10T14:10:00+00:00",
           "kind": "地区搜索趋势",
           "region": "南非",
-          "traffic": "500+",
+          "traffic": "1000+",
           "related": [
             {
               "url": "https://www.skysports.com/cricket/news/13622240/englands-cricketers-told-to-remain-on-alert-at-all-times-after-shooting-incident-close-to-their-team-hotel-in-south-africa"
@@ -2128,109 +2295,25 @@
           "summaryZh": "延伸报道：Mzansi农民说，"
         },
         {
-          "id": "trend:ZA:income",
-          "url": "https://trends.google.com/trending?geo=ZA&q=income",
+          "id": "trend:ZA:cricketer",
+          "url": "https://trends.google.com/trending?geo=ZA&q=cricketer",
           "source": "Google Trends",
-          "time": "2026-12-10T13:30:00+00:00",
-          "kind": "地区搜索趋势",
-          "region": "南非",
-          "traffic": "2000+",
-          "related": [
-            {
-              "url": "https://newsday.co.za/business/45300/100-people-in-south-africa-behind-a-large-part-of-all-tax-revenue-in-south-africa/"
-            },
-            {
-              "url": "https://www.bizcommunity.com/article/5-sars-tax-amendments-that-could-affect-refunds-and-penalties-293267a"
-            }
-          ],
-          "topicKey": "00cf141f881d4b5572d4d5ce73db9657f5e6087f9f31a6527a9f3e212dfa4e70",
-          "translationKey": "cf8346420e0b2eca4b2047178add692e9b8e6c570bec96961df6335f982cf709",
-          "titleZh": "收入",
-          "summaryZh": "延伸报道：南非所有税收的很大一部分落在南非100人后面"
-        },
-        {
-          "id": "trend:ZA:parent",
-          "url": "https://trends.google.com/trending?geo=ZA&q=parent",
-          "source": "Google Trends",
-          "time": "2026-12-10T13:30:00+00:00",
-          "kind": "地区搜索趋势",
-          "region": "南非",
-          "traffic": "200+",
-          "related": [
-            {
-              "url": "https://ktla.com/news/orange-county/orange-county-parents-dispute-hospitals-desire-to-brain-death-test-toddler-who-drowned/"
-            },
-            {
-              "url": "https://abc7.com/story/roone-carnegie-case-orange-county-family-fights-hospitals-plan-perform-brain-death-test-toddler/20133397/"
-            }
-          ],
-          "topicKey": "e47125968b3b71049fbc4802d1e40a71ea1359decfabacf70b34588037d4ff0c",
-          "translationKey": "f03122f3a39742c3722d5ec6997a6f989d09bd3f5b2188c2814f640cea6be356",
-          "titleZh": "父目录",
-          "summaryZh": "延伸报道：橙县父母对医院对溺水儿童脑死亡测试的渴望产生争议"
-        },
-        {
-          "id": "trend:ZA:nelson mandela bay metropolitan municipality",
-          "url": "https://trends.google.com/trending?geo=ZA&q=nelson+mandela+bay+metropolitan+municipality",
-          "source": "Google Trends",
-          "time": "2026-12-10T13:20:00+00:00",
-          "kind": "地区搜索趋势",
-          "region": "南非",
-          "traffic": "1000+",
-          "related": [
-            {
-              "url": "https://www.dailymaverick.co.za/article/2026-12-08-nelson-mandela-bay-coalition-makes-23-page-agreement-public-promising-accountability-and-improved-services/"
-            },
-            {
-              "url": "https://www.ewn.co.za/nelson-mandela-bay-mayor-sets-february-2027-deadline-to-fill-key-senior-vacancies/"
-            }
-          ],
-          "topicKey": "a18289b8084b5c412a475610fc7960d544aae88604de588f45e8bdb07870a282",
-          "translationKey": "b5fd093520ebece0fa5d7bb851b342ce52861f402a828371e2a5f957681fe673",
-          "titleZh": "内尔森曼德拉湾大都会市",
-          "summaryZh": "延伸报道：纳尔逊·曼德拉湾联盟向居民公开承诺"
-        },
-        {
-          "id": "trend:ZA:abha vs al-riyadh",
-          "url": "https://trends.google.com/trending?geo=ZA&q=abha+vs+al-riyadh",
-          "source": "Google Trends",
-          "time": "2026-12-10T13:10:00+00:00",
+          "time": "2026-12-10T13:40:00+00:00",
           "kind": "地区搜索趋势",
           "region": "南非",
           "traffic": "100+",
           "related": [
             {
-              "url": "https://www.bbc.com/sport/football/live/cmlywxp3vg1wt"
+              "url": "https://www.businessday.co.za/sport/2026-12-10-luke-alfred-wanderers-cricket-and-the-endless-summer-days/"
             },
             {
-              "url": "https://www.transfermarkt.com/betting/tips/abha-club-vs-al-riyadh-prediction-10-12-2026/"
+              "url": "https://www.dawn.com/news/2049864"
             }
           ],
-          "topicKey": "c1979ce38367d266a1a27d0611bbc3c7daf59aa486d68c057bf97b9e65ee2d4c",
-          "translationKey": "a253b87f433c0b0b207be0147626f3f3ce5ee130dff3d442d8579df37222e810",
-          "titleZh": "abha诉al-Riyadh案",
-          "summaryZh": "延伸报道：Abha vs Al Riyadh： 沙特职业联盟统计和头对头"
-        },
-        {
-          "id": "trend:ZA:forex factory",
-          "url": "https://trends.google.com/trending?geo=ZA&q=forex+factory",
-          "source": "Google Trends",
-          "time": "2026-12-10T13:00:00+00:00",
-          "kind": "地区搜索趋势",
-          "region": "南非",
-          "traffic": "500+",
-          "related": [
-            {
-              "url": "https://www.cnbc.com/2026/12/10/cpi-inflation-report-november-2026.html"
-            },
-            {
-              "url": "https://www.moneyweb.co.za/news/economy/us-consumer-prices-fall-0-1-on-cheaper-gas-core-cpi-eases/"
-            }
-          ],
-          "topicKey": "f2da64663389eaeec4b2f52f14d8f4d976d9370904d68f1f62527ad71854faf8",
-          "translationKey": "88aee6ec2437bea72340079e74554e7e8dacb95831c6a2cf12c76cc3d9250f27",
-          "titleZh": "福克斯工厂",
-          "summaryZh": "延伸报道：11月美国消费物价下跌，但年利率仍为3.7%"
+          "topicKey": "ffa89cb3de94724641d36cb61c6178c5b60db8d2182b951945131b716af97b58",
+          "translationKey": "e2e2cfda0407caf2f754ea82032cecb34ed44cfa3d421f7f570d908817f07ccb",
+          "titleZh": "板球运动员",
+          "summaryZh": "延伸报道：漫游者板球和无尽的夏日"
         }
       ]
     },
@@ -2238,8 +2321,29 @@
       "name": "Google Trends · 澳大利亚",
       "section": "topics",
       "status": "ok",
-      "updatedAt": "2026-12-10T15:23:29+00:00",
+      "updatedAt": "2026-12-10T16:05:12+00:00",
       "items": [
+        {
+          "id": "trend:AU:sa vs ban",
+          "url": "https://trends.google.com/trending?geo=AU&q=sa+vs+ban",
+          "source": "Google Trends",
+          "time": "2026-12-10T15:30:00+00:00",
+          "kind": "地区搜索趋势",
+          "region": "澳大利亚",
+          "traffic": "200+",
+          "related": [
+            {
+              "url": "https://www.cricinfo.com/story/sa-vs-ban-bangladesh-hand-ariful-islam-maiden-call-up-for-south-africa-t20is-1565302"
+            },
+            {
+              "url": "https://www.wisden.com/series/south-africa-vs-bangladesh-m-2026/cricket-news/sa-vs-ban-t20is-live-streaming-tv-channels"
+            }
+          ],
+          "topicKey": "a4de8c95259ae38433a43a72f02d3b6adef77017b416b42429407e98493373d8",
+          "translationKey": "fe484a101103fdccf275a2b9aedfc5c326298a2f7b65bc433257f78b068645bb",
+          "titleZh": "sa vs 禁令",
+          "summaryZh": "延伸报道：孟加拉国向南非提供阿里富尔伊斯兰少女电话T20Is。"
+        },
         {
           "id": "trend:AU:brisbane weather",
           "url": "https://trends.google.com/trending?geo=AU&q=brisbane+weather",
@@ -2310,19 +2414,19 @@
           "time": "2026-12-10T12:20:00+00:00",
           "kind": "地区搜索趋势",
           "region": "澳大利亚",
-          "traffic": "200+",
+          "traffic": "100+",
           "related": [
             {
-              "url": "https://www.bbc.com/news/articles/cw772ynrdl03o"
+              "url": "https://www.cnn.com/2026/12/10/africa/uk-bans-visitors-from-eritrea-intl"
             },
             {
               "url": "https://www.theguardian.com/uk-news/2026/dec/10/home-office-bans-all-eritreans-uk-visits"
             }
           ],
           "topicKey": "eea67e4f9ca324e3abacf3f5aeba2296aea381a81e91e844e4ac6865087b0aa1",
-          "translationKey": "afe795dc9cc532344abe809c960ce5c086ecdbd88a79477747eed13b68d7a3d9",
+          "translationKey": "63b000d59b2d48f494e27b8217fc8f138d78666bb4f40e9341700bb9e10a4e52",
           "titleZh": "英烈语a",
-          "summaryZh": "延伸报道：厄立特里亚国民因移徙者回返而一排一排地被禁止访问联合王国"
+          "summaryZh": "延伸报道：联合王国首次禁止整个国家的公民访问。"
         },
         {
           "id": "trend:AU:tropical cyclones",
@@ -2421,34 +2525,13 @@
               "url": "https://www.theguardian.com/film/2026/dec/10/bill-nighy-20-best-performances-ranked"
             },
             {
-              "url": "https://cwibc.co.id/en/netflix-removes-emma-miranda-hart"
+              "url": "https://www.imdb.com/news/ni66148884/?ref_=nwc_art_perm"
             }
           ],
           "topicKey": "b851f9ad2fba2300d2321bd2fd0e85f652f0e2ccc0eacea01e92a88c5c25bd80",
           "translationKey": "39f62d274faa85d0fc0f239b4a5db198b8368f56bbcdb9b26425eaad427eac6f",
           "titleZh": "接近帐单",
           "summaryZh": "延伸报道：歌手、罪人和绝对弱小：比尔·尼基的20场最佳表演—排名!"
-        },
-        {
-          "id": "trend:AU:power outage",
-          "url": "https://trends.google.com/trending?geo=AU&q=power+outage",
-          "source": "Google Trends",
-          "time": "2026-12-10T10:30:00+00:00",
-          "kind": "地区搜索趋势",
-          "region": "澳大利亚",
-          "traffic": "500+",
-          "related": [
-            {
-              "url": "https://www.centralwesterndaily.com.au/story/9407041/essential-energy-investigating-orange-power-outage/"
-            },
-            {
-              "url": "https://www.geelongadvertiser.com.au/news/geelong/geelong-blackout-leaves-20000-without-power-and-cuts-traffic-lights-along-ballarat-rd/news-story/587fc031958b48a0910614fd6ebe9f66"
-            }
-          ],
-          "topicKey": "ad7c52bed38f7de62332d53135a312c27b1b8d2e4527a381f287bb9ba5504fd5",
-          "translationKey": "506b612df0e46e4a55dc7e1fb503e260d97532d9e63786c19a16caeef12ffa5e",
-          "titleZh": "断电",
-          "summaryZh": "延伸报道：已确认大规模橙色停电源，预计不再中断"
         }
       ]
     },
@@ -2456,7 +2539,7 @@
       "name": "Hacker News",
       "section": "topics",
       "status": "ok",
-      "updatedAt": "2026-12-10T15:23:29+00:00",
+      "updatedAt": "2026-12-10T16:05:12+00:00",
       "items": [
         {
           "id": "https://news.ycombinator.com/item?id=50837118",
@@ -2464,8 +2547,8 @@
           "source": "Hacker News",
           "time": "2026-12-10T12:11:35+00:00",
           "kind": "社区讨论",
-          "comments": 308,
-          "score": 1421,
+          "comments": 370,
+          "score": 1677,
           "related": [
             {
               "url": "https://hyperknot.com/blog/github-sponsors-fee-bug/"
@@ -2481,8 +2564,8 @@
           "source": "Hacker News",
           "time": "2026-12-10T11:14:54+00:00",
           "kind": "社区讨论",
-          "comments": 199,
-          "score": 444,
+          "comments": 223,
+          "score": 517,
           "related": [
             {
               "url": "https://maccus.fr/en/theta-danish-social-network/"
@@ -2498,8 +2581,8 @@
           "source": "Hacker News",
           "time": "2026-12-10T12:50:21+00:00",
           "kind": "社区讨论",
-          "comments": 40,
-          "score": 209,
+          "comments": 47,
+          "score": 271,
           "related": [
             {
               "url": "https://github.com/QwenLM/Qwen-SVG"
@@ -2510,30 +2593,13 @@
           "summaryZh": ""
         },
         {
-          "id": "https://news.ycombinator.com/item?id=50836021",
-          "url": "https://news.ycombinator.com/item?id=50836021",
-          "source": "Hacker News",
-          "time": "2026-12-10T10:10:33+00:00",
-          "kind": "社区讨论",
-          "comments": 356,
-          "score": 620,
-          "related": [
-            {
-              "url": "https://blog.cloudflare.com/1111-withdrawal-from-belgium/"
-            }
-          ],
-          "translationKey": "27a906b4f12dd798ed655fd55745914314d8391bc45516c34a7875365d354831",
-          "titleZh": "Cloudflare强迫从比利时撤军1.1.1.1",
-          "summaryZh": ""
-        },
-        {
           "id": "https://news.ycombinator.com/item?id=50838361",
           "url": "https://news.ycombinator.com/item?id=50838361",
           "source": "Hacker News",
           "time": "2026-12-10T14:04:16+00:00",
           "kind": "社区讨论",
-          "comments": 8,
-          "score": 59,
+          "comments": 11,
+          "score": 94,
           "related": [
             {
               "url": "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/"
@@ -2544,37 +2610,20 @@
           "summaryZh": ""
         },
         {
-          "id": "https://news.ycombinator.com/item?id=50839045",
-          "url": "https://news.ycombinator.com/item?id=50839045",
+          "id": "https://news.ycombinator.com/item?id=50836021",
+          "url": "https://news.ycombinator.com/item?id=50836021",
           "source": "Hacker News",
-          "time": "2026-12-10T14:57:43+00:00",
+          "time": "2026-12-10T10:10:33+00:00",
           "kind": "社区讨论",
-          "comments": 12,
-          "score": 24,
+          "comments": 418,
+          "score": 675,
           "related": [
             {
-              "url": "https://whyileftgoogle.ai/"
+              "url": "https://blog.cloudflare.com/1111-withdrawal-from-belgium/"
             }
           ],
-          "translationKey": "ee792cde096108caf9a4292b7fb117fc30c4b220d6752c75f2d5b6b26fe3d3b9",
-          "titleZh": "Google Translate Engineer Resigns in suggest of AI Recursive Self Professional 互联网档案馆的存檔,存档日期2013-10-02. Google Translate Engineer Resigns in AI Recursive Selfecution 互联网档案馆的存檔,存档日期2013-10-02.",
-          "summaryZh": ""
-        },
-        {
-          "id": "https://news.ycombinator.com/item?id=50837498",
-          "url": "https://news.ycombinator.com/item?id=50837498",
-          "source": "Hacker News",
-          "time": "2026-12-10T12:48:51+00:00",
-          "kind": "社区讨论",
-          "comments": 16,
-          "score": 74,
-          "related": [
-            {
-              "url": "https://wassimulator.com/blog/programming-vehicles-in-games"
-            }
-          ],
-          "translationKey": "8ee39264947a28b3c1c51501542932debc3cc434ce09251762a657f3e6403da0",
-          "titleZh": "游戏中的编程车辆",
+          "translationKey": "27a906b4f12dd798ed655fd55745914314d8391bc45516c34a7875365d354831",
+          "titleZh": "Cloudflare强迫从比利时撤军1.1.1.1",
           "summaryZh": ""
         },
         {
@@ -2583,8 +2632,8 @@
           "source": "Hacker News",
           "time": "2026-12-09T12:09:04+00:00",
           "kind": "社区讨论",
-          "comments": 13,
-          "score": 49,
+          "comments": 25,
+          "score": 81,
           "related": [
             {
               "url": "https://www.latimes.com/business/lazarus/la-fi-lazarus-drug-names-20190719-story.html"
@@ -2595,13 +2644,30 @@
           "summaryZh": ""
         },
         {
+          "id": "https://news.ycombinator.com/item?id=50837498",
+          "url": "https://news.ycombinator.com/item?id=50837498",
+          "source": "Hacker News",
+          "time": "2026-12-10T12:48:51+00:00",
+          "kind": "社区讨论",
+          "comments": 21,
+          "score": 95,
+          "related": [
+            {
+              "url": "https://wassimulator.com/blog/programming-vehicles-in-games"
+            }
+          ],
+          "translationKey": "8ee39264947a28b3c1c51501542932debc3cc434ce09251762a657f3e6403da0",
+          "titleZh": "游戏中的编程车辆",
+          "summaryZh": ""
+        },
+        {
           "id": "https://news.ycombinator.com/item?id=50833569",
           "url": "https://news.ycombinator.com/item?id=50833569",
           "source": "Hacker News",
           "time": "2026-12-10T04:39:10+00:00",
           "kind": "社区讨论",
           "comments": 140,
-          "score": 405,
+          "score": 419,
           "related": [
             {
               "url": "https://github.com/tiann/iDroid"
@@ -2617,8 +2683,8 @@
           "source": "Hacker News",
           "time": "2026-12-10T10:00:28+00:00",
           "kind": "社区讨论",
-          "comments": 109,
-          "score": 154,
+          "comments": 132,
+          "score": 173,
           "related": [
             {
               "url": "https://geekspin.co/apple-tests-locking-iphone-apps-over-missed-device-payments/"
@@ -2634,8 +2700,8 @@
           "source": "Hacker News",
           "time": "2026-12-09T18:16:47+00:00",
           "kind": "社区讨论",
-          "comments": 492,
-          "score": 1220,
+          "comments": 495,
+          "score": 1235,
           "related": [
             {
               "url": "https://soghoian.net/blog/internet-needs-new-locks/"
@@ -2651,8 +2717,8 @@
           "source": "Hacker News",
           "time": "2026-12-09T01:34:33+00:00",
           "kind": "社区讨论",
-          "comments": 80,
-          "score": 177,
+          "comments": 87,
+          "score": 186,
           "related": [
             {
               "url": "https://www.rollingstone.com/music/music-news/vevo-ending-operations-music-videos-1235672327/"
@@ -2663,13 +2729,30 @@
           "summaryZh": ""
         },
         {
+          "id": "https://news.ycombinator.com/item?id=50838714",
+          "url": "https://news.ycombinator.com/item?id=50838714",
+          "source": "Hacker News",
+          "time": "2026-12-10T14:31:13+00:00",
+          "kind": "社区讨论",
+          "comments": 7,
+          "score": 53,
+          "related": [
+            {
+              "url": "https://www.reuters.com/legal/government/shinyhunters-fbi-hack-hit-more-than-100000-people-including-judges-white-house-2026-12-10/"
+            }
+          ],
+          "translationKey": "b6cb6866492bc7ce70220cc8fd9126c0380963eb792f3223a1d936a52f5ebc92",
+          "titleZh": "ShnyHunters的FBI黑客袭击了100人，包括法官，白宫工作人员",
+          "summaryZh": ""
+        },
+        {
           "id": "https://news.ycombinator.com/item?id=50837317",
           "url": "https://news.ycombinator.com/item?id=50837317",
           "source": "Hacker News",
           "time": "2026-12-10T12:32:16+00:00",
           "kind": "社区讨论",
-          "comments": 7,
-          "score": 66,
+          "comments": 12,
+          "score": 83,
           "related": [
             {
               "url": "https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/"
@@ -2686,7 +2769,7 @@
           "time": "2026-12-10T10:04:07+00:00",
           "kind": "社区讨论",
           "comments": 12,
-          "score": 62,
+          "score": 67,
           "related": [
             {
               "url": "https://clickhouse.com/blog/why-postgres-synchronous-replication-doesnt-have-to-cost-3x"
@@ -2697,23 +2780,197 @@
           "summaryZh": ""
         },
         {
-          "id": "https://news.ycombinator.com/item?id=50838714",
-          "url": "https://news.ycombinator.com/item?id=50838714",
+          "id": "https://news.ycombinator.com/item?id=50831660",
+          "url": "https://news.ycombinator.com/item?id=50831660",
           "source": "Hacker News",
-          "time": "2026-12-10T14:31:13+00:00",
+          "time": "2026-12-10T00:43:23+00:00",
           "kind": "社区讨论",
-          "comments": 1,
-          "score": 24,
+          "comments": 3,
+          "score": 8,
           "related": [
             {
-              "url": "https://www.reuters.com/legal/government/shinyhunters-fbi-hack-hit-more-than-100000-people-including-judges-white-house-2026-12-10/"
+              "url": "https://lemire.me/blog/2026/12/09/the-x86-64-levels-do-not-match-the-hardware/"
             }
           ],
-          "translationKey": "477069ef79da294f3bf850237833bd570f24ef2ee978986d7a7d2093212324e3",
-          "titleZh": "联邦调查局的黑客袭击了100多人，包括法官，白宫工作人员",
+          "translationKey": "fef99788a49c0358ab9d5a2142b3bcd35a1826969a60526d3b527d35538df57f",
+          "titleZh": "x86- 64 级与硬件不匹配",
           "summaryZh": ""
         }
       ]
     }
+  },
+  "reportCursor": {
+    "windowEnd": "2026-12-10T16:05:12+00:00",
+    "observedIds": [
+      "https://www.ecb.europa.eu//press/inter/date/2026/html/ecb.in261209~58445ec832.en.html",
+      "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261209~e64049f200.en.html",
+      "https://www.fmprc.gov.cn/wjdt_674879/fyrbt_674889/202612/t20261210_12076983.shtml",
+      "trend:US:china",
+      "trend:US:julianne moore",
+      "trend:US:lily collins",
+      "trend:US:hayley atwell",
+      "trend:US:economic calendar",
+      "trend:US:128 million powerball prize",
+      "trend:US:jack osbourne",
+      "trend:US:essence festival 2027",
+      "trend:US:keith hernandez",
+      "trend:US:dario amodei",
+      "trend:GB:luigi mangione",
+      "trend:GB:haaland deal after man city verdict",
+      "trend:GB:cpi",
+      "trend:GB:weather edinburgh",
+      "trend:GB:died hard: a ghosts christmas special -- part two",
+      "trend:GB:coronation street",
+      "trend:GB:vladimir putin",
+      "trend:GB:dan burn",
+      "trend:GB:driving",
+      "trend:GB:luca cumani",
+      "trend:JP:全国銀行協会",
+      "trend:JP:水銀",
+      "trend:JP:うららかにめおと日和",
+      "trend:JP:ロト6当選番号速報",
+      "trend:JP:小雪",
+      "trend:JP:経済指標",
+      "trend:JP:松村邦洋",
+      "trend:JP:オタフク",
+      "trend:JP:貫地谷しほり",
+      "trend:JP:浦田俊輔",
+      "trend:IN:स्मृति मंधाना",
+      "trend:IN:ആശുപത്രി",
+      "trend:IN:dubai capitals vs gulf giants",
+      "trend:IN:food & drug administration",
+      "trend:IN:medha roopam",
+      "trend:IN:कंपनी",
+      "trend:IN:బోర్డు పరీక్ష",
+      "trend:IN:స్టాక్ మార్కెట్",
+      "trend:IN:विधेयक",
+      "trend:IN:খান স্যার",
+      "trend:BR:casa",
+      "trend:BR:al faisaly x al khaleej",
+      "trend:BR:crocodilos",
+      "trend:BR:osmar stabile",
+      "trend:BR:nota parana",
+      "trend:BR:universo cinematográfico marvel",
+      "trend:BR:hollywood",
+      "trend:BR:xp investimentos",
+      "trend:BR:dario amodei",
+      "trend:BR:caixão",
+      "trend:HK:胆固醇",
+      "trend:HK:周亦卿",
+      "trend:HK:cpi",
+      "trend:HK:nasa",
+      "trend:HK:黎美嫻",
+      "trend:HK:莫 雷 拉",
+      "trend:HK:國際刑警組織",
+      "trend:HK:wtt",
+      "trend:HK:梁朝偉",
+      "trend:HK:麥當勞",
+      "trend:TW:梁文傑",
+      "trend:TW:美國cpi數據",
+      "trend:TW:買一送一",
+      "trend:TW:驗 票 結果",
+      "trend:TW:汽車",
+      "trend:TW:黃立成",
+      "trend:TW:回扣",
+      "trend:TW:徐至琦",
+      "trend:TW:進擊的巨人3",
+      "trend:TW:陳志強",
+      "https://news.ycombinator.com/item?id=50837118",
+      "https://news.ycombinator.com/item?id=50836606",
+      "https://news.ycombinator.com/item?id=50837516",
+      "https://news.ycombinator.com/item?id=50836021",
+      "https://news.ycombinator.com/item?id=50837498",
+      "https://news.ycombinator.com/item?id=50838361",
+      "https://news.ycombinator.com/item?id=50835942",
+      "https://news.ycombinator.com/item?id=50833569",
+      "https://news.ycombinator.com/item?id=50826306",
+      "https://news.ycombinator.com/item?id=50835970",
+      "https://news.ycombinator.com/item?id=50832741",
+      "https://news.ycombinator.com/item?id=50829167",
+      "https://news.ycombinator.com/item?id=50831882",
+      "https://www.fmprc.gov.cn/web/fyrbt_673021/202612/t20261210_12076983.shtml",
+      "https://www.who.int/news-room/events/detail/2026/12/10/default-calendar/guidance-for-national-and-global-assessment-of-the-healthiness-of-diets",
+      "https://www.who.int/publications/i/item/9789240125360",
+      "https://www.unesco.org/en/articles/three-women-researchers-caribbean-receive-unesco-2026-wings-fellowships",
+      "https://www.undp.org/speeches/statement-undp-administrator-human-rights-day-10-december-2026",
+      "https://www.quirinale.it/it/comunicato/statement-by-president-mattarella-occasion-human-rights-day-2026",
+      "https://blog.cloudflare.com/1111-withdrawal-from-belgium/",
+      "trend:US:act",
+      "trend:US:nike hypervenom",
+      "trend:US:luigi mangione",
+      "trend:US:taylor swift sparks widespread pregnancy speculation following recent los angeles appearances in loose and structured outfits.",
+      "trend:US:ches",
+      "trend:US:dj lagway",
+      "trend:US:ticketmaster",
+      "trend:US:jamey johnson cancels shows emergency",
+      "trend:US:australia",
+      "trend:GB:robbery",
+      "trend:GB:dundee united",
+      "trend:GB:j. k. rowling",
+      "trend:GB:the land of nod",
+      "trend:GB:toby collyer",
+      "trend:GB:white christmas forecast england",
+      "trend:GB:bacon crisps",
+      "trend:GB:kairat vs craiova",
+      "trend:JP:jr東海",
+      "trend:JP:熊プロ",
+      "trend:JP:福岡県議会議員",
+      "trend:JP:プレイステーションポータル",
+      "trend:JP:忍術学園",
+      "trend:IN:france u-17 vs italy u-17",
+      "trend:IN:योगी आदित्यनाथ",
+      "trend:IN:om ott release date",
+      "trend:IN:sagar kalyan",
+      "trend:IN:lottery sambad today",
+      "trend:IN:dubai capitals vs gulf giants match scorecard",
+      "trend:IN:brand",
+      "trend:BR:vacina",
+      "trend:BR:q2 ingressos",
+      "trend:BR:cosan s.a.",
+      "trend:BR:luiz fux",
+      "trend:TW:駐立陶宛台灣代表處",
+      "trend:TW:5566 演唱會",
+      "trend:TW:范雲",
+      "trend:SG:dbs ocbc uob ai risks",
+      "trend:ZA:south africa",
+      "https://news.ycombinator.com/item?id=50839045",
+      "https://news.ycombinator.com/item?id=50838714",
+      "trend:US:cybersecurity tips against ai threats",
+      "trend:US:why is the stock market down today",
+      "trend:US:eamonn holmes",
+      "trend:US:walter payton man of the year 2026",
+      "trend:GB:bbc news",
+      "trend:GB:bangladesh national cricket team vs south africa national cricket team match scorecard",
+      "trend:GB:sadiq khan",
+      "trend:GB:simpsons hit run remake rumor",
+      "trend:GB:ea",
+      "trend:GB:sky news",
+      "trend:GB:breaking news",
+      "trend:GB:sky news uk",
+      "trend:GB:cybersecurity tips against ai threats",
+      "trend:JP:本田 響 矢 芳 根 京子",
+      "trend:JP:石原さとみ",
+      "trend:JP:ミューバン 2026",
+      "trend:JP:明日の天気 東京",
+      "trend:IN:bjorn fortuin",
+      "trend:IN:liam livingstone",
+      "trend:IN:बांग्लादेश क्रिकेट टीम बनाम दक्षिण अफ़्रीका क्रिकेट टीम के मैच का स्कोरकार्ड",
+      "trend:IN:17 december",
+      "trend:IN:south africa national cricket team",
+      "trend:IN:sa बनाम ban",
+      "trend:IN:david miller",
+      "trend:BR:rdna",
+      "trend:BR:cargo público",
+      "trend:BR:johan carbonero",
+      "trend:BR:visionquest",
+      "trend:BR:drone",
+      "trend:BR:marcelo teixeira",
+      "trend:TW:美股新聞",
+      "trend:TW:華航",
+      "trend:TW:gu",
+      "trend:SG:bangladesh vs south africa",
+      "trend:ZA:bangladesh vs south africa",
+      "trend:AU:sa vs ban"
+    ]
   }
 }
