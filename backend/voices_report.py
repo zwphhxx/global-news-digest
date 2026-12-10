@@ -6,15 +6,42 @@ from pathlib import Path
 import re
 
 if __package__:
-    from .voices_topics import DISCUSSION, STATEMENT_KINDS, TREND, cluster, documents, likeness, link_key, summarize, terms, utc
+    from .voices_topics import DISCUSSION, STATEMENT_KINDS, TREND, cluster, documents, likeness, link_key, reusable_photo, summarize, terms, utc
     from .voices_zh import usable_chinese
 else:
-    from voices_topics import DISCUSSION, STATEMENT_KINDS, TREND, cluster, documents, likeness, link_key, summarize, terms, utc
+    from voices_topics import DISCUSSION, STATEMENT_KINDS, TREND, cluster, documents, likeness, link_key, reusable_photo, summarize, terms, utc
     from voices_zh import usable_chinese
 
 REPORT_SCHEMA = "GLOBAL_VOICE_REPORT_V1"
 ARCHIVE_SCHEMA = "GLOBAL_VOICE_REPORTS_V1"
 ID_FORMAT = re.compile(r"voices-\d{8}t\d{2}z")
+MAX_SECTIONS = 5
+DESK_KEYWORDS = (
+    ("economy", r"央行|通胀|通货膨胀|利率|银行业|失业率|生产总值|关税|货币政策|central bank|inflation|tariff|interest rate"),
+    ("health", r"疫苗|卫生|疾病|医疗|传染|病患|公共健康|营养|vaccine|outbreak|public health|nutrition"),
+    ("environment", r"气候|厄尔尼诺|减排|生物多样性|野火|洪灾|海洋酸化|climate|wildfire|biodiversity"),
+    ("society", r"人权|教育|劳工|移民|难民|残疾|无障碍|文化遗产|选举|human rights|disabilit|education|refugee|heritage"),
+    ("science", r"科研|航天|火星|卫星|天文|spaceflight|astronom|satellite|scientist"),
+    ("technology", r"半导体|数据库|人工智能|互联网|开源|\bAI\b|\bDNS\b|database|software|open source"),
+    ("world", r"外交|停火|制裁|人道援助|跨境|铁路|ceasefire|diplomac|sanctions|railway|rail link"),
+)
+
+
+def editorial_desk(group):
+    leads = [item for item in group if item["kind"] in STATEMENT_KINDS]
+    discussions = [item for item in group if item["kind"] == DISCUSSION]
+    for item in leads:
+        desk = item.get("desk")
+        if desk and desk != "world":
+            return desk
+    for item in leads or discussions:
+        title = item.get("titleZh") or item.get("title", "")
+        for desk, pattern in DESK_KEYWORDS:
+            if re.search(pattern, title, re.I):
+                return desk
+    if not leads and discussions:
+        return "technology"
+    return "world" if any(item.get("desk") == "world" for item in leads) else "other"
 
 
 def hour_id(time):
@@ -99,15 +126,14 @@ def topic_section(group, title):
     paragraphs = []
     sources = []
     for item in statements:
+        original = next((row for row in item.get("research", []) if row["kind"] == "primary"), None)
         copy = statement_copy(item)
-        if copy:
+        if original:
+            paragraphs.append(f"{original['label']}在原文中写道，{original['text']}")
+            sources.append(original)
+        elif copy:
             paragraphs.append(copy)
             sources.append({"label": item["source"], "url": item["url"]})
-        else:
-            original = next((row for row in item.get("research", []) if row["kind"] == "primary"), None)
-            if original:
-                paragraphs.append(f"{original['label']}在公开原文中表示，{original['text']}")
-                sources.append(original)
         if len(paragraphs) == 2:
             break
 
@@ -115,7 +141,7 @@ def topic_section(group, title):
         research = discussion.get("research", [])
         comments = [row for row in research if row["kind"] == "comment"]
         primary = next((row for row in research if row["kind"] == "primary"), None)
-        if not comments or not (paragraphs or primary or len(comments) >= 2):
+        if not comments or not (paragraphs or primary):
             continue
         paragraphs.append(f"Hacker News 上有参与者提出：{comments[0]['text']}")
         if len(comments) > 1:
@@ -144,7 +170,37 @@ def topic_section(group, title):
     }
 
 
-def make_report(data, previous, items, editions):
+def add_reading_aids(report, media, editions):
+    shown = set()
+    if report["sections"] and media:
+        entries = {entry["term"]: entry for entry in media["glossary"]}
+        for edition in editions:
+            for story in edition["stories"]:
+                for entry in story.get("glossary", []):
+                    if entry.get("term") and entry.get("url"):
+                        entries.setdefault(entry["term"], entry)
+        body = "\n".join(paragraph for section in report["sections"] for paragraph in section["paragraphs"])
+        report["glossary"] = [
+            {key: entry[key] for key in ("term", "url", "aliases") if key in entry}
+            for entry in entries.values()
+            if any(term and term in body for term in [entry["term"], *(entry.get("aliases") or [])])
+        ]
+        for section in report["sections"]:
+            title = report["headline"] if len(report["sections"]) == 1 else section["title"]
+            text = " ".join([title, *section["paragraphs"]]).casefold()
+            current = section.get("photo")
+            if current and current["kind"] != "editorial-illustration":
+                shown.add(current["url"])
+                continue
+            for reference in media["photos"]:
+                photo = reference["photo"]
+                if photo["url"] not in shown and any(word.casefold() in text for word in reference["match"]):
+                    section["photo"] = photo
+                    shown.add(photo["url"])
+                    break
+
+
+def make_report(data, previous, items, editions, media=None):
     end = utc(data["checkedAt"])
     archive = list(news_topics(editions, end))
     readable = [item for item in items if usable_chinese(item.get("titleZh", ""))]
@@ -157,17 +213,29 @@ def make_report(data, previous, items, editions):
         article = summarize(group, [])
         section = topic_section(group, article["title"])
         if section:
-            score = (len(section["paragraphs"]), len({item["kind"] for item in group}), utc(article["time"]))
-            candidates.append((score, section))
+            photo = None
+            for item in group:
+                photo = reusable_photo(photo, item.get("photo"))
+            if photo:
+                section["photo"] = photo
+            statements = [item for item in group if item["kind"] in STATEMENT_KINDS]
+            has_original = any(row["kind"] == "primary" for item in group for row in item.get("research", []))
+            score = (bool(statements), has_original, len({item["source"] for item in statements}), utc(article["time"]))
+            candidates.append((score, editorial_desk(group), not statements, section))
     candidates.sort(key=lambda value: value[0], reverse=True)
 
     selected = []
-    covered = set()
-    for _, section in candidates:
-        if section["title"] not in covered:
-            selected.append(section)
-            covered.add(section["title"])
-        if len(selected) == 3:
+    covered_titles = set()
+    covered_desks = set()
+    community_selected = False
+    for _, desk, community_only, section in candidates:
+        if desk in covered_desks or section["title"] in covered_titles or (community_only and community_selected):
+            continue
+        selected.append(section)
+        community_selected |= community_only
+        covered_titles.add(section["title"])
+        covered_desks.add(desk)
+        if len(selected) == MAX_SECTIONS:
             break
 
     counts = Counter(item["kind"] for item in items)
@@ -190,14 +258,14 @@ def make_report(data, previous, items, editions):
         "summary": "本时段检查了公开发言、区域热搜和社区讨论，并与《全球新闻》已刊内容比对。",
     }
     if selected:
-        main = selected[0]
-        report.update(headline=main["title"], summary=main["paragraphs"][0], sections=selected)
-        # The lead paragraph serves as the introduction and appears only once.
-        lead_paragraphs = main["paragraphs"][1:]
-        if lead_paragraphs:
-            main.update(title="焦点进展", paragraphs=lead_paragraphs)
+        headline = selected[0]["title"]
+        if len(selected) > 1:
+            summary = "本期还关注" + "、".join(f"「{section['title']}」" for section in selected[1:]) + "。"
         else:
-            main.update(title="焦点来源", paragraphs=[])
+            summary = selected[0]["paragraphs"][0]
+            selected[0]["title"] = "原文与细节"
+        report.update(headline=headline, summary=summary, sections=selected)
+        add_reading_aids(report, media, editions)
     return report
 
 

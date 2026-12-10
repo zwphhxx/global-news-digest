@@ -6,6 +6,10 @@
 .voices-report .voices-cover img { width: 100%; max-height: 470px; object-fit: cover }
 .voices-section + .voices-section { border-top: 1px solid var(--rule); margin-top: 26px }
 .voices-section p { margin: 0 0 .85em }
+.voices-report .voices-section-photo { margin: 12px 0 17px }
+.voices-report .voices-section-photo[hidden] { display: none }
+.voices-report .voices-section-photo img { display: block; height: auto; max-height: none; object-fit: contain }
+.voices-report .voices-term { color: var(--accent); text-decoration: underline; text-decoration-style: dotted; text-underline-offset: .18em }
 .voices-references {
   display: flex; flex-wrap: wrap; gap: 0 16px; margin: 6px 0 0;
   font: 14px/1.4 var(--sans)
