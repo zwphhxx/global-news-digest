@@ -99,7 +99,7 @@ Object.assign(primary, {
 });
 location.search='?r=24h&view=all&issue=current&story=current-topic-1';
 vm.runInContext('startNews(topicArchive)', script);
-for (const label of ['本次新增','当前进展','下一个观察节点','事件背景','为什么重要','影响范围','可能影响','证据边界','查看完整专题']) {
+for (const label of ['本次新增','当前进展','下一个观察节点','事件背景','为什么重要','影响范围','可能影响','已核实与待确认','查看完整专题']) {
   assert.ok(app.innerHTML.includes(label), label);
 }
 assert.match(app.innerHTML,/href="#source-2"/);
@@ -108,7 +108,7 @@ assert.match(app.innerHTML,/<section class="article-related"><header><h2>同专�
 assert.equal([...app.innerHTML.matchAll(/href="\?topic=topic-1"/g)].length,1);
 assert.match(app.innerHTML,/<strong class="article-lead-sentence">委员会已经公布新的会议安排与下一轮表决日期。<\/strong>待正式通知。/);
 assert.match(app.innerHTML,/<section class="article-section article-importance"><h2[^>]+>为什么重要<\/h2>/);
-assert.match(app.innerHTML,/<section class="article-section article-evidence"><h2[^>]+>证据边界<\/h2>/);
+assert.match(app.innerHTML,/<section class="article-section article-evidence"><h2[^>]+>已核实与待确认<\/h2>/);
 assert.match(app.innerHTML,/id="source-2" tabindex="-1"><a href="https:\/\/source.example\/background"/);
 assert.doesNotMatch(app.innerHTML,/unlisted.example/);
 assert.match(app.innerHTML,/返回全部新闻/);

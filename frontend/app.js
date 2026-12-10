@@ -500,7 +500,7 @@ function startNews(archive, loadHistory) {
     const details = newText(story.details, seen);
     const facts = sections + (sections ? articleParagraphs(details, renderText) : articleReportParagraphs(details, renderText));
     const exhibits = exhibitTables(story, renderText);
-    const fields = [["事件背景", "background"], ["为什么重要", "why"], ["影响范围", "impactScope"], [textList(story.impactScope).length ? "可能影响" : "影响范围与可能影响", "impact"], ["证据边界", "evidence"]];
+    const fields = [["事件背景", "background"], ["为什么重要", "why"], ["影响范围", "impactScope"], [textList(story.impactScope).length ? "可能影响" : "影响范围与可能影响", "impact"], ["已核实与待确认", "evidence"]];
     const context = fields.map(([label, key]) => {
       const paragraphs = newText(story[key], seen);
       const style = key === "why" ? " article-importance" : key === "evidence" ? " article-evidence" : "";
