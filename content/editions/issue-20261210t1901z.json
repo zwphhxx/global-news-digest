@@ -1,0 +1,67 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261210t1901z",
+  "windowStart": "2026-12-10T18:03:00Z",
+  "windowEnd": "2026-12-10T19:01:00Z",
+  "publishedAt": "2026-12-10T19:01:49Z",
+  "label": "北京时间12月11日03时全球新闻动态",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 1,
+    "C": 0
+  },
+  "total": 1,
+  "story_ids": [
+    "ukraine-paris-missile-defence-coalition-meeting-announced-20261210"
+  ],
+  "crossWindowCount": 1,
+  "coverage": "欧洲外交跨窗口补报1条，72小时及多地区覆盖仍有缺口。",
+  "stories": [
+    {
+      "id": "ukraine-paris-missile-defence-coalition-meeting-announced-20261210",
+      "level": "B",
+      "channel": "国际政治与外交",
+      "region": "欧洲",
+      "title": "马克龙宣布12月16日在巴黎召开对乌防空联盟会议",
+      "summary": "法国总统马克龙说，他与乌克兰总统泽连斯基商定，支持乌克兰的国家将于12月16日在巴黎开会，讨论加强乌克兰防空。",
+      "source": "路透社／Internazionale",
+      "url": "https://www.internazionale.it/ultime-notizie-reuters/2026/12/10/missile-defence-coalition-to-meet-in-paris-on-wednesday-macron-says",
+      "reported": "2026-12-10",
+      "event": "2026-12-10 马克龙宣布会议安排",
+      "topic": {
+        "id": "russia-ukraine-war",
+        "label": "俄乌战争与和平谈判"
+      },
+      "crossWindow": true,
+      "update": "跨窗口补报。会谈日程新增12月16日的巴黎防空专题会议。",
+      "details": [
+        "马克龙是在与泽连斯基通话后公布会期的。据路透社报道，法国总统府此前表示，原先拟于12月10日举行的会谈已推迟。马克龙把加强乌克兰防空与为恢复谈判创造条件联系起来。本次公开消息确认了会议日期和议题。出席名单、装备数量和交付安排仍待与会方公布。"
+      ],
+      "evidence": "路透社与 Arab News 均报道了马克龙公开宣布的日期；会议结果有待召开后确认。",
+      "watch": "12月16日会议是否公布参与国、援助承诺及交付安排。",
+      "sources": [
+        {
+          "name": "Arab News",
+          "url": "https://www.arabnews.com/world/france-regrets-russia-continues-to-evade-engaging-in-ukraine-talks-macron-3016015"
+        }
+      ],
+      "photo": {
+        "kind": "editorial-illustration",
+        "url": "/media/67bea40b6138852c6215bedc4a6260d85340ef65c57a6dddb750f5413fd1038c.webp",
+        "alt": "窗外是巴黎屋顶，圆桌上放着蓝色与蓝黄色文件夹",
+        "label": "AI 主题插画 · 巴黎会谈圆桌",
+        "credit": "OpenAI ImageGen",
+        "license": "本站原创插画使用说明",
+        "width": 700,
+        "height": 467
+      }
+    }
+  ],
+  "market": [],
+  "schedule": [],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 1
+  }
+}
