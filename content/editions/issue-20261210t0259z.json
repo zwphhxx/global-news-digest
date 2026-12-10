@@ -1,0 +1,238 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261210t0259z",
+  "windowStart": "2026-12-10T02:00:54Z",
+  "windowEnd": "2026-12-10T02:59:01Z",
+  "publishedAt": "2026-12-10T03:00:26Z",
+  "label": "12月10日11时版",
+  "total": 3,
+  "counts": {
+    "S": 0,
+    "A": 2,
+    "B": 1,
+    "C": 0
+  },
+  "story_ids": [
+    "nscale-monarch-construction-pause-20261209",
+    "nigeria-kogi-school-abduction-police-update-20261209",
+    "canada-carney-modi-toronto-rally-20261209"
+  ],
+  "coverage": "本期重点复查企业融资、公共安全、国际外交，核对近期归档；三篇跨窗口补报。",
+  "crossWindowCount": 3,
+  "stories": [
+    {
+      "id": "nscale-monarch-construction-pause-20261209",
+      "level": "A",
+      "channel": "商业与企业",
+      "region": "北美",
+      "title": "Nscale因融资延迟将分阶段暂停美国大型AI数据中心施工",
+      "summary": "英国云计算公司Nscale确认西弗吉尼亚州Monarch项目将逐步减少施工，待融资完成后恢复；公司预计融资于2027年一季度完成。",
+      "source": "Reuters",
+      "url": "https://www.reuters.com/business/nscale-temporarily-pause-work-west-virginia-ai-campus-over-financing-delays-2026-12-10/",
+      "reported": "2026-12-10",
+      "reportedAt": "2026-12-10T01:23:00Z",
+      "event": "2026-12-09",
+      "topic": {
+        "id": "ai-infrastructure-financing",
+        "label": "AI基础设施融资与建设"
+      },
+      "update": "公司12月9日确认施工将分阶段暂停；跨窗口补报。",
+      "crossWindow": true,
+      "evidence": "路透社读取公司项目公开声明并采访发言人；当地电视台WSAZ独立报道。未直接取得融资合同，无法判断融资是否最终完成。",
+      "sections": [
+        {
+          "title": "施工与融资进度",
+          "paragraphs": [
+            "Nscale于12月9日确认，其在美国西弗吉尼亚州梅森县开发的Monarch Compute Campus将逐步减少现场施工，随后暂时停工。公司表示尚未完成全部项目融资，市场环境令筹资所需时间延长；并非宣布取消整个项目。当地电视台WSAZ当日亦向公司发言人核实了分阶段暂停的安排。",
+            "公司预计在2027年第一季度完成融资，并在此后恢复施工。这一时间表属于企业预期，不代表贷款机构已经完成审批或承诺放款。公司没有在本次声明中披露完整资本结构、资金缺口或最终投资者名单。"
+          ]
+        },
+        {
+          "title": "算力合同与建设资金之间的差异",
+          "paragraphs": [
+            "据路透社此前报道，Anthropic于8月与Nscale达成约450亿美元的算力租用协议，算力将由该项目提供。这是客户服务合同的报道金额，不能直接等同于已到账的建设资金或项目工程造价。算力供应商仍需在交付前筹集用于设备、建筑和配套设施的资金。",
+            "英国Nscale获得英伟达支持，其拟议的赴美上市安排也受到关注。对这类专业云计算服务商而言，长期客户合同有助于支持融资，但施工与算力交付仍取决于资金到位、设备采购及工程进展。当前事件直接反映了已签约需求与基础设施实际落地之间的时间差。"
+          ]
+        }
+      ],
+      "why": "大型算力合同并不自动解决建设阶段的资本支出和融资需求。",
+      "impact": "停工可能影响建设和交付进度；实际合同执行、融资条件和产业链影响仍需后续披露。",
+      "watch": "融资交割、恢复施工通知及客户算力交付时间表。",
+      "sources": [
+        {
+          "name": "WSAZ当地报道",
+          "url": "https://www.wsaz.com/video/2026/12/09/data-center-site-construction-paused-phases/"
+        }
+      ],
+      "glossary": [
+        {
+          "term": "数据中心",
+          "definition": "集中容纳计算机、网络和存储设备的设施，通常还包括供电、环境控制及安全系统。",
+          "url": "https://zh.wikipedia.org/wiki/%E8%B3%87%E6%96%99%E4%B8%AD%E5%BF%83"
+        }
+      ],
+      "category": "商业与企业",
+      "details": [
+        "Nscale于12月9日确认，其在美国西弗吉尼亚州梅森县开发的Monarch Compute Campus将逐步减少现场施工，随后暂时停工。公司表示尚未完成全部项目融资，市场环境令筹资所需时间延长；并非宣布取消整个项目。当地电视台WSAZ当日亦向公司发言人核实了分阶段暂停的安排。",
+        "公司预计在2027年第一季度完成融资，并在此后恢复施工。这一时间表属于企业预期，不代表贷款机构已经完成审批或承诺放款。公司没有在本次声明中披露完整资本结构、资金缺口或最终投资者名单。",
+        "据路透社此前报道，Anthropic于8月与Nscale达成约450亿美元的算力租用协议，算力将由该项目提供。这是客户服务合同的报道金额，不能直接等同于已到账的建设资金或项目工程造价。算力供应商仍需在交付前筹集用于设备、建筑和配套设施的资金。",
+        "英国Nscale获得英伟达支持，其拟议的赴美上市安排也受到关注。对这类专业云计算服务商而言，长期客户合同有助于支持融资，但施工与算力交付仍取决于资金到位、设备采购及工程进展。当前事件直接反映了已签约需求与基础设施实际落地之间的时间差。"
+      ],
+      "photo": {
+        "kind": "reference-photo",
+        "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Cern_datacenter.jpg/960px-Cern_datacenter.jpg",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Cern_datacenter.jpg",
+        "credit": "Hugovanmeijeren（改编）",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "label": "2010年3月，欧洲核子研究中心数据中心资料照片，非Monarch项目现场",
+        "alt": "数据中心内的服务器机柜",
+        "url": "/media/60f06a35ffde58de1c45cc128fbed7a385622ce4790862f462bfe0884aa31b62.webp",
+        "width": 960,
+        "height": 640
+      }
+    },
+    {
+      "id": "nigeria-kogi-school-abduction-police-update-20261209",
+      "level": "A",
+      "channel": "社会、文化与公共政策",
+      "region": "非洲",
+      "title": "尼日利亚科吉州校园绑架案：警方继续核对失踪学生人数",
+      "summary": "科吉州警方12月9日通报前一日校园遇袭事件，确认一名教师死亡，约25名学生涉及绑架调查，具体人数仍待核定。",
+      "source": "Reuters",
+      "url": "https://www.reuters.com/world/africa/gunmen-kidnap-students-kill-teacher-nigerias-kogi-state-lawmaker-says-2026-12-09/",
+      "reported": "2026-12-09",
+      "event": "2026-12-08",
+      "topic": {
+        "id": "nigeria-school-security",
+        "label": "尼日利亚校园公共安全"
+      },
+      "update": "12月9日警方更新受影响人数并继续搜救；跨窗口补报。",
+      "crossWindow": true,
+      "evidence": "路透社与美联社分别引述科吉州警方，当地Premium Times另有报道。各媒体对涉及学校数量及学生人数的表述不完全一致，最终名单待警方确认。",
+      "sections": [
+        {
+          "title": "警方更新与人数核对",
+          "paragraphs": [
+            "尼日利亚中部科吉州12月8日发生校园绑架事件。当地警方次日通报确认一名教师死亡，调查涉及约25名学生。美联社报道警方正在核实被绑架学生的最终人数；路透社亦称人数仍在核定。当地媒体早期报道未给出完整学生名单。",
+            "各家媒体对涉事学校数量的描述并不完全一致，因此目前不宜将任何单一报道的学校分布或学生统计视为最后调查结论。警方已组织搜救并增派安全人员，截至本次公开通报尚未确认所有学生获救，也未有组织公开认领事件。"
+          ]
+        },
+        {
+          "title": "校园保护与地方警务问题",
+          "paragraphs": [
+            "来自当地的联邦议员Leke Abejide公开谴责事件，并要求联邦及州政府加强情报工作、跨部门协调与学校保护。当地媒体Premium Times亦指出，此案使农村社区与学校的安全问题再度受到关注。",
+            "校园集体绑架是尼日利亚近年来持续面临的公共安全问题之一。科吉州的新事件发生在全国讨论警务制度改革之际，但现阶段没有证据表明该改革已经改变本案的具体救援安排。搜救结果、学校后续保护措施和对责任人的司法处理仍是最直接的观察事项。"
+          ]
+        }
+      ],
+      "why": "事件涉及未成年人及教育设施安全，且引发对地方和联邦警务协调的公开要求。",
+      "impact": "当地家庭和学校面临直接安全风险；后续保护措施及搜救结果尚未确定。",
+      "watch": "警方更新失踪人数、获救情况、调查结论及校园保护措施。",
+      "sources": [
+        {
+          "name": "美联社",
+          "url": "https://apnews.com/article/afb14db330f4889e9a38c0aafa45af6d"
+        },
+        {
+          "name": "Premium Times",
+          "url": "https://www.premiumtimesng.com/news/top-news/931273-bandits-kill-teacher-abduct-students-in-kogi-school-attack.html"
+        }
+      ],
+      "glossary": [
+        {
+          "term": "科吉州",
+          "definition": "尼日利亚中部的一个州，首府为洛科贾，位于尼日尔河和贝努埃河交汇区域。",
+          "url": "https://en.wikipedia.org/wiki/Kogi_State"
+        }
+      ],
+      "category": "社会、文化与公共政策",
+      "details": [
+        "尼日利亚中部科吉州12月8日发生校园绑架事件。当地警方次日通报确认一名教师死亡，调查涉及约25名学生。美联社报道警方正在核实被绑架学生的最终人数；路透社亦称人数仍在核定。当地媒体早期报道未给出完整学生名单。",
+        "各家媒体对涉事学校数量的描述并不完全一致，因此目前不宜将任何单一报道的学校分布或学生统计视为最后调查结论。警方已组织搜救并增派安全人员，截至本次公开通报尚未确认所有学生获救，也未有组织公开认领事件。",
+        "来自当地的联邦议员Leke Abejide公开谴责事件，并要求联邦及州政府加强情报工作、跨部门协调与学校保护。当地媒体Premium Times亦指出，此案使农村社区与学校的安全问题再度受到关注。",
+        "校园集体绑架是尼日利亚近年来持续面临的公共安全问题之一。科吉州的新事件发生在全国讨论警务制度改革之际，但现阶段没有证据表明该改革已经改变本案的具体救援安排。搜救结果、学校后续保护措施和对责任人的司法处理仍是最直接的观察事项。"
+      ],
+      "photo": {
+        "kind": "reference-photo",
+        "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Ogane_ofu_ugwolawo%2C_by_omojo_esther_ochuma.jpg/960px-Ogane_ofu_ugwolawo%2C_by_omojo_esther_ochuma.jpg",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Ogane_ofu_ugwolawo%2C_by_omojo_esther_ochuma.jpg",
+        "credit": "Omojo Esther ochuma（改编）",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "label": "2019年11月，尼日利亚科吉州Ugwolawo一所学校的操场，非涉事学校",
+        "alt": "科吉州学校操场资料照片",
+        "url": "/media/b37f82c1565ce88809273729a77b9e7ea336437e6ee66fd035beab6b83fe88c5.webp",
+        "width": 720,
+        "height": 960
+      }
+    },
+    {
+      "id": "canada-carney-modi-toronto-rally-20261209",
+      "level": "B",
+      "channel": "国际政治与外交",
+      "region": "北美、南亚",
+      "title": "加拿大总理确认不参加莫迪多伦多集会，渥太华正式会谈仍照常安排",
+      "summary": "卡尼12月9日表示不会出席印度总理莫迪的多伦多集会，两国领导人仍计划于12月12日在渥太华举行会谈。",
+      "source": "Global News",
+      "url": "https://globalnews.ca/news/12186105/mark-carney-not-attending-modi-rally-toronto/",
+      "reported": "2026-12-09",
+      "reportedAt": "2026-12-09T20:27:00Z",
+      "event": "2026-12-09",
+      "topic": {
+        "id": "canada-india-relations",
+        "label": "加拿大与印度关系"
+      },
+      "update": "卡尼本人确认不参加集会；跨窗口补报。",
+      "crossWindow": true,
+      "evidence": "加拿大Global News报道卡尼本人答复，美联社及路透社独立报道。",
+      "details": [
+        "加拿大总理卡尼12月9日向媒体确认，不会出席印度总理莫迪12月11日在多伦多举行的集会，但计划于次日在渥太华举行正式双边会谈。加拿大与印度正在推进贸易关系，同时仍存在围绕加拿大境内安全事件的外交分歧。加拿大部分锡克团体此前对两位领导人同台提出批评。此次取消集会出席并不等于取消双边访问或贸易谈判，后续仍须观察双方会谈成果。"
+      ],
+      "why": "加拿大在推动贸易多元化的同时仍需处理双边安全与外交分歧。",
+      "watch": "12月12日渥太华会谈及两国正式通报。",
+      "sources": [
+        {
+          "name": "AP",
+          "url": "https://apnews.com/article/c2466133c4b419d10a0b360b8fa4749d"
+        },
+        {
+          "name": "Reuters",
+          "url": "https://ca.marketscreener.com/news/carney-will-not-attend-toronto-rally-with-modi-senior-official-says-ce7850dbda8af727"
+        }
+      ],
+      "category": "国际政治与外交",
+      "photo": {
+        "kind": "reference-photo",
+        "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/Parliament_building_of_Canada_Ottawa.jpg/960px-Parliament_building_of_Canada_Ottawa.jpg",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Parliament_building_of_Canada_Ottawa.jpg",
+        "credit": "Marc-Lautenbacher（改编）",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "label": "2008年5月，加拿大渥太华议会大厦资料照片",
+        "alt": "渥太华加拿大议会大厦",
+        "url": "/media/50b6799ccedd9f02c4e69003af8b8b4b6812e8cd8ac706fbcac9db0e67b19657.webp",
+        "width": 960,
+        "height": 640
+      }
+    }
+  ],
+  "market": [],
+  "schedule": [
+    {
+      "time": "2026-12-10T21:30:00+08:00",
+      "title": "美国11月CPI及实际收入",
+      "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm"
+    },
+    {
+      "time": "2026-12-15T21:30:00+08:00",
+      "title": "美国11月PPI",
+      "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm"
+    },
+    {
+      "time": "2026-12-16T23:00:00+08:00",
+      "title": "美国9月雇员薪酬成本",
+      "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm"
+    }
+  ]
+}
