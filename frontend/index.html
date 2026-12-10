@@ -11,6 +11,7 @@
 <meta name="reader-edition" content="illustrated-newsroom-v2">
 <title>全球新闻动态</title>
 <link rel="stylesheet" href="./styles.css">
+<link rel="stylesheet" href="./voices.css">
 </head>
 <body>
 <a class="skip-link" href="#app">跳到新闻正文</a>
@@ -23,7 +24,7 @@
   <nav aria-label="主导航">
     <a id="nav-feed" href="?r=24h">首页</a>
     <a id="nav-daily" href="?view=daily">每日回顾</a>
-    <a href="./voices.html">全球声音</a>
+    <a id="nav-voices" href="?view=voices">全球声音</a>
     <a id="nav-assets" href="./?view=assets">重要资产价格</a>
     <a id="nav-archive" href="?view=archive">归档</a>
     <a id="nav-saved" href="?view=saved">稍后读</a>
@@ -32,6 +33,6 @@
 </div></header>
 <main id="app" class="shell" tabindex="-1"><p class="empty" role="status">正在读取最新新闻…</p></main>
 <footer class="shell"><span id="footer-date"></span></footer>
-<script defer src="./app.js" data-assets-src="./assets.js" data-recent-src="./news-recent.json"></script>
+<script defer src="./app.js" data-assets-src="./assets.js" data-voices-src="./voices.js" data-recent-src="./news-recent.json"></script>
 </body>
 </html>

@@ -98,10 +98,22 @@ def cluster(rows):
     return [[record[0] for record in group] for group in groups]
 
 
-def archive_index(editions, checked):
+def reusable_photo(original, addition):
+    priority = {"editorial-illustration": 1, "reference-photo": 2, "reference": 2, "event-photo": 3}
+    candidates = [photo for photo in (original, addition) if photo and photo.get("kind") in priority
+                  and photo.get("credit") and photo.get("license") and photo.get("alt")
+                  and re.fullmatch(r"/media/[\da-f]{64}\.(?:webp|png|jpe?g)", photo.get("url", ""), re.I)]
+    if not candidates:
+        return None
+    chosen = max(candidates, key=lambda photo: priority[photo["kind"]])
+    return {key: chosen[key] for key in ("url", "kind", "alt", "label", "credit", "creditUrl", "license", "licenseUrl") if key in chosen}
+
+
+def archive_index(editions, checked, photos):
     latest = checked + timedelta(hours=48)
     cutoff = checked - timedelta(hours=72)
     entries = []
+    additions = {(row["editionId"], row["storyId"]): row.get("photo") for row in photos}
     for edition in editions:
         if not cutoff <= utc(edition["windowEnd"]) <= latest:
             continue
@@ -109,7 +121,8 @@ def archive_index(editions, checked):
             urls = [story.get("url", "")]
             urls.extend(source.get("url", "") for source in story.get("sources", []) if isinstance(source, dict))
             entries.append((
-                {"edition": edition["id"], "story": story["id"], "title": story["title"], "summary": story.get("summary", "")},
+                {"edition": edition["id"], "story": story["id"], "title": story["title"], "summary": story.get("summary", ""),
+                 "photo": reusable_photo(story.get("photo"), additions.get((edition["id"], story["id"])))},
                 {key for url in urls if (key := link_key(url))},
                 terms(story["title"]),
             ))
@@ -187,12 +200,13 @@ def summarize(group, archive):
         "section": "voices" if statements else "topics", "kind": SIGNAL_LABELS[kind],
         "summary": paragraphs[0]["text"] if paragraphs else f"{lead['source']}发布的{SIGNAL_LABELS[kind]}。",
         "paragraphs": paragraphs, "signals": len(group),
+        "photo": next((entry["photo"] for entry in matched if entry["photo"]), None),
         "sources": [{"url": url, "label": label} for url, label in sources.items()],
         "relatedNews": [{key: entry[key] for key in ("edition", "story", "title")} for entry in matched],
     }
 
 
-def prepare_voices(snapshot_path: Path, output_path: Path, editions):
+def prepare_voices(snapshot_path: Path, output_path: Path, editions, photos=()):
     data = json.loads(snapshot_path.read_text(encoding="utf-8"))
     relevant = {}
     for source in data["sources"].values():
@@ -200,7 +214,7 @@ def prepare_voices(snapshot_path: Path, output_path: Path, editions):
             if usable_chinese(item.get("titleZh", "")):
                 relevant[item["id"]] = item
     groups = cluster(relevant.values())
-    archive = archive_index(editions, utc(data["checkedAt"]))
+    archive = archive_index(editions, utc(data["checkedAt"]), photos)
     articles = [summarize(group, archive) for group in groups]
     articles.sort(key=lambda item: (bool(item["relatedNews"]), item["signals"], utc(item["time"])), reverse=True)
     statuses = [{key: source[key] for key in ("name", "status", "updatedAt")} for source in data["sources"].values()]

@@ -84,9 +84,6 @@ def prepare(content, output):
             raise ValueError(f"Duplicate or misnamed edition: {path.name}")
         issues[path.stem] = edition
     archive["editions"] = sorted(issues.values(), key=lambda e: timestamp(e["windowEnd"]), reverse=True)
-    voices = output / "voices-data.json"
-    if voices.is_file():
-        prepare_voices(voices, output / "voices-topics.json", archive["editions"])
     rows = [s for edition in issues.values() for s in edition["stories"]]
     overlays = {}
     for name, field in (("photo", "photos"), ("editorial", "stories")):
@@ -109,13 +106,16 @@ def prepare(content, output):
         path = (output / url.lstrip("/")).resolve()
         return path.is_relative_to((output / "media").resolve()) and path.is_file() and path.stat().st_size > 0
     verify_media(rows, present)
+    voices = output / "voices-data.json"
+    if voices.is_file():
+        prepare_voices(voices, output / "voices-topics.json", archive["editions"], overlays["photo"]["photos"])
     (output / "news-data.json").write_text(json.dumps(archive, ensure_ascii=False, separators=(",", ":")))
     recent = recent_news(archive, overlays)
     recent_path = output / "news-recent.json"
     recent_path.write_text(json.dumps(recent, ensure_ascii=False, separators=(",", ":")))
     page = output / "index.html"
     html = page.read_text()
-    for filename in ("styles.css", "app.js", "assets.js", "favicon.ico", recent_path.name):
+    for filename in ("styles.css", "app.js", "assets.js", "voices.css", "voices.js", "favicon.ico", recent_path.name):
         version = sha256((output / filename).read_bytes()).hexdigest()[:12]
         html = html.replace(f'"./{filename}"', f'"./{filename}?v={version}"')
     page.write_text(html)

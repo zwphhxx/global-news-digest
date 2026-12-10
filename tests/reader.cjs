@@ -78,7 +78,7 @@ location.search='?r=24h';
 vm.runInContext('startNews(topicArchive)', script);
 const secondaryHeadlines = app.innerHTML.split('class="featured-list"')[1];
 assert.equal([...secondaryHeadlines.matchAll(/<img class="thumb"[^>]*loading="lazy"/g)].length, 4);
-assert.match(secondaryHeadlines, /<figcaption>AI 主题插画<\/figcaption>/);
+assert.doesNotMatch(secondaryHeadlines, /<figcaption>/);
 
 const story = data.editions[0].stories[0];
 ctx.addition = {schema:'NEWS_PHOTO_ADDITIONS_V1',photos:[{editionId:'latest',storyId:story.id,photo:coverPhoto}]};

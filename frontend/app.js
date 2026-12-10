@@ -87,6 +87,7 @@ function startNews(archive, loadHistory) {
   const rangeUrl = (range, date, all = false, context) => href(rangeQuery(range, date, all, context));
   const isSearch = query => query.has("search");
   const isDaily = query => query.get("view") === "daily";
+  const isVoices = query => query.get("view") === "voices";
   const isAllNews = query => query.get("view") === "all" ||
     (!query.has("view") && query.get("r") === "date") ||
     filterFields.some(key => query.get(key));
@@ -94,6 +95,11 @@ function startNews(archive, loadHistory) {
   const feedQuery = query => {
     if (query.get("view") === "saved") return new URLSearchParams({view:"saved"});
     if (isDaily(query)) return dailyQuery(selectDay(query.get("day")) || defaultDailyDay());
+    if (isVoices(query)) {
+      const copy = new URLSearchParams({view: "voices"});
+      for (const key of ["voiceView", "hours", "voiceTopic"]) if (query.has(key)) copy.set(key, query.get(key));
+      return copy;
+    }
     const copy = new URLSearchParams();
     if (isSearch(query)) copy.set("search", "1");
     else if (query.get("view") === "all") copy.set("view", "all");
@@ -211,7 +217,7 @@ function startNews(archive, loadHistory) {
     const hasSize = [photo.width, photo.height].every(value => Number.isInteger(value) && value > 0);
     const size = hasSize ? ` width="${photo.width}" height="${photo.height}"` : "";
     const fullCaption = [esc(caption === "资料图" ? "" : caption), credit, licence].filter(Boolean).join(" · ");
-    const figcaption = small ? illustration : withCredit ? fullCaption || illustration :
+    const figcaption = small ? "" : withCredit ? fullCaption || illustration :
       (fullCaption || illustration) && `<span class="lead-caption">${fullCaption || illustration}</span>${illustration ? `<span class="lead-image-kind">${illustration}</span>` : ""}`;
     return `<figure class="${small ? "thumb-frame" : "cover"}"><img class="${small ? "thumb" : ""}" src="${esc(url)}" alt="${esc(mediaCaption(photo.alt) || caption || kind)}"${size} loading="${small ? "lazy" : "eager"}" decoding="async">${figcaption ? `<figcaption>${figcaption}</figcaption>` : ""}</figure>`;
   }
@@ -677,7 +683,7 @@ function startNews(archive, loadHistory) {
     ], seen), renderText);
     const body = articleContent(story, seen, citations.links, renderText);
     const sameContext = history.state?.reader === true;
-    app.innerHTML = `<article class="article"><a class="back" href="${href(back)}"${sameContext ? " data-back-feed" : ""}>返回${back.get("view") === "saved" ? "稍后读" : isDaily(back) ? "每日重大事件" : isSearch(back) ? "搜索结果" : query.get("topic") ? "专题" : back.has("edition") ? "本期简报" : isAllNews(back) ? "全部新闻" : "要闻"}</a>
+    app.innerHTML = `<article class="article"><a class="back" href="${href(back)}"${sameContext ? " data-back-feed" : ""}>返回${isVoices(back) ? "全球声音" : back.get("view") === "saved" ? "稍后读" : isDaily(back) ? "每日重大事件" : isSearch(back) ? "搜索结果" : query.get("topic") ? "专题" : back.has("edition") ? "本期简报" : isAllNews(back) ? "全部新闻" : "要闻"}</a>
       <div class="desk">${esc(story.channel || story.category)}</div><h1 tabindex="-1">${esc(story.title)}</h1><div class="byline">${safeUrl(story.url) ? `<a target="_blank" rel="noopener noreferrer" href="${esc(safeUrl(story.url))}">${esc(story.source || "来源报道")}</a>` : ""}${sourceTime(story)}${collectionTime(entry.edition)}<button class="save-story" type="button" data-save="${esc(accessKey(entry))}" aria-pressed="${savedArticles().has(accessKey(entry))}">${savedArticles().has(accessKey(entry)) ? "已收藏" : "收藏"}</button></div>${dek}${quickNotes}
       ${picture(story, true)}
       <div class="body">${body}${supportingVisuals(story)}${articleGlossary(terms)}
@@ -698,6 +704,7 @@ function startNews(archive, loadHistory) {
     return Boolean(target);
   }
   let archiveRequest;
+  let voicesRequest, voicesPage;
   let renderVersion = 0;
   let renderedSearch;
   const articleFragment = hash => /^#(?:source|article-section)-\d+$/u.test(hash || "") && document.getElementById(hash.slice(1));
@@ -710,6 +717,29 @@ function startNews(archive, loadHistory) {
     const query = params();
     const version = ++renderVersion;
     const options = {restore, focus, scroll};
+    if (isVoices(query) && !query.has("story")) {
+      if (voicesPage) {
+        renderPage(query, options);
+        return;
+      }
+      app.innerHTML = '<p class="empty" role="status">正在读取全球声音…</p>';
+      const moduleUrl = document.querySelector("script[data-voices-src]").dataset.voicesSrc;
+      voicesRequest ||= Promise.all([import(moduleUrl), getJson("./voices-topics.json")]).then(([module, data]) => {
+        if (data.schema !== "GLOBAL_VOICE_ARTICLES_V1") throw new Error("Incomplete voices data");
+        voicesPage = () => module.renderVoices(app, params(), data);
+      }).catch(error => {
+        voicesRequest = null;
+        throw error;
+      });
+      voicesRequest.then(() => {
+        if (version === renderVersion) renderPage(query, options);
+      }).catch(() => {
+        if (version !== renderVersion) return;
+        app.innerHTML = '<p class="empty" role="alert">全球声音暂时无法读取。<button type="button">重试</button></p>';
+        app.querySelector("button").addEventListener("click", () => render(options), {once: true});
+      });
+      return;
+    }
     if (loadHistory && needsHistory(query)) {
       renderedSearch = null;
       app.innerHTML = '<p class="empty" role="status">正在读取新闻归档…</p>';
@@ -740,12 +770,15 @@ function startNews(archive, loadHistory) {
     const archiveView = query.get("view") === "archive" || query.has("archive");
     const dailyView = isDaily(query);
     const searchView = isSearch(query) && !archiveView && !dailyView;
-    for (const [id, active] of [["nav-saved", savedView], ["nav-feed", !savedView && !archiveView && !searchView && !dailyView], ["nav-daily", dailyView], ["nav-archive", archiveView], ["nav-search", searchView]]) {
+    const voicesView = isVoices(query);
+    for (const [id, active] of [["nav-saved", savedView], ["nav-feed", !voicesView && !savedView && !archiveView && !searchView && !dailyView], ["nav-daily", dailyView], ["nav-voices", voicesView], ["nav-archive", archiveView], ["nav-search", searchView]]) {
       const link = document.getElementById(id);
+      if (!link) continue;
       if (active) link.setAttribute("aria-current", "page");
       else link.removeAttribute("aria-current");
     }
     if (query.get("story")) renderDetail(query);
+    else if (voicesView) voicesPage();
     else if (savedView) renderSaved();
     else if (dailyView) renderDaily(query);
     else if (archiveView) renderArchive();
@@ -769,6 +802,11 @@ function startNews(archive, loadHistory) {
     }
     const position = restore && history.state?.readingPosition;
     if (position && restorePosition(position)) return;
+    const voiceFocus = restore && voicesView && !query.has("story") && app.querySelector("[data-voice-focused] summary");
+    if (voiceFocus) {
+      focusFragment(voiceFocus);
+      return;
+    }
     if (scroll && !position) window.scrollTo(0, 0);
     if (focus) (app.querySelector(focus) || heading)?.focus({preventScroll: true});
   }
@@ -815,6 +853,14 @@ function startNews(archive, loadHistory) {
     if (!url?.startsWith("?")) return;
     const fromRange = anchor.closest(".range-links");
     const toDetail = anchor.hasAttribute("data-open-story");
+    const fromVoices = params();
+    if (toDetail && !fromDetail && isVoices(fromVoices)) {
+      const topic = new URLSearchParams(url).get("voiceTopic");
+      if (topic) {
+        fromVoices.set("voiceTopic", topic);
+        history.replaceState(history.state, "", `?${fromVoices}`);
+      }
+    }
     if (!toDetail || !fromDetail) retainPosition(anchor);
     event.preventDefault();
     const state = toDetail && (history.state?.reader || !fromDetail) ? {reader: true} : {};
