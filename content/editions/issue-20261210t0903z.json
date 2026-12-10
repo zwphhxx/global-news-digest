@@ -1,0 +1,273 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261210t0903z",
+  "windowStart": "2026-12-10T08:26:10Z",
+  "windowEnd": "2026-12-10T09:03:00Z",
+  "publishedAt": "2026-12-10T09:04:35Z",
+  "label": "12月10日17时版",
+  "counts": {
+    "S": 0,
+    "A": 3,
+    "B": 0,
+    "C": 0
+  },
+  "total": 3,
+  "story_ids": [
+    "us-energy-permitting-s5848-house-passage-20261209",
+    "mtn-ihs-south-africa-competition-approval-20261210",
+    "china-yang-youlin-corruption-death-sentence-executed-20261209"
+  ],
+  "stories": [
+    {
+      "id": "us-energy-permitting-s5848-house-passage-20261209",
+      "level": "A",
+      "channel": "能源与大宗商品",
+      "region": "北美",
+      "title": "美国众议院通过能源审批法修订，增补土地所有者及历史遗产保护",
+      "summary": "众议院通过S.5848修订法案，拟加强输电项目土地所有者保护，调整历史遗产审查范围及数据中心相关定义。总统签署尚待确认。",
+      "source": "美国众议院书记官",
+      "url": "https://clerk.house.gov/FloorSummary/ViewFloorActions",
+      "reported": "2026-12-09",
+      "event": "2026-12-09",
+      "eventAt": "2026-12-09T18:39:18-05:00",
+      "topic": {
+        "id": "us-energy-permitting",
+        "label": "美国能源审批与AI电力"
+      },
+      "update": "12月9日众议院以口头表决通过S.5848，跨窗口补报。",
+      "crossWindow": true,
+      "evidence": "众议院表决记录、美国政府出版局参议院通过文本、路透社报道。尚未取得总统签署记录。",
+      "sections": [
+        {
+          "title": "国会完成修订法案表决",
+          "paragraphs": [
+            "美国众议院于当地时间12月9日通过S.5848，此前参议院已于12月3日通过该文本。法案修订本月初生效的两党能源及基础设施审批改革法律；本次新增保护措施仍需完成总统签署程序。",
+            "修订文本要求联邦许可原则上向公众公开，并对部分环境法律的交叉引用作出更正。对于输电设施建设，联邦能源监管委员会可要求许可持有人承担土地修复责任；申请人应保存与受影响土地所有者的沟通记录，并在相关县举行公众会议。"
+          ]
+        },
+        {
+          "title": "历史遗产与算力用电条款",
+          "paragraphs": [
+            "修订文本把历史遗产保护基金的授权额度由2亿美元提高至3亿美元，并规定交通部资助金额超过1000万美元的项目适用特定联邦控制责任认定规则。这是授权额度的改变，并非已经完成拨款。",
+            "涉及数据中心的电力定价、用户保护及相关统计条款亦有调整：附属于其他商业或工业活动的计算设备，以及主要提供互联网接入、通信或有线电视服务的设施，不纳入相关计算负荷场所定义。路透社报道，原住民环保组织仍认为新文本未能充分恢复部落协商要求。"
+          ]
+        }
+      ],
+      "why": "修订试图在加快大型基础设施审批与保护土地所有者、历史遗产及部落权益之间重新平衡。",
+      "impact": "若生效，输电建设者可能面临更明确的沟通和土地修复义务；数据中心条款的适用范围也会改变。实际影响取决于实施细则。",
+      "watch": "总统是否签署S.5848、联邦能源监管委员会后续实施规则。",
+      "sources": [
+        {
+          "name": "美国政府出版局：S.5848",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119s5848es/xhtml/BILLS-119s5848es.html"
+        },
+        {
+          "name": "路透社",
+          "url": "https://www.investing.com/news/commodities-news/us-house-passes-energypermitting-bill-fixes-sending-to-trump-5077952"
+        }
+      ],
+      "glossary": [
+        {
+          "term": "国家历史遗产保护法",
+          "definition": "美国1966年制定的历史文化遗产保护法律，建立历史遗产登记和联邦项目影响审查等制度。",
+          "url": "https://en.wikipedia.org/wiki/National_Historic_Preservation_Act"
+        }
+      ],
+      "details": [
+        "美国众议院于当地时间12月9日通过S.5848，此前参议院已于12月3日通过该文本。法案修订本月初生效的两党能源及基础设施审批改革法律；本次新增保护措施仍需完成总统签署程序。",
+        "修订文本要求联邦许可原则上向公众公开，并对部分环境法律的交叉引用作出更正。对于输电设施建设，联邦能源监管委员会可要求许可持有人承担土地修复责任；申请人应保存与受影响土地所有者的沟通记录，并在相关县举行公众会议。",
+        "修订文本把历史遗产保护基金的授权额度由2亿美元提高至3亿美元，并规定交通部资助金额超过1000万美元的项目适用特定联邦控制责任认定规则。这是授权额度的改变，并非已经完成拨款。",
+        "涉及数据中心的电力定价、用户保护及相关统计条款亦有调整：附属于其他商业或工业活动的计算设备，以及主要提供互联网接入、通信或有线电视服务的设施，不纳入相关计算负荷场所定义。路透社报道，原住民环保组织仍认为新文本未能充分恢复部落协商要求。"
+      ],
+      "category": "能源与大宗商品",
+      "photo": {
+        "kind": "reference-photo",
+        "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/High_voltage_transmission_towers_and_lines.jpg/960px-High_voltage_transmission_towers_and_lines.jpg",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:High_voltage_transmission_towers_and_lines.jpg",
+        "credit": "Stefan Andrej Shambora (St_A_Sh)（图片经调整）",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "label": "2007年4月，美国俄勒冈州高压输电线路资料照片",
+        "alt": "俄勒冈州高压输电铁塔及线路",
+        "url": "/media/0b6448f2ef4d64ef42debd943b516bb9b592f90a2594d2729c7c7358582476a2.webp",
+        "width": 960,
+        "height": 720
+      }
+    },
+    {
+      "id": "mtn-ihs-south-africa-competition-approval-20261210",
+      "level": "A",
+      "channel": "商业与企业",
+      "region": "非洲",
+      "title": "南非批准MTN收购IHS剩余股份，22亿美元交易迈过又一道监管门槛",
+      "summary": "MTN公告确认南非竞争法庭批准其收购IHS剩余股权，西非和中非区域竞争监管审批仍未完成。",
+      "source": "MTN集团约翰内斯堡交易所公告（Sharenet转载）",
+      "url": "https://www.sharenet.co.za/v3/sens_display.php?seq=1&tdate=20261210070500",
+      "reported": "2026-12-10",
+      "reportedAt": "2026-12-10T07:05:00+02:00",
+      "event": "2026-12-09",
+      "topic": {
+        "id": "mtn-ihs-towers-acquisition",
+        "label": "MTN收购IHS通信铁塔"
+      },
+      "update": "南非竞争法庭12月9日批准交易，12月10日公告；跨窗口补报。",
+      "crossWindow": true,
+      "evidence": "MTN交易所公告、2月交易说明与半年报、非洲行业媒体；交易尚未完成，估值以公司原始披露为准。",
+      "sections": [
+        {
+          "title": "南非审批通过，仍待区域批准",
+          "paragraphs": [
+            "非洲电信运营商MTN在12月10日发布交易所公告，确认南非竞争法庭于前一日批准其收购IHS Holding剩余股份。IHS股东此前已批准交易。非洲行业媒体报道，西非经济共同体区域竞争机构和中非经济货币共同体委员会的批准仍待取得。",
+            "今年2月宣布的方案为每股8.50美元现金收购剩余75.3%的股份。公司投资者材料列明剩余股份现金对价22亿美元、全部摊薄股权估值约29亿美元，两者口径不同。按剔除拉美业务的过去12个月息税折旧摊销前利润计算，交易对应企业价值倍数约5.8倍。"
+          ]
+        },
+        {
+          "title": "通信基础设施整合与竞争问题",
+          "paragraphs": [
+            "MTN此前将部分通信铁塔出售给独立基础设施企业并租用其设施。此次收购希望重新取得重要网络资产的控制权；IHS在非洲拥有近2.9万座铁塔，为多个运营商提供服务。公司预计以IHS现金及MTN流动资金和债务各承担约11亿美元的现金对价。",
+            "MTN半年报披露，尼日利亚监管批准附有逐步向当地投资者出售IHS尼日利亚业务最多30%权益的条件。该安排表明审批并非简单的通过或否决，也涉及竞争和本地持股要求。交易能否按期交割仍取决于余下条件。"
+          ]
+        }
+      ],
+      "why": "交易涉及非洲移动通信基础设施控制权重组，关系到运营商自建与租用资产的成本和竞争格局。",
+      "impact": "若交割，IHS将成为MTN全资子公司并退市；其他运营商的铁塔租赁关系和服务条件仍需关注。",
+      "watch": "12月17日延长后的交易截止日及其余区域审批结果。",
+      "sources": [
+        {
+          "name": "MTN原始交易公告",
+          "url": "https://www.mtn.com/mtn-group-announces-proposed-acquisition-of-ihs-towers/"
+        },
+        {
+          "name": "MTN投资者演示文件（第3页）",
+          "url": "https://www.mtn.com/wp-content/uploads/2026/02/MTN-Group-Acquisition-by-MTN-Group-of-IHS-1.pdf#page=3"
+        },
+        {
+          "name": "MTN半年报新闻稿",
+          "url": "https://www.mtn.com/mtn-group-delivers-record-margin-in-h1-2026-with-strong-earnings-cashflow-and-returns-initiates-share-buyback-programme/"
+        },
+        {
+          "name": "Techpoint Africa",
+          "url": "https://techpoint.africa/news/south-africa-approves-ihs-buyout/"
+        }
+      ],
+      "glossary": [
+        {
+          "term": "通信铁塔",
+          "definition": "用于支撑无线通信或广播天线的高架结构，可以为移动通信网络等提供信号收发所需的安装位置。",
+          "url": "https://en.wikipedia.org/wiki/Radio_masts_and_towers"
+        }
+      ],
+      "details": [
+        "非洲电信运营商MTN在12月10日发布交易所公告，确认南非竞争法庭于前一日批准其收购IHS Holding剩余股份。IHS股东此前已批准交易。非洲行业媒体报道，西非经济共同体区域竞争机构和中非经济货币共同体委员会的批准仍待取得。",
+        "今年2月宣布的方案为每股8.50美元现金收购剩余75.3%的股份。公司投资者材料列明剩余股份现金对价22亿美元、全部摊薄股权估值约29亿美元，两者口径不同。按剔除拉美业务的过去12个月息税折旧摊销前利润计算，交易对应企业价值倍数约5.8倍。",
+        "MTN此前将部分通信铁塔出售给独立基础设施企业并租用其设施。此次收购希望重新取得重要网络资产的控制权；IHS在非洲拥有近2.9万座铁塔，为多个运营商提供服务。公司预计以IHS现金及MTN流动资金和债务各承担约11亿美元的现金对价。",
+        "MTN半年报披露，尼日利亚监管批准附有逐步向当地投资者出售IHS尼日利亚业务最多30%权益的条件。该安排表明审批并非简单的通过或否决，也涉及竞争和本地持股要求。交易能否按期交割仍取决于余下条件。"
+      ],
+      "category": "商业与企业",
+      "photo": {
+        "kind": "reference-photo",
+        "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/For_provision_of_wireless_network_for_communication.jpg/960px-For_provision_of_wireless_network_for_communication.jpg",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:For_provision_of_wireless_network_for_communication.jpg",
+        "credit": "Goodymeraj（图片经调整）",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "label": "2023年12月，通信铁塔资料照片，非IHS特定资产",
+        "alt": "用于安装通信天线的铁塔",
+        "url": "/media/58147cca041d824f945711cba809494aeedf4afec0a0638af83960feebe2cd68.webp",
+        "width": 478,
+        "height": 960
+      }
+    },
+    {
+      "id": "china-yang-youlin-corruption-death-sentence-executed-20261209",
+      "level": "A",
+      "channel": "社会、文化与公共政策",
+      "region": "中国",
+      "title": "南京经开区原官员杨有林被执行死刑，最高法披露逾22亿元受贿案",
+      "summary": "最高人民法院12月9日通报杨有林被执行死刑，披露其受贿22.14亿余元及其他多项犯罪的审理结论。",
+      "source": "最高人民法院",
+      "url": "https://www.court.gov.cn/fabu/xiangqing/519831.html",
+      "reported": "2026-12-09",
+      "reportedAt": "2026-12-09T17:22:48+08:00",
+      "event": "2026-12-09",
+      "topic": {
+        "id": "china-yang-youlin-corruption-case",
+        "label": "杨有林受贿案司法程序"
+      },
+      "update": "最高人民法院12月9日公布死刑执行及复核结论，12月10日国际媒体跟进；跨窗口补报。",
+      "crossWindow": true,
+      "evidence": "最高法正式公告与美联社经新西兰1News转载报道；金额采用法院人民币原始数据，不采用媒体不一致的外币换算。",
+      "sections": [
+        {
+          "title": "案件金额与司法程序",
+          "paragraphs": [
+            "最高人民法院12月9日发布公告，确认常州市中级人民法院已对南京经济技术开发区管委会原常务副主任杨有林执行死刑。该院7月6日作出一审判决，江苏省高级人民法院9月24日驳回其上诉，随后依程序报请最高人民法院核准。",
+            "法院认定，杨有林在1993年至2023年间先后担任地方开发区及相关国企职务，涉及工程承揽、土地出让和资金周转等事项，累计非法收受财物超过22.14亿元人民币。除受贿外，法院亦认定其构成贪污、行贿、挪用公款、滥用职权、洗钱五项犯罪。"
+          ]
+        },
+        {
+          "title": "量刑理由与公共治理",
+          "paragraphs": [
+            "公告还披露，涉案行为包括骗取财政资金1200万元及违规退返土地出让金造成经济损失2300万元等。上述行为分别对应不同犯罪事实，并非全部属于受贿金额，不能简单加总为受贿总额。",
+            "最高法认为，虽然被告人有立功表现，但结合受贿金额、犯罪严重程度及社会危害，不足以从轻处罚。美联社12月10日的报道指出，在中国官员受贿案件中实际执行死刑的情况较少见。该案的量刑理由来自法院针对个案的复核，不应据此推断其他案件将适用相同刑罚。"
+          ]
+        }
+      ],
+      "why": "案件集中体现了地方工程、土地资源及国有资金管理中的廉政风险，也涉及严重经济犯罪的刑事司法适用。",
+      "impact": "对地方公共资源配置、国有企业合规及司法量刑具有公共讨论意义；是否形成新的制度安排尚无公告。",
+      "watch": "最高法、检察机关后续公开的同类案件裁判及廉政制度信息。",
+      "sources": [
+        {
+          "name": "美联社（1News转载）",
+          "url": "https://www.1news.co.nz/2026/12/10/china-executes-former-official-in-rare-case-involving-bribery/"
+        }
+      ],
+      "glossary": [
+        {
+          "term": "死刑",
+          "definition": "由国家依据刑事判决对罪犯执行的剥夺生命的刑罚，各司法辖区的适用范围及程序不同。",
+          "url": "https://en.wikipedia.org/wiki/Capital_punishment"
+        }
+      ],
+      "details": [
+        "最高人民法院12月9日发布公告，确认常州市中级人民法院已对南京经济技术开发区管委会原常务副主任杨有林执行死刑。该院7月6日作出一审判决，江苏省高级人民法院9月24日驳回其上诉，随后依程序报请最高人民法院核准。",
+        "法院认定，杨有林在1993年至2023年间先后担任地方开发区及相关国企职务，涉及工程承揽、土地出让和资金周转等事项，累计非法收受财物超过22.14亿元人民币。除受贿外，法院亦认定其构成贪污、行贿、挪用公款、滥用职权、洗钱五项犯罪。",
+        "公告还披露，涉案行为包括骗取财政资金1200万元及违规退返土地出让金造成经济损失2300万元等。上述行为分别对应不同犯罪事实，并非全部属于受贿金额，不能简单加总为受贿总额。",
+        "最高法认为，虽然被告人有立功表现，但结合受贿金额、犯罪严重程度及社会危害，不足以从轻处罚。美联社12月10日的报道指出，在中国官员受贿案件中实际执行死刑的情况较少见。该案的量刑理由来自法院针对个案的复核，不应据此推断其他案件将适用相同刑罚。"
+      ],
+      "category": "社会、文化与公共政策",
+      "photo": {
+        "kind": "reference-photo",
+        "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Supreme_People%27s_Court_in_Beijing.jpg/960px-Supreme_People%27s_Court_in_Beijing.jpg",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Supreme_People%27s_Court_in_Beijing.jpg",
+        "credit": "Pauloleong2002（图片经调整）",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "label": "2023年7月，北京最高人民法院资料照片",
+        "alt": "最高人民法院建筑",
+        "url": "/media/005cdafd6dc34fc2cf708f3452af385cadf9a3ea0228b875354fbc562b6e2784.webp",
+        "width": 719,
+        "height": 960
+      }
+    }
+  ],
+  "coverage": "本期对中英文热点及部分地区、专题进行复查；3篇跨窗口补报。完整频道及地区连续覆盖尚未完成。",
+  "crossWindowCount": 3,
+  "market": [],
+  "schedule": [
+    {
+      "time": "2026-12-10T21:30:00+08:00",
+      "title": "美国11月CPI及实际收入",
+      "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm"
+    },
+    {
+      "time": "2026-12-15T21:30:00+08:00",
+      "title": "美国11月PPI",
+      "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm"
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 3
+  }
+}
