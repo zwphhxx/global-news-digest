@@ -1,0 +1,152 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261210t1400z",
+  "windowStart": "2026-12-10T13:22:00Z",
+  "windowEnd": "2026-12-10T14:00:00Z",
+  "publishedAt": "2026-12-10T14:00:05+00:00",
+  "label": "2026年12月10日22时｜全球新闻动态",
+  "counts": {
+    "S": 0,
+    "A": 1,
+    "B": 0,
+    "C": 0
+  },
+  "total": 1,
+  "story_ids": [
+    "uk-getty-stability-ai-secondary-copyright-appeal-20261210"
+  ],
+  "crossWindowCount": 1,
+  "coverage": "12频道和11地区定向检索，覆盖部分完成。",
+  "stories": [
+    {
+      "id": "uk-getty-stability-ai-secondary-copyright-appeal-20261210",
+      "level": "A",
+      "channel": "社会、文化与公共政策",
+      "region": "欧洲",
+      "title": "英格兰及威尔士上诉法院驳回盖蒂诉Stability AI版权上诉",
+      "summary": "法院认定，本案所涉模型未包含作品全部或实质部分的复制件，维持二次版权侵权主张不成立的结果。",
+      "source": "英国国家档案馆判决库",
+      "url": "https://caselaw.nationalarchives.gov.uk/ewca/civ/2026/1599",
+      "reported": "2026-12-10",
+      "reportedAt": "2026-12-10T10:30:00Z",
+      "event": "2026-12-10，英国上诉法院公布判决",
+      "eventAt": "2026-12-10T10:30:00Z",
+      "topic": {
+        "id": "uk-ai-image-model-copyright",
+        "label": "英国AI图像模型版权争议"
+      },
+      "update": "跨窗口补报。二审驳回盖蒂上诉，并改变下级法院对无形信息包的解释。",
+      "crossWindow": true,
+      "status": "上诉法院已公布判决。",
+      "background": "一审驳回二次版权侵权主张，盖蒂在一审阶段撤回直接侵权主张。",
+      "why": "本案明确了认定涉案模型为侵权复制品所需的作品复制证据。",
+      "impactScope": "涉及英国本案条款所涉的图片权利人及AI模型开发商。",
+      "impact": "法院维持本案二次侵权主张不成立的结果。",
+      "watch": "关注当事方是否申请进一步救济，以及英国有关AI训练透明度的后续政策。",
+      "evidence": "英国国家档案馆判决原文，与路透社及法律媒体报道交叉核对。",
+      "details": [
+        "英格兰及威尔士上诉法院12月10日10时30分公布判决，驳回盖蒂图片公司针对Stability AI的上诉。争议围绕英国《1988年版权、外观设计和专利法》第22和23条：在英国进口或商业流通Stable Diffusion模型，能否就本案事实构成二次版权侵权。",
+        "盖蒂在本案中接受该模型本身并未保存其任何涉案作品的全部或实质部分，也未主张模型记住了这些作品。上诉法院认定，涉案对象只有构成或包含作品全部或实质部分的复制件，才可能属于本案条款所指的侵权复制品。法院也推翻了下级法院关于有关条款可延伸至无形信息包的解释。",
+        "盖蒂此前撤回了与训练相关的直接版权侵权主张，此次上诉未审理该主张。盖蒂在判决后呼吁加强对AI训练资料使用的透明度，Stability AI对结果表示欢迎。上诉法院在判决开头写明，事实和诉请不同的案件可能有不同结果。"
+      ],
+      "sections": [
+        {
+          "title": "法院驳回针对模型流通的上诉",
+          "paragraphs": [
+            "英格兰及威尔士上诉法院12月10日10时30分公布判决，驳回盖蒂图片公司针对Stability AI的上诉。争议围绕英国《1988年版权、外观设计和专利法》第22和23条：在英国进口或商业流通Stable Diffusion模型，能否就本案事实构成二次版权侵权。"
+          ],
+          "sourceUrls": [
+            "https://caselaw.nationalarchives.gov.uk/ewca/civ/2026/1599",
+            "https://www.reuters.com/world/getty-images-loses-appeal-uk-lawsuit-over-ai-image-generator-2026-12-10/",
+            "https://www.pinsentmasons.com/out-law/news/getty-loses-appeal-over-ai-copyright-claims"
+          ]
+        },
+        {
+          "title": "判决区分训练材料与模型本身",
+          "paragraphs": [
+            "盖蒂在本案中接受该模型本身并未保存其任何涉案作品的全部或实质部分，也未主张模型记住了这些作品。上诉法院认定，涉案对象只有构成或包含作品全部或实质部分的复制件，才可能属于本案条款所指的侵权复制品。法院也推翻了下级法院关于有关条款可延伸至无形信息包的解释。"
+          ],
+          "sourceUrls": [
+            "https://caselaw.nationalarchives.gov.uk/ewca/civ/2026/1599",
+            "https://www.reuters.com/world/getty-images-loses-appeal-uk-lawsuit-over-ai-image-generator-2026-12-10/",
+            "https://www.pinsentmasons.com/out-law/news/getty-loses-appeal-over-ai-copyright-claims"
+          ]
+        },
+        {
+          "title": "争议焦点已经收窄",
+          "paragraphs": [
+            "盖蒂此前撤回了与训练相关的直接版权侵权主张，此次上诉未审理该主张。盖蒂在判决后呼吁加强对AI训练资料使用的透明度，Stability AI对结果表示欢迎。上诉法院在判决开头写明，事实和诉请不同的案件可能有不同结果。"
+          ],
+          "sourceUrls": [
+            "https://caselaw.nationalarchives.gov.uk/ewca/civ/2026/1599",
+            "https://www.reuters.com/world/getty-images-loses-appeal-uk-lawsuit-over-ai-image-generator-2026-12-10/",
+            "https://www.pinsentmasons.com/out-law/news/getty-loses-appeal-over-ai-copyright-claims"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "路透社",
+          "url": "https://www.reuters.com/world/getty-images-loses-appeal-uk-lawsuit-over-ai-image-generator-2026-12-10/"
+        },
+        {
+          "name": "Pinsent Masons Out-Law",
+          "url": "https://www.pinsentmasons.com/out-law/news/getty-loses-appeal-over-ai-copyright-claims"
+        }
+      ],
+      "contextSources": {
+        "background": [
+          "https://caselaw.nationalarchives.gov.uk/ewca/civ/2026/1599",
+          "https://www.reuters.com/world/getty-images-loses-appeal-uk-lawsuit-over-ai-image-generator-2026-12-10/"
+        ],
+        "why": [
+          "https://caselaw.nationalarchives.gov.uk/ewca/civ/2026/1599"
+        ],
+        "impactScope": [
+          "https://caselaw.nationalarchives.gov.uk/ewca/civ/2026/1599",
+          "https://www.pinsentmasons.com/out-law/news/getty-loses-appeal-over-ai-copyright-claims"
+        ],
+        "impact": [
+          "https://caselaw.nationalarchives.gov.uk/ewca/civ/2026/1599"
+        ],
+        "evidence": [
+          "https://caselaw.nationalarchives.gov.uk/ewca/civ/2026/1599",
+          "https://www.reuters.com/world/getty-images-loses-appeal-uk-lawsuit-over-ai-image-generator-2026-12-10/",
+          "https://www.pinsentmasons.com/out-law/news/getty-loses-appeal-over-ai-copyright-claims"
+        ]
+      },
+      "glossary": [
+        {
+          "term": "著作权",
+          "definition": "法律赋予作品权利人的权利，通常包括控制作品复制和传播的权利，并受到保护期限和法定例外的限制。",
+          "url": "https://zh.wikipedia.org/wiki/著作權",
+          "aliases": [
+            "版权"
+          ]
+        }
+      ],
+      "photo": {
+        "kind": "editorial-illustration",
+        "url": "/media/71926e13ec4ea52a3e8458666a8f3a295b2a1f8de9ad967859077b25d8ca3817.webp",
+        "alt": "天平两侧分别放着照片样张和抽象模型",
+        "label": "AI 主题插画 · 图像模型版权争议",
+        "credit": "OpenAI ImageGen",
+        "license": "本站原创插画使用说明",
+        "width": 900,
+        "height": 600
+      }
+    }
+  ],
+  "market": [],
+  "schedule": [
+    {
+      "date": "2026-12-11",
+      "title": "国际能源署发布12月石油市场报告",
+      "url": "https://www.iea.org/events/oil-market-report-december-2026"
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 1
+  }
+}
