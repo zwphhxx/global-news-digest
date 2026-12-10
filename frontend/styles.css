@@ -224,7 +224,7 @@
 .desk { color:var(--accent); font-weight:650 }
 .news-row { padding:16px 0 }
 .byline a { text-decoration: none }
-.article .body { width:min(100%, 760px); margin-inline:auto; font:17px/1.95 var(--serif); overflow-wrap:anywhere }
+.article .body { font:17px/1.95 var(--serif); overflow-wrap:anywhere }
 .article .body > p { margin:1em 0 }
 
 @media(max-width:700px) {
