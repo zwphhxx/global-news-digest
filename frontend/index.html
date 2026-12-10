@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
+<a class="skip-link" href="#app">跳到新闻正文</a>
 <header class="masthead"><div class="shell">
   <a class="brand" href="?r=24h" aria-label="全球新闻动态首页">
     <span class="brand-word" aria-hidden="true"><span class="brand-mark">G</span><span class="brand-tail"><span>lobal</span></span></span>
@@ -28,8 +29,8 @@
     <a id="nav-search" href="?search=1">搜索</a>
   </nav>
 </div></header>
-<main id="app" class="shell"><p class="empty" role="status">正在读取最新新闻…</p></main>
+<main id="app" class="shell" tabindex="-1"><p class="empty" role="status">正在读取最新新闻…</p></main>
 <footer class="shell"><span id="footer-date"></span></footer>
-<script defer src="./app.js" data-assets-src="./assets.js"></script>
+<script defer src="./app.js" data-assets-src="./assets.js" data-recent-src="./news-recent.json"></script>
 </body>
 </html>

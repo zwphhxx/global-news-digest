@@ -25,8 +25,13 @@ function watchImages(app) {
   }, true);
 }
 
-function startNews(archive) {
-  const editions = archive.editions;
+function needsHistory(query) {
+  return ["archive", "daily", "saved"].includes(query.get("view"))
+    || ["archive", "edition", "issue", "story", "topic", "search", "q"].some(key => query.has(key))
+    || ["3d", "date"].includes(query.get("r"));
+}
+
+function startNews(archive, loadHistory) {
   const app = document.getElementById("app");
   const rankOrder = ["S", "A", "B", "C"];
   const rangeNames = new Map([["24h", "过去 24 小时"], ["today", "今天"], ["yesterday", "昨天"], ["3d", "近 3 天"]]);
@@ -37,39 +42,53 @@ function startNews(archive) {
   const topicLabel = story => story.topic?.label || story.topic?.title || topicId(story);
   const textList = value => Array.isArray(value) ? value.filter(x => typeof x === "string" && x.trim()) : typeof value === "string" && value.trim() ? [value] : [];
   const splitRegions = value => String(value || "").split(/[，、,／/]/).map(part => part.trim()).filter(Boolean);
-  const allEntries = editions
-    .flatMap(edition => asArray(edition.stories).map((story, index) => ({story, edition, index, time: readTime(edition.publishedAt) ?? readTime(edition.windowEnd)})))
-    .filter(entry => entry.time !== null && entry.story.id)
-    .sort((first, second) => second.time - first.time || first.index - second.index);
+  let editions, allEntries, currentTime, today, yesterday, dayBefore;
   const topicEntries = new Map();
-  for (const entry of allEntries) {
-    const id = topicId(entry.story);
-    if (!id) continue;
-    if (!topicEntries.has(id)) topicEntries.set(id, []);
-    topicEntries.get(id).push(entry);
+  function indexArchive(data) {
+    editions = data.editions;
+    allEntries = editions
+      .flatMap(edition => asArray(edition.stories).map((story, index) => ({story, edition, index, time: readTime(edition.publishedAt) ?? readTime(edition.windowEnd)})))
+      .filter(entry => entry.time !== null && entry.story.id)
+      .sort((first, second) => second.time - first.time || first.index - second.index);
+    topicEntries.clear();
+    for (const entry of allEntries) {
+      const id = topicId(entry.story);
+      if (!id) continue;
+      if (!topicEntries.has(id)) topicEntries.set(id, []);
+      topicEntries.get(id).push(entry);
+    }
+    for (const [id, entries] of topicEntries) topicEntries.set(id, unique(entries));
+    const latest = allEntries[0]?.time;
+    currentTime = data.demo && latest != null ? latest : Math.max(Date.now(), latest ?? 0);
+    today = dateOf(currentTime);
+    yesterday = dateOf(currentTime - dayMs);
+    dayBefore = dateOf(currentTime - 2 * dayMs);
+    if (latest != null) document.getElementById("footer-date").textContent = `最近出刊 ${dateOf(latest)} ${timeOf(latest)}（北京时间）`;
   }
-  for (const [id, entries] of topicEntries) topicEntries.set(id, unique(entries));
-  const currentTime = archive.demo && allEntries.length ? allEntries[0].time : Math.max(Date.now(), allEntries[0]?.time || 0);
-  const today = dateOf(currentTime);
-  const yesterday = dateOf(currentTime - dayMs);
-  const dayBefore = dateOf(currentTime - 2 * dayMs);
+  indexArchive(archive);
   const params = () => new URLSearchParams(location.search);
   const accessKey = entry => JSON.stringify([entry.edition.id, entry.story.id]);
   const seriesFor = id => topicEntries.get(id) || [];
+  const countTopic = id => loadHistory ? (Object.hasOwn(archive.topicCounts, id) ? archive.topicCounts[id] : 0) : seriesFor(id).length;
   const selectDay = value => /^\d{4}-\d{2}-\d{2}$/.test(value || "") && (readTime(value) !== null) && new Date(value).toISOString().slice(0, 10) === value ? value : "";
   const rangeFor = query => rangeNames.has(query.get("r")) ? query.get("r") : query.get("r") === "date" && selectDay(query.get("day")) ? "date" : "24h";
   const href = query => `?${esc(query.toString())}`;
-  const rangeUrl = (range, date, all = false) => {
+  const filterFields = ["channel", "region", "level"];
+  const rangeQuery = (range, date, all = false, context = params()) => {
     const query = new URLSearchParams({r: range});
-    if (all) query.set("view", "all");
+    if (all) {
+      query.set("view", "all");
+      for (const field of filterFields) if (context.get(field)) query.set(field, context.get(field));
+    }
     if (range === "date") query.set("day", date);
-    return href(query);
+    return query;
   };
+  const rangeUrl = (range, date, all = false, context) => href(rangeQuery(range, date, all, context));
   const isSearch = query => query.has("search");
   const isDaily = query => query.get("view") === "daily";
   const isAllNews = query => query.get("view") === "all" ||
     (!query.has("view") && query.get("r") === "date") ||
-    ["channel", "region", "level"].some(key => query.get(key));
+    filterFields.some(key => query.get(key));
   const dailyQuery = day => new URLSearchParams({view: "daily", day});
   const feedQuery = query => {
     if (query.get("view") === "saved") return new URLSearchParams({view:"saved"});
@@ -176,19 +195,24 @@ function startNews(archive) {
     const credit = photo.credit ? ` · ${ref(withCredit ? source : "", photo.credit)}` : "";
     const licence = withCredit && photo.license ? ` · ${ref(licenseLink, photo.license)}` : "";
     const kind = photo.kind === "editorial-illustration" ? "AI 主题插画" : photoPriority(photo) === 2 ? "现场照片" : "资料图";
-    return `<figure class="${small ? "thumb-frame" : "cover"}"><img class="${small ? "thumb" : ""}" src="${esc(url)}" alt="${esc(mediaCaption(photo.alt) || caption || kind)}" loading="${small ? "lazy" : "eager"}" decoding="async"><figcaption>${small ? kind : esc(caption || kind) + credit + licence}</figcaption></figure>`;
+    const hasSize = [photo.width, photo.height].every(value => Number.isInteger(value) && value > 0);
+    const size = hasSize ? ` width="${photo.width}" height="${photo.height}"` : "";
+    const fullCaption = esc(caption || kind) + credit + licence;
+    const figcaption = small ? kind : withCredit ? fullCaption :
+      `<span class="lead-caption">${fullCaption}</span><span class="lead-image-kind">${kind}</span>`;
+    return `<figure class="${small ? "thumb-frame" : "cover"}"><img class="${small ? "thumb" : ""}" src="${esc(url)}" alt="${esc(mediaCaption(photo.alt) || caption || kind)}"${size} loading="${small ? "lazy" : "eager"}" decoding="async"><figcaption>${figcaption}</figcaption></figure>`;
   }
   const titledLink = (entry, context) => `<a href="${storyUrl(entry, context)}" data-open-story>${esc(entry.story.title)}</a>`;
   const thumbnail = story => picture(story, false, story.photo, true);
   function topicLink(story, label) {
     const id = topicId(story);
-    const count = seriesFor(id).length;
+    const count = countTopic(id);
     return count > 1 ? `<a class="reading-link" href="${topicUrl(id)}">${label || `查看 ${count} 条专题进展`}</a>` : "";
   }
   function highlightNotes(story) {
     const update = textList(story.update)[0] || textList(story.summary)[0];
     const why = textList(story.why)[0];
-    return `${update ? `<p><strong>本次新增</strong> ${esc(update)}</p>` : ""}${why && paragraphKey(why) !== paragraphKey(update || "") ? `<p><strong>为什么重要</strong> ${esc(why)}</p>` : ""}`;
+    return `${update ? `<p class="highlight-update"><strong>本次新增</strong> ${esc(update)}</p>` : ""}${why && paragraphKey(why) !== paragraphKey(update || "") ? `<p class="highlight-why"><strong>为什么重要</strong> ${esc(why)}</p>` : ""}`;
   }
   function highlights(entries, query) {
     const [first, ...others] = entries;
@@ -196,7 +220,8 @@ function startNews(archive) {
     const {story} = first;
     const sidebar = others.length ? `<ul class="featured-list">${others.map(entry => `<li><article>${storyMeta(entry)}<h3>${titledLink(entry, query)}</h3>${highlightNotes(entry.story)}${topicLink(entry.story)}</article></li>`).join("")}</ul>` : "";
     return `<section aria-label="新闻列表"><article class="featured-lead">
-      <div>${storyMeta(first)}<h2>${titledLink(first, query)}</h2>${highlightNotes(story)}${topicLink(story)}</div>${picture(story)}
+      <div class="lead-heading">${storyMeta(first)}<h2>${titledLink(first, query)}</h2></div>${picture(story)}
+      <div class="lead-notes">${highlightNotes(story)}${topicLink(story)}</div>
     </article>${sidebar}</section>`;
   }
   function row(entry, query) {
@@ -204,7 +229,9 @@ function startNews(archive) {
     return `<li class="news-row"><article><div>${storyMeta(entry)}<h3>${titledLink(entry, query)}</h3><p class="summary">${esc(story.summary)}</p></div>${thumbnail(story)}</article></li>`;
   }
   function options(label, field, values, query) {
-    return `<select aria-label="${label}" name="${field}"><option value="">${label}</option>${values.map(value => `<option value="${esc(value)}"${query.get(field) === value ? " selected" : ""}>${esc(value)}${field === "level" ? " 级" : ""}</option>`).join("")}</select>`;
+    const selected = query.get(field);
+    const choices = selected && !values.includes(selected) ? [selected, ...values] : values;
+    return `<select aria-label="${label}" name="${field}"><option value="">${label}</option>${choices.map(value => `<option value="${esc(value)}"${selected === value ? " selected" : ""}>${esc(value)}${field === "level" ? " 级" : ""}</option>`).join("")}</select>`;
   }
   function filters(entries, query) {
     const channels = [...new Set(entries.map(({story}) => story.channel || story.category).filter(Boolean))];
@@ -213,7 +240,7 @@ function startNews(archive) {
   }
   function rangeBar(query) {
     const range = rangeFor(query);
-    return `<div class="range-links" role="group" aria-label="时间范围">${[...rangeNames].map(([id, label]) => `<a href="${rangeUrl(id, "", isAllNews(query))}"${range === id ? ' aria-current="page"' : ""}>${label}</a>`).join("")}</div>`;
+    return `<div class="range-links" role="group" aria-label="时间范围">${[...rangeNames].map(([id, label]) => `<a href="${rangeUrl(id, "", isAllNews(query), query)}"${range === id ? ' aria-current="page"' : ""}>${label}</a>`).join("")}</div>`;
   }
   function dateJump(query) {
     const date = rangeFor(query) === "date" ? query.get("day") : today;
@@ -232,7 +259,7 @@ function startNews(archive) {
     for (const {story} of entries) {
       const id = topicId(story);
       if (!id || topics.has(id)) continue;
-      const count = seriesFor(id).length;
+      const count = countTopic(id);
       if (count > 1) topics.set(id, {label:topicLabel(story), count});
     }
     if (!topics.size) return "";
@@ -543,17 +570,47 @@ function startNews(archive) {
     history.replaceState({...history.state, readingPosition: {y: scrollY, expanded, target: anchor?.getAttribute("href")}}, "");
   }
   function restorePosition(position) {
-    if (!position) return;
+    if (!position) return false;
     const saved = new Set(position.expanded);
     for (const detail of document.querySelectorAll("details[data-entry]")) detail.open = saved.has(detail.dataset.entry);
-    requestAnimationFrame(() => {
-      window.scrollTo(0, position.y);
-      const target = [...app.querySelectorAll("a[data-open-story]")].find(link => link.getAttribute("href") === position.target);
-      target?.focus({preventScroll: true});
-    });
+    window.scrollTo(0, position.y);
+    const target = [...document.querySelectorAll("a[href]")].find(link => link.getAttribute("href") === position.target && !link.closest("[hidden]"));
+    target?.focus({preventScroll: true});
+    return Boolean(target);
   }
-  function render({restore = false} = {}) {
+  let archiveRequest;
+  let renderVersion = 0;
+  let renderedSearch;
+  function render({restore = false, focus, scroll = false} = {}) {
     const query = params();
+    const version = ++renderVersion;
+    const options = {restore, focus, scroll};
+    if (loadHistory && needsHistory(query)) {
+      renderedSearch = null;
+      app.innerHTML = '<p class="empty" role="status">正在读取新闻归档…</p>';
+      if (focus || restore) app.focus?.({preventScroll: true});
+      archiveRequest ||= loadHistory().then(data => {
+        indexArchive(data);
+        loadHistory = null;
+      }).catch(error => {
+        archiveRequest = null;
+        throw error;
+      });
+      archiveRequest.then(() => {
+        if (version === renderVersion) renderPage(query, options);
+      }).catch(() => {
+        if (version !== renderVersion) return;
+        app.innerHTML = '<p class="empty" role="alert">新闻归档暂时无法读取。<button type="button">重试</button></p>';
+        const retry = app.querySelector("button");
+        retry.addEventListener("click", () => render({...options, focus: focus || "h1"}), {once: true});
+        retry.focus({preventScroll: true});
+      });
+      return;
+    }
+    renderPage(query, options);
+  }
+  function renderPage(query, {restore, focus, scroll}) {
+    renderedSearch = location.search;
     const savedView = query.get("view") === "saved";
     const archiveView = query.get("view") === "archive" || query.has("archive");
     const dailyView = isDaily(query);
@@ -577,15 +634,21 @@ function startNews(archive) {
       });
       updateTopicPreview();
     }
-    document.title = (app.querySelector("h1")?.textContent || "新闻流") + " · 全球新闻动态";
-    if (restore && query.has("story") && /^#source-\d+$/u.test(location.hash || "")) {
-      requestAnimationFrame(() => document.getElementById(location.hash.slice(1))?.scrollIntoView());
+    const heading = app.querySelector("h1");
+    if (heading) heading.tabIndex = -1;
+    document.title = (heading?.textContent || "新闻流") + " · 全球新闻动态";
+    const source = restore && query.has("story") && /^#source-\d+$/u.test(location.hash || "") && document.getElementById(location.hash.slice(1));
+    if (source) {
+      source.scrollIntoView();
+      source.focus({preventScroll: true});
+      return;
     }
-    if (restore && !query.get("story")) restorePosition(history.state?.readingPosition);
+    const position = restore && history.state?.readingPosition;
+    if (position && restorePosition(position)) return;
+    if (scroll && !position) window.scrollTo(0, 0);
+    if (focus) (app.querySelector(focus) || heading)?.focus({preventScroll: true});
   }
   history.scrollRestoration = "manual";
-  const latestTime = allEntries[0]?.time;
-  if (latestTime != null) document.getElementById("footer-date").textContent = `最近出刊 ${dateOf(latestTime)} ${timeOf(latestTime)}（北京时间）`;
   document.addEventListener("click", event => {
     const save = event.target.closest("button[data-save]");
     if (save) {
@@ -612,15 +675,12 @@ function startNews(archive) {
     if (!url?.startsWith("?")) return;
     const fromRange = anchor.closest(".range-links");
     const toDetail = anchor.hasAttribute("data-open-story");
-    if (toDetail && !fromDetail) retainPosition(anchor);
+    if (!toDetail || !fromDetail) retainPosition(anchor);
     event.preventDefault();
     const state = toDetail && (history.state?.reader || !fromDetail) ? {reader: true} : {};
     if (toDetail && fromDetail && state.reader) history.replaceState(state, "", url);
     else history.pushState(state, "", url);
-    render();
-    window.scrollTo(0, 0);
-    if (toDetail) app.querySelector("h1")?.focus({preventScroll: true});
-    if (fromRange) app.querySelector(".range-links [aria-current]")?.focus({preventScroll: true});
+    render({focus: fromRange ? ".range-links [aria-current]" : "h1", scroll: true});
   });
   app.addEventListener("click", event => {
     const toggle = event.target.closest(".filter-toggle");
@@ -638,8 +698,7 @@ function startNews(archive) {
     if (value) query.set(name, value);
     else query.delete(name);
     history.replaceState({}, "", `?${query}`);
-    render();
-    document.querySelector(`#filters select[name="${name}"]`)?.focus({preventScroll: true});
+    render({focus: `#filters select[name="${name}"]`});
   });
   app.addEventListener("submit", event => {
     if (event.target.id === "daily-date") {
@@ -647,8 +706,7 @@ function startNews(archive) {
       const day = selectDay(new FormData(event.target).get("day"));
       if (!day) return;
       history.pushState({}, "", `?${dailyQuery(day)}`);
-      render();
-      window.scrollTo(0, 0);
+      render({focus: "h1", scroll: true});
       return;
     }
     if (event.target.id === "history-search") {
@@ -661,21 +719,20 @@ function startNews(archive) {
         else query.delete(name);
       }
       history.pushState({}, "", `?${query}`);
-      render();
-      window.scrollTo(0, 0);
+      render({focus: "h1", scroll: true});
       return;
     }
     if (event.target.id !== "date-jump") return;
     event.preventDefault();
     const value = selectDay(new FormData(event.target).get("day"));
     if (!value) return;
-    history.pushState({}, "", `?view=all&r=date&day=${value}`);
-    render();
-    window.scrollTo(0, 0);
-    app.querySelector("#date-jump button")?.focus({preventScroll: true});
+    history.pushState({}, "", `?${rangeQuery("date", value, true)}`);
+    render({focus: "#date-jump button", scroll: true});
   });
   window.addEventListener("resize", updateTopicPreview);
-  window.addEventListener("popstate", () => render({restore: true}));
+  window.addEventListener("popstate", () => {
+    if (location.search !== renderedSearch) render({restore: true, focus: "h1", scroll: true});
+  });
   render({restore: true});
 }
 
@@ -732,24 +789,41 @@ async function getJson(path) {
   if (!response.ok) throw new Error(response.status);
   return response.json();
 }
+function mergeArchive(archive, additions, editorial, corrections) {
+  if (archive?.schema !== "NEWS_MIRROR_V8" || !Array.isArray(archive.editions) || !archive.editions.length) throw new Error("Incomplete archive");
+  applyPhotoAdditions(archive, additions);
+  applyEditorialAdditions(archive, editorial);
+  for (const correction of corrections) {
+    const story = archive.editions.find(e => e.id === correction.edition)?.stories.find(s => s.id === correction.story);
+    if (story && story.evidence === correction.previous && story.exhibits?.some(e => e.source?.url === correction.source)) {
+      story.evidence = correction.replacement;
+    }
+  }
+  return archive;
+}
+async function loadArchive() {
+  const [archive, additions, editorial, corrections] = await Promise.all([
+    getJson("./news-data.json"),
+    getJson("./news-photo-additions.json").catch(() => null),
+    getJson("./news-editorial-additions.json").catch(() => null),
+    fetch("./corrections.json").then(response => response.json())
+  ]);
+  return mergeArchive(archive, additions, editorial, corrections);
+}
 async function loadNews() {
   try {
-    const [archive, additions, editorial, corrections] = await Promise.all([
-      getJson("./news-data.json"),
-      getJson("./news-photo-additions.json").catch(() => null),
-      getJson("./news-editorial-additions.json").catch(() => null),
-      fetch("./corrections.json").then(response => response.json())
-    ]);
-    if (archive.schema !== "NEWS_MIRROR_V8" || !Array.isArray(archive.editions) || !archive.editions.length) throw new Error("Incomplete archive");
-    applyPhotoAdditions(archive, additions);
-    applyEditorialAdditions(archive, editorial);
-    for (const correction of corrections) {
-      const story = archive.editions.find(e => e.id === correction.edition)?.stories.find(s => s.id === correction.story);
-      if (story && story.evidence === correction.previous && story.exhibits?.some(e => e.source?.url === correction.source)) {
-        story.evidence = correction.replacement;
+    const recentUrl = document.querySelector?.("script[data-recent-src]")?.dataset.recentSrc;
+    if (!archiveOrigin && recentUrl && !needsHistory(new URLSearchParams(location.search))) {
+      const recent = await getJson(recentUrl).then(data => {
+        if (!data?.topicCounts || typeof data.topicCounts !== "object") throw new Error("Incomplete recent news");
+        return mergeArchive(data, data.photoAdditions, data.editorialAdditions, []);
+      }).catch(() => null);
+      if (recent) {
+        startNews(recent, loadArchive);
+        return;
       }
     }
-    startNews(archive);
+    startNews(await loadArchive());
   } catch {
     const app = document.getElementById("app");
     app.innerHTML = '<p class="empty" role="alert">新闻暂时无法读取。<button type="button">重新加载</button></p>';

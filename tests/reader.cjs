@@ -7,7 +7,7 @@ const app = {innerHTML:'',querySelectorAll:()=>[],addEventListener(type,cb){test
 const location = {origin:'https://example.org', search:"?view=daily&day=2026-12-07"};
 const history = {state:null, pushState(state,unused,url){this.state=state;location.search=url;}, replaceState(){},back(){}};
 const document = {getElementById(id){if(id==='app')return app;if(id==='footer-date')return {};if(!nav.has(id)) nav.set(id,{setAttribute(name,value){this[name]=value;},removeAttribute(name){delete this[name];}});return nav.get(id);},addEventListener(type,cb){testEvents[type]=cb;}};
-const window = {addEventListener(){},scrollTo(){}};
+const window = {addEventListener(type, cb){testEvents[type]=cb;},scrollTo(){}};
 const mk = (id,level,topic)=>({id,level,topic:{id:topic,label:topic},channel:'时事',title:id+'专用标题',summary:'已核验的进展',why:'影响往后政策',url:'https://source.example/report',source:'原始机构',details:['详细内容']});
 const data={editions:[{id:'latest',publishedAt:'2026-12-07T15:58:00Z',stories:[mk('new','B','election'),mk('other','A','markets')]},{id:'earlier',publishedAt:'2026-12-07T07:00:00Z',stories:[mk('old','S','election'),mk('small','C','weather')]},{id:'next-day',publishedAt:'2026-12-07T16:10:00Z',stories:[mk('next','A','next')]}]};
 const ctx={app,location,history,document,window,fetch:()=>new Promise(()=>{}),URL,URLSearchParams,Intl,data,FormData:class{get(){return '2026-12-08';}}};
@@ -69,12 +69,13 @@ assert.match(app.innerHTML,/完整专题时间线/);
 assert.ok(app.innerHTML.indexOf('current-topic-1专用标题') < app.innerHTML.indexOf('prior-topic-1专用标题'));
 console.log('The five-story cap, topic tracking, all-news entry and topic timeline passed.');
 
-const coverPhoto = {kind:'editorial-illustration', url:'/media/news.webp', alt:'港口等待出口的乘用车', label:'AI 主题插画 · 汽车出口', credit:'OpenAI ImageGen', license:'本站原创插画'};
+const coverPhoto = {kind:'editorial-illustration', url:'/media/news.webp', alt:'港口等待出口的乘用车', label:'AI 主题插画 · 汽车出口', credit:'OpenAI ImageGen', license:'本站原创插画', width:1200, height:800};
 const story = data.editions[0].stories[0];
 ctx.addition = {schema:'NEWS_PHOTO_ADDITIONS_V1',photos:[{editionId:'latest',storyId:story.id,photo:coverPhoto}]};
 location.search='?view=daily&day=2026-12-07&issue=latest&story=new';
 vm.runInContext('applyPhotoAdditions(data, addition); startNews(data)',script);
 assert.match(app.innerHTML,/src="https:\/\/example.org\/media\/news.webp"/);
+assert.match(app.innerHTML,/width="1200" height="800"/);
 assert.match(app.innerHTML,/AI 主题插画/);
 story.photo={...coverPhoto, kind:'reference-photo', label:'资料图', url:'/media/photo.webp'};
 vm.runInContext('applyPhotoAdditions(data, addition)',script);
@@ -99,3 +100,49 @@ assert.match(app.innerHTML,/id="source-2" tabindex="-1"><a href="https:\/\/sourc
 assert.doesNotMatch(app.innerHTML,/unlisted.example/);
 assert.match(app.innerHTML,/返回全部新闻/);
 console.log('Article context fields, valid source jumps and return to all news passed.');
+
+location.search='?r=24h&view=all&channel=时事&region=北美&level=S';
+vm.runInContext('startNews(topicArchive)', script);
+const timeLinks = [...app.innerHTML.matchAll(/href="\?(?<query>r=(?:today|yesterday|3d)[^"]+)"/g)];
+assert.equal(timeLinks.length, 3);
+for (const {groups} of timeLinks) {
+  const query = new URLSearchParams(groups.query.replaceAll('&amp;', '&'));
+  assert.equal(query.get('channel'),'时事');
+  assert.equal(query.get('region'),'北美');
+  assert.equal(query.get('level'),'S');
+}
+assert.match(app.innerHTML,/<option value="北美" selected>/);
+console.log('Time links preserve active filters, including selections with no results.');
+
+async function testLazyHistory() {
+  const [current, previous] = ctx.topicArchive.editions;
+  ctx.recent = {demo:true, topicCounts:{'topic-1':2}, editions:[current]};
+  let resolveHistory;
+  let requests = 0;
+  ctx.getHistory = () => {
+    requests++;
+    return new Promise(resolve => { resolveHistory = resolve; });
+  };
+  location.search='?r=24h';
+  vm.runInContext('startNews(recent, getHistory)', script);
+  assert.equal(requests, 0);
+  assert.match(app.innerHTML,/查看 2 条专题进展/);
+  location.search='?topic=topic-1';
+  testEvents.popstate();
+  assert.match(app.innerHTML,/正在读取新闻归档/);
+  location.search='?r=24h&view=all';
+  testEvents.popstate();
+  assert.match(app.innerHTML,/全部新闻/);
+  resolveHistory({demo:true, editions:[current, previous]});
+  await new Promise(resolve => setImmediate(resolve));
+  assert.match(app.innerHTML,/全部新闻/);
+  location.search='?topic=topic-1';
+  testEvents.popstate();
+  assert.match(app.innerHTML,/prior-topic-1专用标题/);
+  assert.equal(requests, 1);
+  console.log('The lightweight feed loads history on demand and late responses preserve the current view.');
+}
+testLazyHistory().catch(error => {
+  console.error(error);
+  process.exitCode = 1;
+});

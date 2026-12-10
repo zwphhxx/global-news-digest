@@ -1,5 +1,6 @@
 """Build GitHub Pages from the preserved archive and individual edition files."""
 import json
+from datetime import timedelta
 from hashlib import sha256
 from shutil import copytree
 
@@ -29,6 +30,45 @@ def validate_feature_articles(edition):
             raise ValueError(f'{story["id"]}: feature requires two sections and three distinct paragraphs')
 
 
+def recent_news(archive, overlays):
+    feed_fields = {
+        "id", "title", "source", "reported", "summary", "update", "why", "photo",
+        "channel", "category", "region", "level", "topic", "homepagePriority",
+    }
+    editions = archive["editions"]
+    times = {e["id"]: timestamp(e.get("publishedAt") or e["windowEnd"]) for e in editions}
+    cutoff = max(times.values()) - timedelta(days=2)
+    recent = [
+        {
+            "id": e["id"],
+            "publishedAt": e.get("publishedAt"),
+            "windowEnd": e["windowEnd"],
+            "stories": [{k: story[k] for k in story if k in feed_fields} for story in e["stories"]],
+        }
+        for e in editions if times[e["id"]] >= cutoff
+    ]
+    issue_ids = {e["id"] for e in recent}
+    topics = {}
+    for edition in editions:
+        for story in edition["stories"]:
+            topic = story.get("topic")
+            topic_id = topic.get("id") if isinstance(topic, dict) else topic
+            if topic_id and story.get("id"):
+                topics.setdefault(topic_id, set()).add(story["id"])
+    return {
+        **archive,
+        "editions": recent,
+        "topicCounts": {topic: len(stories) for topic, stories in topics.items()},
+        "photoAdditions": {**overlays["photo"], "photos": [
+            row for row in overlays["photo"]["photos"] if row["editionId"] in issue_ids
+        ]},
+        "editorialAdditions": {**overlays["editorial"], "stories": [
+            {k: row[k] for k in ("editionId", "storyId", "why") if k in row}
+            for row in overlays["editorial"]["stories"] if row["editionId"] in issue_ids and row.get("why")
+        ]},
+    }
+
+
 def prepare(content, output):
     baseline = content / "baseline"
     copytree(ROOT / "frontend", output, dirs_exist_ok=True)
@@ -44,6 +84,7 @@ def prepare(content, output):
         issues[path.stem] = edition
     archive["editions"] = sorted(issues.values(), key=lambda e: timestamp(e["windowEnd"]), reverse=True)
     rows = [s for edition in issues.values() for s in edition["stories"]]
+    overlays = {}
     for name, field in (("photo", "photos"), ("editorial", "stories")):
         filename = f"news-{name}-additions.json"
         overlay = json.loads((baseline / filename).read_text())
@@ -57,6 +98,7 @@ def prepare(content, output):
                 raise ValueError(f"Unknown or misnamed addition: {path}")
             by_story[issue, story] = row
         overlay[field] = list(by_story.values())
+        overlays[name] = overlay
         rows.extend(overlay[field])
         (output / filename).write_text(json.dumps(overlay, ensure_ascii=False))
     def present(url):
@@ -64,9 +106,12 @@ def prepare(content, output):
         return path.is_relative_to((output / "media").resolve()) and path.is_file() and path.stat().st_size > 0
     verify_media(rows, present)
     (output / "news-data.json").write_text(json.dumps(archive, ensure_ascii=False, separators=(",", ":")))
+    recent = recent_news(archive, overlays)
+    recent_path = output / "news-recent.json"
+    recent_path.write_text(json.dumps(recent, ensure_ascii=False, separators=(",", ":")))
     page = output / "index.html"
     html = page.read_text()
-    for filename in ("styles.css", "app.js", "assets.js", "favicon.ico"):
+    for filename in ("styles.css", "app.js", "assets.js", "favicon.ico", recent_path.name):
         version = sha256((output / filename).read_bytes()).hexdigest()[:12]
         html = html.replace(f'"./{filename}"', f'"./{filename}?v={version}"')
     page.write_text(html)
