@@ -40,11 +40,12 @@
   .featured-lead figcaption, .article figcaption { color: var(--muted); font-size: 12px; margin-top: 5px }
   .thumb-frame { margin: 0; flex: 0 0 auto; position: relative; align-self: center }
   .thumb-frame figcaption { position: absolute; bottom: 0; right: 0; max-width: 100%; padding: 2px 4px; font-size: 12px; color: var(--muted); background: var(--paper); border-radius: 3px 0 3px 0 }
-  .thumb { width: clamp(74px, 10vw, 121px); aspect-ratio: 1.52; object-fit: cover; border-radius: 3px; display: block }
+  .thumb { width: clamp(84px, 12vw, 150px); aspect-ratio: 1.4; object-fit: cover; border-radius: 3px; display: block }
   .news-row article { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:start; gap:clamp(12px,3vw,32px) }
   .news-row .thumb-frame { align-self:start }
   .news-row .summary { max-width:58em }
   .tagline { display: flex; align-items: center; flex-wrap: wrap; gap: 5px 10px; font: 12px/1.5 var(--sans); color: var(--muted) }
+  .collection-time { white-space: nowrap; font-variant-numeric: tabular-nums }
   .rank { min-width: 22px; min-height: 22px; padding: 2px 4px; text-align: center; color: var(--accent); background: var(--accent-tint); border-radius: 3px; font-weight: 750 }
   .rank[data-rank="B"], .rank[data-rank="C"] { background: var(--soft); color: #4a504a }
   .update-label { color: var(--accent) }
@@ -253,6 +254,7 @@ figure img,.thumb { border-radius:0 }
 .daily-item .thumb-frame { float:right; margin:4px 0 12px 18px }
 .article figure img { width:auto; height:auto; max-width:100%; max-height:min(62vh, 520px); margin-inline:auto; object-fit:contain }
 .article .cover img { max-height:min(74vh, 650px) }
+.article > .cover img { width:100%; max-height:min(82vh, 760px) }
 .article .cover img:not([width]) { width:100%; aspect-ratio:3 / 2 }
 .article .dek { font:20px/1.7 var(--serif) }
 .article .body a,.byline a,.daily-related a { color:var(--accent) }
@@ -310,7 +312,8 @@ figure img,.thumb { border-radius:0 }
   .article .dek { font-size:18px }
   .progress-row { grid-template-columns: minmax(0,1fr) auto; gap:3px 12px }
   .progress-row time { grid-column:1/-1 }
-  .progress-row .thumb { width:72px }
+  .thumb { width:clamp(84px,24vw,150px) }
+  .article > .cover img { max-height:min(68vh, 620px) }
   .progress-row h3 { font-size:17px }
 }
 
@@ -320,10 +323,10 @@ figure img,.thumb { border-radius:0 }
 .featured-header { padding:22px 0 14px }
 .featured-header h1 { margin:0 0 5px; font:800 clamp(28px,4vw,42px)/1.22 var(--serif) }
 .featured-lead { display:grid; align-content:center; align-items:center; column-gap:20px; padding:19px 0; border-top:1px solid var(--ink) }
-.featured-lead:has(figure:not([data-empty-image])) { grid-template-columns:minmax(0,1.65fr) minmax(0,1fr) }
+.featured-lead:has(figure:not([data-empty-image])) { grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) }
 .featured-lead h2 { margin:6px 0 8px; font:800 clamp(23px,3.2vw,39px)/1.27 var(--serif); text-wrap:balance }
 .featured-lead figure { grid-column:2; grid-row:1 / span 2; margin:0 }
-.featured-lead figure img { aspect-ratio:2.15; object-fit:cover }
+.featured-lead figure img { aspect-ratio:2; object-fit:cover }
 .lead-image-kind { display:none }
 .featured-lead p,.featured-list p { margin:4px 0; color:var(--muted); overflow-wrap:anywhere }
 .featured-lead p strong,.featured-list p strong { font-weight:700; color:var(--ink) }
@@ -389,9 +392,10 @@ figure img,.thumb { border-radius:0 }
   .featured-header { padding-bottom:10px }
   .featured-list { grid-template-columns:minmax(0,1fr) }
   .featured-lead { align-items:start; column-gap:12px; padding:12px 0 }
-  .featured-lead:has(figure:not([data-empty-image])) { grid-template-columns:minmax(0,1fr) clamp(74px,21vw,136px) }
+  .featured-lead:has(figure:not([data-empty-image])) { grid-template-columns:minmax(0,1fr) clamp(86px,26vw,154px) }
   .featured-lead figure { grid-row:1; align-self:start }
-  .featured-lead figure img { aspect-ratio:1.25 }
+  .featured-lead figure img { aspect-ratio:1.2 }
+  .featured-lead figcaption:not(:has(.lead-image-kind)) { display:none }
   .lead-caption { display:none }
   .lead-image-kind { display:inline }
   .featured-lead h2 { margin-bottom:4px; text-wrap:wrap }

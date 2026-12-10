@@ -28,9 +28,12 @@ assert.equal(location.search,'?view=daily&day=2026-12-08');
 assert.match(app.innerHTML,/next专用标题/);
 assert.doesNotMatch(app.innerHTML,/old专用标题/);
 location.search='?view=daily&day=2026-12-07&issue=latest&story=new';
+Object.assign(data.editions[0].stories[0], {reported:'2026-12-07', reportedAt:'2026-12-07T01:55:00-05:00'});
 vm.runInContext('startNews(data)',script);
 assert.match(app.innerHTML,/返回每日重大事件/);
 assert.match(app.innerHTML,/详细内容/);
+assert.match(app.innerHTML,/<time datetime="2026-12-07T06:55:00.000Z">原文 2026-12-07 14:55（北京时间）<\/time>/);
+assert.match(app.innerHTML,/<time class="collection-time" datetime="2026-12-07T15:58:00.000Z">本站收录 2026-12-07 23:58（北京时间）<\/time>/);
 location.search='?view=archive';
 vm.runInContext('startNews(data)',script);
 assert.match(app.innerHTML,/view=daily&amp;day=2026-12-07/);
@@ -87,6 +90,11 @@ assert.match(app.innerHTML,/AI 主题插画/);
 story.photo={...coverPhoto, kind:'reference-photo', label:'资料图', url:'/media/photo.webp'};
 vm.runInContext('applyPhotoAdditions(data, addition)',script);
 assert.equal(story.photo.url,'/media/photo.webp');
+location.search='?view=daily&day=2026-12-07';
+vm.runInContext('startNews(data)',script);
+assert.match(app.innerHTML,/<img class="thumb" src="https:\/\/example.org\/media\/photo.webp"[^>]+><\/figure>/);
+assert.match(app.innerHTML,/<time class="collection-time"[^>]+>收录 12\/07 23:58<\/time>/);
+assert.doesNotMatch(app.innerHTML,/<figcaption>资料图<\/figcaption>/);
 
 const primary = ctx.topicArchive.editions[0].stories[0];
 Object.assign(primary, {

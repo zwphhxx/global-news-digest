@@ -4,6 +4,7 @@ const production = archiveOrigin || location.origin;
 const dayFormatter = new Intl.DateTimeFormat("sv-SE", {timeZone: "Asia/Shanghai", year: "numeric", month: "2-digit", day: "2-digit"});
 const timeFormatter = new Intl.DateTimeFormat("zh-CN", {timeZone: "Asia/Shanghai", hour: "2-digit", minute: "2-digit", hourCycle: "h23"});
 const readTime = value => Number.isFinite(Date.parse(value)) ? Date.parse(value) : null;
+const readTimestamp = value => typeof value === "string" && /T\d{2}:\d{2}.*(?:Z|[+-]\d{2}:\d{2})$/iu.test(value) ? readTime(value) : null;
 const dateOf = value => dayFormatter.format(value);
 const timeOf = value => timeFormatter.format(value);
 const timeText = value => `${dateOf(value).slice(5).replace("-", "/")} ${timeOf(value)}`;
@@ -175,9 +176,20 @@ function startNews(archive, loadHistory) {
     return [...groups.values()].sort((a, b) => a.rank - b.rank || b.priority - a.priority || b.latest.time - a.latest.time)
       .slice(0, 5).map(group => group.latest);
   }
-  function storyMeta({story, time}) {
-    const date = /^\d{4}-\d{2}-\d{2}$/.test(story.reported) ? story.reported : "";
-    return `<div class="tagline"><span class="desk">${esc(story.channel || story.category)}</span><span>${esc(story.source)}</span><time>${date ? esc(date) : timeText(time) + " 收录"}</time></div>`;
+  function collectionTime(edition, compact = false) {
+    const time = readTimestamp(edition.publishedAt);
+    if (time === null) return "";
+    const date = compact ? timeText(time) : `${dateOf(time)} ${timeOf(time)}（北京时间）`;
+    return `<time class="collection-time" datetime="${new Date(time).toISOString()}"${compact ? ' title="本站收录时间（北京时间）"' : ""}>${compact ? "收录" : "本站收录"} ${date}</time>`;
+  }
+  function sourceTime(story) {
+    const time = readTimestamp(story.reportedAt) ?? readTimestamp(story.reported);
+    if (time !== null) return `<time datetime="${new Date(time).toISOString()}">原文 ${dateOf(time)} ${timeOf(time)}（北京时间）</time>`;
+    const date = textList(story.reported)[0];
+    return date ? `<span>原文 ${esc(date)}</span>` : "";
+  }
+  function storyMeta({story, edition}) {
+    return `<div class="tagline"><span class="desk">${esc(story.channel || story.category)}</span><span>${esc(story.source)}</span>${collectionTime(edition, true) || sourceTime(story)}</div>`;
   }
   function mediaCaption(value) {
     if (typeof value !== "string") return "";
@@ -192,15 +204,16 @@ function startNews(archive, loadHistory) {
     const source = safeUrl(photo.creditUrl);
     const licenseLink = safeUrl(photo.licenseUrl);
     const ref = (url, name) => url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(name)}</a>` : esc(name);
-    const credit = photo.credit ? ` · ${ref(withCredit ? source : "", photo.credit)}` : "";
-    const licence = withCredit && photo.license ? ` · ${ref(licenseLink, photo.license)}` : "";
-    const kind = photo.kind === "editorial-illustration" ? "AI 主题插画" : photoPriority(photo) === 2 ? "现场照片" : "资料图";
+    const credit = photo.credit ? ref(withCredit ? source : "", photo.credit) : "";
+    const licence = withCredit && photo.license ? ref(licenseLink, photo.license) : "";
+    const illustration = photo.kind === "editorial-illustration" ? "AI 主题插画" : "";
+    const kind = illustration || (photoPriority(photo) === 2 ? "现场照片" : "资料图");
     const hasSize = [photo.width, photo.height].every(value => Number.isInteger(value) && value > 0);
     const size = hasSize ? ` width="${photo.width}" height="${photo.height}"` : "";
-    const fullCaption = esc(caption || kind) + credit + licence;
-    const figcaption = small ? kind : withCredit ? fullCaption :
-      `<span class="lead-caption">${fullCaption}</span><span class="lead-image-kind">${kind}</span>`;
-    return `<figure class="${small ? "thumb-frame" : "cover"}"><img class="${small ? "thumb" : ""}" src="${esc(url)}" alt="${esc(mediaCaption(photo.alt) || caption || kind)}"${size} loading="${small ? "lazy" : "eager"}" decoding="async"><figcaption>${figcaption}</figcaption></figure>`;
+    const fullCaption = [esc(caption === "资料图" ? "" : caption), credit, licence].filter(Boolean).join(" · ");
+    const figcaption = small ? illustration : withCredit ? fullCaption || illustration :
+      (fullCaption || illustration) && `<span class="lead-caption">${fullCaption || illustration}</span>${illustration ? `<span class="lead-image-kind">${illustration}</span>` : ""}`;
+    return `<figure class="${small ? "thumb-frame" : "cover"}"><img class="${small ? "thumb" : ""}" src="${esc(url)}" alt="${esc(mediaCaption(photo.alt) || caption || kind)}"${size} loading="${small ? "lazy" : "eager"}" decoding="async">${figcaption ? `<figcaption>${figcaption}</figcaption>` : ""}</figure>`;
   }
   const titledLink = (entry, context) => `<a href="${storyUrl(entry, context)}" data-open-story>${esc(entry.story.title)}</a>`;
   const thumbnail = story => picture(story, false, story.photo, true);
@@ -663,10 +676,9 @@ function startNews(archive, loadHistory) {
       ["本次新增", story.update], ["当前进展", story.status], ["下一个观察节点", story.watch]
     ], seen), renderText);
     const body = articleContent(story, seen, citations.links, renderText);
-    const reported = textList(story.reported)[0] || (readTime(story.reportedAt) !== null ? `${timeText(readTime(story.reportedAt))}（北京时间）` : "");
     const sameContext = history.state?.reader === true;
     app.innerHTML = `<article class="article"><a class="back" href="${href(back)}"${sameContext ? " data-back-feed" : ""}>返回${back.get("view") === "saved" ? "稍后读" : isDaily(back) ? "每日重大事件" : isSearch(back) ? "搜索结果" : query.get("topic") ? "专题" : back.has("edition") ? "本期简报" : isAllNews(back) ? "全部新闻" : "要闻"}</a>
-      <div class="desk">${esc(story.channel || story.category)}</div><h1 tabindex="-1">${esc(story.title)}</h1><div class="byline">${safeUrl(story.url) ? `<a target="_blank" rel="noopener noreferrer" href="${esc(safeUrl(story.url))}">${esc(story.source || "来源报道")}</a>` : ""}${reported ? `<span>${esc(reported)}</span>` : ""}<button class="save-story" type="button" data-save="${esc(accessKey(entry))}" aria-pressed="${savedArticles().has(accessKey(entry))}">${savedArticles().has(accessKey(entry)) ? "已收藏" : "收藏"}</button></div>${dek}${quickNotes}
+      <div class="desk">${esc(story.channel || story.category)}</div><h1 tabindex="-1">${esc(story.title)}</h1><div class="byline">${safeUrl(story.url) ? `<a target="_blank" rel="noopener noreferrer" href="${esc(safeUrl(story.url))}">${esc(story.source || "来源报道")}</a>` : ""}${sourceTime(story)}${collectionTime(entry.edition)}<button class="save-story" type="button" data-save="${esc(accessKey(entry))}" aria-pressed="${savedArticles().has(accessKey(entry))}">${savedArticles().has(accessKey(entry)) ? "已收藏" : "收藏"}</button></div>${dek}${quickNotes}
       ${picture(story, true)}
       <div class="body">${body}${supportingVisuals(story)}${articleGlossary(terms)}
       ${citations.list ? `<h2>原文与来源</h2><ol class="all-links">${citations.list}</ol>` : ""}${articleTopic(entry, back)}</div>
