@@ -124,6 +124,20 @@ assert.match(app.innerHTML, /<dt>联邦能源监管委员会<\/dt>/);
 assert.doesNotMatch(app.innerHTML, /非维基来源|无效来源|wikipedia\.org|>查看来源<|<img src=x>/);
 console.log('Glossary links match whole abbreviations once and preserve escaped article text.');
 
+const titleBeforeTerms = primary.title;
+primary.title = 'S.5848 的表决';
+primary.glossary[1].key = true;
+primary.exhibits = [{title:'预算对照',items:[{label:'FERC',value:100}]}];
+vm.runInContext('startNews(topicArchive)',script);
+assert.match(app.innerHTML, /<h1[^>]+aria-label="S\.5848 的表决"><span class="article-term-wrap" data-extra-term><span class="term-plain">S\.5848<\/span><button[^>]+hidden>S\.5848<\/button>/);
+assert.match(app.innerHTML, /<button class="glossary-toggle" type="button" aria-pressed="false">显示全部术语<\/button>/);
+assert.match(app.innerHTML, /<button[^>]+aria-controls="term-bubble-1" aria-describedby="term-bubble-1">FERC<\/button>/);
+assert.match(app.innerHTML, /<dt>S\.5848<\/dt><dd>法案编号<\/dd>/);
+assert.match(app.innerHTML, /<th scope="row">FERC<\/th><td>100<\/td>/);
+assert.equal([...app.innerHTML.matchAll(/aria-controls="term-bubble-0"/g)].length, 1);
+primary.title = titleBeforeTerms;
+console.log('Editorial priority controls default markers and the full glossary remains available.');
+
 location.search='?r=24h&view=all&channel=时事&region=北美&level=S';
 vm.runInContext('startNews(topicArchive)', script);
 const timeLinks = [...app.innerHTML.matchAll(/href="\?(?<query>r=(?:today|yesterday|3d)[^"]+)"/g)];
