@@ -1,0 +1,256 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261210t0200z",
+  "windowStart": "2026-12-10T01:20:07Z",
+  "windowEnd": "2026-12-10T02:00:54Z",
+  "publishedAt": "2026-12-10T02:02:45Z",
+  "label": "12月10日10时版",
+  "total": 3,
+  "counts": {
+    "S": 0,
+    "A": 2,
+    "B": 1,
+    "C": 0
+  },
+  "story_ids": [
+    "boj-november-cgpi-20261210",
+    "brazil-copom-december-hold-20261209",
+    "bangladesh-india-airspace-diplomatic-protest-20261208"
+  ],
+  "coverage": "新增窗口及跨窗口补查，3条补报；12频道及11地区候选检索，独立连续覆盖仍有缺口。",
+  "crossWindowCount": 3,
+  "stories": [
+    {
+      "id": "boj-november-cgpi-20261210",
+      "level": "A",
+      "channel": "宏观经济",
+      "region": "日韩",
+      "title": "日本11月企业物价同比上涨7.7%，日元计价进口价格涨28%",
+      "summary": "日本银行公布11月企业物价初值，涨幅连续第二个月扩大；能源价格和进口成本继续给通胀带来压力。",
+      "source": "日本银行",
+      "url": "https://www.boj.or.jp/statistics/pi/cgpi_release/cgpi2611.pdf",
+      "reported": "2026-12-10",
+      "reportedAt": "2026-12-10T08:50:00+09:00",
+      "event": "2026年11月数据；12月10日公布",
+      "topic": {
+        "id": "boj-policy-inflation",
+        "label": "日本通胀与央行政策"
+      },
+      "update": "11月物价初值及10月修订值公布，跨窗口补报。",
+      "crossWindow": true,
+      "evidence": "日本银行统计原表第一页至第三页与路透社12月10日报道；加息幅度属于市场预期。",
+      "why": "进口成本与国内企业价格同步上涨，增加通胀向零售端传导的风险。",
+      "impact": "能源密集型企业利润率及成本转嫁能力面临压力；货币政策决定仍取决于央行会议。",
+      "watch": "12月17日至18日日本银行政策会议及下一次消费者物价数据。",
+      "sources": [
+        {
+          "name": "Reuters",
+          "url": "https://www.reuters.com/business/japans-wholesale-inflation-accelerates-cements-case-boj-rate-hike-2026-12-10/"
+        }
+      ],
+      "glossary": [
+        {
+          "term": "生产者物价指数（PPI）",
+          "definition": "衡量国内生产者销售产出时获得的价格的平均变化。与从消费者购买价格出发的指数不同。",
+          "url": "https://en.wikipedia.org/wiki/Producer_price_index"
+        }
+      ],
+      "category": "宏观经济",
+      "sections": [
+        {
+          "title": "价格上涨的来源",
+          "paragraphs": [
+            "日本银行12月10日公布的11月国内企业物价指数初值为138.0（2020年平均为100），同比上涨7.7%，环比上涨0.6%；10月同比涨幅修订为7.4%。路透社调查的市场预期为7.2%。",
+            "央行分项显示，石油及煤炭制品同比上涨20.1%，高于10月的15.9%。环比涨幅中，电力、城市燃气和供水贡献0.48个百分点，石油及煤炭制品贡献0.12个百分点，有色金属则拖累0.24个百分点。能源是当月上涨的重要来源，但并非所有商品同步涨价。"
+          ]
+        },
+        {
+          "title": "进口成本与利率前景",
+          "paragraphs": [
+            "11月进口物价以日元计同比上涨28.0%、环比上涨2.7%，以合同货币计同比上涨23.8%、环比上涨2.1%。石油、煤炭及天然气对合同货币进口指数的月度贡献为2.46个百分点。两种计价口径的差异说明，除了海外商品本身涨价，还应关注汇率对企业采购成本的影响。",
+            "日本央行现行政策利率为1.25%。路透社报道，市场预计12月18日会议可能将其上调至1.5%，但该决定尚未作出。日本三季度经济按年率收缩0.8%，成本上涨和增长偏弱同时出现，使央行需要权衡价格稳定与经济活动。"
+          ]
+        }
+      ],
+      "details": [
+        "日本银行12月10日公布的11月国内企业物价指数初值为138.0（2020年平均为100），同比上涨7.7%，环比上涨0.6%；10月同比涨幅修订为7.4%。路透社调查的市场预期为7.2%。",
+        "央行分项显示，石油及煤炭制品同比上涨20.1%，高于10月的15.9%。环比涨幅中，电力、城市燃气和供水贡献0.48个百分点，石油及煤炭制品贡献0.12个百分点，有色金属则拖累0.24个百分点。能源是当月上涨的重要来源，但并非所有商品同步涨价。",
+        "11月进口物价以日元计同比上涨28.0%、环比上涨2.7%，以合同货币计同比上涨23.8%、环比上涨2.1%。石油、煤炭及天然气对合同货币进口指数的月度贡献为2.46个百分点。两种计价口径的差异说明，除了海外商品本身涨价，还应关注汇率对企业采购成本的影响。",
+        "日本央行现行政策利率为1.25%。路透社报道，市场预计12月18日会议可能将其上调至1.5%，但该决定尚未作出。日本三季度经济按年率收缩0.8%，成本上涨和增长偏弱同时出现，使央行需要权衡价格稳定与经济活动。"
+      ],
+      "photo": {
+        "kind": "reference-photo",
+        "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Bank_of_Japan_Head_Office%2CChuo-city%2CTokyo%2CJapan.jpg/960px-Bank_of_Japan_Head_Office%2CChuo-city%2CTokyo%2CJapan.jpg",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Bank_of_Japan_Head_Office%2CChuo-city%2CTokyo%2CJapan.jpg",
+        "credit": "katorisi",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "label": "日本银行东京总部资料照片（2010年）",
+        "alt": "日本银行东京总部",
+        "url": "/media/7e29c9766644f9d3b4a4997864b7edeea003bc248c2dedb507d6bd9c91b099fa.webp",
+        "width": 960,
+        "height": 544,
+        "modifications": "Resized and encoded as WebP"
+      }
+    },
+    {
+      "id": "brazil-copom-december-hold-20261209",
+      "level": "A",
+      "channel": "宏观经济",
+      "region": "拉美",
+      "title": "巴西央行维持13.75%利率，上调2027年通胀预测至5.1%",
+      "summary": "巴西央行连续第二次维持政策利率不变，经济放缓并未消除通胀及财政风险。",
+      "source": "Reuters",
+      "url": "https://www.reuters.com/world/americas/brazil-holds-rates-steady-again-keeps-cautious-tone-2026-12-09/",
+      "reported": "2026-12-09",
+      "event": "2026-12-09",
+      "topic": {
+        "id": "brazil-monetary-policy",
+        "label": "巴西货币政策与通胀"
+      },
+      "update": "12月9日利率决议及新预测，跨窗口补报。",
+      "crossWindow": true,
+      "evidence": "路透社、巴西当地媒体分别报道决议；巴西央行11月会议纪要、官方日历用于核对历史值和后续日程。本次决议原文尚未取得。",
+      "why": "央行对未来通胀的担忧未因经济减速而消失，政策宽松路径仍存在较大不确定性。",
+      "impact": "如果限制性利率维持较久，信贷成本和内需恢复可能继续受到约束；财政政策与汇率也是影响后续决策的变量。",
+      "watch": "12月15日巴西央行公布会议纪要，12月17日公布第四季度货币政策报告。",
+      "sources": [
+        {
+          "name": "Metro1",
+          "url": "https://www.metro1.com.br/noticias/economia/192585,copom-mantem-selic-em-1375percent-na-ultima-reuniao-de-2026"
+        },
+        {
+          "name": "巴西央行11月纪要",
+          "url": "https://www.bcb.gov.br/publicacoes/atascopom/04112026"
+        },
+        {
+          "name": "巴西央行日历",
+          "url": "https://www.bcb.gov.br/acessoinformacao/calendariobc?tituloAgenda=%C3%8Dndice+de+Atividade+Econ%C3%B4mica+Regional+%28IBCR%29"
+        },
+        {
+          "name": "Agência Brasil会前背景",
+          "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/copom-deve-manter-selic-em-1375-na-ultima-reuniao-do-ano"
+        }
+      ],
+      "glossary": [
+        {
+          "term": "通胀目标制",
+          "definition": "央行公开设定中期通胀目标，并主要通过短期利率等货币政策工具来促进物价稳定。",
+          "url": "https://en.wikipedia.org/wiki/Inflation_targeting"
+        }
+      ],
+      "category": "宏观经济",
+      "sections": [
+        {
+          "title": "利率暂停调整",
+          "paragraphs": [
+            "12月9日，巴西央行货币政策委员会一致决定维持Selic基准利率13.75%。这是11月会议后再次暂停调整。此前央行从2026年3月起逐步降低利率，9月降至13.75%。决议符合多数经济学家预期，并未明确承诺下一次调整的方向。",
+            "据路透社报道，巴西央行已看到部分基础通胀指标改善和经济活动减速，但2027年的市场通胀预期仍在偏离3%的正式目标。央行继续强调保持足够的政策限制程度。"
+          ]
+        },
+        {
+          "title": "通胀预测上修与财政风险",
+          "paragraphs": [
+            "本次决议将2027年通胀预测从4.7%上调至5.1%，对2028年第二季度的预测从3.5%上调至3.6%；2026年预测则由5.6%略降至5.5%。上一期预测与巴西央行11月会议纪要一致。",
+            "巴西采用3%的通胀目标，容忍区间上限为4.5%。截至11月中旬的同比通胀仍高于该上限。巴西当地媒体此前指出，能源价格、汇率及公共开支均对价格形成压力。对央行而言，经济减速支持进一步宽松的理由，但通胀预期抬升使立即降息面临约束。12月15日的会议纪要将是了解委员会权衡的下一项正式材料。"
+          ]
+        }
+      ],
+      "details": [
+        "12月9日，巴西央行货币政策委员会一致决定维持Selic基准利率13.75%。这是11月会议后再次暂停调整。此前央行从2026年3月起逐步降低利率，9月降至13.75%。决议符合多数经济学家预期，并未明确承诺下一次调整的方向。",
+        "据路透社报道，巴西央行已看到部分基础通胀指标改善和经济活动减速，但2027年的市场通胀预期仍在偏离3%的正式目标。央行继续强调保持足够的政策限制程度。",
+        "本次决议将2027年通胀预测从4.7%上调至5.1%，对2028年第二季度的预测从3.5%上调至3.6%；2026年预测则由5.6%略降至5.5%。上一期预测与巴西央行11月会议纪要一致。",
+        "巴西采用3%的通胀目标，容忍区间上限为4.5%。截至11月中旬的同比通胀仍高于该上限。巴西当地媒体此前指出，能源价格、汇率及公共开支均对价格形成压力。对央行而言，经济减速支持进一步宽松的理由，但通胀预期抬升使立即降息面临约束。12月15日的会议纪要将是了解委员会权衡的下一项正式材料。"
+      ],
+      "photo": {
+        "kind": "reference-photo",
+        "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Edif%C3%ADcio_do_Banco_Central_do_Brasil.jpg/960px-Edif%C3%ADcio_do_Banco_Central_do_Brasil.jpg",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Edif%C3%ADcio_do_Banco_Central_do_Brasil.jpg",
+        "credit": "FG fotos",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "label": "巴西央行大楼资料照片（2023年12月7日）",
+        "alt": "巴西央行大楼",
+        "url": "/media/7d5a2e500fd52ca8f6b77b1c25858c571a3a5d5631a2b1cf6384c075df6aeeb8.webp",
+        "width": 960,
+        "height": 720,
+        "modifications": "Resized and encoded as WebP"
+      }
+    },
+    {
+      "id": "bangladesh-india-airspace-diplomatic-protest-20261208",
+      "level": "B",
+      "channel": "国际政治与外交",
+      "category": "国际政治与外交",
+      "region": "南亚",
+      "title": "孟加拉国就疑似无人机越境召见印度外交官，印度否认指控",
+      "summary": "孟方提出外交抗议；印度称未在相关边境操作军用无人机，雷达目标可能与候鸟迁徙有关。",
+      "source": "AFP / Dawn",
+      "url": "https://www.dawn.com/news/2049884",
+      "reported": "2026-12-08",
+      "event": "2026-12-08",
+      "topic": {
+        "id": "india-bangladesh-diplomatic-relations",
+        "label": "印度与孟加拉国外交关系"
+      },
+      "update": "12月8日召见与双方回应，12月9日地区媒体跟进，跨窗口补报。",
+      "crossWindow": true,
+      "evidence": "AFP、印度快报、孟加拉国bdnews24分别报道双方声明；尚无独立证据确认目标性质。",
+      "details": [
+        "孟加拉国军方12月7日称雷达发现九个疑似来自印度的飞行目标。次日孟加拉国外交部召见印度驻达卡代理高级专员并递交外交照会。印度外交部否认印军在相关边境操作无人机，并提出候鸟迁徙可能造成雷达探测结果。",
+        "两国对事件性质的判断不同。孟方表示将继续交涉，印方要求先通过常规外交渠道沟通。目前没有公开独立证据能够证实飞行目标究竟为何物。"
+      ],
+      "why": "边境安全争议增加两国外交沟通压力。",
+      "watch": "双方后续外交照会、是否公布独立技术核验结果。",
+      "sources": [
+        {
+          "name": "Indian Express",
+          "url": "https://indianexpress.com/article/india/india-bangladesh-drone-airspace-row-border-tension-10997632/"
+        },
+        {
+          "name": "bdnews24",
+          "url": "https://bdnews24.com/bangladesh/khety7v4yy"
+        }
+      ],
+      "photo": {
+        "kind": "reference-photo",
+        "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/India_and_Bangladesh_Flags.JPG/960px-India_and_Bangladesh_Flags.JPG",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:India_and_Bangladesh_Flags.JPG",
+        "credit": "Partho72",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "label": "印度与孟加拉国国旗资料照片（2016年2月21日）",
+        "alt": "印度与孟加拉国国旗",
+        "url": "/media/90d32b906929fa3b2c4bc5c278cd3e670a23fced5363e6eb2908de189a0fb737.webp",
+        "width": 519,
+        "height": 960,
+        "modifications": "Resized and encoded as WebP"
+      }
+    }
+  ],
+  "market": [
+    {
+      "name": "美股12月9日收盘",
+      "value": "道指-0.01%，标普500+0.01%，纳指+0.16%",
+      "source": "Reuters",
+      "url": "https://www.reuters.com/business/us-stock-futures-edge-down-after-recovery-fed-focus-2026-12-09/"
+    }
+  ],
+  "schedule": [
+    {
+      "time": "2026-12-10T21:30:00+08:00",
+      "title": "美国11月CPI及实际收入",
+      "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm"
+    },
+    {
+      "time": "2026-12-15T21:30:00+08:00",
+      "title": "美国11月PPI",
+      "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm"
+    },
+    {
+      "time": "2026-12-15",
+      "title": "巴西央行会议纪要",
+      "url": "https://www.bcb.gov.br/acessoinformacao/calendariobc?tituloAgenda=%C3%8Dndice+de+Atividade+Econ%C3%B4mica+Regional+%28IBCR%29"
+    }
+  ]
+}
