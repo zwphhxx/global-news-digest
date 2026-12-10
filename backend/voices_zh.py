@@ -128,6 +128,7 @@ def chinese_translator(directory):
         text = text.replace("Frank Elderson", "弗兰克·埃尔德森").replace("Milano Finanza", "《米兰金融报》")
         text = re.sub(r"\bcpi\b", "CPI", text, flags=re.I)
         text = text.replace("资本化程度高", "资本充足")
+        text = text.replace("南部非洲国家板球队", "南非国家板球队")
         if len(LATIN.findall(text)) < len(HAN.findall(text)) * 3:
             text = text.translate(str.maketrans({":": "：", ",": "，"}))
             text = re.sub(r"(?:\s*\.)+$", "。", text)
@@ -147,6 +148,7 @@ def localize(data, previous, translate):
             references = item.get("related", [])
             is_trend = item["kind"] == "地区搜索趋势"
             if is_trend:
+                item["trendQuery"] = title
                 normalized = re.sub(r"\s+", " ", unicodedata.normalize("NFKC", title).casefold()).strip()
                 item["topicKey"] = sha256(normalized.encode()).hexdigest()
             reference_title = references[0]["title"] if references else ""
@@ -168,6 +170,13 @@ def localize(data, previous, translate):
                         summary = "延伸报道：" + supporting
             if references:
                 item["related"] = [{"url": reference["url"]} for reference in references]
+                if is_trend:
+                    for localized, reference in zip(item["related"], references):
+                        headline = reference.get("title", "")
+                        if headline:
+                            copy = translate(headline, item.get("region", ""))
+                            if copy:
+                                localized["titleZh"] = copy
             item.update(translationKey=key, titleZh=translated, summaryZh=summary if summary != translated else "")
     return data
 

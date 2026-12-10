@@ -4,6 +4,7 @@ from datetime import timedelta
 import json
 from pathlib import Path
 import re
+from urllib.parse import urlsplit
 
 if __package__:
     from .voices_topics import DISCUSSION, STATEMENT_KINDS, TREND, cluster, documents, likeness, link_key, reusable_photo, summarize, terms, utc
@@ -16,6 +17,10 @@ REPORT_SCHEMA = "GLOBAL_VOICE_REPORT_V1"
 ARCHIVE_SCHEMA = "GLOBAL_VOICE_REPORTS_V1"
 ID_FORMAT = re.compile(r"voices-\d{8}t\d{2}z")
 MAX_SECTIONS = 5
+GENERIC_SEARCHES = {
+    "bbc news", "breaking news", "cnn", "google", "latest news", "news", "sky news", "sky news uk",
+    "weather", "today news", "bbc 新闻", "天空新闻", "天空新闻uk", "突发新闻", "新闻", "天气", "今日新闻",
+}
 DESK_KEYWORDS = (
     ("economy", r"央行|通胀|通货膨胀|利率|银行业|失业率|生产总值|关税|货币政策|central bank|inflation|tariff|interest rate"),
     ("health", r"疫苗|卫生|疾病|医疗|传染|病患|公共健康|营养|vaccine|outbreak|public health|nutrition"),
@@ -34,7 +39,7 @@ def editorial_desk(group):
         desk = item.get("desk")
         if desk and desk != "world":
             return desk
-    for item in leads or discussions:
+    for item in leads or discussions or group:
         title = item.get("titleZh") or item.get("title", "")
         for desk, pattern in DESK_KEYWORDS:
             if re.search(pattern, title, re.I):
@@ -117,6 +122,58 @@ def overlaps_news(group, archive):
     titles.extend(terms(item["summaryZh"]) for item in group if item.get("summaryZh"))
     return any(urls & news_urls or any(likeness(title, news_title) for title in titles)
                for news_urls, news_title in archive)
+
+
+def trend_context(trends):
+    """Summarize the search feed's linked headlines without reading the linked articles."""
+    summaries = []
+    for item in trends:
+        for index, row in enumerate(item.get("related", [])):
+            headline = row.get("titleZh", "")
+            if not headline and index == 0:
+                old_summary = item.get("summaryZh", "")
+                if old_summary.startswith("延伸报道："):
+                    headline = old_summary.removeprefix("延伸报道：")
+            headline = headline.strip().rstrip("。！？.")
+            url = row.get("url", "")
+            parts = urlsplit(url)
+            if (12 <= len(headline) <= 112 and usable_chinese(headline) and parts.scheme == "https"
+                and parts.hostname and not parts.username and not parts.password):
+                if any(headline == known for known, _ in summaries):
+                    continue
+                summaries.append((headline, {"label": f"相关报道 · {parts.hostname.removeprefix('www.')}", "url": url}))
+            if len(summaries) == 2:
+                return summaries
+    return summaries
+
+
+def trend_section(group):
+    trends = [item for item in group if item["kind"] == TREND and item.get("region")]
+    if not trends:
+        return None
+    regions = list(dict.fromkeys(item["region"] for item in trends))
+    names = [
+        item["titleZh"] for item in trends if usable_chinese(item.get("titleZh", ""))
+        and (item.get("trendQuery") or item["titleZh"]).casefold().strip() not in GENERIC_SEARCHES
+        and item["titleZh"].casefold().strip() not in GENERIC_SEARCHES
+    ]
+    if not names:
+        return None
+    title = Counter(names).most_common(1)[0][0]
+    context = trend_context(trends)
+    detailed_query = len(title) >= 10 and len(terms(title)) >= 5
+    if len(regions) == 1 and not context and not detailed_query:
+        return None
+    paragraphs = [f"{'、'.join(regions)}的搜索热榜出现了与「{title}」有关的搜索。"]
+    if context:
+        headlines = "、".join(f"「{headline}」" for headline, _ in context)
+        paragraphs.append(f"热榜附带报道的标题涉及{headlines}。")
+    sources = [{"label": f"{item['region']}搜索热榜", "url": item["url"]} for item in trends]
+    sources.extend(reference for _, reference in context)
+    return {
+        "kind": "trend", "title": f"热搜｜{title}", "paragraphs": paragraphs,
+        "sources": evidence_sources(sources)[:8], "relatedNews": [],
+    }
 
 
 def topic_section(group, title):
@@ -205,13 +262,14 @@ def make_report(data, previous, items, editions, media=None):
     archive = list(news_topics(editions, end))
     readable = [item for item in items if usable_chinese(item.get("titleZh", ""))]
     candidates = []
+    searches = []
     excluded = 0
     for group in cluster(readable):
-        if overlaps_news(group, archive):
+        duplicate = overlaps_news(group, archive)
+        if duplicate:
             excluded += 1
-            continue
         article = summarize(group, [])
-        section = topic_section(group, article["title"])
+        section = None if duplicate else topic_section(group, article["title"])
         if section:
             photo = None
             for item in group:
@@ -222,12 +280,18 @@ def make_report(data, previous, items, editions, media=None):
             has_original = any(row["kind"] == "primary" for item in group for row in item.get("research", []))
             score = (bool(statements), has_original, len({item["source"] for item in statements}), utc(article["time"]))
             candidates.append((score, editorial_desk(group), not statements, section))
+            continue
+        section = trend_section(group)
+        if section:
+            regions = {item["region"] for item in group if item["kind"] == TREND and item.get("region")}
+            searches.append((editorial_desk(group), regions, utc(article["time"]), section))
     candidates.sort(key=lambda value: value[0], reverse=True)
 
     selected = []
     covered_titles = set()
     covered_desks = set()
     community_selected = False
+    verified_limit = MAX_SECTIONS - bool(searches)
     for _, desk, community_only, section in candidates:
         if desk in covered_desks or section["title"] in covered_titles or (community_only and community_selected):
             continue
@@ -235,8 +299,23 @@ def make_report(data, previous, items, editions, media=None):
         community_selected |= community_only
         covered_titles.add(section["title"])
         covered_desks.add(desk)
-        if len(selected) == MAX_SECTIONS:
+        if len(selected) == verified_limit:
             break
+
+    highlighted_regions = set()
+    while searches and len(selected) < MAX_SECTIONS:
+        best = max(searches, key=lambda entry: (
+            len(entry[1]) > 1, len(entry[1] - highlighted_regions), entry[0] not in covered_desks,
+            len(entry[3]["paragraphs"]), entry[2],
+        ))
+        searches.remove(best)
+        desk, regions, _, section = best
+        if section["title"] in covered_titles:
+            continue
+        selected.append(section)
+        covered_titles.add(section["title"])
+        covered_desks.add(desk)
+        highlighted_regions.update(regions)
 
     counts = Counter(item["kind"] for item in items)
     availability = Counter(source["status"] for source in data["sources"].values())
@@ -254,8 +333,8 @@ def make_report(data, previous, items, editions, media=None):
             "excludedNewsTopics": excluded,
         },
         "photo": None, "sections": [],
-        "headline": "本时段暂无可单独收录的公开发言或讨论",
-        "summary": "本时段检查了公开发言、区域热搜和社区讨论，并与《全球新闻》已刊内容比对。",
+        "headline": "本时段暂无可收录的话题",
+        "summary": "本时段检查了公开发言、地区热搜和社区讨论。",
     }
     if selected:
         headline = selected[0]["title"]
@@ -263,7 +342,7 @@ def make_report(data, previous, items, editions, media=None):
             summary = "本期还关注" + "、".join(f"「{section['title']}」" for section in selected[1:]) + "。"
         else:
             summary = selected[0]["paragraphs"][0]
-            selected[0]["title"] = "原文与细节"
+            selected[0]["title"] = "地区搜索关注" if selected[0].get("kind") == "trend" else "原文与细节"
         report.update(headline=headline, summary=summary, sections=selected)
         add_reading_aids(report, media, editions)
     return report
