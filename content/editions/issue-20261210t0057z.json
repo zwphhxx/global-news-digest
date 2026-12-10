@@ -1,0 +1,228 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261210t0057z",
+  "windowStart": "2026-12-09T23:56:07Z",
+  "windowEnd": "2026-12-10T00:57:56Z",
+  "publishedAt": "2026-12-10T00:57:56Z",
+  "label": "12月10日9时版",
+  "total": 3,
+  "counts": {
+    "S": 0,
+    "A": 1,
+    "B": 2,
+    "C": 0
+  },
+  "story_ids": [
+    "nz-high-court-emissions-plan-unlawful-20261209",
+    "nab-ddos-services-restored-20261209",
+    "chandra-compact-dual-agn-public-release-20261209"
+  ],
+  "coverage": "12频道组合及专项候选检索，地区覆盖含北美、欧洲、中国、日韩、东南亚、南亚、中东、非洲、拉美、大洋洲；未完成各频道及各地区独立连续覆盖，历史缺口尚未消除。2条跨窗口补报，1条首发时分未确认。",
+  "crossWindowCount": 2,
+  "stories": [
+    {
+      "id": "nz-high-court-emissions-plan-unlawful-20261209",
+      "level": "A",
+      "channel": "环境与气候",
+      "region": "大洋洲",
+      "title": "新西兰高等法院认定2026—2030年减排计划违法，政府须重新审视政策",
+      "summary": "法院认为现有政策不能提供足够把握以遵守法定排放预算；未撤销现行计划，后续救济安排待定。",
+      "source": "新西兰司法机构",
+      "url": "https://www.courtsofnz.govt.nz/assets/cases/2026/2026-NZHC-3838.pdf",
+      "reported": "2026-12-09",
+      "event": "2026-12-09",
+      "topic": {
+        "id": "new-zealand-climate-policy",
+        "label": "新西兰气候政策与司法审查"
+      },
+      "update": "高等法院于12月9日作出[2026] NZHC 3838号判决，跨窗口补报。",
+      "crossWindow": true,
+      "evidence": "法院判决原件（含第216—219段）及官方摘要，Reuters、The Guardian报道；判决不等于新减排政策已经生效。",
+      "sections": [
+        {
+          "title": "法定排放预算与法院审查",
+          "paragraphs": [
+            "12月9日，新西兰高等法院就气候行动律师组织及环境法律倡议组织针对气候变化部长提出的司法审查作出判决。案件于今年3月16日至18日在惠灵顿审理。争议涉及政府第二份减排计划（ERP2），对应2026至2030年的第二个法定排放预算。",
+            "《气候变化应对法》要求部长公布能够实现对应排放预算的政策和策略。法院官方摘要指出，政府须具备足够高的信心，确认净排放不会超过法定上限；仅仅存在达标的可能性并不足以履行这一义务。法官认为现行计划尚未提供这种程度的保证。"
+          ]
+        },
+        {
+          "title": "政策取舍及裁判后续",
+          "paragraphs": [
+            "政府此前调整气候政策，更强调森林吸收碳的作用。判决第214—215段指出，部长了解森林抵消替代源头减排的科学争议，也清楚预算达标及2030年生物源甲烷目标存在风险。法院并没有认为部长是由于未获得充分资料才作出相关决策，而是将其视为知情情况下的政策选择。",
+            "判决第216—219段明确，法院没有直接撤销ERP2，而是宣告其违法，邀请双方商议是否需要其他救济措施。政府仍需要一份反映现行政策组合的计划。若双方就后续步骤达成共识，应在判决发出后15个工作日内提交共同备忘录；若未能达成一致，申请人先提交意见，部长可在其后五个工作日内回应。"
+          ]
+        }
+      ],
+      "why": "判决把减排政策的合法性与实现法定预算的可信程度直接联系起来。",
+      "impact": "政府重新制定政策时可能需要补充能够降低达标风险的措施；具体对林业、农业和能源行业的影响仍取决于修订文本。",
+      "watch": "双方提交备忘录及新西兰政府重新发布的减排计划。",
+      "sources": [
+        {
+          "name": "法院官方判决摘要",
+          "url": "https://www.courtsofnz.govt.nz/judgments/high-court"
+        },
+        {
+          "name": "Reuters",
+          "url": "https://www.reuters.com/sustainability/cop/new-zealand-court-rules-government-carbon-target-plan-unlawful-2026-12-09/"
+        },
+        {
+          "name": "The Guardian",
+          "url": "https://www.theguardian.com/world/2026/dec/09/new-zealand-net-zero-emissions-plan-unlawful-high-court-rules-climate-action-nz"
+        }
+      ],
+      "glossary": [
+        {
+          "term": "碳预算",
+          "definition": "指一定时期内可以排放的有限累计碳排放量；全球碳预算也可按不同方法划分为国家预算。",
+          "url": "https://en.wikipedia.org/wiki/Carbon_budget"
+        }
+      ],
+      "photo": {
+        "kind": "reference-photo",
+        "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/d/db/Wellington_High_Court_2015.JPG",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Wellington_High_Court_2015.JPG",
+        "credit": "Pear285",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "label": "2015年1月10日，新西兰惠灵顿高等法院大楼资料照片",
+        "alt": "惠灵顿高等法院大楼",
+        "url": "/media/272013412cc661c1ab511cee057114ff7ef9735cd6a7ed6ab612182eaa21a7e4.webp",
+        "width": 960,
+        "height": 559
+      },
+      "category": "环境与气候",
+      "details": [
+        "12月9日，新西兰高等法院就气候行动律师组织及环境法律倡议组织针对气候变化部长提出的司法审查作出判决。案件于今年3月16日至18日在惠灵顿审理。争议涉及政府第二份减排计划（ERP2），对应2026至2030年的第二个法定排放预算。",
+        "《气候变化应对法》要求部长公布能够实现对应排放预算的政策和策略。法院官方摘要指出，政府须具备足够高的信心，确认净排放不会超过法定上限；仅仅存在达标的可能性并不足以履行这一义务。法官认为现行计划尚未提供这种程度的保证。",
+        "政府此前调整气候政策，更强调森林吸收碳的作用。判决第214—215段指出，部长了解森林抵消替代源头减排的科学争议，也清楚预算达标及2030年生物源甲烷目标存在风险。法院并没有认为部长是由于未获得充分资料才作出相关决策，而是将其视为知情情况下的政策选择。",
+        "判决第216—219段明确，法院没有直接撤销ERP2，而是宣告其违法，邀请双方商议是否需要其他救济措施。政府仍需要一份反映现行政策组合的计划。若双方就后续步骤达成共识，应在判决发出后15个工作日内提交共同备忘录；若未能达成一致，申请人先提交意见，部长可在其后五个工作日内回应。"
+      ]
+    },
+    {
+      "id": "nab-ddos-services-restored-20261209",
+      "level": "B",
+      "channel": "全球资本市场",
+      "region": "大洋洲",
+      "title": "澳大利亚国民银行遭拒绝服务攻击，网上银行逐步恢复",
+      "summary": "NAB称网站与手机银行服务遭遇DDoS攻击，已恢复登录，未发现账户或数据被盗证据。",
+      "source": "SBS News / AAP",
+      "url": "https://www.sbs.com.au/news/article/nab-customers-experiencing-outage/35hhtyot2",
+      "reported": "2026-12-09",
+      "event": "2026-12-09",
+      "eventAt": "2026-12-09T16:45:00+11:00",
+      "topic": {
+        "id": "australia-banking-cybersecurity",
+        "label": "澳大利亚银行网络安全"
+      },
+      "update": "银行说明攻击性质及服务恢复状态；跨窗口补报。",
+      "crossWindow": true,
+      "evidence": "SBS/AAP及Reuters分别引述银行声明；未取得银行当日声明的独立永久原文。",
+      "details": [
+        "澳大利亚国民银行称，12月9日当地时间约16时45分，客户开始遭遇网上银行及手机银行服务异常。银行表示，原因是分布式拒绝服务攻击，晚间已恢复登录和主要银行业务，但部分手机端余额显示仍可能受影响。",
+        "目前银行没有发现客户账户或数据因本事件而被盗的证据。该行服务覆盖澳大利亚及海外逾850万客户，但这一数字并非实际受影响人数。此次中断与此前零售企业数据库泄露的性质不同，尚无证据证明事件由同一团伙实施。"
+      ],
+      "why": "数字银行的可用性风险与数据泄露风险需要分别评估。",
+      "impact": "短期服务中断可能影响客户支付与账户查询；尚无已确认的资金损失规模。",
+      "watch": "银行后续服务状态、监管披露及对12月10日股东大会的影响。",
+      "sources": [
+        {
+          "name": "Reuters",
+          "url": "https://www.reuters.com/world/asia-pacific/australian-online-banking-services-disrupted-westpac-nz-fixes-payments-issue-2026-12-09/"
+        },
+        {
+          "name": "Forbes Australia",
+          "url": "https://www.forbes.com.au/news/innovation/nab-outages-no-data-breach-ddos-attack/"
+        }
+      ],
+      "photo": {
+        "kind": "reference-photo",
+        "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/c/cf/NAB_building_in_Melbourne.jpg",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:NAB_building_in_Melbourne.jpg",
+        "credit": "Aaroncrick",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "label": "2009年7月，澳大利亚国民银行墨尔本Docklands办公楼资料照片",
+        "alt": "墨尔本NAB办公楼",
+        "url": "/media/016c269d6aa7c071bb3758a12dfc41553f73f68d77ece775b7b307fc70d0857b.webp",
+        "width": 960,
+        "height": 581
+      },
+      "category": "全球资本市场",
+      "glossary": []
+    },
+    {
+      "id": "chandra-compact-dual-agn-public-release-20261209",
+      "level": "B",
+      "channel": "科学与前沿技术",
+      "region": "全球",
+      "title": "NASA公布早期宇宙双超大质量黑洞研究，两者投影间距约570光年",
+      "summary": "钱德拉X射线与MUSE光谱资料证实两个活动星系核；研究论文此前已公开并获期刊接收，本次为官方成果发布。",
+      "source": "NASA",
+      "url": "https://science.nasa.gov/missions/chandra/nasas-chandra-confirms-record-breaking-black-hole-pair/",
+      "reported": "2026-12-09",
+      "event": "2026-12-09",
+      "topic": {
+        "id": "black-hole-galaxy-evolution",
+        "label": "超大质量黑洞与星系演化"
+      },
+      "update": "12月9日NASA正式发布成果及观测图像，论文初稿早于本次窗口；首发时分未确认。",
+      "crossWindow": null,
+      "evidence": "NASA及钱德拉中心官方资料、两篇已获期刊接收的论文公开版本；不将9月初稿视为本日新发现。",
+      "details": [
+        "研究对象MG B2016+112的红移为3.273，对应宇宙年龄约20亿年。天文学家利用前景天体产生的引力透镜放大效应，结合钱德拉X射线光谱和甚大望远镜MUSE观测，证实两个活动星系核的投影间距约175秒差距，即570光年。",
+        "X射线研究排除了此前单一活动星系核喷流的替代解释。两篇论文最早于9月公开，并分别在10月和11月获期刊接收。NASA此次发布观测结果及图像；目前两黑洞尚未构成相互引力束缚的双黑洞，未来是否继续靠近仍有不确定性。"
+      ],
+      "why": "有助于研究早期星系合并中黑洞增长及相互靠近的机制。",
+      "impact": "为未来搜寻高红移紧密双活动星系核及引力波前身系统提供观测案例。",
+      "watch": "后续空间分辨近红外光谱与更多同类系统的发现。",
+      "sources": [
+        {
+          "name": "Chandra X-ray Center",
+          "url": "https://www.chandra.harvard.edu/photo/2026/doubleagn/"
+        },
+        {
+          "name": "X射线论文（获接收版本）",
+          "url": "https://arxiv.org/abs/2609.38590"
+        },
+        {
+          "name": "MUSE论文（获接收版本）",
+          "url": "https://arxiv.org/abs/2609.31826"
+        }
+      ],
+      "photo": {
+        "kind": "event-photo",
+        "sourceUrl": "https://www.chandra.harvard.edu/photo/2026/doubleagn/doubleagn_xray.jpg",
+        "creditUrl": "https://www.chandra.harvard.edu/photo/2026/doubleagn/",
+        "credit": "NASA/CXC/SAO/D. Schwartz et al.; NASA/CXC/SAO/N. Wolk",
+        "license": "Chandra Public Permissions / NASA usage guidelines",
+        "licenseUrl": "https://www.chandra.harvard.edu/photo/image_use.html",
+        "label": "MG B2016+112钱德拉X射线观测着色图；引力透镜使两个黑洞呈现三个光源",
+        "alt": "钱德拉X射线观测中的三个着色光源",
+        "url": "/media/60da2efc34baaf18a60edae92fdb6e95dda9ada52d4e7bd092044eb17fbb10f8.webp",
+        "width": 864,
+        "height": 750
+      },
+      "category": "科学与前沿技术",
+      "glossary": []
+    }
+  ],
+  "market": [],
+  "schedule": [
+    {
+      "time": "2026-12-10T21:30:00+08:00",
+      "title": "美国11月CPI及实际收入",
+      "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm"
+    },
+    {
+      "time": "2026-12-15T21:30:00+08:00",
+      "title": "美国11月PPI",
+      "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm"
+    },
+    {
+      "time": "2026-12-16T23:00:00+08:00",
+      "title": "美国9月雇员薪酬成本",
+      "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm"
+    }
+  ]
+}
