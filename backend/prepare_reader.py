@@ -6,6 +6,7 @@ from shutil import copytree
 
 from build import ROOT, timestamp, validate
 from check_release import verify_media
+from voices_topics import prepare_voices
 
 
 def validate_feature_articles(edition):
@@ -83,6 +84,9 @@ def prepare(content, output):
             raise ValueError(f"Duplicate or misnamed edition: {path.name}")
         issues[path.stem] = edition
     archive["editions"] = sorted(issues.values(), key=lambda e: timestamp(e["windowEnd"]), reverse=True)
+    voices = output / "voices-data.json"
+    if voices.is_file():
+        prepare_voices(voices, output / "voices-topics.json", archive["editions"])
     rows = [s for edition in issues.values() for s in edition["stories"]]
     overlays = {}
     for name, field in (("photo", "photos"), ("editorial", "stories")):

@@ -10,6 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       archive_sha: ${{ steps.digest.outputs.sha }}
+      voices_sha: ${{ steps.digest.outputs.voices_sha }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -26,7 +27,9 @@ jobs:
       - run: node tests/reader.cjs
       - run: python3 backend/prepare_reader.py
       - id: digest
-        run: echo "sha=$(sha256sum reader-dist/news-data.json | cut -d ' ' -f1)" >> "$GITHUB_OUTPUT"
+        run: |
+          echo "sha=$(sha256sum reader-dist/news-data.json | cut -d ' ' -f1)" >> "$GITHUB_OUTPUT"
+          echo "voices_sha=$(sha256sum reader-dist/voices-topics.json | cut -d ' ' -f1)" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-pages-artifact@v3
         if: github.ref == 'refs/heads/main'
         with:
@@ -52,10 +55,13 @@ jobs:
         env:
           PAGES_URL: ${{ steps.publish.outputs.page_url }}
           EXPECTED_SHA: ${{ needs.verify.outputs.archive_sha }}
+          VOICES_SHA: ${{ needs.verify.outputs.voices_sha }}
         run: |
           for attempt in {1..12}; do
             if curl -fsSL --max-time 15 "${PAGES_URL%/}/news-data.json?revision=${GITHUB_SHA}&check=${attempt}" -o /tmp/news-data.json &&
-               echo "$EXPECTED_SHA  /tmp/news-data.json" | sha256sum -c -; then
+               echo "$EXPECTED_SHA  /tmp/news-data.json" | sha256sum -c - &&
+               curl -fsSL --max-time 15 "${PAGES_URL%/}/voices-topics.json?revision=${GITHUB_SHA}&check=${attempt}" -o /tmp/voices-topics.json &&
+               echo "$VOICES_SHA  /tmp/voices-topics.json" | sha256sum -c -; then
               exit 0
             fi
             sleep 5

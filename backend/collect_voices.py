@@ -168,10 +168,13 @@ def bluesky(handle, name):
         if len(body) < 100 and body.endswith(("?", "？")):
             continue
         if body and within_window(published):
+            embed = post.get("embed", {}).get("external", {})
+            external = safe_url(embed.get("uri"))
             rows.append({
                 "id": post["uri"], "title": name, "url": f"https://bsky.app/profile/{handle}/post/{rid}",
                 "source": "Bluesky", "time": published, "kind": "本人公开帖",
                 "excerpt": excerpt(body),
+                "related": [{"title": "", "url": external}] if external else [],
             })
     return rows
 
@@ -217,10 +220,12 @@ def hacker_news():
             when = date(post["time"], epoch=True)
             if within_window(when):
                 link = f"https://news.ycombinator.com/item?id={post['id']}"
+                external = safe_url(post.get("url"))
                 rows.append({
                     "id": link, "title": clean(post["title"]), "url": link,
                     "source": "Hacker News", "time": when, "kind": "社区讨论",
                     "comments": post.get("descendants", 0), "score": post.get("score", 0),
+                    "related": [{"title": "", "url": external}] if external else [],
                 })
     return rows
 

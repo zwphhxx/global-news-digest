@@ -89,6 +89,11 @@ def complete_excerpt(text):
     return text[:stop[-1].end()] if stop else ""
 
 
+def usable_chinese(text):
+    return bool(len(HAN.findall(text)) >= 2 and not re.search(r"[⁇�♪]|\{\s*\\", text)
+                and not JAPANESE.search(text) and not BENGALI.search(text))
+
+
 def chinese_translator(directory):
     import ctranslate2
     import sentencepiece
@@ -126,7 +131,7 @@ def chinese_translator(directory):
         if len(LATIN.findall(text)) < len(HAN.findall(text)) * 3:
             text = text.translate(str.maketrans({":": "：", ",": "，"}))
             text = re.sub(r"(?:\s*\.)+$", "。", text)
-        return text if HAN.search(text) and not re.search(r"[⁇�]", text) and not JAPANESE.search(text) and not BENGALI.search(text) else ""
+        return text if usable_chinese(text) else ""
 
     return translate
 
@@ -147,7 +152,7 @@ def localize(data, previous, translate):
             reference_title = references[0]["title"] if references else ""
             key = sha256("\n".join(("zh-v4", title, excerpt, reference_title, item.get("region", ""))).encode()).hexdigest()
             cached = cache.get(key, {})
-            if cached.get("titleZh"):
+            if usable_chinese(cached.get("titleZh", "")):
                 translated, summary = cached["titleZh"], cached.get("summaryZh", "")
             else:
                 if is_trend and re.fullmatch(r"\d{3,}[A-Za-z]{0,2}", title):

@@ -6,8 +6,8 @@
   <meta name="description" content="按小时整理公开讲话、人物发言和各地讨论线索。">
   <title>全球声音 · 全球新闻动态</title>
   <link rel="icon" href="./favicon.ico">
-  <link rel="stylesheet" href="./voices.css?v=zh">
-  <script defer src="./voices.js?v=zh"></script>
+  <link rel="stylesheet" href="./voices.css?v=topics">
+  <script defer src="./voices.js?v=topics"></script>
 </head>
 <body>
 <a class="skip" href="#voices">跳到内容</a>
@@ -18,6 +18,7 @@
   </nav>
 </header>
 <main class="layout" id="voices">
+  <div id="voices-feed">
   <header class="title-block">
     <h1>全球声音</h1>
     <p id="refreshed" role="status">正在读取公开来源…</p>
@@ -54,6 +55,8 @@
     <summary>查看来源与更新时间</summary>
     <ul id="source-list"></ul>
   </details>
+  </div>
+  <article id="topic-article" class="topic-article" hidden></article>
 </main>
 </body>
 </html>

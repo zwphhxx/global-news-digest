@@ -1,12 +1,12 @@
 "use strict";
 
 const byId = id => document.getElementById(id);
+const params = new URLSearchParams(location.search);
 const shortDate = new Intl.DateTimeFormat("zh-CN", {
   timeZone: "Asia/Shanghai", month: "2-digit", day: "2-digit",
   hour: "2-digit", minute: "2-digit", hourCycle: "h23",
 });
 const formatTime = value => shortDate.format(new Date(value));
-const newest = (a, b) => Date.parse(b.time) - Date.parse(a.time);
 
 function node(tag, value, className) {
   const element = document.createElement(tag);
@@ -15,153 +15,139 @@ function node(tag, value, className) {
   return element;
 }
 
+function link(label, url) {
+  const anchor = node("a", label);
+  anchor.href = url;
+  return anchor;
+}
+
 function sourceLink(label, url) {
   try {
     const destination = new URL(url);
     if (destination.protocol !== "https:" || destination.username || destination.password) return node("span", label);
-    const link = node("a", label);
-    link.href = destination.href;
-    link.rel = "noopener noreferrer";
-    link.target = "_blank";
-    return link;
+    const anchor = link(label, destination.href);
+    anchor.rel = "noopener noreferrer";
+    anchor.target = "_blank";
+    return anchor;
   } catch {
     return node("span", label);
   }
 }
 
-function rangeItems(sources, section, hours) {
-  const cutoff = Date.now() - hours * 3600_000;
-  const unique = new Map();
-  for (const source of sources.filter(row => row.section === section)) {
-    for (const item of source.items) {
-      if (item.titleZh && Date.parse(item.time) >= cutoff) unique.set(item.id, item);
-    }
-  }
-  return [...unique.values()].sort(newest);
+function range() {
+  return document.querySelector("input[name='range']:checked").value;
 }
 
-function combineTrends(rows) {
-  const groups = new Map();
-  for (const row of rows) {
-    const key = row.topicKey || row.titleZh;
-    if (!groups.has(key)) groups.set(key, {...row, regions: [], references: []});
-    const topic = groups.get(key);
-    topic.regions.push({name: row.region, traffic: row.traffic, url: row.url});
-    for (const reference of row.related) {
-      if (!topic.references.some(value => value.url === reference.url)) topic.references.push(reference);
-    }
-  }
-  const sorted = [...groups.values()].sort((a, b) => b.regions.length - a.regions.length || newest(a, b));
-  const represented = new Set();
-  const first = [];
-  const remaining = [];
-  for (const topic of sorted) {
-    if (topic.regions.every(region => represented.has(region.name))) {
-      remaining.push(topic);
-    } else {
-      first.push(topic);
-      for (const region of topic.regions) represented.add(region.name);
-    }
-  }
-  return [...first, ...remaining];
+function topicUrl(id, hours) {
+  const query = new URLSearchParams({topic: id, hours});
+  return `./voices.html?${query}`;
 }
 
-function notes(item) {
-  if (item.kind === "地区搜索趋势") {
-    return item.regions.map(region => region.traffic ? `${region.name}约 ${region.traffic} 次搜索` : region.name).join("、");
-  }
-  if (item.kind === "社区讨论") return `社区热度 · ${item.comments} 条评论，${item.score} 分`;
-  return "";
+function newsUrl(item) {
+  const query = new URLSearchParams({r: "24h", issue: item.edition, story: item.story});
+  return `./?${query}`;
 }
 
-function linksFor(item) {
-  const links = [{title: item.kind === "社区讨论" ? "查看原讨论" : "查看原文", url: item.url}];
-  if (item.regions) {
-    links[0].title = `查看${item.regions[0].name}热榜`;
-    links.push(...item.regions.slice(1).map(region => ({title: `查看${region.name}热榜`, url: region.url})));
-    links.push(...item.references.slice(0, 3).map((reference, i) => ({title: `相关报道 ${i + 1}`, url: reference.url})));
-  }
-  const list = node("ul");
-  for (const link of links) {
-    const row = node("li");
-    row.append(sourceLink(link.title, link.url));
-    list.append(row);
-  }
-  return list;
-}
-
-function entry(item) {
-  const article = node("article", "", "entry");
+function dateMeta(item) {
   const meta = node("div", "", "meta");
-  const timestamp = node("time", item.day ? item.day : formatTime(item.time));
+  const timestamp = node("time", item.day || formatTime(item.time));
   timestamp.dateTime = item.day || item.time;
-  meta.append(node("span", item.kind === "官方原文" ? "官方表态" : item.kind, "kind"), timestamp);
-  const heading = node("h3", item.titleZh);
-  article.append(meta, heading);
-  if (item.summaryZh) article.append(node("p", item.summaryZh, "chinese-summary"));
-  const annotation = notes(item);
-  if (annotation) article.append(node("p", annotation, "metrics"));
-  if (item.regions) {
-    const details = node("details", "", "entry-sources");
-    details.append(node("summary", "来源 · Google Trends 与相关报道"), linksFor(item));
-    article.append(details);
-  } else {
-    const source = node("p", "", "entry-sources");
-    source.append(sourceLink(`来源 · ${item.source} · ${item.kind === "社区讨论" ? "原讨论" : "原文"}`, item.url));
-    article.append(source);
+  meta.append(node("span", item.kind, "kind"), timestamp);
+  if (item.signals > 1) meta.append(node("span", `汇总 ${item.signals} 条线索`));
+  return meta;
+}
+
+function card(item) {
+  const article = node("article", "", "entry");
+  const heading = node("h3");
+  heading.append(link(item.title, topicUrl(item.id, range())));
+  article.append(dateMeta(item), heading, node("p", item.summary, "chinese-summary"));
+  if (item.relatedNews.length) {
+    const related = node("p", "", "entry-sources");
+    related.append(link("查看相关新闻", newsUrl(item.relatedNews[0])));
+    article.append(related);
   }
   return article;
 }
 
 function fill(id, values) {
-  const visible = values.slice(0, 5).map(entry);
+  const visible = values.slice(0, 5).map(card);
   if (values.length > visible.length) {
     const more = node("details", "", "more");
-    more.append(node("summary", `展开其余 ${values.length - visible.length} 条`), ...values.slice(5).map(entry));
+    more.append(node("summary", `展开其余 ${values.length - visible.length} 篇`), ...values.slice(5).map(card));
     visible.push(more);
   }
-  byId(id).replaceChildren(...(visible.length ? visible : [node("p", "这个时间范围内暂无可显示的条目。", "empty")]));
+  byId(id).replaceChildren(...(visible.length ? visible : [node("p", "这个时间范围内暂无主题文章。", "empty")]));
 }
 
 function render(data) {
-  const sources = Object.values(data.sources);
-  const hours = Number(document.querySelector("input[name='range']:checked").value);
-  const statements = rangeItems(sources, "voices", hours);
-  const topics = rangeItems(sources, "topics", hours);
-  const discussions = topics.filter(row => row.kind === "社区讨论").sort((a, b) => b.comments - a.comments || newest(a, b));
-  const trends = combineTrends(topics.filter(row => row.kind === "地区搜索趋势"));
-  const regions = new Set(trends.flatMap(row => row.regions.map(region => region.name)));
-  const community = statements.filter(row => row.kind === "本人公开帖").length;
-  const institutions = [...new Set(statements.filter(row => row.kind === "官方原文").map(row => row.source))];
-  const leading = trends.slice(0, 2).map(item => `${item.titleZh}（${item.regions.map(region => region.name).join("、")}）`);
-  const newestSources = institutions.length ? `最近的官方原文来自${institutions.join("、")}。` : "";
-  const leadingText = leading.length ? `受关注的议题包括${leading.join("、")}。` : "";
-  byId("statements-brief").textContent = `近 ${hours} 小时收录 ${statements.length - community} 条官方原文、${community} 条本人公开帖。${newestSources}`;
-  byId("topics-brief").textContent = `${regions.size} 个地区有 ${trends.length} 个搜索议题，收录 ${discussions.length} 个社区讨论串。${leadingText}`;
-  const list = [];
-  for (let i = 0; i < Math.max(Math.min(trends.length, 8), Math.min(discussions.length, 8)); i++) {
-    if (trends[i]) list.push(trends[i]);
-    if (discussions[i]) list.push(discussions[i]);
+  const hours = Number(range());
+  const cutoff = Date.now() - hours * 3600_000;
+  const recent = data.articles.filter(item => Date.parse(item.time) >= cutoff);
+  const statements = recent.filter(item => item.section === "voices");
+  const topics = recent.filter(item => item.section === "topics");
+  byId("statements-brief").textContent = `过去 ${hours} 小时整理了 ${statements.length} 篇表态主题文章。`;
+  byId("topics-brief").textContent = `过去 ${hours} 小时整理了 ${topics.length} 篇热点主题文章。`;
+  fill("statements-feed", statements);
+  fill("topics-feed", topics);
+}
+
+function referenceList(name, values, renderLink) {
+  const section = node("section", "", "article-block");
+  section.append(node("h2", name));
+  const list = node("ul");
+  for (const value of values) {
+    const row = node("li");
+    row.append(renderLink(value));
+    list.append(row);
   }
-  fill("statements-feed", statements.slice(0, 16));
-  fill("topics-feed", list);
+  section.append(list);
+  return section;
+}
+
+function renderTopic(data, id) {
+  const article = byId("topic-article");
+  const item = data.articles.find(row => row.id === id || row.aliases.includes(id));
+  byId("voices-feed").hidden = true;
+  article.hidden = false;
+  article.append(link("返回全球声音", `./voices.html?hours=${range()}`));
+  if (!item) {
+    article.append(node("p", "该主题已超出当前汇总范围。", "empty"));
+    return;
+  }
+  document.title = `${item.title} · 全球声音`;
+  article.append(node("h1", item.title), dateMeta(item));
+  if (!item.paragraphs.length) article.append(node("p", item.summary, "article-lead"));
+  for (const paragraph of item.paragraphs) {
+    const section = node("section", "", "article-block");
+    section.append(node("h2", paragraph.label), node("p", paragraph.text));
+    article.append(section);
+  }
+  if (item.relatedNews.length) {
+    article.append(referenceList("相关新闻", item.relatedNews, value => link(value.title, newsUrl(value))));
+  }
+  article.append(referenceList("来源", item.sources, value => sourceLink(value.label, value.url)));
 }
 
 async function start() {
   try {
-    const response = await fetch("./voices-data.json", {cache: "no-cache"});
+    const response = await fetch("./voices-topics.json", {cache: "no-cache"});
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const data = await response.json();
-    if (data.schema !== "GLOBAL_VOICES_V1") throw new Error("Unexpected data");
-    const sources = Object.values(data.sources);
-    const errors = sources.filter(row => row.status === "unavailable").length;
-    const updated = `最近核对 ${formatTime(data.checkedAt)}（北京时间）`;
-    const pending = sources.flatMap(row => row.items).filter(item => !item.titleZh).length;
+    if (data.schema !== "GLOBAL_VOICE_ARTICLES_V1") throw new Error("Unexpected data");
+    if (params.get("hours") === "48") document.querySelector("input[value='48']").checked = true;
+    if (params.has("topic")) {
+      renderTopic(data, params.get("topic"));
+      return;
+    }
+    const errors = data.sources.filter(row => row.status === "unavailable").length;
     byId("refreshed").textContent = [
-      updated, errors ? `${errors} 个来源暂未更新` : "", pending ? `${pending} 条待中文整理` : "",
+      `最近核对 ${formatTime(data.checkedAt)}（北京时间）`,
+      errors ? `${errors} 个来源暂未更新` : "",
+      data.pending ? `${data.pending} 条待中文整理` : "",
     ].filter(Boolean).join(" · ");
-    byId("source-list").replaceChildren(...sources.map(source => node("li",
-      `${source.name} · ${source.status === "ok" ? "最近拉取" : "暂未更新，最后可用记录"} ${source.updatedAt ? formatTime(source.updatedAt) : "暂无"}`
+    byId("source-list").replaceChildren(...data.sources.map(source => node("li",
+      `${source.name} · ${source.status === "ok" ? "最近拉取" : "最后成功拉取"} ${source.updatedAt ? formatTime(source.updatedAt) : "暂无"}`
     )));
     document.querySelector("fieldset").addEventListener("change", () => render(data));
     render(data);
