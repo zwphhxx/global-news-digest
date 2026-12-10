@@ -135,15 +135,15 @@ assert.match(app.innerHTML, /<h1[^>]*>S\.5848 的表决<\/h1>/);
 assert.match(app.innerHTML, /<h2>FERC 与 S\.5848<\/h2>/);
 assert.match(app.innerHTML, /<h2>FERC 预算对照<\/h2>/);
 assert.match(app.innerHTML, /<th scope="col">S\.5848<\/th>/);
-assert.match(app.innerHTML, /与 <span class="article-term-wrap" data-extra-term><span class="term-plain">S\.5848<\/span><button[^>]+hidden>S\.5848<\/button>/);
-assert.match(app.innerHTML, /<button class="glossary-toggle" type="button" aria-pressed="false">显示全部术语<\/button>/);
+assert.match(app.innerHTML, /与 <span class="article-term-wrap"><button[^>]+aria-controls="term-bubble-0" aria-describedby="term-bubble-0">S\.5848<\/button>/);
+assert.doesNotMatch(app.innerHTML, /显示全部术语|<button[^>]+class="article-term"[^>]+hidden/);
 assert.match(app.innerHTML, /<button[^>]+aria-controls="term-bubble-1" aria-describedby="term-bubble-1">FERC<\/button>/);
 assert.match(app.innerHTML, /<dt>S\.5848<\/dt><dd>法案编号<\/dd>/);
 assert.match(app.innerHTML, /<th scope="row">FERC<\/th><td>100<\/td>/);
 assert.equal([...app.innerHTML.matchAll(/aria-controls="term-bubble-0"/g)].length, 1);
 primary.title = titleBeforeTerms;
 primary.sections[0].title = sectionTitleBeforeTerms;
-console.log('Headings stay plain, editorial priority controls body markers and the full glossary remains available.');
+console.log('Headings stay plain and all body markers are visible alongside the full glossary.');
 
 location.search='?r=24h&view=all&channel=时事&region=北美&level=S';
 vm.runInContext('startNews(topicArchive)', script);
