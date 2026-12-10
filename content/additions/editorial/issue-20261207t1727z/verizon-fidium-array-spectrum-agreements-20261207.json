@@ -1,0 +1,80 @@
+{
+  "editionId": "issue-20261207t1727z",
+  "storyId": "verizon-fidium-array-spectrum-agreements-20261207",
+  "background": "Verizon 与两家交易对手分别签署协议。Fidium 提供固定通信网络及企业客户业务，Array 交易对应的是中频无线频谱许可，两项资产分别增加固定覆盖和无线容量。",
+  "details": [
+    "Fidium 拟增加约250万个可覆盖地址，其中约200万个是光纤可覆盖地址，涉及13州。Verizon 公告列举了缅因、新罕布什尔、佛蒙特、得克萨斯和加利福尼亚等州。可覆盖地址是网络能够到达的地点，订阅用户数量另计。",
+    "Array 交易包括255张低段 C 波段频谱许可证，覆盖近3200万人和98个市场，其中包括密尔沃基、俄克拉荷马城和奥马哈。公告给出的约305 MHz是交易后全国平均低频与中频持有量。",
+    "65亿美元对应 Fidium，15亿美元对应 Array 频谱交易。约9.5倍是 Fidium 按预计2027年 EBITDA 计算并考虑协同和税务调整后的倍数，不能用同一倍数描述频谱交易。"
+  ],
+  "watch": [
+    "后续分别跟踪交易审批与交割。光纤端要看覆盖地址转化成付费用户的速度，无线端要看频谱何时能够投入使用。"
+  ],
+  "sources": [
+    {
+      "name": "Verizon 交易公告",
+      "url": "https://www.verizon.com/about/news/verizon-acquires-fidium-array-digital-infrastructure-spectrum"
+    }
+  ],
+  "exhibits": [
+    {
+      "title": "两份协议比较",
+      "unit": "对价与标的",
+      "items": [
+        {
+          "label": "Fidium",
+          "value": "约 65 亿美元 · 固定宽带运营商"
+        },
+        {
+          "label": "Array Digital Infrastructure",
+          "value": "约 15 亿美元 · 255 张中频频谱许可证"
+        }
+      ],
+      "source": {
+        "name": "Verizon 交易公告",
+        "url": "https://www.verizon.com/about/news/verizon-acquires-fidium-array-digital-infrastructure-spectrum"
+      },
+      "note": "根据 Verizon 公告，两项为分别签署的协议。"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "C 波段",
+      "definition": "无线电频谱中的一段频率，曾广泛用于卫星通信。具体使用的频段范围取决于所采用的标准和通信场景。",
+      "url": "https://zh.wikipedia.org/wiki/C%E6%B3%A2%E6%AE%B5"
+    },
+    {
+      "term": "EBITDA",
+      "definition": "未扣除利息、所得税、折旧及摊销的盈利指标，常用于比较企业经营表现，也可用于计算估值倍数。",
+      "url": "https://zh.wikipedia.org/wiki/EBITDA"
+    },
+    {
+      "term": "EV/EBITDA",
+      "definition": "企业价值除以息税折旧摊销前利润，是用于比较企业整体估值与经营盈利能力的倍数。",
+      "url": "https://en.wikipedia.org/wiki/EV/EBITDA"
+    },
+    {
+      "term": "资本开支",
+      "definition": "用于购买、建设或改善长期资产的支出，例如厂房、设备和基础设施建设费用。",
+      "url": "https://en.wikipedia.org/wiki/Capital_expenditure"
+    },
+    {
+      "term": "反垄断",
+      "definition": "通过法律限制妨碍竞争的行为，可涵盖卡特尔、滥用市场力量和可能减少竞争的并购。",
+      "url": "https://en.wikipedia.org/wiki/Competition_law"
+    },
+    {
+      "term": "频谱",
+      "definition": "电磁频谱中用来无线通信的射频范围。监管机构可许可不同频段供移动通信、广播等用途使用。",
+      "url": "https://en.wikipedia.org/wiki/Radio_spectrum",
+      "aliases": [
+        "无线频谱"
+      ]
+    },
+    {
+      "term": "光纤",
+      "definition": "利用玻璃或塑料细纤维传输光信号的介质，常用于高速通信网络。",
+      "url": "https://en.wikipedia.org/wiki/Optical_fiber"
+    }
+  ]
+}

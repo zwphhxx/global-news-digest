@@ -1,0 +1,41 @@
+{
+  "editionId": "issue-20261205t1724z",
+  "storyId": "chrome-p256-ca-transition-20261203",
+  "glossary": [
+    {
+      "term": "后量子密码",
+      "definition": "旨在抵抗量子计算机攻击的一类密码学算法，可在传统计算机上实现。",
+      "url": "https://en.wikipedia.org/wiki/Post-quantum_cryptography",
+      "aliases": [
+        "后量子迁移"
+      ]
+    },
+    {
+      "term": "密码分析",
+      "definition": "分析密码系统及其安全性的学科，目的是理解其保护强度和可能存在的弱点。",
+      "url": "https://en.wikipedia.org/wiki/Cryptanalysis"
+    },
+    {
+      "term": "公钥证书",
+      "definition": "由受信任的机构签发的电子凭证，用来把公钥与网站或组织等身份关联起来。浏览器可沿签发链核验信任关系。",
+      "url": "https://en.wikipedia.org/wiki/Public_key_certificate",
+      "aliases": [
+        "证书链"
+      ]
+    },
+    {
+      "term": "椭圆曲线密码学",
+      "definition": "利用椭圆曲线的数学性质实现公钥密码的技术。P-256是用于此类密码系统的一种标准曲线。",
+      "url": "https://en.wikipedia.org/wiki/Elliptic-curve_cryptography",
+      "aliases": [
+        "P-256",
+        "椭圆曲线"
+      ]
+    },
+    {
+      "term": "加密货币",
+      "definition": "用密码技术保护交易记录的数字资产，通常依托分布式账本运行。不同类型的资产具有不同用途。",
+      "url": "https://en.wikipedia.org/wiki/Cryptocurrency"
+    }
+  ]
+}

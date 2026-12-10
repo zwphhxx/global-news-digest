@@ -9,15 +9,64 @@
     },
     {
       "term": "个人消费支出价格指数",
-      "aliases": ["PCE"],
+      "aliases": [
+        "PCE"
+      ],
       "definition": "美国经济分析局编制的价格指数，衡量美国居民购买或由他人代为购买的商品和服务的价格变化，并反映消费行为的变化。",
       "url": "https://en.wikipedia.org/wiki/Personal_consumption_expenditures_price_index"
     },
     {
       "term": "消费者价格指数",
-      "aliases": ["CPI"],
+      "aliases": [
+        "CPI"
+      ],
       "definition": "衡量消费者购买的一篮子商品和服务价格随时间的平均变化。美国的消费者价格指数由劳工统计局编制。",
       "url": "https://en.wikipedia.org/wiki/United_States_Consumer_Price_Index"
+    },
+    {
+      "term": "国内生产总值",
+      "definition": "衡量一国或地区一定时期内生产的最终商品和服务的市场价值；实际GDP剔除价格变化影响。",
+      "url": "https://en.wikipedia.org/wiki/Gross_domestic_product",
+      "aliases": [
+        "GDP"
+      ]
+    },
+    {
+      "term": "失业率",
+      "definition": "失业者占劳动力人口的比例。劳动力包括就业者以及正在找工作、符合统计条件的失业者。",
+      "url": "https://en.wikipedia.org/wiki/Unemployment"
+    },
+    {
+      "term": "核心通胀",
+      "definition": "为了观察物价的持续趋势，常剔除食品和能源等价格波动较大的项目。各统计指标采用的口径可能不同。",
+      "url": "https://en.wikipedia.org/wiki/Core_inflation",
+      "aliases": [
+        "核心PCE"
+      ]
+    },
+    {
+      "term": "年化",
+      "definition": "将较短期间的变化按规定方法换算成一年的等效变化率，例如将季度增速换算为年率。",
+      "url": "https://en.wikipedia.org/wiki/Rate_of_return#Annualization",
+      "aliases": [
+        "折年"
+      ]
+    },
+    {
+      "term": "实际国内生产总值",
+      "definition": "以可比价格衡量产出，剔除价格变化的影响，用于比较经济实际产量的增减。",
+      "url": "https://en.wikipedia.org/wiki/Real_gross_domestic_product",
+      "aliases": [
+        "实际GDP"
+      ]
+    },
+    {
+      "term": "企业估值",
+      "definition": "依据财务表现、同类企业价格或预期现金流等资料估计企业价值。并购谈判中的估值常会影响交易定价。",
+      "url": "https://en.wikipedia.org/wiki/Valuation_(finance)",
+      "aliases": [
+        "估值"
+      ]
     }
   ]
 }

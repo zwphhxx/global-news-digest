@@ -1,0 +1,25 @@
+{
+  "editionId": "issue-20261204t1328z",
+  "storyId": "qwen4-35b-a3b-weights-20261204",
+  "glossary": [
+    {
+      "term": "模型权重",
+      "definition": "模型在训练中学习得到的参数值，用于决定输入如何产生输出。获得权重后，可以在适当条件下部署或进一步训练模型。",
+      "url": "https://en.wikipedia.org/wiki/Large_language_model"
+    },
+    {
+      "term": "上下文窗口",
+      "definition": "一次推理时模型能纳入计算的输入与输出范围，通常以词元数衡量。",
+      "url": "https://en.wikipedia.org/wiki/Context_window",
+      "aliases": [
+        "长上下文",
+        "百万上下文"
+      ]
+    },
+    {
+      "term": "多模态",
+      "definition": "用同一个模型处理文字、图像、音频等多种信息形式的学习方法。",
+      "url": "https://en.wikipedia.org/wiki/Multimodal_learning"
+    }
+  ]
+}

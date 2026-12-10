@@ -1,0 +1,87 @@
+{
+  "editionId": "issue-20261208t0134z",
+  "storyId": "japan-gdp-q3-second-estimate-20261208",
+  "background": "内阁府11月16日公布初值，12月8日公布二次估算。两份报告都覆盖7至9月。新一轮披露补入基础统计后，GDP环比由近乎持平下修为下降0.2%。",
+  "details": [
+    "出口是修订中变化较大的分项。货物和服务出口由环比下降0.2%修订为下降0.9%，进口仍为增长2.5%。净出口对GDP的拖累由0.6扩大至0.7个百分点。",
+    "内需也有分化。企业非住宅投资由增长1.6%上修至1.8%，但住宅投资的降幅扩大到1.5%，公共投资的降幅扩大到1.8%。私人库存贡献则由接近零下修至负0.1个百分点。"
+  ],
+  "watch": [
+    "后续工资、物价和家庭消费数据，以及日银在下一次议息决议中对经济和通胀的表述。"
+  ],
+  "impact": "设备投资上修有利于理解企业需求，但家庭消费仍下降，出口拖累进一步加大。日银如何权衡增长与物价，还取决于工资和通胀读数。",
+  "sources": [
+    {
+      "name": "日本内阁府二次估算及分项表",
+      "url": "https://www.esri.cao.go.jp/jp/sna/data/data_list/sokuhou/files/2026/qe263_2/pdf/gaiyou2632.pdf"
+    }
+  ],
+  "exhibits": [
+    {
+      "title": "初值与二次估算",
+      "unit": "初值 → 二次估算",
+      "items": [
+        {
+          "label": "实际 GDP 环比",
+          "value": "近乎持平 → −0.2%"
+        },
+        {
+          "label": "实际 GDP 环比年率",
+          "value": "−0.1% → −0.8%"
+        },
+        {
+          "label": "私人消费环比",
+          "value": "−0.3% → −0.2%"
+        },
+        {
+          "label": "企业非住宅投资环比",
+          "value": "+1.6% → +1.8%"
+        },
+        {
+          "label": "净出口贡献",
+          "value": "−0.6 → −0.7 个百分点"
+        }
+      ],
+      "source": {
+        "name": "日本内阁府二次估算及分项表",
+        "url": "https://www.esri.cao.go.jp/jp/sna/data/data_list/sokuhou/files/2026/qe263_2/pdf/gaiyou2632.pdf"
+      },
+      "note": "同为 2026 年第三季度数据。年率按环比折算，贡献用百分点表示。"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "实际国内生产总值（实际 GDP）",
+      "definition": "按扣除价格变动影响的口径计算一段时间内生产的最终商品和服务的价值，用来比较实际产出如何变化。",
+      "url": "https://zh.wikipedia.org/wiki/%E5%9C%8B%E5%85%A7%E7%94%9F%E7%94%A2%E7%B8%BD%E5%80%BC"
+    },
+    {
+      "term": "净出口",
+      "definition": "商品和服务出口的价值减去进口的价值。GDP 支出法计算中，出口计入总支出，进口从中扣除。",
+      "url": "https://zh.wikipedia.org/wiki/%E5%9C%8B%E5%85%A7%E7%94%9F%E7%94%A2%E7%B8%BD%E5%80%BC"
+    },
+    {
+      "term": "国内生产总值",
+      "definition": "衡量一国或地区一定时期内生产的最终商品和服务的市场价值；实际GDP剔除价格变化影响。",
+      "url": "https://en.wikipedia.org/wiki/Gross_domestic_product",
+      "aliases": [
+        "GDP"
+      ]
+    },
+    {
+      "term": "货币政策",
+      "definition": "央行通过利率、资产操作等手段影响融资条件、经济活动和物价的政策。",
+      "url": "https://en.wikipedia.org/wiki/Monetary_policy"
+    },
+    {
+      "term": "年化",
+      "definition": "将较短期间的变化按规定方法换算成一年的等效变化率，例如将季度增速换算为年率。",
+      "url": "https://en.wikipedia.org/wiki/Rate_of_return#Annualization"
+    },
+    {
+      "term": "资本开支",
+      "definition": "用于购买、建设或改善长期资产的支出，例如厂房、设备和基础设施建设费用。",
+      "url": "https://en.wikipedia.org/wiki/Capital_expenditure"
+    }
+  ]
+}

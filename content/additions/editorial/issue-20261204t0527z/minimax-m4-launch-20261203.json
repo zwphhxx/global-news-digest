@@ -1,0 +1,36 @@
+{
+  "editionId": "issue-20261204t0527z",
+  "storyId": "minimax-m4-launch-20261203",
+  "glossary": [
+    {
+      "term": "固态硬盘",
+      "definition": "通过固态存储器保存数据的驱动器，通常使用闪存而没有机械读写部件。",
+      "url": "https://en.wikipedia.org/wiki/Solid-state_drive",
+      "aliases": [
+        "SSD"
+      ]
+    },
+    {
+      "term": "模型权重",
+      "definition": "模型在训练中学习得到的参数值，用于决定输入如何产生输出。获得权重后，可以在适当条件下部署或进一步训练模型。",
+      "url": "https://en.wikipedia.org/wiki/Large_language_model",
+      "aliases": [
+        "开放权重"
+      ]
+    },
+    {
+      "term": "多模态",
+      "definition": "用同一个模型处理文字、图像、音频等多种信息形式的学习方法。",
+      "url": "https://en.wikipedia.org/wiki/Multimodal_learning"
+    },
+    {
+      "term": "混合专家模型",
+      "definition": "将计算拆分给多个专家子网络，并按输入选择其中部分专家执行的模型架构。",
+      "url": "https://en.wikipedia.org/wiki/Mixture_of_experts",
+      "aliases": [
+        "混合专家",
+        "MoE"
+      ]
+    }
+  ]
+}
