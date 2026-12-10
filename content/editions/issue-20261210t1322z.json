@@ -1,0 +1,74 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261210t1322z",
+  "windowStart": "2026-12-10T13:03:00Z",
+  "windowEnd": "2026-12-10T13:22:00Z",
+  "publishedAt": "2026-12-10T13:22:22+00:00",
+  "label": "2026年12月10日21:20｜全球新闻补报",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 1,
+    "C": 0
+  },
+  "total": 1,
+  "story_ids": [
+    "rapidus-dream-digital-twin-platform-20261209"
+  ],
+  "crossWindowCount": 1,
+  "coverage": "独立补报；地区及频道覆盖仍有缺口。",
+  "stories": [
+    {
+      "id": "rapidus-dream-digital-twin-platform-20261209",
+      "level": "B",
+      "channel": "半导体与先进制造",
+      "region": "日韩",
+      "title": "Rapidus发布芯片制造数字孪生平台，拟用千岁工厂数据校准模拟",
+      "summary": "日本Rapidus在东京SEMICON Japan发布DREAM平台，计划在虚拟环境中验证制造流程的调整。",
+      "source": "Rapidus",
+      "url": "https://www.rapidus.inc/en/news_topics/information/20261209-2/",
+      "reported": "2026-12-09",
+      "event": "2026-12-09，东京",
+      "topic": {
+        "id": "rapidus-advanced-chip-manufacturing",
+        "label": "Rapidus先进芯片制造"
+      },
+      "crossWindow": true,
+      "update": "跨窗口补报。Rapidus首次披露DREAM平台与IIM-1工厂之间的数据反馈安排。",
+      "details": [
+        "Rapidus把制造模拟与数字孪生纳入同一平台，拟让客户设计和制造条件在投入实际生产前共同验证。公司正在北海道千岁IIM-1工厂建立反馈机制，把生产现场数据回传给模拟模型，以便更快检验流程调整。",
+        "公司将缩短开发周期列为目标，此次公告未披露由该平台实现的实际量产结果或周期缩减幅度。"
+      ],
+      "evidence": "Rapidus公司公告与《New Electronics》独立报道；平台效果目前是公司目标。",
+      "sources": [
+        {
+          "name": "New Electronics",
+          "url": "https://www.newelectronics.co.uk/content/news/rapidus-partners-with-nvidia-to-accelerate-advanced-chip-manufacturing"
+        }
+      ],
+      "glossary": [
+        {
+          "term": "数字孪生",
+          "definition": "用数字模型映射实际设备或流程，用于理解、模拟或优化其运行。",
+          "url": "https://zh.wikipedia.org/wiki/数字孪生"
+        }
+      ],
+      "photo": {
+        "kind": "editorial-illustration",
+        "url": "/media/d0861ec8df291d9aca4d299a4f87935a7f04f667fa85ef8c599580fdef173c85.webp",
+        "alt": "晶圆制造设备与其数字模型",
+        "label": "AI 主题插画 · 晶圆制造数字孪生",
+        "credit": "OpenAI ImageGen",
+        "license": "本站原创插画使用说明",
+        "width": 900,
+        "height": 600
+      }
+    }
+  ],
+  "market": [],
+  "schedule": [],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 1
+  }
+}
