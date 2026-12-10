@@ -1,0 +1,113 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261210t1420z",
+  "windowStart": "2026-12-10T14:00:00Z",
+  "windowEnd": "2026-12-10T14:20:00Z",
+  "publishedAt": "2026-12-10T14:20:33+00:00",
+  "label": "2026年12月10日22:20｜全球新闻补报",
+  "counts": {
+    "S": 0,
+    "A": 1,
+    "B": 0,
+    "C": 0
+  },
+  "total": 1,
+  "story_ids": [
+    "gaza-december-storm-building-collapses-aid-20261210"
+  ],
+  "crossWindowCount": 1,
+  "coverage": "多地域与主题独立补查，仍有覆盖缺口。",
+  "stories": [
+    {
+      "id": "gaza-december-storm-building-collapses-aid-20261210",
+      "level": "A",
+      "channel": "环境与气候",
+      "region": "中东",
+      "title": "暴雨期间加沙城两处坍塌，埃及发运食品和过冬物资",
+      "summary": "加沙城至少3人在两处坍塌事故中死亡，较晚报道援引医院确认4人死亡。埃及报告发运约4.7万份食品包。",
+      "source": "Ahram Online",
+      "url": "https://english.ahram.org.eg/News/585586.aspx",
+      "reported": "2026-12-10",
+      "event": "2026-12-10，加沙城",
+      "topic": {
+        "id": "gaza-humanitarian-health",
+        "label": "加沙人道与公共卫生"
+      },
+      "update": "跨窗口补报。新增两处坍塌伤亡通报和埃及过冬援助发运记录。",
+      "status": "救援仍在进行，伤亡数据有更新。",
+      "background": "此前多轮降雨已造成加沙临时帐篷大量受损。",
+      "why": "墙体和楼房坍塌表明，留在受损建筑周边避难的人也面临直接危险。",
+      "impactScope": "主要涉及加沙城受损建筑附近的居民和临时避难者。",
+      "impact": "已发生死亡及伤害；本轮物资抵达与发放数量仍待核对。",
+      "watch": "关注医院和民防更新伤亡数字，以及救援机构公布物资入境和发放进度。",
+      "evidence": "两家媒体援引医院、地方部门或美联社，取共同可核实下限，并标明较晚数字出处。",
+      "details": [
+        "12月10日，加沙城在强降雨和大风期间发生两处坍塌。当地医务人员及有关部门通报，至少3人死亡。埃及《金字塔报》援引美联社报道，希法医院确认4人死亡；较早通报为3人，统计仍可能更新。",
+        "当地部门说，一处事故是墙体倒塌并砸中安置流离失所者的帐篷，另一处是住宅楼部分坍塌。此前正式档案已记录新一轮降雨造成大量帐篷受损。本次新增是有医疗及地方通报支持的坍塌死亡，以及新一批物资发运。",
+        "《金字塔报》报道，埃及12月10日向加沙发运约4.7万份食品包及数千件过冬物资。发运时间和数量属于补给方披露。物资通过口岸及最终分发的进度，仍待救援机构进一步通报。"
+      ],
+      "sections": [
+        {
+          "title": "加沙城两处坍塌造成伤亡",
+          "paragraphs": [
+            "12月10日，加沙城在强降雨和大风期间发生两处坍塌。当地医务人员及有关部门通报，至少3人死亡。埃及《金字塔报》援引美联社报道，希法医院确认4人死亡；较早通报为3人，统计仍可能更新。"
+          ],
+          "sourceUrls": [
+            "https://english.ahram.org.eg/News/585586.aspx",
+            "https://www.timesofisrael.com/liveblog_entry/three-gazans-reported-killed-in-storm-related-collapses/"
+          ]
+        },
+        {
+          "title": "临时住所和受损建筑都面临风险",
+          "paragraphs": [
+            "当地部门说，一处事故是墙体倒塌并砸中安置流离失所者的帐篷，另一处是住宅楼部分坍塌。此前正式档案已记录新一轮降雨造成大量帐篷受损。本次新增是有医疗及地方通报支持的坍塌死亡，以及新一批物资发运。"
+          ],
+          "sourceUrls": [
+            "https://english.ahram.org.eg/News/585586.aspx",
+            "https://www.timesofisrael.com/liveblog_entry/three-gazans-reported-killed-in-storm-related-collapses/"
+          ]
+        },
+        {
+          "title": "埃及报告发运食品及过冬物资",
+          "paragraphs": [
+            "《金字塔报》报道，埃及12月10日向加沙发运约4.7万份食品包及数千件过冬物资。发运时间和数量属于补给方披露。物资通过口岸及最终分发的进度，仍待救援机构进一步通报。"
+          ],
+          "sourceUrls": [
+            "https://english.ahram.org.eg/News/585586.aspx",
+            "https://www.timesofisrael.com/liveblog_entry/three-gazans-reported-killed-in-storm-related-collapses/"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "以色列时报",
+          "url": "https://www.timesofisrael.com/liveblog_entry/three-gazans-reported-killed-in-storm-related-collapses/"
+        }
+      ],
+      "glossary": [
+        {
+          "term": "加沙地带",
+          "definition": "位于地中海东岸的巴勒斯坦沿海地区，与以色列及埃及接壤。",
+          "url": "https://zh.wikipedia.org/wiki/加沙地带"
+        }
+      ],
+      "crossWindow": true,
+      "photo": {
+        "kind": "editorial-illustration",
+        "url": "/media/d88a3185fb404be9e3b4ccdfa73fba1073e4e882037c1265d38cbfe5d9222ed0.webp",
+        "alt": "冬雨积水中的帐篷与受损建筑轮廓",
+        "label": "AI 主题插画 · 冬雨中的临时住所",
+        "credit": "OpenAI ImageGen",
+        "license": "本站原创插画使用说明",
+        "width": 900,
+        "height": 507
+      }
+    }
+  ],
+  "market": [],
+  "schedule": [],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 1
+  }
+}
