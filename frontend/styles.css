@@ -192,14 +192,15 @@
   .masthead nav { width:100% }
 }
 .byline { display:flex; flex-wrap:wrap; align-items:center; gap:12px; font-size:13px; color:var(--muted) }
-.filter-toggle { margin-top:12px }
+.filter-toggle { min-height:44px; padding:0 17px; border:1px solid var(--accent); border-radius:4px; background:var(--accent); color:white; font-size:14px; font-weight:700; white-space:nowrap }
+.filter-toggle:hover { filter:brightness(.9) }
 .edition-filters { width:100%; margin-top:10px; padding-top:10px; border-top:1px solid var(--rule) }
 .edition-filters:not([hidden]) { display:flex; align-items:start; flex-wrap:wrap; gap:8px 14px }
 .range-links, .filters, .date-jump { display:grid; gap:8px }
 .range-links { grid-template-columns:repeat(4,max-content) }
 .filters { grid-template-columns:minmax(116px,1.3fr) minmax(82px,1fr) minmax(82px,.9fr); max-width:100% }
 .date-jump { grid-template-columns:133px max-content }
-.filter-toggle, .range-links a, .filters select, .date-jump input, .date-jump button {
+.range-links a, .filters select, .date-jump input, .date-jump button {
   min-width:0;
   min-height:44px;
   padding:5px 10px;
@@ -208,9 +209,9 @@
   background:transparent;
   font:13px/1.4 var(--sans);
 }
-.filter-toggle, .range-links a, .date-jump button { display:inline-flex; justify-content:center; align-items:center; white-space:nowrap }
-.range-links a[aria-current], .date-jump button, .filter-toggle { border-color:var(--accent); color:var(--accent); font-weight:700 }
-.filter-toggle:hover, .range-links a:hover, .date-jump button:hover { border-color:var(--accent); color:var(--accent) }
+.range-links a, .date-jump button { display:inline-flex; justify-content:center; align-items:center; white-space:nowrap }
+.range-links a[aria-current], .date-jump button { border-color:var(--accent); color:var(--accent); font-weight:700 }
+.range-links a:hover, .date-jump button:hover { border-color:var(--accent); color:var(--accent) }
 .filters select { width:100%; text-overflow:ellipsis }
 @media(max-width:700px) {
   .range-links, .filters, .date-jump { width:100% }
@@ -218,6 +219,7 @@
   .filters { grid-template-columns:minmax(0,1.3fr) repeat(2,minmax(0,1fr)) }
   .date-jump { grid-template-columns:minmax(0,1fr) max-content }
   .range-links a, .filters select { padding-inline:5px }
+  .filter-toggle { padding-inline:12px }
 }
 .desk { color:var(--accent); font-weight:650 }
 .news-row { padding:16px 0 }
@@ -290,6 +292,8 @@ figure img,.thumb { border-radius:0 }
 .reading-link:hover { text-decoration:underline; text-underline-offset:3px }
 .all-news-link { text-align:right; margin:10px 0 0 }
 .list-header { padding-top:22px }
+.list-title-row { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:12px; margin-bottom:8px }
+.list-title-row h1 { margin:0; overflow-wrap:anywhere }
 .topic-page { width:min(100%,850px); margin-inline:auto }
 .topic-latest { margin:10px 0 0; font-weight:700 }
 .topic-latest a { color:var(--accent) }
