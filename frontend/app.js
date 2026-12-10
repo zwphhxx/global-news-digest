@@ -218,11 +218,14 @@ function startNews(archive, loadHistory) {
     const [first, ...others] = entries;
     if (!first) return '<p class="empty">当前时段没有可展示的要闻。</p>';
     const {story} = first;
-    const sidebar = others.length ? `<ul class="featured-list">${others.map(entry => `<li><article>${storyMeta(entry)}<h3>${titledLink(entry, query)}</h3>${highlightNotes(entry.story)}${topicLink(entry.story)}</article></li>`).join("")}</ul>` : "";
+    const secondary = others.map(entry => `<li><article>
+      <div>${storyMeta(entry)}<h3>${titledLink(entry, query)}</h3></div>${thumbnail(entry.story)}
+      <div class="featured-notes">${highlightNotes(entry.story)}${topicLink(entry.story)}</div>
+    </article></li>`).join("");
     return `<section aria-label="新闻列表"><article class="featured-lead">
       <div class="lead-heading">${storyMeta(first)}<h2>${titledLink(first, query)}</h2></div>${picture(story)}
       <div class="lead-notes">${highlightNotes(story)}${topicLink(story)}</div>
-    </article>${sidebar}</section>`;
+    </article>${secondary ? `<ul class="featured-list">${secondary}</ul>` : ""}</section>`;
   }
   function row(entry, query) {
     const {story} = entry;

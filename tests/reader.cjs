@@ -70,6 +70,13 @@ assert.ok(app.innerHTML.indexOf('current-topic-1专用标题') < app.innerHTML.i
 console.log('The five-story cap, topic tracking, all-news entry and topic timeline passed.');
 
 const coverPhoto = {kind:'editorial-illustration', url:'/media/news.webp', alt:'港口等待出口的乘用车', label:'AI 主题插画 · 汽车出口', credit:'OpenAI ImageGen', license:'本站原创插画', width:1200, height:800};
+for (const entry of ctx.topicArchive.editions[0].stories.slice(0, 5)) entry.photo = coverPhoto;
+location.search='?r=24h';
+vm.runInContext('startNews(topicArchive)', script);
+const secondaryHeadlines = app.innerHTML.split('class="featured-list"')[1];
+assert.equal([...secondaryHeadlines.matchAll(/<img class="thumb"[^>]*loading="lazy"/g)].length, 4);
+assert.match(secondaryHeadlines, /<figcaption>AI 主题插画<\/figcaption>/);
+
 const story = data.editions[0].stories[0];
 ctx.addition = {schema:'NEWS_PHOTO_ADDITIONS_V1',photos:[{editionId:'latest',storyId:story.id,photo:coverPhoto}]};
 location.search='?view=daily&day=2026-12-07&issue=latest&story=new';

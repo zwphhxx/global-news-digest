@@ -58,7 +58,7 @@
   .news-row h3 { margin: 6px 0 4px; font: 750 20px/1.5 var(--serif) }
   .news-row .summary { color: #414743; margin: 0 0 4px; font-size: 14px }
   .story-more { display: inline-block; color: var(--accent); font-size: 13px; text-decoration: none }
-  .article { width:min(100%, 680px); margin:38px auto; overflow-wrap:anywhere }
+  .article { width:min(100%, 1000px); margin:38px auto; overflow-wrap:anywhere }
   .article h1 { font: 800 clamp(30px, 5vw, 47px)/1.3 var(--serif); margin: 13px 0 }
   .article h2 { font: 800 23px var(--serif); margin: 28px 0 10px }
   .article .dek { font-size: 19px; color: #3e4740; border-bottom: 1px solid var(--rule); padding-bottom: 17px }
@@ -192,31 +192,37 @@
   .masthead nav { width:100% }
 }
 .byline { display:flex; flex-wrap:wrap; align-items:center; gap:12px; font-size:13px; color:var(--muted) }
-.filter-toggle { min-height:44px; margin-top:12px; padding:0 17px; border:1px solid var(--accent); border-radius:4px; background:var(--accent); color:white; font-size:14px; font-weight:700; white-space:nowrap }
-.filter-toggle:hover { filter:brightness(.9) }
-.edition-filters { width:100%; padding-top:8px; border-top:1px solid var(--rule); font-size:13px }
-.filter-toggle + .edition-filters { margin-top:10px }
-.edition-filters:not([hidden]) { display:flex; align-items:center; flex-wrap:wrap; gap:8px 18px }
-.range-links, .filters, .date-jump { display:grid; align-items:stretch; gap:6px }
+.filter-toggle { margin-top:12px }
+.edition-filters { width:100%; margin-top:10px; padding-top:10px; border-top:1px solid var(--rule) }
+.edition-filters:not([hidden]) { display:flex; align-items:start; flex-wrap:wrap; gap:8px 14px }
+.range-links, .filters, .date-jump { display:grid; gap:8px }
 .range-links { grid-template-columns:repeat(4,max-content) }
 .filters { grid-template-columns:minmax(116px,1.3fr) minmax(82px,1fr) minmax(82px,.9fr); max-width:100% }
 .date-jump { grid-template-columns:133px max-content }
-.range-links a, .filters select, .date-jump input, .date-jump button { min-width:0; min-height:44px; padding:5px 9px; border:1px solid var(--control-rule); border-radius:4px; background:transparent }
-.range-links a, .date-jump button { display:inline-flex; justify-content:center; align-items:center; white-space:nowrap }
-.range-links a[aria-current], .date-jump button { border-color:var(--accent); color:var(--accent); background:var(--accent-tint); font-weight:650 }
+.filter-toggle, .range-links a, .filters select, .date-jump input, .date-jump button {
+  min-width:0;
+  min-height:44px;
+  padding:5px 10px;
+  border:1px solid var(--control-rule);
+  border-radius:4px;
+  background:transparent;
+  font:13px/1.4 var(--sans);
+}
+.filter-toggle, .range-links a, .date-jump button { display:inline-flex; justify-content:center; align-items:center; white-space:nowrap }
+.range-links a[aria-current], .date-jump button, .filter-toggle { border-color:var(--accent); color:var(--accent); font-weight:700 }
+.filter-toggle:hover, .range-links a:hover, .date-jump button:hover { border-color:var(--accent); color:var(--accent) }
 .filters select { width:100%; text-overflow:ellipsis }
-@media(max-width:620px) {
+@media(max-width:700px) {
   .range-links, .filters, .date-jump { width:100% }
-  .range-links { grid-template-columns:1.55fr 1fr 1fr 1.1fr }
+  .range-links { grid-template-columns:minmax(max-content,1.55fr) repeat(3,minmax(max-content,1fr)) }
   .filters { grid-template-columns:minmax(0,1.3fr) repeat(2,minmax(0,1fr)) }
   .date-jump { grid-template-columns:minmax(0,1fr) max-content }
   .range-links a, .filters select { padding-inline:5px }
-  .filter-toggle { padding-inline:12px }
 }
 .desk { color:var(--accent); font-weight:650 }
 .news-row { padding:16px 0 }
 .byline a { text-decoration: none }
-.article .body { font:17px/1.95 var(--serif); overflow-wrap:anywhere }
+.article .body { width:min(100%, 760px); margin-inline:auto; font:17px/1.95 var(--serif); overflow-wrap:anywhere }
 .article .body > p { margin:1em 0 }
 
 @media(max-width:700px) {
@@ -245,6 +251,7 @@ figure img,.thumb { border-radius:0 }
 .daily-item { display:flow-root }
 .daily-item .thumb-frame { float:right; margin:4px 0 12px 18px }
 .article figure img { width:auto; height:auto; max-width:100%; max-height:min(62vh, 520px); margin-inline:auto; object-fit:contain }
+.article .cover img { max-height:min(74vh, 650px) }
 .article .cover img:not([width]) { width:100%; aspect-ratio:3 / 2 }
 .article .dek { font:20px/1.7 var(--serif) }
 .article .body a,.byline a,.daily-related a { color:var(--accent) }
@@ -261,7 +268,7 @@ figure img,.thumb { border-radius:0 }
 
 .feed-tabs { display:flex; flex-wrap:wrap; gap:24px; align-items:baseline; border-bottom:1px solid var(--rule); margin-top:10px }
 .feed-tabs a { display:inline-flex; align-items:center; justify-content:center; min-width:44px; min-height:44px; padding:6px 0; color:var(--muted); border-bottom:2px solid transparent }
-.feed-tabs a[aria-current] { color:var(--accent); border-color:var(--accent); font-weight:750 }
+.feed-tabs a[aria-current] { color:var(--accent); background:transparent; border-color:var(--accent); font-weight:750 }
 .featured-header { padding:22px 0 14px }
 .featured-header h1 { margin:0 0 5px; font:800 clamp(28px,4vw,42px)/1.22 var(--serif) }
 .featured-lead { display:grid; align-content:center; align-items:center; column-gap:20px; padding:19px 0; border-top:1px solid var(--ink) }
@@ -274,6 +281,10 @@ figure img,.thumb { border-radius:0 }
 .featured-lead p strong,.featured-list p strong { font-weight:700; color:var(--ink) }
 .featured-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 24px; margin:0; list-style:none; padding:0; border-bottom:1px solid var(--rule) }
 .featured-list li { padding:14px 0; border-top:1px solid var(--rule) }
+.featured-list article { display:grid; gap:3px 12px }
+.featured-list article:has(.thumb-frame:not([data-empty-image])) { grid-template-columns:minmax(0,1fr) auto }
+.featured-list .thumb-frame { align-self:start }
+.featured-notes { grid-column:1 / -1 }
 .featured-list h3 { margin:4px 0; font:750 clamp(18px,1.8vw,22px)/1.42 var(--serif) }
 .reading-link { display:inline-flex; align-items:center; min-height:44px; color:var(--accent); font-size:14px; font-weight:700 }
 .reading-link:hover { text-decoration:underline; text-underline-offset:3px }
