@@ -12,7 +12,7 @@ permissions:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
@@ -26,9 +26,13 @@ jobs:
           key: voices-models-${{ hashFiles('backend/voices_zh.py') }}
       - name: Prepare offline translator
         run: |
-          python3 -m pip install -r backend/voices-requirements.txt
+          python3 -m pip install -r backend/voices-requirements.txt 'Pillow==12.2.0'
           python3 backend/voices_zh.py "$RUNNER_TEMP/voices-models"
-      - name: Collect public sources
+      - name: Collect public sources and prepare topic images
+        env:
+          GND_OPENAI_API_KEY: ${{ secrets.GND_OPENAI_API_KEY }}
+          GND_IMAGE_MODEL: ${{ vars.GND_IMAGE_MODEL }}
+          GND_VISION_MODEL: ${{ vars.GND_VISION_MODEL }}
         run: python3 backend/collect_voices.py --model-dir "$RUNNER_TEMP/voices-models"
       - name: Publish snapshot and request Pages deployment
         env:
@@ -37,7 +41,7 @@ jobs:
           set -euo pipefail
           git config user.name "Global Voices"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add frontend/voices-data.json content/voices
+          git add -- frontend/voices-data.json content/voices content/media
           if git diff --cached --quiet; then
             gh workflow run check.yml --ref main
             exit 0
