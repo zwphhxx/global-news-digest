@@ -78,7 +78,7 @@ def topic_section(group, article):
     trends = [item for item in group if item["kind"] == TREND]
     discussions = [item for item in group if item["kind"] == DISCUSSION]
     researched = [finding for item in group for finding in item.get("research", [])]
-    primary = [row for row in researched if row["kind"] == "primary"]
+    documents = [row for row in researched if row["kind"] in {"primary", "reporting"}]
     comments = [row for row in researched if row["kind"] == "comment"]
     story = article["relatedNews"]
     sources = []
@@ -99,11 +99,12 @@ def topic_section(group, article):
             if copy and len(paragraphs) < 2:
                 paragraphs.append(copy)
                 sources.append({"label": item["source"], "url": item["url"]})
-    for finding in primary[:1]:
+    for finding in documents[:1]:
         if not any(finding["text"] in paragraph for paragraph in paragraphs):
-            paragraphs.append(f"{finding['label']}的公开资料提到，{finding['text']}")
+            label = f"据{finding['label']}报道" if finding["kind"] == "reporting" else f"{finding['label']}的公开资料提到"
+            paragraphs.append(f"{label}，{finding['text']}")
             sources.append(finding)
-    if comments:
+    if comments and (story or statements or documents):
         finding = comments[0]
         paragraphs.append(f"Hacker News 上有一位参与者这样描述自己的看法：{finding['text']}")
         sources.append(finding)
@@ -119,8 +120,11 @@ def topic_section(group, article):
     if story:
         sources.extend(article["sources"][:5])
     title = article["title"]
-    if comments and not story and not statements and not primary:
+    if not story and discussions and not statements:
+        title = title.replace("撤军", "停止提供服务")
         title = f"社区讨论聚焦{title}"
+    if not story and "例行记者会" in title and statements:
+        title = f"{statements[0]['source']}发布的最新消息"
     return {
         "title": title, "paragraphs": list(dict.fromkeys(paragraphs)),
         "sources": [{"label": row["label"], "url": row["url"]} for row in evidence_sources(sources)[:6]],

@@ -16,23 +16,33 @@ OFFICIAL_HOSTS = {
     "www.who.int": "世界卫生组织", "commission.europa.eu": "欧盟委员会",
     "www.fda.gov": "美国食品药品监督管理局", "www.sec.gov": "美国证券交易委员会",
 }
+PUBLISHERS = {
+    "apnews.com": "美联社", "www.bbc.com": "BBC", "www.bbc.co.uk": "BBC",
+    "www.theguardian.com": "卫报", "www.cnbc.com": "CNBC", "www.reuters.com": "路透社",
+    "g1.globo.com": "巴西 G1", "www.ndtv.com": "NDTV",
+}
+ORIGINAL_ORGANIZATIONS = {
+    "blog.cloudflare.com": "Cloudflare", "deepmind.google": "Google DeepMind",
+    "openai.com": "OpenAI", "www.anthropic.com": "Anthropic", "clickhouse.com": "ClickHouse",
+}
+READABLE_HOSTS = {**OFFICIAL_HOSTS, **ORIGINAL_ORGANIZATIONS, **PUBLISHERS}
 HN_DATA = "https://hacker-news.firebaseio.com/v0/"
 MAX_BYTES = 2_000_000
 
 
-def official_host(url):
+def evidence_host(url):
     try:
         parts = urlsplit(url)
-        if parts.scheme == "https" and parts.netloc.lower() in OFFICIAL_HOSTS and parts.path.strip("/"):
+        if parts.scheme == "https" and parts.netloc.lower() in READABLE_HOSTS and parts.path.strip("/"):
             return parts.hostname
     except ValueError:
         pass
     return ""
 
 
-class OfficialRedirect(HTTPRedirectHandler):
+class EvidenceRedirect(HTTPRedirectHandler):
     def redirect_request(self, request, fp, code, message, headers, destination):
-        if not official_host(destination):
+        if not evidence_host(destination):
             raise ValueError("Redirect outside the public evidence sources")
         return super().redirect_request(request, fp, code, message, headers, destination)
 
@@ -84,12 +94,12 @@ def complete_sentences(paragraphs):
                     yield text
 
 
-def official_evidence(url):
-    host = official_host(url)
+def document_evidence(url):
+    host = evidence_host(url)
     if not host:
         return None
     request = Request(url, headers={"User-Agent": "GlobalNewsDigest/1.0", "Accept": "text/html"})
-    with build_opener(OfficialRedirect()).open(request, timeout=7) as response:
+    with build_opener(EvidenceRedirect()).open(request, timeout=7) as response:
         if response.headers.get_content_type() != "text/html":
             return None
         data = response.read(MAX_BYTES + 1)
@@ -99,7 +109,9 @@ def official_evidence(url):
         page.feed(data.decode(response.headers.get_content_charset() or "utf-8", errors="replace"))
         sentence = next(complete_sentences(page.paragraphs[:14]), "")
         if sentence:
-            return {"url": response.geturl(), "label": OFFICIAL_HOSTS[host], "text": sentence, "kind": "primary"}
+            final_host = evidence_host(response.geturl())
+            return {"url": response.geturl(), "label": READABLE_HOSTS[final_host], "text": sentence,
+                    "kind": "reporting" if final_host in PUBLISHERS else "primary"}
 
 
 def discussion_evidence(item, fetch):
@@ -108,7 +120,14 @@ def discussion_evidence(item, fetch):
     if parsed.netloc != "news.ycombinator.com" or not story_id.isdigit() or item.get("comments", 0) < 4:
         return None
     story = json.loads(fetch(f"{HN_DATA}item/{story_id}.json"))
-    for comment_id in (story or {}).get("kids", [])[:4]:
+    if not story:
+        return None
+    terms = set(re.findall(r"[a-z]{5,}", story.get("title", "").lower())) - {
+        "about", "after", "against", "before", "being", "first", "their", "there", "these", "through", "which",
+    }
+    if not terms:
+        return None
+    for comment_id in story.get("kids", [])[:5]:
         if type(comment_id) is not int:
             continue
         comment = json.loads(fetch(f"{HN_DATA}item/{comment_id}.json")) or {}
@@ -119,7 +138,8 @@ def discussion_evidence(item, fetch):
         parser.body = True
         parser.feed("<p>" + comment.get("text", ""))
         text = " ".join((*parser.paragraphs, "".join(parser.text)))
-        sentence = next(complete_sentences([text]), "")
+        sentence = next((part for part in complete_sentences([text])
+                         if terms.intersection(re.findall(r"[a-z]{5,}", part.lower()))), "")
         if sentence:
             return {"url": f"https://news.ycombinator.com/item?id={comment_id}",
                     "label": "Hacker News 评论原文", "text": sentence, "kind": "comment"}
@@ -127,7 +147,10 @@ def discussion_evidence(item, fetch):
 
 def research(items, translate, fetch):
     def signal_score(item):
-        return (item.get("comments", 0), item["time"])
+        hosts = {evidence_host(reference["url"]) for reference in item.get("related", [])}
+        traffic = re.sub(r"[^0-9]", "", item.get("traffic", ""))
+        return (bool(hosts & (OFFICIAL_HOSTS.keys() | ORIGINAL_ORGANIZATIONS.keys())),
+                item.get("comments", 0), int(traffic or 0), item["time"])
 
     statements = sorted((item for item in items if item["kind"] in STATEMENT_KINDS), key=signal_score, reverse=True)
     trends = sorted((item for item in items if item["kind"] == TREND), key=signal_score, reverse=True)
@@ -140,8 +163,8 @@ def research(items, translate, fetch):
             links = [row["url"] for row in item.get("related", [])]
             if item["kind"] in STATEMENT_KINDS:
                 links.append(item["url"])
-            document = next((url for url in links if official_host(url) and link_key(url) not in keys), None)
-            if document or item["kind"] == DISCUSSION:
+            document = next((url for url in links if evidence_host(url) and link_key(url) not in keys), None)
+            if document:
                 jobs.append((item, document))
                 if document:
                     keys.add(link_key(document))
@@ -153,8 +176,7 @@ def research(items, translate, fetch):
         item, document = job
         results = []
         operations = []
-        if document:
-            operations.append(lambda: official_evidence(document))
+        operations.append(lambda: document_evidence(document))
         if item["kind"] == DISCUSSION:
             operations.append(lambda: discussion_evidence(item, fetch))
         for read_evidence in operations:
