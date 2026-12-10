@@ -144,6 +144,12 @@ def summarize(group, archive):
     matched = related_news(group, archive)
     lead = (statements or discussions or trends)[0]
     title = matched[0]["title"] if matched else lead["titleZh"]
+    supporting = [re.sub(r"^延伸报道[：:]", "", item.get("summaryZh", "")) for item in trends]
+    supporting = [text for text in supporting if usable_chinese(text)]
+    if not matched and not statements and not discussions and len(terms(title)) < 3 and supporting:
+        expanded = max(supporting, key=lambda text: len(terms(text)))
+        if len(terms(expanded)) >= 7:
+            title = expanded
     paragraphs = []
     if matched and usable_chinese(matched[0]["summary"]):
         paragraphs.append({"label": "本站报道要点", "text": matched[0]["summary"]})
@@ -157,10 +163,9 @@ def summarize(group, archive):
             regions.setdefault(item["region"], item.get("traffic", ""))
         activity = "、".join(f"{name}（约 {count} 次搜索）" if count else name for name, count in regions.items())
         paragraphs.append({"label": "各地搜索趋势", "text": f"这个议题出现在{activity}的热搜中。"})
-        for item in trends:
-            detail = item.get("summaryZh", "")
-            if usable_chinese(detail):
-                paragraphs.append({"label": "热搜相关报道", "text": re.sub(r"^延伸报道[：:]", "", detail)})
+        for detail in supporting:
+            if detail != title:
+                paragraphs.append({"label": "热搜相关报道", "text": detail})
                 break
     if discussions:
         discussion = discussions[0]
