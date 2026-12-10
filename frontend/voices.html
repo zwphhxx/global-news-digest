@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="按小时整理公开讲话、人物发言和各地讨论线索。">
+  <title>全球声音 · 全球新闻动态</title>
+  <link rel="icon" href="./favicon.ico">
+  <link rel="stylesheet" href="./voices.css">
+  <script defer src="./voices.js"></script>
+</head>
+<body>
+<a class="skip" href="#voices">跳到内容</a>
+<header class="masthead">
+  <nav class="layout site-nav" aria-label="主导航">
+    <a href="./?r=24h">全球新闻动态</a>
+    <a href="./voices.html" aria-current="page">全球声音</a>
+  </nav>
+</header>
+<main class="layout" id="voices">
+  <header class="title-block">
+    <h1>全球声音</h1>
+    <p id="refreshed" role="status">正在读取公开来源…</p>
+  </header>
+  <div class="toolbar">
+    <fieldset aria-label="时间范围">
+      <label><input type="radio" name="range" value="24" checked> 24 小时</label>
+      <label><input type="radio" name="range" value="48"> 48 小时</label>
+    </fieldset>
+    <nav aria-label="跳到栏目">
+      <a href="#statements">人物与机构表态</a>
+      <a href="#topics">热点讨论</a>
+    </nav>
+  </div>
+  <div class="columns">
+    <section class="column" id="statements" aria-labelledby="statements-heading">
+      <header class="column-head">
+        <h2 id="statements-heading">人物与机构表态</h2>
+        <p>官方原文、采访与本人公开帖</p>
+      </header>
+      <p class="brief" id="statements-brief"></p>
+      <div id="statements-feed"></div>
+    </section>
+    <section class="column" id="topics" aria-labelledby="topics-heading">
+      <header class="column-head">
+        <h2 id="topics-heading">热点讨论</h2>
+        <p>按地区区分搜索趋势与社区讨论</p>
+      </header>
+      <p class="brief" id="topics-brief"></p>
+      <div id="topics-feed"></div>
+    </section>
+  </div>
+  <details class="source-status">
+    <summary>查看来源与更新时间</summary>
+    <ul id="source-list"></ul>
+  </details>
+</main>
+</body>
+</html>
