@@ -431,10 +431,10 @@ function startNews(archive, loadHistory) {
           <details><summary>查看原期次</summary><ul>${items.sort((a, b) => b.time - a.time).map(({edition, time}) => `<li><a href="${editionUrl(edition.id)}">${timeOf(time)} · ${esc(edition.label || edition.id)}</a></li>`).join("")}</ul></details>`;
       }).join("")}</section>`;
   }
-  function readingFacts(fields, seen = new Set()) {
+  function readingFacts(fields, seen = new Set(), renderText = esc) {
     const rows = fields.map(([label, value]) => [label, newText(value, seen)]).filter(([, paragraphs]) => paragraphs.length);
     return rows.length ? `<dl class="reading-facts">${rows.map(([label, paragraphs]) =>
-      `<div><dt>${esc(label)}</dt><dd>${articleParagraphs(paragraphs)}</dd></div>`).join("")}</dl>` : "";
+      `<div><dt>${esc(label)}</dt><dd>${articleParagraphs(paragraphs, renderText)}</dd></div>`).join("")}</dl>` : "";
   }
   function articleSources(story) {
     const indexed = new Map();
@@ -451,7 +451,7 @@ function startNews(archive, loadHistory) {
     const list = [...indexed].map(([url, {index, name}]) => `<li id="source-${index}" tabindex="-1"><a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(name)}</a></li>`).join("");
     return {links, list};
   }
-  const articleParagraphs = parts => parts.map(part => `<p>${esc(part)}</p>`).join("");
+  const articleParagraphs = (parts, renderText = esc) => parts.map(part => `<p>${renderText(part)}</p>`).join("");
   const paragraphKey = part => part.trim().replace(/[\s。．.!！?？；;]+$/gu, "");
   function newText(value, seen) {
     return textList(value).filter(part => {
@@ -471,19 +471,19 @@ function startNews(archive, loadHistory) {
       <time datetime="${new Date(other.time).toISOString()}">${timeText(other.time)} 收录</time>
       ${titledLink(other, query)}${other.story.summary ? `<p>${esc(other.story.summary)}</p>` : ""}</li>`).join("")}</ol>`;
   }
-  function articleContent(story, seen, citations) {
+  function articleContent(story, seen, citations, renderText) {
     const explainer = story.explainerImage;
     const supportingImage = explainer?.credit && explainer.license && ["concept-illustration", "data-visual", "ai-illustration"].includes(explainer.kind)
       ? picture(story, true, explainer) : "";
     const sections = asArray(story.sections).filter(section => section?.title).map(section => {
       const paragraphs = newText(section.paragraphs, seen);
-      return paragraphs.length ? `<h2>${esc(section.title)}</h2>${articleParagraphs(paragraphs)}${citations(section.sourceUrls)}` : "";
+      return paragraphs.length ? `<h2>${esc(section.title)}</h2>${articleParagraphs(paragraphs, renderText)}${citations(section.sourceUrls)}` : "";
     }).join("");
-    const facts = sections + articleParagraphs(newText(story.details, seen));
+    const facts = sections + articleParagraphs(newText(story.details, seen), renderText);
     const fields = [["事件背景", "background"], ["为什么重要", "why"], ["影响范围", "impactScope"], [textList(story.impactScope).length ? "可能影响" : "影响范围与可能影响", "impact"], ["证据边界", "evidence"]];
     const context = fields.map(([label, key]) => {
       const paragraphs = newText(story[key], seen);
-      return paragraphs.length ? `<h2>${label}</h2>${articleParagraphs(paragraphs)}${citations(story.contextSources?.[key])}` : "";
+      return paragraphs.length ? `<h2>${label}</h2>${articleParagraphs(paragraphs, renderText)}${citations(story.contextSources?.[key])}` : "";
     }).join("");
     return facts + exhibitTables(story) + supportingImage + context;
   }
@@ -506,17 +506,80 @@ function startNews(archive, loadHistory) {
       ? `<details><summary>查看 AI 示意图</summary>${picture(story, true, {...story.photo})}</details>` : "";
     return `${evidence}${illustration}`;
   }
-  function articleGlossary(story) {
-    const entries = asArray(story.glossary).map(entry => {
+  function glossaryEntries(story) {
+    return asArray(story.glossary).flatMap(entry => {
       const term = typeof entry?.term === "string" ? entry.term.trim() : "";
       const definition = typeof entry?.definition === "string" ? entry.definition.trim() : "";
       const source = safeUrl(entry?.url);
-      if (!term || !definition || !source) return "";
+      if (!term || !definition || !source) return [];
       const url = new URL(source);
-      if (!/^(zh|en)\.wikipedia\.org$/u.test(url.host) || url.username || url.password || !/^\/wiki\/[^/]/u.test(url.pathname)) return "";
-      return `<div><dt>${esc(term)}</dt><dd>${esc(definition)}<a href="${esc(source)}" aria-label="维基百科：${esc(term)}" target="_blank" rel="noopener noreferrer">维基百科</a></dd></div>`;
-    }).filter(Boolean);
-    return entries.length ? `<h2>名词解释</h2><dl class="article-glossary">${entries.join("")}</dl>` : "";
+      if (url.username || url.password) return [];
+      const wiki = /^(zh|en)\.wikipedia\.org$/u.test(url.hostname);
+      if (wiki && !/^\/wiki\/[^/]/u.test(url.pathname)) return [];
+      return [{term, definition, source, label: wiki ? "维基百科" : "查看来源", aliases: textList(entry.aliases).map(alias => alias.trim())}];
+    });
+  }
+  function termHighlighter(entries) {
+    if (!entries.length) return esc;
+    const terms = new Map(entries.map(({term}, index) => [term, index]));
+    for (const [index, {aliases}] of entries.entries()) {
+      for (const alias of aliases) if (!terms.has(alias)) terms.set(alias, index);
+    }
+    const patterns = [...terms.keys()].sort((a, b) => b.length - a.length)
+      .map(term => term.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&"));
+    const matches = new RegExp(patterns.join("|"), "gu");
+    const wordCharacter = /^[a-zA-Z0-9_]$/u;
+    const used = new Set();
+    return text => {
+      let html = "";
+      let position = 0;
+      for (const match of text.matchAll(matches)) {
+        const [term] = match;
+        const end = match.index + term.length;
+        if (wordCharacter.test(term[0]) && wordCharacter.test(text.charAt(match.index - 1))) continue;
+        if (wordCharacter.test(term.at(-1)) && wordCharacter.test(text.charAt(end))) continue;
+        const index = terms.get(term);
+        if (used.has(index)) continue;
+        used.add(index);
+        html += esc(text.slice(position, match.index)) +
+          `<button class="article-term" type="button" data-term="${index}" aria-haspopup="dialog" aria-controls="term-explanation">${esc(term)}</button>`;
+        position = end;
+      }
+      return html + esc(text.slice(position));
+    };
+  }
+  function articleGlossary(entries) {
+    if (!entries.length) return "";
+    const rows = entries.map(({term, definition, source, label}) =>
+      `<div><dt>${esc(term)}</dt><dd>${esc(definition)}<a href="${esc(source)}" aria-label="${label}：${esc(term)}" target="_blank" rel="noopener noreferrer">${label}</a></dd></div>`);
+    return `<h2>名词解释</h2><dl class="article-glossary">${rows.join("")}</dl>`;
+  }
+  const termDialog = `<dialog class="term-dialog" id="term-explanation" aria-labelledby="term-title" aria-describedby="term-definition">
+    <div class="term-dialog-content">
+      <form method="dialog"><button type="submit" autofocus>关闭</button></form>
+      <h2 id="term-title"></h2><p id="term-definition"></p>
+      <a target="_blank" rel="noopener noreferrer"></a>
+    </div>
+  </dialog>`;
+  function bindTermDialog(entries) {
+    const dialog = app.querySelector("#term-explanation");
+    if (!dialog) return;
+    dialog.closest("article").addEventListener("click", event => {
+      if (event.target === dialog) {
+        dialog.close();
+        return;
+      }
+      const trigger = event.target.closest("button[data-term]");
+      if (!trigger) return;
+      const {term, definition, source, label} = entries[Number(trigger.dataset.term)];
+      dialog.querySelector("#term-title").textContent = term;
+      dialog.querySelector("#term-definition").textContent = definition;
+      const link = dialog.querySelector("a");
+      link.href = source;
+      link.textContent = label;
+      trigger.focus({preventScroll: true});
+      dialog.showModal();
+    });
   }
   const savedKey = "global-news-saved-v1";
   function savedArticles() {
@@ -549,25 +612,29 @@ function startNews(archive, loadHistory) {
     const next = position >= 0 ? ordered[position + 1] : null;
     const citations = articleSources(story);
     const seen = new Set();
+    const terms = glossaryEntries(story);
+    const renderText = termHighlighter(terms);
     const keyPoints = ["S", "A"].includes(story.level) ? readingFacts([
       ["本次新增", story.update], ["当前进展", story.status || story.summary], ["下一个观察节点", story.watch]
-    ], seen) : "";
+    ], seen, renderText) : "";
     const summary = newText(story.summary, seen);
+    const dek = summary.length ? `<div class="dek">${articleParagraphs(summary, renderText)}</div>` : "";
     const quickNotes = keyPoints || readingFacts([
       ["本次新增", story.update], ["当前进展", story.status], ["下一个观察节点", story.watch]
-    ], seen);
+    ], seen, renderText);
     const topic = topicId(story);
     const series = seriesFor(topic);
     const timeline = ["A", "S"].includes(story.level) ? articleTimeline(entry, back) : "";
     const reported = textList(story.reported)[0] || (readTime(story.reportedAt) !== null ? `${timeText(readTime(story.reportedAt))}（北京时间）` : "");
     const sameContext = history.state?.reader === true;
     app.innerHTML = `<article class="article"><a class="back" href="${href(back)}"${sameContext ? " data-back-feed" : ""}>返回${back.get("view") === "saved" ? "稍后读" : isDaily(back) ? "每日重大事件" : isSearch(back) ? "搜索结果" : query.get("topic") ? "专题" : back.has("edition") ? "本期简报" : isAllNews(back) ? "全部新闻" : "要闻"}</a>
-      <div class="desk">${esc(story.channel || story.category)}</div><h1 tabindex="-1">${esc(story.title)}</h1><div class="byline">${safeUrl(story.url) ? `<a target="_blank" rel="noopener noreferrer" href="${esc(safeUrl(story.url))}">${esc(story.source || "来源报道")}</a>` : ""}${reported ? `<span>${esc(reported)}</span>` : ""}<button class="save-story" type="button" data-save="${esc(accessKey(entry))}" aria-pressed="${savedArticles().has(accessKey(entry))}">${savedArticles().has(accessKey(entry)) ? "已收藏" : "收藏"}</button></div>${summary.length ? `<div class="dek">${articleParagraphs(summary)}</div>` : ""}${quickNotes}
+      <div class="desk">${esc(story.channel || story.category)}</div><h1 tabindex="-1">${esc(story.title)}</h1><div class="byline">${safeUrl(story.url) ? `<a target="_blank" rel="noopener noreferrer" href="${esc(safeUrl(story.url))}">${esc(story.source || "来源报道")}</a>` : ""}${reported ? `<span>${esc(reported)}</span>` : ""}<button class="save-story" type="button" data-save="${esc(accessKey(entry))}" aria-pressed="${savedArticles().has(accessKey(entry))}">${savedArticles().has(accessKey(entry)) ? "已收藏" : "收藏"}</button></div>${dek}${quickNotes}
       ${topicLink(story, `查看完整专题 · ${series.length} 条进展`)}${picture(story, true)}
-      <div class="body">${articleContent(story, seen, citations.links)}${supportingVisuals(story)}${articleGlossary(story)}
+      <div class="body">${articleContent(story, seen, citations.links, renderText)}${supportingVisuals(story)}${articleGlossary(terms)}
       ${citations.list ? `<h2>原文与来源</h2><ol class="all-links">${citations.list}</ol>` : ""}${timeline}
       <p class="all-links">${topic ? `<a href="${topicUrl(topic)}">专题 · ${esc(topicLabel(story))}</a> · ` : ""}<a href="${editionUrl(entry.edition.id)}">查看本期简报</a></p></div>
-      ${prev || next ? `<nav class="pager" aria-label="连续阅读"><div>${prev ? `<small>上一条</small>${titledLink(prev, back)}` : ""}</div><div>${next ? `<small>下一条</small>${titledLink(next, back)}` : ""}</div></nav>` : ""}</article>`;
+      ${prev || next ? `<nav class="pager" aria-label="连续阅读"><div>${prev ? `<small>上一条</small>${titledLink(prev, back)}` : ""}</div><div>${next ? `<small>下一条</small>${titledLink(next, back)}` : ""}</div></nav>` : ""}${terms.length ? termDialog : ""}</article>`;
+    if (terms.length) bindTermDialog(terms);
   }
   function retainPosition(anchor) {
     const expanded = [...document.querySelectorAll("details[data-entry][open]")].map(item => item.dataset.entry);

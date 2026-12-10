@@ -257,6 +257,36 @@ figure img,.thumb { border-radius:0 }
 .article .cover img:not([width]) { width:100%; aspect-ratio:3 / 2 }
 .article .dek { font:20px/1.7 var(--serif) }
 .article .body a,.byline a,.daily-related a { color:var(--accent) }
+.article-term {
+  border:0;
+  padding:0;
+  background:transparent;
+  color:var(--accent);
+  font:inherit;
+  text-decoration:underline dotted;
+  text-underline-offset:.18em;
+}
+.article-term:hover { text-decoration-style:solid }
+.term-dialog {
+  width:min(480px,calc(100% - 32px));
+  max-height:calc(100% - 32px);
+  border:1px solid var(--rule);
+  border-top:3px solid var(--accent);
+  padding:0;
+  background:var(--paper);
+  color:var(--ink);
+}
+.term-dialog::backdrop { background:rgb(32 31 29 / .34) }
+.term-dialog-content { padding:18px 22px }
+.term-dialog form { float:inline-end; margin:0 0 6px 12px }
+.term-dialog button { min-height:44px; padding:0 12px; border:1px solid var(--control-rule); border-radius:4px; background:transparent; color:var(--accent) }
+.term-dialog h2 { margin:6px 0 12px }
+.term-dialog p { clear:both; margin:0 0 10px }
+.term-dialog a { color:var(--accent); text-decoration:underline; text-underline-offset:3px }
+@media(max-width:560px) {
+  .term-dialog { inset:auto 0 0; margin:0 auto; max-height:75%; }
+  .term-dialog-content { padding-bottom:max(18px,env(safe-area-inset-bottom)) }
+}
 ::selection { background:#edddd0; color:var(--ink) }
 @media(max-width:700px) {
   .masthead .shell { min-height:0; padding-block:8px 0 }

@@ -108,6 +108,21 @@ assert.doesNotMatch(app.innerHTML,/unlisted.example/);
 assert.match(app.innerHTML,/返回全部新闻/);
 console.log('Article context fields, valid source jumps and return to all news passed.');
 
+primary.sections[0].paragraphs.push('Sx5848 和 XS.5848 与 S.5848 不同。S.5848 仅标一次；机构简称 FERC。<img src=x>');
+primary.glossary = [
+  {term:'S.5848', definition:'法案编号', url:'https://www.govinfo.gov/legislation'},
+  {term:'联邦能源监管委员会', aliases:['FERC'], definition:'联邦机构', url:'https://www.ferc.gov/what-ferc-does'},
+  {term:'无效来源', definition:'无效', url:'https://user:password@example.org/'},
+];
+vm.runInContext('startNews(topicArchive)',script);
+assert.equal([...app.innerHTML.matchAll(/class="article-term"/g)].length, 2);
+assert.match(app.innerHTML, /Sx5848 和 XS\.5848 与 <button[^>]+>S\.5848<\/button> 不同。S\.5848 仅标一次/);
+assert.match(app.innerHTML, /<button[^>]+>FERC<\/button>。&lt;img src=x&gt;/);
+assert.match(app.innerHTML, /<dialog[^>]+aria-describedby="term-definition"/);
+assert.match(app.innerHTML, /<dt>联邦能源监管委员会<\/dt>/);
+assert.doesNotMatch(app.innerHTML, /无效来源|<img src=x>/);
+console.log('Glossary links match whole abbreviations once and preserve escaped article text.');
+
 location.search='?r=24h&view=all&channel=时事&region=北美&level=S';
 vm.runInContext('startNews(topicArchive)', script);
 const timeLinks = [...app.innerHTML.matchAll(/href="\?(?<query>r=(?:today|yesterday|3d)[^"]+)"/g)];
