@@ -1,0 +1,272 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261210t0559z",
+  "windowStart": "2026-12-10T05:06:26Z",
+  "windowEnd": "2026-12-10T05:59:09Z",
+  "publishedAt": "2026-12-10T06:00:53Z",
+  "label": "12月10日14时版",
+  "total": 3,
+  "counts": {
+    "S": 0,
+    "A": 2,
+    "B": 1,
+    "C": 0
+  },
+  "story_ids": [
+    "australia-social-media-six-month-evaluation-20261210",
+    "us-senate-funding-cloture-failed-20261209",
+    "ethiopian-airlines-lam-management-contract-20261208"
+  ],
+  "coverage": "本窗口及滚动补查已核实3篇跨窗口报道；12频道与11地区独立连续覆盖尚不完整。",
+  "crossWindowCount": 3,
+  "stories": [
+    {
+      "id": "australia-social-media-six-month-evaluation-20261210",
+      "level": "A",
+      "channel": "社会、文化与公共政策",
+      "region": "大洋洲",
+      "title": "澳大利亚公布社交媒体年龄限制半年评估：未成年人账户持有率下降，但使用仍普遍",
+      "summary": "澳大利亚网络安全监管机构公布新一轮追踪调查，显示受年龄限制平台的未成年人账户持有比例由约49%降至42%，政策执行仍存在缺口。",
+      "source": "澳大利亚eSafety Commissioner",
+      "url": "https://www.esafety.gov.au/research/social-media-age-restrictions-evaluation/six-months-on-snapshot",
+      "reported": "2026-12-10",
+      "event": "2026-12-10",
+      "topic": {
+        "id": "australia-social-media-minimum-age",
+        "label": "澳大利亚社交媒体年龄限制"
+      },
+      "update": "12月10日发布半年跟踪调查，补充12月9日已刊TikTok罚款通知之外的政策效果证据。跨窗口补报。",
+      "crossWindow": true,
+      "evidence": "监管机构半年评估网页及实施时间线、Reuters与The Guardian独立报道。调查为描述性追踪，不单独证明因果关系；官方评估页标注更新日期12月9日、实施时间线列发布日12月10日。",
+      "sections": [
+        {
+          "title": "账户减少与使用行为之间的差距",
+          "paragraphs": [
+            "澳大利亚自2025年12月10日起要求适用年龄限制的社交媒体平台采取合理措施，防止未满16岁的用户持有账户。实施一周年之际，网络安全监管机构eSafety发布半年跟踪调查，对比2025年11月至12月的基线调查及2026年6月至8月的后续调查。研究跟踪同一批儿童和家庭，而不是比较两个完全不同的人群。",
+            "路透社援引监管数据报道，持有社交媒体账户的受访未成年人比例约从49%下降至42%，与实施三个月时相比未继续明显下降。约三成受访儿童报告曾有账户因年龄限制被关闭或停用。部分儿童仍可在不登录的情况下浏览平台内容，说明账户持有比例与实际接触社交媒体的程度需要分别评估。"
+          ]
+        },
+        {
+          "title": "监管加强与长期效果评估",
+          "paragraphs": [
+            "澳大利亚议会今年9月扩大了监管机构调查平台合规情况的权限，包括要求平台及相关第三方提供文件和信息。12月9日，eSafety发出针对TikTok的首张相关罚款通知，金额36.4万澳元，所涉事项是涉嫌未履行强制文件提交要求，并非对平台违反最低年龄义务的最终裁定。",
+            "监管机构认为，儿童与家长对于社交媒体是否属于日常生活必需品的看法出现一定变化，但总体行为改变仍有限。该调查旨在描述政策实施后的变化，不能仅据此认定全部变化由年龄限制造成，也不足以判断政策对心理健康及网络伤害的长期影响。"
+          ]
+        }
+      ],
+      "why": "这是全球较早实施全国性社交媒体年龄限制的制度，其跟踪数据为其他国家的立法和执行评估提供实证参考。",
+      "impact": "平台需要在年龄识别、隐私保护和合规证明之间取得平衡；实际儿童安全效果仍需进一步观察。",
+      "watch": "eSafety两年跟踪评估后续报告及平台合规执法结果。",
+      "sources": [
+        {
+          "name": "eSafety监管实施时间线",
+          "url": "https://www.esafety.gov.au/about-us/industry-regulation/social-media-age-restrictions"
+        },
+        {
+          "name": "eSafety首张罚款通知",
+          "url": "https://www.esafety.gov.au/newsroom/media-releases/esafety-issues-first-infringement-notice-for-alleged-failure-to-comply-with-new-social-media-minimum-age-evidence-gathering-powers"
+        },
+        {
+          "name": "Reuters",
+          "url": "https://www.reuters.com/legal/litigation/australia-marks-first-year-world-first-teen-social-media-ban-with-mixed-results-2026-12-10/"
+        },
+        {
+          "name": "The Guardian",
+          "url": "https://www.theguardian.com/australia-news/2026/dec/10/one-year-into-australias-world-leading-social-media-ban-what-has-changed-it-depends-who-you-ask"
+        }
+      ],
+      "glossary": [
+        {
+          "term": "社交媒体",
+          "definition": "通过网络支持用户创建、分享内容并与其他用户互动的服务，通常包括社交网络、内容分享及在线社区等形式。",
+          "url": "https://en.wikipedia.org/wiki/Social_media"
+        }
+      ],
+      "category": "社会、文化与公共政策",
+      "details": [
+        "澳大利亚自2025年12月10日起要求适用年龄限制的社交媒体平台采取合理措施，防止未满16岁的用户持有账户。实施一周年之际，网络安全监管机构eSafety发布半年跟踪调查，对比2025年11月至12月的基线调查及2026年6月至8月的后续调查。研究跟踪同一批儿童和家庭，而不是比较两个完全不同的人群。",
+        "路透社援引监管数据报道，持有社交媒体账户的受访未成年人比例约从49%下降至42%，与实施三个月时相比未继续明显下降。约三成受访儿童报告曾有账户因年龄限制被关闭或停用。部分儿童仍可在不登录的情况下浏览平台内容，说明账户持有比例与实际接触社交媒体的程度需要分别评估。",
+        "澳大利亚议会今年9月扩大了监管机构调查平台合规情况的权限，包括要求平台及相关第三方提供文件和信息。12月9日，eSafety发出针对TikTok的首张相关罚款通知，金额36.4万澳元，所涉事项是涉嫌未履行强制文件提交要求，并非对平台违反最低年龄义务的最终裁定。",
+        "监管机构认为，儿童与家长对于社交媒体是否属于日常生活必需品的看法出现一定变化，但总体行为改变仍有限。该调查旨在描述政策实施后的变化，不能仅据此认定全部变化由年龄限制造成，也不足以判断政策对心理健康及网络伤害的长期影响。"
+      ],
+      "photo": {
+        "kind": "reference-photo",
+        "url": "/media/9f73e6926856fa6259f14ee56ad3385ddcd9c31f2a7576bd6276f1ae311127c8.webp",
+        "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Social_media_apps.jpg/960px-Social_media_apps.jpg",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Social_media_apps.jpg",
+        "credit": "Theresepersonne（经尺寸及格式调整）",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "label": "2022年5月3日拍摄的手机社交媒体应用资料图",
+        "alt": "手机屏幕上的社交媒体应用图标",
+        "width": 656,
+        "height": 960
+      }
+    },
+    {
+      "id": "us-senate-funding-cloture-failed-20261209",
+      "level": "A",
+      "channel": "国际政治与外交",
+      "region": "北美",
+      "title": "美国参议院临时拨款程序性表决受阻，政府停摆风险尚未解除",
+      "summary": "美国参议院12月9日未能以足够票数推进其临时拨款立法方案，表决为45票赞成、50票反对；两院仍须在现行资金授权届满前协调。",
+      "source": "美国参议院民主党党团",
+      "url": "https://www.democrats.senate.gov/2026/12/09/wrap-up-for-wednesday-december-9-2026",
+      "reported": "2026-12-09",
+      "event": "2026-12-09",
+      "eventAt": "2026-12-09T18:48:00-05:00",
+      "topic": {
+        "id": "us-federal-budget-2026",
+        "label": "美国联邦预算与停摆风险"
+      },
+      "update": "继众议院通过临时拨款案后，参议院更广泛方案程序性投票未获通过。跨窗口补报。",
+      "crossWindow": true,
+      "evidence": "参议院新闻处会议时间线、参议院民主党党团表决记录、众议院拨款委员会公告、AP与Reuters报道。程序性投票失败不等同于拨款案最终否决。",
+      "sections": [
+        {
+          "title": "参议院方案未达到程序门槛",
+          "paragraphs": [
+            "美国参议院12月9日当地时间18时48分对推进H.R.2913号法案的程序性动议进行表决，45票赞成、50票反对，未达到结束辩论所需的60票门槛。参议院新闻处记录显示，多数党领袖随后提出重新审议动议。H.R.2913在这一阶段充当临时拨款立法的载体，而非已经生效的拨款法律。",
+            "参议院领导层原拟将临时资金安排与农业、国防和其他政策事项合并推进。由于各方对合并方案的范围和立法路径尚未形成一致意见，程序受阻。美联社报道，部分民主党议员虽然反对推进该组合方案，但仍表明愿意谈判以避免停摆。"
+          ]
+        },
+        {
+          "title": "众议院已有替代方案，仍需完成两院程序",
+          "paragraphs": [
+            "众议院同日以344票对74票通过另一项方案，拟将多数联邦部门的临时资金授权延长至2027年3月19日，并为立法部门、军事建设与退伍军人事务提供完整财政年度拨款。参议院新闻处记录还显示，参议院多数党领袖于当天晚间针对包含众议院方案的另一立法载体H.R.1520提出结束辩论动议。",
+            "此前于9月2日签署的H.R.6500号法律为相关联邦机构提供资金至12月11日。若新的拨款立法不能及时获得两院一致通过及总统签署，部分尚未获得全年拨款的机构仍面临资金中断。当前尚未发生本轮停摆，后续安排取决于参议院表决及两院协商。"
+          ]
+        }
+      ],
+      "why": "两院推进路径出现新的程序障碍，距离资金到期时间已经很短，涉及联邦公共服务的连续性。",
+      "impact": "若资金授权到期而未延续，未获其他拨款的部分部门可能暂停非必要业务；这仍是条件性风险。",
+      "watch": "12月10日至11日参议院后续表决、两院一致文本和总统签署情况。",
+      "sources": [
+        {
+          "name": "美国参议院新闻处",
+          "url": "https://www.dailypress.senate.gov/?gsid=e6fda890-82c6-48bb-aaf6-861123b0df04"
+        },
+        {
+          "name": "众议院拨款委员会",
+          "url": "https://appropriations.house.gov/news/press-releases/house-passes-bill-keep-government-open-enact-milcon-va-and-leg-branch"
+        },
+        {
+          "name": "白宫9月2日签署公告",
+          "url": "https://www.whitehouse.gov/briefings-statements/2026/09/congressional-bill-h-r-6500-signed-into-law/"
+        },
+        {
+          "name": "Reuters",
+          "url": "https://www.reuters.com/world/us/us-senate-fails-advance-its-own-government-funding-bill-avert-shutdown-2026-12-10/"
+        },
+        {
+          "name": "AP",
+          "url": "https://apnews.com/article/5d2a74b96dc631f635f292c504b1c45b"
+        }
+      ],
+      "glossary": [
+        {
+          "term": "结束辩论程序（cloture）",
+          "definition": "议会用以限制或结束某项议事辩论、推动进入下一程序的机制。在美国参议院，多数立法事项的结束辩论动议通常需要五分之三的全体正式参议员支持。",
+          "url": "https://en.wikipedia.org/wiki/Cloture"
+        }
+      ],
+      "category": "国际政治与外交",
+      "details": [
+        "美国参议院12月9日当地时间18时48分对推进H.R.2913号法案的程序性动议进行表决，45票赞成、50票反对，未达到结束辩论所需的60票门槛。参议院新闻处记录显示，多数党领袖随后提出重新审议动议。H.R.2913在这一阶段充当临时拨款立法的载体，而非已经生效的拨款法律。",
+        "参议院领导层原拟将临时资金安排与农业、国防和其他政策事项合并推进。由于各方对合并方案的范围和立法路径尚未形成一致意见，程序受阻。美联社报道，部分民主党议员虽然反对推进该组合方案，但仍表明愿意谈判以避免停摆。",
+        "众议院同日以344票对74票通过另一项方案，拟将多数联邦部门的临时资金授权延长至2027年3月19日，并为立法部门、军事建设与退伍军人事务提供完整财政年度拨款。参议院新闻处记录还显示，参议院多数党领袖于当天晚间针对包含众议院方案的另一立法载体H.R.1520提出结束辩论动议。",
+        "此前于9月2日签署的H.R.6500号法律为相关联邦机构提供资金至12月11日。若新的拨款立法不能及时获得两院一致通过及总统签署，部分尚未获得全年拨款的机构仍面临资金中断。当前尚未发生本轮停摆，后续安排取决于参议院表决及两院协商。"
+      ],
+      "photo": {
+        "kind": "reference-photo",
+        "url": "/media/fb377971aa968b0809bdc38a2f7480cdeb25dbd9b1446c800127d05be1f5b6a5.webp",
+        "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/West_Front_of_the_Capitol_January_2013_%288364482927%29.jpg/960px-West_Front_of_the_Capitol_January_2013_%288364482927%29.jpg",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:West_Front_of_the_Capitol_January_2013_%288364482927%29.jpg",
+        "credit": "Architect of the Capitol（经尺寸及格式调整）",
+        "license": "Public domain (US government work)",
+        "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "label": "2013年1月9日，美国国会大厦西侧资料照片",
+        "alt": "美国国会大厦西立面",
+        "width": 960,
+        "height": 640
+      }
+    },
+    {
+      "id": "ethiopian-airlines-lam-management-contract-20261208",
+      "level": "B",
+      "channel": "商业与企业",
+      "region": "非洲",
+      "title": "埃塞俄比亚航空签约管理莫桑比克国航，交易不涉及股权收购",
+      "summary": "莫桑比克政府批准由埃塞俄比亚航空管理国有航空公司LAM；当地广播报道合同期限为十年，拟从2027年1月开始实施。",
+      "source": "Rádio Moçambique",
+      "url": "https://www.rm.co.mz/governo-entrega-gestao-da-lam-a-ethiopian-airlines-por-dez-anos/",
+      "reported": "2026-12-09",
+      "event": "2026-12-08",
+      "topic": {
+        "id": "mozambique-lam-restructuring",
+        "label": "莫桑比克国航重组"
+      },
+      "update": "补报12月8日签署的管理合同及12月9日披露的期限、非股权安排。",
+      "crossWindow": true,
+      "evidence": "莫桑比克国家广播援引内阁发言人、Lusa报道总统讲话、Birr Metrics转载企业CEO向Reuters的说明。合同全文尚未取得。",
+      "details": [
+        "12月8日，莫桑比克内阁批准国有持股管理机构与埃塞俄比亚航空签订管理合同，双方于埃塞俄比亚总理访问马普托期间完成签署。莫桑比克广播电台9日援引政府发言人称，管理期限为十年，计划从2027年1月启动。",
+        "埃塞俄比亚航空将派出管理和技术人员，并在接管业务前提交经营计划。公司首席执行官向路透社确认不购买LAM股权，因此本次是管理安排而非股权收购。管理费、绩效指标和其他财务承诺尚未公开确认。"
+      ],
+      "why": "通过跨国管理合同改善国有航司经营，而非通过出售股权引入投资者。",
+      "impact": "经营效率和航线布局可能调整，具体变化取决于后续经营计划。",
+      "watch": "经营计划、2027年1月管理交接及合同实施。",
+      "sources": [
+        {
+          "name": "Lusa",
+          "url": "https://clubofmozambique.com/news/mozambique-chapo-highlights-ethiopian-management-of-lam-and-announces-bilateral-commission-for-2027/"
+        },
+        {
+          "name": "Birr Metrics",
+          "url": "https://birrmetrics.com/ethiopian-airlines-to-take-over-management-of-mozambiques-national-carrier-without-acquiring-shares/"
+        },
+        {
+          "name": "ch-aviation",
+          "url": "https://www.ch-aviation.com/news/174839-ethiopian-airlines-to-take-over-management-of-airmozambique"
+        }
+      ],
+      "category": "商业与企业",
+      "photo": {
+        "kind": "reference-photo",
+        "url": "/media/b4e3ae900f5247937373ec9b9b43cd5a859bd20e6fdc09eaedefb6849ef2a09f.webp",
+        "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Embraer_Emb190-100IGW_%27C9-EMB%27_LAM_Mozambique_%2815887820640%29.jpg/960px-Embraer_Emb190-100IGW_%27C9-EMB%27_LAM_Mozambique_%2815887820640%29.jpg",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Embraer_Emb190-100IGW_%27C9-EMB%27_LAM_Mozambique_%2815887820640%29.jpg",
+        "credit": "Alan Wilson（经尺寸及格式调整）",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+        "label": "2014年9月16日，南非约翰内斯堡机场的莫桑比克航空客机资料图",
+        "alt": "莫桑比克航空Embraer 190客机",
+        "width": 960,
+        "height": 640
+      }
+    }
+  ],
+  "market": [],
+  "schedule": [
+    {
+      "time": "2026-12-10T21:30:00+08:00",
+      "title": "美国11月CPI及实际收入",
+      "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm"
+    },
+    {
+      "time": "2026-12-15T21:30:00+08:00",
+      "title": "美国11月PPI",
+      "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm"
+    },
+    {
+      "time": "2026-12-16T23:00:00+08:00",
+      "title": "美国9月雇员薪酬成本",
+      "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm"
+    },
+    {
+      "time": "2026-12-17T21:30:00+08:00",
+      "title": "美国11月进出口价格指数",
+      "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm"
+    }
+  ]
+}
