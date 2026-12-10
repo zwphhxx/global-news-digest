@@ -106,7 +106,9 @@ def prepare(content, output):
         path = (output / url.lstrip("/")).resolve()
         return path.is_relative_to((output / "media").resolve()) and path.is_file() and path.stat().st_size > 0
     verify_media(rows, present)
-    prepare_reports(content / "voices", output / "voices-reports.json")
+    voices_path = output / "voices-reports.json"
+    prepare_reports(content / "voices", voices_path)
+    verify_media(json.loads(voices_path.read_text(encoding="utf-8"))["reports"], present)
     (output / "news-data.json").write_text(json.dumps(archive, ensure_ascii=False, separators=(",", ":")))
     recent = recent_news(archive, overlays)
     recent_path = output / "news-recent.json"

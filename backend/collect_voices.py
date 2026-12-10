@@ -6,14 +6,20 @@ from email.utils import parsedate_to_datetime
 import gzip
 from html import unescape
 import json
+import os
 from pathlib import Path
 import re
 from urllib.parse import urlencode, urljoin, urlsplit
 from urllib.request import Request, urlopen
 from xml.etree import ElementTree
-from voices_zh import chinese_translator, localize
-from voices_research import research
-from voices_report import hour_id, load_news, make_report, new_items, read_report, reports
+if __package__:
+    from .voices_zh import chinese_translator, localize
+    from .voices_research import research
+    from .voices_report import hour_id, load_news, make_report, new_items, read_report, reports
+else:
+    from voices_zh import chinese_translator, localize
+    from voices_research import research
+    from voices_report import hour_id, load_news, make_report, new_items, read_report, reports
 
 ROOT = Path(__file__).resolve().parents[1]
 MAX_BYTES = 2_000_000
@@ -26,13 +32,13 @@ OFFICIAL = {
     "fed-policy": ("美联储货币政策", "https://www.federalreserve.gov/feeds/press_monetary.xml", "economy"),
     "ecb": ("欧洲央行", "https://www.ecb.europa.eu/rss/press.html", "economy"),
     "boj": ("日本央行", "https://www.boj.or.jp/en/rss/whatsnew.xml", "economy"),
-    "bls": ("美国劳工统计局", "https://www.bls.gov/feed/bls_latest.rss", "economy"),
+    "statcan": ("加拿大统计局", "https://www150.statcan.gc.ca/n1/rss/dai-quo/0-eng.atom", "economy"),
     "un-geneva": ("联合国日内瓦办事处", "https://www.ungeneva.org/news-media/press-releases-list/rss.xml", "world"),
     "eu": ("欧盟委员会", "https://ec.europa.eu/commission/presscorner/api/rss?language=en", "world"),
-    "nz": ("新西兰政府", "https://www.beehive.govt.nz/releases/feed", "world"),
+    "rbnz": ("新西兰储备银行", "https://www.rbnz.govt.nz/feeds/news", "economy"),
     "unevoc": ("联合国教科文组织职业教育中心", "https://connect.unevoc.unesco.org/unevoc_rss.xml", "society"),
     "noaa": ("美国国家海洋和大气管理局", "https://www.noaa.gov/rss.xml", "environment"),
-    "jpl": ("NASA 喷气推进实验室", "https://www.jpl.nasa.gov/feeds/news/", "science"),
+    "nasa": ("NASA", "https://www.nasa.gov/news-release/feed/", "science"),
 }
 PROFILES = {
     "bruceandy.bsky.social": "Andy Bruce", "michaelstone.bsky.social": "Mike Stone",
@@ -121,11 +127,28 @@ def rss(url):
     return items
 
 
+def official_entries(url):
+    root = ElementTree.fromstring(fetch(url))
+    if root.tag == "rss" and root.find("channel") is not None:
+        for item in root.findall("channel/item")[:30]:
+            yield (item.findtext("title"), item.findtext("link"), item.findtext("pubDate"),
+                   item.findtext("description"))
+        return
+    ns = {"atom": "http://www.w3.org/2005/Atom"}
+    if root.tag != f"{{{ns['atom']}}}feed":
+        raise ValueError("Expected an official RSS or Atom feed")
+    for item in root.findall("atom:entry", ns)[:30]:
+        link = next((node.get("href") for node in item.findall("atom:link", ns)
+                     if node.get("rel", "alternate") == "alternate" and node.get("href")), "")
+        published = item.findtext("atom:published", namespaces=ns) or item.findtext("atom:updated", namespaces=ns)
+        yield (item.findtext("atom:title", namespaces=ns), urljoin(url, link) if link else "",
+               published, item.findtext("atom:summary", namespaces=ns))
+
+
 def official(name, url, key, desk):
     rows = []
-    for item in rss(url)[:30]:
-        title, link = clean(item.findtext("title")), safe_url(item.findtext("link"))
-        published = item.findtext("pubDate")
+    for title, link, published, description in official_entries(url):
+        title, link = clean(title), safe_url(link)
         if not title or not link or not published:
             continue
         if key == "ecb" and not any(segment in link for segment in ("/press/key/", "/press/inter/", "/press/pressconf/")):
@@ -138,7 +161,7 @@ def official(name, url, key, desk):
             continue
         if not within_window(when):
             continue
-        description = clean(item.findtext("description"))
+        description = clean(description)
         rows.append({
             "id": link, "title": title, "url": link, "source": name,
             "time": when, "kind": "官方原文", "desk": desk,
@@ -312,6 +335,41 @@ def collect(previous):
     return {"schema": "GLOBAL_VOICES_V1", "checkedAt": NOW.isoformat(timespec="seconds"), "sources": sources}
 
 
+def fill_topic_photos(report, content):
+    pending = [(index, section) for index, section in enumerate(report["sections"]) if not section.get("photo")]
+    if not pending:
+        return
+    secret = os.getenv("GND_OPENAI_API_KEY")
+    if not secret:
+        print(f"Voices images: {len(pending)} topics without images; shared image service is unavailable.")
+        return
+    from cloud_covers import PUBLISHER_HOSTS, render_covers
+    from cloud_publish import request_openai
+
+    jobs = []
+    sections = {}
+    for index, section in pending:
+        story_id = f"topic-{index + 1}"
+        sources = [row["url"] for row in section["sources"]]
+        url = next((url for url in sources if urlsplit(url).netloc in PUBLISHER_HOSTS), sources[0] if sources else "")
+        paragraphs = section["paragraphs"]
+        jobs.append((0, report["id"], {
+            "id": story_id, "title": section["title"], "url": url,
+            "summary": paragraphs[0] if paragraphs else report["summary"],
+            "update": " ".join(paragraphs[1:]),
+            "photoCandidates": [{"sourceUrl": source} for source in sources],
+        }))
+        sections[story_id] = section
+
+    def save(row):
+        photo = row["photo"]
+        sections[row["storyId"]]["photo"] = {**photo, "label": photo.get("alt") or photo.get("label")}
+
+    existing = [section["photo"] for section in report["sections"] if section.get("photo")]
+    render_covers(content, jobs, secret, request_openai, existing, save)
+    print(f"Voices images: {sum(bool(section.get('photo')) for _, section in pending)}/{len(pending)} prepared.")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=ROOT / "frontend/voices-data.json")
@@ -343,6 +401,7 @@ def main():
     data["reportCursor"] = {key: report[key] for key in ("windowEnd", "observedIds")}
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     if report["sections"]:
+        fill_topic_photos(report, arguments.content)
         report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"{report_path.stem}: {len(report['sections'])} sections, {report['coverage']['followUps']} follow-up findings")
 

@@ -6,9 +6,14 @@ import re
 from urllib.parse import parse_qs, urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
-from voices_report import editorial_desk
-from voices_topics import DISCUSSION, STATEMENT_KINDS, link_key
-from voices_zh import usable_chinese
+if __package__:
+    from .voices_report import editorial_desk
+    from .voices_topics import DISCUSSION, STATEMENT_KINDS, link_key
+    from .voices_zh import usable_chinese
+else:
+    from voices_report import editorial_desk
+    from voices_topics import DISCUSSION, STATEMENT_KINDS, link_key
+    from voices_zh import usable_chinese
 
 OFFICIAL_HOSTS = {
     "www.ecb.europa.eu": "欧洲央行", "www.federalreserve.gov": "美联储",
@@ -18,8 +23,8 @@ OFFICIAL_HOSTS = {
     "www.fda.gov": "美国食品药品监督管理局", "www.sec.gov": "美国证券交易委员会",
     "www.bls.gov": "美国劳工统计局", "www.bea.gov": "美国经济分析局",
     "www.ungeneva.org": "联合国日内瓦办事处", "ec.europa.eu": "欧盟委员会",
-    "www.beehive.govt.nz": "新西兰政府", "connect.unevoc.unesco.org": "联合国教科文组织职业教育中心",
-    "www.jpl.nasa.gov": "NASA 喷气推进实验室", "www.noaa.gov": "美国国家海洋和大气管理局",
+    "www.rbnz.govt.nz": "新西兰储备银行", "connect.unevoc.unesco.org": "联合国教科文组织职业教育中心",
+    "www150.statcan.gc.ca": "加拿大统计局", "www.noaa.gov": "美国国家海洋和大气管理局",
 }
 ORIGINAL_ORGANIZATIONS = {
     "blog.cloudflare.com": "Cloudflare", "deepmind.google": "Google DeepMind",
