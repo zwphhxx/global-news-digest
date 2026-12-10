@@ -116,6 +116,7 @@ function archiveItem({report, matchingSections}, context) {
   const title = node("h3");
   title.append(reportLink(report.headline, report, context));
   copy.append(title);
+  if (report.recoveredAt) copy.append(node("p", "补档", "voices-coverage"));
   if (matchingSections.length) {
     const topics = node("ul", "", "voices-archive-topics");
     for (const {index} of matchingSections) {
@@ -262,8 +263,9 @@ export function renderVoices(app, query, data, createTextRenderer) {
   report.sections.forEach((section, index) => body.append(sectionContent(section, report, query, index, paragraph)));
   article.append(body);
 
+  if (report.recoveredAt) article.append(node("p", "本期为事后补档，依据仍可查到的带时间记录来源。", "voices-coverage"));
   const {statements, trends, discussions, sourcesRead, sourcesTotal, unavailable} = report.coverage;
-  const note = node("p", `本期查阅 ${sourcesRead}/${sourcesTotal} 个入口，新线索包括 ${statements} 条公开发言、${trends} 条地区热搜、${discussions} 条社区讨论。`, "voices-coverage");
+  const note = node("p", `本期${report.recoveredAt ? "回查" : "查阅"} ${sourcesRead}/${sourcesTotal} 个入口，新线索包括 ${statements} 条公开发言、${trends} 条地区热搜、${discussions} 条社区讨论。`, "voices-coverage");
   if (unavailable.length) note.append(document.createTextNode(` 本期暂未读到 ${unavailable.join("、")}。`));
   article.append(note);
   const nav = node("nav", "", "voices-report-nav");
