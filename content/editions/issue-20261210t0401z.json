@@ -1,0 +1,404 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261210t0401z",
+  "windowStart": "2026-12-10T02:59:01Z",
+  "windowEnd": "2026-12-10T04:01:30Z",
+  "publishedAt": "2026-12-10T04:03:33Z",
+  "label": "12月10日12时版",
+  "total": 5,
+  "counts": {
+    "S": 0,
+    "A": 4,
+    "B": 1,
+    "C": 0
+  },
+  "story_ids": [
+    "eu-digital-euro-provisional-agreement-20261210",
+    "us-scotus-third-country-removals-arguments-20261209",
+    "nextdc-control-interest-board-response-20261210",
+    "asml-match-act-company-warning-20261209",
+    "sk-hynix-malaysia-backend-consideration-20261210"
+  ],
+  "coverage": "本期新增1篇及跨窗口补报4篇；历史热点复查仍存在覆盖缺口。",
+  "crossWindowCount": 4,
+  "stories": [
+    {
+      "id": "eu-digital-euro-provisional-agreement-20261210",
+      "level": "A",
+      "channel": "宏观经济",
+      "category": "宏观经济",
+      "region": "欧洲",
+      "title": "欧盟就数字欧元与现金保障规则达成临时协议",
+      "summary": "欧盟理事会与欧洲议会就数字欧元法律框架及现金保障达成政治协议，正式批准和实际发行仍待完成。",
+      "source": "欧盟理事会",
+      "url": "https://www.consilium.europa.eu/lt/press/press-releases/2026/12/10/single-currency-package-council-and-parliament-secure-agreement-on-digital-euro-and-cash-safeguards/",
+      "reported": "2026-12-10",
+      "event": "2026-12-10",
+      "topic": {
+        "id": "ecb-digital-euro",
+        "label": "数字欧元与欧洲支付体系"
+      },
+      "update": "此前已报道发行时间目标变化，本次新增临时立法协议；补核此前待核事项。",
+      "evidence": "理事会正式公告及路透独立报道；协议尚未经双方正式批准。",
+      "sections": [
+        {
+          "title": "支付设计与持有上限",
+          "paragraphs": [
+            "欧盟两大立法机构就三项法规的政治协议达成一致，分别处理数字欧元发行框架、非欧元区支付服务商的分销规则，以及纸币和硬币的接受与可获得性。数字欧元拟通过电子钱包提供，并支持无需联网的支付场景，消费者基本持有、转账和收款服务免费。",
+            "欧洲央行将负责制定钱包持有上限，但须遵守欧盟政府根据央行建议确定的总体限额；必要时总体限额可每两年调整。路透报道，欧洲央行行长拉加德曾提出约3000欧元的个人持有上限设想，目的是减轻银行存款转移风险，这并非已最终确定的法定额度。"
+          ]
+        },
+        {
+          "title": "商户接入与现金并存",
+          "paragraphs": [
+            "商户在数字欧元首次面向公众使用后拥有18个月接入期。过渡阶段的商户服务费用上限参照类似支付工具，之后按实际成本确定。现金方面，原则上商户不得拒收欧元现钞，各成员国还须保障现金供应并为电子支付大范围中断作准备。",
+            "下一步仍需完善法规文本并经理事会和议会正式批准。何时首次发行由欧洲央行决定；理事会预计2027年开展试点。此前出现的2029年准备就绪目标不能视为本次协议确定的发行日期。"
+          ]
+        }
+      ],
+      "details": [
+        "欧盟两大立法机构就三项法规的政治协议达成一致，分别处理数字欧元发行框架、非欧元区支付服务商的分销规则，以及纸币和硬币的接受与可获得性。数字欧元拟通过电子钱包提供，并支持无需联网的支付场景，消费者基本持有、转账和收款服务免费。",
+        "欧洲央行将负责制定钱包持有上限，但须遵守欧盟政府根据央行建议确定的总体限额；必要时总体限额可每两年调整。路透报道，欧洲央行行长拉加德曾提出约3000欧元的个人持有上限设想，目的是减轻银行存款转移风险，这并非已最终确定的法定额度。",
+        "商户在数字欧元首次面向公众使用后拥有18个月接入期。过渡阶段的商户服务费用上限参照类似支付工具，之后按实际成本确定。现金方面，原则上商户不得拒收欧元现钞，各成员国还须保障现金供应并为电子支付大范围中断作准备。",
+        "下一步仍需完善法规文本并经理事会和议会正式批准。何时首次发行由欧洲央行决定；理事会预计2027年开展试点。此前出现的2029年准备就绪目标不能视为本次协议确定的发行日期。"
+      ],
+      "why": "欧元区拟建立由公共机构支持的数字支付选项，同时保护现金使用。",
+      "impact": "支付机构可能面临新的基础设施和费率要求；实际影响取决于最终实施规则和公众采用情况。",
+      "watch": "正式立法批准、央行试点设计和最终持有额度。",
+      "sources": [
+        {
+          "name": "Reuters",
+          "url": "https://www.reuters.com/technology/eu-institutions-reach-agreement-legal-framework-digital-euro-2026-12-10/"
+        }
+      ],
+      "glossary": [
+        {
+          "term": "数字欧元",
+          "definition": "欧洲央行探索的欧元区零售央行数字货币，是现有现金的数字化补充。",
+          "url": "https://en.wikipedia.org/wiki/Digital_euro"
+        }
+      ],
+      "crossWindow": true,
+      "photo": {
+        "kind": "reference-photo",
+        "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/ECB_building_October_2012.jpg/960px-ECB_building_October_2012.jpg",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:ECB_building_October_2012.jpg",
+        "credit": "Ypsilon from Finland",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "label": "2012年10月，法兰克福欧元塔及欧元雕塑资料照片",
+        "alt": "欧元塔及欧元雕塑",
+        "url": "/media/7bd1ffe1fa80568be616dcadbc2a70462774fa4ceee1305f3f09279bdf9d0fec.webp",
+        "width": 720,
+        "height": 960
+      }
+    },
+    {
+      "id": "us-scotus-third-country-removals-arguments-20261209",
+      "level": "A",
+      "channel": "社会、文化与公共政策",
+      "category": "社会、文化与公共政策",
+      "region": "北美",
+      "title": "美国最高法院审理第三国遣返政策，争议集中于通知与救济程序",
+      "summary": "最高法院12月9日举行口头辩论，审查移民被遣返至第三国前应享有的程序保障，尚未作出终局判决。",
+      "source": "美国最高法院",
+      "url": "https://www.supremecourt.gov/oral_arguments/argument_transcripts/2026/26-426_g2bh.pdf",
+      "reported": "2026-12-09",
+      "event": "2026-12-09",
+      "topic": {
+        "id": "us-immigration-enforcement",
+        "label": "美国移民执法与司法审查"
+      },
+      "update": "最高法院正式举行口头辩论；跨窗口补报。",
+      "evidence": "法院庭审记录及9月29日命令；AP、Reuters分别报道。法官提问不构成裁判，双方对风险的描述仍属诉讼主张。",
+      "sections": [
+        {
+          "title": "争议并非仅限于能否遣返",
+          "paragraphs": [
+            "美国最高法院在华盛顿审理国土安全部诉D.V.D.案（案号26-426）。争议涉及在原籍国以外寻找接收国时，政府在执行遣返令之前应履行何种通知和审查义务。政府主张，一些无法返回原籍国的人员只能通过第三国安排离境；挑战方则要求在离境前获得提出迫害或酷刑风险的机会。",
+            "今年2月，马萨诸塞州联邦地区法院作出不利于政府的裁决，上诉法院于9月维持了其主要部分。最高法院9月29日暂缓执行原裁决并同意受理案件。该院要求双方讨论下级法院的管辖权、集体救济权限以及政策是否违反移民法律和有关酷刑保护的规定。"
+          ]
+        },
+        {
+          "title": "最高法院关注通知时间",
+          "paragraphs": [
+            "庭审中，包括保守派在内的多名法官询问现行通知时间是否足以让当事人寻求律师和表达风险。美联社报道，卡瓦诺大法官讨论了将通知时间延长至72小时的可能性，其他法官则质疑下级法院能否对广泛群体发布救济命令。",
+            "此次庭审没有改变现有政策的执行状态。对政策合法性以及程序底线的判断仍须以法院正式裁判为准；路透预计判决最迟于下一年6月底作出。"
+          ]
+        }
+      ],
+      "details": [
+        "美国最高法院在华盛顿审理国土安全部诉D.V.D.案（案号26-426）。争议涉及在原籍国以外寻找接收国时，政府在执行遣返令之前应履行何种通知和审查义务。政府主张，一些无法返回原籍国的人员只能通过第三国安排离境；挑战方则要求在离境前获得提出迫害或酷刑风险的机会。",
+        "今年2月，马萨诸塞州联邦地区法院作出不利于政府的裁决，上诉法院于9月维持了其主要部分。最高法院9月29日暂缓执行原裁决并同意受理案件。该院要求双方讨论下级法院的管辖权、集体救济权限以及政策是否违反移民法律和有关酷刑保护的规定。",
+        "庭审中，包括保守派在内的多名法官询问现行通知时间是否足以让当事人寻求律师和表达风险。美联社报道，卡瓦诺大法官讨论了将通知时间延长至72小时的可能性，其他法官则质疑下级法院能否对广泛群体发布救济命令。",
+        "此次庭审没有改变现有政策的执行状态。对政策合法性以及程序底线的判断仍须以法院正式裁判为准；路透预计判决最迟于下一年6月底作出。"
+      ],
+      "why": "案件将检验行政机关遣返权限与移民法律程序之间的边界。",
+      "impact": "可能影响跨境遣返合作、移民法律援助和个体申诉程序。",
+      "watch": "最高法院正式判决及国土安全部后续执行指引。",
+      "sources": [
+        {
+          "name": "最高法院受理命令",
+          "url": "https://www.supremecourt.gov/orders/courtorders/092926zr2_1a7d.pdf"
+        },
+        {
+          "name": "Reuters",
+          "url": "https://www.reuters.com/legal/government/supreme-court-weighs-trump-deportations-countries-where-migrants-have-no-ties-2026-12-09/"
+        },
+        {
+          "name": "AP / NBC Chicago",
+          "url": "https://www.nbcchicago.com/news/national-international/supreme-court-deportations-third-countries/4026664/"
+        }
+      ],
+      "glossary": [
+        {
+          "term": "不推回原则",
+          "definition": "国际法中的保护原则，限制国家将个人送往其可能遭遇迫害或其他严重伤害的地方。",
+          "url": "https://en.wikipedia.org/wiki/Non-refoulement"
+        }
+      ],
+      "crossWindow": true,
+      "photo": {
+        "kind": "reference-photo",
+        "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/United_States_Supreme_Court_front.jpg/960px-United_States_Supreme_Court_front.jpg",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:United_States_Supreme_Court_front.jpg",
+        "credit": "Kurt Kaiser",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "label": "2019年7月，美国最高法院大楼资料照片",
+        "alt": "华盛顿美国最高法院大楼",
+        "url": "/media/ac1cfb8c66a41a9e513dc1632882226a7970f0ac1b9af4e3295f158a3fd34b44.webp",
+        "width": 960,
+        "height": 720
+      }
+    },
+    {
+      "id": "nextdc-control-interest-board-response-20261210",
+      "level": "A",
+      "channel": "商业与企业",
+      "category": "商业与企业",
+      "region": "大洋洲",
+      "title": "澳大利亚NEXTDC确认接触其他潜在收购方，董事会回应竞争对手增持",
+      "summary": "NEXTDC董事会披露竞争对手关联投资工具可能持有19.9%的相关权益，公司已与其他潜在交易方接触，暂无正式控制权报价。",
+      "source": "NEXTDC交易所公告",
+      "url": "https://company-announcements.afr.com/asx/nxt/31c109f3-f41b-11f1-8a57-224fb64a3c2f.pdf#page=2",
+      "reported": "2026-12-10",
+      "event": "2026-12-10",
+      "topic": {
+        "id": "nextdc-control-transaction",
+        "label": "NEXTDC控制权交易"
+      },
+      "update": "董事会发布正式公告并确认其他洽谈对象；此前待核候选补报。",
+      "evidence": "公司12月10日披露文件、Reuters及Kalkine报道。19.9%为公司根据已披露权益和媒体报道估计，尚非全部经最终持股公告确认。",
+      "sections": [
+        {
+          "title": "权益比例与实际表决权不同",
+          "paragraphs": [
+            "NEXTDC称，由Goodman与Digital Realty共同拥有的投资工具在12月9日以每股12.25澳元约定收购公司5%的股份，交易后已披露的相关权益为14.9%。盘后另一次增持可能将这一比例进一步推升至19.9%，但公司发布公告时尚未看到覆盖该次增持的最新权益通知。",
+            "其中9.9%的权益对应与两家银行签署的总收益互换安排。银行持有相关股票，投资工具当前不享有相应的实际表决权；实物交割涉及澳大利亚外国投资审查批准。董事会据此区分了经济敞口、法律口径的相关权益与实际可投票股份。"
+          ]
+        },
+        {
+          "title": "董事会寻求控制权溢价",
+          "paragraphs": [
+            "每股12.25澳元对应约93亿澳元的整体股权估值，但这是少数股权交易价格，并非全体股东获邀接受的控制权报价。董事会认为该价格不足以体现控制权价值，指出公司拥有约740兆瓦的备考已签约容量、已落实的电力及开发用地。",
+            "公司正在接触少数其他有意参与交易的主体。公告同时称截至10月31日可用流动性约81.93亿澳元，包括现金和未使用的融资额度；公司判断现有已签约项目可获得资金支持。该判断具有前瞻性，最终是否出现收购报价仍不确定。"
+          ]
+        }
+      ],
+      "details": [
+        "NEXTDC称，由Goodman与Digital Realty共同拥有的投资工具在12月9日以每股12.25澳元约定收购公司5%的股份，交易后已披露的相关权益为14.9%。盘后另一次增持可能将这一比例进一步推升至19.9%，但公司发布公告时尚未看到覆盖该次增持的最新权益通知。",
+        "其中9.9%的权益对应与两家银行签署的总收益互换安排。银行持有相关股票，投资工具当前不享有相应的实际表决权；实物交割涉及澳大利亚外国投资审查批准。董事会据此区分了经济敞口、法律口径的相关权益与实际可投票股份。",
+        "每股12.25澳元对应约93亿澳元的整体股权估值，但这是少数股权交易价格，并非全体股东获邀接受的控制权报价。董事会认为该价格不足以体现控制权价值，指出公司拥有约740兆瓦的备考已签约容量、已落实的电力及开发用地。",
+        "公司正在接触少数其他有意参与交易的主体。公告同时称截至10月31日可用流动性约81.93亿澳元，包括现金和未使用的融资额度；公司判断现有已签约项目可获得资金支持。该判断具有前瞻性，最终是否出现收购报价仍不确定。"
+      ],
+      "why": "该交易凸显算力基础设施控制权估值与少数股权价格之间的差异。",
+      "impact": "可能影响澳大利亚数据中心行业竞争结构；股权交割和监管批准仍具不确定性。",
+      "watch": "新的权益披露、FIRB审查和正式收购提案。",
+      "sources": [
+        {
+          "name": "Reuters",
+          "url": "https://www.reuters.com/world/asia-pacific/australias-nextdc-talks-with-other-suitors-after-shares-raided-stock-surges-2026-12-10/"
+        },
+        {
+          "name": "Kalkine",
+          "url": "https://kalkinemedia.com/au/stocks/technology/nextdc-asxnxt-asx-50-data-centre-operator-opens-talks-with-interested-parties-amid-a-rival-stake-build"
+        }
+      ],
+      "glossary": [
+        {
+          "term": "公司收购",
+          "definition": "取得一家企业控制权的交易，可通过协商、要约等方式实施。",
+          "url": "https://en.wikipedia.org/wiki/Takeover"
+        }
+      ],
+      "crossWindow": true,
+      "photo": {
+        "kind": "reference-photo",
+        "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Northbridge_Tunnel_eastern_entrance_08.jpg/960px-Northbridge_Tunnel_eastern_entrance_08.jpg",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Northbridge_Tunnel_eastern_entrance_08.jpg",
+        "credit": "Steelkamp",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "label": "2026年5月，澳大利亚珀斯街景，左侧可见NEXTDC数据中心",
+        "alt": "珀斯Northbridge隧道入口与左侧NEXTDC数据中心",
+        "url": "/media/87aa2169e2737887a5008e91832d16c5a91565cafb6aaaf1d4affd5e8a827b44.webp",
+        "width": 960,
+        "height": 640
+      }
+    },
+    {
+      "id": "asml-match-act-company-warning-20261209",
+      "level": "A",
+      "channel": "半导体与先进制造",
+      "category": "半导体与先进制造",
+      "region": "欧洲、中国、北美",
+      "title": "ASML警告美国拟扩大芯片设备出口管制，售后服务亦可能受限",
+      "summary": "ASML回应美国国防授权法案中的MATCH条款，指出新措施可能影响对华设备销售及既有设备服务。",
+      "source": "Reuters",
+      "url": "https://www.reuters.com/world/china/asml-warns-us-bill-that-could-curb-its-china-sales-2026-12-09/",
+      "reported": "2026-12-09",
+      "event": "2026-12-09",
+      "topic": {
+        "id": "chip-export-controls",
+        "label": "芯片设备出口管制"
+      },
+      "update": "在此前荷兰部长拟赴美交涉报道之后，新增ASML正式对媒体表态及议会听证相关回应。",
+      "evidence": "Reuters与Bloomberg分别报道公司声明；美国国会早期提案可查，最新合并文本及最终执行范围仍待核。",
+      "sections": [
+        {
+          "title": "限制可能延伸至较成熟光刻设备",
+          "paragraphs": [
+            "ASML在12月9日就美国国会正在审议的出口管制措施作出回应。MATCH法案的相关条款已纳入国防授权立法议程，拟推动美国盟友与美国协调半导体制造设备出口限制。荷兰、日本等设备生产地的政策因此受到关注。",
+            "ASML最先进的极紫外光刻设备目前已经无法出口中国。新条款若按有关报道所述实施，部分仍可依法出口的深紫外设备及其维修服务也可能面临进一步限制。路透报道，中国业务约占ASML销售额两成；这一比例并不等同于所有相关收入必然受到限制。"
+          ]
+        },
+        {
+          "title": "企业与政府的回应",
+          "paragraphs": [
+            "ASML负责地缘政治事务的代表在荷兰议会听证中指出，维护既有设备需要持续掌握其运行状态，公司担忧禁止维护服务可能削弱其技术监督能力。彭博社另报道，企业管理层担心长期限制会加速竞争替代。荷兰政府则继续反对美国单方面扩大管制的域外影响。",
+            "目前仍处于立法和外交交涉阶段。ASML称具体影响取决于最终规则、实施日期、政府协调及配套指引；因此现阶段不宜直接将拟议措施折算成确定的营业收入损失。"
+          ]
+        }
+      ],
+      "details": [
+        "ASML在12月9日就美国国会正在审议的出口管制措施作出回应。MATCH法案的相关条款已纳入国防授权立法议程，拟推动美国盟友与美国协调半导体制造设备出口限制。荷兰、日本等设备生产地的政策因此受到关注。",
+        "ASML最先进的极紫外光刻设备目前已经无法出口中国。新条款若按有关报道所述实施，部分仍可依法出口的深紫外设备及其维修服务也可能面临进一步限制。路透报道，中国业务约占ASML销售额两成；这一比例并不等同于所有相关收入必然受到限制。",
+        "ASML负责地缘政治事务的代表在荷兰议会听证中指出，维护既有设备需要持续掌握其运行状态，公司担忧禁止维护服务可能削弱其技术监督能力。彭博社另报道，企业管理层担心长期限制会加速竞争替代。荷兰政府则继续反对美国单方面扩大管制的域外影响。",
+        "目前仍处于立法和外交交涉阶段。ASML称具体影响取决于最终规则、实施日期、政府协调及配套指引；因此现阶段不宜直接将拟议措施折算成确定的营业收入损失。"
+      ],
+      "why": "管制讨论从设备交付延伸至长期售后服务，涉及全球半导体供应链。",
+      "impact": "若规则扩大，设备厂商和晶圆厂可能面临维护安排、资本开支及供应商选择变化。",
+      "watch": "国防授权法案最终文本、荷美交涉及实施指引。",
+      "sources": [
+        {
+          "name": "Bloomberg / Taipei Times",
+          "url": "https://www.taipeitimes.com/News/biz/archives/2026/12/10/2003869182"
+        },
+        {
+          "name": "AP",
+          "url": "https://apnews.com/article/d0054b543e6cc7ce79021e20a7278af8"
+        },
+        {
+          "name": "美国国会MATCH早期提案",
+          "url": "https://www.govinfo.gov/content/pkg/BILLS-119s4281is/html/BILLS-119s4281is.htm"
+        }
+      ],
+      "glossary": [
+        {
+          "term": "光刻",
+          "definition": "利用光和感光材料将图形转移至基底的制造技术，是集成电路加工的重要环节。",
+          "url": "https://en.wikipedia.org/wiki/Photolithography"
+        }
+      ],
+      "crossWindow": true,
+      "photo": {
+        "kind": "reference-photo",
+        "sourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/ASML_headquarters_Veldhoven.jpg/960px-ASML_headquarters_Veldhoven.jpg",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:ASML_headquarters_Veldhoven.jpg",
+        "credit": "A ansems",
+        "license": "Public domain",
+        "licenseUrl": "https://commons.wikimedia.org/wiki/File:ASML_headquarters_Veldhoven.jpg",
+        "label": "2008年5月，荷兰费尔德霍芬ASML总部资料照片",
+        "alt": "ASML总部大楼",
+        "url": "/media/c501e7ffd772192643e9e05c1e631d661fd8e7cd07e0ca8428a8df51f96711c8.webp",
+        "width": 960,
+        "height": 720
+      }
+    },
+    {
+      "id": "sk-hynix-malaysia-backend-consideration-20261210",
+      "level": "B",
+      "channel": "半导体与先进制造",
+      "category": "半导体与先进制造",
+      "region": "日韩、东南亚",
+      "title": "SK海力士确认考虑在马来西亚建设存储芯片后道工厂",
+      "summary": "SK海力士向路透确认正在评估马来西亚后道加工设施，具体地点、投资额和规模未确定。",
+      "source": "Reuters",
+      "url": "https://www.reuters.com/world/asia-pacific/south-koreas-sk-hynix-considers-chip-back-end-processing-facility-malaysia-2026-12-10/",
+      "reported": "2026-12-10",
+      "event": "2026-12-10",
+      "topic": {
+        "id": "korea-memory-chip-exports",
+        "label": "韩国存储芯片产业"
+      },
+      "update": "企业确认评估马来西亚后道产能；本轮新增。",
+      "evidence": "路透转述公司回应，The Elec引述产业消息；选址和投产时间不视为公司已确认事实。",
+      "sections": [
+        {
+          "title": "后道产能布局",
+          "paragraphs": [
+            "公司12月10日表示，正在考虑马来西亚的芯片后道生产设施，以提升生产效率并适应存储需求及供应链变化。韩国行业媒体The Elec称项目拟用于传统存储芯片的封装、测试及模组组装，目标在2028年投入运营，但公司未确认具体地点、规模及投资金额。现有后道业务主要布局在韩国和中国；此次评估与美国先进封装投资属于不同项目。"
+          ]
+        }
+      ],
+      "details": [
+        "公司12月10日表示，正在考虑马来西亚的芯片后道生产设施，以提升生产效率并适应存储需求及供应链变化。韩国行业媒体The Elec称项目拟用于传统存储芯片的封装、测试及模组组装，目标在2028年投入运营，但公司未确认具体地点、规模及投资金额。现有后道业务主要布局在韩国和中国；此次评估与美国先进封装投资属于不同项目。"
+      ],
+      "why": "若落地，将增加东南亚存储后道产能布局。",
+      "impact": "项目尚处评估阶段，不能直接推断新增收入或确定资本开支。",
+      "watch": "正式投资决定、选址及产能公告。",
+      "sources": [
+        {
+          "name": "The Elec",
+          "url": "https://www.thelec.net/news/articleView.html?idxno=16330"
+        }
+      ],
+      "glossary": [],
+      "crossWindow": false,
+      "reportedAt": "2026-12-10T03:28:00Z",
+      "photo": {
+        "kind": "reference-photo",
+        "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/SK_hynix_8GB_DDR4_SO-DIMM_laptop_RAM_module_%28Model_HMA81GS6AFR8N-UH%29_001.jpg/960px-SK_hynix_8GB_DDR4_SO-DIMM_laptop_RAM_module_%28Model_HMA81GS6AFR8N-UH%29_001.jpg",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:SK_hynix_8GB_DDR4_SO-DIMM_laptop_RAM_module_%28Model_HMA81GS6AFR8N-UH%29_001.jpg",
+        "credit": "Suyash.dwivedi",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "label": "2026年10月，SK海力士DDR4内存模组资料照片",
+        "alt": "SK海力士DDR4内存模组",
+        "url": "/media/ad2ffd3e2210b35696a73e70546fbda8f0889de9c388e70b646d069287a4a231.webp",
+        "width": 960,
+        "height": 540,
+        "modifications": "resized and converted to WebP"
+      }
+    }
+  ],
+  "market": [],
+  "schedule": [
+    {
+      "time": "2026-12-10T21:30:00+08:00",
+      "title": "美国11月CPI及实际收入",
+      "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm"
+    },
+    {
+      "time": "2026-12-15T21:30:00+08:00",
+      "title": "美国11月PPI",
+      "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm"
+    },
+    {
+      "time": "2026-12-16T23:00:00+08:00",
+      "title": "美国9月雇员薪酬成本",
+      "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm"
+    }
+  ]
+}
