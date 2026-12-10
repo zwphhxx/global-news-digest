@@ -97,7 +97,9 @@ function startNews(archive, loadHistory) {
     if (isDaily(query)) return dailyQuery(selectDay(query.get("day")) || defaultDailyDay());
     if (isVoices(query)) {
       const copy = new URLSearchParams({view: "voices"});
-      if (query.has("voiceIssue")) copy.set("voiceIssue", query.get("voiceIssue"));
+      for (const key of ["voiceIssue", "voiceDay", "voiceQuery", "voicePage"]) {
+        if (query.has(key)) copy.set(key, query.get(key));
+      }
       return copy;
     }
     const copy = new URLSearchParams();
@@ -795,7 +797,8 @@ function startNews(archive, loadHistory) {
     const heading = app.querySelector("h1");
     if (heading) heading.tabIndex = -1;
     document.title = (heading?.textContent || "新闻流") + " · 全球新闻动态";
-    const fragment = restore && query.has("story") && articleFragment(location.hash);
+    const readingVoice = voicesView && query.has("voiceIssue") && !query.has("story");
+    const fragment = (readingVoice || (restore && query.has("story"))) && articleFragment(location.hash);
     if (fragment) {
       focusFragment(fragment);
       return;
@@ -848,11 +851,6 @@ function startNews(archive, loadHistory) {
     if (!url?.startsWith("?")) return;
     const fromRange = anchor.closest(".range-links");
     const toDetail = anchor.hasAttribute("data-open-story");
-    const fromVoices = params();
-    if (toDetail && !fromDetail && isVoices(fromVoices)) {
-      const issue = new URLSearchParams(url).get("voiceIssue");
-      if (issue) history.replaceState(history.state, "", `?${new URLSearchParams({view:"voices", voiceIssue:issue})}`);
-    }
     if (!toDetail || !fromDetail) retainPosition(anchor);
     event.preventDefault();
     const state = toDetail && (history.state?.reader || !fromDetail) ? {reader: true} : {};
@@ -900,6 +898,18 @@ function startNews(archive, loadHistory) {
     render({focus: `#filters select[name="${name}"]`});
   });
   app.addEventListener("submit", event => {
+    if (event.target.id === "voices-filter") {
+      event.preventDefault();
+      const query = new URLSearchParams({view: "voices"});
+      const values = new FormData(event.target);
+      for (const name of ["voiceDay", "voiceQuery"]) {
+        const value = values.get(name)?.trim();
+        if (value) query.set(name, value);
+      }
+      history.pushState({}, "", `?${query}`);
+      render({focus: "h1", scroll: true});
+      return;
+    }
     if (event.target.id === "daily-date") {
       event.preventDefault();
       const day = selectDay(new FormData(event.target).get("day"));

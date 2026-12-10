@@ -15,7 +15,6 @@ else:
 REPORT_SCHEMA = "GLOBAL_VOICE_REPORT_V1"
 ARCHIVE_SCHEMA = "GLOBAL_VOICE_REPORTS_V1"
 ID_FORMAT = re.compile(r"voices-\d{8}t\d{2}z")
-MAX_REPORTS = 72
 
 
 def hour_id(time):
@@ -209,7 +208,7 @@ def load_news(content: Path):
 
 def prepare_reports(directory, output):
     entries = []
-    for path in reports(directory)[:MAX_REPORTS]:
+    for path in reports(directory):
         report = read_report(path)
         del report["observedIds"]
         entries.append(report)

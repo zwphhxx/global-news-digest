@@ -4,6 +4,21 @@ const formatTime = new Intl.DateTimeFormat("zh-CN", {
 });
 const time = value => formatTime.format(new Date(value));
 
+const formatDay = new Intl.DateTimeFormat("en-CA", {
+  timeZone: "Asia/Shanghai", year: "numeric", month: "2-digit", day: "2-digit",
+});
+function byDay(value) {
+  const parts = Object.fromEntries(formatDay.formatToParts(new Date(value)).map(part => [part.type, part.value]));
+  return `${parts.year}-${parts.month}-${parts.day}`;
+}
+
+const clock = new Intl.DateTimeFormat("zh-CN", {
+  timeZone: "Asia/Shanghai", hour: "2-digit", minute: "2-digit", hourCycle: "h23",
+});
+const readableDay = new Intl.DateTimeFormat("zh-CN", {timeZone: "Asia/Shanghai", dateStyle: "long"});
+const normalize = value => String(value ?? "").normalize("NFKC").toLowerCase().trim();
+const pageSize = 12;
+
 function node(tag, text, className) {
   const element = document.createElement(tag);
   if (text) element.textContent = text;
@@ -30,12 +45,130 @@ function sourceLink({label, url}) {
   }
 }
 
-function queryFor(report) {
-  return new URLSearchParams({view: "voices", voiceIssue: report.id});
+function archiveQuery(context) {
+  const query = new URLSearchParams({view: "voices"});
+  for (const key of ["voiceDay", "voiceQuery", "voicePage"]) {
+    if (context.get(key)) query.set(key, context.get(key));
+  }
+  return query;
 }
 
-function reportLink(label, report) {
-  return link(label, `?${queryFor(report)}`);
+function queryFor(report, context) {
+  const query = archiveQuery(context);
+  query.set("voiceIssue", report.id);
+  return query;
+}
+
+function reportLink(label, report, context, sectionIndex) {
+  const fragment = sectionIndex === undefined ? "" : `#article-section-${sectionIndex + 1}`;
+  return link(label, `?${queryFor(report, context)}${fragment}`);
+}
+
+function searchReports(reports, context) {
+  const day = context.get("voiceDay");
+  const keywords = normalize(context.get("voiceQuery")).split(/\s+/).filter(Boolean);
+  return reports.flatMap(report => {
+    if (day && byDay(report.windowEnd) !== day) return [];
+    const intro = normalize([report.headline, report.summary].join(" "));
+    const sections = report.sections.map(section => normalize([section.title, ...section.paragraphs].join(" ")));
+    const full = [intro, ...sections].join(" ");
+    if (keywords.some(keyword => !full.includes(keyword))) return [];
+    const matchingSections = sections.map((text, index) => ({text, index}))
+      .filter(({text}) => !keywords.length || keywords.some(keyword => text.includes(keyword)));
+    return [{report, matchingSections}];
+  });
+}
+
+function filterForm(context) {
+  const form = node("form", "", "search-form voices-filter");
+  form.id = "voices-filter";
+  form.method = "get";
+  const view = node("input");
+  view.type = "hidden";
+  view.name = "view";
+  view.value = "voices";
+  const date = node("input");
+  date.type = "date";
+  date.name = "voiceDay";
+  date.value = context.get("voiceDay") || "";
+  const keyword = node("input");
+  keyword.type = "search";
+  keyword.name = "voiceQuery";
+  keyword.value = context.get("voiceQuery") || "";
+  keyword.placeholder = "搜索标题、摘要或正文";
+  keyword.maxLength = 160;
+  const dateField = node("label", "日期（北京时间）");
+  const keywordField = node("label", "内容关键词");
+  dateField.append(date);
+  keywordField.append(keyword);
+  const submit = node("button", "筛选");
+  submit.type = "submit";
+  form.append(view, dateField, keywordField, submit);
+  if (date.value || keyword.value) form.append(link("清除筛选", "?view=voices"));
+  return form;
+}
+
+function archiveItem({report, matchingSections}, context) {
+  const item = node("li", "", "voices-archive-item");
+  const stamp = node("time", clock.format(new Date(report.windowEnd)), "voices-archive-time");
+  stamp.dateTime = report.windowEnd;
+  const copy = node("div", "", "voices-archive-copy");
+  const title = node("h3");
+  title.append(reportLink(report.headline, report, context));
+  copy.append(title);
+  if (matchingSections.length) {
+    const topics = node("ul", "", "voices-archive-topics");
+    for (const {index} of matchingSections) {
+      const row = node("li");
+      row.append(reportLink(report.sections[index].title, report, context, index));
+      topics.append(row);
+    }
+    copy.append(topics);
+  }
+  item.append(stamp, copy);
+  return item;
+}
+
+function renderArchive(app, context, reports) {
+  const results = searchReports(reports, context);
+  const pages = Math.max(1, Math.ceil(results.length / pageSize));
+  const page = Math.min(pages, Math.max(1, parseInt(context.get("voicePage"), 10) || 1));
+  const view = node("div", "", "voices-archive");
+  const header = node("header", "", "section-head");
+  header.append(node("h1", "全球声音"), filterForm(context));
+  view.append(header);
+  if (!results.length) {
+    view.append(node("p", reports.length ? "没有符合筛选条件的综述。" : "首篇综述正在准备中。", "empty"));
+  } else {
+    view.append(node("p", `${results.length} 期`, "voices-archive-count range-caption"));
+  }
+  const groups = new Map();
+  for (const item of results.slice((page - 1) * pageSize, page * pageSize)) {
+    const day = byDay(item.report.windowEnd);
+    if (!groups.has(day)) {
+      const group = node("section", "", "voices-archive-day");
+      const list = node("ol", "", "voices-archive-list");
+      group.append(node("h2", readableDay.format(new Date(item.report.windowEnd))), list);
+      view.append(group);
+      groups.set(day, list);
+    }
+    groups.get(day).append(archiveItem(item, context));
+  }
+  if (pages > 1) {
+    const nav = node("nav", "", "voices-report-nav");
+    nav.setAttribute("aria-label", "全球声音归档分页");
+    const pageLink = (label, number) => {
+      const query = archiveQuery(context);
+      query.delete("voicePage");
+      if (number > 1) query.set("voicePage", String(number));
+      return link(label, `?${query}`);
+    };
+    if (page > 1) nav.append(pageLink("上一页", page - 1));
+    nav.append(node("span", `第 ${page} / ${pages} 页`));
+    if (page < pages) nav.append(pageLink("下一页", page + 1));
+    view.append(nav);
+  }
+  app.replaceChildren(view);
 }
 
 function cover(photo) {
@@ -54,12 +187,15 @@ function cover(photo) {
   return figure;
 }
 
-function sectionContent(section, report) {
+function sectionContent(section, report, context, index) {
   const block = node("section", "", "voices-section");
-  block.append(node("h2", section.title), ...section.paragraphs.map(text => node("p", text)));
+  const title = node("h2", section.title);
+  title.id = `article-section-${index + 1}`;
+  title.tabIndex = -1;
+  block.append(title, ...section.paragraphs.map(text => node("p", text)));
   const references = node("div", "", "voices-references");
   for (const related of section.relatedNews) {
-    const query = queryFor(report);
+    const query = queryFor(report, context);
     query.set("issue", related.edition);
     query.set("story", related.story);
     const anchor = link("全球新闻报道", `?${query}`);
@@ -74,15 +210,17 @@ function sectionContent(section, report) {
 export function renderVoices(app, query, data) {
   if (data.schema !== "GLOBAL_VOICE_REPORTS_V1" || !Array.isArray(data.reports)) throw new Error("Incomplete voices reports");
   const reports = data.reports;
-  const index = Math.max(0, reports.findIndex(report => report.id === query.get("voiceIssue")));
-  const report = reports[index];
-  const article = node("article", "", "article voices-report");
-  const desk = node("p", "全球声音", "desk");
-  if (!report) {
-    article.append(node("h1", "全球声音"), node("p", "首篇每小时综述正在准备中。", "empty"));
-    app.replaceChildren(article);
+  const index = reports.findIndex(report => report.id === query.get("voiceIssue"));
+  if (index === -1) {
+    renderArchive(app, query, reports);
     return;
   }
+  const report = reports[index];
+  const article = node("article", "", "article voices-report");
+  const back = link("返回全球声音归档", `?${archiveQuery(query)}`);
+  back.className = "back";
+  article.append(back);
+  const desk = node("p", "全球声音", "desk");
   const period = node("p", `${time(report.windowStart)} 至 ${time(report.windowEnd)}（北京时间）`, "range-caption");
   const header = node("header", "", "voices-report-head");
   header.append(desk, node("h1", report.headline), period);
@@ -91,7 +229,7 @@ export function renderVoices(app, query, data) {
   if (photo) article.append(photo);
 
   const body = node("div", "", "body");
-  for (const section of report.sections) body.append(sectionContent(section, report));
+  report.sections.forEach((section, index) => body.append(sectionContent(section, report, query, index)));
   article.append(body);
 
   const {statements, trends, discussions, sourcesRead, sourcesTotal, unavailable} = report.coverage;
@@ -100,9 +238,9 @@ export function renderVoices(app, query, data) {
   article.append(note);
   const nav = node("nav", "", "voices-report-nav");
   nav.setAttribute("aria-label", "查看其他期次");
-  if (reports[index + 1]) nav.append(reportLink("上一期", reports[index + 1]));
-  if (reports[index - 1]) nav.append(reportLink("下一期", reports[index - 1]));
-  if (index > 1) nav.append(reportLink("回到最新一期", reports[0]));
+  if (reports[index + 1]) nav.append(reportLink("上一期", reports[index + 1], query));
+  if (reports[index - 1]) nav.append(reportLink("下一期", reports[index - 1], query));
+  if (index > 1) nav.append(reportLink("回到最新一期", reports[0], query));
   if (nav.childElementCount) article.append(nav);
   app.replaceChildren(article);
 }
