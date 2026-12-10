@@ -179,7 +179,7 @@ class HourlyVoicesReport(unittest.TestCase):
         self.assertNotIn("photo", sections[2])
 
 
-    def test_empty_run_does_not_create_a_public_edition(self):
+    def test_empty_run_creates_a_public_hourly_receipt(self):
         report = make_report(snapshot(), None, [], [])
         self.assertEqual(report["sections"], [])
         with TemporaryDirectory() as tmp:
@@ -187,7 +187,10 @@ class HourlyVoicesReport(unittest.TestCase):
             (root / f"{report['id']}.json").write_text(json.dumps(report))
             output = root / "public.json"
             prepare_reports(root, output)
-            self.assertEqual(json.loads(output.read_text())["reports"], [])
+            [receipt] = json.loads(output.read_text())["reports"]
+            self.assertEqual(receipt["id"], report["id"])
+            self.assertEqual(receipt["sections"], [])
+            self.assertNotIn("observedIds", receipt)
 
     def test_official_atom_uses_alternate_link_and_published_timestamp(self):
         feed = b"""<feed xmlns="http://www.w3.org/2005/Atom"><entry>
