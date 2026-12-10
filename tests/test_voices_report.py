@@ -42,7 +42,7 @@ class HourlyVoicesReport(unittest.TestCase):
         self.assertEqual(report["windowStart"], START)
         self.assertEqual(len(report["sections"]), 1)
         self.assertIn("日本", " ".join(report["sections"][0]["paragraphs"]))
-        self.assertIn("一位参与者", " ".join(report["sections"][0]["paragraphs"]))
+        self.assertIn("有参与者", " ".join(report["sections"][0]["paragraphs"]))
         self.assertIn("https://news.ycombinator.com/item?id=28", {item["url"] for item in report["sections"][0]["sources"]})
         with TemporaryDirectory() as work:
             root = Path(work)
@@ -65,4 +65,25 @@ class HourlyVoicesReport(unittest.TestCase):
         report = make_report(data, previous, items, [])
         self.assertFalse(report["sections"])
         self.assertEqual(report["coverage"]["unavailable"], ["official"])
-        self.assertIn("未核实", report["headline"])
+        self.assertIn("暂无", report["headline"])
+
+    def test_primary_statement_already_in_news_is_excluded(self):
+        original = lead("official", "官方原文", "两国签署月球居住舱合作协议",
+                        summaryZh="双方签署合作协议，将分别负责研制、集成与发射。")
+        data = snapshot(official=("ok", [original]))
+        edition = {"windowEnd": START, "stories": [
+            {"title": "双方签署月球基地研发协议", "url": OFFICIAL + "?utm_source=old"},
+        ]}
+        report = make_report(data, None, [original], [edition])
+        self.assertEqual(report["coverage"]["excludedNewsTopics"], 1)
+        self.assertEqual(report["sections"], [])
+        edition["stories"][0].update(title=original["titleZh"], url="https://example.org/other-source")
+        self.assertEqual(make_report(data, None, [original], [edition])["sections"], [])
+
+    def test_trend_with_only_media_coverage_does_not_become_a_report(self):
+        trend = lead("trend", "地区搜索趋势", "地区搜索热词",
+                     url="https://trends.google.com/trending?geo=JP&q=topic", region="日本",
+                     research=[{"label": "新闻媒体", "url": "https://news.example.com/story",
+                                "kind": "reporting", "text": "这是一篇新闻媒体先前发布的文章。"}])
+        data = snapshot(trends=("ok", [trend]))
+        self.assertEqual(make_report(data, None, [trend], [])["sections"], [])

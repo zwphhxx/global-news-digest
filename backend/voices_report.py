@@ -6,10 +6,10 @@ from pathlib import Path
 import re
 
 if __package__:
-    from .voices_topics import DISCUSSION, STATEMENT_KINDS, TREND, archive_index, cluster, link_key, summarize, utc
+    from .voices_topics import DISCUSSION, STATEMENT_KINDS, TREND, cluster, documents, likeness, link_key, summarize, terms, utc
     from .voices_zh import usable_chinese
 else:
-    from voices_topics import DISCUSSION, STATEMENT_KINDS, TREND, archive_index, cluster, link_key, summarize, utc
+    from voices_topics import DISCUSSION, STATEMENT_KINDS, TREND, cluster, documents, likeness, link_key, summarize, terms, utc
     from voices_zh import usable_chinese
 
 REPORT_SCHEMA = "GLOBAL_VOICE_REPORT_V1"
@@ -72,97 +72,101 @@ def statement_copy(item):
         return f"{speaker}公开表示，{text}"
 
 
-def topic_section(group, article):
+def news_topics(editions, end):
+    cutoff = end - timedelta(hours=72)
+    for edition in editions:
+        if not cutoff <= utc(edition["windowEnd"]) <= end:
+            continue
+        for story in edition["stories"]:
+            urls = [story.get("url", "")]
+            urls.extend(row.get("url", "") for row in story.get("sources", []) if isinstance(row, dict))
+            yield {key for url in urls if (key := link_key(url))}, terms(story["title"])
+
+
+def overlaps_news(group, archive):
+    urls = set().union(*(documents(item) for item in group))
+    urls.update(key for item in group for row in item.get("research", []) if (key := link_key(row["url"])))
+    titles = [terms(item["titleZh"]) for item in group]
+    titles.extend(terms(item["summaryZh"]) for item in group if item.get("summaryZh"))
+    return any(urls & news_urls or any(likeness(title, news_title) for title in titles)
+               for news_urls, news_title in archive)
+
+
+def topic_section(group, title):
     statements = [item for item in group if item["kind"] in STATEMENT_KINDS]
     trends = [item for item in group if item["kind"] == TREND]
     discussions = [item for item in group if item["kind"] == DISCUSSION]
-    researched = [finding for item in group for finding in item.get("research", [])]
-    documents = [row for row in researched if row["kind"] in {"primary", "reporting"}]
-    comments = [row for row in researched if row["kind"] == "comment"]
-    story = article["relatedNews"]
-    sources = []
     paragraphs = []
-    if story:
-        paragraphs.append(article["summary"])
-        for part in article["brief"][:2]:
-            if part["title"] != "这个话题在哪里受到关注":
-                paragraphs.extend(part["paragraphs"][:1])
-                sources.extend(part["sources"])
-        context = next((part for part in article["brief"] if part["title"] in {"可能影响", "接下来关注", "为什么值得关注"}), None)
-        if context:
-            paragraphs.append(context["paragraphs"][0])
-            sources.extend(context["sources"])
-    else:
-        for item in statements:
-            copy = statement_copy(item)
-            if copy and len(paragraphs) < 2:
-                paragraphs.append(copy)
-                sources.append({"label": item["source"], "url": item["url"]})
-    primary = [row for row in documents if row["kind"] == "primary"]
-    supporting = [row for row in documents if row["kind"] == "reporting"]
-    if not story:
-        for finding in primary[:1]:
-            if not any(finding["text"] in paragraph for paragraph in paragraphs):
-                paragraphs.append(f"{finding['label']}的公开资料提到，{finding['text']}")
-                sources.append(finding)
-        if len({row["label"] for row in supporting}) >= 2:
-            for finding in supporting[:2]:
-                paragraphs.append(f"据{finding['label']}报道，{finding['text']}")
-                sources.append(finding)
-    if comments and (story or statements or documents):
-        finding = comments[0]
-        paragraphs.append(f"Hacker News 上有一位参与者这样描述自己的看法：{finding['text']}")
-        sources.append(finding)
+    sources = []
+    for item in statements:
+        copy = statement_copy(item)
+        if copy:
+            paragraphs.append(copy)
+            sources.append({"label": item["source"], "url": item["url"]})
+        else:
+            original = next((row for row in item.get("research", []) if row["kind"] == "primary"), None)
+            if original:
+                paragraphs.append(f"{original['label']}在公开原文中表示，{original['text']}")
+                sources.append(original)
+        if len(paragraphs) == 2:
+            break
+
+    for discussion in discussions:
+        research = discussion.get("research", [])
+        comments = [row for row in research if row["kind"] == "comment"]
+        primary = next((row for row in research if row["kind"] == "primary"), None)
+        if not comments or not (paragraphs or primary or len(comments) >= 2):
+            continue
+        paragraphs.append(f"Hacker News 上有参与者提出：{comments[0]['text']}")
+        if len(comments) > 1:
+            paragraphs.append(f"另一位参与者的看法是：{comments[1]['text']}")
+        sources.extend(comments[:2])
+        if primary and not statements:
+            paragraphs.append(f"讨论所引用的{primary['label']}原文提到，{primary['text']}")
+            sources.append(primary)
+        sources.append({"label": "Hacker News 讨论串", "url": discussion["url"]})
+        break
 
     if not paragraphs:
         return None
     regions = list(dict.fromkeys(item["region"] for item in trends))
     if regions:
         paragraphs.append(f"同一话题也进入了{'、'.join(regions)}的搜索热榜。")
-    for item in [*trends[:2], *discussions[:1]]:
-        label = f"{item['region']}搜索热榜" if item["kind"] == TREND else "Hacker News 讨论串"
-        sources.append({"label": label, "url": item["url"]})
-    if story:
-        sources.extend(article["sources"][:5])
-    title = article["title"]
-    if not story and discussions and not statements:
-        title = title.replace("撤军", "停止提供服务")
-        title = f"社区讨论聚焦{title}"
-    if not story and "例行记者会" in title and statements:
-        title = f"{statements[0]['source']}发布的最新消息"
+    sources.extend({"label": f"{item['region']}搜索热榜", "url": item["url"]} for item in trends[:2])
+    if discussions and not statements:
+        title = f"社区讨论聚焦{title.replace('撤军', '停止提供服务')}"
+    if "例行记者会" in title and statements:
+        title = f"{statements[0]['source']}记者会发言"
     return {
         "title": title, "paragraphs": list(dict.fromkeys(paragraphs)),
         "sources": [{"label": row["label"], "url": row["url"]} for row in evidence_sources(sources)[:6]],
-        "relatedNews": story[:1],
+        "relatedNews": [],
     }
 
 
-def make_report(data, previous, items, editions, photos=()):
+def make_report(data, previous, items, editions):
     end = utc(data["checkedAt"])
-    archive = archive_index([row for row in editions if utc(row["windowEnd"]) <= end], end, photos)
+    archive = list(news_topics(editions, end))
     readable = [item for item in items if usable_chinese(item.get("titleZh", ""))]
     candidates = []
+    excluded = 0
     for group in cluster(readable):
-        article = summarize(group, archive)
-        section = topic_section(group, article)
+        if overlaps_news(group, archive):
+            excluded += 1
+            continue
+        article = summarize(group, [])
+        section = topic_section(group, article["title"])
         if section:
-            score = (bool(article["brief"]), bool(article["relatedNews"]),
-                     any(item["kind"] in STATEMENT_KINDS for item in group),
-                     len({item["kind"] for item in group}), utc(article["time"]))
-            candidates.append((score, article, section))
+            score = (len(section["paragraphs"]), len({item["kind"] for item in group}), utc(article["time"]))
+            candidates.append((score, section))
     candidates.sort(key=lambda value: value[0], reverse=True)
 
     selected = []
     covered = set()
-    primary_documents = set()
-    for entry in candidates:
-        _, article, section = entry
-        first_source = section["sources"][0]["label"] if section["sources"] else ""
-        identity = article["relatedNews"][0]["story"] if article["relatedNews"] else article["title"]
-        if identity not in covered and (article["relatedNews"] or first_source not in primary_documents):
-            selected.append(entry)
-            covered.add(identity)
-            primary_documents.add(first_source)
+    for _, section in candidates:
+        if section["title"] not in covered:
+            selected.append(section)
+            covered.add(section["title"])
         if len(selected) == 3:
             break
 
@@ -179,15 +183,15 @@ def make_report(data, previous, items, editions, photos=()):
             "sourcesRead": availability["ok"], "sourcesTotal": len(data["sources"]),
             "unavailable": [source["name"] for source in data["sources"].values() if source["status"] != "ok"],
             "followUps": sum(len(item.get("research", [])) for item in items),
+            "excludedNewsTopics": excluded,
         },
         "photo": None, "sections": [],
-        "headline": "本时段未核实到值得写入综述的新进展",
-        "summary": "本时段检查了公开发言、区域热搜和社区讨论。暂时只有零散线索，或现有材料不足以确认变化。",
+        "headline": "本时段暂无可单独收录的公开发言或讨论",
+        "summary": "本时段检查了公开发言、区域热搜和社区讨论，并与《全球新闻》已刊内容比对。",
     }
     if selected:
-        _, lead, main = selected[0]
-        report.update(headline=main["title"], summary=main["paragraphs"][0], photo=lead["photo"],
-                      sections=[section for _, _, section in selected])
+        main = selected[0]
+        report.update(headline=main["title"], summary=main["paragraphs"][0], sections=selected)
         # The lead paragraph serves as the introduction and appears only once.
         lead_paragraphs = main["paragraphs"][1:]
         if lead_paragraphs:
@@ -201,9 +205,7 @@ def load_news(content: Path):
     baseline = content / "baseline"
     editions = json.loads((baseline / "news-data.json").read_text(encoding="utf-8"))["editions"]
     editions.extend(json.loads(path.read_text(encoding="utf-8")) for path in (content / "editions").glob("*.json"))
-    photo_rows = json.loads((baseline / "news-photo-additions.json").read_text(encoding="utf-8"))["photos"]
-    photo_rows.extend(json.loads(path.read_text(encoding="utf-8")) for path in (content / "additions" / "photo").glob("*/*.json"))
-    return editions, photo_rows
+    return editions
 
 
 def prepare_reports(directory, output):

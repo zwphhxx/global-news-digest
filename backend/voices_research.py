@@ -6,7 +6,7 @@ import re
 from urllib.parse import parse_qs, urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
-from voices_topics import DISCUSSION, STATEMENT_KINDS, TREND, link_key, utc
+from voices_topics import DISCUSSION, STATEMENT_KINDS, link_key
 from voices_zh import usable_chinese
 
 OFFICIAL_HOSTS = {
@@ -17,16 +17,11 @@ OFFICIAL_HOSTS = {
     "www.fda.gov": "美国食品药品监督管理局", "www.sec.gov": "美国证券交易委员会",
     "www.bls.gov": "美国劳工统计局", "www.bea.gov": "美国经济分析局",
 }
-PUBLISHERS = {
-    "apnews.com": "美联社", "www.bbc.com": "BBC", "www.bbc.co.uk": "BBC",
-    "www.theguardian.com": "卫报", "www.cnbc.com": "CNBC", "www.reuters.com": "路透社",
-    "g1.globo.com": "巴西 G1", "www.ndtv.com": "NDTV",
-}
 ORIGINAL_ORGANIZATIONS = {
     "blog.cloudflare.com": "Cloudflare", "deepmind.google": "Google DeepMind",
     "openai.com": "OpenAI", "www.anthropic.com": "Anthropic", "clickhouse.com": "ClickHouse",
 }
-READABLE_HOSTS = {**OFFICIAL_HOSTS, **ORIGINAL_ORGANIZATIONS, **PUBLISHERS}
+READABLE_HOSTS = {**OFFICIAL_HOSTS, **ORIGINAL_ORGANIZATIONS}
 HN_DATA = "https://hacker-news.firebaseio.com/v0/"
 MAX_BYTES = 2_000_000
 
@@ -113,28 +108,30 @@ def document_evidence(url):
         if sentence:
             final_host = evidence_host(response.geturl())
             return {"url": response.geturl(), "label": READABLE_HOSTS[final_host], "text": sentence,
-                    "kind": "reporting" if final_host in PUBLISHERS else "primary"}
+                    "kind": "primary"}
 
 
 def discussion_evidence(item, fetch):
     parsed = urlsplit(item["url"])
     story_id = parse_qs(parsed.query).get("id", [""])[0]
     if parsed.netloc != "news.ycombinator.com" or not story_id.isdigit() or item.get("comments", 0) < 4:
-        return None
+        return []
     story = json.loads(fetch(f"{HN_DATA}item/{story_id}.json"))
     if not story:
-        return None
+        return []
     terms = set(re.findall(r"[a-z]{5,}", story.get("title", "").lower())) - {
         "about", "after", "against", "before", "being", "first", "their", "there", "these", "through", "which",
     }
     if not terms:
-        return None
-    for comment_id in story.get("kids", [])[:5]:
+        return []
+    findings = []
+    authors = set()
+    for comment_id in story.get("kids", [])[:8]:
         if type(comment_id) is not int:
             continue
         comment = json.loads(fetch(f"{HN_DATA}item/{comment_id}.json")) or {}
         if (comment.get("dead") or comment.get("deleted") or comment.get("type") != "comment"
-            or comment.get("parent") != int(story_id)):
+            or not comment.get("by") or comment["by"] in authors or comment.get("parent") != int(story_id)):
             continue
         parser = PageParagraphs()
         parser.body = True
@@ -143,58 +140,40 @@ def discussion_evidence(item, fetch):
         sentence = next((part for part in complete_sentences([text])
                          if terms.intersection(re.findall(r"[a-z]{5,}", part.lower()))), "")
         if sentence:
-            return {"url": f"https://news.ycombinator.com/item?id={comment_id}",
-                    "label": "Hacker News 评论原文", "text": sentence, "kind": "comment"}
+            findings.append({"url": f"https://news.ycombinator.com/item?id={comment_id}",
+                             "label": "Hacker News 评论原文", "text": sentence, "kind": "comment"})
+            authors.add(comment["by"])
+        if len(findings) == 2:
+            break
+    return findings
 
 
 def research(items, translate, fetch):
-    def signal_score(item):
-        hosts = {evidence_host(reference["url"]) for reference in item.get("related", [])}
-        traffic = re.sub(r"[^0-9]", "", item.get("traffic", ""))
-        return (bool(hosts & (OFFICIAL_HOSTS.keys() | ORIGINAL_ORGANIZATIONS.keys())),
-                item.get("comments", 0), int(traffic or 0), item["time"])
+    statements = sorted((item for item in items if item["kind"] in STATEMENT_KINDS),
+                        key=lambda item: item["time"], reverse=True)[:4]
+    discussions = sorted((item for item in items if item["kind"] == DISCUSSION and item.get("comments", 0) >= 4),
+                         key=lambda item: (item["comments"], item["time"]), reverse=True)[:4]
 
-    statements = sorted((item for item in items if item["kind"] in STATEMENT_KINDS), key=signal_score, reverse=True)
-    trends = sorted((item for item in items if item["kind"] == TREND), key=signal_score, reverse=True)
-    discussions = sorted((item for item in items if item["kind"] == DISCUSSION), key=signal_score, reverse=True)
-    keys = set()
-    jobs = []
-    for candidates in (statements, trends, discussions):
-        count = 0
-        for item in candidates:
-            links = [row["url"] for row in item.get("related", [])]
-            if item["kind"] in STATEMENT_KINDS:
-                links.append(item["url"])
-            documents = {}
-            for url in links:
-                if evidence_host(url) and (key := link_key(url)) not in keys:
-                    documents[key] = url
-            if documents:
-                chosen = list(documents.items())[:2 if item["kind"] == TREND else 1]
-                jobs.append((item, [url for _, url in chosen]))
-                keys.update(key for key, _ in chosen)
-                count += 1
-            if count == 3:
-                break
-
-    def read(job):
-        item, documents = job
+    def read(item):
         results = []
-        operations = [lambda url=url: document_evidence(url) for url in documents]
-        if item["kind"] == DISCUSSION:
-            operations.append(lambda: discussion_evidence(item, fetch))
-        for read_evidence in operations:
+        links = [item["url"]] if item["kind"] in STATEMENT_KINDS else [row["url"] for row in item.get("related", [])]
+        document = next((url for url in links if evidence_host(url) and link_key(url)), None)
+        if document:
             try:
-                result = read_evidence()
+                evidence = document_evidence(document)
+                if evidence:
+                    results.append(evidence)
             except (OSError, ValueError, TypeError, UnicodeError, EOFError, KeyError) as error:
                 print(f"Follow-up {item['source']}: {type(error).__name__}", flush=True)
-                continue
-            if result:
-                results.append(result)
+        if item["kind"] == DISCUSSION:
+            try:
+                results.extend(discussion_evidence(item, fetch))
+            except (OSError, ValueError, TypeError, UnicodeError, EOFError, KeyError) as error:
+                print(f"Follow-up {item['source']}: {type(error).__name__}", flush=True)
         return item, results
 
     with ThreadPoolExecutor(max_workers=6) as pool:
-        readbacks = list(pool.map(read, jobs))
+        readbacks = list(pool.map(read, statements + discussions))
     for item, results in readbacks:
         for result in results:
             translated = translate(result.pop("text"))

@@ -100,79 +100,53 @@
     "unavailable": [],
     "followUps": 7
   },
-  "photo": {
-    "url": "/media/319cdf0ae73846dbb376a5c20f018f26a21d7b9a40c2b23d1eb4c679e48b924d.webp",
-    "kind": "reference-photo",
-    "alt": "欧洲央行总部",
-    "label": "德国法兰克福欧洲央行总部，2019年7月19日资料照",
-    "credit": "acediscovery",
-    "creditUrl": "https://commons.wikimedia.org/wiki/File:European_Central_Bank_building%2C_Frankfurt.jpg",
-    "license": "CC BY 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
-  },
+  "photo": null,
   "sections": [
     {
-      "title": "欧洲央行将数据中心贷款列入专项检查",
+      "title": "公共 DNS 停用时，用户怎样知道发生了什么",
       "paragraphs": [
-        "欧洲央行监管委员会副主席弗兰克·埃尔德森12月9日在意大利奥斯塔说，数据中心直接融资只占银行企业信贷敞口的1.2%，但对个别银行而言，可能已占新增贷款的相当一部分。监管部门计划在2027年开展专项检查和现场核查，重点了解银行对超大规模云服务商的风险敞口。",
-        "监管部门正在评估大型银行在10月底前提交的AI网络安全行动计划，预计于2027年初与银行交流，并在第一季度公布跨机构观察。另一项工作是了解各行何时能更换可能受量子计算威胁的加密系统。",
-        "这两项工作都需要查清银行对外部供应商的依赖。即便某家银行并未直接大量贷款给AI企业，云服务商中断或共同借款人出现问题，仍可能把风险传到多家机构。"
+        "Cloudflare 在原文中说，部分设备可能预先写入 1.1.1.1，而且用户未必知道自己的请求由谁解析。因此，即便公告提前发布，真正遇到问题的人也可能只看到网站加载失败。",
+        "一位 Hacker News 参与者质疑，公司把按地区执行屏蔽描述为技术难题，是否也考虑了类似要求继续增加的风险。另一位参与者把注意力放在用户侧，追问能否让受影响的人先看到一条清楚的服务说明。两条评论分别指向服务方的决策依据和用户的知情问题，相关方案是否可行仍待说明。"
       ],
       "sources": [
         {
-          "label": "欧洲央行",
-          "url": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261209~e64049f200.en.html"
+          "label": "Cloudflare 原文",
+          "url": "https://blog.cloudflare.com/1111-withdrawal-from-belgium/"
         },
         {
-          "label": "Reuters",
-          "url": "https://www.reuters.com/legal/litigation/ecb-reviews-banks-readiness-ai-quantum-era-encryption-risks-2026-12-09/"
-        }
-      ],
-      "relatedNews": [
-        {
-          "edition": "issue-20261209t1801z",
-          "story": "ecb-ai-quantum-bank-supervision-20261209",
-          "title": "欧洲央行评估银行AI与量子安全准备情况，明年将检查数据中心贷款"
-        }
-      ]
-    },
-    {
-      "title": "美国11月物价环比下降，核心物价仍上涨",
-      "paragraphs": [
-        "美国劳工统计局12月10日发布数据，11月消费者价格指数经季节调整环比下降0.1%，同比上涨3.7%。扣除食品和能源的核心指数环比上涨0.2%、同比上涨2.9%。",
-        "总体指数环比下行时，核心物价和住房价格仍在上涨，住房指数当月上涨0.4%。当晚香港的 Google Trends 榜单出现了 CPI 相关搜索，热搜反映的是读者关注，涨跌幅以统计局表格为准。"
-      ],
-      "sources": [
-        {
-          "label": "美国劳工统计局11月报告",
-          "url": "https://www.bls.gov/news.release/archives/cpi_12102026.pdf#page=1"
+          "label": "讨论：服务方的取舍",
+          "url": "https://news.ycombinator.com/item?id=50836337"
         },
         {
-          "label": "香港 Google Trends",
-          "url": "https://trends.google.com/trending?geo=HK&q=cpi"
+          "label": "讨论：用户如何得知中断",
+          "url": "https://news.ycombinator.com/item?id=50836932"
         }
       ],
       "relatedNews": []
     },
     {
-      "title": "Cloudflare将停止在比利时提供公共DNS服务1.1.1.1",
+      "title": "少一台完整数据库备机，故障切换会怎样",
       "paragraphs": [
-        "Cloudflare在12月10日公告中称，自2027年1月2日起，1.1.1.1将停止响应被判定来自比利时的IP地址发出的查询。按公司说明，仍使用这一公网解析服务的用户可能遇到网站或应用无法加载。",
-        "这项安排涉及比利时法院针对疑似侵权网站的封锁命令。Cloudflare称自己已经提出上诉。此事在 Hacker News 引发讨论，值得跟踪的是后续裁决，以及依赖同一公共解析服务的网络能否顺利切换。"
+        "ClickHouse 工程团队介绍了一个仍处于公开测试阶段的方案：保留一台完整备机，把另一台备机的一部分工作交给轻量组件，由它保存写入日志。这个设计针对的是维持同步复制所需的机器成本。",
+        "Hacker News 上有参与者指出，单独保存日志的组件不能接替主库工作，故障后可立即接手的节点更少。另有参与者问，如果完整备机落后、必须先补齐并重放日志，实际恢复时间会随积压量增加多少。对使用者来说，两条意见区分了两个问题：已确认的数据能否保住，以及服务多久能恢复。"
       ],
       "sources": [
         {
-          "label": "Cloudflare公告",
-          "url": "https://blog.cloudflare.com/1111-withdrawal-from-belgium/"
+          "label": "ClickHouse 工程团队原文",
+          "url": "https://clickhouse.com/blog/why-postgres-synchronous-replication-doesnt-have-to-cost-3x"
         },
         {
-          "label": "Hacker News讨论串",
-          "url": "https://news.ycombinator.com/item?id=50836021"
+          "label": "讨论：故障后的冗余",
+          "url": "https://news.ycombinator.com/item?id=50838289"
+        },
+        {
+          "label": "讨论：日志积压与恢复时间",
+          "url": "https://news.ycombinator.com/item?id=50837143"
         }
       ],
       "relatedNews": []
     }
   ],
-  "headline": "欧洲央行将检查数据中心贷款，银行业关注技术风险如何传导",
-  "summary": "欧洲央行把数据中心贷款列入2027年专项检查，也在评估银行应对AI网络安全风险的准备。美国11月通胀数据吸引多地搜索，Cloudflare在比利时调整公共DNS服务则引发技术社区讨论。"
+  "headline": "从公共 DNS 到数据库，技术社区怎样看服务中断",
+  "summary": "Cloudflare 宣布将在比利时停止提供 1.1.1.1 后，Hacker News 读者追问，服务中断时该怎样告知用户。另一场讨论围绕 ClickHouse 的 PostgreSQL 高可用方案，关注的是减少一台完整备机后，故障切换还能有多快。"
 }
