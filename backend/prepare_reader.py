@@ -2,11 +2,11 @@
 import json
 from datetime import timedelta
 from hashlib import sha256
-from shutil import copytree
+from shutil import copytree, ignore_patterns
 
 from build import ROOT, timestamp, validate
 from check_release import verify_media
-from voices_topics import prepare_voices
+from voices_report import prepare_reports
 
 
 def validate_feature_articles(edition):
@@ -72,7 +72,7 @@ def recent_news(archive, overlays):
 
 def prepare(content, output):
     baseline = content / "baseline"
-    copytree(ROOT / "frontend", output, dirs_exist_ok=True)
+    copytree(ROOT / "frontend", output, dirs_exist_ok=True, ignore=ignore_patterns("voices-data.json"))
     copytree(content / "media", output / "media", dirs_exist_ok=True)
     archive = json.loads((baseline / "news-data.json").read_text())
     issues = {edition["id"]: edition for edition in archive["editions"]}
@@ -106,9 +106,7 @@ def prepare(content, output):
         path = (output / url.lstrip("/")).resolve()
         return path.is_relative_to((output / "media").resolve()) and path.is_file() and path.stat().st_size > 0
     verify_media(rows, present)
-    voices = output / "voices-data.json"
-    if voices.is_file():
-        prepare_voices(voices, output / "voices-topics.json", archive["editions"], overlays["photo"]["photos"])
+    prepare_reports(content / "voices", output / "voices-reports.json")
     (output / "news-data.json").write_text(json.dumps(archive, ensure_ascii=False, separators=(",", ":")))
     recent = recent_news(archive, overlays)
     recent_path = output / "news-recent.json"

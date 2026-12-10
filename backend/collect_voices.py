@@ -12,6 +12,8 @@ from urllib.parse import urlencode, urljoin, urlsplit
 from urllib.request import Request, urlopen
 from xml.etree import ElementTree
 from voices_zh import chinese_translator, localize
+from voices_research import research
+from voices_report import hour_id, load_news, make_report, new_items, read_report, reports
 
 ROOT = Path(__file__).resolve().parents[1]
 MAX_BYTES = 2_000_000
@@ -265,14 +267,31 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=ROOT / "frontend/voices-data.json")
     parser.add_argument("--model-dir", type=Path, required=True)
+    parser.add_argument("--content", type=Path, default=ROOT / "content")
+    parser.add_argument("--reports", type=Path, default=ROOT / "content" / "voices")
     arguments = parser.parse_args()
     path = arguments.output
+    report_path = arguments.reports / f"{hour_id(NOW)}.json"
+    if report_path.exists():
+        read_report(report_path)
+        print(f"{report_path.stem} already frozen")
+        return
+    archive = reports(arguments.reports)
+    previous_report = read_report(archive[0]) if archive else None
     previous = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
     data = collect(previous)
     if not any(row["status"] == "ok" for row in data["sources"].values()):
         raise SystemExit("All sources failed. Previous data preserved.")
-    data = localize(data, previous, chinese_translator(arguments.model_dir))
+    translator = chinese_translator(arguments.model_dir)
+    data = localize(data, previous, translator)
+    selected = new_items(data, previous_report)
+    research(selected, translator, fetch)
+    editions, photos = load_news(arguments.content)
+    report = make_report(data, previous_report, selected, editions, photos)
+    arguments.reports.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"{report_path.stem}: {len(report['sections'])} sections, {report['coverage']['followUps']} follow-up findings")
 
 
 if __name__ == "__main__":

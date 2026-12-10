@@ -11,7 +11,6 @@ jobs:
     outputs:
       archive_sha: ${{ steps.digest.outputs.sha }}
       voices_sha: ${{ steps.digest.outputs.voices_sha }}
-      briefs_sha: ${{ steps.digest.outputs.briefs_sha }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -30,8 +29,7 @@ jobs:
       - id: digest
         run: |
           echo "sha=$(sha256sum reader-dist/news-data.json | cut -d ' ' -f1)" >> "$GITHUB_OUTPUT"
-          echo "voices_sha=$(sha256sum reader-dist/voices-topics.json | cut -d ' ' -f1)" >> "$GITHUB_OUTPUT"
-          echo "briefs_sha=$(sha256sum reader-dist/voices-briefs.json | cut -d ' ' -f1)" >> "$GITHUB_OUTPUT"
+          echo "voices_sha=$(sha256sum reader-dist/voices-reports.json | cut -d ' ' -f1)" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-pages-artifact@v3
         if: github.ref == 'refs/heads/main'
         with:
@@ -58,15 +56,12 @@ jobs:
           PAGES_URL: ${{ steps.publish.outputs.page_url }}
           EXPECTED_SHA: ${{ needs.verify.outputs.archive_sha }}
           VOICES_SHA: ${{ needs.verify.outputs.voices_sha }}
-          BRIEFS_SHA: ${{ needs.verify.outputs.briefs_sha }}
         run: |
           for attempt in {1..12}; do
             if curl -fsSL --max-time 15 "${PAGES_URL%/}/news-data.json?revision=${GITHUB_SHA}&check=${attempt}" -o /tmp/news-data.json &&
                echo "$EXPECTED_SHA  /tmp/news-data.json" | sha256sum -c - &&
-               curl -fsSL --max-time 15 "${PAGES_URL%/}/voices-topics.json?revision=${GITHUB_SHA}&check=${attempt}" -o /tmp/voices-topics.json &&
-               echo "$VOICES_SHA  /tmp/voices-topics.json" | sha256sum -c - &&
-               curl -fsSL --max-time 15 "${PAGES_URL%/}/voices-briefs.json?revision=${GITHUB_SHA}&check=${attempt}" -o /tmp/voices-briefs.json &&
-               echo "$BRIEFS_SHA  /tmp/voices-briefs.json" | sha256sum -c -; then
+               curl -fsSL --max-time 15 "${PAGES_URL%/}/voices-reports.json?revision=${GITHUB_SHA}&check=${attempt}" -o /tmp/voices-reports.json &&
+               echo "$VOICES_SHA  /tmp/voices-reports.json" | sha256sum -c -; then
               exit 0
             fi
             sleep 5

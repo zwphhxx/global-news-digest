@@ -97,7 +97,7 @@ function startNews(archive, loadHistory) {
     if (isDaily(query)) return dailyQuery(selectDay(query.get("day")) || defaultDailyDay());
     if (isVoices(query)) {
       const copy = new URLSearchParams({view: "voices"});
-      for (const key of ["voiceView", "hours", "voiceTopic", "voicePage"]) if (query.has(key)) copy.set(key, query.get(key));
+      if (query.has("voiceIssue")) copy.set("voiceIssue", query.get("voiceIssue"));
       return copy;
     }
     const copy = new URLSearchParams();
@@ -724,8 +724,8 @@ function startNews(archive, loadHistory) {
       }
       app.innerHTML = '<p class="empty" role="status">正在读取全球声音…</p>';
       const moduleUrl = document.querySelector("script[data-voices-src]").dataset.voicesSrc;
-      voicesRequest ||= Promise.all([import(moduleUrl), getJson("./voices-topics.json")]).then(([module, data]) => {
-        if (data.schema !== "GLOBAL_VOICE_ARTICLES_V1") throw new Error("Incomplete voices data");
+      voicesRequest ||= Promise.all([import(moduleUrl), getJson("./voices-reports.json")]).then(([module, data]) => {
+        if (data.schema !== "GLOBAL_VOICE_REPORTS_V1") throw new Error("Incomplete voices data");
         voicesPage = () => module.renderVoices(app, params(), data);
       }).catch(error => {
         voicesRequest = null;
@@ -802,11 +802,6 @@ function startNews(archive, loadHistory) {
     }
     const position = restore && history.state?.readingPosition;
     if (position && restorePosition(position)) return;
-    const voiceFocus = restore && voicesView && !query.has("story") && app.querySelector("[data-voice-focused] .voice-card-actions :is(button, a)");
-    if (voiceFocus) {
-      focusFragment(voiceFocus);
-      return;
-    }
     if (scroll && !position) window.scrollTo(0, 0);
     if (focus) (app.querySelector(focus) || heading)?.focus({preventScroll: true});
   }
@@ -855,11 +850,8 @@ function startNews(archive, loadHistory) {
     const toDetail = anchor.hasAttribute("data-open-story");
     const fromVoices = params();
     if (toDetail && !fromDetail && isVoices(fromVoices)) {
-      const topic = new URLSearchParams(url).get("voiceTopic");
-      if (topic) {
-        fromVoices.set("voiceTopic", topic);
-        history.replaceState(history.state, "", `?${fromVoices}`);
-      }
+      const issue = new URLSearchParams(url).get("voiceIssue");
+      if (issue) history.replaceState(history.state, "", `?${new URLSearchParams({view:"voices", voiceIssue:issue})}`);
     }
     if (!toDetail || !fromDetail) retainPosition(anchor);
     event.preventDefault();

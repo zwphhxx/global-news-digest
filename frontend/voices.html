@@ -5,12 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>全球声音 · 全球新闻动态</title>
   <script>
-    const old = new URLSearchParams(location.search);
-    const query = new URLSearchParams({view: "voices"});
-    if (old.has("topic")) query.set("voiceTopic", old.get("topic"));
-    if (old.has("view")) query.set("voiceView", old.get("view"));
-    if (old.has("hours")) query.set("hours", old.get("hours"));
-    location.replace("./?" + query);
+    location.replace("./?view=voices");
   </script>
 </head>
 <body><a href="./?view=voices">前往全球声音</a></body>
