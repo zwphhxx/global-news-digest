@@ -22,7 +22,7 @@ jobs:
           python-version: '3.12'
       - uses: actions/cache@v4
         with:
-          path: \'${{ runner.temp }}/voices-models\'
+          path: ${{ runner.temp }}/voices-models
           key: voices-models-${{ hashFiles('backend/voices_zh.py') }}
       - name: Prepare offline translator
         run: |
