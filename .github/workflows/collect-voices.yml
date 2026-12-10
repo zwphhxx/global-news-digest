@@ -12,6 +12,7 @@ permissions:
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
         with:
@@ -19,8 +20,16 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - uses: actions/cache@v4
+        with:
+          path: \'${{ runner.temp }}/voices-models\'
+          key: voices-models-${{ hashFiles('backend/voices_zh.py') }}
+      - name: Prepare offline translator
+        run: |
+          python3 -m pip install -r backend/voices-requirements.txt
+          python3 backend/voices_zh.py "$RUNNER_TEMP/voices-models"
       - name: Collect public sources
-        run: python3 backend/collect_voices.py
+        run: python3 backend/collect_voices.py --model-dir "$RUNNER_TEMP/voices-models"
       - name: Publish snapshot and request Pages deployment
         env:
           GH_TOKEN: ${{ github.token }}

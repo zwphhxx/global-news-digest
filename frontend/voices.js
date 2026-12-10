@@ -34,7 +34,7 @@ function rangeItems(sources, section, hours) {
   const unique = new Map();
   for (const source of sources.filter(row => row.section === section)) {
     for (const item of source.items) {
-      if (Date.parse(item.time) >= cutoff) unique.set(item.id, item);
+      if (item.titleZh && Date.parse(item.time) >= cutoff) unique.set(item.id, item);
     }
   }
   return [...unique.values()].sort(newest);
@@ -43,7 +43,7 @@ function rangeItems(sources, section, hours) {
 function combineTrends(rows) {
   const groups = new Map();
   for (const row of rows) {
-    const key = row.title.normalize("NFKC").toLowerCase().replace(/\s+/g, " ").trim();
+    const key = row.topicKey || row.titleZh;
     if (!groups.has(key)) groups.set(key, {...row, regions: [], references: []});
     const topic = groups.get(key);
     topic.regions.push({name: row.region, traffic: row.traffic, url: row.url});
@@ -68,10 +68,10 @@ function combineTrends(rows) {
 
 function notes(item) {
   if (item.kind === "地区搜索趋势") {
-    return item.regions.map(region => region.traffic ? `${region.name} ${region.traffic} 次搜索` : region.name).join("、");
+    return item.regions.map(region => region.traffic ? `${region.name}约 ${region.traffic} 次搜索` : region.name).join("、");
   }
-  if (item.kind === "社区讨论") return `Hacker News 上有 ${item.comments} 条评论 · ${item.score} 分`;
-  return item.excerpt ? `原文节选 · ${item.excerpt}` : "";
+  if (item.kind === "社区讨论") return `社区热度 · ${item.comments} 条评论，${item.score} 分`;
+  return "";
 }
 
 function linksFor(item) {
@@ -79,7 +79,7 @@ function linksFor(item) {
   if (item.regions) {
     links[0].title = `查看${item.regions[0].name}热榜`;
     links.push(...item.regions.slice(1).map(region => ({title: `查看${region.name}热榜`, url: region.url})));
-    links.push(...item.references.slice(0, 3));
+    links.push(...item.references.slice(0, 3).map((reference, i) => ({title: `相关报道 ${i + 1}`, url: reference.url})));
   }
   const list = node("ul");
   for (const link of links) {
@@ -95,16 +95,20 @@ function entry(item) {
   const meta = node("div", "", "meta");
   const timestamp = node("time", item.day ? item.day : formatTime(item.time));
   timestamp.dateTime = item.day || item.time;
-  meta.append(node("span", item.kind, "kind"), node("span", item.source), timestamp);
-  const heading = node("h3");
-  heading.append(sourceLink(item.title, item.url));
+  meta.append(node("span", item.kind === "官方原文" ? "官方表态" : item.kind, "kind"), timestamp);
+  const heading = node("h3", item.titleZh);
   article.append(meta, heading);
+  if (item.summaryZh) article.append(node("p", item.summaryZh, "chinese-summary"));
   const annotation = notes(item);
-  if (annotation) article.append(node("p", annotation));
+  if (annotation) article.append(node("p", annotation, "metrics"));
   if (item.regions) {
-    const details = node("details");
-    details.append(node("summary", "查看地区和相关报道"), linksFor(item));
+    const details = node("details", "", "entry-sources");
+    details.append(node("summary", "来源 · Google Trends 与相关报道"), linksFor(item));
     article.append(details);
+  } else {
+    const source = node("p", "", "entry-sources");
+    source.append(sourceLink(`来源 · ${item.source} · ${item.kind === "社区讨论" ? "原讨论" : "原文"}`, item.url));
+    article.append(source);
   }
   return article;
 }
@@ -129,9 +133,9 @@ function render(data) {
   const regions = new Set(trends.flatMap(row => row.regions.map(region => region.name)));
   const community = statements.filter(row => row.kind === "本人公开帖").length;
   const institutions = [...new Set(statements.filter(row => row.kind === "官方原文").map(row => row.source))];
-  const leading = trends.slice(0, 2).map(item => `${item.title}（${item.regions.map(region => region.name).join("、")}）`);
+  const leading = trends.slice(0, 2).map(item => `${item.titleZh}（${item.regions.map(region => region.name).join("、")}）`);
   const newestSources = institutions.length ? `最近的官方原文来自${institutions.join("、")}。` : "";
-  const leadingText = leading.length ? `近期搜索词包括${leading.join("、")}。` : "";
+  const leadingText = leading.length ? `受关注的议题包括${leading.join("、")}。` : "";
   byId("statements-brief").textContent = `近 ${hours} 小时收录 ${statements.length - community} 条官方原文、${community} 条本人公开帖。${newestSources}`;
   byId("topics-brief").textContent = `${regions.size} 个地区有 ${trends.length} 个搜索议题，收录 ${discussions.length} 个社区讨论串。${leadingText}`;
   const list = [];
@@ -152,7 +156,10 @@ async function start() {
     const sources = Object.values(data.sources);
     const errors = sources.filter(row => row.status === "unavailable").length;
     const updated = `最近核对 ${formatTime(data.checkedAt)}（北京时间）`;
-    byId("refreshed").textContent = errors ? `${updated} · ${errors} 个来源暂未更新` : updated;
+    const pending = sources.flatMap(row => row.items).filter(item => !item.titleZh).length;
+    byId("refreshed").textContent = [
+      updated, errors ? `${errors} 个来源暂未更新` : "", pending ? `${pending} 条待中文整理` : "",
+    ].filter(Boolean).join(" · ");
     byId("source-list").replaceChildren(...sources.map(source => node("li",
       `${source.name} · ${source.status === "ok" ? "最近拉取" : "暂未更新，最后可用记录"} ${source.updatedAt ? formatTime(source.updatedAt) : "暂无"}`
     )));

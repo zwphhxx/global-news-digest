@@ -11,6 +11,7 @@ import re
 from urllib.parse import urlencode, urljoin, urlsplit
 from urllib.request import Request, urlopen
 from xml.etree import ElementTree
+from voices_zh import chinese_translator, localize
 
 ROOT = Path(__file__).resolve().parents[1]
 MAX_BYTES = 2_000_000
@@ -258,12 +259,14 @@ def collect(previous):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=ROOT / "frontend/voices-data.json")
+    parser.add_argument("--model-dir", type=Path, required=True)
     arguments = parser.parse_args()
     path = arguments.output
     previous = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
     data = collect(previous)
     if not any(row["status"] == "ok" for row in data["sources"].values()):
         raise SystemExit("All sources failed. Previous data preserved.")
+    data = localize(data, previous, chinese_translator(arguments.model_dir))
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
