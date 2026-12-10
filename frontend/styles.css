@@ -73,7 +73,6 @@
   .article-glossary div { padding: 10px 0; border-top: 1px solid var(--rule) }
   .article-glossary dt { font-weight: 650 }
   .article-glossary dd { margin: 4px 0 0 }
-  .article-glossary a { display: inline-block; margin-inline-start: .55em; font-size: .875em }
   .article-timeline { padding: 0; margin: 0; list-style: none; border-top: 1px solid var(--rule) }
   .article-timeline li { padding: 10px 0; border-bottom: 1px solid var(--rule) }
   .article-timeline time { display: block; color: var(--muted); font-size: 12px }
@@ -267,26 +266,40 @@ figure img,.thumb { border-radius:0 }
   text-underline-offset:.18em;
 }
 .article-term:hover { text-decoration-style:solid }
-.term-dialog {
-  width:min(480px,calc(100% - 32px));
-  max-height:calc(100% - 32px);
+.term-bubble {
+  position:fixed;
+  z-index:3;
+  width:max-content;
+  max-width:min(320px,calc(100% - 24px));
   border:1px solid var(--rule);
-  border-top:3px solid var(--accent);
-  padding:0;
+  border-radius:10px;
   background:var(--paper);
   color:var(--ink);
+  box-shadow:0 3px 14px rgb(32 31 29 / .14);
+  font:14px/1.6 var(--sans);
+  white-space:normal;
 }
-.term-dialog::backdrop { background:rgb(32 31 29 / .34) }
-.term-dialog-content { padding:18px 22px }
-.term-dialog form { float:inline-end; margin:0 0 6px 12px }
-.term-dialog button { min-height:44px; padding:0 12px; border:1px solid var(--control-rule); border-radius:4px; background:transparent; color:var(--accent) }
-.term-dialog h2 { margin:6px 0 12px }
-.term-dialog p { clear:both; margin:0 0 10px }
-.term-dialog a { color:var(--accent); text-decoration:underline; text-underline-offset:3px }
-@media(max-width:560px) {
-  .term-dialog { inset:auto 0 0; margin:0 auto; max-height:75%; }
-  .term-dialog-content { padding-bottom:max(18px,env(safe-area-inset-bottom)) }
+.term-bubble::before {
+  position:absolute;
+  content:"";
+  width:10px;
+  height:10px;
+  left:var(--term-tail);
+  background:var(--paper);
+  transform:translateX(-50%) rotate(45deg);
 }
+.term-bubble[data-placement="above"]::before {
+  bottom:-6px;
+  border-right:1px solid var(--rule);
+  border-bottom:1px solid var(--rule);
+}
+.term-bubble[data-placement="below"]::before {
+  top:-6px;
+  border-top:1px solid var(--rule);
+  border-left:1px solid var(--rule);
+}
+.term-bubble-copy { display:block; max-height:50vh; overflow:auto; padding:10px 13px }
+.term-bubble-copy strong { display:block; margin-bottom:3px; color:var(--accent) }
 ::selection { background:#edddd0; color:var(--ink) }
 @media(max-width:700px) {
   .masthead .shell { min-height:0; padding-block:8px 0 }

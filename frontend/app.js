@@ -513,10 +513,8 @@ function startNews(archive, loadHistory) {
       const source = safeUrl(entry?.url);
       if (!term || !definition || !source) return [];
       const url = new URL(source);
-      if (url.username || url.password) return [];
-      const wiki = /^(zh|en)\.wikipedia\.org$/u.test(url.hostname);
-      if (wiki && !/^\/wiki\/[^/]/u.test(url.pathname)) return [];
-      return [{term, definition, source, label: wiki ? "维基百科" : "查看来源", aliases: textList(entry.aliases).map(alias => alias.trim())}];
+      if (url.username || url.password || !/^(zh|en)\.wikipedia\.org$/u.test(url.host) || !/^\/wiki\/[^/]/u.test(url.pathname)) return [];
+      return [{term, definition, aliases: textList(entry.aliases).map(alias => alias.trim())}];
     });
   }
   function termHighlighter(entries) {
@@ -541,8 +539,9 @@ function startNews(archive, loadHistory) {
         const index = terms.get(term);
         if (used.has(index)) continue;
         used.add(index);
+        const entry = entries[index];
         html += esc(text.slice(position, match.index)) +
-          `<button class="article-term" type="button" data-term="${index}" aria-haspopup="dialog" aria-controls="term-explanation">${esc(term)}</button>`;
+          `<span class="article-term-wrap"><button class="article-term" type="button" aria-expanded="false" aria-controls="term-bubble-${index}" aria-describedby="term-bubble-${index}">${esc(term)}</button><span class="term-bubble" id="term-bubble-${index}" role="tooltip" hidden><span class="term-bubble-copy"><strong>${esc(entry.term)}</strong><span>${esc(entry.definition)}</span></span></span></span>`;
         position = end;
       }
       return html + esc(text.slice(position));
@@ -550,36 +549,55 @@ function startNews(archive, loadHistory) {
   }
   function articleGlossary(entries) {
     if (!entries.length) return "";
-    const rows = entries.map(({term, definition, source, label}) =>
-      `<div><dt>${esc(term)}</dt><dd>${esc(definition)}<a href="${esc(source)}" aria-label="${label}：${esc(term)}" target="_blank" rel="noopener noreferrer">${label}</a></dd></div>`);
+    const rows = entries.map(({term, definition}) => `<div><dt>${esc(term)}</dt><dd>${esc(definition)}</dd></div>`);
     return `<h2>名词解释</h2><dl class="article-glossary">${rows.join("")}</dl>`;
   }
-  const termDialog = `<dialog class="term-dialog" id="term-explanation" aria-labelledby="term-title" aria-describedby="term-definition">
-    <div class="term-dialog-content">
-      <form method="dialog"><button type="submit" autofocus>关闭</button></form>
-      <h2 id="term-title"></h2><p id="term-definition"></p>
-      <a target="_blank" rel="noopener noreferrer"></a>
-    </div>
-  </dialog>`;
-  function bindTermDialog(entries) {
-    const dialog = app.querySelector("#term-explanation");
-    if (!dialog) return;
-    dialog.closest("article").addEventListener("click", event => {
-      if (event.target === dialog) {
-        dialog.close();
-        return;
-      }
-      const trigger = event.target.closest("button[data-term]");
-      if (!trigger) return;
-      const {term, definition, source, label} = entries[Number(trigger.dataset.term)];
-      dialog.querySelector("#term-title").textContent = term;
-      dialog.querySelector("#term-definition").textContent = definition;
-      const link = dialog.querySelector("a");
-      link.href = source;
-      link.textContent = label;
-      trigger.focus({preventScroll: true});
-      dialog.showModal();
-    });
+  let activeTerm;
+  let termCloseTimer;
+  function closeTerm() {
+    if (termCloseTimer !== undefined) clearTimeout(termCloseTimer);
+    termCloseTimer = undefined;
+    if (!activeTerm) return;
+    activeTerm.bubble.hidden = true;
+    activeTerm.button.setAttribute("aria-expanded", "false");
+    activeTerm = null;
+  }
+  function positionTerm() {
+    if (!activeTerm) return;
+    const {button, bubble} = activeTerm;
+    const target = button.getBoundingClientRect();
+    const {clientWidth, clientHeight} = document.documentElement;
+    if (target.bottom < 0 || target.top > clientHeight) {
+      closeTerm();
+      return;
+    }
+    const margin = 12;
+    const gap = 8;
+    const {width, height} = bubble.getBoundingClientRect();
+    const center = target.left + target.width / 2;
+    const left = Math.max(margin, Math.min(center - width / 2, clientWidth - width - margin));
+    const above = target.top - height - gap >= margin || target.top > clientHeight - target.bottom;
+    const desiredTop = above ? target.top - height - gap : target.bottom + gap;
+    const top = Math.max(margin, Math.min(desiredTop, clientHeight - height - margin));
+    bubble.dataset.placement = above ? "above" : "below";
+    bubble.style.left = `${left}px`;
+    bubble.style.top = `${top}px`;
+    bubble.style.setProperty("--term-tail", `${Math.max(12, Math.min(center - left, width - 12))}px`);
+  }
+  function showTerm(wrapper, pinned = false) {
+    if (activeTerm?.wrapper === wrapper) {
+      if (termCloseTimer !== undefined) clearTimeout(termCloseTimer);
+      termCloseTimer = undefined;
+      activeTerm.pinned ||= pinned;
+      return;
+    }
+    closeTerm();
+    const button = wrapper.querySelector(".article-term");
+    const bubble = wrapper.querySelector(".term-bubble");
+    activeTerm = {wrapper, button, bubble, pinned};
+    bubble.hidden = false;
+    button.setAttribute("aria-expanded", "true");
+    positionTerm();
   }
   const savedKey = "global-news-saved-v1";
   function savedArticles() {
@@ -633,8 +651,7 @@ function startNews(archive, loadHistory) {
       <div class="body">${articleContent(story, seen, citations.links, renderText)}${supportingVisuals(story)}${articleGlossary(terms)}
       ${citations.list ? `<h2>原文与来源</h2><ol class="all-links">${citations.list}</ol>` : ""}${timeline}
       <p class="all-links">${topic ? `<a href="${topicUrl(topic)}">专题 · ${esc(topicLabel(story))}</a> · ` : ""}<a href="${editionUrl(entry.edition.id)}">查看本期简报</a></p></div>
-      ${prev || next ? `<nav class="pager" aria-label="连续阅读"><div>${prev ? `<small>上一条</small>${titledLink(prev, back)}` : ""}</div><div>${next ? `<small>下一条</small>${titledLink(next, back)}` : ""}</div></nav>` : ""}${terms.length ? termDialog : ""}</article>`;
-    if (terms.length) bindTermDialog(terms);
+      ${prev || next ? `<nav class="pager" aria-label="连续阅读"><div>${prev ? `<small>上一条</small>${titledLink(prev, back)}` : ""}</div><div>${next ? `<small>下一条</small>${titledLink(next, back)}` : ""}</div></nav>` : ""}</article>`;
   }
   function retainPosition(anchor) {
     const expanded = [...document.querySelectorAll("details[data-entry][open]")].map(item => item.dataset.entry);
@@ -653,6 +670,7 @@ function startNews(archive, loadHistory) {
   let renderVersion = 0;
   let renderedSearch;
   function render({restore = false, focus, scroll = false} = {}) {
+    closeTerm();
     const query = params();
     const version = ++renderVersion;
     const options = {restore, focus, scroll};
@@ -721,6 +739,15 @@ function startNews(archive, loadHistory) {
   }
   history.scrollRestoration = "manual";
   document.addEventListener("click", event => {
+    const termButton = event.target.closest(".article-term");
+    if (termButton) {
+      const wrapper = termButton.parentElement;
+      const sameTerm = activeTerm?.wrapper === wrapper;
+      if (sameTerm && activeTerm.pinned) closeTerm();
+      else showTerm(wrapper, !sameTerm || event.detail === 0);
+      return;
+    }
+    if (activeTerm && !activeTerm.wrapper.contains(event.target)) closeTerm();
     const save = event.target.closest("button[data-save]");
     if (save) {
       const saved = savedArticles();
@@ -752,6 +779,27 @@ function startNews(archive, loadHistory) {
     if (toDetail && fromDetail && state.reader) history.replaceState(state, "", url);
     else history.pushState(state, "", url);
     render({focus: fromRange ? ".range-links [aria-current]" : "h1", scroll: true});
+  });
+  app.addEventListener("pointerover", event => {
+    if (event.pointerType !== "mouse") return;
+    const wrapper = event.target.closest(".article-term-wrap");
+    if (wrapper) showTerm(wrapper);
+  });
+  app.addEventListener("pointerout", event => {
+    if (event.pointerType !== "mouse" || !activeTerm || activeTerm.pinned) return;
+    const {wrapper} = activeTerm;
+    if (wrapper.contains(event.target) && !wrapper.contains(event.relatedTarget)) {
+      termCloseTimer = setTimeout(closeTerm, 160);
+    }
+  });
+  app.addEventListener("focusout", event => {
+    if (activeTerm?.pinned && event.target === activeTerm.button) closeTerm();
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && activeTerm) {
+      closeTerm();
+      event.preventDefault();
+    }
   });
   app.addEventListener("click", event => {
     const toggle = event.target.closest(".filter-toggle");
@@ -800,7 +848,11 @@ function startNews(archive, loadHistory) {
     history.pushState({}, "", `?${rangeQuery("date", value, true)}`);
     render({focus: "#date-jump button", scroll: true});
   });
-  window.addEventListener("resize", updateTopicPreview);
+  window.addEventListener("resize", () => {
+    updateTopicPreview();
+    positionTerm();
+  });
+  window.addEventListener("scroll", positionTerm, {passive: true});
   window.addEventListener("popstate", () => {
     if (location.search !== renderedSearch) render({restore: true, focus: "h1", scroll: true});
   });
