@@ -1,0 +1,169 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261210t0700z",
+  "windowStart": "2026-12-10T05:59:09Z",
+  "windowEnd": "2026-12-10T07:00:21Z",
+  "publishedAt": "2026-12-10T07:02:40Z",
+  "label": "12月10日15时版",
+  "stories": [
+    {
+      "id": "tsmc-november-revenue-20261210",
+      "level": "A",
+      "channel": "半导体与先进制造",
+      "region": "中国台湾",
+      "title": "台积电11月营收同比增长63.5%，环比下降4.3%",
+      "summary": "台积电公布11月合并营收5619.07亿新台币，前11个月累计营收同比增长45.3%。",
+      "source": "台积电",
+      "url": "https://pr.tsmc.com/chinese/news/3361",
+      "reported": "2026-12-10",
+      "event": "2026-12-10",
+      "crossWindow": true,
+      "topic": {
+        "id": "tsmc-monthly-revenue",
+        "label": "台积电营收与半导体需求"
+      },
+      "update": "12月10日公布11月实际营收，路透社报道时间在本轮窗口内；公司原公告时分未确认，按跨窗口补报保守处理。",
+      "evidence": "公司正式营收公告、投资者关系月度历史表及路透社报道。月度营收未经审计，未披露业务分部。",
+      "sections": [
+        {
+          "title": "同比高增长与环比回落并存",
+          "paragraphs": [
+            "台积电12月10日公布11月合并营业收入为5619.07亿新台币，同比增长63.5%，较10月下降4.3%。1至11月累计收入为50475.24亿新台币，同比增长45.3%。",
+            "公司此前披露10月合并收入5868.90亿新台币，同比增加59.7%；11月收入环比减少约249.83亿新台币，但同比增速提高3.8个百分点。两项增速的比较基期不同，不能将环比下降直接解释为需求趋势逆转。"
+          ]
+        },
+        {
+          "title": "算力需求与季度业绩观察",
+          "paragraphs": [
+            "路透社将收入增长与人工智能芯片客户需求联系起来。不过公司本次仅披露合并收入，没有提供产品类别、先进制程产能利用率或客户订单数据，也未更新经营预测。",
+            "第四季度完整收入还取决于12月表现。公司投资者日历将12月营收公布安排在2027年1月8日；随后季度业绩报告将提供更完整的利润率及经营展望。月度收入增长与毛利率改善并非必然同步。"
+          ]
+        }
+      ],
+      "why": "晶圆代工厂收入可以作为观察芯片供给和终端需求的一个信号。",
+      "impact": "高同比增速说明收入仍明显高于上年同期，但无法单凭合并收入判断各类芯片需求。",
+      "watch": "2027年1月8日12月营收及随后四季度业绩。",
+      "sources": [
+        {
+          "name": "路透社（The Star转载）",
+          "url": "https://www.thestar.com.my/tech/tech-news/2026/12/10/tsmc039s-november-revenue-jumps-635-yy-on-ai-demand"
+        },
+        {
+          "name": "台积电历史月度营收",
+          "url": "https://investor.tsmc.com/english/monthly-revenue/2026"
+        },
+        {
+          "name": "台积电投资者日历",
+          "url": "https://investor.tsmc.com/english/financial-calendar"
+        }
+      ],
+      "glossary": [
+        {
+          "term": "晶圆代工",
+          "definition": "受芯片设计企业等客户委托生产集成电路的业务模式，制造环节由专业代工厂承担。",
+          "url": "https://zh.wikipedia.org/wiki/晶圓代工"
+        }
+      ],
+      "category": "半导体与先进制造",
+      "details": [
+        "台积电12月10日公布11月合并营业收入为5619.07亿新台币，同比增长63.5%，较10月下降4.3%。1至11月累计收入为50475.24亿新台币，同比增长45.3%。",
+        "公司此前披露10月合并收入5868.90亿新台币，同比增加59.7%；11月收入环比减少约249.83亿新台币，但同比增速提高3.8个百分点。两项增速的比较基期不同，不能将环比下降直接解释为需求趋势逆转。",
+        "路透社将收入增长与人工智能芯片客户需求联系起来。不过公司本次仅披露合并收入，没有提供产品类别、先进制程产能利用率或客户订单数据，也未更新经营预测。",
+        "第四季度完整收入还取决于12月表现。公司投资者日历将12月营收公布安排在2027年1月8日；随后季度业绩报告将提供更完整的利润率及经营展望。月度收入增长与毛利率改善并非必然同步。"
+      ],
+      "photo": {
+        "kind": "reference-photo",
+        "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Building_of_Taiwan_Semiconductor_Manufacturing_Fab_12B_at_night.jpg",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Building_of_Taiwan_Semiconductor_Manufacturing_Fab_12B_at_night.jpg",
+        "credit": "曾成訓（图片经过尺寸或格式调整）",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "label": "2015年7月2日台积电新竹科学园区晶圆12B厂资料照",
+        "alt": "台积电晶圆12B厂夜景",
+        "url": "/media/4fb75c8dd5839ce595c2be8372f363ec17c05dabff369a33b779405bccc46f8b.webp",
+        "width": 960,
+        "height": 641
+      }
+    },
+    {
+      "id": "india-sagarmala-2-cabinet-approval-20261209",
+      "level": "A",
+      "channel": "宏观经济",
+      "region": "南亚",
+      "title": "印度内阁批准十年港口发展计划，预算887.285亿卢比",
+      "summary": "印度批准Sagarmala 2.0计划，拟增加约1.6亿吨年港口吞吐能力，并通过财政资助改善港口和内陆交通连接。",
+      "source": "印度新闻信息局",
+      "url": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2347432&lang=1&reg=3",
+      "reported": "2026-12-09",
+      "reportedAt": "2026-12-09T15:39:00+05:30",
+      "event": "2026-12-09",
+      "crossWindow": true,
+      "topic": {
+        "id": "india-port-infrastructure",
+        "label": "印度港口与物流基础设施"
+      },
+      "update": "12月9日内阁批准十年方案，跨窗口补报。",
+      "evidence": "印度政府内阁决定原文、Business Standard独立媒体报道；目标与预计受益人数属于政策预期。",
+      "sections": [
+        {
+          "title": "十年财政支持与项目范围",
+          "paragraphs": [
+            "印度内阁12月9日批准Sagarmala 2.0，预算为8872.85 crore卢比，即887.285亿卢比，实施期为2026—27至2035—36财年。资金面向邦政府、中央直辖区、主要港口及其他政府机构。",
+            "支持内容涵盖港区产业集群、岛屿交通设施、沿海社区和航运、港口现代化及连接港口的公路铁路。政府计划增加约1.6亿吨的年港口处理能力，并发展五个与港口相连的产业集群。"
+          ]
+        },
+        {
+          "title": "资助比例与项目筛选",
+          "paragraphs": [
+            "按照内阁公告，一般项目可获得最高相当于总投资50%的财政支持，岛屿建设项目最高可获得全额资助。计划要求各邦和直辖区承诺指定的海运改革，项目通过竞争方式选择，资助与改革条件挂钩。",
+            "政府还计划支持安达曼和尼科巴群岛及拉克沙群岛的18项建设工程，以及五处滚装运输或客货运输设施。上述数量为规划目标，具体建设进度、招标规模和财政支出仍取决于项目审批及执行。"
+          ]
+        }
+      ],
+      "why": "港口吞吐能力与陆路连接共同决定货物运输效率。",
+      "impact": "若项目实际落地，港口设备、道路铁路及物流服务可能受益；预算并非已经签订的工程订单。",
+      "watch": "各邦改革协议、项目遴选结果及实际财政拨付。",
+      "sources": [
+        {
+          "name": "Business Standard",
+          "url": "https://www.business-standard.com/industry/news/cabinet-approves-sagarmala-2-0-with-8-872-85-cr-outlay-for-10-years-126120900715_1.html"
+        }
+      ],
+      "category": "宏观经济",
+      "details": [
+        "印度内阁12月9日批准Sagarmala 2.0，预算为8872.85 crore卢比，即887.285亿卢比，实施期为2026—27至2035—36财年。资金面向邦政府、中央直辖区、主要港口及其他政府机构。",
+        "支持内容涵盖港区产业集群、岛屿交通设施、沿海社区和航运、港口现代化及连接港口的公路铁路。政府计划增加约1.6亿吨的年港口处理能力，并发展五个与港口相连的产业集群。",
+        "按照内阁公告，一般项目可获得最高相当于总投资50%的财政支持，岛屿建设项目最高可获得全额资助。计划要求各邦和直辖区承诺指定的海运改革，项目通过竞争方式选择，资助与改革条件挂钩。",
+        "政府还计划支持安达曼和尼科巴群岛及拉克沙群岛的18项建设工程，以及五处滚装运输或客货运输设施。上述数量为规划目标，具体建设进度、招标规模和财政支出仍取决于项目审批及执行。"
+      ],
+      "photo": {
+        "kind": "reference-photo",
+        "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/2/28/Jawaharlal_Nehru_Trust_Port.jpg",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Jawaharlal_Nehru_Trust_Port.jpg",
+        "credit": "Jaxer at English Wikipedia（图片经过尺寸或格式调整）",
+        "license": "CC BY 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+        "label": "印度新孟买贾瓦哈拉尔·尼赫鲁港资料照",
+        "alt": "印度港口集装箱船和码头",
+        "url": "/media/c9acf5a5b923e0c6326bacdcac9f6c63eade3051760891238146e4d85e8e12c6.webp",
+        "width": 640,
+        "height": 480
+      }
+    }
+  ],
+  "total": 2,
+  "counts": {
+    "S": 0,
+    "A": 2,
+    "B": 0,
+    "C": 0
+  },
+  "story_ids": [
+    "tsmc-november-revenue-20261210",
+    "india-sagarmala-2-cabinet-approval-20261209"
+  ],
+  "coverage": "增量及历史补查，频道和地区覆盖不完整。",
+  "crossWindowCount": 2,
+  "market": [],
+  "schedule": []
+}
