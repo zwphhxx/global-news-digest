@@ -146,3 +146,14 @@ class HourlyVoicesReport(unittest.TestCase):
         self.assertEqual(sections[0]["photo"], event)
         self.assertEqual(sections[1]["photo"], reference)
         self.assertNotIn("photo", sections[2])
+
+
+    def test_empty_run_does_not_create_a_public_edition(self):
+        report = make_report(snapshot(), None, [], [])
+        self.assertEqual(report["sections"], [])
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / f"{report['id']}.json").write_text(json.dumps(report))
+            output = root / "public.json"
+            prepare_reports(root, output)
+            self.assertEqual(json.loads(output.read_text())["reports"], [])

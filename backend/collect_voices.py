@@ -321,13 +321,13 @@ def main():
     arguments = parser.parse_args()
     path = arguments.output
     report_path = arguments.reports / f"{hour_id(NOW)}.json"
-    if report_path.exists():
-        read_report(report_path)
+    if report_path.exists() and read_report(report_path)["sections"]:
         print(f"{report_path.stem} already frozen")
         return
     archive = reports(arguments.reports)
-    previous_report = read_report(archive[0]) if archive else None
     previous = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    checkpoints = [previous.get("reportCursor"), read_report(archive[0]) if archive else None]
+    previous_report = max((item for item in checkpoints if item), key=lambda item: item["windowEnd"], default=None)
     data = collect(previous)
     if not any(row["status"] == "ok" for row in data["sources"].values()):
         raise SystemExit("All sources failed. Previous data preserved.")
@@ -340,8 +340,10 @@ def main():
     media = json.loads(media_path.read_text(encoding="utf-8")) if media_path.exists() else None
     report = make_report(data, previous_report, selected, editions, media)
     arguments.reports.mkdir(parents=True, exist_ok=True)
+    data["reportCursor"] = {key: report[key] for key in ("windowEnd", "observedIds")}
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    if report["sections"]:
+        report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"{report_path.stem}: {len(report['sections'])} sections, {report['coverage']['followUps']} follow-up findings")
 
 
