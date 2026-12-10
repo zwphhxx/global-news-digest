@@ -362,10 +362,10 @@ figure img,.thumb { border-radius:0 }
 .article .reading-facts > div:nth-child(2):last-child { grid-column:1 / -1 }
 .article .dek p,.reading-facts p { margin:0 0 4px }
 .article .dek p:last-child,.reading-facts p:last-child { margin-bottom:0 }
-.article-outline { padding-block:7px; border-block:1px solid var(--rule); white-space:normal }
-.article-outline ul { display:flex; flex-wrap:wrap; gap:2px 18px; margin:0; padding:0; list-style:none }
-.article-outline a { display:inline-block; min-height:32px; padding:5px 0; color:var(--muted); text-decoration:underline; text-underline-offset:3px }
-.article-outline a:hover { color:var(--accent) }
+.article-related { margin-top:24px }
+.article-related header { display:flex; align-items:center; flex-wrap:wrap; column-gap:16px }
+.article-related header h2 { margin:0 }
+.article-related header h2 + .reading-link { margin-inline-start:auto }
 .article-section { margin-block:clamp(23px,3.2vw,35px) }
 .article-section + .article-section { padding-block-start:18px; border-top:1px solid var(--rule) }
 .article-section h2 { margin:0 0 11px; font-size:clamp(21px,2vw,26px); line-height:1.4; scroll-margin-top:18px }

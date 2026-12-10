@@ -471,22 +471,23 @@ function startNews(archive, loadHistory) {
       return true;
     });
   }
-  function articleTimeline(entry, query) {
-    const id = topicId(entry.story);
-    if (!id) return "";
-    const previous = seriesFor(id).filter(other => other.story.id !== entry.story.id && other.time < entry.time)
-      .slice(0, entry.story.level === "S" ? 5 : 3).reverse();
-    if (!previous.length) return "";
-    return `<h2>同专题此前进展</h2><ol class="article-timeline">${previous.map(other => `<li>
+  function articleTopic(entry, query) {
+    const {story} = entry;
+    const series = seriesFor(topicId(story));
+    const link = topicLink(story, `查看完整专题 · ${series.length} 条进展`);
+    if (!link) return "";
+    const previous = ["A", "S"].includes(story.level) ? series.filter(other => other.story.id !== story.id && other.time < entry.time)
+      .slice(0, story.level === "S" ? 5 : 3).reverse() : [];
+    const timeline = previous.length ? `<ol class="article-timeline">${previous.map(other => `<li>
       <time datetime="${new Date(other.time).toISOString()}">${timeText(other.time)} 收录</time>
-      ${titledLink(other, query)}${other.story.summary ? `<p>${esc(other.story.summary)}</p>` : ""}</li>`).join("")}</ol>`;
+      ${titledLink(other, query)}${other.story.summary ? `<p>${esc(other.story.summary)}</p>` : ""}</li>`).join("")}</ol>` : "";
+    return `<section class="article-related"><header>${timeline ? "<h2>同专题此前进展</h2>" : ""}${link}</header>${timeline}</section>`;
   }
   function articleContent(story, seen, citations, renderText) {
-    const headings = [];
+    let sectionNumber = 0;
     const section = (label, copy, sourceUrls, style = "") => {
       if (!copy) return "";
-      const id = `article-section-${headings.length + 1}`;
-      headings.push({label, id});
+      const id = `article-section-${++sectionNumber}`;
       return `<section class="article-section${style}"><h2 id="${id}" tabindex="-1">${esc(label)}</h2>${copy}${citations(sourceUrls)}</section>`;
     };
     const explainer = story.explainerImage;
@@ -505,8 +506,7 @@ function startNews(archive, loadHistory) {
       const style = key === "why" ? " article-importance" : key === "evidence" ? " article-evidence" : "";
       return section(label, articleParagraphs(paragraphs, renderText), story.contextSources?.[key], style);
     }).join("");
-    const outline = headings.length >= 4 ? `<nav class="article-outline" aria-label="本篇导读"><ul>${headings.map(({label, id}) => `<li><a href="#${id}">${esc(label)}</a></li>`).join("")}</ul></nav>` : "";
-    return {body: facts + exhibits + supportingImage + context, outline};
+    return facts + exhibits + supportingImage + context;
   }
   function exhibitTables(story, renderText) {
     return asArray(story.exhibits).map(exhibit => {
@@ -662,18 +662,14 @@ function startNews(archive, loadHistory) {
     const quickNotes = readingFacts(keyPoints.length ? keyPoints : factRows([
       ["本次新增", story.update], ["当前进展", story.status], ["下一个观察节点", story.watch]
     ], seen), renderText);
-    const {body, outline} = articleContent(story, seen, citations.links, renderText);
-    const topic = topicId(story);
-    const series = seriesFor(topic);
-    const timeline = ["A", "S"].includes(story.level) ? articleTimeline(entry, back) : "";
+    const body = articleContent(story, seen, citations.links, renderText);
     const reported = textList(story.reported)[0] || (readTime(story.reportedAt) !== null ? `${timeText(readTime(story.reportedAt))}（北京时间）` : "");
     const sameContext = history.state?.reader === true;
     app.innerHTML = `<article class="article"><a class="back" href="${href(back)}"${sameContext ? " data-back-feed" : ""}>返回${back.get("view") === "saved" ? "稍后读" : isDaily(back) ? "每日重大事件" : isSearch(back) ? "搜索结果" : query.get("topic") ? "专题" : back.has("edition") ? "本期简报" : isAllNews(back) ? "全部新闻" : "要闻"}</a>
       <div class="desk">${esc(story.channel || story.category)}</div><h1 tabindex="-1">${esc(story.title)}</h1><div class="byline">${safeUrl(story.url) ? `<a target="_blank" rel="noopener noreferrer" href="${esc(safeUrl(story.url))}">${esc(story.source || "来源报道")}</a>` : ""}${reported ? `<span>${esc(reported)}</span>` : ""}<button class="save-story" type="button" data-save="${esc(accessKey(entry))}" aria-pressed="${savedArticles().has(accessKey(entry))}">${savedArticles().has(accessKey(entry)) ? "已收藏" : "收藏"}</button></div>${dek}${quickNotes}
-      ${outline}${topicLink(story, `查看完整专题 · ${series.length} 条进展`)}${picture(story, true)}
+      ${picture(story, true)}
       <div class="body">${body}${supportingVisuals(story)}${articleGlossary(terms)}
-      ${citations.list ? `<h2>原文与来源</h2><ol class="all-links">${citations.list}</ol>` : ""}${timeline}
-      <p class="all-links">${topic ? `<a href="${topicUrl(topic)}">专题 · ${esc(topicLabel(story))}</a> · ` : ""}<a href="${editionUrl(entry.edition.id)}">查看本期简报</a></p></div>
+      ${citations.list ? `<h2>原文与来源</h2><ol class="all-links">${citations.list}</ol>` : ""}${articleTopic(entry, back)}</div>
       ${prev || next ? `<nav class="pager" aria-label="连续阅读"><div>${prev ? `<small>上一条</small>${titledLink(prev, back)}` : ""}</div><div>${next ? `<small>下一条</small>${titledLink(next, back)}` : ""}</div></nav>` : ""}</article>`;
   }
   function retainPosition(anchor) {

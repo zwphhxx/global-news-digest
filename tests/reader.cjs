@@ -103,7 +103,9 @@ for (const label of ['本次新增','当前进展','下一个观察节点','事�
   assert.ok(app.innerHTML.includes(label), label);
 }
 assert.match(app.innerHTML,/href="#source-2"/);
-assert.match(app.innerHTML,/<a href="#article-section-1">这次表决的内容<\/a>/);
+assert.doesNotMatch(app.innerHTML,/article-outline|查看本期简报|>专题 · /);
+assert.match(app.innerHTML,/<section class="article-related"><header><h2>同专题此前进展<\/h2><a class="reading-link" href="\?topic=topic-1">查看完整专题 · 2 条进展<\/a><\/header><ol class="article-timeline">/);
+assert.equal([...app.innerHTML.matchAll(/href="\?topic=topic-1"/g)].length,1);
 assert.match(app.innerHTML,/<strong class="article-lead-sentence">委员会已经公布新的会议安排与下一轮表决日期。<\/strong>待正式通知。/);
 assert.match(app.innerHTML,/<section class="article-section article-importance"><h2[^>]+>为什么重要<\/h2>/);
 assert.match(app.innerHTML,/<section class="article-section article-evidence"><h2[^>]+>证据边界<\/h2>/);
@@ -111,6 +113,11 @@ assert.match(app.innerHTML,/id="source-2" tabindex="-1"><a href="https:\/\/sourc
 assert.doesNotMatch(app.innerHTML,/unlisted.example/);
 assert.match(app.innerHTML,/返回全部新闻/);
 console.log('Article context fields, valid source jumps and return to all news passed.');
+
+location.search='?r=24h&issue=previous&story=prior-topic-1';
+vm.runInContext('startNews(topicArchive)', script);
+assert.match(app.innerHTML,/<section class="article-related"><header><a class="reading-link" href="\?topic=topic-1">查看完整专题 · 2 条进展<\/a><\/header><\/section>/);
+location.search='?r=24h&view=all&issue=current&story=current-topic-1';
 
 primary.sections[0].paragraphs.push('Sx5848 和 XS.5848 与 S.5848 不同。S.5848 仅标一次；机构简称 FERC。<img src=x>');
 primary.glossary = [
