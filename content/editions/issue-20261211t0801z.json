@@ -1,0 +1,440 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261211t0801z",
+  "windowStart": "2026-12-11T07:24:00Z",
+  "windowEnd": "2026-12-11T08:01:00Z",
+  "publishedAt": "2026-12-11T08:01:00Z",
+  "label": "北京时间12月11日16时全球新闻动态",
+  "counts": {
+    "S": 0,
+    "A": 4,
+    "B": 1,
+    "C": 0
+  },
+  "total": 5,
+  "story_ids": [
+    "brazil-digital-tax-bill-congress-cleared-20261211",
+    "yemen-taizz-truck-access-famine-risk-20261210",
+    "japan-jba-credit-disclosure-unauthorized-access-124000-20261211",
+    "nyc-liang-jie-cai-family-court-hearing-adjourned-20261210",
+    "japan-oita-training-aircraft-missing-search-20261211"
+  ],
+  "crossWindowCount": 4,
+  "coverage": {
+    "included": [
+      "人工智能与软件",
+      "宏观经济",
+      "战争与国际安全",
+      "社会、文化与公共政策"
+    ],
+    "gaps": [
+      "12频道及11地区分项检索深度不一，独立72小时复查仍有缺口。"
+    ]
+  },
+  "stories": [
+    {
+      "level": "A",
+      "id": "brazil-digital-tax-bill-congress-cleared-20261211",
+      "channel": "宏观经济",
+      "region": "拉美",
+      "title": "巴西国会完成数字平台税案审议，法案送总统签署",
+      "summary": "巴西众议院完成对参议院修正案的表决。最终文本保留对符合条件的大型科技企业巴西相关收入征收5%贡献税，并拟提高银行利润税率。",
+      "topic": {
+        "id": "brazil-fiscal-policy",
+        "label": "巴西财政政策"
+      },
+      "source": "巴西众议院新闻中心",
+      "url": "https://www.camara.leg.br/noticias/1328526-camara-conclui-votacao-de-projeto-do-ajuste-fiscal-que-taxa-big-techs-texto-segue-para-sancao",
+      "sources": [
+        {
+          "name": "UOL",
+          "url": "https://economia.uol.com.br/noticias/redacao/2026/12/11/camara-vota-emendas-ao-pl-de-ajuste-fiscal-e-conclui-votacao.ghtm"
+        },
+        {
+          "name": "巴西参议院新闻中心",
+          "url": "https://www12.senado.leg.br/noticias/materias/2026/12/10/ajuste-fiscal-projeto-que-taxa-big-techs-e-aumenta-tributo-de-bancos-volta-a-camara"
+        }
+      ],
+      "event": "巴西当地时间2026-12-11凌晨",
+      "reported": "2026-12-11",
+      "sections": [
+        {
+          "title": "众议院完成最后一次表决",
+          "paragraphs": [
+            "巴西参议院10日以47票赞成、25票反对通过财政调整法案，经修改后送回众议院。众议院于11日凌晨完成修正案表决，保留了关于部分房地产和农业产业链投资基金税收的一项参院修正案，随后将文本送交总统。",
+            "据UOL，众议院否决了将部分税收优惠扩大到所谓必要服务提供者的修正案，保留给符合条件的、密集使用巴西正式劳工的电子商务公司。"
+          ],
+          "sourceUrls": [
+            "https://www.camara.leg.br/noticias/1328526-camara-conclui-votacao-de-projeto-do-ajuste-fiscal-que-taxa-big-techs-texto-segue-para-sancao",
+            "https://economia.uol.com.br/noticias/redacao/2026/12/11/camara-vota-emendas-ao-pl-de-ajuste-fiscal-e-conclui-votacao.ghtm",
+            "https://www12.senado.leg.br/noticias/materias/2026/12/10/ajuste-fiscal-projeto-que-taxa-big-techs-e-aumenta-tributo-de-bancos-volta-a-camara"
+          ]
+        },
+        {
+          "title": "数字税有两道营收门槛",
+          "paragraphs": [
+            "按众议院公布的文本，5%数字贡献税针对在巴西取得的相关总收入。企业上一年度的全球总收入须至少7.5亿欧元，同时来自巴西相关数字服务或数据业务的总收入须至少1亿雷亚尔。",
+            "法案还拟提高银行适用的净利润社会贡献税税率。UOL报道，文本保留从20%升至25%的安排。法案仍待总统签署或行使否决权。"
+          ],
+          "sourceUrls": [
+            "https://www.camara.leg.br/noticias/1328526-camara-conclui-votacao-de-projeto-do-ajuste-fiscal-que-taxa-big-techs-texto-segue-para-sancao",
+            "https://economia.uol.com.br/noticias/redacao/2026/12/11/camara-vota-emendas-ao-pl-de-ajuste-fiscal-e-conclui-votacao.ghtm",
+            "https://www12.senado.leg.br/noticias/materias/2026/12/10/ajuste-fiscal-projeto-que-taxa-big-techs-e-aumenta-tributo-de-bancos-volta-a-camara"
+          ]
+        }
+      ],
+      "details": [
+        "巴西参议院10日以47票赞成、25票反对通过财政调整法案，经修改后送回众议院。众议院于11日凌晨完成修正案表决，保留了关于部分房地产和农业产业链投资基金税收的一项参院修正案，随后将文本送交总统。",
+        "据UOL，众议院否决了将部分税收优惠扩大到所谓必要服务提供者的修正案，保留给符合条件的、密集使用巴西正式劳工的电子商务公司。",
+        "按众议院公布的文本，5%数字贡献税针对在巴西取得的相关总收入。企业上一年度的全球总收入须至少7.5亿欧元，同时来自巴西相关数字服务或数据业务的总收入须至少1亿雷亚尔。",
+        "法案还拟提高银行适用的净利润社会贡献税税率。UOL报道，文本保留从20%升至25%的安排。法案仍待总统签署或行使否决权。"
+      ],
+      "update": "跨窗口补报。在先前提案基础上，更新国会最后表决、营收门槛及下一程序。",
+      "crossWindow": true,
+      "evidence": "两院公告确认程序和文本。UOL独立报道众院取舍，尚待总统处理。",
+      "reportedAt": "2026-12-11T00:29:00-03:00",
+      "background": "此前本站报道的是5%数字平台税提案，此次两院均完成审议。",
+      "impactScope": "涉及同时符合全球与巴西营收门槛的数字企业，以及银行和部分投资基金。",
+      "watch": "巴西总统签署、部分否决或全部否决，以及官方公报公布正式文本。",
+      "contextSources": {
+        "impactScope": [
+          "https://www.camara.leg.br/noticias/1328526-camara-conclui-votacao-de-projeto-do-ajuste-fiscal-que-taxa-big-techs-texto-segue-para-sancao",
+          "https://economia.uol.com.br/noticias/redacao/2026/12/11/camara-vota-emendas-ao-pl-de-ajuste-fiscal-e-conclui-votacao.ghtm"
+        ],
+        "evidence": [
+          "https://www.camara.leg.br/noticias/1328526-camara-conclui-votacao-de-projeto-do-ajuste-fiscal-que-taxa-big-techs-texto-segue-para-sancao",
+          "https://economia.uol.com.br/noticias/redacao/2026/12/11/camara-vota-emendas-ao-pl-de-ajuste-fiscal-e-conclui-votacao.ghtm",
+          "https://www12.senado.leg.br/noticias/materias/2026/12/10/ajuste-fiscal-projeto-que-taxa-big-techs-e-aumenta-tributo-de-bancos-volta-a-camara"
+        ]
+      }
+    },
+    {
+      "level": "A",
+      "id": "yemen-taizz-truck-access-famine-risk-20261210",
+      "channel": "战争与国际安全",
+      "region": "中东",
+      "title": "联合国称进入也门塔伊兹的卡车流量较10月初减少八成",
+      "summary": "联合国称入城货运和医药供应受阻。粮食安全监测机构警告，若供给继续受限，塔伊兹仍面临饥荒风险。",
+      "topic": {
+        "id": "yemen-taizz-food-access",
+        "label": "也门塔伊兹粮食与人道准入"
+      },
+      "source": "联合国新闻",
+      "url": "https://news.un.org/en/story/2026/12/1168981",
+      "sources": [
+        {
+          "name": "粮食安全预警系统网络／ReliefWeb",
+          "url": "https://reliefweb.int/report/yemen/yemen-key-message-update-november-2026-may-2027-amid-territorial-shifts-and-restrictions-famine-ipc-phase-5-risk-persists-taizz-city"
+        },
+        {
+          "name": "Arab News",
+          "url": "https://www.arabnews.com/middle-east/famine-threatens-besieged-city-of-taiz-in-yemen-amid-80-drop-in-aid-trucks-un-warns-3016050"
+        }
+      ],
+      "event": "2026-12-10发布联合国简报",
+      "reported": "2026-12-10",
+      "sections": [
+        {
+          "title": "入城货车减少，运输成本大幅上升",
+          "paragraphs": [
+            "联合国发言人12月10日表示，与10月初相比，进入塔伊兹市的卡车流量减少约80%，从亚丁运往当地的运输成本增加逾150%。统计描述的是入城货车流量，包含受限的商业和人道运输。",
+            "Arab News引述联合国简报称，基本食品篮成本上涨75%，烹饪燃气上涨近180%。医疗合作伙伴报告当地有救护车遭袭，约55吨拟送往当地的医疗物资尚待运送或审批。"
+          ],
+          "sourceUrls": [
+            "https://news.un.org/en/story/2026/12/1168981",
+            "https://www.arabnews.com/middle-east/famine-threatens-besieged-city-of-taiz-in-yemen-amid-80-drop-in-aid-trucks-un-warns-3016050"
+          ]
+        },
+        {
+          "title": "监测报告把饥荒列为有条件风险",
+          "paragraphs": [
+            "粮食安全预警系统网络的12月更新指出，塔伊兹及也门其他部分省份的紧急级粮食不安全预计将持续到2027年5月。报告将部分流离失所家庭和前线地区的家庭列为风险最高者。",
+            "报告把塔伊兹市的饥荒列为仍存在的风险，并指出冲突、道路中断及持续的供应限制会加重食物短缺。其研判与联合国公布的货运下降相互补充。"
+          ],
+          "sourceUrls": [
+            "https://reliefweb.int/report/yemen/yemen-key-message-update-november-2026-may-2027-amid-territorial-shifts-and-restrictions-famine-ipc-phase-5-risk-persists-taizz-city",
+            "https://news.un.org/en/story/2026/12/1168981"
+          ]
+        }
+      ],
+      "details": [
+        "联合国发言人12月10日表示，与10月初相比，进入塔伊兹市的卡车流量减少约80%，从亚丁运往当地的运输成本增加逾150%。统计描述的是入城货车流量，包含受限的商业和人道运输。",
+        "Arab News引述联合国简报称，基本食品篮成本上涨75%，烹饪燃气上涨近180%。医疗合作伙伴报告当地有救护车遭袭，约55吨拟送往当地的医疗物资尚待运送或审批。",
+        "粮食安全预警系统网络的12月更新指出，塔伊兹及也门其他部分省份的紧急级粮食不安全预计将持续到2027年5月。报告将部分流离失所家庭和前线地区的家庭列为风险最高者。",
+        "报告把塔伊兹市的饥荒列为仍存在的风险，并指出冲突、道路中断及持续的供应限制会加重食物短缺。其研判与联合国公布的货运下降相互补充。"
+      ],
+      "update": "跨窗口补报。补充联合国12月10日货运、价格与医疗供应通报，并核对饥荒风险口径。",
+      "crossWindow": true,
+      "evidence": "车流和价格变化归于联合国；粮食安全等级及风险是监测评估。",
+      "impactScope": "影响塔伊兹入城供应、当地居民及医疗机构，流离失所家庭尤其脆弱。",
+      "impact": "入城货物运输更加困难，食品和燃气价格上涨，部分医疗物资待交付。",
+      "watch": "入城通道恢复和下一轮粮食安全及医疗物资报告。",
+      "contextSources": {
+        "impactScope": [
+          "https://news.un.org/en/story/2026/12/1168981",
+          "https://reliefweb.int/report/yemen/yemen-key-message-update-november-2026-may-2027-amid-territorial-shifts-and-restrictions-famine-ipc-phase-5-risk-persists-taizz-city"
+        ],
+        "impact": [
+          "https://news.un.org/en/story/2026/12/1168981",
+          "https://www.arabnews.com/middle-east/famine-threatens-besieged-city-of-taiz-in-yemen-amid-80-drop-in-aid-trucks-un-warns-3016050"
+        ],
+        "evidence": [
+          "https://news.un.org/en/story/2026/12/1168981",
+          "https://reliefweb.int/report/yemen/yemen-key-message-update-november-2026-may-2027-amid-territorial-shifts-and-restrictions-famine-ipc-phase-5-risk-persists-taizz-city"
+        ]
+      },
+      "glossary": [
+        {
+          "term": "综合粮食安全阶段分类",
+          "definition": "用统一尺度综合粮食获取、营养和生计信息，评估粮食不安全严重程度。",
+          "url": "https://en.wikipedia.org/wiki/Integrated_Food_Security_Phase_Classification"
+        }
+      ]
+    },
+    {
+      "level": "A",
+      "id": "japan-jba-credit-disclosure-unauthorized-access-124000-20261211",
+      "channel": "人工智能与软件",
+      "region": "日韩",
+      "title": "日本全国银行协会称约12.4万名用户资料可能外泄",
+      "summary": "协会确认个人信用信息中心的网上申报和本人查询系统遭未授权访问。约8,000名用户的借款资料也可能受到影响。",
+      "topic": {
+        "id": "japan-banking-credit-data-breach",
+        "label": "日本银行个人信用信息事件"
+      },
+      "source": "日本全国银行协会",
+      "url": "https://www.zenginkyo.or.jp/news/2026/n121001/",
+      "sources": [
+        {
+          "name": "朝日电视台",
+          "url": "https://news.tv-asahi.co.jp/news_society/articles/900203809.html"
+        },
+        {
+          "name": "共同社／新潟日报",
+          "url": "https://www.niigata-nippo.co.jp/articles/-/959864"
+        }
+      ],
+      "event": "当地时间2026-12-09检测到异常，12-11协会对外说明",
+      "reported": "2026-12-11",
+      "sections": [
+        {
+          "title": "协会暂停两个网上服务入口",
+          "paragraphs": [
+            "日本全国银行协会说，个人信用信息中心在12月9日发现网上本人申报及本人查询服务遭未授权访问，当天关闭相关服务。协会公告称，该系统与中心主体系统独立设立。",
+            "协会的初步调查将可能受影响人员分为约11.2万名网上申报用户和约1.2万名网上查询用户。两组均涉及从2026年9月14日以后提交相关申请的用户。"
+          ],
+          "sourceUrls": [
+            "https://www.zenginkyo.or.jp/news/2026/n121001/",
+            "https://news.tv-asahi.co.jp/news_society/articles/900203809.html"
+          ]
+        },
+        {
+          "title": "约八千人可能涉及借款记录",
+          "paragraphs": [
+            "协会称，姓名、联系信息等资料可能受到影响。部分已收到开示报告的用户还可能涉及借款资料，初估约8,000人。共同社12月11日报道协会公开致歉并继续调查。",
+            "协会称已向主管机关报告，具体范围仍在核查。自助服务暂停期间，部分事项可按协会公布的程序以邮寄办理。"
+          ],
+          "sourceUrls": [
+            "https://www.zenginkyo.or.jp/news/2026/n121001/",
+            "https://www.niigata-nippo.co.jp/articles/-/959864"
+          ]
+        }
+      ],
+      "details": [
+        "日本全国银行协会说，个人信用信息中心在12月9日发现网上本人申报及本人查询服务遭未授权访问，当天关闭相关服务。协会公告称，该系统与中心主体系统独立设立。",
+        "协会的初步调查将可能受影响人员分为约11.2万名网上申报用户和约1.2万名网上查询用户。两组均涉及从2026年9月14日以后提交相关申请的用户。",
+        "协会称，姓名、联系信息等资料可能受到影响。部分已收到开示报告的用户还可能涉及借款资料，初估约8,000人。共同社12月11日报道协会公开致歉并继续调查。",
+        "协会称已向主管机关报告，具体范围仍在核查。自助服务暂停期间，部分事项可按协会公布的程序以邮寄办理。"
+      ],
+      "update": "补报协会披露的可能影响范围及12月11日公开致歉。",
+      "crossWindow": false,
+      "evidence": "人数是协会初步估计，是否已经外泄和具体范围仍待确认。",
+      "reportedAt": "2026-12-11T16:40:00+09:00",
+      "background": "个人信用信息中心提供本人查询等服务，网上入口于检测异常当日暂停。",
+      "why": "部分报告涉及借款情况，受影响类型超出基本联系信息。",
+      "impactScope": "9月14日后使用相关网上入口的约12.4万名用户，其中约8,000人可能涉及借款信息。",
+      "impact": "网上服务已暂停，协会已向主管机关报告。",
+      "watch": "协会发布最终受影响范围及恢复日期。",
+      "contextSources": {
+        "background": [
+          "https://www.zenginkyo.or.jp/news/2026/n121001/"
+        ],
+        "impactScope": [
+          "https://www.zenginkyo.or.jp/news/2026/n121001/"
+        ],
+        "impact": [
+          "https://www.zenginkyo.or.jp/news/2026/n121001/",
+          "https://www.niigata-nippo.co.jp/articles/-/959864"
+        ],
+        "evidence": [
+          "https://www.zenginkyo.or.jp/news/2026/n121001/",
+          "https://www.niigata-nippo.co.jp/articles/-/959864"
+        ]
+      },
+      "glossary": [
+        {
+          "term": "数据泄露",
+          "definition": "个人或组织控制的非公开信息被未经授权访问或披露。",
+          "url": "https://zh.wikipedia.org/wiki/資料外洩"
+        }
+      ]
+    },
+    {
+      "level": "A",
+      "id": "nyc-liang-jie-cai-family-court-hearing-adjourned-20261210",
+      "channel": "社会、文化与公共政策",
+      "region": "北美",
+      "title": "纽约梁杰财案一名未成年被告的事实认定聆讯延期",
+      "summary": "布鲁克林家庭法院同意延期。纽约市律师称仍需取得相关材料，辩方对其当事人涉案程度提出异议。",
+      "topic": {
+        "id": "nyc-liang-jie-cai-subway-case",
+        "label": "纽约梁杰财遇害案与地铁公共安全"
+      },
+      "source": "NBC News",
+      "url": "https://www.nbcnews.com/news/us-news/trial-delayed-teen-accused-provoking-chefs-fatal-nyc-subway-attack-rcna613781",
+      "sources": [
+        {
+          "name": "美联社",
+          "url": "https://apnews.com/article/liang-jiecai-brooklyn-subway-beating-0957818169cbb579ef4f7de23dc515ed"
+        },
+        {
+          "name": "Gothamist",
+          "url": "https://gothamist.com/news/15-year-old-girl-may-have-started-incident-that-killed-jie-cai-liang-prosecutors-say"
+        },
+        {
+          "name": "CBS New York",
+          "url": "https://www.cbsnews.com/newyork/news/jacky-liang-subway-attack-teen-suspects-court/"
+        }
+      ],
+      "event": "纽约当地时间2026-12-10",
+      "reported": "2026-12-10",
+      "sections": [
+        {
+          "title": "家庭法院延期审理其中一人的指控",
+          "paragraphs": [
+            "纽约市法律部门律师12月10日在布鲁克林家庭法院请求延后原拟开始的事实认定聆讯。NBC和美联社报道，市方称仍需取得并交付辩方部分案件材料，包括相关大陪审团记录。",
+            "Gothamist和CBS报道，法官同意延期，案件在周五继续排期。一名未成年被告面临恐吓、企图袭击和逃付服务费用等指控。"
+          ],
+          "sourceUrls": [
+            "https://apnews.com/article/liang-jiecai-brooklyn-subway-beating-0957818169cbb579ef4f7de23dc515ed",
+            "https://www.nbcnews.com/news/us-news/trial-delayed-teen-accused-provoking-chefs-fatal-nyc-subway-attack-rcna613781",
+            "https://gothamist.com/news/15-year-old-girl-may-have-started-incident-that-killed-jie-cai-liang-prosecutors-say",
+            "https://www.cbsnews.com/newyork/news/jacky-liang-subway-attack-teen-suspects-court/"
+          ]
+        },
+        {
+          "title": "双方对视频含义和涉案程度有分歧",
+          "paragraphs": [
+            "市方称这名被告的行为引发了后续冲突。辩方否认这一说法，主张车厢内视频不能支持当事人参与之后的致死袭击。上述说法仍待庭审检验。",
+            "本案另有两名未成年人面临不同程序。其中年长者因谋杀指控进入成人刑事法院程序。此次延期适用于家庭法院正在审理的该项指控。"
+          ],
+          "sourceUrls": [
+            "https://www.nbcnews.com/news/us-news/trial-delayed-teen-accused-provoking-chefs-fatal-nyc-subway-attack-rcna613781",
+            "https://gothamist.com/news/15-year-old-girl-may-have-started-incident-that-killed-jie-cai-liang-prosecutors-say",
+            "https://www.cbsnews.com/newyork/news/jacky-liang-subway-attack-teen-suspects-court/"
+          ]
+        }
+      ],
+      "details": [
+        "纽约市法律部门律师12月10日在布鲁克林家庭法院请求延后原拟开始的事实认定聆讯。NBC和美联社报道，市方称仍需取得并交付辩方部分案件材料，包括相关大陪审团记录。",
+        "Gothamist和CBS报道，法官同意延期，案件在周五继续排期。一名未成年被告面临恐吓、企图袭击和逃付服务费用等指控。",
+        "市方称这名被告的行为引发了后续冲突。辩方否认这一说法，主张车厢内视频不能支持当事人参与之后的致死袭击。上述说法仍待庭审检验。",
+        "本案另有两名未成年人面临不同程序。其中年长者因谋杀指控进入成人刑事法院程序。此次延期适用于家庭法院正在审理的该项指控。"
+      ],
+      "update": "跨窗口补报。新增家庭法院延期及控辩双方就证据和涉案范围的庭上说法。",
+      "crossWindow": true,
+      "evidence": "媒体从法庭独立报道，控辩论点均非事实认定；未成年人身份细节从略。",
+      "reportedAt": "2026-12-10T15:23:00-05:00",
+      "background": "上一稿记录谋杀指控与地铁安保，本轮关注另一路家庭法院程序。",
+      "watch": "纽约当地12月11日下午的后续听证。",
+      "contextSources": {
+        "evidence": [
+          "https://apnews.com/article/liang-jiecai-brooklyn-subway-beating-0957818169cbb579ef4f7de23dc515ed",
+          "https://www.nbcnews.com/news/us-news/trial-delayed-teen-accused-provoking-chefs-fatal-nyc-subway-attack-rcna613781",
+          "https://gothamist.com/news/15-year-old-girl-may-have-started-incident-that-killed-jie-cai-liang-prosecutors-say",
+          "https://www.cbsnews.com/newyork/news/jacky-liang-subway-attack-teen-suspects-court/"
+        ]
+      }
+    },
+    {
+      "level": "B",
+      "id": "japan-oita-training-aircraft-missing-search-20261211",
+      "channel": "社会、文化与公共政策",
+      "region": "日韩",
+      "title": "日本一架载三人的训练飞机失联，海上保安厅展开搜寻",
+      "summary": "据日本媒体引述海上保安厅和有关部门，这架小型机从大分机场起飞后在九州与四国间海域失联。",
+      "topic": {
+        "id": "japan-oita-training-aircraft-search",
+        "label": "日本大分训练飞机失联"
+      },
+      "source": "NHK",
+      "url": "https://news.web.nhk/newsweb/na/nd-20261211de90125",
+      "sources": [
+        {
+          "name": "共同社／每日新闻",
+          "url": "https://mainichi.jp/english/articles/20261211/p2g/00m/0na/031000c"
+        },
+        {
+          "name": "FNN",
+          "url": "https://www.fnn.jp/articles/-/1169650"
+        },
+        {
+          "name": "TBS",
+          "url": "https://newsdig.tbs.co.jp/articles/-/3151333"
+        }
+      ],
+      "event": "日本当地时间2026-12-11上午",
+      "reported": "2026-12-11",
+      "sections": [
+        {
+          "title": "搜索在四国附近海域展开",
+          "paragraphs": [
+            "NHK报道，飞机载有三人，当天上午从大分机场起飞进行飞行训练。共同社援引海上保安厅表示，约9时20分接到报告，随后出动飞机与巡逻船搜索，重点在爱媛县佐田岬东北方附近海域。该机原定返回大分机场。",
+            "FNN和TBS分别报道，海上保安厅在失联地点附近发现水面油迹并展开核查。截至FNN引述的当地15时40分，仍未找到机体，油迹来源未确定。"
+          ],
+          "sourceUrls": [
+            "https://news.web.nhk/newsweb/na/nd-20261211de90125",
+            "https://mainichi.jp/english/articles/20261211/p2g/00m/0na/031000c",
+            "https://www.fnn.jp/articles/-/1169650",
+            "https://newsdig.tbs.co.jp/articles/-/3151333"
+          ]
+        }
+      ],
+      "details": [
+        "NHK报道，飞机载有三人，当天上午从大分机场起飞进行飞行训练。共同社援引海上保安厅表示，约9时20分接到报告，随后出动飞机与巡逻船搜索，重点在爱媛县佐田岬东北方附近海域。该机原定返回大分机场。",
+        "FNN和TBS分别报道，海上保安厅在失联地点附近发现水面油迹并展开核查。截至FNN引述的当地15时40分，仍未找到机体，油迹来源未确定。"
+      ],
+      "update": "跨窗口补报。搜寻方面发现油迹，仍在核查其来源。",
+      "crossWindow": true,
+      "evidence": "目前确认失联和搜寻，未核实飞机位置或人员状况。",
+      "reportedAt": "2026-12-11T14:11:00+09:00"
+    }
+  ],
+  "market": [
+    {
+      "title": "12月11日上证指数收跌0.65%",
+      "url": "https://www.yicai.com/news/103478591.html"
+    }
+  ],
+  "schedule": [
+    {
+      "date": "2026-12-12",
+      "title": "秘鲁参议院当地10时审议小型和手工采矿法案",
+      "url": "https://comunicaciones.congreso.gob.pe/noticias/pleno-del-senado-vera-este-sabado-el-dictamen-que-propone-la-ley-de-la-pequena-mineria-y-mineria-artesanal/"
+    },
+    {
+      "date": "2026-12-17",
+      "title": "英国央行货币政策决定",
+      "url": "https://www.bankofengland.co.uk/monetary-policy/upcoming-mpc-dates"
+    },
+    {
+      "date": "2026-12-17",
+      "title": "欧洲央行货币政策会议",
+      "url": "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html"
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 5
+  }
+}
