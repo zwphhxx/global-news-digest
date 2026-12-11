@@ -225,8 +225,9 @@ def topic_section(group, title, *, include_statements=True):
             sources.append(original)
         elif copy:
             paragraphs.append(copy)
+            paragraphs.extend(item.get("statementDetails", ()))
             sources.append({"label": item["source"], "url": item["url"]})
-        if len(paragraphs) == 2:
+        if len(paragraphs) >= 2:
             break
 
     if not paragraphs:

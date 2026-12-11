@@ -340,12 +340,21 @@ def mainland_official(name, index_url, path_pattern, body_marker):
         body = article.partition(body_marker)[2].split("</div>", 1)[0]
         body = re.sub(r"<(?:style|script)\b[^>]*>.*?</(?:style|script)>", "", body, flags=re.S | re.I)
         snippets = (clean(p) for p in re.findall(r"<p\b[^>]*>(.*?)</p>", body, re.S | re.I)[:8])
-        headline_terms = terms(title)
-        summary = max(complete_sentences(snippets), key=lambda text: len(terms(text) & headline_terms), default="")
+        headline_terms = terms(title.replace("总产量", "产量"))
+        sentences = list(complete_sentences(snippets))
+        numbered = [text for text in sentences if re.match(r"^[一二三四五六七八九十]+、", text)][:3]
+        candidates = numbered if len(numbered) > 1 else sentences
+        ranked = sorted(candidates, key=lambda text: len(terms(text.replace("总产量", "产量")) & headline_terms),
+                        reverse=True)
+        if len(numbered) > 1:
+            ranked = [re.sub(r"^[一二三四五六七八九十]+、\s*", "", text) for text in ranked]
+        summary = ranked[0] if ranked else ""
         if not summary:
             continue
         rows[link] = {"id": link, "title": title, "url": link, "source": name, "time": published,
                       "kind": "官方原文", "desk": "economy", "region": "中国大陆", "excerpt": summary}
+        if len(numbered) > 1:
+            rows[link]["statementDetails"] = ranked[1:]
         if not meta:
             rows[link]["day"] = published_day
         if len(rows) == 4:
