@@ -1,0 +1,62 @@
+import json
+from pathlib import Path
+import sys
+from tempfile import TemporaryDirectory
+import unittest
+from unittest.mock import patch
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "backend"))
+from company_publication import collect_one, due_windows, read_public, window_id
+from company_reports import ROOT, make_report, within_window
+from edition_validation import timestamp
+from publication import Store
+
+
+class CompanyRecovery(unittest.TestCase):
+    start = timestamp("2026-12-11T05:00:00Z")
+    end = timestamp("2026-12-11T06:00:00Z")
+    section = json.loads(next((ROOT / "content/companies").glob("companies-*.json")).read_bytes())["sections"][0]
+
+    def test_only_due_windows_are_considered_after_grace(self):
+        now = timestamp("2026-12-11T06:20:00Z")
+        self.assertEqual(due_windows(now, False), [(self.start, self.end)])
+        self.assertEqual(due_windows(now, True)[-1][1], self.start)
+
+    def test_strict_backfill_requires_timestamp_and_primary_time_source(self):
+        row = {"publishedAt": "2026-12-11T13:30:00+08:00", "sources": self.section["sources"],
+               "publicationTimeSource": self.section["sources"][0]["url"]}
+        self.assertTrue(within_window(row, self.start, self.end))
+        self.assertFalse(within_window({**row, "publishedAt": "2026-12-11"}, self.start, self.end))
+        self.assertFalse(within_window({**row, "publishedAt": self.end.isoformat()}, self.start, self.end))
+        self.assertFalse(within_window({**row, "publicationTimeSource": "https://example.com/other"}, self.start, self.end))
+
+    def test_incomplete_search_is_retryable_and_frozen_issue_is_reused(self):
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            store = Store(root / "state")
+            windows = [(self.start, self.end)]
+            directory = root / "companies"
+            with patch("company_publication.persist_git_state"), patch(
+                    "company_publication.search_window", side_effect=[(0, []), (1, [self.section])]) as search:
+                self.assertFalse(collect_one(store, directory, windows, "schedule", "test"))
+                self.assertEqual(store.run(window_id(self.end))["status"], "partial")
+                self.assertTrue(collect_one(store, directory, windows, "recover", "test"))
+                packet, = list(store.pending())
+                self.assertEqual(packet["payload"]["sections"], [self.section])
+                self.assertFalse(collect_one(store, directory, windows, "recover", "test"))
+                self.assertEqual(search.call_count, 2)
+
+    def test_readback_requires_archive_and_matching_independent_article(self):
+        section = {key: value for key, value in self.section.items() if key != "photo"}
+        report = make_report(self.start, self.end, [section])
+        archive = {**report, "sections": [{**section, "photo": {"url": "/media/added.jpg"}}]}
+        data = {
+            "company-reports.json": {"reports": [archive]},
+            "legacy-index.json": {"entries": {f"company/{report['id']}/1": "company--one"}},
+            "articles/company--one/item.json": {"item": {"title": section["title"]}, "body": section},
+        }
+        packet = {"kind": "company", "payload": report, "media": {}}
+        with patch("company_publication.public_bytes", side_effect=lambda key: json.dumps(data[key]).encode()):
+            self.assertTrue(read_public(packet))
+            data["articles/company--one/item.json"]["item"]["title"] = "stale"
+            self.assertFalse(read_public(packet))
