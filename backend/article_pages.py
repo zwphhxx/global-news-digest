@@ -35,6 +35,37 @@ def cover_html(item):
             f'<figcaption>{escape(caption)}</figcaption></figure>')
 
 
+def exhibit_tables(body):
+    tables = []
+    for position, exhibit in enumerate(body.get("exhibits") or [], start=1):
+        if exhibit.get("kind") != "table" or not exhibit.get("title"):
+            continue
+        headers = exhibit.get("headers")
+        rows = exhibit.get("rows")
+        if not headers or not rows:
+            headers = ["项目", exhibit.get("unit") or "数值"]
+            rows = [[row["label"], row["value"]] for row in exhibit.get("items", [])
+                    if isinstance(row, dict) and row.get("label") is not None and row.get("value") is not None]
+        if not rows or not all(isinstance(row, list) and len(row) == len(headers) for row in rows):
+            continue
+        title = escape(str(exhibit["title"]))
+        marker = f"article-exhibit-{position}"
+        head = "".join(f'<th scope="col">{escape(str(value))}</th>' for value in headers)
+        values = "".join(
+            f'<tr><th scope="row">{escape(str(row[0]))}</th>'
+            + "".join(f"<td>{escape(str(value))}</td>" for value in row[1:]) + "</tr>" for row in rows
+        )
+        caption = paragraph_html(exhibit.get("note"))
+        source = exhibit.get("source") or {}
+        if isinstance(source, dict) and public_url(source.get("url")):
+            caption += (f'<p><a href="{escape(source["url"])}" rel="noopener noreferrer">'
+                        f'{escape(source.get("name") or source.get("label") or "图表来源")}</a></p>')
+        tables.append(f'<section><h2 id="{marker}">{title}</h2>'
+                      f'<div class="article-table" role="region" aria-labelledby="{marker}" tabindex="0">'
+                      f'<table><thead><tr>{head}</tr></thead><tbody>{values}</tbody></table></div>{caption}</section>')
+    return "".join(tables)
+
+
 def main_content(record):
     item, body = record["item"], record["body"]
     sections = body.get("sections", [])
@@ -59,7 +90,7 @@ def main_content(record):
         f'<main id="app" class="shell" tabindex="-1" data-content-id="{item["contentId"]}">'
         f'<article class="article"><header><p class="range-caption">{NAMES[item["kind"]]} {date}</p>'
         f'<h1>{escape(item["title"])}</h1><p class="dek">{escape(item["summary"])}</p></header>'
-        f'{cover_html(item)}<div class="body">{text}</div>'
+        f'{cover_html(item)}<div class="body">{text}{exhibit_tables(body)}</div>'
         + (f'<section aria-label="来源"><h2>来源</h2><ul class="all-links">{origins}</ul></section>' if origins else "")
         + "</article></main>"
     )
