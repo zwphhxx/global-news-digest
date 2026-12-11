@@ -34,6 +34,11 @@ ORIGINAL_ORGANIZATIONS = {
 READABLE_HOSTS = {**OFFICIAL_HOSTS, **ORIGINAL_ORGANIZATIONS}
 HN_DATA = "https://hacker-news.firebaseio.com/v0/"
 MAX_BYTES = 2_000_000
+ENGLISH_MONTH_ABBREVIATION = re.compile(
+    r"\b(?:Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)\.(?=\s+\d{1,2}\b)",
+    re.I,
+)
+SENTENCE_END = re.compile(r"[。！？]|[.!?](?=\s|$)")
 
 
 def evidence_host(url):
@@ -92,13 +97,18 @@ class PageParagraphs(HTMLParser):
 
 def complete_sentences(paragraphs):
     for paragraph in paragraphs:
-        for sentence in re.findall(r"[^。！？]+[。！？]|[^。！？]+$", paragraph):
-            for part in re.split(r"(?<=[.!?])\s+", sentence):
-                text = part.strip()
-                if (45 <= len(text) <= 165 and not re.search(r"https?://|记者[：:]|cookie|privacy", text, re.I)
-                    and text.endswith((".", "。")) and len(text.split()) <= 24
-                    and not re.search(r"^(thank you|welcome|this session|subscribe|read more)", text, re.I)):
-                    yield text
+        date_periods = {match.end() - 1 for match in ENGLISH_MONTH_ABBREVIATION.finditer(paragraph)}
+        start = 0
+        for boundary in SENTENCE_END.finditer(paragraph):
+            if boundary.start() in date_periods:
+                continue
+            end = boundary.end()
+            text = paragraph[start:end].strip()
+            start = end
+            if (45 <= len(text) <= 165 and not re.search(r"https?://|记者[：:]|cookie|privacy", text, re.I)
+                and text.endswith((".", "。")) and len(text.split()) <= 24
+                and not re.search(r"^(thank you|welcome|this session|subscribe|read more)", text, re.I)):
+                yield text
 
 
 def document_evidence(url):
