@@ -14,12 +14,12 @@ from urllib.request import Request, urlopen
 from xml.etree import ElementTree
 if __package__:
     from .voices_zh import chinese_translator, localize
-    from .voices_research import research
-    from .voices_report import hour_id, load_news, make_report, new_items, read_report, reports
+    from .voices_research import enrich_trends, research
+    from .voices_report import add_reading_aids, hour_id, load_news, make_report, new_items, read_report, reports
 else:
     from voices_zh import chinese_translator, localize
-    from voices_research import research
-    from voices_report import hour_id, load_news, make_report, new_items, read_report, reports
+    from voices_research import enrich_trends, research
+    from voices_report import add_reading_aids, hour_id, load_news, make_report, new_items, read_report, reports
 
 ROOT = Path(__file__).resolve().parents[1]
 MAX_BYTES = 2_000_000
@@ -396,6 +396,23 @@ def replay_snapshot(data, previous):
     return {**data, "sources": sources}
 
 
+def attach_trend_context(report, media, editions):
+    secret = os.getenv("GND_OPENAI_API_KEY")
+    if not secret or not any(section.get("kind") == "trend" for section in report["sections"]):
+        return 0
+    from cloud_publish import request_openai
+
+    try:
+        count = enrich_trends(report, request_openai, secret, os.getenv("GND_VOICES_SEARCH_MODEL") or "gpt-5.4-mini")
+    except (OSError, RuntimeError, TypeError, ValueError, KeyError) as error:
+        print(f"Voices web research unavailable: {error}")
+        return 0
+    if count:
+        add_reading_aids(report, media, editions)
+    print(f"Voices web research: {count} topics with source links.")
+    return count
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=ROOT / "frontend/voices-data.json")
@@ -403,8 +420,21 @@ def main():
     parser.add_argument("--content", type=Path, default=ROOT / "content")
     parser.add_argument("--reports", type=Path, default=ROOT / "content" / "voices")
     parser.add_argument("--check-due", action="store_true")
+    parser.add_argument("--enrich-issue", default="")
     arguments = parser.parse_args()
     archive = {path.stem: read_report(path) for path in reports(arguments.reports)}
+    if arguments.enrich_issue:
+        report = archive.get(arguments.enrich_issue)
+        if not report:
+            parser.error("--enrich-issue must name an archived report")
+        media_path = arguments.reports / "visual-references.json"
+        media = json.loads(media_path.read_text(encoding="utf-8")) if media_path.exists() else None
+        count = attach_trend_context(report, media, load_news(arguments.content))
+        if not count and not any(section.get("trendContext") for section in report["sections"]):
+            raise SystemExit("No cited trend context could be added to the requested report.")
+        path = arguments.reports / f"{report['id']}.json"
+        path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        return
     ends = due_hours(NOW, archive)
     if arguments.check_due:
         print(f"due={str(bool(ends)).lower()}")
@@ -443,7 +473,7 @@ def main():
         cursor = {"windowEnd": start.isoformat(timespec="seconds"), "observedIds": before["observedIds"] if before else []}
         recovered = hour_id(end) != hour_id(current)
         snapshot = {**(replay if recovered else data), "checkedAt": end.isoformat(timespec="seconds")}
-        selected = [item for item in new_items(snapshot, cursor)
+        selected = [item for item in new_items(snapshot, cursor, include_recent=not recovered)
                     if item["url"] not in published_links and (not recovered or not item.get("day"))]
         research(selected, translator, fetch)
         report = make_report(snapshot, cursor, selected, editions, media)
@@ -464,6 +494,7 @@ def main():
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     # Keep automatic image generation bounded while replaying a long gap.
     for report in frozen:
+        attach_trend_context(report, media, editions)
         try:
             fill_topic_photos(report, arguments.content)
         except (OSError, RuntimeError, ValueError) as error:
