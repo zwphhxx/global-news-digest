@@ -9,9 +9,11 @@ from urllib.parse import urlsplit
 if __package__:
     from .voices_topics import DISCUSSION, STATEMENT_KINDS, TREND, cluster, documents, likeness, link_key, reusable_photo, summarize, terms, utc
     from .voices_zh import usable_chinese
+    from .editorial_rules import VERSION, evidence_key, text_issues
 else:
     from voices_topics import DISCUSSION, STATEMENT_KINDS, TREND, cluster, documents, likeness, link_key, reusable_photo, summarize, terms, utc
     from voices_zh import usable_chinese
+    from editorial_rules import VERSION, evidence_key, text_issues
 
 REPORT_SCHEMA = "GLOBAL_VOICE_REPORT_V1"
 ARCHIVE_SCHEMA = "GLOBAL_VOICE_REPORTS_V1"
@@ -173,16 +175,32 @@ def trend_context(trends):
     return summaries
 
 
+def lead_key(item):
+    """Compare the observed source, time and copy, not just the reused URL."""
+    return evidence_key((link_key(item["url"]), item["time"], item.get("trendQuery") or item.get("titleZh"),
+                         item.get("summaryZh")))
+
+
+def observed_trend(item):
+    return {
+        "platform": item["source"], "region": item["region"], "url": item["url"],
+        "query": item.get("trendQuery") or item.get("title") or item["titleZh"],
+        "observedAt" if item.get("observedOnly") else "rankTimestamp": item["time"],
+    }
+
+
 def trend_section(group):
     trends = [item for item in group if item["kind"] == TREND and item.get("region")]
     if not trends:
         return None
     regions = list(dict.fromkeys(item["region"] for item in trends))
-    names = [
-        item["titleZh"] for item in trends if usable_chinese(item.get("titleZh", ""))
-        and (item.get("trendQuery") or item["titleZh"]).casefold().strip() not in GENERIC_SEARCHES
-        and item["titleZh"].casefold().strip() not in GENERIC_SEARCHES
-    ]
+    names = []
+    for item in trends:
+        original = (item.get("trendQuery") or item.get("title") or "").strip()
+        localized = item.get("titleZh", "").strip()
+        name = localized if usable_chinese(localized) and not text_issues(localized, []) else original
+        if name and len(name) <= 120 and name.casefold() not in GENERIC_SEARCHES and original.casefold() not in GENERIC_SEARCHES:
+            names.append(name)
     if not names:
         return None
     title = Counter(names).most_common(1)[0][0]
@@ -205,6 +223,8 @@ def trend_section(group):
     return {
         "kind": "trend", "title": f"热搜｜{title}", "paragraphs": paragraphs,
         "sources": evidence_sources(sources)[:8], "relatedNews": [],
+        "searchObservations": [observed_trend(item) for item in trends],
+        "evidenceKeys": [lead_key(item) for item in trends],
     }
 
 
@@ -219,6 +239,8 @@ def topic_section(group, title, *, include_statements=True):
     discussions = [item for item in group if item["kind"] == DISCUSSION]
     paragraphs = []
     sources = []
+    public_statements = []
+    community = None
     for item in statements:
         original = next((row for row in item.get("research", []) if row["kind"] == "primary"), None)
         copy = statement_copy(item)
@@ -229,6 +251,9 @@ def topic_section(group, title, *, include_statements=True):
             paragraphs.append(copy)
             paragraphs.extend(item.get("statementDetails", ()))
             sources.append({"label": item["source"], "url": item["url"]})
+        if original or copy:
+            public_statements.append({"key": lead_key(item), "actor": item["titleZh"] if item["kind"] == "本人公开帖" else item["source"],
+                                      "url": (original or item)["url"], "sourcePublishedAt": item["time"]})
         if len(paragraphs) >= 2:
             break
 
@@ -248,6 +273,10 @@ def topic_section(group, title, *, include_statements=True):
             paragraphs.append(f"讨论所引用的{primary['label']}原文提到，{primary['text']}")
             sources.append(primary)
         sources.append({"label": "Hacker News 讨论串", "url": discussion["url"]})
+        community = {"threadUrl": discussion["url"], "key": lead_key(discussion),
+                     "comments": [{key: row[key] for key in ("url", "actor") if key in row} for row in comments[:2]]}
+        if primary:
+            community["originalUrl"] = primary["url"]
         break
 
     if not paragraphs:
@@ -260,11 +289,20 @@ def topic_section(group, title, *, include_statements=True):
         title = f"社区讨论聚焦{title.replace('撤军', '停止提供服务')}"
     if "例行记者会" in title and statements:
         title = f"{statements[0]['source']}记者会发言"
+    if text_issues(title, list(dict.fromkeys(paragraphs))):
+        return None
+    evidence_keys = [row["key"] for row in public_statements]
+    if community:
+        evidence_keys.append(community["key"])
+    statistics = any(item["source"] == "国家统计局" and item.get("statementDetails") for item in statements)
     return {
         "kind": "statement" if statements else "discussion",
+        **({"homepagePriority": 2} if statistics else {}),
         "title": title, "paragraphs": list(dict.fromkeys(paragraphs)),
         "sources": [{"label": row["label"], "url": row["url"]} for row in evidence_sources(sources)[:6]],
-        "relatedNews": [],
+        "relatedNews": [], "evidenceKeys": evidence_keys, "publicStatements": public_statements,
+        "searchObservations": [observed_trend(item) for item in trends],
+        **({"discussionEvidence": community} if community else {}),
     }
 
 
@@ -375,7 +413,7 @@ def make_report(data, previous, items, editions, media=None, recent_titles=()):
     counts = Counter(item["kind"] for item in items)
     availability = Counter(source["status"] for source in data["sources"].values())
     report = {
-        "schema": REPORT_SCHEMA, "id": hour_id(end),
+        "schema": REPORT_SCHEMA, "id": hour_id(end), "editorialRulesVersion": VERSION,
         "windowStart": window_start(data, previous).isoformat(timespec="seconds"), "windowEnd": data["checkedAt"],
         "observedIds": list(dict.fromkeys([*(previous["observedIds"][-150:] if previous else []),
                                           *(item["id"] for item in items)])),
@@ -385,12 +423,17 @@ def make_report(data, previous, items, editions, media=None, recent_titles=()):
             "trends": counts[TREND], "discussions": counts[DISCUSSION],
             "sourcesRead": availability["ok"], "sourcesTotal": len(data["sources"]),
             "unavailable": [source["name"] for source in data["sources"].values() if source["status"] != "ok"],
+            "sourceChecks": {
+                key: {"status": "observed" if row["status"] == "ok" else "unavailable",
+                      "observedAt": row.get("updatedAt"), "candidates": len(row["items"]) if row["status"] == "ok" else None}
+                for key, row in data["sources"].items()
+            },
             "followUps": sum(len(item.get("research", [])) for item in items),
             "excludedNewsTopics": excluded,
         },
         "photo": None, "sections": [],
         "headline": "本时段暂无可收录的话题",
-        "summary": "本时段检查了公开发言、地区热搜和社区讨论。",
+        "summary": "本时段暂无可刊发内容。",
     }
     mainland = {"trends-baidu", "nbs", "sse"}
     report["coverage"]["mainlandSources"] = {

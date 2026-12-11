@@ -1,0 +1,58 @@
+{
+  "schema": "GND_EDITORIAL_RULES_V1",
+  "version": "gnd-editorial-v1",
+  "importance": {
+    "S": "具有跨市场或系统性影响的重大事件",
+    "A": "影响范围明确、值得重点跟进的实质进展",
+    "B": "有明确影响范围的具体变化",
+    "C": "有核实来源的简讯"
+  },
+  "homepageImpactMinimum": "A",
+  "formats": ["brief", "report", "explainer", "statement", "trend", "discussion"],
+  "source": {
+    "precedence": ["原始公告或公开发言", "独立核实报道", "有明确归因的社区意见或热榜观测"],
+    "discoveryOnlyHosts": ["trends.google.com", "top.baidu.com", "www.baidu.com", "www.google.com"]
+  },
+  "terms": {
+    "hosts": ["zh.wikipedia.org", "en.wikipedia.org"],
+    "readerPresentation": "站内解释，出处保留在数据中；公司资料来自公司或交易所"
+  },
+  "images": {
+    "order": ["event-photo", "reference-photo", "editorial-illustration"],
+    "requiredLabel": "AI 插画",
+    "missing": "有合格正文照常出刊，后续以原内容 ID 单独补图"
+  },
+  "correction": "追加修订对象、原值、新值、理由、证据与修订时间，原稿与报道日期保持可追溯",
+  "recovery": "复用原期号和冻结包。跨窗口补报保存源时间，各来源实际覆盖另行记录",
+  "statistics": {
+    "currencies": ["USD", "EUR", "CNY", "HKD", "TWD", "JPY", "KRW", "INR", "CAD", "GBP", "AUD", "BRL", "ZAR", "SGD", "CHF", "MXN", "IDR", "NZD", "RUB", "SEK", "NOK", "DKK", "TRY", "AED", "SAR", "THB", "MYR", "VND", "PHP"],
+    "units": ["元", "千元", "万元", "百万元", "亿元", "股", "百万股", "亿股", "%", "百分点", "个基点", "家", "人", "吨", "万吨", "桶", "吉瓦", "兆瓦"],
+    "stages": ["proposed", "signed", "approved", "closed", "terminated"],
+    "stageLabels": ["筹划或拟议", "签约", "获批", "交割", "终止"]
+  },
+  "voices": {
+    "types": ["公开发言", "地区热搜", "社区讨论"],
+    "materialTrendQualification": "热榜只能证明观察到的关注。事件背景引用具体文件或可靠报道。搜索动机未知时写可能相关，无法对上地点、实体或时间时暂缓。",
+    "excludeRoutineTrends": ["星座运势", "赛事常规比分"]
+  },
+  "companies": {
+    "maximum": 5,
+    "sectors": ["产业制造", "消费", "能源与公用事业", "金融", "医药", "科技", "交通物流"],
+    "sources": [
+      {"id": "cn-mainland", "region": "中国内地", "label": "巨潮资讯和沪深北交易所", "url": "https://www.cninfo.com.cn/"},
+      {"id": "hk", "region": "香港", "label": "港交所披露易", "url": "https://www.hkexnews.hk/"},
+      {"id": "us", "region": "美国", "label": "SEC EDGAR", "url": "https://www.sec.gov/edgar/search/"},
+      {"id": "ca", "region": "加拿大", "label": "SEDAR+", "url": "https://www.sedarplus.ca/"},
+      {"id": "eu", "region": "欧洲", "label": "Euronext", "url": "https://www.euronext.com/"},
+      {"id": "gb", "region": "英国", "label": "伦敦证券交易所公告", "url": "https://www.londonstockexchange.com/news"},
+      {"id": "jp", "region": "日本", "label": "日本交易所集团", "url": "https://www.jpx.co.jp/"},
+      {"id": "kr", "region": "韩国", "label": "DART", "url": "https://englishdart.fss.or.kr/"},
+      {"id": "tw", "region": "台湾", "label": "公开资讯观测站", "url": "https://mops.twse.com.tw/"},
+      {"id": "sg", "region": "东南亚", "label": "新加坡交易所公告", "url": "https://www.sgx.com/securities/company-announcements"},
+      {"id": "in", "region": "印度", "label": "印度国家证券交易所", "url": "https://www.nseindia.com/companies-listing/corporate-filings-announcements"},
+      {"id": "br", "region": "拉美", "label": "巴西证监会", "url": "https://www.gov.br/cvm/"},
+      {"id": "au", "region": "大洋洲", "label": "澳大利亚证券交易所", "url": "https://www.asx.com.au/"},
+      {"id": "za", "region": "非洲", "label": "约翰内斯堡证券交易所", "url": "https://www.jse.co.za/"}
+    ]
+  }
+}

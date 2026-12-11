@@ -10,12 +10,12 @@ import subprocess
 from tempfile import NamedTemporaryFile, TemporaryDirectory
 
 from check_release import assets
+from editorial_rules import VERSION as RULES_VERSION
 from edition_validation import fingerprint, public_url, read_news_archive, timestamp, validate
 from company_reports import read_reports as read_companies
 from voices_report import read_report as read_voices
 from prepare_reader import prepare
 
-RULES_VERSION = "gnd-editorial-v1"
 STATE_BRANCH = "gnd-publication-state"
 RUN_ID = re.compile(r"[a-z0-9][a-z0-9._-]{0,127}")
 MEDIA = re.compile(r"([a-f0-9]{64})\.(?:webp|png|jpe?g)")
