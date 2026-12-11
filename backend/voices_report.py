@@ -73,7 +73,7 @@ def window_start(data, previous):
     return max(earliest, utc(previous["windowEnd"]))
 
 
-def new_items(data, previous=None):
+def new_items(data, previous=None, *, include_recent=False):
     start = window_start(data, previous)
     end = utc(data["checkedAt"])
     already_reported = set(previous["observedIds"]) if previous else set()
@@ -84,6 +84,11 @@ def new_items(data, previous=None):
         for item in source["items"]:
             published = utc(item["time"])
             newly_discovered = item.get("day") and published >= end - timedelta(hours=24)
+            if include_recent:
+                lookback = {DISCUSSION: 6, **dict.fromkeys(STATEMENT_KINDS, 12)}.get(item["kind"])
+                if lookback and end - timedelta(hours=lookback) < published <= end:
+                    items[item["id"]] = item
+                    continue
             if item["id"] not in already_reported and published <= end and (published > start or newly_discovered):
                 items[item["id"]] = item
     return list(items.values())
@@ -176,8 +181,8 @@ def trend_section(group):
     }
 
 
-def topic_section(group, title):
-    statements = [item for item in group if item["kind"] in STATEMENT_KINDS]
+def topic_section(group, title, *, include_statements=True):
+    statements = [item for item in group if include_statements and item["kind"] in STATEMENT_KINDS]
     trends = [item for item in group if item["kind"] == TREND]
     discussions = [item for item in group if item["kind"] == DISCUSSION]
     paragraphs = []
@@ -198,7 +203,7 @@ def topic_section(group, title):
         research = discussion.get("research", [])
         comments = [row for row in research if row["kind"] == "comment"]
         primary = next((row for row in research if row["kind"] == "primary"), None)
-        if not comments or not (paragraphs or primary):
+        if not comments or not (paragraphs or primary or len(comments) >= 2):
             continue
         paragraphs.append(f"Hacker News 上有参与者提出：{comments[0]['text']}")
         if len(comments) > 1:
@@ -221,6 +226,7 @@ def topic_section(group, title):
     if "例行记者会" in title and statements:
         title = f"{statements[0]['source']}记者会发言"
     return {
+        "kind": "statement" if statements else "discussion",
         "title": title, "paragraphs": list(dict.fromkeys(paragraphs)),
         "sources": [{"label": row["label"], "url": row["url"]} for row in evidence_sources(sources)[:6]],
         "relatedNews": [],
@@ -236,7 +242,8 @@ def add_reading_aids(report, media, editions):
                 for entry in story.get("glossary", []):
                     if entry.get("term") and entry.get("url"):
                         entries.setdefault(entry["term"], entry)
-        body = "\n".join(paragraph for section in report["sections"] for paragraph in section["paragraphs"])
+        body = "\n".join(text for section in report["sections"]
+                         for text in [*section["paragraphs"], section.get("trendContext", {}).get("text", "")])
         report["glossary"] = [
             {key: entry[key] for key in ("term", "url", "aliases", "definition") if key in entry}
             for entry in entries.values()
@@ -269,14 +276,14 @@ def make_report(data, previous, items, editions, media=None):
         if duplicate:
             excluded += 1
         article = summarize(group, [])
-        section = None if duplicate else topic_section(group, article["title"])
+        section = topic_section(group, article["title"], include_statements=not duplicate)
         if section:
             photo = None
             for item in group:
                 photo = reusable_photo(photo, item.get("photo"))
             if photo:
                 section["photo"] = photo
-            statements = [item for item in group if item["kind"] in STATEMENT_KINDS]
+            statements = [item for item in group if section["kind"] == "statement" and item["kind"] in STATEMENT_KINDS]
             has_original = any(row["kind"] == "primary" for item in group for row in item.get("research", []))
             score = (bool(statements), has_original, len({item["source"] for item in statements}), utc(article["time"]))
             candidates.append((score, editorial_desk(group), not statements, section))
@@ -290,17 +297,19 @@ def make_report(data, previous, items, editions, media=None):
     selected = []
     covered_titles = set()
     covered_desks = set()
-    community_selected = False
-    verified_limit = MAX_SECTIONS - bool(searches)
+    community = next((section for _, _, is_community, section in candidates if is_community), None)
+    verified_limit = MAX_SECTIONS - bool(searches) - bool(community)
     for _, desk, community_only, section in candidates:
-        if desk in covered_desks or section["title"] in covered_titles or (community_only and community_selected):
+        if community_only or desk in covered_desks or section["title"] in covered_titles:
             continue
         selected.append(section)
-        community_selected |= community_only
         covered_titles.add(section["title"])
         covered_desks.add(desk)
         if len(selected) == verified_limit:
             break
+    if community and community["title"] not in covered_titles:
+        selected.append(community)
+        covered_titles.add(community["title"])
 
     highlighted_regions = set()
     while searches and len(selected) < MAX_SECTIONS:
