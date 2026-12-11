@@ -18,7 +18,8 @@ else:
 OFFICIAL_HOSTS = {
     "www.ecb.europa.eu": "欧洲央行", "www.federalreserve.gov": "美联储",
     "www.boj.or.jp": "日本央行", "www.fmprc.gov.cn": "中国外交部", "www.gov.cn": "中国政府网",
-    "www.nasa.gov": "NASA", "www.esa.int": "欧洲航天局", "www.gov.uk": "英国政府",
+    "www.nasa.gov": "NASA", "science.nasa.gov": "NASA Science",
+    "www.esa.int": "欧洲航天局", "www.gov.uk": "英国政府",
     "www.who.int": "世界卫生组织", "commission.europa.eu": "欧盟委员会",
     "www.fda.gov": "美国食品药品监督管理局", "www.sec.gov": "美国证券交易委员会",
     "www.bls.gov": "美国劳工统计局", "www.bea.gov": "美国经济分析局",
