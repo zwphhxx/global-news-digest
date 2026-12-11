@@ -6,6 +6,7 @@ from shutil import copytree, ignore_patterns
 
 from edition_validation import ROOT, read_news_archive, timestamp
 from check_release import verify_media
+from content_indexes import write_indexes
 from content_items import legacy_key, project, write_json
 from company_reports import ARCHIVE_SCHEMA as COMPANY_SCHEMA, read_reports as read_company_reports
 from photo_reuse import prioritize_covers
@@ -99,6 +100,7 @@ def prepare(content, output, *, frontend=ROOT / "frontend"):
         "schema": "LEGACY_CONTENT_INDEX_V1",
         "entries": {legacy_key(record["item"]): record["item"]["contentId"] for record in records},
     })
+    write_indexes(output, records)
     if pending:
         print(f"{len(pending)} cross-column event matches need review:")
         for candidate in pending:
@@ -111,6 +113,7 @@ def prepare(content, output, *, frontend=ROOT / "frontend"):
     for filename in ("styles.css", "app.js", "assets.js", "voices.css", "voices.js", "favicon.ico", recent_path.name):
         version = sha256((output / filename).read_bytes()).hexdigest()[:12]
         html = html.replace(f'"./{filename}"', f'"./{filename}?v={version}"')
+    html = html.replace('data-recent-src=', 'data-content-indexes data-recent-src=')
     page.write_text(html)
 
 

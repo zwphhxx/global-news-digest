@@ -32,3 +32,9 @@ Baseline `4cee7796a133c8bb40487ca73885adb079d42118` contained 40 baseline news i
 | 23 tracked editions | Twenty-two precede consistent end markers, and three of those also predate supporting evidence requirements. The 22:56 issue on 8 December reports one cross-window item without the corresponding story flag. All use individually pinned hashes. |
 
 New frozen issues pass the same strict validator in cloud and Mac submissions, staging, and the production build. Strict rules include a matching end marker, time zone and edition ID, valid counts and IDs, direct source link structure, and evidence with distinct feature sections for S and A. The full archive comparison rejects overlapping windows, reused story IDs and a changed issue reusing the same ID. Legacy exceptions apply to the reviewed bytes in the production archive only. A payload cannot select the historical profile.
+
+## Reader indexes
+
+`home-index.json` uses `HOME_INDEX_V1` with `asOf`, `items` and `topicCounts`. Cards arrive in display order, with additional perspectives on the same event in `related`. Explicit priority and importance lead, followed by the newest sourced company disclosures and the latest well-sourced voices. Editorial eligibility depends on time window and available evidence. The index has no fixed number of places.
+
+`search-index.json` uses `SEARCH_INDEX_V1` to identify the `news`, `voice` and `company` search shards. Each shard uses `CONTENT_ITEMS_V1`. Item fields include aliases where recorded and a condensed `searchText` with source names, company codes, contextual terms and body text. Results can be scored together while unavailable shards are reported independently.
