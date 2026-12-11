@@ -1220,6 +1220,7 @@ function startNews(archive, loadHistory, indexed = false) {
     closeTerm();
     const query = params();
     const version = ++renderVersion;
+    renderedRoute = siteRoute();
     const options = {restore, focus, scroll};
     const column = reportColumn(query);
     const awaitRoute = (request, label, failed, preserve = false) => {
@@ -1240,10 +1241,12 @@ function startNews(archive, loadHistory, indexed = false) {
     const alias = indexed && legacyTarget(query, location.hash);
     const content = indexed && query.get("content");
     if (content || alias) {
+      const prerendered = Boolean(content && app.dataset?.contentId === content);
       const resolve = content ? Promise.resolve(content) : loadAliases().then(({entries}) => entries[alias]);
       const request = resolve.then(async id => {
         const article = await loadArticle(id);
         if (version !== renderVersion) return;
+        if (prerendered && !article) throw new Error("Article data is unavailable");
         activeArticle = article;
         if (alias && article) {
           const context = history.state?.contentReturn || feedQuery(query).toString();
@@ -1252,7 +1255,7 @@ function startNews(archive, loadHistory, indexed = false) {
           query.set("content", id);
         }
       });
-      awaitRoute(request, "正在读取文章…", "文章暂时无法读取。", Boolean(content && app.dataset?.contentId === content));
+      awaitRoute(request, "正在读取文章…", "文章暂时无法读取。", prerendered);
       return;
     }
     if (indexed && query.get("view") === "saved") {
@@ -1287,7 +1290,7 @@ function startNews(archive, loadHistory, indexed = false) {
             (view, issue) => {
               const key = savedReportKey(view, issue);
               return {key, saved: savedArticles().has(key)};
-            }));
+            }, indexed));
         }).catch(error => {
           reportRequests.delete(column.archive);
           throw error;
@@ -1315,7 +1318,6 @@ function startNews(archive, loadHistory, indexed = false) {
       return;
     }
     if (loadHistory && needsHistory(query)) {
-      renderedRoute = null;
       app.innerHTML = '<p class="empty" role="status">正在读取新闻归档…</p>';
       if (focus || restore) app.focus?.({preventScroll: true});
       archiveRequest ||= loadHistory().then(data => {

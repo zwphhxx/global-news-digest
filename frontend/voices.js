@@ -282,12 +282,17 @@ function reportSummary(report) {
   return summary.replace(workflowSentence, "").trim();
 }
 
-function sectionContent(section, report, context, index, paragraph) {
+function sectionContent(section, report, context, index, paragraph, independent) {
   const block = node("section", "", "voices-section");
   const duplicatesHeadline = index === 0 && section.title.trim() === report.headline.trim();
-  const heading = duplicatesHeadline ? block : node("h2", section.title);
+  const heading = duplicatesHeadline ? block : node("h2", independent ? "" : section.title);
   heading.id = `article-section-${sectionNumber(report, index)}`;
   heading.tabIndex = -1;
+  if (independent) {
+    const article = reportLink(duplicatesHeadline ? "阅读单篇" : section.title, report, context, index);
+    if (duplicatesHeadline) article.className = "reading-link voice-single-link";
+    heading.append(article);
+  }
   if (!duplicatesHeadline) block.append(heading);
   if (section.companies?.length) {
     const companies = paragraph(section.companies.map(company => company.term).join("、"));
@@ -322,7 +327,7 @@ function sectionContent(section, report, context, index, paragraph) {
   return block;
 }
 
-export function renderVoices(app, query, data, createTextRenderer, bookmark) {
+export function renderVoices(app, query, data, createTextRenderer, bookmark, independent = false) {
   const column = publication(query);
   if (data.schema !== column.schema || !Array.isArray(data.reports)) throw new Error("Incomplete voices reports");
   const reports = data.reports;
@@ -362,7 +367,7 @@ export function renderVoices(app, query, data, createTextRenderer, bookmark) {
     element.innerHTML = renderText(text);
     return element;
   };
-  report.sections.forEach((section, index) => body.append(sectionContent(section, report, query, index, paragraph)));
+  report.sections.forEach((section, index) => body.append(sectionContent(section, report, query, index, paragraph, independent)));
   article.append(body);
 
   const revisions = correctionNote(report.corrections);
