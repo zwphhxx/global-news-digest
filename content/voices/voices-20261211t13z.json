@@ -1,0 +1,568 @@
+{
+  "schema": "GLOBAL_VOICE_REPORT_V1",
+  "id": "voices-20261211t13z",
+  "editorialRulesVersion": "gnd-editorial-v1",
+  "windowStart": "2026-12-11T12:02:39+00:00",
+  "windowEnd": "2026-12-11T13:07:39+00:00",
+  "observedIds": [
+    "trend:AU:big bash",
+    "trend:AU:dune 1",
+    "trend:AU:avengers endgame",
+    "trend:AU:who the hell is hamish tv show",
+    "trend:AU:punch the monkey",
+    "trend:AU:airport",
+    "https://news.ycombinator.com/item?id=50848787",
+    "https://news.ycombinator.com/item?id=50850750",
+    "https://ec.europa.eu/commission/presscorner/detail/en/mex_26_2814",
+    "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2812",
+    "https://ec.europa.eu/commission/presscorner/detail/en/qanda_26_2811",
+    "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2810",
+    "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2805",
+    "https://www.fmprc.gov.cn/wjdt_674879/fyrbt_674889/202612/t20261211_12077954.shtml",
+    "trend:baidu:王晓东被“双开”",
+    "trend:baidu:中国汽车如何“扎根”全球市场",
+    "trend:baidu:骗子专挑iphone下手 请关掉这个功能",
+    "trend:baidu:国常会：靠前发力保持经济平稳运行",
+    "trend:baidu:王菲谢霆锋一起从香港返京",
+    "trend:baidu:国常会：进一步深化拓展改革试点",
+    "trend:baidu:朱昌杰严重违纪违法被开除党籍",
+    "trend:baidu:梁杰财案嫌犯母亲再爆粗",
+    "trend:baidu:2块钱一包卡 孩子抽掉一万多",
+    "trend:US:fitness",
+    "trend:US:travel",
+    "trend:US:trump-xi summit",
+    "trend:US:gov shutdown",
+    "trend:US:stock market today",
+    "trend:US:beach hazards statement",
+    "trend:US:new york yankees",
+    "trend:US:visa",
+    "trend:US:new reacher spin-off series",
+    "trend:GB:jason momoa",
+    "trend:GB:man city points penalty calculation",
+    "trend:GB:elon musk",
+    "trend:GB:cheltenham races",
+    "trend:GB:royal albert hall",
+    "trend:GB:viral christmas ad",
+    "trend:GB:peter finch",
+    "trend:JP:住宅",
+    "trend:JP:まっすー",
+    "trend:JP:櫻井・有吉 the夜会",
+    "trend:JP:浜田雅功",
+    "trend:JP:ブラックナイトパレード",
+    "trend:JP:東京インテリア家具",
+    "trend:JP:香取 お み が わ 医療 センター",
+    "trend:JP:モナキ",
+    "trend:JP:高嶋ちさ子",
+    "trend:JP:津田健次郎",
+    "trend:IN:ದರ",
+    "trend:IN:perth glory vs melbourne city fc",
+    "trend:IN:సాయి ధరమ్ తేజ్",
+    "trend:IN:ind vs sa w",
+    "trend:IN:sk81 lottery result",
+    "trend:IN:ताज महल",
+    "trend:IN:বাস",
+    "trend:IN:आयकर",
+    "trend:IN:রানী মুখার্জী",
+    "trend:IN:refresh",
+    "trend:BR:macaco punch",
+    "trend:BR:punch",
+    "trend:BR:rosane svartman",
+    "trend:BR:ana bruna a fazenda 18",
+    "trend:BR:jogador andre corinthians",
+    "trend:BR:zendaya",
+    "trend:BR:correio braziliense",
+    "trend:BR:venezuela",
+    "trend:HK:工展會 2026",
+    "trend:TW:秦昊",
+    "trend:TW:劇迷",
+    "trend:TW:孔劉",
+    "trend:TW:南韓",
+    "trend:TW:花蓮驗票結果",
+    "trend:TW:了解台股崩跌與新台幣貶破33.1元的最新金融市場動態",
+    "trend:TW:tradingview",
+    "trend:TW:欣 興 電子",
+    "trend:SG:money mule",
+    "trend:SG:child care",
+    "trend:ZA:palmeiras sundowns fifa intercontinental cup",
+    "trend:ZA:game awards winners",
+    "trend:ZA:g20",
+    "trend:ZA:punch the monkey",
+    "trend:ZA:hawks seize weight-loss injections pretoria",
+    "trend:ZA:independent communications authority of south africa",
+    "trend:AU:dp world tour",
+    "trend:AU:pension",
+    "trend:AU:jude law",
+    "trend:AU:aleague",
+    "https://news.ycombinator.com/item?id=50849320",
+    "https://news.ycombinator.com/item?id=50850084",
+    "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2806",
+    "https://www.stats.gov.cn/sj/zxfb/202612/t20261211_1966059.html",
+    "trend:baidu:河南湖北等地将迎大暴雪",
+    "trend:baidu:人民日报专访bin：我不是“世一上”",
+    "trend:baidu:杨利伟：2030年前中国人会上月球",
+    "trend:baidu:波司登撤下谷爱凌封面广告",
+    "trend:baidu:网红打扰梁杰财老家无底线",
+    "trend:baidu:央行：坚定维护股票等稳定运行",
+    "trend:baidu:中纪委连打两“虎”",
+    "trend:baidu:特朗普谈中方将出席g20峰会",
+    "trend:US:wrestlepalooza",
+    "trend:US:connections today",
+    "trend:US:jd runnels arrested",
+    "trend:US:jacksonville weather",
+    "trend:US:daniel figueroa toccoa ga",
+    "trend:US:stock market crash",
+    "trend:US:saudi pro league",
+    "trend:US:al qadsiah vs al fateh",
+    "trend:US:winter storm",
+    "trend:US:weather orlando",
+    "trend:GB:nationwide",
+    "trend:GB:nightclub",
+    "trend:GB:uk christmas snow predictions",
+    "trend:GB:james english",
+    "trend:GB:scotland",
+    "trend:JP:浦和レッドダイヤモンズ",
+    "trend:JP:千秋楽",
+    "trend:JP:日本 フットボール リーグ",
+    "trend:JP:ゆなすみ",
+    "trend:JP:あふれる ポップコーン",
+    "trend:JP:スケート女子",
+    "trend:JP:小田和正",
+    "trend:JP:競艇",
+    "trend:JP:キム・スヒョン",
+    "trend:JP:伏見寅威",
+    "trend:IN:భారతీయ రిజర్వ్ బ్యాంక్",
+    "trend:IN:cmo",
+    "trend:IN:epf",
+    "trend:IN:పత్తి",
+    "trend:IN:pf",
+    "trend:IN:ravindra jadeja",
+    "trend:IN:dushmantha chameera",
+    "trend:BR:draft5",
+    "trend:BR:ipca",
+    "trend:BR:fns",
+    "trend:BR:zé elias",
+    "trend:TW:孫",
+    "trend:TW:xsmb",
+    "trend:TW:股票市場",
+    "trend:SG:central provident fund",
+    "trend:ZA:sacha feinberg-mngomezulu",
+    "trend:ZA:sewage",
+    "trend:ZA:cheslin kolbe on antoine dupont",
+    "trend:ZA:alexandra candler",
+    "trend:ZA:sa vs india women",
+    "trend:ZA:paul hanratty",
+    "trend:ZA:matheko letsie",
+    "trend:AU:australia heatwave temperatures mid 40s",
+    "trend:AU:malaysia airlines",
+    "trend:AU:prahaar",
+    "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/aerodynamic-forces-of-a-soccer-ball/",
+    "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/ballistic-flight-calculator/",
+    "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/aerodynamics-kites/",
+    "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/dynamic-pressure/",
+    "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/center-of-pressure-kites/",
+    "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/torque-equation-kites/",
+    "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/lift-equation-kites/",
+    "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/drag-equation-kites/",
+    "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/inclination-effect/",
+    "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/downwash-effect/",
+    "trend:baidu:大国粮仓是如何交出高分答卷的",
+    "trend:baidu:屠宰场给猪打抢救病人用的药",
+    "trend:baidu:陪看：王楚钦vs大勒布伦",
+    "trend:baidu:“四大天王”全部步入60+",
+    "trend:baidu:雨后神图！大国重器带来双倍震撼",
+    "trend:baidu:98岁万山海战老兵登珠海舰：靠你们了",
+    "trend:baidu:食品公司宰售濒死病猪有的鼓出大肉瘤",
+    "trend:baidu:12306突现0.5元高铁票 官方回应",
+    "trend:baidu:周迅：当下最想组建家庭",
+    "trend:US:kuwait drone strike wounded count",
+    "trend:US:dp world tour",
+    "trend:US:avengers doomsday disney+ special",
+    "trend:US:nasa imap heliosphere observations",
+    "trend:US:hemp",
+    "trend:US:cuba",
+    "trend:US:voyager 1 resumes earth contact",
+    "trend:US:richard karn",
+    "trend:US:stephanie white",
+    "trend:US:organ procurement organization",
+    "trend:GB:traitors season 5 trailer details",
+    "trend:GB:wataru endō",
+    "trend:GB:the andy griffith show",
+    "trend:GB:what is the christmas eve underworld plot surprise on coronation street",
+    "trend:GB:a i news",
+    "trend:GB:winter fuel payment",
+    "trend:GB:ellie kildunne",
+    "trend:GB:louis rees-zammit",
+    "trend:GB:motogp schedule changes 2027",
+    "trend:GB:man utd january transfer target",
+    "trend:JP:宮崎友花",
+    "trend:JP:羽生結弦",
+    "trend:JP:福岡県議会 海外視察",
+    "trend:JP:遠藤 航",
+    "trend:JP:鍵山優真",
+    "trend:JP:冠番組",
+    "trend:JP:テオスカー・ヘルナンデス",
+    "trend:JP:日刊スポーツ",
+    "trend:JP:宇野昌磨",
+    "trend:JP:ティロ リミックス 2026",
+    "trend:IN:kuldeep yadav",
+    "trend:IN:థ్రిల్లర్",
+    "trend:IN:movie roles",
+    "trend:IN:मृत्यू",
+    "trend:IN:వడ్డీ",
+    "trend:IN:इरफान पठाण",
+    "trend:IN:ott release ramayana movie",
+    "trend:IN:सीमा सुरक्षा बल",
+    "trend:IN:రాజ్యాంగం",
+    "trend:IN:meteorology",
+    "trend:BR:xuxa",
+    "trend:BR:furia",
+    "trend:BR:al qadisiyah",
+    "trend:BR:inpc",
+    "trend:BR:major",
+    "trend:BR:furia cs",
+    "trend:BR:jogo grátis epic",
+    "trend:HK:wtt 香港總決賽 2026 賽程表",
+    "trend:HK:孔劉",
+    "trend:TW:華倫·巴菲特",
+    "trend:TW:戴錫欽",
+    "trend:TW:普 發 一 萬 什麼 時候 領",
+    "trend:TW:郭哲榮",
+    "trend:TW:力積電",
+    "trend:SG:weather tomorrow",
+    "trend:ZA:eben etzebeth",
+    "trend:ZA:ertugral on kaizer chiefs star",
+    "trend:ZA:bongi mbonambi stormers return",
+    "trend:ZA:ramaphosa appoints new presidency spokesperson",
+    "trend:ZA:orlando pirates sponsorship renewal vodacom",
+    "trend:AU:ujjwal nikam",
+    "https://news.ycombinator.com/item?id=50851912",
+    "https://news.ycombinator.com/item?id=50852005",
+    "https://news.ycombinator.com/item?id=50850547",
+    "https://news.ycombinator.com/item?id=50850418"
+  ],
+  "coverage": {
+    "selectionVersion": 3,
+    "statements": 16,
+    "trends": 70,
+    "discussions": 6,
+    "sourcesRead": 29,
+    "sourcesTotal": 30,
+    "unavailable": [
+      "新西兰储备银行"
+    ],
+    "sourceChecks": {
+      "fed": {
+        "status": "observed",
+        "observedAt": "2026-12-11T13:07:39+00:00",
+        "candidates": 0
+      },
+      "fed-policy": {
+        "status": "observed",
+        "observedAt": "2026-12-11T13:07:39+00:00",
+        "candidates": 2
+      },
+      "ecb": {
+        "status": "observed",
+        "observedAt": "2026-12-11T13:07:39+00:00",
+        "candidates": 2
+      },
+      "boj": {
+        "status": "observed",
+        "observedAt": "2026-12-11T13:07:39+00:00",
+        "candidates": 0
+      },
+      "statcan": {
+        "status": "observed",
+        "observedAt": "2026-12-11T13:07:39+00:00",
+        "candidates": 0
+      },
+      "un-geneva": {
+        "status": "observed",
+        "observedAt": "2026-12-11T13:07:39+00:00",
+        "candidates": 0
+      },
+      "eu": {
+        "status": "observed",
+        "observedAt": "2026-12-11T13:07:39+00:00",
+        "candidates": 10
+      },
+      "rbnz": {
+        "status": "unavailable",
+        "observedAt": "2026-12-11T00:09:00+00:00",
+        "candidates": null
+      },
+      "unevoc": {
+        "status": "observed",
+        "observedAt": "2026-12-11T13:07:39+00:00",
+        "candidates": 0
+      },
+      "noaa": {
+        "status": "observed",
+        "observedAt": "2026-12-11T13:07:39+00:00",
+        "candidates": 0
+      },
+      "nasa": {
+        "status": "observed",
+        "observedAt": "2026-12-11T13:07:39+00:00",
+        "candidates": 10
+      },
+      "mfa": {
+        "status": "observed",
+        "observedAt": "2026-12-11T13:07:39+00:00",
+        "candidates": 2
+      },
+      "nbs": {
+        "status": "observed",
+        "observedAt": "2026-12-11T13:07:39+00:00",
+        "candidates": 1
+      },
+      "sse": {
+        "status": "observed",
+        "observedAt": "2026-12-11T13:07:39+00:00",
+        "candidates": 0
+      },
+      "trends-baidu": {
+        "status": "observed",
+        "observedAt": "2026-12-11T13:07:39+00:00",
+        "candidates": 19
+      },
+      "who": {
+        "status": "observed",
+        "observedAt": "2026-12-11T13:07:39+00:00",
+        "candidates": 0
+      },
+      "bsky-bruceandy.bsky.social": {
+        "status": "observed",
+        "observedAt": "2026-12-11T13:07:39+00:00",
+        "candidates": 0
+      },
+      "bsky-michaelstone.bsky.social": {
+        "status": "observed",
+        "observedAt": "2026-12-11T13:07:39+00:00",
+        "candidates": 0
+      },
+      "bsky-pkrugman.bsky.social": {
+        "status": "observed",
+        "observedAt": "2026-12-11T13:07:39+00:00",
+        "candidates": 0
+      },
+      "trends-US": {
+        "status": "observed",
+        "observedAt": "2026-12-11T13:07:39+00:00",
+        "candidates": 10
+      },
+      "trends-GB": {
+        "status": "observed",
+        "observedAt": "2026-12-11T13:07:39+00:00",
+        "candidates": 10
+      },
+      "trends-JP": {
+        "status": "observed",
+        "observedAt": "2026-12-11T13:07:39+00:00",
+        "candidates": 10
+      },
+      "trends-IN": {
+        "status": "observed",
+        "observedAt": "2026-12-11T13:07:39+00:00",
+        "candidates": 10
+      },
+      "trends-BR": {
+        "status": "observed",
+        "observedAt": "2026-12-11T13:07:39+00:00",
+        "candidates": 10
+      },
+      "trends-HK": {
+        "status": "observed",
+        "observedAt": "2026-12-11T13:07:39+00:00",
+        "candidates": 10
+      },
+      "trends-TW": {
+        "status": "observed",
+        "observedAt": "2026-12-11T13:07:39+00:00",
+        "candidates": 10
+      },
+      "trends-SG": {
+        "status": "observed",
+        "observedAt": "2026-12-11T13:07:39+00:00",
+        "candidates": 10
+      },
+      "trends-ZA": {
+        "status": "observed",
+        "observedAt": "2026-12-11T13:07:39+00:00",
+        "candidates": 10
+      },
+      "trends-AU": {
+        "status": "observed",
+        "observedAt": "2026-12-11T13:07:39+00:00",
+        "candidates": 10
+      },
+      "hn": {
+        "status": "observed",
+        "observedAt": "2026-12-11T13:07:39+00:00",
+        "candidates": 15
+      }
+    },
+    "followUps": 8,
+    "excludedNewsTopics": 3,
+    "mainlandSources": {
+      "国家统计局": {
+        "status": "ok",
+        "items": 1
+      },
+      "上海证券交易所": {
+        "status": "ok",
+        "items": 0
+      },
+      "百度热搜 · 中国大陆": {
+        "status": "ok",
+        "items": 19
+      }
+    }
+  },
+  "photo": null,
+  "sections": [
+    {
+      "kind": "statement",
+      "title": "足球的空气动力学力量",
+      "paragraphs": [
+        "NASA在原文中写道，通过这种模拟，你可以调查踢足球如何在空中飞来飞去。"
+      ],
+      "sources": [
+        {
+          "label": "NASA",
+          "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/aerodynamic-forces-of-a-soccer-ball/"
+        }
+      ],
+      "relatedNews": [],
+      "evidenceKeys": [
+        "3c6a4c3c6cfd8bf82c0f"
+      ],
+      "publicStatements": [
+        {
+          "key": "3c6a4c3c6cfd8bf82c0f",
+          "actor": "NASA",
+          "url": "https://www.nasa.gov/aeronautics/aeronautics-stem/bga/aerodynamic-forces-of-a-soccer-ball/",
+          "sourcePublishedAt": "2026-12-11T12:50:06+00:00"
+        }
+      ],
+      "searchObservations": [],
+      "contentId": "voice--voices-20261211t13z-1",
+      "legacySection": 1,
+      "photo": {
+        "kind": "editorial-illustration",
+        "alt": "风洞中固定的足球模型及气流模拟示意图",
+        "label": "风洞中固定的足球模型及气流模拟示意图",
+        "credit": "本站使用 OpenAI 生成的原创编辑插画",
+        "license": "本站原创编辑插画",
+        "width": 996,
+        "height": 676,
+        "url": "/media/9fdc1e9dc7347fc1632d2986362fe06107f3c8d859e421181aedb1c633778513.webp"
+      }
+    },
+    {
+      "kind": "discussion",
+      "title": "社区讨论聚焦Anthropic声称他们的内部模式可以改善自己",
+      "paragraphs": [
+        "Hacker News 上有参与者提出：因此，仅仅相隔几个月的开放模式要么已经能够自我改进，要么接近实现。",
+        "讨论所引用的Anthropic原文提到，我们最近的评估是，不当调整造成的灾难性风险“较低”，但自8月以来有所增加。"
+      ],
+      "sources": [
+        {
+          "label": "Hacker News 评论原文",
+          "url": "https://news.ycombinator.com/item?id=50852060"
+        },
+        {
+          "label": "Anthropic",
+          "url": "https://www.anthropic.com/news/risk-report-updates"
+        },
+        {
+          "label": "Hacker News 讨论串",
+          "url": "https://news.ycombinator.com/item?id=50850547"
+        }
+      ],
+      "relatedNews": [],
+      "evidenceKeys": [
+        "fa4ce9cb5824b83a60cb"
+      ],
+      "publicStatements": [],
+      "searchObservations": [],
+      "discussionEvidence": {
+        "threadUrl": "https://news.ycombinator.com/item?id=50850547",
+        "key": "fa4ce9cb5824b83a60cb",
+        "comments": [
+          {
+            "url": "https://news.ycombinator.com/item?id=50852060",
+            "actor": "snvzz"
+          }
+        ],
+        "originalUrl": "https://www.anthropic.com/news/risk-report-updates"
+      },
+      "contentId": "voice--voices-20261211t13z-2",
+      "legacySection": 2
+    },
+    {
+      "kind": "trend",
+      "title": "热搜｜宫崎友花击败前世界冠军晋级四强",
+      "paragraphs": [
+        "热榜搜索词包括「宮崎友花」。"
+      ],
+      "sources": [
+        {
+          "label": "日本搜索热榜",
+          "url": "https://trends.google.com/trending?geo=JP&q=%E5%AE%AE%E5%B4%8E%E5%8F%8B%E8%8A%B1"
+        },
+        {
+          "label": "相关报道 · news.yahoo.co.jp",
+          "url": "https://news.yahoo.co.jp/articles/488966a1033f7108cde8ab342336387c198f88e5"
+        },
+        {
+          "label": "相关报道 · newsdig.tbs.co.jp",
+          "url": "https://newsdig.tbs.co.jp/articles/-/3151340"
+        }
+      ],
+      "relatedNews": [],
+      "searchObservations": [
+        {
+          "platform": "Google Trends",
+          "region": "日本",
+          "url": "https://trends.google.com/trending?geo=JP&q=%E5%AE%AE%E5%B4%8E%E5%8F%8B%E8%8A%B1",
+          "query": "宮崎友花",
+          "rankTimestamp": "2026-12-11T12:50:00+00:00"
+        }
+      ],
+      "evidenceKeys": [
+        "f303217000e695fa83fb"
+      ],
+      "trendContext": {
+        "text": "日本羽毛球选手宫崎友花在12月11日的世界羽联年终总决赛小组赛中，先后打出关键胜利：此前已击败2024年冠军王祉怡，11日又在与2013年世锦赛冠军拉差诺克的1小时18分鏖战后取胜，完成小组出线并进入四强。日本羽协与TBS的赛后报道都显示，她从上届三战全败到本届提前锁定突破，进展本身就很可能引发搜索。",
+        "sources": [
+          {
+            "label": "newsdig.tbs.co.jp",
+            "url": "https://newsdig.tbs.co.jp/articles/-/3151340?display=1"
+          },
+          {
+            "label": "badminton.or.jp",
+            "url": "https://www.badminton.or.jp/corporate/news/detail/2333"
+          }
+        ],
+        "association": "explicit"
+      },
+      "importance": "B",
+      "contentId": "voice--voices-20261211t13z-3",
+      "legacySection": 3,
+      "photo": {
+        "kind": "editorial-illustration",
+        "alt": "摆放在羽毛球场上的羽毛球拍和羽毛球",
+        "label": "摆放在羽毛球场上的羽毛球拍和羽毛球",
+        "credit": "本站使用 OpenAI 生成的原创编辑插画",
+        "license": "本站原创编辑插画",
+        "width": 996,
+        "height": 676,
+        "url": "/media/0203496f30995fc72d5418e9d21a8707cbbeea622ea5c96305fba760cca49e8f.webp"
+      }
+    }
+  ],
+  "headline": "足球的空气动力学力量",
+  "summary": "本期还关注「社区讨论聚焦Anthropic声称他们的内部模式可以改善自己」、「热搜｜宫崎友花击败前世界冠军晋级四强」。",
+  "glossary": []
+}
