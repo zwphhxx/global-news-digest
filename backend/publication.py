@@ -1,5 +1,6 @@
 """Record source coverage and stage durable, idempotent publication packages."""
 import argparse
+from contextlib import contextmanager
 from datetime import datetime, timezone
 from hashlib import sha256
 import json
@@ -39,7 +40,7 @@ def load(path):
 def save(path, value):
     path.parent.mkdir(parents=True, exist_ok=True)
     with NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent, delete=False) as pending:
-        json.dump(value, pending, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+        json.dump(value, pending, ensure_ascii=False, separators=(",", ":"))
         pending.write("\n")
     Path(pending.name).replace(path)
 
@@ -66,12 +67,14 @@ def safe_id(value, label):
     return value
 
 
-def normalize_checks(checks):
-    if not isinstance(checks, dict) or not checks:
+def normalize_checks(expected, checks):
+    if not isinstance(expected, list) or not expected or any(safe_id(label, "source scope") != label for label in expected):
         raise ValueError("Register the expected source scope before recording the run")
+    if len(set(expected)) != len(expected) or not isinstance(checks, dict) or set(checks) - set(expected):
+        raise ValueError("Source checks must belong to the planned scope")
     result = {}
-    for label, row in checks.items():
-        safe_id(label, "source scope")
+    for label in expected:
+        row = checks.get(label, {"status": "uncovered"})
         status = row["status"]
         if status not in SOURCE_STATES:
             raise ValueError("Unknown source status")
@@ -124,15 +127,19 @@ class Store:
     def record(self, payload):
         run_id = safe_id(payload["runId"], "run ID")
         scheduled = normalized_window(payload["scheduledWindow"])
-        checks = normalize_checks(payload["sourceChecks"])
+        scopes = payload.get("expectedScopes")
+        checks = normalize_checks(scopes, payload["sourceChecks"])
+        finished = payload.get("finished", False)
+        if type(finished) is not bool:
+            raise ValueError("Run completion must be a boolean")
         candidates, selected = payload.get("candidates", 0), payload.get("selected", 0)
         if type(candidates) is not int or type(selected) is not int or not 0 <= selected <= candidates:
             raise ValueError("Invalid source candidate counts")
         failure = payload.get("failureStage")
-        status = receipt_status(checks, scheduled, candidates, selected, failure, payload.get("finished", False))
+        status = receipt_status(checks, scheduled, candidates, selected, failure, finished)
         receipt = {
             "schema": "GND_RUN_V1", "runId": run_id, "status": status, "rulesVersion": RULES_VERSION,
-            "scheduledWindow": scheduled, "sourceChecks": checks, "candidates": candidates,
+            "scheduledWindow": scheduled, "expectedScopes": sorted(scopes), "sourceChecks": checks, "candidates": candidates,
             "selected": selected, "updatedAt": stamp(), "imageStatus": "not_requested",
         }
         receipt["scopeComplete"] = receipt_status(checks, scheduled, 0, 0, None, True) == "no_new"
@@ -144,7 +151,8 @@ class Store:
             previous = self.run(run_id)
         except FileNotFoundError:
             return self.write_run(receipt)
-        if previous.get("packetHash") or previous["scheduledWindow"] != scheduled or set(previous["sourceChecks"]) != set(checks):
+        if (previous.get("packetHash") or previous["scheduledWindow"] != scheduled
+            or previous.get("expectedScopes", sorted(previous["sourceChecks"])) != receipt["expectedScopes"]):
             raise ValueError("Frozen receipt or conflicting run scope")
         return self.write_run(receipt)
 
@@ -153,6 +161,9 @@ class Store:
         if receipt["status"] not in {"needs_review", "frozen", "awaiting_public", "online"} or not receipt["selected"]:
             raise ValueError("Only a run with accepted content can freeze")
         path = package_path(kind, payload)
+        accepted = payload["total"] if kind == "news" else 1 if kind == "photo" else len(payload["sections"])
+        if accepted != receipt["selected"]:
+            raise ValueError("Frozen content count does not match accepted selection")
         included = {}
         for item in sorted(media.glob("*")) if media else ():
             match = MEDIA.fullmatch(item.name)
@@ -366,6 +377,60 @@ def git(path, *args):
     return subprocess.run(["git", "-C", str(path), *args], check=True, capture_output=True, text=True).stdout.strip()
 
 
+class GitPublication:
+    """Opt-in Git writer. The deployment and public readback transports are supplied by the host."""
+
+    def __init__(self, repository, deploy, read_public):
+        self.repository = str(repository)
+        self.deploy = deploy
+        self.read_public = read_public
+
+    def head(self):
+        result = git(Path.cwd(), "ls-remote", "--exit-code", "--", self.repository, "refs/heads/main")
+        return result.split()[0]
+
+    @contextmanager
+    def checkout(self, base):
+        with TemporaryDirectory() as work:
+            path = Path(work) / "current"
+            git(Path(work), "clone", "--no-hardlinks", "--no-checkout", "--branch", "main",
+                "--single-branch", "--", self.repository, str(path))
+            git(path, "checkout", "--detach", base)
+            yield path
+
+    def release_commit(self, packet_hash, base):
+        if not re.fullmatch(r"[a-f0-9]{64}", packet_hash):
+            raise ValueError("Invalid release packet hash")
+        path = f"content/releases/{packet_hash}.json"
+        with self.checkout(base) as root:
+            if not (root / path).is_file():
+                return None
+            manifest = load(root / path)
+            artifact = Path(manifest["artifact"])
+            if (manifest.get("schema") != "GND_RELEASE_V1" or manifest["packetHash"] != packet_hash
+                or artifact.is_absolute() or ".." in artifact.parts
+                or fingerprint(load(root / "content" / artifact)) != manifest["payloadSha256"]):
+                raise ValueError("Release manifest does not identify the committed frozen artifact")
+            return git(root, "log", "-1", "--format=%H", "--", path)
+
+    def commit(self, base, root, paths):
+        if git(root, "rev-parse", "HEAD") != base:
+            raise ValueError("Writer checkout does not match the expected base")
+        if self.head() != base:
+            raise BaseChanged("Main advanced before publication")
+        git(root, "add", "--", *(str(path) for path in paths))
+        git(root, "-c", "user.name=GND Publisher", "-c", "user.email=gnd@users.noreply.github.com",
+            "commit", "-m", "Publish frozen news package")
+        try:
+            git(root, "push", "--porcelain", "origin", "HEAD:refs/heads/main")
+        except subprocess.CalledProcessError as error:
+            output = (error.stdout or "") + (error.stderr or "")
+            if ("non-fast-forward" in output or "fetch first" in output) and self.head() != base:
+                raise BaseChanged("Main advanced during the fast-forward push") from None
+            raise RuntimeError("Publication push rejected. Check writer authorization and branch rules.") from None
+        return git(root, "rev-parse", "HEAD")
+
+
 def verify_state_branch(path):
     if git(path, "branch", "--show-current") != STATE_BRANCH:
         raise ValueError(f"Persist only from the dedicated {STATE_BRANCH} branch")
@@ -375,6 +440,10 @@ def verify_state_branch(path):
 
 def persist_git_state(store):
     verify_state_branch(store.path)
+    allowed = {"runs", "queue", "media"}
+    staged = git(store.path, "diff", "--cached", "--name-only", "-z").split("\0")
+    if any(Path(name).parts[0] not in allowed for name in staged if name):
+        raise ValueError("Dedicated state index contains unrelated staged paths")
     entries = [name for name in ("runs", "queue", "media") if (store.path / name).exists()]
     if entries:
         git(store.path, "add", "--", *entries)
