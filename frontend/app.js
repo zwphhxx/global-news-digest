@@ -1246,17 +1246,6 @@ async function loadNews() {
   }
 }
 watchImages(document.getElementById("app"));
-const moreNavigation = document.querySelector?.(".masthead-more");
-if (moreNavigation) {
-  document.addEventListener("click", event => {
-    if (moreNavigation.open && (!moreNavigation.contains(event.target) || event.target.closest(".masthead-more-links a"))) moreNavigation.open = false;
-  });
-  moreNavigation.addEventListener("keydown", event => {
-    if (event.key !== "Escape" || !moreNavigation.open) return;
-    moreNavigation.open = false;
-    moreNavigation.querySelector("summary").focus();
-  });
-}
 const initialRoute = new URLSearchParams(location.search);
 // Old dispatch links may include an article destination. Keep its original IDs.
 if (initialRoute.get("view") === "wire") {
