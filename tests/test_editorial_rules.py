@@ -1,7 +1,9 @@
 from datetime import datetime, timezone
 import unittest
+from pathlib import Path
+from unittest.mock import patch
 
-from backend.company_reports import make_sections, safe_document
+from backend.company_reports import fill_company_photos, make_sections, safe_document
 from backend.editorial_rules import publication_review, text_issues, trend_evidence
 
 KIMBERLY = "https://kimberlyclark.gcs-web.com/news-releases/news-release-details/kimberly-clark-completes-acquisition-kenvue-creating-preeminent"
@@ -50,6 +52,23 @@ class EditorialQuality(unittest.TestCase):
         self.assertEqual(new["eventId"], original["eventId"])
         self.assertNotEqual(new["articleId"], original["eventId"])
         self.assertEqual(make_sections([update], cited, [{"sections": [original, new]}], date), [])
+
+    def test_company_cover_uses_independent_article_id_for_material_updates(self):
+        base = {"eventId": "kimberly-clark-kenvue-close-2026-11-02", "title": "金佰利公告",
+                "paragraphs": ["金佰利公告的正文。"], "sources": []}
+        report = {"id": "companies-20261102t18z", "sections": [
+            {**base, "articleId": "update-1"}, {**base, "articleId": "update-2"},
+        ]}
+
+        def render(content, jobs, secret, request, existing, save):
+            for _, _, story in jobs:
+                save({"storyId": story["id"], "photo": {"url": f"https://example.org/{story['id']}.jpg"}})
+
+        with patch("cloud_covers.render_covers", side_effect=render):
+            fill_company_photos(report, Path("."), "fixture")
+        self.assertEqual([section["photo"]["url"] for section in report["sections"]], [
+            "https://example.org/update-1.jpg", "https://example.org/update-2.jpg",
+        ])
 
     def test_trend_needs_verifiable_background_and_qualified_association(self):
         text = "市交通部门公布了铁路增开列车的安排，新增班次可能与这次搜索关注有关。"

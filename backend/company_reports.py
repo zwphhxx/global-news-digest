@@ -189,7 +189,7 @@ def fill_company_photos(report, content, secret):
     from cloud_publish import request_openai
 
     pending = [section for section in report["sections"] if not section.get("photo")]
-    items = {section["eventId"]: section for section in pending}
+    items = {section.get("articleId") or section["eventId"]: section for section in pending}
     jobs = [(0, report["id"], {"id": key, "title": section["title"],
              "summary": " ".join(section["paragraphs"]),
              "sources": section["sources"]}) for key, section in items.items()]
