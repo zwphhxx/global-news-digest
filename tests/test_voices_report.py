@@ -61,6 +61,23 @@ class HourlyVoicesReport(unittest.TestCase):
         self.assertEqual(rows[0]["time"], "2026-12-10T12:30:00+00:00")
         self.assertIn("同比计算方法", rows[0]["excerpt"])
 
+    def test_numbered_statistical_release_leads_with_headline_metric(self):
+        title = "国家统计局关于2026年粮食产量数据的公告"
+        listing = f'<a href="./202612/t20261210_123456.html">{title}</a>'
+        article = """<div class="trs_editor_view TRS_UEDITOR">
+        <p>一、全国粮食播种面积比上年增长0.2%，以下数据依据各地调查汇总计算，并已按统一统计方法核实公布。</p>
+        <p>二、全国粮食单位面积产量比上年增长0.9%，该指标根据实际收获的粮食重量和相应播种面积统一计算。</p>
+        <p>三、全国粮食总产量为72235万吨，比上年增长1.0%，该数据包含各地按统计口径汇总的全部粮食产量。</p></div>"""
+        with patch("backend.collect_voices.NOW", datetime.fromisoformat(NOW)), patch(
+            "backend.collect_voices.fetch", side_effect=[listing.encode(), article.encode()]
+        ):
+            [item] = mainland_official(*MAINLAND_OFFICIAL["nbs"])
+        self.assertIn("72235万吨", item["excerpt"])
+        self.assertEqual(len(item["statementDetails"]), 2)
+        item.update(titleZh=title, summaryZh=item["excerpt"])
+        [section] = make_report(snapshot(), None, [item], [])["sections"]
+        self.assertEqual(len(section["paragraphs"]), 3)
+
     def test_substantive_baidu_interest_and_recreation_caps(self):
         def trend(key, title, source="Google Trends", region="英国"):
             return lead(key, "地区搜索趋势", title, source=source, region=region,
