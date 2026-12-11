@@ -5,6 +5,7 @@ from hashlib import sha256
 from html import unescape
 from html.parser import HTMLParser
 from io import BytesIO
+from itertools import islice
 import json
 import os
 import re
@@ -19,6 +20,7 @@ PUBLISHER_HOSTS = {
     "news.ucr.edu", "www.nasa.gov", "science.nasa.gov", "www.gov.uk", "www.who.int",
     "www.un.org", "www.federalreserve.gov", "www.ecb.europa.eu", "www.boj.or.jp",
     "www.bankofcanada.ca", "www.esa.int", "www.iea.org",
+    "www.whitehouse.gov", "www.consilium.europa.eu", "www.mee.gov.cn", "www.sse.com.cn",
 }
 LICENSE = {
     "cc0": ("CC0 1.0", "https://creativecommons.org/publicdomain/zero/1.0/"),
@@ -131,11 +133,15 @@ def story_nodes(value):
             yield from story_nodes(value["@graph"])
 
 
-def original_candidates(story):
-    source = story["url"]
+def source_urls(story):
+    urls = [story.get("url", "")]
+    urls.extend(row.get("url", "") for row in story.get("sources", []) if isinstance(row, dict))
+    urls.extend(row.get("sourceUrl", "") for row in story.get("photoCandidates", []) if isinstance(row, dict))
+    return list(dict.fromkeys(url for url in urls if isinstance(url, str) and url.startswith("https://")))
+
+
+def original_candidates(source):
     host = urlsplit(source).netloc
-    if host not in PUBLISHER_HOSTS:
-        return
     document = LinkedData()
     document.feed(direct_download(source, {host}, 2_500_000).decode("utf-8", errors="replace"))
     reusable = {url.rstrip("/"): (name, url) for name, url in LICENSE.values()
@@ -270,11 +276,7 @@ def review_covers(api, secret, proposals, generated):
 
 
 def wikimedia_candidates(api, secret, story):
-    preferred = list(dict.fromkeys(filter(None, map(common_filename, [
-        story.get("url", ""),
-        *(candidate.get("sourceUrl", "") for candidate in story.get("photoCandidates", [])
-          if isinstance(candidate, dict)),
-    ]))))[:3]
+    preferred = list(dict.fromkeys(filter(None, map(common_filename, source_urls(story)))))[:3]
     if preferred:
         yield wikimedia_files(titles=preferred)
     query = response_json(api, secret,
@@ -287,17 +289,21 @@ def wikimedia_candidates(api, secret, story):
 
 
 def lookup_photo(api, secret, story):
-    try:
-        for url, hosts, photo, description in original_candidates(story):
-            data, image, suffix = photo_asset(url, hosts)
-            caption, = review_covers(api, secret, [(story, description, image)], generated=False)
-            if caption:
-                photo.update(kind="reference-photo", alt=caption, label=f"原文图片 · {caption}",
-                             width=image.width, height=image.height)
-                return photo, data, suffix
-            break
-    except (ValueError, KeyError, OSError, TypeError, AttributeError):
-        pass
+    originals = (url for url in source_urls(story) if urlsplit(url).netloc in PUBLISHER_HOSTS)
+    for source in islice(originals, 3):
+        try:
+            for url, hosts, photo, description in islice(original_candidates(source), 2):
+                try:
+                    data, image, suffix = photo_asset(url, hosts)
+                except (ValueError, OSError):
+                    continue
+                caption, = review_covers(api, secret, [(story, description, image)], generated=False)
+                if caption:
+                    photo.update(kind="reference-photo", alt=caption, label=f"原文图片 · {caption}",
+                                 width=image.width, height=image.height)
+                    return photo, data, suffix
+        except (ValueError, KeyError, OSError, TypeError, AttributeError):
+            continue
     seen = set()
     for pages in wikimedia_candidates(api, secret, story):
         proposals, assets = [], []
@@ -443,8 +449,8 @@ def render_covers(content, jobs, secret, api, existing, save_row):
                 found = record(issue, story, future.result())
             except (ValueError, KeyError, StopIteration, OSError, TypeError) as error:
                 print(f"Source photo lookup failed: {issue}/{story['id']} ({type(error).__name__})")
-                found = False
-            if not found:
+                continue
+            if not found and not story.get("sourcePhotoOnly"):
                 generated_jobs.append((issue, story))
         groups = [generated_jobs[i:i + 4] for i in range(0, len(generated_jobs), 4)]
         tasks = [(group, pool.submit(draw_panels, api, secret, [story for _, story in group])) for group in groups]
