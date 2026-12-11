@@ -2,6 +2,7 @@ from contextlib import contextmanager
 from datetime import datetime, timedelta, timezone
 import json
 from pathlib import Path
+from shutil import copytree
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
@@ -143,8 +144,15 @@ class Publication(unittest.TestCase):
 
     def test_bare_git_writer_commits_and_recovers_the_actual_release_manifest(self):
         remote = self.root / "publication.git"
+        seed = self.root / "fixture-main"
         git(self.root, "init", "--bare", str(remote))
-        git(ROOT, "push", str(remote), "HEAD:refs/heads/main")
+        git(self.root, "init", "-b", "main", str(seed))
+        for name in ("content", "frontend"):
+            copytree(ROOT / name, seed / name)
+        git(seed, "add", "--", "content", "frontend")
+        git(seed, "-c", "user.name=Publication Fixture", "-c", "user.email=fixture@users.noreply.github.com",
+            "commit", "-m", "Seed fixture content and reader")
+        git(seed, "push", str(remote), "HEAD:refs/heads/main")
         self.store.record(receipt(selected=1))
         packet = self.store.freeze("run-a", "news", self.edition, None, [])
         deployed = []
