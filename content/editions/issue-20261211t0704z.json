@@ -1,0 +1,354 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261211t0704z",
+  "publishedAt": "2026-12-11T07:04:55Z",
+  "windowStart": "2026-12-11T06:27:00Z",
+  "windowEnd": "2026-12-11T07:04:00Z",
+  "label": "北京时间12月11日15时全球新闻动态",
+  "counts": {
+    "S": 0,
+    "A": 4,
+    "B": 1,
+    "C": 0
+  },
+  "total": 5,
+  "story_ids": [
+    "un-hrc-myanmar-rohingya-compliance-resolution-20261207",
+    "nigeria-plateau-barkin-ladi-federal-response-20261211",
+    "uk-channel-child-death-charges-margate-20261209",
+    "haiti-carrefour-ocha-displacement-flash-update-20261210",
+    "japan-nikkei-close-376-percent-slide-20261211"
+  ],
+  "crossWindowCount": 4,
+  "coverage": {
+    "included": [
+      "国际政治与外交",
+      "社会、文化与公共政策",
+      "战争与国际安全",
+      "全球资本市场"
+    ],
+    "gaps": [
+      "频道、地区和独立72小时复查仍有覆盖缺口。"
+    ]
+  },
+  "stories": [
+    {
+      "id": "un-hrc-myanmar-rohingya-compliance-resolution-20261207",
+      "level": "A",
+      "channel": "国际政治与外交",
+      "region": "东南亚",
+      "title": "联合国人权理事会通过决议，敦促缅甸履行罗兴亚人案判决",
+      "summary": "人权理事会在特别会议上未经表决通过决议，呼吁落实国际法院判决规定的赔偿、恢复原状和防止重演等措施。",
+      "topic": {
+        "id": "myanmar-rohingya-icj",
+        "label": "缅甸罗兴亚人案与国际法院"
+      },
+      "source": "联合国日内瓦办事处",
+      "url": "https://www.ungeneva.org/en/news-media/meeting-summary/2026/12/human-rights-council-calls-myanmar-fully-comply-international",
+      "sources": [
+        {
+          "name": "国际法院案卷",
+          "url": "https://www.icj-cij.org/case/178"
+        },
+        {
+          "name": "美联社",
+          "url": "https://apnews.com/article/myanmar-genocide-human-rights-china-8dde2f242da986dc2a0e73b902293734"
+        }
+      ],
+      "event": "2026-12-07",
+      "reported": "2026-12-07",
+      "sections": [
+        {
+          "title": "特别会议要求落实判决规定的措施",
+          "paragraphs": [
+            "联合国日内瓦办事处的会议纪要显示，人权理事会在第40次特别会议上未经表决通过决议。决议要求缅甸充分、及时并善意履行国际法院2026年11月19日的判决，包括落实恢复原状、赔偿及防止重演的保障措施。",
+            "决议还呼吁缅甸在判决作出后两年内提交报告，说明已经采取哪些恢复原状措施，并要求国际社会增加人道援助，让援助人员能够安全、迅速地接触有需要的人。"
+          ],
+          "sourceUrls": [
+            "https://www.ungeneva.org/en/news-media/meeting-summary/2026/12/human-rights-council-calls-myanmar-fully-comply-international"
+          ]
+        },
+        {
+          "title": "法院实体判决在十一月作出",
+          "paragraphs": [
+            "国际法院的案卷显示，实体判决于11月19日作出，案名为冈比亚诉缅甸，另有11国介入。人权理事会决议援引其中有关若开邦北部罗兴亚人遭受种族灭绝的结论。",
+            "美联社报道，理事会的决定获得广泛支持，缅甸没有出席该次特别会议。纪要记录的是理事会的决议和各方发言，后续执行情况另待核实。"
+          ],
+          "sourceUrls": [
+            "https://www.ungeneva.org/en/news-media/meeting-summary/2026/12/human-rights-council-calls-myanmar-fully-comply-international",
+            "https://www.icj-cij.org/case/178",
+            "https://apnews.com/article/myanmar-genocide-human-rights-china-8dde2f242da986dc2a0e73b902293734"
+          ]
+        }
+      ],
+      "details": [
+        "联合国日内瓦办事处的会议纪要显示，人权理事会在第40次特别会议上未经表决通过决议。决议要求缅甸充分、及时并善意履行国际法院2026年11月19日的判决，包括落实恢复原状、赔偿及防止重演的保障措施。",
+        "决议还呼吁缅甸在判决作出后两年内提交报告，说明已经采取哪些恢复原状措施，并要求国际社会增加人道援助，让援助人员能够安全、迅速地接触有需要的人。",
+        "国际法院的案卷显示，实体判决于11月19日作出，案名为冈比亚诉缅甸，另有11国介入。人权理事会决议援引其中有关若开邦北部罗兴亚人遭受种族灭绝的结论。",
+        "美联社报道，理事会的决定获得广泛支持，缅甸没有出席该次特别会议。纪要记录的是理事会的决议和各方发言，后续执行情况另待核实。"
+      ],
+      "update": "跨窗口补报。补充十二月人权理事会特别会议的通过方式与要求。",
+      "evidence": "决议以联合国纪要为准，判决日期及案件主体以国际法院案卷为准。",
+      "crossWindow": true,
+      "background": "国际法院于11月19日作出实体判决，此次理事会特别会议于12月7日举行。",
+      "why": "人权理事会明确把赔偿和防止重演措施纳入后续关注，并要求提交落实情况。",
+      "impactScope": "涉及缅甸罗兴亚人及其他少数群体，以及当地人道援助准入。",
+      "watch": "判决作出后两年的报告期限，以及有关机关公布的落实情况。",
+      "glossary": [
+        {
+          "term": "国际法院",
+          "definition": "联合国主要司法机关，审理国家之间的法律争端，也可应合资格机构请求发表咨询意见。",
+          "url": "https://zh.wikipedia.org/wiki/國際法院"
+        },
+        {
+          "term": "罗兴亚人",
+          "definition": "与缅甸若开邦有历史联系的族群，许多人因长期冲突和迫害移居邻国。",
+          "url": "https://zh.wikipedia.org/wiki/羅興亞人"
+        }
+      ]
+    },
+    {
+      "id": "nigeria-plateau-barkin-ladi-federal-response-20261211",
+      "level": "A",
+      "channel": "社会、文化与公共政策",
+      "region": "非洲",
+      "title": "尼日利亚派代表团赴高原州调查后续，副总统计划慰问受袭社区",
+      "summary": "总统府已下令调查巴尔金拉迪袭击。当地媒体报道联邦代表团已到州首府，副总统办公室公布了赴当地评估和慰问的安排。",
+      "topic": {
+        "id": "nigeria-plateau-barkin-ladi-attacks",
+        "label": "尼日利亚高原州袭击调查"
+      },
+      "source": "尼日利亚联邦信息部转载副总统办公室",
+      "url": "https://fmino.gov.ng/plateau-attack-vp-shettima-to-visit-state-commiserate-with-victims-families/",
+      "sources": [
+        {
+          "name": "Punch",
+          "url": "https://punchng.com/plateau-killings-tinubu-sends-security-adviser-as-shettima-visits/"
+        },
+        {
+          "name": "尼日利亚总统府",
+          "url": "https://statehouse.gov.ng/president-tinubu-orders-thorough-investigation-of-barkin-ladi-killings-arrest-of-the-killers/"
+        },
+        {
+          "name": "美联社",
+          "url": "https://apnews.com/article/nigeria-violence-armed-groups-attacks-plateau-a27bd454afce7a198d914b284e4707c0"
+        }
+      ],
+      "event": "2026-12-10至12-11",
+      "reported": "2026-12-11",
+      "sections": [
+        {
+          "title": "联邦代表团抵达乔斯",
+          "paragraphs": [
+            "《Punch》报道，负责国内安全事务的总统顾问随团于12月10日抵达高原州首府乔斯，拟与受袭社区、传统领袖及宗教组织会面。副总统办公室另宣布，副总统谢蒂马拟于12月11日到当地评估情况并慰问受影响家庭。",
+            "尼日利亚总统府12月7日已宣布，提努布要求就巴尔金拉迪地方行政区发生的杀戮开展全面调查，并指示军队、警方与情报机构增派人员及追查嫌疑人。"
+          ],
+          "sourceUrls": [
+            "https://fmino.gov.ng/plateau-attack-vp-shettima-to-visit-state-commiserate-with-victims-families/",
+            "https://punchng.com/plateau-killings-tinubu-sends-security-adviser-as-shettima-visits/",
+            "https://statehouse.gov.ng/president-tinubu-orders-thorough-investigation-of-barkin-ladi-killings-arrest-of-the-killers/"
+          ]
+        },
+        {
+          "title": "伤亡仍须分清地区和统计时间",
+          "paragraphs": [
+            "美联社12月6日援引国际特赦组织尼日利亚分部及当地组织称，高原州多个社区在此前数日遇袭，至少72人死亡。这个数字是该时点针对多地袭击的统计，不能直接作为巴尔金拉迪单一行政区的最终伤亡。",
+            "总统府称遇难者中有五名安全人员。美联社早期报道指袭击者身份未获确认，后续归责仍待调查。"
+          ],
+          "sourceUrls": [
+            "https://apnews.com/article/nigeria-violence-armed-groups-attacks-plateau-a27bd454afce7a198d914b284e4707c0",
+            "https://statehouse.gov.ng/president-tinubu-orders-thorough-investigation-of-barkin-ladi-killings-arrest-of-the-killers/"
+          ]
+        }
+      ],
+      "details": [
+        "《Punch》报道，负责国内安全事务的总统顾问随团于12月10日抵达高原州首府乔斯，拟与受袭社区、传统领袖及宗教组织会面。副总统办公室另宣布，副总统谢蒂马拟于12月11日到当地评估情况并慰问受影响家庭。",
+        "尼日利亚总统府12月7日已宣布，提努布要求就巴尔金拉迪地方行政区发生的杀戮开展全面调查，并指示军队、警方与情报机构增派人员及追查嫌疑人。",
+        "美联社12月6日援引国际特赦组织尼日利亚分部及当地组织称，高原州多个社区在此前数日遇袭，至少72人死亡。这个数字是该时点针对多地袭击的统计，不能直接作为巴尔金拉迪单一行政区的最终伤亡。",
+        "总统府称遇难者中有五名安全人员。美联社早期报道指袭击者身份未获确认，后续归责仍待调查。"
+      ],
+      "update": "跨窗口补报。补充联邦代表团到达乔斯和副总统公布的慰问安排。",
+      "evidence": "代表团抵达由当地媒体报道，副总统的实地行程目前是官方预告。",
+      "crossWindow": true,
+      "background": "总统已于12月7日下令展开调查。",
+      "impactScope": "涉及高原州巴尔金拉迪及周边受袭社区、遇难者家属和幸存者。",
+      "watch": "副总统办公室公布实地访问结果，警方或州政府公布核定伤亡和调查进度。"
+    },
+    {
+      "id": "uk-channel-child-death-charges-margate-20261209",
+      "level": "A",
+      "channel": "社会、文化与公共政策",
+      "region": "欧洲",
+      "title": "英吉利海峡儿童死亡案两人被起诉并首次出庭",
+      "summary": "肯特警方公布英吉利海峡小船事故后获授权提起的两项指控。BBC在法庭报道，两名被告否认两项指控。",
+      "topic": {
+        "id": "english-channel-child-death-prosecution",
+        "label": "英吉利海峡儿童死亡案"
+      },
+      "source": "肯特警方",
+      "url": "https://www.kent.police.uk/news/kent/latest/policing-news/two-men-charged-after-death-of-child-in-english-channel2/",
+      "sources": [
+        {
+          "name": "BBC法庭报道",
+          "url": "https://www.bbc.com/news/articles/cm2kl3zyyyp2o"
+        }
+      ],
+      "event": "2026-12-09",
+      "reported": "2026-12-09",
+      "sections": [
+        {
+          "title": "警方确认检方授权两项指控",
+          "paragraphs": [
+            "肯特警方12月9日表示，皇家检察署授权对两名男子提起指控，分别涉及海上穿越期间危及他人以及协助非法入境。两人于事故次日被捕。",
+            "据警方通报，12月4日早晨接到一名儿童在小船事故后接受救治的消息。儿童随后被空运送医，并在医院被宣告死亡。警方仍在调查死因。"
+          ],
+          "sourceUrls": [
+            "https://www.kent.police.uk/news/kent/latest/policing-news/two-men-charged-after-death-of-child-in-english-channel2/"
+          ]
+        },
+        {
+          "title": "被告否认指控，案件转往刑事法院",
+          "paragraphs": [
+            "BBC从马盖特治安法院报道，两人在12月9日出庭，否认两项指控。报道载明，两人定于2027年1月11日在坎特伯雷刑事法院再度出庭。"
+          ],
+          "sourceUrls": [
+            "https://www.bbc.com/news/articles/cm2kl3zyyyp2o"
+          ]
+        }
+      ],
+      "details": [
+        "肯特警方12月9日表示，皇家检察署授权对两名男子提起指控，分别涉及海上穿越期间危及他人以及协助非法入境。两人于事故次日被捕。",
+        "据警方通报，12月4日早晨接到一名儿童在小船事故后接受救治的消息。儿童随后被空运送医，并在医院被宣告死亡。警方仍在调查死因。",
+        "BBC从马盖特治安法院报道，两人在12月9日出庭，否认两项指控。报道载明，两人定于2027年1月11日在坎特伯雷刑事法院再度出庭。"
+      ],
+      "update": "跨窗口补报。补充检方授权起诉、首次出庭时的答辩以及下一次庭期。",
+      "evidence": "警方通报与法院现场报道分别确认起诉和答辩，死因仍在调查。",
+      "crossWindow": true,
+      "watch": "2027年1月11日坎特伯雷刑事法院庭期。",
+      "glossary": [
+        {
+          "term": "英吉利海峡",
+          "definition": "英国与法国之间的海峡，连接大西洋与北海。",
+          "url": "https://zh.wikipedia.org/wiki/英吉利海峡"
+        }
+      ]
+    },
+    {
+      "id": "haiti-carrefour-ocha-displacement-flash-update-20261210",
+      "level": "A",
+      "channel": "战争与国际安全",
+      "region": "拉美",
+      "title": "联合国通报海地首都都会区暴力导致约2586人流离失所",
+      "summary": "联合国人道协调厅12月10日发布快速通报，指出卡勒富尔及太子港多地居民流离失所，供水和食物援助仍有缺口。",
+      "topic": {
+        "id": "haiti-security-displacement",
+        "label": "海地安全与人口流离失所"
+      },
+      "source": "联合国人道事务协调厅／ReliefWeb",
+      "url": "https://reliefweb.int/report/haiti/haiti-violences-et-deplacements-dans-les-communes-de-carrefour-et-de-port-au-prince-flash-update-ndeg-1-au-10-decembre-2026",
+      "sources": [
+        {
+          "name": "法新社现场采访",
+          "url": "https://www.afp.com/en/fight-against-haitian-gangs-causes-hundreds-flee-their-homes"
+        }
+      ],
+      "event": "自2026-11-30至通报所述时点",
+      "reported": "2026-12-10",
+      "sections": [
+        {
+          "title": "约四分之三投靠寄宿家庭",
+          "paragraphs": [
+            "联合国人道协调厅引国际移民组织统计称，自11月30日起，卡勒富尔及太子港的武装暴力已导致约2586人、814户离家。其中74%由寄宿家庭接纳，26%进入四处原有安置点。",
+            "联合国将饮水、食物、住所和医疗列为优先需要。快速通报称，报告时点内尚无人道伙伴提供供水卫生、粮食保障、教育或现金援助方面的服务，安全、持续的人道准入尚未建立。"
+          ],
+          "sourceUrls": [
+            "https://reliefweb.int/report/haiti/haiti-violences-et-deplacements-dans-les-communes-de-carrefour-et-de-port-au-prince-flash-update-ndeg-1-au-10-decembre-2026"
+          ]
+        },
+        {
+          "title": "当地居民向法新社讲述外出与补给困难",
+          "paragraphs": [
+            "法新社采访的卡勒富尔居民说，冲突影响商户、银行及日常补给，一些人从陆路或海路离开。法新社另引国际移民组织一个起止日期与联合国通报不同的统计，两组人数按各自时间范围理解。"
+          ],
+          "sourceUrls": [
+            "https://www.afp.com/en/fight-against-haitian-gangs-causes-hundreds-flee-their-homes",
+            "https://reliefweb.int/report/haiti/haiti-violences-et-deplacements-dans-les-communes-de-carrefour-et-de-port-au-prince-flash-update-ndeg-1-au-10-decembre-2026"
+          ]
+        }
+      ],
+      "details": [
+        "联合国人道协调厅引国际移民组织统计称，自11月30日起，卡勒富尔及太子港的武装暴力已导致约2586人、814户离家。其中74%由寄宿家庭接纳，26%进入四处原有安置点。",
+        "联合国将饮水、食物、住所和医疗列为优先需要。快速通报称，报告时点内尚无人道伙伴提供供水卫生、粮食保障、教育或现金援助方面的服务，安全、持续的人道准入尚未建立。",
+        "法新社采访的卡勒富尔居民说，冲突影响商户、银行及日常补给，一些人从陆路或海路离开。法新社另引国际移民组织一个起止日期与联合国通报不同的统计，两组人数按各自时间范围理解。"
+      ],
+      "update": "跨窗口补报。补充联合国快速通报的流离失所人数、安置去向和援助缺口。",
+      "evidence": "人数按联合国通报所引用的国际移民组织统计；居民采访补充现场状况。",
+      "crossWindow": true,
+      "impactScope": "涉及首都太子港、卡勒富尔及周边接收社区。",
+      "watch": "联合国更新人道准入和援助覆盖范围。"
+    },
+    {
+      "id": "japan-nikkei-close-376-percent-slide-20261211",
+      "level": "B",
+      "channel": "全球资本市场",
+      "region": "日韩",
+      "title": "日经225指数收跌3.76%，报57,564.61点",
+      "summary": "东京股市午后的跌幅较前一期所报午盘扩大。日经225指数收跌2,249.43点。",
+      "topic": {
+        "id": "asia-equity-markets",
+        "label": "亚洲股票市场"
+      },
+      "source": "时事通信社",
+      "url": "https://jen.jiji.com/flash/2026121100965/",
+      "sources": [
+        {
+          "name": "读卖新闻",
+          "url": "https://www.yomiuri.co.jp/economy/20261211-GYT1T00179/"
+        }
+      ],
+      "event": "日本当地时间2026-12-11收盘",
+      "reported": "2026-12-11",
+      "sections": [
+        {
+          "title": "东京股市收盘",
+          "paragraphs": [
+            "时事通信与《读卖新闻》公布的收盘点位一致。日经225指数收于57,564.61点，较上一交易日跌2,249.43点，跌幅3.76%。东证指数收于3,779.24点，跌2.96%。《读卖新闻》报道，半导体相关权重股下跌，拖累日经指数。"
+          ],
+          "sourceUrls": [
+            "https://jen.jiji.com/flash/2026121100965/",
+            "https://www.yomiuri.co.jp/economy/20261211-GYT1T00179/"
+          ]
+        }
+      ],
+      "details": [
+        "时事通信与《读卖新闻》公布的收盘点位一致。日经225指数收于57,564.61点，较上一交易日跌2,249.43点，跌幅3.76%。东证指数收于3,779.24点，跌2.96%。《读卖新闻》报道，半导体相关权重股下跌，拖累日经指数。"
+      ],
+      "update": "将前一期午盘数据更新为正式收盘，日经跌幅扩大约0.54个百分点。",
+      "evidence": "指数收盘由两家日本媒体核对；个股影响归于《读卖新闻》报道。",
+      "crossWindow": false,
+      "reportedAt": "2026-12-11T15:42:00+09:00"
+    }
+  ],
+  "market": [
+    {
+      "title": "日经225收跌3.76%，报57,564.61点",
+      "url": "https://jen.jiji.com/flash/2026121100965/"
+    }
+  ],
+  "schedule": [
+    {
+      "date": "2026-12-17",
+      "title": "英国央行货币政策决议",
+      "url": "https://www.bankofengland.co.uk/monetary-policy/upcoming-mpc-dates"
+    },
+    {
+      "date": "2026-12-17",
+      "title": "欧洲央行货币政策会议",
+      "url": "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html"
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 5
+  }
+}
