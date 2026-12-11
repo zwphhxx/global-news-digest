@@ -1,0 +1,294 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261211t0525z",
+  "windowStart": "2026-12-11T05:08:00Z",
+  "windowEnd": "2026-12-11T05:25:00Z",
+  "publishedAt": "2026-12-11T05:25:51Z",
+  "label": "北京时间12月11日13时20分独立补报",
+  "counts": {
+    "S": 0,
+    "A": 3,
+    "B": 0,
+    "C": 0
+  },
+  "total": 3,
+  "story_ids": [
+    "us-house-iran-war-powers-hconres126-20261210",
+    "australia-national-cyber-coordination-agd-disclosure-20261211",
+    "china-justice-administrative-enforcement-case-file-review-rules-20261211"
+  ],
+  "crossWindowCount": 3,
+  "coverage": "三条为独立复核发现的跨窗口补报，保留原报道及事件时间。",
+  "stories": [
+    {
+      "level": "A",
+      "id": "us-house-iran-war-powers-hconres126-20261210",
+      "channel": "战争与国际安全",
+      "region": "北美",
+      "title": "美国众议院以213票对208票通过涉伊朗战争权力决议",
+      "summary": "决议援引1973年《战争权力决议》，要求总统将美军撤出对伊朗的敌对行动。众议院通过后，下一步由参议院处理。",
+      "topic": {
+        "id": "us-iran-war-powers",
+        "label": "美国对伊朗军事行动与国会授权"
+      },
+      "source": "美国众议院书记官办公室",
+      "url": "https://clerk.house.gov/Votes/2026354",
+      "sources": [
+        {
+          "name": "The Hill",
+          "url": "https://thehill.com/homenews/house/6273476-house-passes-fourth-iran-war-powers-resolution/"
+        },
+        {
+          "name": "半岛电视台与路透社",
+          "url": "https://www.aljazeera.com/news/2026/12/11/us-house-votes-again-to-end-war-on-iran-with-support-of-four-republicans"
+        }
+      ],
+      "event": "当地时间2026-12-10 17:38",
+      "reported": "2026-12-10",
+      "sections": [
+        {
+          "title": "四名共和党议员投票支持",
+          "paragraphs": [
+            "众议院书记官公布的第354号记名表决显示，H. Con. Res. 126获213票赞成、208票反对，另有11人未投票。赞成者包括209名民主党议员及4名共和党议员，反对者包括207名共和党议员及1名独立议员。",
+            "《国会山报》报道，这是众议院第四次通过涉及对伊朗军事行动的战争权力决议。本次提案由肯塔基州共和党议员托马斯·马西与加州民主党议员罗·卡纳共同推动。"
+          ],
+          "sourceUrls": [
+            "https://clerk.house.gov/Votes/2026354",
+            "https://thehill.com/homenews/house/6273476-house-passes-fourth-iran-war-powers-resolution/"
+          ]
+        },
+        {
+          "title": "白宫反对，参议院尚待处理",
+          "paragraphs": [
+            "半岛电视台与路透社报道，决议没有设定撤离期限，也没有削减战争拨款。两家媒体援引白宫声明称，行政部门认为这项决议侵犯总统的宪法权力，并可能危及美国部队及合作伙伴。",
+            "《国会山报》报道，众议院表决后决议进入参议院程序。类似决议在6月获两院通过后，相关军事行动仍在持续。"
+          ],
+          "sourceUrls": [
+            "https://thehill.com/homenews/house/6273476-house-passes-fourth-iran-war-powers-resolution/",
+            "https://www.aljazeera.com/news/2026/12/11/us-house-votes-again-to-end-war-on-iran-with-support-of-four-republicans"
+          ]
+        }
+      ],
+      "details": [
+        "众议院书记官公布的第354号记名表决显示，H. Con. Res. 126获213票赞成、208票反对，另有11人未投票。赞成者包括209名民主党议员及4名共和党议员，反对者包括207名共和党议员及1名独立议员。",
+        "《国会山报》报道，这是众议院第四次通过涉及对伊朗军事行动的战争权力决议。本次提案由肯塔基州共和党议员托马斯·马西与加州民主党议员罗·卡纳共同推动。",
+        "半岛电视台与路透社报道，决议没有设定撤离期限，也没有削减战争拨款。两家媒体援引白宫声明称，行政部门认为这项决议侵犯总统的宪法权力，并可能危及美国部队及合作伙伴。",
+        "《国会山报》报道，众议院表决后决议进入参议院程序。类似决议在6月获两院通过后，相关军事行动仍在持续。"
+      ],
+      "update": "跨窗口补报。众议院再次完成表决，新增记名票数、跨党票数及白宫回应。",
+      "crossWindow": true,
+      "evidence": "官方记名表决可核实院内结果，后续军事行动或法律效果须结合参议院及行政部门行动判断。",
+      "eventAt": "2026-12-10T17:38:00-05:00",
+      "reportedAt": "2026-12-10T18:20:00-05:00",
+      "background": "同类决议曾在6月获两院通过，相关军事行动当时仍在持续。",
+      "why": "表决把对总统继续使用武力的授权争议重新提交参议院，同时未改变现有拨款。",
+      "impactScope": "决议指向参与对伊朗敌对行动的美国武装力量及其国会授权。",
+      "watch": "参议院是否安排表决及白宫是否公布后续执行决定。",
+      "contextSources": {
+        "background": [
+          "https://www.aljazeera.com/news/2026/12/11/us-house-votes-again-to-end-war-on-iran-with-support-of-four-republicans"
+        ],
+        "why": [
+          "https://clerk.house.gov/Votes/2026354",
+          "https://www.aljazeera.com/news/2026/12/11/us-house-votes-again-to-end-war-on-iran-with-support-of-four-republicans"
+        ],
+        "impactScope": [
+          "https://clerk.house.gov/Votes/2026354"
+        ],
+        "evidence": [
+          "https://clerk.house.gov/Votes/2026354",
+          "https://www.aljazeera.com/news/2026/12/11/us-house-votes-again-to-end-war-on-iran-with-support-of-four-republicans"
+        ]
+      },
+      "glossary": [
+        {
+          "term": "战争权力决议",
+          "definition": "美国国会于1973年通过的法律，规定总统派遣美军进入敌对行动时报告国会的义务，并对未经国会授权的行动设时限。",
+          "url": "https://zh.wikipedia.org/wiki/战争权力决议"
+        }
+      ],
+      "impact": "众议院已完成表决，参议院排程和行政部门决定尚待确认。",
+      "photoCandidates": [
+        {
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:United_States_Capitol_-_west_front_edit.jpg",
+          "kind": "reference-photo",
+          "credit": "美国联邦政府",
+          "license": "Public domain"
+        }
+      ]
+    },
+    {
+      "level": "A",
+      "id": "australia-national-cyber-coordination-agd-disclosure-20261211",
+      "channel": "人工智能与软件",
+      "region": "大洋洲",
+      "title": "澳大利亚启动跨部门网络事件协调，司法部长部门确认登记信息外泄",
+      "summary": "澳大利亚总理说，联邦与各州主管部门和受影响企业已经启动联合协调。司法部长部门确认，家庭纠纷调解人员登记信息受到影响。",
+      "topic": {
+        "id": "public-sector-cyber-resilience",
+        "label": "公共基础设施网络安全"
+      },
+      "source": "澳大利亚总理办公室",
+      "url": "https://www.pm.gov.au/media/press-conference-sydney-41",
+      "sources": [
+        {
+          "name": "澳大利亚广播公司",
+          "url": "https://www.abc.net.au/news/2026-12-11/cyberhacks-data-breach-briefing-bunnings-woolworths/107488198"
+        },
+        {
+          "name": "卫报",
+          "url": "https://www.theguardian.com/technology/2026/dec/11/australia-cyber-attacks-attorney-general-department-hack-woolworths-offline"
+        }
+      ],
+      "event": "澳大利亚当地时间2026-12-11",
+      "reported": "2026-12-11",
+      "sections": [
+        {
+          "title": "联邦层面召集跨部门协调",
+          "paragraphs": [
+            "总理阿尔巴尼斯在悉尼说，国家网络安全协调员召集国家协调机制，参加者包括安全机构、州和联邦部门以及受影响企业。内阁国家安全委员会也已开会，并继续跟进有关事件。",
+            "按总理办公室公布的记者会记录，受影响企业正在与澳大利亚信号局和国家网络安全办公室合作。协调范围包括商业数字服务以及相应的政府安全工作。"
+          ],
+          "sourceUrls": [
+            "https://www.pm.gov.au/media/press-conference-sydney-41"
+          ]
+        },
+        {
+          "title": "政府登记与零售服务分别受影响",
+          "paragraphs": [
+            "澳大利亚广播公司报道，联邦司法部长部门确认家庭纠纷调解人员登记系统中的个人信息外泄。《卫报》同时报道，零售商 Woolworths 的线上业务已中断至第四天。",
+            "澳大利亚广播公司援引 Wesfarmers 说法称，集团正调查涉及其 Bunnings 业务的另一起事件，可能涉及约7万条记录。这一估计仍在调查中。"
+          ],
+          "sourceUrls": [
+            "https://www.abc.net.au/news/2026-12-11/cyberhacks-data-breach-briefing-bunnings-woolworths/107488198",
+            "https://www.theguardian.com/technology/2026/dec/11/australia-cyber-attacks-attorney-general-department-hack-woolworths-offline"
+          ]
+        }
+      ],
+      "details": [
+        "总理阿尔巴尼斯在悉尼说，国家网络安全协调员召集国家协调机制，参加者包括安全机构、州和联邦部门以及受影响企业。内阁国家安全委员会也已开会，并继续跟进有关事件。",
+        "按总理办公室公布的记者会记录，受影响企业正在与澳大利亚信号局和国家网络安全办公室合作。协调范围包括商业数字服务以及相应的政府安全工作。",
+        "澳大利亚广播公司报道，联邦司法部长部门确认家庭纠纷调解人员登记系统中的个人信息外泄。《卫报》同时报道，零售商 Woolworths 的线上业务已中断至第四天。",
+        "澳大利亚广播公司援引 Wesfarmers 说法称，集团正调查涉及其 Bunnings 业务的另一起事件，可能涉及约7万条记录。这一估计仍在调查中。"
+      ],
+      "update": "跨窗口补报。联邦政府公开召集协调机制，司法部长部门确认登记资料外泄。",
+      "crossWindow": true,
+      "evidence": "政府协调措施以总理记者会为准，企业范围来自各机构对媒体的确认；已确认事件之间的关系仍待调查。",
+      "background": "本网站此前已报道 Woolworths 暂停澳新线上购物服务及处理未履行订单，本次新增联邦部门确认和协调安排。",
+      "why": "国家协调机制把跨州、联邦和企业的事件响应纳入同一安排。",
+      "impactScope": "已知涉及家庭纠纷调解登记人员及部分零售客户，完整人数与具体影响仍在核实。",
+      "watch": "澳大利亚司法部长部门通知受影响人员，以及零售商更新恢复安排。",
+      "contextSources": {
+        "why": [
+          "https://www.pm.gov.au/media/press-conference-sydney-41"
+        ],
+        "impactScope": [
+          "https://www.abc.net.au/news/2026-12-11/cyberhacks-data-breach-briefing-bunnings-woolworths/107488198",
+          "https://www.theguardian.com/technology/2026/dec/11/australia-cyber-attacks-attorney-general-department-hack-woolworths-offline"
+        ],
+        "evidence": [
+          "https://www.pm.gov.au/media/press-conference-sydney-41",
+          "https://www.abc.net.au/news/2026-12-11/cyberhacks-data-breach-briefing-bunnings-woolworths/107488198"
+        ]
+      },
+      "glossary": [
+        {
+          "term": "数据泄露",
+          "definition": "组织或个人控制的非公开资料被未经授权的人访问或披露。",
+          "url": "https://zh.wikipedia.org/wiki/数据泄露"
+        }
+      ],
+      "impact": "联邦已召集协调会议，部分零售线上服务仍受影响。",
+      "photoCandidates": [
+        {
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Attorney-General%27s_Department.jpg",
+          "kind": "reference-photo",
+          "credit": "Bidgee",
+          "license": "CC BY-SA 3.0"
+        }
+      ]
+    },
+    {
+      "level": "A",
+      "id": "china-justice-administrative-enforcement-case-file-review-rules-20261211",
+      "channel": "社会、文化与公共政策",
+      "region": "中国",
+      "title": "司法部印发行政执法案卷评查办法，明确评查与结果处理",
+      "summary": "办法适用于行政许可、行政处罚和行政强制等案卷。监督机构可全面评查、随机抽查或重点评查，并按问题性质分类处理。",
+      "topic": {
+        "id": "china-administrative-law-enforcement-oversight",
+        "label": "中国行政执法监督"
+      },
+      "source": "新华网转载司法部发布",
+      "url": "https://www.news.cn/legal/20261211/f12635bd8ede4af69c7d097185472b60/c.html",
+      "sources": [
+        {
+          "name": "司法部国家行政法规库",
+          "url": "https://xzfg.moj.gov.cn/front/law/detail?LawID=1787"
+        }
+      ],
+      "event": "近日印发，具体日期待核",
+      "reported": "2026-12-11",
+      "sections": [
+        {
+          "title": "按层级分配监督部门和案卷范围",
+          "paragraphs": [
+            "司法部发布的说明称，《办法》共20条，自印发之日起施行。国务院行政执法监督机构负责指导、监督全国工作，各系统和县级以上政府按职责分工评查所属及下级单位的相关案卷。",
+            "行政许可、行政处罚和行政强制等案卷均可纳入评查。评查重点包括执法主体资格、事实和证据、法律适用、程序以及执法决定与违法行为严重程度是否相称。"
+          ],
+          "sourceUrls": [
+            "https://www.news.cn/legal/20261211/f12635bd8ede4af69c7d097185472b60/c.html"
+          ]
+        },
+        {
+          "title": "监督处理按问题性质区分",
+          "paragraphs": [
+            "发布说明要求评查方案明确方式、时间、范围、步骤和要求，并由省级政府及国务院有关部门的监督机构结合实际制定具体标准。评查可采用全面评查、随机抽查和重点评查。",
+            "评查结果需区分程序性瑕疵与重大违法。发现问题应依照《行政执法监督条例》进行监督处理，涉嫌违纪违法的事项依法移送有权机关。"
+          ],
+          "sourceUrls": [
+            "https://www.news.cn/legal/20261211/f12635bd8ede4af69c7d097185472b60/c.html",
+            "https://xzfg.moj.gov.cn/front/law/detail?LawID=1787"
+          ]
+        }
+      ],
+      "details": [
+        "司法部发布的说明称，《办法》共20条，自印发之日起施行。国务院行政执法监督机构负责指导、监督全国工作，各系统和县级以上政府按职责分工评查所属及下级单位的相关案卷。",
+        "行政许可、行政处罚和行政强制等案卷均可纳入评查。评查重点包括执法主体资格、事实和证据、法律适用、程序以及执法决定与违法行为严重程度是否相称。",
+        "发布说明要求评查方案明确方式、时间、范围、步骤和要求，并由省级政府及国务院有关部门的监督机构结合实际制定具体标准。评查可采用全面评查、随机抽查和重点评查。",
+        "评查结果需区分程序性瑕疵与重大违法。发现问题应依照《行政执法监督条例》进行监督处理，涉嫌违纪违法的事项依法移送有权机关。"
+      ],
+      "update": "跨窗口补报。司法部发布配套办法，细化执法案卷评查的对象、步骤和结果处理。",
+      "crossWindow": true,
+      "evidence": "办法要点来自发文机关公开说明；法规库可核对上位条例，办法正文直链及印发确切日期待补核。",
+      "reportedAt": "2026-12-11T10:21:52+08:00",
+      "background": "国家行政法规库载有《行政执法监督条例》，本轮发布的办法细化日常监督中的案卷评查。",
+      "why": "监督机构据此检查事实、证据、程序和裁量，并按问题程度启动监督处理。",
+      "impactScope": "涉及县级以上政府与相关部门行政执法监督机构，以及纳入评查的行政许可、处罚、强制等案卷。",
+      "watch": "省级与国务院有关部门公布本领域案卷评查标准。",
+      "contextSources": {
+        "background": [
+          "https://xzfg.moj.gov.cn/front/law/detail?LawID=1787",
+          "https://www.news.cn/legal/20261211/f12635bd8ede4af69c7d097185472b60/c.html"
+        ],
+        "why": [
+          "https://www.news.cn/legal/20261211/f12635bd8ede4af69c7d097185472b60/c.html"
+        ],
+        "impactScope": [
+          "https://www.news.cn/legal/20261211/f12635bd8ede4af69c7d097185472b60/c.html"
+        ],
+        "evidence": [
+          "https://www.news.cn/legal/20261211/f12635bd8ede4af69c7d097185472b60/c.html",
+          "https://xzfg.moj.gov.cn/front/law/detail?LawID=1787"
+        ]
+      },
+      "impact": "司法部明确了监督部门的评查方式及发现问题后的处理程序。"
+    }
+  ],
+  "market": [],
+  "schedule": [],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 3
+  }
+}
