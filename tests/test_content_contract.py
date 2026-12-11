@@ -1,5 +1,6 @@
 import json
 from pathlib import Path
+from shutil import copytree
 import sys
 from tempfile import TemporaryDirectory
 import unittest
@@ -8,7 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "backend"))
 from build import ROOT, build
 from cloud_publish import ingest
 from content_items import freeze_voice_identities, voice_identity
-from edition_validation import timestamp, validate_archived
+from edition_validation import read_news_archive, timestamp, validate_archived
 from prepare_reader import prepare
 from stage_edition import stage
 
@@ -42,6 +43,21 @@ class FrozenContract(unittest.TestCase):
         entry["coverage"] = "changed"
         with self.assertRaisesRegex(ValueError, "Changed frozen historical edition"):
             validate_archived(entry)
+
+    def test_full_archive_rejects_overlap_with_a_later_named_pinned_edition(self):
+        with TemporaryDirectory() as scratch:
+            content = Path(scratch)
+            copytree(ROOT / "content/baseline", content / "baseline")
+            directory = content / "editions"
+            directory.mkdir()
+            pinned = ROOT / "content/editions/issue-20261210t0700z.json"
+            (directory / pinned.name).write_bytes(pinned.read_bytes())
+            edition = json.loads(next((ROOT / "examples/editions").glob("*.json")).read_text())
+            edition.update(id="issue-20261210t0650z", windowStart="2026-12-10T06:40:00Z",
+                           windowEnd="2026-12-10T06:50:00Z", publishedAt="2026-12-10T06:51:00Z")
+            (directory / (edition["id"] + ".json")).write_text(json.dumps(edition))
+            with self.assertRaisesRegex(ValueError, f"overlaps {pinned.stem}"):
+                read_news_archive(content)
 
     def test_voice_identity_survives_reordering_title_and_media(self):
         report = {"id": "voices-20261210t07z", "sections": [{"title": "两家公司披露新进展"}, {"title": "国际市场"}]}

@@ -4,7 +4,7 @@ from datetime import timedelta
 from hashlib import sha256
 from shutil import copytree, ignore_patterns
 
-from edition_validation import ROOT, read_baseline, timestamp, validate_archived
+from edition_validation import ROOT, read_news_archive, timestamp
 from check_release import verify_media
 from content_items import legacy_key, project, write_json
 from company_reports import ARCHIVE_SCHEMA as COMPANY_SCHEMA, read_reports as read_company_reports
@@ -53,17 +53,10 @@ def recent_news(archive, overlays):
 
 def prepare(content, output):
     baseline = content / "baseline"
+    archive = read_news_archive(content)
+    issues = {edition["id"]: edition for edition in archive["editions"]}
     copytree(ROOT / "frontend", output, dirs_exist_ok=True, ignore=ignore_patterns("voices-data.json"))
     copytree(content / "media", output / "media", dirs_exist_ok=True)
-    archive = read_baseline(content)
-    issues = {edition["id"]: edition for edition in archive["editions"]}
-    for path in sorted((content / "editions").glob("*.json")):
-        edition = json.loads(path.read_text())
-        validate_archived(edition, issues.values())
-        if path.stem != edition["id"] or edition["id"] in issues:
-            raise ValueError(f"Duplicate or misnamed edition: {path.name}")
-        issues[path.stem] = edition
-    archive["editions"] = sorted(issues.values(), key=lambda e: timestamp(e["windowEnd"]), reverse=True)
     rows = [s for edition in issues.values() for s in edition["stories"]]
     overlays = {}
     for name, field in (("photo", "photos"), ("editorial", "stories")):

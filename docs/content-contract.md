@@ -29,6 +29,6 @@ Baseline `4cee7796a133c8bb40487ca73885adb079d42118` contained 40 baseline news i
 | Historical exception | Reason |
 | --- | --- |
 | 40 preserved baseline editions | Predate the input contract. All omit the end marker, six omit an early manifest field, some lack modern evidence/feature metadata, and one historical window overlaps another. The complete baseline has a pinned digest. |
-| 22 tracked editions | Published before the end marker was consistently recorded. Three also predate supporting evidence requirements. Their existing canonical JSON hashes are pinned individually. |
+| 23 tracked editions | Twenty-two precede consistent end markers, and three of those also predate supporting evidence requirements. The 22:56 issue on 8 December reports one cross-window item without the corresponding story flag. All use individually pinned hashes. |
 
 New frozen issues pass the same strict validator in cloud and Mac submissions, staging, and the production build. Strict rules include a matching end marker, time zone and edition ID, valid counts and IDs, direct source link structure, and evidence with distinct feature sections for S and A. The full archive comparison rejects overlapping windows, reused story IDs and a changed issue reusing the same ID. Legacy exceptions apply to the reviewed bytes in the production archive only. A payload cannot select the historical profile.

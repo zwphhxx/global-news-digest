@@ -95,6 +95,13 @@ def validate(edition, previous=(), *, now=None):
                 raise ValueError("Original source requires a public HTTPS link")
             if any(not public_url(row.get("url")) for row in story.get("sources", [])):
                 raise ValueError(f'{story["id"]}: invalid supporting source')
+        if any(story.get("crossWindow") is not None and type(story["crossWindow"]) is not bool for story in stories):
+            raise ValueError("Invalid cross-window flag")
+        if "crossWindowCount" in edition and (
+            type(edition["crossWindowCount"]) is not int
+            or edition["crossWindowCount"] != sum(story.get("crossWindow") is True for story in stories)
+        ):
+            raise ValueError("Cross-window count does not match marked stories")
         validate_features(edition)
         for existing in previous:
             if existing["id"] == edition["id"]:
@@ -129,3 +136,20 @@ def validate_archived(edition, previous=()):
             raise ValueError(f'Changed frozen historical edition: {edition["id"]}')
     else:
         validate(edition, previous)
+
+
+def read_news_archive(content):
+    archive = read_baseline(content)
+    issues = {edition["id"]: edition for edition in archive["editions"]}
+    individual = []
+    for path in sorted((content / "editions").glob("*.json")):
+        edition = json.loads(path.read_text(encoding="utf-8"))
+        if path.stem != edition["id"] or edition["id"] in issues:
+            raise ValueError(f"Duplicate or misnamed edition: {path.name}")
+        issues[path.stem] = edition
+        individual.append(edition)
+    # Load every trusted issue before testing overlaps, including later-named frozen exceptions.
+    for edition in individual:
+        validate_archived(edition, issues.values())
+    archive["editions"] = sorted(issues.values(), key=lambda edition: timestamp(edition["windowEnd"]), reverse=True)
+    return archive
