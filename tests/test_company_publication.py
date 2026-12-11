@@ -7,7 +7,7 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "backend"))
 from company_publication import collect_one, due_windows, read_public, window_id
-from company_reports import ROOT, make_report, within_window
+from company_reports import ROOT, filing_document, make_report, within_window
 from edition_validation import timestamp
 from publication import Store
 
@@ -15,7 +15,7 @@ from publication import Store
 class CompanyRecovery(unittest.TestCase):
     start = timestamp("2026-12-11T05:00:00Z")
     end = timestamp("2026-12-11T06:00:00Z")
-    section = json.loads(next((ROOT / "content/companies").glob("companies-*.json")).read_bytes())["sections"][0]
+    section = json.loads((ROOT / "content/companies/companies-20261211t03z.json").read_bytes())["sections"][0]
 
     def test_only_due_windows_are_considered_after_grace(self):
         now = timestamp("2026-12-11T06:20:00Z")
@@ -29,6 +29,11 @@ class CompanyRecovery(unittest.TestCase):
         self.assertFalse(within_window({**row, "publishedAt": "2026-12-11"}, self.start, self.end))
         self.assertFalse(within_window({**row, "publishedAt": self.end.isoformat()}, self.start, self.end))
         self.assertFalse(within_window({**row, "publicationTimeSource": "https://example.com/other"}, self.start, self.end))
+
+    def test_issuer_list_cannot_be_used_instead_of_the_specific_filing(self):
+        self.assertFalse(filing_document("https://www.cninfo.com.cn/new/disclosure/stock?stockCode=688798"))
+        self.assertFalse(filing_document("https://www.cninfo.com.cn/new/commonUrl/pageOfSearch?code=688798"))
+        self.assertTrue(filing_document("https://static.cninfo.com.cn/finalpage/2026-12-11/1225719190.PDF"))
 
     def test_incomplete_search_is_retryable_and_frozen_issue_is_reused(self):
         with TemporaryDirectory() as temp:

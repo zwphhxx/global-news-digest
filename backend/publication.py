@@ -13,7 +13,7 @@ from tempfile import NamedTemporaryFile, TemporaryDirectory
 from check_release import assets
 from editorial_rules import VERSION as RULES_VERSION
 from edition_validation import fingerprint, public_url, read_news_archive, timestamp, validate
-from company_reports import read_reports as read_companies
+from company_reports import filing_document, read_reports as read_companies
 from voices_report import read_report as read_voices
 from prepare_reader import prepare
 
@@ -261,6 +261,9 @@ def validate_report(payload, kind, path):
             or not section["paragraphs"] or not all(isinstance(part, str) and part.strip() for part in section["paragraphs"])
             or not section["sources"] or not all(public_url(row.get("url")) for row in section["sources"])):
             raise ValueError("Report sections require text and verifiable source links")
+        if kind == "company" and not any(row.get("role") == "primary" and filing_document(row.get("url"))
+                                         for row in section["sources"]):
+            raise ValueError("Company sections require a specific primary filing")
     with TemporaryDirectory() as temp:
         file = Path(temp) / path.name
         save(file, payload)

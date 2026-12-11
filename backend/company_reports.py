@@ -38,6 +38,17 @@ def safe_document(value):
     return ""
 
 
+def filing_document(value):
+    key = safe_document(value)
+    if not key:
+        return ""
+    route = urlsplit(value).path.rstrip("/").lower()
+    if route in {"/new/disclosure/stock", "/new/commonurl/pageofsearch", "/announcements", "/disclosures",
+                 "/news", "/press-releases", "/investors", "/investor-relations"}:
+        return ""
+    return key
+
+
 def read_reports(directory, *, with_photos=False):
     reports = []
     for path in sorted(directory.glob("companies-*.json"), reverse=True):
@@ -151,6 +162,8 @@ def make_sections(events, cited, history, end, *, exact_time=False):
                 continue
             seen.add(key)
             if role == "primary":
+                if not filing_document(url):
+                    continue
                 documents.add(key)
             sources.append({"label": label, "url": url, "role": "primary" if role == "primary" else "reporting"})
         if not documents or publication_review(item, {row["url"] for row in sources}):
@@ -225,7 +238,7 @@ def within_window(item, start, end):
         return False
     try:
         published = datetime.fromisoformat(item.get("publishedAt", ""))
-        source = safe_document(item.get("publicationTimeSource"))
+        source = filing_document(item.get("publicationTimeSource"))
         return (published.tzinfo is not None and start <= published < end and bool(source)
                 and any(isinstance(row, dict) and row.get("role") == "primary"
                         and safe_document(row.get("url")) == source for row in item.get("sources", [])))

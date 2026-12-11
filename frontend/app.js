@@ -1142,7 +1142,8 @@ function startNews(archive, loadHistory, indexed = false) {
     return `<section class="company-cards"><h2>公司资料</h2><dl class="article-glossary">${rows.join("")}</dl></section>`;
   }
   function revisedDetails(revision) {
-    const corrections = asArray(revision?.corrections).filter(row => row.reason);
+    const corrections = [...new Map(asArray(revision?.corrections).filter(row => row.reason)
+      .map(row => [JSON.stringify([row.reason, row.sources]), row])).values()];
     if (!corrections.length) return "";
     return `<details class="revision-note"><summary>更正说明</summary>${corrections.map(row => `<p>${esc(row.reason)} ${asArray(row.sources).map((url, index) => {
       const source = safeUrl(url);
