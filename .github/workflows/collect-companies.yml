@@ -3,6 +3,11 @@ on:
   schedule:
     - cron: '32 * * * *'
   workflow_dispatch:
+    inputs:
+      photo_issue:
+        description: Recheck covers for a published company issue
+        type: string
+        required: false
 concurrency:
   group: global-companies
   cancel-in-progress: false
@@ -12,7 +17,7 @@ jobs:
   update:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     permissions:
       contents: write
       actions: write
@@ -23,16 +28,20 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - run: python3 -m pip install 'Pillow==12.2.0'
       - name: Verify filings and prepare company issue
         env:
           GND_OPENAI_API_KEY: ${{ secrets.GND_OPENAI_API_KEY }}
           GND_COMPANY_SEARCH_MODEL: ${{ vars.GND_COMPANY_SEARCH_MODEL }}
+          GND_IMAGE_MODEL: ${{ vars.GND_IMAGE_MODEL }}
+          GND_VISION_MODEL: ${{ vars.GND_VISION_MODEL }}
+          GND_COMPANY_PHOTO_ISSUE: ${{ inputs.photo_issue }}
         run: python3 backend/company_reports.py
       - name: Publish the frozen issue
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add -- content/companies
+          git add -- content/companies content/media
           if git diff --cached --quiet; then exit 0; fi
           python3 backend/prepare_reader.py
           git -c user.name='Global Companies' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Publish Global Companies report'

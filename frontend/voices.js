@@ -255,6 +255,12 @@ function sectionContent(section, report, context, index, paragraph) {
   title.id = `article-section-${index + 1}`;
   title.tabIndex = -1;
   block.append(title);
+  if (section.companies?.length) {
+    const companies = paragraph(section.companies.map(company => company.term).join("、"));
+    companies.className = "company-names";
+    companies.prepend(document.createTextNode("涉及公司　"));
+    block.append(companies);
+  }
   const photo = cover(section.photo, true);
   if (photo) block.append(photo);
   block.append(...section.paragraphs.map(paragraph));
@@ -273,11 +279,14 @@ function sectionContent(section, report, context, index, paragraph) {
     references.append(anchor);
   }
   for (const source of section.sources) references.append(sourceLink(source));
+  for (const company of section.companies || []) {
+    references.append(sourceLink({label: company.term + "公司资料", url: company.url}));
+  }
   if (references.childElementCount) block.append(references);
   return block;
 }
 
-export function renderVoices(app, query, data, createTextRenderer) {
+export function renderVoices(app, query, data, createTextRenderer, bookmark) {
   const column = publication(query);
   if (data.schema !== column.schema || !Array.isArray(data.reports)) throw new Error("Incomplete voices reports");
   const reports = data.reports;
@@ -294,7 +303,14 @@ export function renderVoices(app, query, data, createTextRenderer) {
   const desk = node("p", column.name, "desk");
   const period = node("p", `${time(report.windowStart)} 至 ${time(report.windowEnd)}（北京时间）`, "range-caption");
   const header = node("header", "", "voices-report-head");
-  header.append(desk, node("h1", report.headline), period);
+  const state = bookmark(column.view, report.id);
+  const save = node("button", state.saved ? "已收藏" : "收藏", "save-story");
+  save.type = "button";
+  save.dataset.save = state.key;
+  save.setAttribute("aria-pressed", String(state.saved));
+  const meta = node("div", "", "report-byline");
+  meta.append(period, save);
+  header.append(desk, node("h1", report.headline), meta);
   article.append(header);
   const duplicateSummary = report.sections.length === 1 && report.summary === report.sections[0].paragraphs[0];
   if (!duplicateSummary) article.append(node("p", report.summary, "dek"));
