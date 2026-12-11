@@ -6,6 +6,7 @@
     --soft: #eae8e0;
     --rule: #dbd6cc;
     --control-rule: #8c8278;
+    --filter-control-height: 44px;
     --accent: #883b30;
     --accent-tint: #f3e8e0;
     --serif: "Songti SC", "Noto Serif CJK SC", "SimSun", serif;
@@ -105,8 +106,8 @@
   .archive-days .day-summary a { font: 800 21px var(--serif) }
   .archive-days .day-summary .daily-archive-link { color: var(--accent); font: inherit }
   .daily-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 17px; margin-top: 18px }
-  .daily-controls form { display: flex; flex-wrap: wrap; align-items: center; gap: 7px }
-  .daily-controls select, .daily-controls button { min-height: 38px; padding: 4px 10px; border: 1px solid var(--rule); border-radius: 4px; background: transparent }
+  .daily-controls form { display: grid; grid-template-columns: minmax(0, max-content) max-content; max-inline-size: 100%; gap: 8px }
+  .daily-controls select, .daily-controls button { padding: 4px 10px; border: 1px solid var(--control-rule); border-radius: 4px; background: transparent }
   .daily-controls button { color: white; background: var(--accent); border-color: var(--accent) }
   .daily-controls a, .daily-links a { color: var(--accent); text-decoration: none }
   .daily-list { max-width: 850px; list-style: none; padding: 0; margin: 0 auto }
@@ -210,9 +211,9 @@
 .range-links { grid-template-columns:repeat(4,max-content) }
 .filters { grid-template-columns:minmax(116px,1.3fr) minmax(82px,1fr) minmax(82px,.9fr); max-width:100% }
 .date-jump { grid-template-columns:133px max-content }
+.range-links a, .filters select, .date-jump input, .date-jump button,
+.daily-controls select, .daily-controls button { block-size:var(--filter-control-height); min-inline-size:0 }
 .range-links a, .filters select, .date-jump input, .date-jump button {
-  min-width:0;
-  min-height:44px;
   padding:5px 10px;
   border:1px solid var(--control-rule);
   border-radius:4px;
@@ -222,13 +223,34 @@
 .range-links a, .date-jump button { display:inline-flex; justify-content:center; align-items:center; white-space:nowrap }
 .range-links a[aria-current], .date-jump button { border-color:var(--accent); color:var(--accent); font-weight:700 }
 .range-links a:hover, .date-jump button:hover { border-color:var(--accent); color:var(--accent) }
-.filters select { width:100%; text-overflow:ellipsis }
+.filters select, .daily-controls select {
+  /* Keep Safari from drawing a shorter system select inside the control box. */
+  -webkit-appearance:none;
+  appearance:none;
+  inline-size:100%;
+  padding-inline-end:26px;
+  text-overflow:ellipsis;
+  background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+  background-position:right 13px center,right 9px center;
+  background-size:4px 4px;
+  background-repeat:no-repeat;
+}
+.date-jump input {
+  -webkit-appearance:none;
+  appearance:none;
+  inline-size:100%;
+}
+.date-jump input::-webkit-date-and-time-value { margin:0; text-align:start }
+@media(forced-colors:active) {
+  .filters select, .daily-controls select { appearance:auto; background-image:none }
+}
 @media(max-width:700px) {
   .range-links, .filters, .date-jump { width:100% }
   .range-links { grid-template-columns:minmax(max-content,1.55fr) repeat(3,minmax(max-content,1fr)) }
   .filters { grid-template-columns:minmax(0,1.3fr) repeat(2,minmax(0,1fr)) }
   .date-jump { grid-template-columns:minmax(0,1fr) max-content }
-  .range-links a, .filters select { padding-inline:5px }
+  .range-links a { padding-inline:5px }
+  .filters select { padding-inline-start:5px }
   .filter-toggle { padding-inline:12px }
 }
 .desk { color:var(--accent); font-weight:650 }
