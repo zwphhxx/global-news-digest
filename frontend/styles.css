@@ -509,3 +509,8 @@ tv-mini-chart[hidden] { display:none }
 
 
 .search-results { display:grid; gap:22px; margin-block:12px 32px }
+
+.content-related { margin:8px 0 0; padding:0; list-style:none; color:var(--muted); font:13px/1.5 var(--sans) }
+.content-related li { margin-top:4px }
+.content-related a { color:var(--accent); overflow-wrap:anywhere }
+.content-related li > span { font-size:12px }
