@@ -1,0 +1,240 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261211t1600z",
+  "windowStart": "2026-12-11T15:04:00Z",
+  "windowEnd": "2026-12-11T16:00:00Z",
+  "publishedAt": "2026-12-11T16:00:02Z",
+  "label": "北京时间12月12日00时全球新闻动态",
+  "counts": {
+    "S": 0,
+    "A": 2,
+    "B": 0,
+    "C": 0
+  },
+  "total": 2,
+  "crossWindowCount": 2,
+  "story_ids": [
+    "japan-nagoya-wishma-detention-death-damages-20261211",
+    "us-ninth-circuit-venezuela-tps-remand-ruling-20261208"
+  ],
+  "stories": [
+    {
+      "id": "japan-nagoya-wishma-detention-death-damages-20261211",
+      "level": "A",
+      "channel": "社会、文化与公共政策",
+      "region": "日韩",
+      "title": "名古屋入管收容死亡案一审判令日本政府赔偿约2635万日元",
+      "summary": "名古屋地方法院认定入管方面未及时提供必要医疗处置，与一名斯里兰卡女性死亡存在因果关系，判令日本政府赔偿遗属。",
+      "topic": {
+        "id": "japan-immigration-detention-accountability",
+        "label": "日本入管收容与医疗责任"
+      },
+      "source": "朝日新闻",
+      "url": "https://www.asahi.com/articles/ASVD94FDPVD9OIPE003M.html",
+      "sources": [
+        {
+          "name": "NHK",
+          "url": "https://news.web.nhk/newsweb/na/nd-20261211de90133"
+        },
+        {
+          "name": "朝日电视台",
+          "url": "https://news.tv-asahi.co.jp/news_society/articles/000554395.html"
+        },
+        {
+          "name": "日本出入国在留管理厅历史调查公告",
+          "url": "https://www.moj.go.jp/isa/publications/press/01_00156.html"
+        }
+      ],
+      "sections": [
+        {
+          "title": "法院认定检查和急救转送均有欠缺",
+          "paragraphs": [
+            "据《朝日新闻》报道，名古屋地方法院12月11日一审判令日本政府支付约2635万日元。遗属原先索赔约1.56亿日元。判决认定，入管机构的兼职医生未安排必要检查，职员也没有在情况危急时要求救护转送。",
+            "《朝日新闻》报道，法院重点审查了2021年2月15日提示营养不足的检查结果，以及3天后就诊时的处置。判决认为，当时应安排血液检查或到外部医疗机构就诊。到3月5日，当事人已出现无法测得血压脉搏、对呼唤无反应的情况，职员应当请求急救。"
+          ],
+          "sourceUrls": [
+            "https://www.asahi.com/articles/ASVD94FDPVD9OIPE003M.html",
+            "https://news.web.nhk/newsweb/na/nd-20261211de90133",
+            "https://news.tv-asahi.co.jp/news_society/articles/000554395.html"
+          ]
+        },
+        {
+          "title": "入管厅回应将审查判决",
+          "paragraphs": [
+            "法院认定，若及时采取所需医疗措施，当事人在3月6日仍然生存的可能性较高。报道引述判决说，营养障碍和脱水影响了病情，具体死因仍未确定。",
+            "日本出入国在留管理厅在2021年公开过对死亡事件的调查材料。此次判决后，入管厅对媒体表示将审查判决并妥善处理。朝日电视台报道，遗属计划随后向法务大臣等提出要求。"
+          ],
+          "sourceUrls": [
+            "https://www.asahi.com/articles/ASVD94FDPVD9OIPE003M.html",
+            "https://news.tv-asahi.co.jp/news_society/articles/000554395.html",
+            "https://www.moj.go.jp/isa/publications/press/01_00156.html"
+          ]
+        }
+      ],
+      "details": [
+        "据《朝日新闻》报道，名古屋地方法院12月11日一审判令日本政府支付约2635万日元。遗属原先索赔约1.56亿日元。判决认定，入管机构的兼职医生未安排必要检查，职员也没有在情况危急时要求救护转送。",
+        "《朝日新闻》报道，法院重点审查了2021年2月15日提示营养不足的检查结果，以及3天后就诊时的处置。判决认为，当时应安排血液检查或到外部医疗机构就诊。到3月5日，当事人已出现无法测得血压脉搏、对呼唤无反应的情况，职员应当请求急救。",
+        "法院认定，若及时采取所需医疗措施，当事人在3月6日仍然生存的可能性较高。报道引述判决说，营养障碍和脱水影响了病情，具体死因仍未确定。",
+        "日本出入国在留管理厅在2021年公开过对死亡事件的调查材料。此次判决后，入管厅对媒体表示将审查判决并妥善处理。朝日电视台报道，遗属计划随后向法务大臣等提出要求。"
+      ],
+      "crossWindow": true,
+      "reported": "2026-12-11",
+      "reportedAt": "2026-12-11T14:44:00+09:00",
+      "event": "日本当地12月11日名古屋地方法院一审宣判",
+      "update": "跨窗口补报。已交叉核实一审赔偿、原因及入管厅回应。",
+      "status": "一审已宣判，上诉状态待核。",
+      "background": "死者2020年被收容于名古屋入管设施，2021年3月死亡。日本出入国在留管理厅于同年8月发布调查材料，遗属于2022年提起诉讼。",
+      "why": "民事判决将收容设施医生检查和职员紧急转送义务与损害赔偿责任相联系。",
+      "impactScope": "判决直接适用于该案的日本政府与遗属。案件涉及收容设施内的医疗保障和紧急转送安排。",
+      "impact": "一审已确定赔偿金额，后续仍取决于判决是否上诉以及行政部门如何回应。",
+      "watch": "跟进入管厅是否提起上诉及遗属向法务部门提出的请求。",
+      "evidence": "朝日新闻、NHK及朝日电视台独立报道判决，法务省网站材料用于历史背景。判决书全文未取得。",
+      "contextSources": {
+        "background": [
+          "https://www.asahi.com/articles/ASVD94FDPVD9OIPE003M.html",
+          "https://www.moj.go.jp/isa/publications/press/01_00156.html"
+        ],
+        "why": [
+          "https://www.asahi.com/articles/ASVD94FDPVD9OIPE003M.html",
+          "https://news.tv-asahi.co.jp/news_society/articles/000554395.html"
+        ],
+        "impactScope": [
+          "https://www.asahi.com/articles/ASVD94FDPVD9OIPE003M.html",
+          "https://news.web.nhk/newsweb/na/nd-20261211de90133"
+        ],
+        "impact": [
+          "https://www.asahi.com/articles/ASVD94FDPVD9OIPE003M.html"
+        ],
+        "evidence": [
+          "https://www.asahi.com/articles/ASVD94FDPVD9OIPE003M.html",
+          "https://news.web.nhk/newsweb/na/nd-20261211de90133",
+          "https://news.tv-asahi.co.jp/news_society/articles/000554395.html",
+          "https://www.moj.go.jp/isa/publications/press/01_00156.html"
+        ]
+      },
+      "glossary": [
+        {
+          "term": "出入国在留管理厅",
+          "aliases": [
+            "入管厅"
+          ],
+          "definition": "日本法务省下设机构，管理出入境和外国人在留事务。名古屋出入国在留管理局是其地方机构。",
+          "url": "https://zh.wikipedia.org/wiki/出入國在留管理廳"
+        }
+      ],
+      "photoCandidates": [
+        {
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nagoya_District_Court.jpg"
+        }
+      ]
+    },
+    {
+      "id": "us-ninth-circuit-venezuela-tps-remand-ruling-20261208",
+      "level": "A",
+      "channel": "社会、文化与公共政策",
+      "region": "北美",
+      "title": "美国第九巡回上诉法院维持撤销委内瑞拉临时保护身份终止决定",
+      "summary": "美国联邦上诉法院在最高法院发回重审后认定，国土安全部无权撤销相关保护身份指定，维持下级法院撤销终止决定的裁判。",
+      "topic": {
+        "id": "us-venezuela-temporary-protected-status",
+        "label": "美国委内瑞拉临时保护身份诉讼"
+      },
+      "source": "美国联邦第九巡回上诉法院",
+      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/08/25-5724.pdf",
+      "sources": [
+        {
+          "name": "Democracy Now!",
+          "url": "https://www.democracynow.org/2026/12/11/headlines/court_rules_trump_unlawfully_ended_tps_for_some_600_000_venezuelans"
+        }
+      ],
+      "sections": [
+        {
+          "title": "发回重审后维持原结论",
+          "paragraphs": [
+            "美国第九巡回上诉法院12月8日公布合议庭意见。最高法院10月5日撤销并发回先前的上诉裁判，要求根据另一宗有关司法审查范围的判例重新审查。合议庭经重审维持一审对原告的部分简易判决，并维持撤销相关行政决定的处理。",
+            "合议庭区分了对国土安全部法定裁量事项的审查限制，以及行政部门是否拥有作出被争议决定的法定权限。法院认定，前部长撤销此前指定或延长的做法未经法律授权，以该撤销为前提的后续终止决定因而违法。"
+          ],
+          "sourceUrls": [
+            "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/08/25-5724.pdf"
+          ]
+        },
+        {
+          "title": "行政暂缓令仍影响实际执行",
+          "paragraphs": [
+            "上诉判决写明，法院此前对一审禁令发出的行政暂缓令维持至本次裁判公布后七天。Democracy Now! 12月11日报道了这项判决，并报道了民权组织对政府可能继续挑战判决的回应。",
+            "判决涉及委内瑞拉的临时保护身份。裁判脚注说明，海地临时保护身份的另行终止决定仍有效，海地相关主张不属于这次复审的处理范围。"
+          ],
+          "sourceUrls": [
+            "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/08/25-5724.pdf",
+            "https://www.democracynow.org/2026/12/11/headlines/court_rules_trump_unlawfully_ended_tps_for_some_600_000_venezuelans"
+          ]
+        }
+      ],
+      "details": [
+        "美国第九巡回上诉法院12月8日公布合议庭意见。最高法院10月5日撤销并发回先前的上诉裁判，要求根据另一宗有关司法审查范围的判例重新审查。合议庭经重审维持一审对原告的部分简易判决，并维持撤销相关行政决定的处理。",
+        "合议庭区分了对国土安全部法定裁量事项的审查限制，以及行政部门是否拥有作出被争议决定的法定权限。法院认定，前部长撤销此前指定或延长的做法未经法律授权，以该撤销为前提的后续终止决定因而违法。",
+        "上诉判决写明，法院此前对一审禁令发出的行政暂缓令维持至本次裁判公布后七天。Democracy Now! 12月11日报道了这项判决，并报道了民权组织对政府可能继续挑战判决的回应。",
+        "判决涉及委内瑞拉的临时保护身份。裁判脚注说明，海地临时保护身份的另行终止决定仍有效，海地相关主张不属于这次复审的处理范围。"
+      ],
+      "crossWindow": true,
+      "reported": "2026-12-08",
+      "event": "美国第九巡回上诉法院于12月8日公布重审意见",
+      "update": "跨窗口补报。区分了重审裁判、行政暂缓期限及身份实际执行。",
+      "status": "上诉法院已公布重审裁判，行政暂缓仍有独立期限。",
+      "background": "最高法院10月指示根据新的临时保护身份司法审查判例重审，争议焦点包括行政部门有无撤销此前指定的法定权限。",
+      "why": "裁判为委内瑞拉保护身份及相关工作许可的后续行政处理提供法律依据，同时救济何时生效还受现有暂缓和后续司法命令约束。",
+      "impactScope": "涉及本案争议中的委内瑞拉临时保护身份及相关司法救济。",
+      "impact": "上诉法院维持撤销行政决定的裁判。具体身份及文件处理，以后续法院命令与主管机构公告为准。",
+      "watch": "根据判决关注公布满七天后的暂缓状态，以及是否出现新的司法命令。",
+      "evidence": "法院正式判决确认适用范围与暂缓期限。媒体用于独立核对及当事方反应。",
+      "contextSources": {
+        "background": [
+          "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/08/25-5724.pdf"
+        ],
+        "why": [
+          "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/08/25-5724.pdf"
+        ],
+        "impactScope": [
+          "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/08/25-5724.pdf"
+        ],
+        "impact": [
+          "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/08/25-5724.pdf"
+        ],
+        "evidence": [
+          "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/08/25-5724.pdf",
+          "https://www.democracynow.org/2026/12/11/headlines/court_rules_trump_unlawfully_ended_tps_for_some_600_000_venezuelans"
+        ]
+      },
+      "glossary": [
+        {
+          "term": "临时保护身份",
+          "aliases": [
+            "TPS"
+          ],
+          "definition": "美国向特定国家符合条件的人员提供的临时移民保护，通常适用于武装冲突、环境灾害或其他妨碍安全返回的情形。",
+          "url": "https://en.wikipedia.org/wiki/Temporary_protected_status"
+        }
+      ]
+    }
+  ],
+  "coverage": {
+    "included": [
+      "社会、文化与公共政策"
+    ],
+    "gaps": [
+      "12频道、11地区、72小时和顺延7日为部分复核。"
+    ]
+  },
+  "market": [],
+  "schedule": [
+    {
+      "date": "2026-12-15",
+      "title": "美国第九巡回上诉法院判决公布满七天，关注行政暂缓状态",
+      "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/08/25-5724.pdf"
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 2
+  }
+}
