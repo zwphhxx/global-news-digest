@@ -199,11 +199,13 @@ def topic_section(group, title, *, include_statements=True):
         if len(paragraphs) == 2:
             break
 
+    if not paragraphs:
+        statements = []
     for discussion in discussions:
         research = discussion.get("research", [])
         comments = [row for row in research if row["kind"] == "comment"]
         primary = next((row for row in research if row["kind"] == "primary"), None)
-        if not comments or not (paragraphs or primary or len(comments) >= 2):
+        if not comments or not (paragraphs or primary):
             continue
         paragraphs.append(f"Hacker News 上有参与者提出：{comments[0]['text']}")
         if len(comments) > 1:
