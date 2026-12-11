@@ -228,12 +228,12 @@ def enrich_trends(report, request, secret, model):
         "instructions": TREND_CONTEXT_INSTRUCTIONS,
         "input": json.dumps({"window_end": report["windowEnd"], "topics": topics}, ensure_ascii=False),
     }, secret, 105)
-    if response.get("status") != "completed":
+    status = response.get("status")
+    if status not in (None, "completed"):
+        print(f"Voices web search did not complete: {status}, {str(response.get('incomplete_details'))[:120]}")
         return 0
     output = response.get("output", [])
-    searched = [item for item in output if item.get("type") == "web_search_call" and item.get("status") == "completed"]
-    if not searched:
-        return 0
+    searched = [item for item in output if item.get("type") == "web_search_call" and item.get("status") in (None, "completed")]
     cited = {row["url"] for item in searched for row in item.get("action", {}).get("sources", []) if row.get("url")}
     messages = [part for item in output if item.get("type") == "message" and item.get("role") == "assistant"
                 for part in item.get("content", []) if part.get("type") == "output_text"]
@@ -242,7 +242,11 @@ def enrich_trends(report, request, secret, model):
     raw = "".join(part["text"] for part in messages).strip()
     if raw.startswith("```"):
         raw = raw.partition("\n")[2].rpartition("```")[0]
+    if not cited or not raw:
+        print(f"Voices web search: {len(searched)} search calls, {len(cited)} source URLs, {len(raw)} response characters")
+        return 0
     payload = json.loads(raw)
+    cited_keys = {link_key(url) for url in cited}
     editorial = {topic["index"] for topic in topics}
     count = 0
     for row in payload.get("topics", []):
@@ -256,7 +260,7 @@ def enrich_trends(report, request, secret, model):
         references = []
         urls = row.get("urls", [])
         for url in dict.fromkeys(value for value in urls if isinstance(value, str)) if isinstance(urls, list) else ():
-            if url not in cited:
+            if not link_key(url) or link_key(url) not in cited_keys:
                 continue
             parts = urlsplit(url)
             if parts.scheme == "https" and parts.hostname and parts.path.strip("/") and not (parts.username or parts.password):
@@ -279,4 +283,5 @@ def enrich_trends(report, request, secret, model):
         report["summary"] = "本期还关注" + "、".join(f"「{section['title']}」" for section in report["sections"][1:]) + "。"
     elif count:
         report["summary"] = report["sections"][0]["trendContext"]["text"]
+    print(f"Voices web search: {len(searched)} search calls, {len(cited)} source URLs, {len(payload.get('topics', []))} candidate explanations")
     return count
