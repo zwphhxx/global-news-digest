@@ -16,6 +16,7 @@ const clock = new Intl.DateTimeFormat("zh-CN", {
   timeZone: "Asia/Shanghai", hour: "2-digit", minute: "2-digit", hourCycle: "h23",
 });
 const readableDay = new Intl.DateTimeFormat("zh-CN", {timeZone: "Asia/Shanghai", dateStyle: "long"});
+const sectionNumber = (report, index) => report.sections[index]?.legacySection || index + 1;
 const normalize = value => String(value ?? "").normalize("NFKC").toLowerCase().trim();
 const pageSize = 12;
 
@@ -72,7 +73,7 @@ function queryFor(report, context) {
 }
 
 function reportLink(label, report, context, sectionIndex) {
-  const fragment = sectionIndex === undefined ? "" : `#article-section-${sectionIndex + 1}`;
+  const fragment = sectionIndex === undefined ? "" : `#article-section-${sectionNumber(report, sectionIndex)}`;
   return link(label, `?${queryFor(report, context)}${fragment}`);
 }
 
@@ -285,7 +286,7 @@ function sectionContent(section, report, context, index, paragraph) {
   const block = node("section", "", "voices-section");
   const duplicatesHeadline = index === 0 && section.title.trim() === report.headline.trim();
   const heading = duplicatesHeadline ? block : node("h2", section.title);
-  heading.id = `article-section-${index + 1}`;
+  heading.id = `article-section-${sectionNumber(report, index)}`;
   heading.tabIndex = -1;
   if (!duplicatesHeadline) block.append(heading);
   if (section.companies?.length) {
