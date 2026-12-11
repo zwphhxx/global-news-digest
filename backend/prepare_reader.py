@@ -82,7 +82,7 @@ def prepare(content, output, *, frontend=ROOT / "frontend"):
         return path.is_relative_to((output / "media").resolve()) and path.is_file() and path.stat().st_size > 0
     verify_media(rows, present)
     voices_path = output / "voices-reports.json"
-    prepare_reports(content / "voices", voices_path)
+    prepare_reports(content / "voices", voices_path, content / "additions/voice")
     voices = json.loads(voices_path.read_text(encoding="utf-8"))
     verify_media(voices["reports"], present)
     companies = read_company_reports(content / "companies")

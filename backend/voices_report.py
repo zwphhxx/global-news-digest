@@ -9,10 +9,12 @@ from urllib.parse import urlsplit
 if __package__:
     from .voices_topics import DISCUSSION, STATEMENT_KINDS, TREND, cluster, documents, likeness, link_key, reusable_photo, summarize, terms, utc
     from .voices_zh import usable_chinese
+    from .voice_enrichment import apply_enrichment
     from .editorial_rules import VERSION, evidence_key, text_issues
 else:
     from voices_topics import DISCUSSION, STATEMENT_KINDS, TREND, cluster, documents, likeness, link_key, reusable_photo, summarize, terms, utc
     from voices_zh import usable_chinese
+    from voice_enrichment import apply_enrichment
     from editorial_rules import VERSION, evidence_key, text_issues
 
 REPORT_SCHEMA = "GLOBAL_VOICE_REPORT_V1"
@@ -459,7 +461,7 @@ def load_news(content: Path):
     return editions
 
 
-def prepare_reports(directory, output):
+def prepare_reports(directory, output, additions=None):
     catalog = directory / "visual-references.json"
     definitions = {}
     if catalog.is_file():
@@ -471,6 +473,7 @@ def prepare_reports(directory, output):
     entries = []
     for path in reports(directory):
         report = read_report(path)
+        apply_enrichment(report, additions)
         del report["observedIds"]
         for entry in report.get("glossary", []):
             if not entry.get("definition") and entry["term"] in definitions:

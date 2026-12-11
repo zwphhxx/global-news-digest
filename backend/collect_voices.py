@@ -14,12 +14,14 @@ from urllib.request import Request, urlopen
 from xml.etree import ElementTree
 if __package__:
     from .content_items import freeze_voice_identities
+    from .voice_enrichment import enrich_frozen
     from .voices_zh import chinese_translator, localize
     from .voices_research import complete_sentences, enrich_trends, research
     from .voices_report import add_reading_aids, hour_id, lead_key, load_news, make_report, new_items, read_report, reports
     from .voices_topics import terms
 else:
     from content_items import freeze_voice_identities
+    from voice_enrichment import enrich_frozen
     from voices_zh import chinese_translator, localize
     from voices_research import complete_sentences, enrich_trends, research
     from voices_report import add_reading_aids, hour_id, lead_key, load_news, make_report, new_items, read_report, reports
@@ -540,11 +542,10 @@ def main():
             parser.error("--enrich-issue must name an archived report")
         media_path = arguments.reports / "visual-references.json"
         media = json.loads(media_path.read_text(encoding="utf-8")) if media_path.exists() else None
-        count = attach_trend_context(report, media, load_news(arguments.content))
-        if not count and not any(section.get("trendContext") for section in report["sections"]):
+        editions = load_news(arguments.content)
+        if not enrich_frozen(report, arguments.content / "additions/voice",
+                             lambda candidate: attach_trend_context(candidate, media, editions)):
             raise SystemExit("No cited trend context could be added to the requested report.")
-        path = arguments.reports / f"{report['id']}.json"
-        path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         return
     current = NOW.replace(minute=0, second=0, microsecond=0)
     current_id = hour_id(current)

@@ -65,12 +65,16 @@ jobs:
           git config user.name "Global Voices"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -- frontend/voices-data.json content/voices content/media
+          if [[ -d content/additions/voice ]]; then
+            git add -- content/additions/voice
+          fi
           if git diff --cached --quiet; then
             gh workflow run check.yml --ref main
             exit 0
           fi
           git commit -m "Publish Global Voices hourly report"
           for attempt in 1 2 3; do
+            python3 backend/prepare_reader.py
             if git push origin HEAD:main; then
               gh workflow run check.yml --ref main
               exit 0
