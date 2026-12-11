@@ -189,6 +189,7 @@ def build_news(archive, overlays, corrections):
                 body["evidence"] = correction["replacement"]
                 revision = {"type": "correction", "corrections": [correction]}
             topic = body.get("topic")
+            topic_label = topic.get("label") if isinstance(topic, dict) else None
             topic = topic.get("id") if isinstance(topic, dict) else topic
             source = {"label": body.get("source"), "url": body.get("url")}
             if body.get("sourceRole"):
@@ -200,7 +201,7 @@ def build_news(archive, overlays, corrections):
                 body, meta, [source, *body.get("sources", [])], revision,
                 title=body["title"], summary=body["summary"], importance=importance,
                 format=body.get("format") or ("explainer" if body.get("explainer") else "brief" if not body.get("sections") and not body.get("details") else "report"),
-                topicId=topic, eventId=body.get("eventId"), updateId=body.get("updateId"),
+                topicId=topic, topicLabel=topic_label, eventId=body.get("eventId"), updateId=body.get("updateId"),
                 eventAt=body.get("eventAt"), sourcePublishedAt=body.get("reportedAt") or body.get("reported"),
                 collectedAt=body.get("collectedAt") or edition.get("frozenAt"),
                 sitePublishedAt=edition.get("publishedAt"), windowEnd=edition["windowEnd"],
