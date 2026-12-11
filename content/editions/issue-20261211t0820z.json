@@ -1,0 +1,324 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261211t0820z",
+  "windowStart": "2026-12-11T08:01:00Z",
+  "windowEnd": "2026-12-11T08:20:00Z",
+  "publishedAt": "2026-12-11T08:20:08Z",
+  "label": "北京时间12月11日16时独立补报",
+  "counts": {
+    "S": 0,
+    "A": 3,
+    "B": 1,
+    "C": 0
+  },
+  "total": 4,
+  "story_ids": [
+    "mexico-ine-2027-election-budget-adjustment-20261210",
+    "uk-foreign-databases-passport-exposure-inquiry-20261211",
+    "colombia-pasto-president-attack-four-arrests-20261210",
+    "nz-hawkes-bay-waikoau-fire-homes-lost-outdoor-ban-20261211"
+  ],
+  "crossWindowCount": 4,
+  "coverage": {
+    "included": [
+      "人工智能与软件",
+      "国际政治与外交",
+      "环境与气候",
+      "社会、文化与公共政策"
+    ],
+    "gaps": [
+      "独立复核有来源及地区覆盖缺口。"
+    ]
+  },
+  "stories": [
+    {
+      "level": "A",
+      "id": "mexico-ine-2027-election-budget-adjustment-20261210",
+      "channel": "国际政治与外交",
+      "region": "拉美",
+      "title": "墨西哥选举机构削减项目开支，委员警告2027年选举筹备风险",
+      "summary": "墨西哥国家选举委员会在预算申请被削减60亿比索后调整开支。部分委员警告，基层培训人员和快速计票录入人员将比原计划减少。",
+      "topic": {
+        "id": "mexico-2027-elections",
+        "label": "墨西哥2027年选举"
+      },
+      "source": "墨西哥国家选举委员会",
+      "url": "https://centralelectoral.ine.mx/2026/12/10/armoniza-ine-su-presupuesto-para-2027-mediante-criterios-tecnicos-y-de-priorizacion-institucional/",
+      "sources": [
+        {
+          "name": "西班牙《国家报》",
+          "url": "https://elpais.com/mexico/2026-12-11/el-ine-advierte-riesgos-en-las-elecciones-de-2027-por-el-recorte-de-6000-millones-de-pesos-a-su-presupuesto.html"
+        }
+      ],
+      "event": "墨西哥当地时间2026-12-10公布详细安排",
+      "reported": "2026-12-10",
+      "sections": [
+        {
+          "title": "削减集中在项目预算",
+          "paragraphs": [
+            "国家选举委员会公布的分配方案显示，60亿比索削减额中，约57亿来自机构项目，约3亿由基本预算承担。基本预算主要支付人员、劳动义务、必要合同及中央和地方机构的日常运作。",
+            "委员会为面向儿童和青少年的意见征询活动预留约531万比索，并表示可在2027财年研究追加经费的方式。这项活动的预算在委员会说明中单独列出。"
+          ],
+          "sourceUrls": [
+            "https://centralelectoral.ine.mx/2026/12/10/armoniza-ine-su-presupuesto-para-2027-mediante-criterios-tecnicos-y-de-priorizacion-institucional/"
+          ]
+        },
+        {
+          "title": "委员指出投票站筹备面临人手压力",
+          "paragraphs": [
+            "据《国家报》报道，委员阿图罗·卡斯蒂略在预算审议中说，选举培训人员将比原计划少约7,000人，可能影响招募投票站工作人员。快速计票计划也将减少约300名数据录入人员。",
+            "《国家报》报道，调整还涉及取消若干项目，并取消2028年司法选举的部分前期准备。委员会表示能够组织2027年联邦和地方选举，部分委员在审议中提出执行层面的风险。"
+          ],
+          "sourceUrls": [
+            "https://elpais.com/mexico/2026-12-11/el-ine-advierte-riesgos-en-las-elecciones-de-2027-por-el-recorte-de-6000-millones-de-pesos-a-su-presupuesto.html"
+          ]
+        }
+      ],
+      "details": [
+        "国家选举委员会公布的分配方案显示，60亿比索削减额中，约57亿来自机构项目，约3亿由基本预算承担。基本预算主要支付人员、劳动义务、必要合同及中央和地方机构的日常运作。",
+        "委员会为面向儿童和青少年的意见征询活动预留约531万比索，并表示可在2027财年研究追加经费的方式。这项活动的预算在委员会说明中单独列出。",
+        "据《国家报》报道，委员阿图罗·卡斯蒂略在预算审议中说，选举培训人员将比原计划少约7,000人，可能影响招募投票站工作人员。快速计票计划也将减少约300名数据录入人员。",
+        "《国家报》报道，调整还涉及取消若干项目，并取消2028年司法选举的部分前期准备。委员会表示能够组织2027年联邦和地方选举，部分委员在审议中提出执行层面的风险。"
+      ],
+      "update": "跨窗口补报。补报正式开支调整、2027年选举筹备的人手变化和委员意见。",
+      "crossWindow": true,
+      "evidence": "官方公告确认开支分配。《国家报》记录了公开审议中的风险陈述，预计减员以原计划为比较基准。",
+      "background": "墨西哥众议院对选举机构的2027年预算申请削减60亿比索，推动国家选举委员会重新安排支出。",
+      "why": "基层培训人员负责联络和培训投票站人员，减员改变选举筹备的执行条件。",
+      "impactScope": "涉及2027年联邦及地方选举组织、现场培训、快速计票和部分后续选举的筹备项目。",
+      "impact": "机构已调整开支和项目。选民服务和计票有无延误仍待实际部署检验。",
+      "contextSources": {
+        "background": [
+          "https://elpais.com/mexico/2026-12-11/el-ine-advierte-riesgos-en-las-elecciones-de-2027-por-el-recorte-de-6000-millones-de-pesos-a-su-presupuesto.html"
+        ],
+        "why": [
+          "https://elpais.com/mexico/2026-12-11/el-ine-advierte-riesgos-en-las-elecciones-de-2027-por-el-recorte-de-6000-millones-de-pesos-a-su-presupuesto.html"
+        ],
+        "impactScope": [
+          "https://centralelectoral.ine.mx/2026/12/10/armoniza-ine-su-presupuesto-para-2027-mediante-criterios-tecnicos-y-de-priorizacion-institucional/",
+          "https://elpais.com/mexico/2026-12-11/el-ine-advierte-riesgos-en-las-elecciones-de-2027-por-el-recorte-de-6000-millones-de-pesos-a-su-presupuesto.html"
+        ],
+        "impact": [
+          "https://centralelectoral.ine.mx/2026/12/10/armoniza-ine-su-presupuesto-para-2027-mediante-criterios-tecnicos-y-de-priorizacion-institucional/",
+          "https://elpais.com/mexico/2026-12-11/el-ine-advierte-riesgos-en-las-elecciones-de-2027-por-el-recorte-de-6000-millones-de-pesos-a-su-presupuesto.html"
+        ],
+        "evidence": [
+          "https://centralelectoral.ine.mx/2026/12/10/armoniza-ine-su-presupuesto-para-2027-mediante-criterios-tecnicos-y-de-priorizacion-institucional/",
+          "https://elpais.com/mexico/2026-12-11/el-ine-advierte-riesgos-en-las-elecciones-de-2027-por-el-recorte-de-6000-millones-de-pesos-a-su-presupuesto.html"
+        ]
+      },
+      "glossary": [
+        {
+          "term": "墨西哥国家选举委员会",
+          "definition": "墨西哥负责组织联邦选举的自治公共机构，也参与州及地方层级的选举组织。",
+          "url": "https://en.wikipedia.org/wiki/National_Electoral_Institute"
+        }
+      ]
+    },
+    {
+      "level": "A",
+      "id": "uk-foreign-databases-passport-exposure-inquiry-20261211",
+      "channel": "人工智能与软件",
+      "region": "欧洲",
+      "title": "英国调查境外数据库可能泄露英国公民资料",
+      "summary": "英国政府表示正紧急调查境外数据库可能发生的数据泄露。事件涉及的文件真伪、受影响人员和范围仍待核实。",
+      "topic": {
+        "id": "uk-foreign-immigration-data-exposure",
+        "label": "英国公民境外移民资料调查"
+      },
+      "source": "英国广播公司",
+      "url": "https://www.bbc.com/news/articles/c3n0lvylpgevo",
+      "sources": [
+        {
+          "name": "英国《独立报》",
+          "url": "https://www.independent.co.uk/news/uk/politics/harry-meghan-passports-hacker-b3100911.html"
+        }
+      ],
+      "event": "2026-12-11英国政府回应媒体",
+      "reported": "2026-12-11",
+      "sections": [
+        {
+          "title": "调查涉及境外移民服务",
+          "paragraphs": [
+            "英国政府发言人向BBC确认，调查对象为境外数据库中英国公民资料可能外泄的事件，调查进行期间暂不提供进一步说明。接受《独立报》采访的英国大臣说，据已披露的信息，相关材料来自英国以外的系统。",
+            "BBC采访了一名公布调查线索的安全研究人员。对方称涉及非洲、南亚和大洋洲多个国家的移民服务，并称已在披露之前通知有关方面。涉及不同国家和系统的主张仍有待各地主管机关核实。"
+          ],
+          "sourceUrls": [
+            "https://www.bbc.com/news/articles/c3n0lvylpgevo",
+            "https://www.independent.co.uk/news/uk/politics/harry-meghan-passports-hacker-b3100911.html"
+          ]
+        },
+        {
+          "title": "公开材料的真实性仍待核对",
+          "paragraphs": [
+            "据BBC报道，研究人员所述资料类型包括护照和签证申请。BBC表示无法独立验证对方公布文件的真实性，已向部分当事方和机构寻求回应。",
+            "研究人员称发现的问题已获修补。英国政府公开回应目前聚焦于是否有英国公民资料受影响，尚未公布确认人数或调查结果。"
+          ],
+          "sourceUrls": [
+            "https://www.bbc.com/news/articles/c3n0lvylpgevo",
+            "https://www.independent.co.uk/news/uk/politics/harry-meghan-passports-hacker-b3100911.html"
+          ]
+        }
+      ],
+      "details": [
+        "英国政府发言人向BBC确认，调查对象为境外数据库中英国公民资料可能外泄的事件，调查进行期间暂不提供进一步说明。接受《独立报》采访的英国大臣说，据已披露的信息，相关材料来自英国以外的系统。",
+        "BBC采访了一名公布调查线索的安全研究人员。对方称涉及非洲、南亚和大洋洲多个国家的移民服务，并称已在披露之前通知有关方面。涉及不同国家和系统的主张仍有待各地主管机关核实。",
+        "据BBC报道，研究人员所述资料类型包括护照和签证申请。BBC表示无法独立验证对方公布文件的真实性，已向部分当事方和机构寻求回应。",
+        "研究人员称发现的问题已获修补。英国政府公开回应目前聚焦于是否有英国公民资料受影响，尚未公布确认人数或调查结果。"
+      ],
+      "update": "跨窗口补报。补报英国政府启动紧急调查，并核对目前已公开的证据边界。",
+      "crossWindow": true,
+      "evidence": "英国广播公司及《独立报》刊登了政府对调查的回应。文件真实性、涉及国家范围和修补状态仍需主管机关确认。",
+      "background": "据BBC采访，研究人员称较早已向有关方面反映风险，英国政府此次就可能涉及本国公民的情况公开回应。",
+      "why": "出入境申请由目的地主管机构处理，境外系统中也可能留存旅客提交的证件和申请材料。",
+      "impactScope": "英国政府已确认正在核查英国公民资料；涉及其他国家旅客的范围现仍未知。",
+      "impact": "英国政府已启动调查。已披露信息能否证明证件资料被第三方取得仍待核实。",
+      "watch": "英国政府或相关移民主管机关发布确认范围、调查结果或受影响人员通知。",
+      "contextSources": {
+        "background": [
+          "https://www.bbc.com/news/articles/c3n0lvylpgevo"
+        ],
+        "why": [
+          "https://www.bbc.com/news/articles/c3n0lvylpgevo",
+          "https://www.independent.co.uk/news/uk/politics/harry-meghan-passports-hacker-b3100911.html"
+        ],
+        "impactScope": [
+          "https://www.bbc.com/news/articles/c3n0lvylpgevo",
+          "https://www.independent.co.uk/news/uk/politics/harry-meghan-passports-hacker-b3100911.html"
+        ],
+        "impact": [
+          "https://www.bbc.com/news/articles/c3n0lvylpgevo",
+          "https://www.independent.co.uk/news/uk/politics/harry-meghan-passports-hacker-b3100911.html"
+        ],
+        "evidence": [
+          "https://www.bbc.com/news/articles/c3n0lvylpgevo",
+          "https://www.independent.co.uk/news/uk/politics/harry-meghan-passports-hacker-b3100911.html"
+        ]
+      },
+      "glossary": [
+        {
+          "term": "数据泄露",
+          "definition": "个人或机构掌握的私密资料被披露到未经授权的环境，既可能出于蓄意行为，也可能由处理失误造成。",
+          "url": "https://zh.wikipedia.org/wiki/資料外洩"
+        }
+      ]
+    },
+    {
+      "level": "A",
+      "id": "colombia-pasto-president-attack-four-arrests-20261210",
+      "channel": "社会、文化与公共政策",
+      "region": "拉美",
+      "title": "哥伦比亚警方在纳里尼奥省拘捕四人，调查帕斯托袭击案",
+      "summary": "警方确认拘捕四名涉嫌参与12月9日帕斯托袭击的人。总统表示，当局将继续追查案件涉及的其他人员。",
+      "topic": {
+        "id": "colombia-internal-security",
+        "label": "哥伦比亚国内安全"
+      },
+      "source": "西班牙《国家报》哥伦比亚版",
+      "url": "https://elpais.com/america-colombia/2026-12-10/la-policia-captura-a-cuatro-hombres-por-el-atentado-contra-abelardo-de-la-espriella-en-pasto.html",
+      "sources": [
+        {
+          "name": "El Colombiano",
+          "url": "https://m.elcolombiano.com/colombia/capturan-a-cuatro-hombres-que-estarian-detras-del-atentado-contra-el-presidente-de-la-espriella-quienes-son-IP44694783"
+        }
+      ],
+      "event": "哥伦比亚当地时间2026-12-10",
+      "reported": "2026-12-10",
+      "sections": [
+        {
+          "title": "警方披露首次拘捕进展",
+          "paragraphs": [
+            "哥伦比亚警方确认在纳里尼奥省拘捕四名男子。《国家报》记录了总统阿韦拉多·德拉埃斯普列利亚12月10日公布拘捕人数的声明。当地媒体El Colombiano也报道称，警方已确认拘捕，报道当时未公开四人的身份。",
+            "总统说，警方情报分析关注一个武装派别，并将继续调查直接参与者和策划者。媒体援引的警方信息及总统公开说法属于初步调查口径，四人具体行为仍待司法程序核定。"
+          ],
+          "sourceUrls": [
+            "https://elpais.com/america-colombia/2026-12-10/la-policia-captura-a-cuatro-hombres-por-el-atentado-contra-abelardo-de-la-espriella-en-pasto.html",
+            "https://m.elcolombiano.com/colombia/capturan-a-cuatro-hombres-que-estarian-detras-del-atentado-contra-el-presidente-de-la-espriella-quienes-son-IP44694783"
+          ]
+        },
+        {
+          "title": "帕斯托加强安保",
+          "paragraphs": [
+            "此前袭击发生在总统抵达纳里尼奥省首府参加安全会议之际，造成两名当地居民死亡。根据《国家报》，事发后帕斯托依总统命令提高安保部署，已有约300名军事警察在市内巡逻。"
+          ],
+          "sourceUrls": [
+            "https://elpais.com/america-colombia/2026-12-10/la-policia-captura-a-cuatro-hombres-por-el-atentado-contra-abelardo-de-la-espriella-en-pasto.html",
+            "https://m.elcolombiano.com/colombia/capturan-a-cuatro-hombres-que-estarian-detras-del-atentado-contra-el-presidente-de-la-espriella-quienes-son-IP44694783"
+          ]
+        }
+      ],
+      "details": [
+        "哥伦比亚警方确认在纳里尼奥省拘捕四名男子。《国家报》记录了总统阿韦拉多·德拉埃斯普列利亚12月10日公布拘捕人数的声明。当地媒体El Colombiano也报道称，警方已确认拘捕，报道当时未公开四人的身份。",
+        "总统说，警方情报分析关注一个武装派别，并将继续调查直接参与者和策划者。媒体援引的警方信息及总统公开说法属于初步调查口径，四人具体行为仍待司法程序核定。",
+        "此前袭击发生在总统抵达纳里尼奥省首府参加安全会议之际，造成两名当地居民死亡。根据《国家报》，事发后帕斯托依总统命令提高安保部署，已有约300名军事警察在市内巡逻。"
+      ],
+      "update": "跨窗口补报。在此前的遇袭和两名平民遇难报道基础上，补报拘捕四人及帕斯托安保加强。",
+      "crossWindow": true,
+      "evidence": "两家媒体报道了警方及总统的公开确认。涉案归属仍是调查判断，待检方披露指控内容和法院认定。",
+      "reportedAt": "2026-12-10T18:04:00-05:00",
+      "impactScope": "直接涉及纳里尼奥省帕斯托的公共安全部署和针对总统的案件调查。",
+      "impact": "警方已在纳里尼奥省采取拘捕行动，帕斯托已加强巡逻。",
+      "watch": "检方公布拟提指控或法院安排首次听证。",
+      "contextSources": {
+        "impactScope": [
+          "https://elpais.com/america-colombia/2026-12-10/la-policia-captura-a-cuatro-hombres-por-el-atentado-contra-abelardo-de-la-espriella-en-pasto.html",
+          "https://m.elcolombiano.com/colombia/capturan-a-cuatro-hombres-que-estarian-detras-del-atentado-contra-el-presidente-de-la-espriella-quienes-son-IP44694783"
+        ],
+        "impact": [
+          "https://elpais.com/america-colombia/2026-12-10/la-policia-captura-a-cuatro-hombres-por-el-atentado-contra-abelardo-de-la-espriella-en-pasto.html",
+          "https://m.elcolombiano.com/colombia/capturan-a-cuatro-hombres-que-estarian-detras-del-atentado-contra-el-presidente-de-la-espriella-quienes-son-IP44694783"
+        ],
+        "evidence": [
+          "https://elpais.com/america-colombia/2026-12-10/la-policia-captura-a-cuatro-hombres-por-el-atentado-contra-abelardo-de-la-espriella-en-pasto.html",
+          "https://m.elcolombiano.com/colombia/capturan-a-cuatro-hombres-que-estarian-detras-del-atentado-contra-el-presidente-de-la-espriella-quienes-son-IP44694783"
+        ]
+      }
+    },
+    {
+      "level": "B",
+      "id": "nz-hawkes-bay-waikoau-fire-homes-lost-outdoor-ban-20261211",
+      "channel": "环境与气候",
+      "region": "大洋洲",
+      "title": "新西兰霍克斯湾一处火灾烧毁六所住宅，当地暂停户外用火",
+      "summary": "新西兰消防和应急部门称，霍克斯湾单日发生12起火灾，图蒂拉附近一处火灾造成六所住宅焚毁。",
+      "topic": {
+        "id": "nz-hawkes-bay-december-2026-fires",
+        "label": "霍克斯湾火灾与用火限制"
+      },
+      "source": "新西兰消防和应急部门",
+      "url": "https://www.fireandemergency.nz/incidents-and-news/news-and-media/hawkes-bay-fires-update-2",
+      "sources": [
+        {
+          "name": "新西兰国家广播电台",
+          "url": "https://www.rnz.co.nz/news/weather/3164931/lost-everything-resident-describes-ferocious-waikoau-fire"
+        }
+      ],
+      "event": "新西兰当地时间2026-12-10起火，12-11更新",
+      "reported": "2026-12-11",
+      "sections": [
+        {
+          "title": "霍克斯湾实施临时禁火",
+          "paragraphs": [
+            "新西兰消防和应急部门11日通报，10日霍克斯湾发生12起火灾，其中图蒂拉附近一处烧毁六所住宅。部门称高温和强风增加了火灾风险，已暂停全区户外用火，原有用火许可证也暂停有效。来自马纳瓦图的消防人员将增援。",
+            "新西兰国家广播电台采访了一名当地居民。受访者称火势很快波及相邻住宅，居民互相提醒撤离。消防部门表示正与其他机构合作，为受灾居民提供支持。"
+          ],
+          "sourceUrls": [
+            "https://www.fireandemergency.nz/incidents-and-news/news-and-media/hawkes-bay-fires-update-2",
+            "https://www.rnz.co.nz/news/weather/3164931/lost-everything-resident-describes-ferocious-waikoau-fire"
+          ]
+        }
+      ],
+      "details": [
+        "新西兰消防和应急部门11日通报，10日霍克斯湾发生12起火灾，其中图蒂拉附近一处烧毁六所住宅。部门称高温和强风增加了火灾风险，已暂停全区户外用火，原有用火许可证也暂停有效。来自马纳瓦图的消防人员将增援。",
+        "新西兰国家广播电台采访了一名当地居民。受访者称火势很快波及相邻住宅，居民互相提醒撤离。消防部门表示正与其他机构合作，为受灾居民提供支持。"
+      ],
+      "update": "跨窗口补报。补报消防部门确认的住宅损失、区域禁火和增援。",
+      "crossWindow": true,
+      "evidence": "损失和禁火范围来自消防部门，居民撤离经过来自媒体直接采访。"
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 4
+  }
+}
