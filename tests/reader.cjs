@@ -181,6 +181,8 @@ location.search='?r=24h&view=all&channel=时事&region=北美&level=S';
 vm.runInContext('startNews(topicArchive)', script);
 const timeLinks = [...app.innerHTML.matchAll(/href="\?(?<query>r=(?:today|yesterday|3d)[^"]+)"/g)];
 assert.equal(timeLinks.length, 3);
+assert.match(app.innerHTML, /aria-controls="edition-filters" aria-expanded="false"/);
+assert.match(app.innerHTML, /id="edition-filters" hidden/);
 for (const {groups} of timeLinks) {
   const query = new URLSearchParams(groups.query.replaceAll('&amp;', '&'));
   assert.equal(query.get('channel'),'时事');
@@ -195,11 +197,11 @@ vm.runInContext('startNews(topicArchive)',script);
 assert.match(app.innerHTML, /<span>开始日期<\/span><span class="search-date-control">\s*<input type="date" name="from" value="2026-12-08"/);
 assert.match(app.innerHTML, /<span>结束日期<\/span><span class="search-date-control is-empty">\s*<input type="date" name="to" value=""/);
 assert.match(app.innerHTML, /<a href="\?search=1">清除筛选<\/a>/);
-assert.equal(nav.get('nav-search-mobile')['aria-current'], 'page');
+assert.equal(nav.get('nav-search')['aria-current'], 'page');
 location.search='?view=archive';
 vm.runInContext('startNews(topicArchive)',script);
 assert.equal(nav.get('nav-feed')['aria-current'], 'page');
-assert.equal(nav.get('nav-search-mobile')['aria-current'], undefined);
+assert.equal(nav.get('nav-search')['aria-current'], undefined);
 console.log('Search date labels, empty state, clear link, and mobile navigation state passed.');
 
 async function testLazyHistory() {

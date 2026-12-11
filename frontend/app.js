@@ -400,7 +400,7 @@ function startNews(archive, loadHistory, indexed = false) {
       <div class="search-actions"><button type="submit">搜索</button>${hasFilters ? '<a href="?search=1">清除筛选</a>' : ""}</div>
     </form>`;
   }
-  let filtersExpanded;
+  let filtersExpanded = false;
   const filterLabel = open => open ? "收起筛选" : "筛选新闻";
   // The unindexed demonstration archive keeps its original news-only feature selection.
   function selectHomeStories(items) {
@@ -658,7 +658,7 @@ function startNews(archive, loadHistory, indexed = false) {
     const entriesShown = matching(entries, query);
     const edition = query.get("edition") || query.get("issue");
     const general = !edition;
-    const showFilters = filtersExpanded ?? true;
+    const showFilters = filtersExpanded;
     const recentTime = allEntries[0]?.time;
     if (general && !isAllNews(query)) {
       const news = featuredGroups(entriesShown);
@@ -1384,7 +1384,7 @@ function startNews(archive, loadHistory, indexed = false) {
     for (const [id, active] of [
       ["nav-home", homeView], ["nav-feed", newsArea && !homeView], ["nav-voices", column?.prefix === "voice" || articleKind === "voice"], ["nav-companies", column?.prefix === "company" || articleKind === "company"],
       ["nav-saved", savedView],
-      ["nav-search", searchView], ["nav-search-mobile", searchView],
+      ["nav-search", searchView],
     ]) {
       const link = document.getElementById(id);
       if (!link) continue;
@@ -1564,21 +1564,6 @@ function startNews(archive, loadHistory, indexed = false) {
     render({focus: `#filters select[name="${name}"]`});
   });
   app.addEventListener("submit", event => {
-    if (event.target.id === "voices-filter") {
-      event.preventDefault();
-      const current = params();
-      const column = reportColumn(current);
-      const query = new URLSearchParams({view: current.get("view")});
-      const values = new FormData(event.target);
-      for (const suffix of ["Day", "Query"]) {
-        const name = column.prefix + suffix;
-        const value = values.get(name)?.trim();
-        if (value) query.set(name, value);
-      }
-      history.pushState({}, "", siteDestination(`?${query}`));
-      render({focus: "h1", scroll: true});
-      return;
-    }
     if (event.target.id === "daily-date") {
       event.preventDefault();
       const day = selectDay(new FormData(event.target).get("day"));

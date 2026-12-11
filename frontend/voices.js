@@ -92,42 +92,6 @@ function searchReports(reports, context) {
   });
 }
 
-function filterForm(context) {
-  const column = publication(context);
-  const form = node("form", "", "search-form voices-filter");
-  form.id = "voices-filter";
-  form.method = "get";
-  const view = node("input");
-  view.type = "hidden";
-  view.name = "view";
-  view.value = column.view;
-  const date = node("input");
-  date.type = "date";
-  date.name = column.prefix + "Day";
-  date.value = setting(context, "Day") || "";
-  const keyword = node("input");
-  keyword.type = "search";
-  keyword.name = column.prefix + "Query";
-  keyword.value = setting(context, "Query") || "";
-  keyword.placeholder = column.view === "companies" ? "公司名、股票代码或事件" : "标题、摘要或正文";
-  keyword.maxLength = 160;
-  const dateField = node("label", "日期（北京时间）", "search-field");
-  const keywordField = node("label", "内容关键词", "search-field search-keyword");
-  const dateControl = node("span", "", date.value ? "search-date-control" : "search-date-control is-empty");
-  const allDates = node("span", "全部日期", "search-date-placeholder");
-  allDates.setAttribute("aria-hidden", "true");
-  dateControl.append(date, allDates);
-  dateField.append(dateControl);
-  keywordField.append(keyword);
-  const submit = node("button", "筛选");
-  submit.type = "submit";
-  const actions = node("div", "", "search-actions");
-  actions.append(submit);
-  if (date.value || keyword.value) actions.append(link("清除筛选", `?view=${column.view}`));
-  form.append(view, keywordField, dateField, actions);
-  return form;
-}
-
 function archiveItem({report, matchingSections}, context) {
   const item = node("li", "", "voices-archive-item");
   const stamp = node("time", clock.format(new Date(report.windowEnd)), "voices-archive-time");
@@ -180,7 +144,12 @@ function renderArchive(app, context, reports) {
   const page = Math.min(pages, Math.max(1, parseInt(setting(context, "Page"), 10) || 1));
   const view = node("div", "", "voices-archive");
   const header = node("header", "", "section-head");
-  header.append(node("h1", column.name), filterForm(context));
+  header.append(node("h1", column.name));
+  if (setting(context, "Day") || normalize(setting(context, "Query"))) {
+    const clear = link("清除筛选", `?view=${column.view}`);
+    clear.className = "reading-link";
+    header.append(clear);
+  }
   view.append(header);
   if (!results.length) {
     view.append(node("p", reports.length ? "没有符合筛选条件的综述。" : "首篇综述正在准备中。", "empty"));
