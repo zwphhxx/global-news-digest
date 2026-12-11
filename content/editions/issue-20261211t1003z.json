@@ -1,0 +1,540 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261211t1003z",
+  "windowStart": "2026-12-11T09:26:00Z",
+  "windowEnd": "2026-12-11T10:03:00Z",
+  "publishedAt": "2026-12-11T10:03:01Z",
+  "label": "北京时间12月11日18时全球新闻动态",
+  "counts": {
+    "S": 0,
+    "A": 3,
+    "B": 5,
+    "C": 0
+  },
+  "total": 8,
+  "story_ids": [
+    "iea-oil-market-december-supply-forecast-cut-20261211",
+    "colombia-social-leaders-national-early-warning-035-20261209",
+    "us-dhs-family-reunification-parole-seven-nations-termination-20261211",
+    "milky-way-superbubble-dust-map-radcliffe-wave-20261209",
+    "japan-oita-training-aircraft-search-same-model-parts-20261211",
+    "india-uzbekistan-migrant-workers-first-group-returned-20261211",
+    "turkey-central-bank-holds-policy-rate-36-20261210",
+    "europol-online-illegal-hate-speech-3032-referral-20261211"
+  ],
+  "crossWindowCount": 8,
+  "coverage": {
+    "included": [
+      "宏观经济",
+      "社会、文化与公共政策",
+      "科学与前沿技术",
+      "能源与大宗商品"
+    ],
+    "gaps": [
+      "12频道、11地区和72小时复核均部分覆盖，顺延七日复查仍有缺口。"
+    ]
+  },
+  "stories": [
+    {
+      "level": "A",
+      "id": "iea-oil-market-december-supply-forecast-cut-20261211",
+      "channel": "能源与大宗商品",
+      "region": "全球",
+      "title": "国际能源署下调2027年全球石油供应预测，每日下修130万桶",
+      "summary": "国际能源署预计2027年全球石油日均供应约1.069亿桶。11月全球供应估计环比下降230万桶，基本抵消10月增量。",
+      "topic": {
+        "id": "global-oil-supply-demand",
+        "label": "全球石油供需"
+      },
+      "source": "国际能源署",
+      "url": "https://www.iea.org/reports/oil-market-report-december-2026",
+      "sources": [
+        {
+          "name": "The National",
+          "url": "https://www.thenationalnews.com/business/energy/2026/12/11/gulf-attacks-wipe-out-oil-supply-recovery-as-saudi-and-uae-output-slumps-iea-says/"
+        },
+        {
+          "name": "CNBC",
+          "url": "https://www.cnbc.com/2026/12/11/iea-oil-supply-demand-iran-russia-prices.html"
+        }
+      ],
+      "event": "2026-12-11发布12月石油市场月报",
+      "reported": "2026-12-11",
+      "sections": [
+        {
+          "title": "11月供给重新下滑",
+          "paragraphs": [
+            "国际能源署估计，11月全球石油日均供应降至1.031亿桶，比10月减少约230万桶。中东减产贡献超过一半降幅，俄罗斯产量下行，挪威和哈萨克斯坦等市场另有生产中断。",
+            "国际能源署跟踪的全球库存11月合计减少约3,800万桶。海上库存减少约9,500万桶，陆上库存则自四个月来首次回升。该机构以油轮和陆上储罐等观察数据区分库存位置。"
+          ],
+          "sourceUrls": [
+            "https://www.iea.org/reports/oil-market-report-december-2026",
+            "https://www.thenationalnews.com/business/energy/2026/12/11/gulf-attacks-wipe-out-oil-supply-recovery-as-saudi-and-uae-output-slumps-iea-says/",
+            "https://www.cnbc.com/2026/12/11/iea-oil-supply-demand-iran-russia-prices.html"
+          ]
+        },
+        {
+          "title": "明年预测仍取决于供应恢复",
+          "paragraphs": [
+            "本月报告预计，2027年供应较今年恢复日均560万桶，全年日均达到1.069亿桶。The National和CNBC均报道，较上月预测下调日均130万桶。",
+            "国际能源署预计2027年需求回升日均220万桶至1.044亿桶，增量以石化原料为主。它的基准预测仍有日均250万桶的供需差，海湾供应恢复程度会左右结果。"
+          ],
+          "sourceUrls": [
+            "https://www.iea.org/reports/oil-market-report-december-2026",
+            "https://www.thenationalnews.com/business/energy/2026/12/11/gulf-attacks-wipe-out-oil-supply-recovery-as-saudi-and-uae-output-slumps-iea-says/",
+            "https://www.cnbc.com/2026/12/11/iea-oil-supply-demand-iran-russia-prices.html"
+          ]
+        }
+      ],
+      "details": [
+        "国际能源署估计，11月全球石油日均供应降至1.031亿桶，比10月减少约230万桶。中东减产贡献超过一半降幅，俄罗斯产量下行，挪威和哈萨克斯坦等市场另有生产中断。",
+        "国际能源署跟踪的全球库存11月合计减少约3,800万桶。海上库存减少约9,500万桶，陆上库存则自四个月来首次回升。该机构以油轮和陆上储罐等观察数据区分库存位置。",
+        "本月报告预计，2027年供应较今年恢复日均560万桶，全年日均达到1.069亿桶。The National和CNBC均报道，较上月预测下调日均130万桶。",
+        "国际能源署预计2027年需求回升日均220万桶至1.044亿桶，增量以石化原料为主。它的基准预测仍有日均250万桶的供需差，海湾供应恢复程度会左右结果。"
+      ],
+      "update": "跨窗口补报。补报12月月报的11月实测口径估计、2027年供给下修和需求预测。",
+      "crossWindow": true,
+      "evidence": "11月供应和库存为国际能源署估计，2027年为条件预测。两家媒体均以月报为数字来源。",
+      "background": "上月报告预计2027年日均供应较本次预测高约130万桶，预期供需差为380万桶。",
+      "why": "供应恢复速度与炼化、运输和石化需求错位，会改变市场可用库存。",
+      "impactScope": "预测涵盖全球石油供应与需求，并将中东供应变化列为主要因素。",
+      "impact": "11月供应和可观察库存均下降。明年供需差将随供应恢复而变动。",
+      "watch": "国际能源署下一份石油市场月报及主要产油国正式产量安排。",
+      "contextSources": {
+        "background": [
+          "https://www.thenationalnews.com/business/energy/2026/12/11/gulf-attacks-wipe-out-oil-supply-recovery-as-saudi-and-uae-output-slumps-iea-says/"
+        ],
+        "why": [
+          "https://www.iea.org/reports/oil-market-report-december-2026",
+          "https://www.thenationalnews.com/business/energy/2026/12/11/gulf-attacks-wipe-out-oil-supply-recovery-as-saudi-and-uae-output-slumps-iea-says/"
+        ],
+        "impactScope": [
+          "https://www.iea.org/reports/oil-market-report-december-2026"
+        ],
+        "impact": [
+          "https://www.iea.org/reports/oil-market-report-december-2026",
+          "https://www.thenationalnews.com/business/energy/2026/12/11/gulf-attacks-wipe-out-oil-supply-recovery-as-saudi-and-uae-output-slumps-iea-says/"
+        ],
+        "evidence": [
+          "https://www.iea.org/reports/oil-market-report-december-2026",
+          "https://www.thenationalnews.com/business/energy/2026/12/11/gulf-attacks-wipe-out-oil-supply-recovery-as-saudi-and-uae-output-slumps-iea-says/",
+          "https://www.cnbc.com/2026/12/11/iea-oil-supply-demand-iran-russia-prices.html"
+        ]
+      },
+      "glossary": [
+        {
+          "term": "国际能源署",
+          "definition": "设立于1974年的政府间能源机构，提供石油及其他能源市场数据、政策分析和国际合作机制。",
+          "url": "https://zh.wikipedia.org/wiki/國際能源署",
+          "aliases": [
+            "IEA"
+          ]
+        }
+      ]
+    },
+    {
+      "level": "A",
+      "id": "colombia-social-leaders-national-early-warning-035-20261209",
+      "channel": "社会、文化与公共政策",
+      "region": "拉美",
+      "title": "哥伦比亚监察机构发布全国预警，指出社区领袖面临更多威胁",
+      "summary": "哥伦比亚监察机构的第035号全国预警称，武装组织施加的威胁和胁迫正在限制社区领袖和人权捍卫者的活动。",
+      "topic": {
+        "id": "colombia-internal-security",
+        "label": "哥伦比亚国内安全"
+      },
+      "source": "哥伦比亚监察机构",
+      "url": "https://www.defensoria.gov.co/web/guest/w/defensoria-del-pueblo-emite-alerta-nacional-por-la-transformacion-de-las-violencias-contra-los-liderazgos-sociales",
+      "sources": [
+        {
+          "name": "埃菲社",
+          "url": "https://efe.com/mundo/2026-12-09/menos-asesinatos-mas-amenazas-lideres-sociales-colombia/"
+        },
+        {
+          "name": "美联社",
+          "url": "https://apnews.com/article/colombia-defensores-ddhh-amenazas-armados-alerta-7284db137383b15dc33c10f1179aebd1"
+        }
+      ],
+      "event": "哥伦比亚当地时间2026-12-09发布全国预警",
+      "reported": "2026-12-09",
+      "sections": [
+        {
+          "title": "预警覆盖地方社区和人权工作者",
+          "paragraphs": [
+            "监察机构说，在纳入评估的地区中，580个市镇及非市镇管理区域出现限制或阻碍人权工作独立开展的条件，占评估地区约51.7%。预警涉及社区组织及原住民领袖等人群。",
+            "该机构记录，2023年5月至2026年7月，583名人权捍卫者和社会领袖遭杀害。约61.6%的受害者在基层社区、社区委员会或原住民群体中担任领导角色。"
+          ],
+          "sourceUrls": [
+            "https://www.defensoria.gov.co/web/guest/w/defensoria-del-pueblo-emite-alerta-nacional-por-la-transformacion-de-las-violencias-contra-los-liderazgos-sociales",
+            "https://efe.com/mundo/2026-12-09/menos-asesinatos-mas-amenazas-lideres-sociales-colombia/",
+            "https://apnews.com/article/colombia-defensores-ddhh-amenazas-armados-alerta-7284db137383b15dc33c10f1179aebd1"
+          ]
+        },
+        {
+          "title": "暴力指标变化并不一致",
+          "paragraphs": [
+            "埃菲社援引预警数据称，相关凶杀从2024年的184起减至2025年的177起，而机构登记的各类侵害同期从1,528起升至2,076起。监察机构警告，威胁与强制干预社区活动日益影响保护需求。",
+            "美联社报道，这项预警关注武装组织对地方社会的施压。全国性汇总能显示风险分布和报告趋势，地方保护措施是否有效仍需逐地检验。"
+          ],
+          "sourceUrls": [
+            "https://www.defensoria.gov.co/web/guest/w/defensoria-del-pueblo-emite-alerta-nacional-por-la-transformacion-de-las-violencias-contra-los-liderazgos-sociales",
+            "https://efe.com/mundo/2026-12-09/menos-asesinatos-mas-amenazas-lideres-sociales-colombia/",
+            "https://apnews.com/article/colombia-defensores-ddhh-amenazas-armados-alerta-7284db137383b15dc33c10f1179aebd1"
+          ]
+        }
+      ],
+      "details": [
+        "监察机构说，在纳入评估的地区中，580个市镇及非市镇管理区域出现限制或阻碍人权工作独立开展的条件，占评估地区约51.7%。预警涉及社区组织及原住民领袖等人群。",
+        "该机构记录，2023年5月至2026年7月，583名人权捍卫者和社会领袖遭杀害。约61.6%的受害者在基层社区、社区委员会或原住民群体中担任领导角色。",
+        "埃菲社援引预警数据称，相关凶杀从2024年的184起减至2025年的177起，而机构登记的各类侵害同期从1,528起升至2,076起。监察机构警告，威胁与强制干预社区活动日益影响保护需求。",
+        "美联社报道，这项预警关注武装组织对地方社会的施压。全国性汇总能显示风险分布和报告趋势，地方保护措施是否有效仍需逐地检验。"
+      ],
+      "update": "跨窗口补报。新增全国预警、评估范围与侵害变化。",
+      "crossWindow": true,
+      "evidence": "监察机构为数据原始来源，埃菲社与美联社分别报道。统计限于监察机构记录和评估范围。",
+      "background": "监察机构此前按不同地区和群体发出风险提示，第035号预警为全国范围。",
+      "why": "凶杀数量和其他侵害指标走势不同，保护机制需要同时响应威胁与限制活动的行为。",
+      "impactScope": "涉及被评估市镇中的社区组织、人权工作者和原住民领袖等。",
+      "contextSources": {
+        "background": [
+          "https://www.defensoria.gov.co/web/guest/w/defensoria-del-pueblo-emite-alerta-nacional-por-la-transformacion-de-las-violencias-contra-los-liderazgos-sociales"
+        ],
+        "why": [
+          "https://www.defensoria.gov.co/web/guest/w/defensoria-del-pueblo-emite-alerta-nacional-por-la-transformacion-de-las-violencias-contra-los-liderazgos-sociales",
+          "https://efe.com/mundo/2026-12-09/menos-asesinatos-mas-amenazas-lideres-sociales-colombia/"
+        ],
+        "impactScope": [
+          "https://www.defensoria.gov.co/web/guest/w/defensoria-del-pueblo-emite-alerta-nacional-por-la-transformacion-de-las-violencias-contra-los-liderazgos-sociales"
+        ],
+        "evidence": [
+          "https://www.defensoria.gov.co/web/guest/w/defensoria-del-pueblo-emite-alerta-nacional-por-la-transformacion-de-las-violencias-contra-los-liderazgos-sociales",
+          "https://efe.com/mundo/2026-12-09/menos-asesinatos-mas-amenazas-lideres-sociales-colombia/",
+          "https://apnews.com/article/colombia-defensores-ddhh-amenazas-armados-alerta-7284db137383b15dc33c10f1179aebd1"
+        ]
+      }
+    },
+    {
+      "level": "A",
+      "id": "us-dhs-family-reunification-parole-seven-nations-termination-20261211",
+      "channel": "社会、文化与公共政策",
+      "region": "北美",
+      "title": "美国终止面向七国的家庭团聚临时入境项目",
+      "summary": "美国国土安全部宣布，面向哥伦比亚、古巴、厄瓜多尔、萨尔瓦多、危地马拉、海地及洪都拉斯公民的家庭团聚临时入境项目自12月11日起终止。",
+      "topic": {
+        "id": "us-immigration-parole-policy",
+        "label": "美国临时入境许可政策"
+      },
+      "source": "美国公民及移民服务局",
+      "url": "https://www.uscis.gov/newsroom/news-releases/dhs-terminates-chain-migration-loopholes-prone-to-fraud-and-abuse-threats-to-national-security",
+      "sources": [
+        {
+          "name": "Europa Press",
+          "url": "https://www.europapress.es/internacional/noticia-eeuu-pone-fin-permisos-humanitarios-reunificacion-familiar-ciudadanos-siete-paises-latinoamericanos-20261211072323.html"
+        }
+      ],
+      "event": "美国当地2026-12-11起生效",
+      "reported": "2026-12-10",
+      "sections": [
+        {
+          "title": "受影响人员将收到个别通知",
+          "paragraphs": [
+            "美国公民及移民服务局公告称，个人终止程序适用于仍处初始许可期、且截至12月11日未有待审永久居留或身份调整申请的在美项目参与者。",
+            "机构将向适用人群逐一发出通知，个人临时许可在各自通知发出60天后终止。国土安全部同时将启动撤销基于该类许可所取得工作授权的程序。"
+          ],
+          "sourceUrls": [
+            "https://www.uscis.gov/newsroom/news-releases/dhs-terminates-chain-migration-loopholes-prone-to-fraud-and-abuse-threats-to-national-security",
+            "https://www.europapress.es/internacional/noticia-eeuu-pone-fin-permisos-humanitarios-reunificacion-familiar-ciudadanos-siete-paises-latinoamericanos-20261211072323.html"
+          ]
+        },
+        {
+          "title": "更新通知改变项目的后续办理",
+          "paragraphs": [
+            "12月10日的公告取代2025年12月15日刊登的原终止通知。移民部门称，该类别内续期将关闭，申请人仍可在国土安全部已有的个案权限下提出申请，结果由当局逐案审查。"
+          ],
+          "sourceUrls": [
+            "https://www.uscis.gov/newsroom/news-releases/dhs-terminates-chain-migration-loopholes-prone-to-fraud-and-abuse-threats-to-national-security",
+            "https://www.europapress.es/internacional/noticia-eeuu-pone-fin-permisos-humanitarios-reunificacion-familiar-ciudadanos-siete-paises-latinoamericanos-20261211072323.html"
+          ]
+        }
+      ],
+      "details": [
+        "美国公民及移民服务局公告称，个人终止程序适用于仍处初始许可期、且截至12月11日未有待审永久居留或身份调整申请的在美项目参与者。",
+        "机构将向适用人群逐一发出通知，个人临时许可在各自通知发出60天后终止。国土安全部同时将启动撤销基于该类许可所取得工作授权的程序。",
+        "12月10日的公告取代2025年12月15日刊登的原终止通知。移民部门称，该类别内续期将关闭，申请人仍可在国土安全部已有的个案权限下提出申请，结果由当局逐案审查。"
+      ],
+      "update": "跨窗口补报。补报七国项目终止生效日期、适用条件及个人通知安排。",
+      "crossWindow": true,
+      "evidence": "美方公告是适用条件和期限的原始来源，Europa Press报道七国范围及生效时间。",
+      "background": "本次更新取代2025年12月15日的原终止通知，原家庭团聚临时入境安排已有多国项目。",
+      "why": "项目终止会影响部分家庭的居留衔接和就业授权，个人日期取决于通知。",
+      "impactScope": "涉及七国项目中仍处初始许可期且无待审相关身份调整申请的人。",
+      "impact": "机构将发个别通知并启动对应工作授权撤销程序。",
+      "watch": "个别通知发出与相关实施文件更新。",
+      "contextSources": {
+        "background": [
+          "https://www.uscis.gov/newsroom/news-releases/dhs-terminates-chain-migration-loopholes-prone-to-fraud-and-abuse-threats-to-national-security"
+        ],
+        "why": [
+          "https://www.uscis.gov/newsroom/news-releases/dhs-terminates-chain-migration-loopholes-prone-to-fraud-and-abuse-threats-to-national-security",
+          "https://www.europapress.es/internacional/noticia-eeuu-pone-fin-permisos-humanitarios-reunificacion-familiar-ciudadanos-siete-paises-latinoamericanos-20261211072323.html"
+        ],
+        "impactScope": [
+          "https://www.uscis.gov/newsroom/news-releases/dhs-terminates-chain-migration-loopholes-prone-to-fraud-and-abuse-threats-to-national-security",
+          "https://www.europapress.es/internacional/noticia-eeuu-pone-fin-permisos-humanitarios-reunificacion-familiar-ciudadanos-siete-paises-latinoamericanos-20261211072323.html"
+        ],
+        "impact": [
+          "https://www.uscis.gov/newsroom/news-releases/dhs-terminates-chain-migration-loopholes-prone-to-fraud-and-abuse-threats-to-national-security"
+        ],
+        "evidence": [
+          "https://www.uscis.gov/newsroom/news-releases/dhs-terminates-chain-migration-loopholes-prone-to-fraud-and-abuse-threats-to-national-security",
+          "https://www.europapress.es/internacional/noticia-eeuu-pone-fin-permisos-humanitarios-reunificacion-familiar-ciudadanos-siete-paises-latinoamericanos-20261211072323.html"
+        ]
+      }
+    },
+    {
+      "level": "B",
+      "id": "milky-way-superbubble-dust-map-radcliffe-wave-20261209",
+      "channel": "科学与前沿技术",
+      "region": "中国",
+      "title": "三维尘埃图辨识30个银河系候选超级气泡",
+      "summary": "《自然》刊载的研究结合郭守敬望远镜和盖亚巡天数据，辨识太阳附近30个可能穿过银河盘的气泡结构。",
+      "topic": {
+        "id": "gaia-milky-way-map",
+        "label": "Gaia银河系测绘"
+      },
+      "source": "《自然》研究论文",
+      "url": "https://www.nature.com/articles/s41586-026-11364-z",
+      "sources": [
+        {
+          "name": "Phys.org",
+          "url": "https://phys.org/news/2026-12-milky-superbubbles-radcliffe-sculpt-galaxy.html"
+        },
+        {
+          "name": "光明网／中国科学院",
+          "url": "https://www.cas.cn/cm/202612/t20261211_5126330.shtml"
+        }
+      ],
+      "event": "2026-12-09论文在线发布",
+      "reported": "2026-12-09",
+      "sections": [
+        {
+          "title": "多个气泡可能共同塑造气体长带",
+          "paragraphs": [
+            "团队用恒星光谱、距离和尘埃消光绘制三维地图。约89%的受调查大质量恒星形成区与候选壳层接触，随机比较约为62%。壳层几何与年轻恒星运动提示，拉德克利夫波可能与多个扩张的气泡有关。"
+          ],
+          "sourceUrls": [
+            "https://www.nature.com/articles/s41586-026-11364-z",
+            "https://phys.org/news/2026-12-milky-superbubbles-radcliffe-sculpt-galaxy.html",
+            "https://www.cas.cn/cm/202612/t20261211_5126330.shtml"
+          ]
+        }
+      ],
+      "details": [
+        "团队用恒星光谱、距离和尘埃消光绘制三维地图。约89%的受调查大质量恒星形成区与候选壳层接触，随机比较约为62%。壳层几何与年轻恒星运动提示，拉德克利夫波可能与多个扩张的气泡有关。"
+      ],
+      "update": "跨窗口补报。补报同行评审的三维尘埃图结果和比较口径。",
+      "crossWindow": true,
+      "evidence": "30个结构为研究识别的候选；对气体长带起源的解释来自观测与模型。",
+      "glossary": [
+        {
+          "term": "超级气泡",
+          "definition": "由多颗恒星的恒星风和超新星活动在星际介质中吹出的巨大低密度空腔。",
+          "url": "https://zh.wikipedia.org/wiki/超級氣泡"
+        },
+        {
+          "term": "拉德克利夫波",
+          "definition": "太阳附近银河系内一条延伸约8,800光年的连续气体结构，包括多个恒星形成区。",
+          "url": "https://zh.wikipedia.org/wiki/拉德克利夫波"
+        }
+      ]
+    },
+    {
+      "level": "B",
+      "id": "japan-oita-training-aircraft-search-same-model-parts-20261211",
+      "channel": "社会、文化与公共政策",
+      "region": "日韩",
+      "title": "日本大分失联训练机搜寻中回收疑似部件，搜救仍在继续",
+      "summary": "日本媒体报道，海上保安厅在爱媛县附近海域回收多个漂浮物，其中有部件与失联训练机同型。",
+      "topic": {
+        "id": "japan-oita-training-aircraft-search",
+        "label": "日本大分训练飞机失联"
+      },
+      "source": "日本电视台",
+      "url": "https://news.ntv.co.jp/category/society/844bb34551bc4b99981cb03e0e96c8e3",
+      "sources": [
+        {
+          "name": "TBS",
+          "url": "https://newsdig.tbs.co.jp/articles/-/3151872"
+        },
+        {
+          "name": "朝日电视台",
+          "url": "https://news.tv-asahi.co.jp/news_society/articles/000554508.html"
+        }
+      ],
+      "event": "日本当地时间2026-12-11下午回收漂浮物",
+      "reported": "2026-12-11",
+      "sections": [
+        {
+          "title": "搜救人员核对回收物",
+          "paragraphs": [
+            "日本电视台援引搜救信息说，现场回收到的部分漂浮物与失联飞机同型机的部件一致。朝日电视台报道，海上保安厅下午约3时回收疑似碎片。机上为两名教官和一名学员，报道发布时三人仍下落不明。"
+          ],
+          "sourceUrls": [
+            "https://news.ntv.co.jp/category/society/844bb34551bc4b99981cb03e0e96c8e3",
+            "https://newsdig.tbs.co.jp/articles/-/3151872",
+            "https://news.tv-asahi.co.jp/news_society/articles/000554508.html"
+          ]
+        }
+      ],
+      "details": [
+        "日本电视台援引搜救信息说，现场回收到的部分漂浮物与失联飞机同型机的部件一致。朝日电视台报道，海上保安厅下午约3时回收疑似碎片。机上为两名教官和一名学员，报道发布时三人仍下落不明。"
+      ],
+      "update": "跨窗口补报。在已刊失联和油迹基础上补报回收情况及同型比对。",
+      "crossWindow": true,
+      "evidence": "匹配同型部件为搜救线索，机体位置、回收物确切归属和人员状况仍待确认。",
+      "reportedAt": "2026-12-11T18:24:00+09:00"
+    },
+    {
+      "level": "B",
+      "id": "india-uzbekistan-migrant-workers-first-group-returned-20261211",
+      "channel": "社会、文化与公共政策",
+      "region": "南亚",
+      "title": "乌兹别克斯坦欠薪争议后，首批印度工人返回贾坎德邦",
+      "summary": "《印度快报》采访确认，约15名工人在12月9日和10日返乡。当地劳工部门正为仍在乌兹别克斯坦的工人协调返程机票。",
+      "topic": {
+        "id": "india-uzbekistan-migrant-workers-wage-dispute",
+        "label": "在乌兹别克斯坦务工的印度工人"
+      },
+      "source": "《印度快报》",
+      "url": "https://indianexpress.com/article/india/jharkhand-workers-return-from-uzbekistan-11000591/",
+      "sources": [
+        {
+          "name": "印度国家人权委员会／新闻信息局",
+          "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2345955&lang=2&reg=48"
+        }
+      ],
+      "event": "印度当地2026-12-09至12-10首批返乡",
+      "reported": "2026-12-11",
+      "sections": [
+        {
+          "title": "首批人员到家，其余仍待返程",
+          "paragraphs": [
+            "印度国家人权委员会12月5日要求外交部就约71名工人被困的报道提供说明。《印度快报》采访了已回国的工人及贾坎德邦劳工部门，后者证实仍在安排其他工人的机票。受访工人说，他们已收到此前工作的欠薪，停工抗议期间的工资仍有争议。"
+          ],
+          "sourceUrls": [
+            "https://indianexpress.com/article/india/jharkhand-workers-return-from-uzbekistan-11000591/",
+            "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2345955&lang=2&reg=48"
+          ]
+        }
+      ],
+      "details": [
+        "印度国家人权委员会12月5日要求外交部就约71名工人被困的报道提供说明。《印度快报》采访了已回国的工人及贾坎德邦劳工部门，后者证实仍在安排其他工人的机票。受访工人说，他们已收到此前工作的欠薪，停工抗议期间的工资仍有争议。"
+      ],
+      "update": "跨窗口补报。在此前被困线索基础上核实首批人员返乡及其余人员的安排。",
+      "crossWindow": true,
+      "evidence": "首批返乡和政府协调依据直接采访，工资到账为受访工人的说法。",
+      "reportedAt": "2026-12-11T05:30:00+05:30"
+    },
+    {
+      "level": "B",
+      "id": "turkey-central-bank-holds-policy-rate-36-20261210",
+      "channel": "宏观经济",
+      "region": "欧洲",
+      "title": "土耳其央行维持政策利率在36%",
+      "summary": "土耳其央行12月10日维持一周回购招标利率36%，隔夜借贷利率也保持原水平。",
+      "topic": {
+        "id": "turkey-monetary-policy",
+        "label": "土耳其货币政策"
+      },
+      "source": "土耳其央行",
+      "url": "https://tcmb.gov.tr/wps/wcm/connect/EN/TCMB+EN/Main+Menu/Announcements/Press+Releases/2026/ANO2026-53",
+      "sources": [
+        {
+          "name": "安纳多卢通讯社",
+          "url": "https://www.aa.com.tr/en/economy/turkish-central-bank-keeps-policy-rate-at-36-as-disinflation-continues/4154386"
+        }
+      ],
+      "event": "土耳其当地2026-12-10议息决定",
+      "reported": "2026-12-10",
+      "sections": [
+        {
+          "title": "继续关注需求减弱与能源风险",
+          "paragraphs": [
+            "央行同时维持隔夜贷款利率39%和隔夜借款利率34.5%。政策委员会称，基础通胀趋势继续放缓，国内需求减弱更明显，地缘政治仍令物价面临上行风险。会议纪要将在五个工作日内公布。"
+          ],
+          "sourceUrls": [
+            "https://tcmb.gov.tr/wps/wcm/connect/EN/TCMB+EN/Main+Menu/Announcements/Press+Releases/2026/ANO2026-53",
+            "https://www.aa.com.tr/en/economy/turkish-central-bank-keeps-policy-rate-at-36-as-disinflation-continues/4154386"
+          ]
+        }
+      ],
+      "details": [
+        "央行同时维持隔夜贷款利率39%和隔夜借款利率34.5%。政策委员会称，基础通胀趋势继续放缓，国内需求减弱更明显，地缘政治仍令物价面临上行风险。会议纪要将在五个工作日内公布。"
+      ],
+      "update": "跨窗口补报。补报12月会议的利率决定和政策委员会判断。",
+      "crossWindow": true,
+      "evidence": "利率及会议安排以央行公告为准，通胀前景为政策委员会评估。"
+    },
+    {
+      "level": "B",
+      "id": "europol-online-illegal-hate-speech-3032-referral-20261211",
+      "channel": "社会、文化与公共政策",
+      "region": "欧洲",
+      "title": "欧洲刑警组织称12国协作识别3032个涉嫌违法的仇恨言论链接",
+      "summary": "欧洲刑警组织称，由比利时和爱尔兰共同牵头的跨国行动，涉及27个平台。",
+      "topic": {
+        "id": "europol-online-hate-speech-referrals",
+        "label": "欧洲网络仇恨言论执法协作"
+      },
+      "source": "欧洲刑警组织",
+      "url": "https://www.europol.europa.eu/media-press/newsroom/news/europol-leads-major-referral-action-day-against-online-hate-speech-across-europe",
+      "sources": [],
+      "event": "2026-12-11公布本周协作行动情况",
+      "reported": "2026-12-11",
+      "sections": [
+        {
+          "title": "执法机构汇总跨平台线索",
+          "paragraphs": [
+            "欧洲刑警组织称，12国执法部门合作汇总3,032个其认为涉及违法仇恨言论的网址，包括暴力威胁和煽动仇恨犯罪的内容。该机构协助把有关内容转交平台并提出删除请求。通报提供的是识别及转介数据。"
+          ],
+          "sourceUrls": [
+            "https://www.europol.europa.eu/media-press/newsroom/news/europol-leads-major-referral-action-day-against-online-hate-speech-across-europe"
+          ]
+        }
+      ],
+      "details": [
+        "欧洲刑警组织称，12国执法部门合作汇总3,032个其认为涉及违法仇恨言论的网址，包括暴力威胁和煽动仇恨犯罪的内容。该机构协助把有关内容转交平台并提出删除请求。通报提供的是识别及转介数据。"
+      ],
+      "update": "跨窗口补报。收录欧洲刑警组织公布的行动范围和识别量。",
+      "crossWindow": true,
+      "evidence": "链接数和涉及范围为欧洲刑警组织执法通报，实际删除量和各国司法结果尚未公布。"
+    }
+  ],
+  "market": [
+    {
+      "title": "北京时间16:07欧洲STOXX 600早盘跌1.6%，报637.56点",
+      "url": "https://www.investing.com/news/economy-news/european-shares-head-for-weekly-loss-as-hawkish-fed-outlook-ai-concerns-weigh-5081282"
+    }
+  ],
+  "schedule": [
+    {
+      "date": "2026-12-12",
+      "title": "北京时间08:00东京全民健康覆盖高级别论坛",
+      "url": "https://www.who.int/news-room/events/detail/2026/12/12/default-calendar/universal-health-coverage-(uhc)-high-level-forum-2026"
+    },
+    {
+      "date": "2026-12-17",
+      "title": "英国央行利率决定",
+      "url": "https://www.bankofengland.co.uk/monetary-policy/upcoming-mpc-dates"
+    },
+    {
+      "date": "2026-12-17",
+      "title": "欧洲央行货币政策会议及记者会",
+      "url": "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html"
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 8
+  }
+}
