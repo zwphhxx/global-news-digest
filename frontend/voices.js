@@ -136,9 +136,10 @@ function archiveItem({report, matchingSections}, context) {
   title.append(reportLink(report.headline, report, context));
   copy.append(title);
   if (report.recoveredAt) copy.append(node("p", "补档", "voices-coverage"));
-  if (matchingSections.length) {
+  const topicsToShow = matchingSections.filter(({index}) => index !== 0 || report.sections[0].title.trim() !== report.headline.trim());
+  if (topicsToShow.length) {
     const topics = node("ul", "", "voices-archive-topics");
-    for (const {index} of matchingSections) {
+    for (const {index} of topicsToShow) {
       const row = node("li");
       row.append(reportLink(report.sections[index].title, report, context, index));
       topics.append(row);
@@ -160,14 +161,14 @@ function archiveImage(report, matchingSections, context) {
   const label = section ? report.sections[section.index].title : report.headline;
   const anchor = reportLink("", report, context, section?.index);
   anchor.className = "voices-archive-photo";
-  anchor.setAttribute("aria-label", photo.kind === "editorial-illustration" ? `${label}（AI 插画）` : label);
+  anchor.setAttribute("aria-label", label);
   const image = node("img", "", "thumb");
   image.src = url;
   image.alt = photo.alt;
   image.loading = "lazy";
   image.decoding = "async";
   image.addEventListener("error", () => anchor.remove(), {once: true});
-  anchor.append(image);
+  anchor.append(image, node("span", mediaKind(photo), "media-caption media-kind"));
   return anchor;
 }
 
@@ -225,6 +226,12 @@ function imageUrl(photo) {
   return "";
 }
 
+function mediaKind(photo) {
+  if (photo.kind === "editorial-illustration") return "AI 插画";
+  if (photo.kind === "event-photo") return "现场照片";
+  return "资料图";
+}
+
 function cover(photo, section = false) {
   const url = imageUrl(photo);
   if (!url) return null;
@@ -240,21 +247,47 @@ function cover(photo, section = false) {
   }
   image.addEventListener("error", () => { figure.hidden = true; }, {once: true});
 
-  const type = photo.kind === "editorial-illustration" ? "AI 主题插画" : photo.kind === "event-photo" ? "现场照片" : "资料照";
-  const caption = node("figcaption");
-  caption.append(document.createTextNode(`${type} · ${photo.label || photo.alt} · `),
+  const type = mediaKind(photo);
+  const description = (photo.label || photo.alt).replace(
+    /^(?:AI\s*(?:主题)?插画|现场照片|资料[照图])\s*(?:[·：:]\s*|$)/u, "");
+  const caption = node("figcaption", "", "media-caption");
+  caption.append(node("span", type, "media-kind"),
+    document.createTextNode(description ? ` · ${description} · ` : " · "),
     sourceLink({label: photo.credit, url: photo.creditUrl}), document.createTextNode(" · "),
     sourceLink({label: photo.license, url: photo.licenseUrl}));
   figure.append(image, caption);
   return figure;
 }
 
+function correctionNote(corrections) {
+  if (!corrections?.length) return null;
+  const note = node("details", "", "revision-note");
+  const latest = corrections.map(entry => entry.revisedAt).sort().at(-1);
+  const date = latest && Number.isFinite(Date.parse(latest)) ? `（${readableDay.format(new Date(latest))}）` : "";
+  note.append(node("summary", `更正说明${date}`));
+  for (const entry of corrections) {
+    const reason = node("p", entry.reason);
+    for (const [index, url] of (entry.sources || []).entries()) {
+      reason.append(" ", sourceLink({label: `依据 ${index + 1}`, url}));
+    }
+    note.append(reason);
+  }
+  return note;
+}
+
+function reportSummary(report) {
+  const summary = report.summary || "";
+  const workflowSentence = /^(?:本期|本时段)(?:检查了|检索了|查阅了|回查了|核对了|抓取了|采集了|筛查了)[^。！？]*[。！？]?\s*/u;
+  return summary.replace(workflowSentence, "").trim();
+}
+
 function sectionContent(section, report, context, index, paragraph) {
   const block = node("section", "", "voices-section");
-  const title = node("h2", section.title);
-  title.id = `article-section-${index + 1}`;
-  title.tabIndex = -1;
-  block.append(title);
+  const duplicatesHeadline = index === 0 && section.title.trim() === report.headline.trim();
+  const heading = duplicatesHeadline ? block : node("h2", section.title);
+  heading.id = `article-section-${index + 1}`;
+  heading.tabIndex = -1;
+  if (!duplicatesHeadline) block.append(heading);
   if (section.companies?.length) {
     const companies = paragraph(section.companies.map(company => company.term).join("、"));
     companies.className = "company-names";
@@ -283,6 +316,8 @@ function sectionContent(section, report, context, index, paragraph) {
     references.append(sourceLink({label: company.term + "公司资料", url: company.url}));
   }
   if (references.childElementCount) block.append(references);
+  const revisions = correctionNote(section.corrections);
+  if (revisions) block.append(revisions);
   return block;
 }
 
@@ -310,10 +345,12 @@ export function renderVoices(app, query, data, createTextRenderer, bookmark) {
   save.setAttribute("aria-pressed", String(state.saved));
   const meta = node("div", "", "report-byline");
   meta.append(period, save);
+  if (report.recoveredAt) period.append(" · 补档");
   header.append(desk, node("h1", report.headline), meta);
   article.append(header);
-  const duplicateSummary = report.sections.length === 1 && report.summary === report.sections[0].paragraphs[0];
-  if (!duplicateSummary) article.append(node("p", report.summary, "dek"));
+  const summary = reportSummary(report);
+  const duplicateSummary = summary === report.sections[0]?.paragraphs[0];
+  if (summary && !duplicateSummary) article.append(node("p", summary, "dek"));
   const photo = cover(report.photo);
   if (photo) article.append(photo);
 
@@ -327,13 +364,8 @@ export function renderVoices(app, query, data, createTextRenderer, bookmark) {
   report.sections.forEach((section, index) => body.append(sectionContent(section, report, query, index, paragraph)));
   article.append(body);
 
-  if (report.recoveredAt) article.append(node("p", "本期为事后补档，依据仍可查到的带时间记录来源。", "voices-coverage"));
-  if (report.coverage) {
-    const {statements, trends, discussions, sourcesRead, sourcesTotal, unavailable} = report.coverage;
-    const note = node("p", `本期${report.recoveredAt ? "回查" : "查阅"} ${sourcesRead}/${sourcesTotal} 个入口，新线索包括 ${statements} 条公开发言、${trends} 条地区热搜、${discussions} 条社区讨论。`, "voices-coverage");
-    if (unavailable.length) note.append(document.createTextNode(` 本期暂未读到 ${unavailable.join("、")}。`));
-    article.append(note);
-  }
+  const revisions = correctionNote(report.corrections);
+  if (revisions) article.append(revisions);
   const nav = node("nav", "", "voices-report-nav");
   nav.setAttribute("aria-label", "查看其他期次");
   if (reports[index + 1]) nav.append(reportLink("上一期", reports[index + 1], query));
