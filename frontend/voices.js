@@ -70,7 +70,7 @@ function searchReports(reports, context) {
   return reports.flatMap(report => {
     if (day && byDay(report.windowEnd) !== day) return [];
     const intro = normalize([report.headline, report.summary].join(" "));
-    const sections = report.sections.map(section => normalize([section.title, ...section.paragraphs].join(" ")));
+    const sections = report.sections.map(section => normalize([section.title, ...section.paragraphs, section.trendContext?.text].join(" ")));
     const full = [intro, ...sections].join(" ");
     if (keywords.some(keyword => !full.includes(keyword))) return [];
     const matchingSections = sections.map((text, index) => ({text, index}))
@@ -216,6 +216,11 @@ function sectionContent(section, report, context, index, paragraph) {
   const photo = cover(section.photo, true);
   if (photo) block.append(photo);
   block.append(...section.paragraphs.map(paragraph));
+  if (section.trendContext) {
+    const explanation = paragraph(section.trendContext.text);
+    for (const source of section.trendContext.sources) explanation.append(" ", sourceLink(source));
+    block.append(explanation);
+  }
   const references = node("div", "", "voices-references");
   for (const related of section.relatedNews) {
     const query = queryFor(report, context);
