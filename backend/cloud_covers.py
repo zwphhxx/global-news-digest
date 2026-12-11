@@ -443,9 +443,10 @@ def render_covers(content, jobs, secret, api, existing, save_row):
     seen = {path.stem for path in (content / "media").glob("*") if path.is_file()}
     for photo in existing:
         seen.update(photo_keys(photo))
-    for path in (content / "voices").glob("voices-*.json"):
-        for row in voice_photos(json.loads(path.read_text(encoding="utf-8"))):
-            seen.update(photo_keys(row.get("photo")))
+    for folder, pattern in (("voices", "voices-*.json"), ("companies", "companies-*.json")):
+        for path in (content / folder).glob(pattern):
+            for row in voice_photos(json.loads(path.read_text(encoding="utf-8"))):
+                seen.update(photo_keys(row.get("photo")))
     if any(issue.startswith("voices-") for _, issue, _ in jobs):
         if (content / "baseline/news-data.json").is_file():
             archive = json.loads((content / "baseline/news-data.json").read_text(encoding="utf-8"))

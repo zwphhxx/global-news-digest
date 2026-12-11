@@ -87,7 +87,11 @@ function startNews(archive, loadHistory) {
   const rangeUrl = (range, date, all = false, context) => href(rangeQuery(range, date, all, context));
   const isSearch = query => query.has("search");
   const isDaily = query => query.get("view") === "daily";
-  const isVoices = query => query.get("view") === "voices";
+  const reportColumns = {
+    voices: {title: "全球声音", prefix: "voice", archive: "voices-reports"},
+    companies: {title: "全球公司", prefix: "company", archive: "company-reports"},
+  };
+  const reportColumn = query => Object.hasOwn(reportColumns, query.get("view")) ? reportColumns[query.get("view")] : null;
   const isAllNews = query => query.get("view") === "all" ||
     (!query.has("view") && query.get("r") === "date") ||
     filterFields.some(key => query.get(key));
@@ -95,9 +99,11 @@ function startNews(archive, loadHistory) {
   const feedQuery = query => {
     if (query.get("view") === "saved") return new URLSearchParams({view:"saved"});
     if (isDaily(query)) return dailyQuery(selectDay(query.get("day")) || defaultDailyDay());
-    if (isVoices(query)) {
-      const copy = new URLSearchParams({view: "voices"});
-      for (const key of ["voiceIssue", "voiceDay", "voiceQuery", "voicePage"]) {
+    const column = reportColumn(query);
+    if (column) {
+      const copy = new URLSearchParams({view: query.get("view")});
+      for (const suffix of ["Issue", "Day", "Query", "Page"]) {
+        const key = column.prefix + suffix;
         if (query.has(key)) copy.set(key, query.get(key));
       }
       return copy;
@@ -699,7 +705,7 @@ function startNews(archive, loadHistory) {
     ], seen), renderText);
     const body = articleContent(story, seen, citations.links, renderText);
     const sameContext = history.state?.reader === true;
-    app.innerHTML = `<article class="article"><a class="back" href="${href(back)}"${sameContext ? " data-back-feed" : ""}>返回${isVoices(back) ? "全球声音" : back.get("view") === "saved" ? "稍后读" : isDaily(back) ? "每日重大事件" : isSearch(back) ? "搜索结果" : query.get("topic") ? "专题" : back.has("edition") ? "本期简报" : isAllNews(back) ? "全部新闻" : "要闻"}</a>
+    app.innerHTML = `<article class="article"><a class="back" href="${href(back)}"${sameContext ? " data-back-feed" : ""}>返回${reportColumn(back) ? reportColumn(back).title : back.get("view") === "saved" ? "稍后读" : isDaily(back) ? "每日重大事件" : isSearch(back) ? "搜索结果" : query.get("topic") ? "专题" : back.has("edition") ? "本期简报" : isAllNews(back) ? "全部新闻" : "要闻"}</a>
       <div class="desk">${esc(story.channel || story.category)}</div><h1 tabindex="-1">${esc(story.title)}</h1><div class="byline">${safeUrl(story.url) ? `<a target="_blank" rel="noopener noreferrer" href="${esc(safeUrl(story.url))}">${esc(story.source || "来源报道")}</a>` : ""}${sourceTime(story)}${collectionTime(entry.edition)}<button class="save-story" type="button" data-save="${esc(accessKey(entry))}" aria-pressed="${savedArticles().has(accessKey(entry))}">${savedArticles().has(accessKey(entry)) ? "已收藏" : "收藏"}</button></div>${dek}${quickNotes}
       ${picture(story)}
       <div class="body">${body}${supportingVisuals(story)}${articleGlossary(terms)}
@@ -720,7 +726,7 @@ function startNews(archive, loadHistory) {
     return Boolean(target);
   }
   let archiveRequest;
-  let voicesRequest, voicesPage;
+  const reportRequests = new Map(), reportPages = new Map();
   let renderVersion = 0;
   let renderedSearch;
   const articleFragment = hash => /^#(?:source|article-section)-\d+$/u.test(hash || "") && document.getElementById(hash.slice(1));
@@ -733,25 +739,28 @@ function startNews(archive, loadHistory) {
     const query = params();
     const version = ++renderVersion;
     const options = {restore, focus, scroll};
-    if (isVoices(query) && !query.has("story")) {
-      if (voicesPage) {
+    const column = reportColumn(query);
+    if (column && !query.has("story")) {
+      if (reportPages.has(column.archive)) {
         renderPage(query, options);
         return;
       }
-      app.innerHTML = '<p class="empty" role="status">正在读取全球声音…</p>';
+      app.innerHTML = `<p class="empty" role="status">正在读取${column.title}…</p>`;
       const moduleUrl = document.querySelector("script[data-voices-src]").dataset.voicesSrc;
-      voicesRequest ||= Promise.all([import(moduleUrl), getJson("./voices-reports.json")]).then(([module, data]) => {
-        if (data.schema !== "GLOBAL_VOICE_REPORTS_V1") throw new Error("Incomplete voices data");
-        voicesPage = () => module.renderVoices(app, params(), data, report => termHighlighter(glossaryEntries(report)));
-      }).catch(error => {
-        voicesRequest = null;
-        throw error;
-      });
-      voicesRequest.then(() => {
+      if (!reportRequests.has(column.archive)) {
+        const request = Promise.all([import(moduleUrl), getJson(`./${column.archive}.json`)]).then(([module, data]) => {
+          reportPages.set(column.archive, query => module.renderVoices(app, query, data, report => termHighlighter(glossaryEntries(report))));
+        }).catch(error => {
+          reportRequests.delete(column.archive);
+          throw error;
+        });
+        reportRequests.set(column.archive, request);
+      }
+      reportRequests.get(column.archive).then(() => {
         if (version === renderVersion) renderPage(query, options);
       }).catch(() => {
         if (version !== renderVersion) return;
-        app.innerHTML = '<p class="empty" role="alert">全球声音暂时无法读取。<button type="button">重试</button></p>';
+        app.innerHTML = `<p class="empty" role="alert">${column.title}暂时无法读取。<button type="button">重试</button></p>`;
         app.querySelector("button").addEventListener("click", () => render(options), {once: true});
       });
       return;
@@ -786,10 +795,10 @@ function startNews(archive, loadHistory) {
     const archiveView = query.get("view") === "archive" || query.has("archive");
     const dailyView = isDaily(query);
     const searchView = isSearch(query) && !archiveView && !dailyView;
-    const voicesView = isVoices(query);
-    const homeView = !voicesView && !savedView && !archiveView && !searchView && !dailyView;
+    const column = reportColumn(query);
+    const homeView = !column && !savedView && !archiveView && !searchView && !dailyView;
     for (const [id, active] of [
-      ["nav-feed", homeView], ["nav-daily", dailyView], ["nav-voices", voicesView],
+      ["nav-feed", homeView], ["nav-daily", dailyView], ["nav-voices", column?.prefix === "voice"], ["nav-companies", column?.prefix === "company"],
       ["nav-archive", archiveView], ["nav-archive-mobile", archiveView],
       ["nav-saved", savedView], ["nav-saved-mobile", savedView],
       ["nav-search", searchView], ["nav-search-mobile", searchView],
@@ -800,7 +809,7 @@ function startNews(archive, loadHistory) {
       else link.removeAttribute("aria-current");
     }
     if (query.get("story")) renderDetail(query);
-    else if (voicesView) voicesPage();
+    else if (column) reportPages.get(column.archive)(query);
     else if (savedView) renderSaved();
     else if (dailyView) renderDaily(query);
     else if (archiveView) renderArchive();
@@ -817,8 +826,8 @@ function startNews(archive, loadHistory) {
     const heading = app.querySelector("h1");
     if (heading) heading.tabIndex = -1;
     document.title = (heading?.textContent || "新闻流") + " · 全球新闻动态";
-    const readingVoice = voicesView && query.has("voiceIssue") && !query.has("story");
-    const fragment = (readingVoice || (restore && query.has("story"))) && articleFragment(location.hash);
+    const readingReport = column && query.has(column.prefix + "Issue") && !query.has("story");
+    const fragment = (readingReport || (restore && query.has("story"))) && articleFragment(location.hash);
     if (fragment) {
       focusFragment(fragment);
       return;
@@ -930,9 +939,12 @@ function startNews(archive, loadHistory) {
   app.addEventListener("submit", event => {
     if (event.target.id === "voices-filter") {
       event.preventDefault();
-      const query = new URLSearchParams({view: "voices"});
+      const current = params();
+      const column = reportColumn(current);
+      const query = new URLSearchParams({view: current.get("view")});
       const values = new FormData(event.target);
-      for (const name of ["voiceDay", "voiceQuery"]) {
+      for (const suffix of ["Day", "Query"]) {
+        const name = column.prefix + suffix;
         const value = values.get(name)?.trim();
         if (value) query.set(name, value);
       }
