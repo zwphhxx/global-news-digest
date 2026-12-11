@@ -243,9 +243,9 @@ function startNews(archive, loadHistory) {
     const why = textList(story.why)[0];
     return `${update ? `<p class="highlight-update"><strong>本次新增</strong> ${esc(update)}</p>` : ""}${why && paragraphKey(why) !== paragraphKey(update || "") ? `<p class="highlight-why"><strong>为什么重要</strong> ${esc(why)}</p>` : ""}`;
   }
-  function highlights(entries, query) {
+  function highlights(entries, query, columns) {
     const [first, ...others] = entries;
-    if (!first) return '<p class="empty">当前时段没有可展示的要闻。</p>';
+    if (!first) return '<p class="empty">当前时段没有可展示的要闻。</p>' + columns;
     const {story} = first;
     const secondary = others.map(entry => `<li><article>
       <div>${storyMeta(entry)}<h3>${titledLink(entry, query)}</h3></div>${thumbnail(entry.story)}
@@ -254,7 +254,7 @@ function startNews(archive, loadHistory) {
     return `<section aria-label="新闻列表"><article class="featured-lead">
       <div class="lead-heading">${storyMeta(first)}<h2>${titledLink(first, query)}</h2></div>${picture(story, story.photo, "lead")}
       <div class="lead-notes">${highlightNotes(story)}${topicLink(story)}</div>
-    </article>${secondary ? `<ul class="featured-list">${secondary}</ul>` : ""}</section>`;
+    </article></section>${columns}${secondary ? `<ul class="featured-list" aria-label="其余要闻">${secondary}</ul>` : ""}`;
   }
   function row(entry, query) {
     const {story} = entry;
@@ -336,18 +336,40 @@ function startNews(archive, loadHistory) {
   }
   let filtersExpanded;
   const filterLabel = open => open ? "收起筛选" : "筛选新闻";
-  function viewTabs(query, active) {
-    const range = rangeFor(query);
-    const day = query.get("day");
-    const featuredRange = range === "date" ? "24h" : range;
-    const views = [
-      ["要闻", rangeUrl(featuredRange)],
-      ["全部新闻", rangeUrl(range, day, true)],
-      ["每日回顾", href(new URLSearchParams({view: "daily", ...(selectDay(day) ? {day} : {})}))],
-      ["按期归档", "?view=archive"],
-    ];
-    return `<nav class="feed-tabs" aria-label="全球新闻视图">${views.map(([label, url]) =>
-      `<a href="${url}"${label === active ? ' aria-current="page"' : ""}>${label}</a>`).join("")}</nav>`;
+  function homeColumnPanels() {
+    return `<div class="home-columns">${Object.entries(reportColumns).map(([view, column]) =>
+      `<section class="home-column" data-home-column="${view}"><header><h2>${column.title}</h2><a class="reading-link" href="?view=${view}">查看栏目</a></header><time hidden></time><ul></ul></section>`
+    ).join("")}</div>`;
+  }
+
+  function fillHomeColumns(headlines) {
+    const newsIDs = new Set(headlines.map(entry => entry.story.id));
+    const normalize = title => title.replace(/^热搜[｜|]/u, "").replace(/[\s\p{P}]/gu, "").toLowerCase();
+    const newsTitles = new Set(headlines.map(entry => normalize(entry.story.title)));
+    for (const [view, column] of Object.entries(reportColumns)) {
+      const panel = app.querySelector(`[data-home-column="${view}"] ul`);
+      if (!panel) continue;
+      loadReportData(column).then(data => {
+        if (!panel.isConnected) return;
+        const report = data.reports.find(row => row.sections?.length);
+        if (!report) return;
+        const topics = report.sections.map((section, index) => ({
+          section, index, title: report.sections.length === 1 ? report.headline : section.title,
+        })).filter(({section, title}) => !newsTitles.has(normalize(title))
+          && !asArray(section.relatedNews).some(related => newsIDs.has(related.story))).slice(0, 2);
+        const time = readTime(report.windowEnd);
+        const timestamp = panel.previousElementSibling;
+        if (time !== null && topics.length) {
+          timestamp.dateTime = new Date(time).toISOString();
+          timestamp.textContent = `${timeText(time)}（北京时间）`;
+          timestamp.hidden = false;
+        }
+        panel.innerHTML = topics.map(({title, index}) => {
+          const url = href(new URLSearchParams({view, [column.prefix + "Issue"]: report.id}));
+          return `<li><a href="${url}#article-section-${index + 1}">${esc(title)}</a></li>`;
+        }).join("");
+      }).catch(() => {});
+    }
   }
   function renderTopic(query, entries) {
     const [latest] = entries;
@@ -380,22 +402,21 @@ function startNews(archive, loadHistory) {
       const headlines = featured(entriesShown);
       const range = rangeFor(query);
       app.innerHTML = `<header class="featured-header">
-        <h1>全球新闻</h1>
+        <h1>首页</h1>
         <p class="range-caption">${rangeNames.get(range) || "过去 24 小时"}要闻 · 精选 ${headlines.length} 条${recentTime != null ? ` · 最近出刊 ${timeText(recentTime)}（北京时间）` : ""}</p>
-        ${viewTabs(query, "要闻")}
-      </header>${highlights(headlines, query)}${renderTopics(entriesShown, query)}
+      </header>${highlights(headlines, query, homeColumnPanels())}${renderTopics(entriesShown, query)}
       <p class="all-news-link"><a class="reading-link" href="${rangeUrl(range, query.get("day"), true)}">查看全部 ${entries.length} 条新闻</a></p>`;
+      fillHomeColumns(headlines);
       return;
     }
-    const heading = searching ? "历史搜索" : edition ? entries[0]?.edition.label || "简报" : "全部新闻";
+    const heading = searching ? "历史搜索" : edition ? entries[0]?.edition.label || "简报" : "全球新闻";
     const caption = edition ? `${entries.length} 条 · 按本站收录时间倒序` : rangeCaption(query, entries);
     app.innerHTML = `<header class="section-head list-header">${edition ? '<a class="back" href="?view=archive">返回按期归档</a>' : ""}
       <div class="list-title-row"><h1>${esc(heading)}</h1>
         <button class="filter-toggle" type="button" aria-controls="edition-filters" aria-expanded="${showFilters}">${filterLabel(showFilters)}</button>
       </div>${searching ? searchForm(query) : `<p class="range-caption">${esc(caption)}</p>`}
-      ${general ? viewTabs(query, "全部新闻") : ""}
       <div class="edition-filters" id="edition-filters"${showFilters ? "" : " hidden"}>${general ? rangeBar(query) : ""}${filters(entries, query)}${general ? dateJump(query) : ""}</div></header>
-      <div class="feed"><section aria-label="新闻列表">${emptySearch ? "" : `<div class="feed-meta"><h2>${searching ? "搜索结果" : "报道列表"}</h2><span class="count">${entriesShown.length} 条</span></div>`}
+      <div class="feed"><section aria-label="新闻列表">${emptySearch ? "" : `<div class="feed-meta"><h2>${searching ? "搜索结果" : general ? "全部新闻" : "报道列表"}</h2><span class="count">${entriesShown.length} 条</span></div>`}
       ${entriesShown.length ? `<ul class="news-list">${entriesShown.map(entry => row(entry, query)).join("")}</ul>` : `<p class="empty">${emptySearch ? "输入关键词，或选择日期、频道、地区。" : "当前范围没有匹配的新闻。"}</p>`}
       </section></div>`;
   }
@@ -468,12 +489,11 @@ function startNews(archive, loadHistory) {
       <div class="daily-controls"><form id="daily-date">
         <select name="day" aria-label="简报日期">${dates.map(date => `<option value="${date}"${date === day ? " selected" : ""}>${dayText(date)}${date === today ? "（今天）" : ""}</option>`).join("")}</select>
         <button type="submit">查看</button></form>
-        <a href="${rangeUrl("date", day, true)}">查看当天全部新闻</a></div>
-      ${viewTabs(context, "每日回顾")}</header>
+        <a href="${rangeUrl("date", day, true)}">查看当天全部新闻</a></div></header>
       ${selected.length ? `<ul class="daily-list" aria-label="精选事件">${selected.map(group => dailyItem(group, context)).join("")}</ul>` : '<p class="empty">这一天暂无可纳入简报的重大事件。</p>'}`;
   }
   function renderArchive() {
-    app.innerHTML = `<header class="section-head"><h1>按期归档</h1>${viewTabs(params(), "按期归档")}</header>`
+    app.innerHTML = `<header class="section-head"><h1>按期归档</h1></header>`
       + `<section class="archive-days" aria-label="归档日期">${archiveDays().map(([day, items]) => {
         const uniqueCount = new Set(items.flatMap(({edition}) => asArray(edition.stories).map(story => story.id))).size;
         return `<div class="day-summary"><a href="${rangeUrl("date", day)}">${dayText(day)}</a><span class="count">${items.length} 期 / ${uniqueCount} 条 · <a class="daily-archive-link" href="${href(dailyQuery(day))}">重大事件</a></span></div>
@@ -763,7 +783,19 @@ function startNews(archive, loadHistory) {
     return Boolean(target);
   }
   let archiveRequest;
-  const reportRequests = new Map(), reportPages = new Map();
+  const reportRequests = new Map(), reportPages = new Map(), reportData = new Map();
+  function loadReportData(column) {
+    if (!reportData.has(column.archive)) {
+      reportData.set(column.archive, getJson(`./${column.archive}.json`).then(data => {
+        if (!Array.isArray(data.reports)) throw new Error("Incomplete column archive");
+        return data;
+      }).catch(error => {
+        reportData.delete(column.archive);
+        throw error;
+      }));
+    }
+    return reportData.get(column.archive);
+  }
   let renderVersion = 0;
   let renderedSearch;
   const articleFragment = hash => /^#(?:source|article-section)-\d+$/u.test(hash || "") && document.getElementById(hash.slice(1));
@@ -785,7 +817,7 @@ function startNews(archive, loadHistory) {
       app.innerHTML = `<p class="empty" role="status">正在读取${column.title}…</p>`;
       const moduleUrl = document.querySelector("script[data-voices-src]").dataset.voicesSrc;
       if (!reportRequests.has(column.archive)) {
-        const request = Promise.all([import(moduleUrl), getJson(`./${column.archive}.json`)]).then(([module, data]) => {
+        const request = Promise.all([import(moduleUrl), loadReportData(column)]).then(([module, data]) => {
           reportPages.set(column.archive, query => module.renderVoices(app, query, data, report => termHighlighter(glossaryEntries(report)),
             (view, issue) => {
               const key = savedReportKey(view, issue);
@@ -831,7 +863,7 @@ function startNews(archive, loadHistory) {
     if (query.get("view") === "saved" && !query.has("story")) {
       const missing = Object.entries(reportColumns).filter(([view]) => savedIssues(view).length && !savedReportLists.has(view));
       if (missing.length) {
-        Promise.all(missing.map(([view, column]) => getJson(`./${column.archive}.json`)
+        Promise.all(missing.map(([view, column]) => loadReportData(column)
           .then(data => savedReportLists.set(view, data.reports))
           .catch(() => savedReportLists.set(view, [])))).then(() => {
             if (version === renderVersion) renderPage(query, options);
@@ -849,10 +881,12 @@ function startNews(archive, loadHistory) {
     const dailyView = isDaily(query);
     const searchView = isSearch(query) && !archiveView && !dailyView;
     const column = reportColumn(query);
-    const newsView = !column && !savedView && !searchView;
+    const newsArea = !column && !savedView && !searchView;
+    const homeView = newsArea && !archiveView && !dailyView && !isAllNews(query)
+      && !query.has("topic") && !query.has("edition") && (!query.has("issue") || query.has("story"));
     for (const [id, active] of [
-      ["nav-feed", newsView], ["nav-voices", column?.prefix === "voice"], ["nav-companies", column?.prefix === "company"],
-      ["nav-saved", savedView], ["nav-saved-mobile", savedView],
+      ["nav-home", homeView], ["nav-feed", newsArea && !homeView], ["nav-voices", column?.prefix === "voice"], ["nav-companies", column?.prefix === "company"],
+      ["nav-saved", savedView],
       ["nav-search", searchView], ["nav-search-mobile", searchView],
     ]) {
       const link = document.getElementById(id);
@@ -937,9 +971,8 @@ function startNews(archive, loadHistory) {
     const state = toDetail && (history.state?.reader || !fromDetail) ? {reader: true} : {};
     if (toDetail && fromDetail && state.reader) history.replaceState(state, "", url);
     else history.pushState(state, "", url);
-    const fromTabs = anchor.closest(".feed-tabs");
-    const pointerNav = event.detail > 0 && (fromTabs || anchor.closest(".masthead nav"));
-    const focus = pointerNav ? null : fromTabs ? ".feed-tabs [aria-current]" : fromRange ? ".range-links [aria-current]" : "h1";
+    const pointerNav = event.detail > 0 && anchor.closest(".masthead nav");
+    const focus = pointerNav ? null : fromRange ? ".range-links [aria-current]" : "h1";
     render({focus, scroll: true});
   });
   app.addEventListener("pointerover", event => {
@@ -1147,7 +1180,7 @@ watchImages(document.getElementById("app"));
 const moreNavigation = document.querySelector?.(".masthead-more");
 if (moreNavigation) {
   document.addEventListener("click", event => {
-    if (moreNavigation.open && !moreNavigation.contains(event.target)) moreNavigation.open = false;
+    if (moreNavigation.open && (!moreNavigation.contains(event.target) || event.target.closest(".masthead-more-links a"))) moreNavigation.open = false;
   });
   moreNavigation.addEventListener("keydown", event => {
     if (event.key !== "Escape" || !moreNavigation.open) return;
