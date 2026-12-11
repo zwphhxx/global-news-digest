@@ -60,7 +60,8 @@
   .revision-note summary { cursor: pointer }
   .thumb-frame { margin: 0; flex: 0 0 auto; position: relative; align-self: center }
   .thumb { width: clamp(110px, 16vw, 190px); height: auto; aspect-ratio: 4 / 3; object-fit: cover; display: block }
-  .news-row article { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:start; gap:clamp(12px,3vw,32px) }
+  .news-row article { display:grid; grid-template-columns:minmax(0,1fr); align-items:start; gap:clamp(12px,3vw,32px) }
+  .news-row article:has(.thumb-frame:not([data-empty-image])) { grid-template-columns:minmax(0,1fr) auto }
   .news-row .thumb-frame { align-self:start }
   .news-row .summary { max-width:58em }
   .tagline { display: flex; align-items: center; flex-wrap: wrap; gap: 5px 10px; font: 12px/1.5 var(--sans); color: var(--muted) }
@@ -69,13 +70,15 @@
   .rank[data-rank="B"], .rank[data-rank="C"] { background: var(--soft); color: #4a504a }
   .update-label { color: var(--accent) }
   .feed { margin:28px 0 0 }
+  .news-feed { margin-top:0 }
+  .news-feed .news-list { border-top:0 }
   .feed-meta { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-bottom: 12px }
   .feed h2 { font: 800 25px var(--serif); margin: 0 }
   .count { color: var(--muted); font-size: 13px }
   .news-list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--rule) }
   .news-row { border-bottom: 1px solid var(--rule); padding: 13px 0 11px }
   .news-row.is-returned { scroll-margin-top: 14px }
-  .news-row h3 { margin: 6px 0 4px; font: 750 20px/1.5 var(--serif) }
+  .news-row :is(h2,h3) { margin: 6px 0 4px; font: 750 20px/1.5 var(--serif) }
   .news-row .summary { color: #414743; margin: 0 0 4px; font-size: 14px }
   .story-more { display: inline-block; color: var(--accent); font-size: 13px; text-decoration: none }
   .article { width:min(100%, 1000px); margin:38px auto; overflow-wrap:anywhere }
@@ -134,7 +137,7 @@
     .shell { width: calc(100% - 32px) }
     nav { gap: 1px 16px; font-size: 13px }
     .section-head { padding-top: 26px }
-    .news-row h3 { font-size: 18px }
+    .news-row :is(h2,h3) { font-size: 18px }
     .article { margin-top: 22px }
   }
 

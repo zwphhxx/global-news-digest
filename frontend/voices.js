@@ -87,54 +87,69 @@ function searchReports(reports, context) {
     const full = [intro, ...sections].join(" ");
     if (keywords.some(keyword => !full.includes(keyword))) return [];
     const matchingSections = sections.map((text, index) => ({text, index}))
-      .filter(({text}) => !keywords.length || keywords.some(keyword => text.includes(keyword)));
-    return [{report, matchingSections}];
+      .filter(({text}) => !keywords.length || keywords.some(keyword => text.includes(keyword)))
+      .map(({index}) => index);
+    return [{report, matchingSections: matchingSections.length ? matchingSections : sections.map((_, index) => index)}];
   });
 }
 
-function archiveItem({report, matchingSections}, context) {
-  const item = node("li", "", "voices-archive-item");
-  const stamp = node("time", clock.format(new Date(report.windowEnd)), "voices-archive-time");
-  stamp.dateTime = report.windowEnd;
+const voiceKinds = new Map([["statement", "公开发言"], ["trend", "地区热搜"], ["community", "社区讨论"]]);
+
+function archiveStory(report, index, context, eager) {
+  const section = report.sections[index];
+  const item = node("li", "", "voices-archive-story");
+  const article = node("article");
   const copy = node("div", "", "voices-archive-copy");
-  const title = node("h3");
-  title.append(reportLink(report.headline, report, context));
-  copy.append(title);
-  if (report.recoveredAt) copy.append(node("p", "补档", "voices-coverage"));
-  const topicsToShow = matchingSections.filter(({index}) => index !== 0 || report.sections[0].title.trim() !== report.headline.trim());
-  if (topicsToShow.length) {
-    const topics = node("ul", "", "voices-archive-topics");
-    for (const {index} of topicsToShow) {
-      const row = node("li");
-      row.append(reportLink(report.sections[index].title, report, context, index));
-      topics.append(row);
-    }
-    copy.append(topics);
+  const headline = node("h3");
+  headline.append(reportLink(section.title, report, context, index));
+  const meta = node("div", "", "tagline");
+  const kind = voiceKinds.get(section.kind);
+  if (kind) meta.append(node("span", kind, "desk"));
+  if (section.sources?.[0]) meta.append(sourceLink(section.sources[0]));
+  const background = section.trendContext?.sources?.[0];
+  if (background && !section.summary) meta.append(sourceLink({...background, label: `背景 · ${background.label}`}));
+  copy.append(meta, headline);
+  const summary = section.summary || section.trendContext?.text || section.paragraphs?.[0];
+  if (summary) copy.append(node("p", summary, "voices-archive-summary"));
+  article.append(copy);
+
+  const sectionPhoto = imageUrl(section.photo) ? section.photo : null;
+  const photo = sectionPhoto || (index === 0 && section.title.trim() === report.headline.trim() ? report.photo : null);
+  const url = imageUrl(photo);
+  if (url) {
+    const anchor = reportLink("", report, context, index);
+    anchor.className = "voices-archive-photo";
+    anchor.setAttribute("aria-label", section.title);
+    anchor.setAttribute("data-image-pending", "");
+    const image = node("img", "", "thumb");
+    image.alt = "";
+    image.loading = eager ? "eager" : "lazy";
+    image.decoding = "async";
+    image.addEventListener("load", () => anchor.removeAttribute("data-image-pending"), {once: true});
+    image.addEventListener("error", () => anchor.remove(), {once: true});
+    anchor.append(image, node("span", mediaKind(photo), "media-caption media-kind"));
+    article.append(anchor);
+    image.src = url;
   }
-  item.append(stamp, copy);
-  const image = archiveImage(report, matchingSections, context);
-  if (image) item.append(image);
+  item.append(article);
   return item;
 }
 
-function archiveImage(report, matchingSections, context) {
-  const coverUrl = normalize(setting(context, "Query")) ? "" : imageUrl(report.photo);
-  const section = coverUrl ? undefined : matchingSections.find(({index}) => imageUrl(report.sections[index].photo));
-  const photo = section ? report.sections[section.index].photo : report.photo;
-  const url = coverUrl || (section && imageUrl(photo));
-  if (!url) return null;
-  const label = section ? report.sections[section.index].title : report.headline;
-  const anchor = reportLink("", report, context, section?.index);
-  anchor.className = "voices-archive-photo";
-  anchor.setAttribute("aria-label", label);
-  const image = node("img", "", "thumb");
-  image.src = url;
-  image.alt = photo.alt;
-  image.loading = "lazy";
-  image.decoding = "async";
-  image.addEventListener("error", () => anchor.remove(), {once: true});
-  anchor.append(image, node("span", mediaKind(photo), "media-caption media-kind"));
-  return anchor;
+function archiveItem({report, matchingSections}, context, firstReport) {
+  const item = node("li", "", "voices-archive-item");
+  const meta = node("div", "", "voices-issue-meta");
+  const stamp = node("time", clock.format(new Date(report.windowEnd)), "collection-time");
+  stamp.dateTime = report.windowEnd;
+  stamp.title = "本期截止时间（北京时间）";
+  meta.append(stamp);
+  if (report.recoveredAt) meta.append(node("span", "补档"));
+  meta.append(reportLink("查看整期", report, context));
+  const stories = node("ul", "", "voices-archive-stories");
+  matchingSections.forEach((index, position) => {
+    stories.append(archiveStory(report, index, context, firstReport && position < 2));
+  });
+  item.append(meta, stories);
+  return item;
 }
 
 function renderArchive(app, context, reports) {
@@ -150,14 +165,17 @@ function renderArchive(app, context, reports) {
     clear.className = "reading-link";
     header.append(clear);
   }
+  if (results.length) {
+    const count = results.reduce((total, item) => total + item.matchingSections.length, 0);
+    header.append(node("p", `${count} 条 · ${results.length} 期`, "voices-archive-count range-caption"));
+  }
   view.append(header);
   if (!results.length) {
     view.append(node("p", reports.length ? "没有符合筛选条件的综述。" : "首篇综述正在准备中。", "empty"));
-  } else {
-    view.append(node("p", `${results.length} 期`, "voices-archive-count range-caption"));
   }
   const groups = new Map();
-  for (const item of results.slice((page - 1) * pageSize, page * pageSize)) {
+  const pageReports = results.slice((page - 1) * pageSize, page * pageSize);
+  for (const [position, item] of pageReports.entries()) {
     const day = byDay(item.report.windowEnd);
     if (!groups.has(day)) {
       const group = node("section", "", "voices-archive-day");
@@ -166,7 +184,7 @@ function renderArchive(app, context, reports) {
       view.append(group);
       groups.set(day, list);
     }
-    groups.get(day).append(archiveItem(item, context));
+    groups.get(day).append(archiveItem(item, context, position === 0));
   }
   if (pages > 1) {
     const nav = node("nav", "", "voices-report-nav");
