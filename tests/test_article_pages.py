@@ -3,7 +3,7 @@ import sys
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "backend"))
-from article_pages import exhibit_tables
+from article_pages import company_cards, exhibit_tables
 
 
 class StaticExhibits(unittest.TestCase):
@@ -19,3 +19,12 @@ class StaticExhibits(unittest.TestCase):
         self.assertIn('<th scope="row">换股比例</th><td>0.14625</td>', html)
         self.assertIn('aria-labelledby="article-exhibit-1" tabindex="0"', html)
         self.assertIn('href="https://regulator.example.org/report"', html)
+
+    def test_static_company_profile_keeps_source_and_escapes_definition(self):
+        entry = {"term": "公司A", "definition": "主营 <零件>", "url": "https://issuer.example.com/company"}
+        html = company_cards({"companies": [entry], "sections": [{"companies": [entry]}]})
+        self.assertIn("<h2>公司资料</h2>", html)
+        self.assertEqual(html.count("<dt>公司A</dt>"), 1)
+        self.assertIn("主营 &lt;零件&gt;", html)
+        self.assertIn('href="https://issuer.example.com/company"', html)
+        self.assertNotIn("名词解释", html)

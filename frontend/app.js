@@ -875,7 +875,7 @@ function startNews(archive, loadHistory, indexed = false) {
     return `${evidence}${illustration}`;
   }
   function glossaryEntries(story) {
-    const companies = asArray(story.sections).flatMap(section => asArray(section.companies));
+    const companies = [...asArray(story.companies), ...asArray(story.sections).flatMap(section => asArray(section.companies))];
     const sections = asArray(story.sections).flatMap(section => asArray(section.glossary));
     const entries = [...asArray(story.glossary), ...sections, ...companies.map(item => ({...item, type: "company"}))];
     const accepted = new Map();
@@ -883,11 +883,14 @@ function startNews(archive, loadHistory, indexed = false) {
       const term = typeof entry?.term === "string" ? entry.term.trim() : "";
       const definition = typeof entry?.definition === "string" ? entry.definition.trim() : "";
       const source = safeUrl(entry?.url);
-      if (!term || !definition || !source || accepted.has(term)) continue;
+      const isCompany = entry?.type === "company";
+      const key = JSON.stringify([isCompany, term]);
+      if (!term || !definition || !source || accepted.has(key)) continue;
       const url = new URL(source);
       if (url.username || url.password) continue;
-      if (entry.type !== "company" && (!/^(zh|en)\.wikipedia\.org$/u.test(url.host) || !/^\/wiki\/[^/]/u.test(url.pathname))) continue;
-      accepted.set(term, {term, definition, source, aliases: textList(entry.aliases).map(alias => alias.trim())});
+      if (!isCompany && (!/^(zh|en)\.wikipedia\.org$/u.test(url.host) || !/^\/wiki\/[^/]/u.test(url.pathname))) continue;
+      accepted.set(key, {term, definition, source, isCompany,
+        aliases: textList(entry.aliases).map(alias => alias.trim()).filter(Boolean)});
     }
     return [...accepted.values()];
   }
@@ -924,8 +927,9 @@ function startNews(archive, loadHistory, indexed = false) {
     };
   }
   function articleGlossary(entries) {
-    if (!entries.length) return "";
-    const rows = entries.map(({term, definition}) => `<div><dt>${esc(term)}</dt><dd>${esc(definition)}</dd></div>`);
+    const glossary = entries.filter(entry => !entry.isCompany);
+    if (!glossary.length) return "";
+    const rows = glossary.map(({term, definition}) => `<div><dt>${esc(term)}</dt><dd>${esc(definition)}</dd></div>`);
     return `<h2>名词解释</h2><dl class="article-glossary">${rows.join("")}</dl>`;
   }
   let activeTerm;
@@ -1130,15 +1134,11 @@ function startNews(archive, loadHistory, indexed = false) {
     if (precise !== null) return `<time datetime="${esc(value)}">${label} ${dateOf(precise)} ${timeOf(precise)}（北京时间）</time>`;
     return date ? `<time datetime="${date}">${label} ${dayText(date)}</time>` : "";
   }
-  function companyCards(body) {
-    const companies = [...asArray(body.companies), ...asArray(body.sections).flatMap(part => asArray(part.companies))];
-    const distinct = new Map(companies.filter(company => company?.term && company.definition).map(company => [company.term, company]));
-    if (!distinct.size) return "";
-    const rows = [...distinct.values()].map(company => {
-      const source = safeUrl(company.url);
-      return `<div><dt>${esc(company.term)}</dt><dd>${esc(company.definition)}${source
-        ? ` <a href="${esc(source)}" target="_blank" rel="noopener noreferrer">资料来源</a>` : ""}</dd></div>`;
-    });
+  function companyCards(entries) {
+    const companies = entries.filter(entry => entry.isCompany);
+    if (!companies.length) return "";
+    const rows = companies.map(({term, definition, source}) =>
+      `<div><dt>${esc(term)}</dt><dd>${esc(definition)} <a href="${esc(source)}" target="_blank" rel="noopener noreferrer">资料来源</a></dd></div>`);
     return `<section class="company-cards"><h2>公司资料</h2><dl class="article-glossary">${rows.join("")}</dl></section>`;
   }
   function revisedDetails(revision) {
@@ -1163,12 +1163,12 @@ function startNews(archive, loadHistory, indexed = false) {
     }
     const {item, body} = record;
     const story = {...body, ...contentStory(item), sources:item.sources};
-    const glossaryStory = {...body, sections: asArray(body.sections).map(part => ({...part, companies:[]}))};
-    const glossary = glossaryEntries(glossaryStory);
-    const renderText = termHighlighter(glossary);
+    const terms = glossaryEntries(body);
+    const renderText = termHighlighter(terms);
     const citations = articleSources(story);
     const seen = new Set();
     const summary = newText(item.summary, seen);
+    const lead = summary.length ? `<div class="dek">${articleParagraphs(summary, renderText)}</div>` : "";
     const facts = item.kind === "news" ? articleContent(story, seen, citations.links, renderText, item.format)
       : articleReportParagraphs(newText(body.paragraphs, seen), renderText)
         + articleParagraphs(newText(body.trendContext?.text, seen), renderText)
@@ -1187,8 +1187,8 @@ function startNews(archive, loadHistory, indexed = false) {
     app.innerHTML = `<article class="article">${backLink}<header><p class="desk">${contentKinds[item.kind]}${item.kind === "voice" && voiceType ? ` · ${voiceType}` : ""}</p>
       <h1 tabindex="-1">${esc(item.title)}</h1><div class="byline">${times}<button class="save-story" type="button"
       data-save="${contentSaveToken(item.contentId)}" aria-pressed="${isSaved}">${isSaved ? "已收藏" : "收藏"}</button></div></header>
-      ${summary.length ? `<div class="dek">${articleParagraphs(summary, renderText)}</div>` : ""}${picture(story)}
-      <div class="body">${facts}${supportingVisuals(story)}${companyCards(body)}${articleGlossary(glossary)}
+      ${lead}${picture(story)}
+      <div class="body">${facts}${supportingVisuals(story)}${companyCards(terms)}${articleGlossary(terms)}
       ${citations.list ? `<h2>原文与来源</h2><ol class="all-links">${citations.list}</ol>` : ""}
       ${references.length ? `<ul class="content-related">${references.join("")}</ul>` : ""}${revisedDetails(item.revision)}${more}</div></article>`;
   }

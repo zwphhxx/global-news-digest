@@ -66,6 +66,21 @@ def exhibit_tables(body):
     return "".join(tables)
 
 
+def company_cards(body):
+    details = {}
+    for section in (body, *body.get("sections", [])):
+        for row in section.get("companies", []):
+            term, definition, url = (row.get("term"), row.get("definition"), row.get("url"))
+            if isinstance(term, str) and term.strip() and isinstance(definition, str) and definition.strip() and public_url(url):
+                details.setdefault(term.strip(), (definition.strip(), url))
+    if not details:
+        return ""
+    cards = "".join(f'<div><dt>{escape(term)}</dt><dd>{escape(definition)} '
+                    f'<a href="{escape(url)}" rel="noopener noreferrer">资料来源</a></dd></div>'
+                    for term, (definition, url) in details.items())
+    return f'<section class="company-cards"><h2>公司资料</h2><dl class="article-glossary">{cards}</dl></section>'
+
+
 def main_content(record):
     item, body = record["item"], record["body"]
     sections = body.get("sections", [])
@@ -90,7 +105,7 @@ def main_content(record):
         f'<main id="app" class="shell" tabindex="-1" data-content-id="{item["contentId"]}">'
         f'<article class="article"><header><p class="range-caption">{NAMES[item["kind"]]} {date}</p>'
         f'<h1>{escape(item["title"])}</h1><p class="dek">{escape(item["summary"])}</p></header>'
-        f'{cover_html(item)}<div class="body">{text}{exhibit_tables(body)}</div>'
+        f'{cover_html(item)}<div class="body">{text}{exhibit_tables(body)}{company_cards(body)}</div>'
         + (f'<section aria-label="来源"><h2>来源</h2><ul class="all-links">{origins}</ul></section>' if origins else "")
         + "</article></main>"
     )
