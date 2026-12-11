@@ -354,19 +354,21 @@ function startNews(archive, loadHistory) {
     if (general && !all) {
       const headlines = featured(entriesShown);
       const range = rangeFor(query);
-      app.innerHTML = `${viewTabs(query, false)}<header class="featured-header">
+      app.innerHTML = `<header class="featured-header">
         <h1>${rangeNames.get(range) || "过去 24 小时"}要闻</h1>
         <p class="range-caption">精选 ${headlines.length} 条${recentTime != null ? ` · 最近出刊 ${timeText(recentTime)}（北京时间）` : ""}</p>
+        ${viewTabs(query, false)}
       </header>${highlights(headlines, query)}${renderTopics(entriesShown, query)}
       <p class="all-news-link"><a class="reading-link" href="${rangeUrl(range, query.get("day"), true)}">查看全部 ${entries.length} 条新闻</a></p>`;
       return;
     }
     const heading = searching ? "历史搜索" : edition ? entries[0]?.edition.label || "简报" : "全部新闻";
     const caption = edition ? `${entries.length} 条 · 按本站收录时间倒序` : rangeCaption(query, entries);
-    app.innerHTML = `${general ? viewTabs(query, true) : ""}<header class="section-head list-header">${edition ? '<a class="back" href="?r=24h">返回要闻</a>' : ""}
+    app.innerHTML = `<header class="section-head list-header">${edition ? '<a class="back" href="?r=24h">返回要闻</a>' : ""}
       <div class="list-title-row"><h1>${esc(heading)}</h1>
         <button class="filter-toggle" type="button" aria-controls="edition-filters" aria-expanded="${showFilters}">${filterLabel(showFilters)}</button>
       </div>${searching ? searchForm(query) : `<p class="range-caption">${esc(caption)}</p>`}
+      ${general ? viewTabs(query, true) : ""}
       <div class="edition-filters" id="edition-filters"${showFilters ? "" : " hidden"}>${general ? rangeBar(query) : ""}${filters(entries, query)}${general ? dateJump(query) : ""}</div></header>
       <div class="feed"><section aria-label="新闻列表">${emptySearch ? "" : `<div class="feed-meta"><h2>${searching ? "搜索结果" : "报道列表"}</h2><span class="count">${entriesShown.length} 条</span></div>`}
       ${entriesShown.length ? `<ul class="news-list">${entriesShown.map(entry => row(entry, query)).join("")}</ul>` : `<p class="empty">${emptySearch ? "输入关键词，或选择日期、频道、地区。" : "当前范围没有匹配的新闻。"}</p>`}
@@ -856,7 +858,10 @@ function startNews(archive, loadHistory) {
     const state = toDetail && (history.state?.reader || !fromDetail) ? {reader: true} : {};
     if (toDetail && fromDetail && state.reader) history.replaceState(state, "", url);
     else history.pushState(state, "", url);
-    render({focus: fromRange ? ".range-links [aria-current]" : "h1", scroll: true});
+    const fromTabs = anchor.closest(".feed-tabs");
+    const pointerNav = event.detail > 0 && (fromTabs || anchor.closest(".masthead nav"));
+    const focus = pointerNav ? null : fromTabs ? ".feed-tabs [aria-current]" : fromRange ? ".range-links [aria-current]" : "h1";
+    render({focus, scroll: true});
   });
   app.addEventListener("pointerover", event => {
     if (event.pointerType !== "mouse") return;
