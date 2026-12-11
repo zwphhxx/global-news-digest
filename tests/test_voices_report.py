@@ -10,7 +10,7 @@ from unittest.mock import Mock, patch
 from backend.collect_voices import fill_topic_photos, official
 
 from backend.voices_report import add_reading_aids, make_report, new_items, prepare_reports
-from backend.voices_research import enrich_trends
+from backend.voices_research import complete_sentences, enrich_trends
 
 
 START = "2026-12-10T13:17:00+00:00"
@@ -32,6 +32,11 @@ def lead(id, kind, title, **fields):
 
 
 class HourlyVoicesReport(unittest.TestCase):
+    def test_original_excerpt_preserves_abbreviated_months_in_dates(self):
+        opening = "The space agency displayed a replica spacesuit in Washington on Tuesday, Dec. 8, 2026."
+        follow_up = "Officials from both space agencies signed a separate agreement at the event."
+        self.assertEqual(list(complete_sentences([f"{opening} {follow_up}"])), [opening, follow_up])
+
     def test_recent_institutional_and_community_leads_can_carry_forward(self):
         time = "2026-12-10T09:05:00+00:00"
         official = lead("official", "官方原文", "本地新增一条公开说明", time=time)
