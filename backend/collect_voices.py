@@ -516,6 +516,11 @@ def main():
         path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         return
     current = NOW.replace(minute=0, second=0, microsecond=0)
+    current_id = hour_id(current)
+    current_report = archive.get(current_id)
+    if current_report and "mainlandSources" not in current_report["coverage"]:
+        # Refresh this hour once when its first edition used the previous source lineup.
+        archive.pop(current_id)
     ends = due_hours(NOW, archive)
     if arguments.check_due:
         print(f"due={str(bool(ends)).lower()}")
