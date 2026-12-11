@@ -78,6 +78,19 @@ class HourlyVoicesReport(unittest.TestCase):
         self.assertIn("居民买房", result["sections"][0]["title"])
         self.assertEqual(result["sections"][0]["sources"][0]["label"], "百度热搜 · 中国大陆")
 
+    def test_titled_only_video_game_trends_share_entertainment_cap(self):
+        items = [
+            lead(f"game-{i}", "地区搜索趋势", title, source="Google Trends", region="澳大利亚",
+                 url=f"https://example.org/game-{i}", related=[{"url": f"https://{domain}/article-{i}",
+                     "titleZh": "相关作品的官方网站公布新消息"}])
+            for i, (title, domain) in enumerate([
+                ("Cygames相关消息", "automaton-media.com"),
+                ("还要两个新消息", "gematsu.com"),
+                ("准备就绪新作消息", "insider-gaming.com"),
+            ])
+        ]
+        self.assertEqual(len(make_report(snapshot(), None, items, [])["sections"]), 1)
+
     def test_original_excerpt_preserves_abbreviated_months_in_dates(self):
         opening = "The space agency displayed a replica spacesuit in Washington on Tuesday, Dec. 8, 2026."
         follow_up = "Officials from both space agencies signed a separate agreement at the event."

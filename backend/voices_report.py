@@ -17,6 +17,7 @@ REPORT_SCHEMA = "GLOBAL_VOICE_REPORT_V1"
 ARCHIVE_SCHEMA = "GLOBAL_VOICE_REPORTS_V1"
 ID_FORMAT = re.compile(r"voices-\d{8}t\d{2}z")
 MAX_SECTIONS = 5
+SELECTION_VERSION = 2
 GENERIC_SEARCHES = {
     "bbc news", "breaking news", "cnn", "google", "latest news", "news", "sky news", "sky news uk",
     "weather", "today news", "bbc 新闻", "天空新闻", "天空新闻uk", "突发新闻", "新闻", "天气", "今日新闻",
@@ -33,6 +34,10 @@ DESK_KEYWORDS = (
     ("world", r"外交|停火|制裁|人道援助|跨境|铁路|ceasefire|diplomac|sanctions|railway|rail link"),
 )
 RECREATION_DESKS = {"sports", "entertainment"}
+GAMES_MEDIA = {
+    "automaton-media.com", "dlcompare.com", "gamebiz.jp", "gamesbeat.com", "gematsu.com",
+    "ign.com", "insider-gaming.com", "kotaku.com", "pcgamer.com",
+}
 MAINLAND_PUBLIC_INTEREST = re.compile(
     r"买房|房贷|公积金|房地产|工作|就业|工资|失业|养老|医保|社保|教育|学校|校长|粮食|农民|"
     r"橡胶|产业|高考|医疗|洪灾|交通|春运|消费|监管|证监会|交易所|经济工作会议|股市|资本市场"
@@ -49,8 +54,12 @@ def editorial_desk(group):
     for item in leads or discussions or group:
         title = item.get("titleZh") or item.get("title", "")
         if item["kind"] == TREND:
+            references = item.get("related", [])
+            if any((urlsplit(reference["url"]).hostname or "").removeprefix("www.") in GAMES_MEDIA
+                   for reference in references):
+                return "entertainment"
             title += " " + (item.get("trendQuery") or "") + " " + " ".join(
-                reference.get("titleZh", "") for reference in item.get("related", []))
+                reference.get("titleZh", "") for reference in references)
         for desk, pattern in DESK_KEYWORDS:
             if re.search(pattern, title, re.I):
                 return desk
@@ -360,6 +369,7 @@ def make_report(data, previous, items, editions, media=None):
         "observedIds": list(dict.fromkeys([*(previous["observedIds"][-150:] if previous else []),
                                           *(item["id"] for item in items)])),
         "coverage": {
+            "selectionVersion": SELECTION_VERSION,
             "statements": sum(counts[kind] for kind in STATEMENT_KINDS),
             "trends": counts[TREND], "discussions": counts[DISCUSSION],
             "sourcesRead": availability["ok"], "sourcesTotal": len(data["sources"]),

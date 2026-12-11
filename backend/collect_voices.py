@@ -15,12 +15,12 @@ from xml.etree import ElementTree
 if __package__:
     from .voices_zh import chinese_translator, localize
     from .voices_research import complete_sentences, enrich_trends, research
-    from .voices_report import add_reading_aids, hour_id, load_news, make_report, new_items, read_report, reports
+    from .voices_report import SELECTION_VERSION, add_reading_aids, hour_id, load_news, make_report, new_items, read_report, reports
     from .voices_topics import terms
 else:
     from voices_zh import chinese_translator, localize
     from voices_research import complete_sentences, enrich_trends, research
-    from voices_report import add_reading_aids, hour_id, load_news, make_report, new_items, read_report, reports
+    from voices_report import SELECTION_VERSION, add_reading_aids, hour_id, load_news, make_report, new_items, read_report, reports
     from voices_topics import terms
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -518,8 +518,8 @@ def main():
     current = NOW.replace(minute=0, second=0, microsecond=0)
     current_id = hour_id(current)
     current_report = archive.get(current_id)
-    if current_report and "mainlandSources" not in current_report["coverage"]:
-        # Refresh this hour once when its first edition used the previous source lineup.
+    if current_report and current_report["coverage"].get("selectionVersion") != SELECTION_VERSION:
+        # Refresh this hour once when its first edition used the previous selection rules.
         archive.pop(current_id)
     ends = due_hours(NOW, archive)
     if arguments.check_due:
