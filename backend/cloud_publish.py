@@ -149,7 +149,14 @@ def request_openai(endpoint, payload, secret, timeout):
                 return json.load(response)
         except HTTPError as exc:
             if attempt or exc.code not in (429, 500, 502, 503, 504):
-                raise ValueError(f"{endpoint} failed with HTTP {exc.code}") from None
+                details = ""
+                if endpoint == "responses" and exc.code == 400:
+                    try:
+                        error = json.load(exc).get("error", {})
+                        details = " " + " ".join(str(error.get(key) or "") for key in ("code", "param", "message"))[:320]
+                    except (ValueError, OSError, AttributeError):
+                        pass
+                raise ValueError(f"{endpoint} failed with HTTP {exc.code}{details}") from None
         except (URLError, TimeoutError):
             if attempt:
                 raise ValueError(f"{endpoint} timed out or was unreachable") from None
