@@ -22,6 +22,8 @@ GENERIC_SEARCHES = {
     "weather", "today news", "bbc 新闻", "天空新闻", "天空新闻uk", "突发新闻", "新闻", "天气", "今日新闻",
 }
 DESK_KEYWORDS = (
+    ("sports", r"\bNBA\b|\bNFL\b|\bvs\.?\b|英超|欧冠|板球|拳赛|拳手|联赛|俱乐部|主场|客场|赛前|赛况|对阵|阵容|进球|球迷|活塞|公鹿|暴龙|尼克斯|阿贾克斯|sports|cricket|football"),
+    ("entertainment", r"电子游戏|动作游戏|年度游戏|情景喜剧|预告片|歌手|演唱会|影视|电影|电视剧|\bTGA\b|\bfilm\b|\bgaming\b|\bsitcom\b"),
     ("economy", r"央行|通胀|通货膨胀|利率|银行业|失业率|生产总值|关税|货币政策|central bank|inflation|tariff|interest rate"),
     ("health", r"疫苗|卫生|疾病|医疗|传染|病患|公共健康|营养|vaccine|outbreak|public health|nutrition"),
     ("environment", r"气候|厄尔尼诺|减排|生物多样性|野火|洪灾|海洋酸化|climate|wildfire|biodiversity"),
@@ -29,6 +31,11 @@ DESK_KEYWORDS = (
     ("science", r"科研|航天|火星|卫星|天文|spaceflight|astronom|satellite|scientist"),
     ("technology", r"半导体|数据库|人工智能|互联网|开源|\bAI\b|\bDNS\b|database|software|open source"),
     ("world", r"外交|停火|制裁|人道援助|跨境|铁路|ceasefire|diplomac|sanctions|railway|rail link"),
+)
+RECREATION_DESKS = {"sports", "entertainment"}
+MAINLAND_PUBLIC_INTEREST = re.compile(
+    r"买房|房贷|公积金|房地产|工作|就业|工资|失业|养老|医保|社保|教育|学校|校长|粮食|农民|"
+    r"橡胶|产业|高考|医疗|洪灾|交通|春运|消费|监管|证监会|交易所|经济工作会议|股市|资本市场"
 )
 
 
@@ -41,6 +48,9 @@ def editorial_desk(group):
             return desk
     for item in leads or discussions or group:
         title = item.get("titleZh") or item.get("title", "")
+        if item["kind"] == TREND:
+            title += " " + (item.get("trendQuery") or "") + " " + " ".join(
+                reference.get("titleZh", "") for reference in item.get("related", []))
         for desk, pattern in DESK_KEYWORDS:
             if re.search(pattern, title, re.I):
                 return desk
@@ -169,16 +179,27 @@ def trend_section(group):
     detailed_query = len(title) >= 10 and len(terms(title)) >= 5
     if len(regions) == 1 and not context and not detailed_query:
         return None
+    mainland = any(item["source"] == "百度热搜" for item in trends)
     paragraphs = [f"{'、'.join(regions)}的搜索热榜出现了与「{title}」有关的搜索。"]
+    if mainland:
+        paragraphs = [f"「{title}」出现在百度热搜榜上。"]
+        other_regions = [region for region in regions if region != "中国大陆"]
+        if other_regions:
+            paragraphs.append(f"同一话题也在{'、'.join(other_regions)}的搜索榜出现。")
     if context:
         headlines = "、".join(f"「{headline}」" for headline, _ in context)
         paragraphs.append(f"热榜附带报道的标题涉及{headlines}。")
-    sources = [{"label": f"{item['region']}搜索热榜", "url": item["url"]} for item in trends]
+    sources = [trend_reference(item) for item in trends]
     sources.extend(reference for _, reference in context)
     return {
         "kind": "trend", "title": f"热搜｜{title}", "paragraphs": paragraphs,
         "sources": evidence_sources(sources)[:8], "relatedNews": [],
     }
+
+
+def trend_reference(item):
+    label = "百度热搜 · 中国大陆" if item["source"] == "百度热搜" else f"{item['region']}搜索热榜"
+    return {"label": label, "url": item["url"]}
 
 
 def topic_section(group, title, *, include_statements=True):
@@ -222,7 +243,7 @@ def topic_section(group, title, *, include_statements=True):
     regions = list(dict.fromkeys(item["region"] for item in trends))
     if regions:
         paragraphs.append(f"同一话题也进入了{'、'.join(regions)}的搜索热榜。")
-    sources.extend({"label": f"{item['region']}搜索热榜", "url": item["url"]} for item in trends[:2])
+    sources.extend(trend_reference(item) for item in trends[:2])
     if discussions and not statements:
         title = f"社区讨论聚焦{title.replace('撤军', '停止提供服务')}"
     if "例行记者会" in title and statements:
@@ -293,7 +314,9 @@ def make_report(data, previous, items, editions, media=None):
         section = trend_section(group)
         if section:
             regions = {item["region"] for item in group if item["kind"] == TREND and item.get("region")}
-            searches.append((editorial_desk(group), regions, utc(article["time"]), section))
+            mainland_interest = any(item["source"] == "百度热搜" and MAINLAND_PUBLIC_INTEREST.search(item["titleZh"])
+                                    for item in group)
+            searches.append((editorial_desk(group), regions, utc(article["time"]), section, mainland_interest))
     candidates.sort(key=lambda value: value[0], reverse=True)
 
     selected = []
@@ -316,12 +339,13 @@ def make_report(data, previous, items, editions, media=None):
     highlighted_regions = set()
     while searches and len(selected) < MAX_SECTIONS:
         best = max(searches, key=lambda entry: (
+            entry[0] not in RECREATION_DESKS, entry[4] and "中国大陆" not in highlighted_regions,
             len(entry[1]) > 1, len(entry[1] - highlighted_regions), entry[0] not in covered_desks,
             len(entry[3]["paragraphs"]), entry[2],
         ))
         searches.remove(best)
-        desk, regions, _, section = best
-        if section["title"] in covered_titles:
+        desk, regions, _, section, _ = best
+        if section["title"] in covered_titles or (desk in RECREATION_DESKS and desk in covered_desks):
             continue
         selected.append(section)
         covered_titles.add(section["title"])
