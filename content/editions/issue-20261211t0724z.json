@@ -1,0 +1,292 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261211t0724z",
+  "windowStart": "2026-12-11T07:04:00Z",
+  "windowEnd": "2026-12-11T07:24:00Z",
+  "publishedAt": "2026-12-11T07:24:37Z",
+  "label": "北京时间12月11日15时20分独立补报",
+  "counts": {
+    "S": 0,
+    "A": 2,
+    "B": 2,
+    "C": 0
+  },
+  "total": 4,
+  "story_ids": [
+    "amazon-leo-relativity-terran-r-28-firm-launches-20261210",
+    "china-services-sector-employment-action-16-agencies-20261208",
+    "nz-swannanoa-fire-fully-extinguished-20261211",
+    "korea-australia-japan-canberra-fourth-indo-pacific-dialogue-20261211"
+  ],
+  "crossWindowCount": 4,
+  "coverage": {
+    "included": [
+      "商业与企业",
+      "国际政治与外交",
+      "环境与气候",
+      "社会、文化与公共政策"
+    ],
+    "gaps": [
+      "独立72小时回查和逐地区核对仍有缺口。"
+    ]
+  },
+  "stories": [
+    {
+      "level": "A",
+      "id": "amazon-leo-relativity-terran-r-28-firm-launches-20261210",
+      "channel": "商业与企业",
+      "region": "北美",
+      "title": "亚马逊为低轨卫星网络锁定28次 Terran R 火箭发射",
+      "summary": "亚马逊与 Relativity Space 扩大协议，确定采购28次发射，并约定可用发射容量至少70次。首批任务预计2028年开始。",
+      "topic": {
+        "id": "amazon-leo-satellite-deployment",
+        "label": "亚马逊 Leo 卫星部署"
+      },
+      "source": "亚马逊",
+      "url": "https://www.aboutamazon.com/news/amazon-leo/amazon-leo-relativity-space-terran-r-launches",
+      "sources": [
+        {
+          "name": "SpaceNews",
+          "url": "https://spacenews.com/amazon-buys-28-relativity-space-launches-with-options-for-up-to-70/"
+        }
+      ],
+      "event": "2026-12-10",
+      "reported": "2026-12-10",
+      "sections": [
+        {
+          "title": "28次为确定采购",
+          "paragraphs": [
+            "亚马逊12月10日公布新协议，正式承诺在 Relativity Space 的 Terran R 火箭上采购28次发射。《SpaceNews》核对了确定采购的数量，并报道协议还留有扩展选项。亚马逊表述的至少70次涵盖确定采购与可用容量。",
+            "亚马逊称，Terran R 执行的首批 Leo 任务预计于2028年开始，将用于部署现有及后续代际的低轨宽带卫星。公司公告没有公布合同金额。"
+          ],
+          "sourceUrls": [
+            "https://www.aboutamazon.com/news/amazon-leo/amazon-leo-relativity-space-terran-r-launches",
+            "https://spacenews.com/amazon-buys-28-relativity-space-launches-with-options-for-up-to-70/"
+          ]
+        },
+        {
+          "title": "本次扩展建立在此前发射安排上",
+          "paragraphs": [
+            "亚马逊2024年已与 Relativity 签订包含少量确定及可选发射的初步协议。亚马逊此次称，新增容量将加入其此前与多家供应商签订的超过200次发射安排。",
+            "亚马逊解释，采购不同供应商的运力旨在降低单一运载火箭出现延误的影响。协议将发射计划与供应商扩大运力联系起来，实际任务还取决于火箭与卫星部署进度。"
+          ],
+          "sourceUrls": [
+            "https://www.aboutamazon.com/news/amazon-leo/amazon-leo-relativity-space-terran-r-launches",
+            "https://spacenews.com/amazon-buys-28-relativity-space-launches-with-options-for-up-to-70/"
+          ]
+        }
+      ],
+      "details": [
+        "亚马逊12月10日公布新协议，正式承诺在 Relativity Space 的 Terran R 火箭上采购28次发射。《SpaceNews》核对了确定采购的数量，并报道协议还留有扩展选项。亚马逊表述的至少70次涵盖确定采购与可用容量。",
+        "亚马逊称，Terran R 执行的首批 Leo 任务预计于2028年开始，将用于部署现有及后续代际的低轨宽带卫星。公司公告没有公布合同金额。",
+        "亚马逊2024年已与 Relativity 签订包含少量确定及可选发射的初步协议。亚马逊此次称，新增容量将加入其此前与多家供应商签订的超过200次发射安排。",
+        "亚马逊解释，采购不同供应商的运力旨在降低单一运载火箭出现延误的影响。协议将发射计划与供应商扩大运力联系起来，实际任务还取决于火箭与卫星部署进度。"
+      ],
+      "update": "跨窗口补报。双方公布扩展协议，明确28次确定采购、可用容量和预计起始年份。",
+      "crossWindow": true,
+      "evidence": "数量来自亚马逊公告及行业媒体阅读，2028年是公司预期。",
+      "background": "双方首份协议签于2024年，此前合作已有确定及可选发射。",
+      "why": "增加不同供应商的发射容量，有助于降低卫星部署过度依赖个别供应商的风险。",
+      "impactScope": "涉及亚马逊 Leo 当代与后续代际的近地轨道通信卫星及 Terran R 商业任务。",
+      "impact": "双方已签订采购安排，实际发射有待火箭及卫星就绪。",
+      "watch": "亚马逊或 Relativity 公布首批 Leo 任务的具体排期。",
+      "contextSources": {
+        "background": [
+          "https://www.aboutamazon.com/news/amazon-leo/amazon-leo-relativity-space-terran-r-launches"
+        ],
+        "why": [
+          "https://www.aboutamazon.com/news/amazon-leo/amazon-leo-relativity-space-terran-r-launches",
+          "https://spacenews.com/amazon-buys-28-relativity-space-launches-with-options-for-up-to-70/"
+        ],
+        "impactScope": [
+          "https://www.aboutamazon.com/news/amazon-leo/amazon-leo-relativity-space-terran-r-launches"
+        ],
+        "impact": [
+          "https://www.aboutamazon.com/news/amazon-leo/amazon-leo-relativity-space-terran-r-launches",
+          "https://spacenews.com/amazon-buys-28-relativity-space-launches-with-options-for-up-to-70/"
+        ],
+        "evidence": [
+          "https://www.aboutamazon.com/news/amazon-leo/amazon-leo-relativity-space-terran-r-launches",
+          "https://spacenews.com/amazon-buys-28-relativity-space-launches-with-options-for-up-to-70/"
+        ]
+      },
+      "glossary": [
+        {
+          "term": "近地轨道",
+          "definition": "离地面较近的航天器轨道，通常指高度约2000公里以下的一类轨道。",
+          "url": "https://zh.wikipedia.org/wiki/低地球軌道"
+        }
+      ]
+    },
+    {
+      "level": "A",
+      "id": "china-services-sector-employment-action-16-agencies-20261208",
+      "channel": "社会、文化与公共政策",
+      "region": "中国",
+      "title": "中国十六部门部署服务业促就业行动，覆盖养老托育和软件等行业",
+      "summary": "人社部等部门公布行动安排，分别提出生产性服务业和生活性服务业的岗位拓展方向，并要求加强就业服务和劳动权益保障。",
+      "topic": {
+        "id": "china-services-employment-policy",
+        "label": "中国服务业就业政策"
+      },
+      "source": "中国政府网转载部门文件",
+      "url": "https://www.gov.cn/zhengce/zhengceku/202612/content_7088175.htm",
+      "sources": [
+        {
+          "name": "中国政府网部门发布消息",
+          "url": "https://www.gov.cn/lianbo/202612/content_7088170.htm"
+        },
+        {
+          "name": "人民日报海外版／光明网",
+          "url": "https://economy.gmw.cn/2026-12/11/content_39148736.htm"
+        }
+      ],
+      "event": "文件成文于2026-11-16，公开部署消息于2026-12-08发布",
+      "reported": "2026-12-08",
+      "sections": [
+        {
+          "title": "明确十类服务领域的岗位方向",
+          "paragraphs": [
+            "通知在生产性服务业列出科技服务、现代流通、软件和信息、金融、绿色低碳及商务服务六个方向。提出依托制造业中试服务和供应链设施，拓展科研辅助、仓储冷链、运维检测和技术服务等岗位。",
+            "在生活性服务业，通知列出居民服务、养老托育、健康服务和文旅体服务四个方向。县级养老服务平台、社区照护、基层医疗和上门医疗均被列入扩大服务与用工的安排。"
+          ],
+          "sourceUrls": [
+            "https://www.gov.cn/zhengce/zhengceku/202612/content_7088175.htm",
+            "https://economy.gmw.cn/2026-12/11/content_39148736.htm"
+          ]
+        },
+        {
+          "title": "就业服务与劳动保障同步部署",
+          "paragraphs": [
+            "文件要求清理服务业不合理的标准和限制，并通过职业培训、招聘服务及人岗匹配支持岗位拓展。文件对服务业就业人员的权益保障也作了安排。",
+            "部门消息于12月8日公开，12月11日《人民日报海外版》梳理了相关行业安排。现阶段公布的是政策安排，新增岗位规模仍须等待执行和统计数据。"
+          ],
+          "sourceUrls": [
+            "https://www.gov.cn/zhengce/zhengceku/202612/content_7088175.htm",
+            "https://www.gov.cn/lianbo/202612/content_7088170.htm",
+            "https://economy.gmw.cn/2026-12/11/content_39148736.htm"
+          ]
+        }
+      ],
+      "details": [
+        "通知在生产性服务业列出科技服务、现代流通、软件和信息、金融、绿色低碳及商务服务六个方向。提出依托制造业中试服务和供应链设施，拓展科研辅助、仓储冷链、运维检测和技术服务等岗位。",
+        "在生活性服务业，通知列出居民服务、养老托育、健康服务和文旅体服务四个方向。县级养老服务平台、社区照护、基层医疗和上门医疗均被列入扩大服务与用工的安排。",
+        "文件要求清理服务业不合理的标准和限制，并通过职业培训、招聘服务及人岗匹配支持岗位拓展。文件对服务业就业人员的权益保障也作了安排。",
+        "部门消息于12月8日公开，12月11日《人民日报海外版》梳理了相关行业安排。现阶段公布的是政策安排，新增岗位规模仍须等待执行和统计数据。"
+      ],
+      "update": "跨窗口补报。补报正式文件公开后的政策范围、岗位方向和执行安排。",
+      "crossWindow": true,
+      "evidence": "以政府网所载部门文件为准。媒体报道补充梳理，未作为执行成效的独立证明。",
+      "background": "文件成文日期为11月16日，公开部署消息日期为12月8日。",
+      "why": "将增加服务供给与开发岗位结合，政策实施将涉及主管部门、公共就业服务机构和不同类型的服务企业。",
+      "impactScope": "涉及六类生产性服务业和四类生活性服务业及相关求职者、用工主体。",
+      "watch": "跟踪相关部门及地方公布的实施安排或就业数据。",
+      "contextSources": {
+        "background": [
+          "https://www.gov.cn/zhengce/zhengceku/202612/content_7088175.htm",
+          "https://www.gov.cn/lianbo/202612/content_7088170.htm"
+        ],
+        "why": [
+          "https://www.gov.cn/zhengce/zhengceku/202612/content_7088175.htm"
+        ],
+        "impactScope": [
+          "https://www.gov.cn/zhengce/zhengceku/202612/content_7088175.htm",
+          "https://economy.gmw.cn/2026-12/11/content_39148736.htm"
+        ],
+        "evidence": [
+          "https://www.gov.cn/zhengce/zhengceku/202612/content_7088175.htm",
+          "https://economy.gmw.cn/2026-12/11/content_39148736.htm"
+        ]
+      }
+    },
+    {
+      "level": "B",
+      "id": "nz-swannanoa-fire-fully-extinguished-20261211",
+      "channel": "环境与气候",
+      "region": "大洋洲",
+      "title": "新西兰消防部门确认坎特伯雷斯旺纳诺阿火灾扑灭",
+      "summary": "消防部门说，火场余热点已清除，大多数消防人员撤离，少量消防车辆仍留场监测。",
+      "topic": {
+        "id": "new-zealand-weather-emergencies",
+        "label": "新西兰天气与灾害应对"
+      },
+      "source": "新西兰消防与应急局",
+      "url": "https://www.fireandemergency.nz/incidents-and-news/news-and-media/swannanoa-fires-update-8/",
+      "sources": [
+        {
+          "name": "新西兰广播电台",
+          "url": "https://www.rnz.co.nz/news/emergencies_local/3167762/this-is-devastating-swannanoa-counts-cost-of-canterbury-inferno"
+        }
+      ],
+      "event": "新西兰当地时间2026-12-11",
+      "reported": "2026-12-11",
+      "sections": [
+        {
+          "title": "疏散居民已获准返家",
+          "paragraphs": [
+            "消防部门第8号通报称，坎特伯雷斯旺纳诺阿大型火灾已扑灭。除自行选择继续留在外地者，已经疏散的居民均已返回。消防人员在此前发现117处热点，随后扑灭了这些热点及当天新发现的其他热点。",
+            "现场将保留三辆消防车监测。消防部门通报，有道路继续实施临时限速，局部道路关闭至电力公司修复供电。新西兰广播电台报道，火灾烧毁四所住宅及两处商业设施。"
+          ],
+          "sourceUrls": [
+            "https://www.fireandemergency.nz/incidents-and-news/news-and-media/swannanoa-fires-update-8/",
+            "https://www.rnz.co.nz/news/emergencies_local/3167762/this-is-devastating-swannanoa-counts-cost-of-canterbury-inferno"
+          ]
+        }
+      ],
+      "details": [
+        "消防部门第8号通报称，坎特伯雷斯旺纳诺阿大型火灾已扑灭。除自行选择继续留在外地者，已经疏散的居民均已返回。消防人员在此前发现117处热点，随后扑灭了这些热点及当天新发现的其他热点。",
+        "现场将保留三辆消防车监测。消防部门通报，有道路继续实施临时限速，局部道路关闭至电力公司修复供电。新西兰广播电台报道，火灾烧毁四所住宅及两处商业设施。"
+      ],
+      "update": "跨窗口补报。把上一期的警戒缩小更新为消防部门宣布扑灭及留场监测。",
+      "crossWindow": true,
+      "evidence": "扑灭与道路状态依消防部门第8号通报，财产损失另核对广播电台报道。"
+    },
+    {
+      "level": "B",
+      "id": "korea-australia-japan-canberra-fourth-indo-pacific-dialogue-20261211",
+      "channel": "国际政治与外交",
+      "region": "日韩",
+      "title": "韩国、澳大利亚和日本在堪培拉举行第四次印太对话",
+      "summary": "韩方宣布，三方外交官讨论新兴技术与经济安全合作，并同意继续保持密切沟通。",
+      "topic": {
+        "id": "korea-australia-japan-indo-pacific-dialogue",
+        "label": "韩澳日印太对话"
+      },
+      "source": "韩联社",
+      "url": "https://en.yna.co.kr/view/AEN20261211006400315",
+      "sources": [
+        {
+          "name": "韩国 News1",
+          "url": "https://www.news1.kr/diplomacy/defense-diplomacy/6384165"
+        }
+      ],
+      "event": "当地时间2026-12-11",
+      "reported": "2026-12-11",
+      "sections": [
+        {
+          "title": "三方交换区域形势判断",
+          "paragraphs": [
+            "韩联社援引韩国外交部称，三方外交官12月11日在堪培拉举行第四次印太对话，探讨包括人工智能在内的新兴技术和经济安全合作，并交流对区域局势的判断。News1补充报道，前三次对话分别在堪培拉、首尔和东京举行。"
+          ],
+          "sourceUrls": [
+            "https://en.yna.co.kr/view/AEN20261211006400315",
+            "https://www.news1.kr/diplomacy/defense-diplomacy/6384165"
+          ]
+        }
+      ],
+      "details": [
+        "韩联社援引韩国外交部称，三方外交官12月11日在堪培拉举行第四次印太对话，探讨包括人工智能在内的新兴技术和经济安全合作，并交流对区域局势的判断。News1补充报道，前三次对话分别在堪培拉、首尔和东京举行。"
+      ],
+      "update": "跨窗口补报。三方召开第四次政策对话并披露讨论方向。",
+      "crossWindow": true,
+      "evidence": "两家媒体均引述韩方外交部门，现有材料支持会议议程与继续沟通的意向。",
+      "reportedAt": "2026-12-11T15:41:00+09:00"
+    }
+  ],
+  "market": [],
+  "schedule": [],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 4
+  }
+}
