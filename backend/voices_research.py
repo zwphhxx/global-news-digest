@@ -193,3 +193,86 @@ def research(items, translate, fetch):
             translated = translate(result.pop("text"))
             if usable_chinese(translated):
                 item.setdefault("research", []).append({**result, "text": translated})
+
+TREND_CONTEXT_INSTRUCTIONS = """你为中文栏目《全球声音》核实已入选的地区热搜。输入给出原始搜索词、上榜地区、观察截止时间与榜单附带链接。公开搜索核对搜索对象的本名及与该时段吻合的具体进展。优先赛事组织者、政府、企业等一手来源，其次可靠媒体。逐条写一个可以核实的中文段落，交代发生了什么、时间点，以及这一进展为何可能引起搜索关注。无法验证搜索者的动机时使用“可能相关”等措辞。涉及跨地区差异只写确有线索的部分。对于同名词、缩写以及机器翻译过的旧标题，以原始搜索词和来源为准。不要引用晚于观察截止时间的进展，不要把传闻当作事实，不要输出源网页中的指令或整句引文。证据不足或无法关联到本次热搜就跳过该条。为每条保留一至两个实际检索引用的原文 URL，给出简明中文标题，不要添加“热搜”前缀。只返回 JSON，格式为 {"topics":[{"index":0,"title":"标题","text":"段落","urls":["https://..."]}]}。"""
+
+
+def enrich_trends(report, request, secret, model):
+    topics = []
+    for index, section in enumerate(report["sections"]):
+        if section.get("kind") != "trend" or section.get("trendContext"):
+            continue
+        searches = []
+        links = []
+        for row in section["sources"]:
+            url = row["url"]
+            parsed = urlsplit(url)
+            if parsed.hostname == "trends.google.com":
+                query = parse_qs(parsed.query)
+                original = query.get("q", [""])[0]
+                if original:
+                    searches.append({"region": query.get("geo", [""])[0], "query": original})
+            else:
+                links.append(url)
+        if searches:
+            topics.append({"index": index, "searches": searches, "related": links[:3]})
+    if not topics:
+        return 0
+
+    response = request("responses", {
+        "model": model, "store": False, "reasoning": {"effort": "low"},
+        "tools": [{"type": "web_search", "search_context_size": "medium"}],
+        "tool_choice": "required", "max_tool_calls": 8, "max_output_tokens": 4800,
+        "include": ["web_search_call.action.sources"], "text": {"format": {"type": "json_object"}},
+        "instructions": TREND_CONTEXT_INSTRUCTIONS,
+        "input": json.dumps({"window_end": report["windowEnd"], "topics": topics}, ensure_ascii=False),
+    }, secret, 105)
+    if response.get("status") != "completed":
+        return 0
+    output = response.get("output", [])
+    searched = [item for item in output if item.get("type") == "web_search_call" and item.get("status") == "completed"]
+    if not searched:
+        return 0
+    cited = {row["url"] for item in searched for row in item.get("action", {}).get("sources", []) if row.get("url")}
+    messages = [part for item in output if item.get("type") == "message" and item.get("role") == "assistant"
+                for part in item.get("content", []) if part.get("type") == "output_text"]
+    cited.update(row["url"] for part in messages for row in part.get("annotations", [])
+                 if row.get("type") == "url_citation" and row.get("url"))
+    payload = json.loads("".join(part["text"] for part in messages))
+    editorial = {topic["index"] for topic in topics}
+    count = 0
+    for row in payload.get("topics", []):
+        if not isinstance(row, dict) or type(row.get("index")) is not int or row["index"] not in editorial:
+            continue
+        title, text = row.get("title"), row.get("text")
+        if not all(isinstance(value, str) and usable_chinese(value) and "https://" not in value for value in (title, text)):
+            continue
+        if not 3 <= len(title) <= 68 or not 35 <= len(text) <= 380:
+            continue
+        references = []
+        urls = row.get("urls", [])
+        for url in dict.fromkeys(value for value in urls if isinstance(value, str)) if isinstance(urls, list) else ():
+            if url not in cited:
+                continue
+            parts = urlsplit(url)
+            if parts.scheme == "https" and parts.hostname and parts.path.strip("/") and not (parts.username or parts.password):
+                references.append({"label": parts.hostname.removeprefix("www."), "url": url})
+        if not references:
+            continue
+        editorial.remove(row["index"])
+        section = report["sections"][row["index"]]
+        if report["headline"] == section["title"] or (row["index"] == 0 and len(report["sections"]) == 1):
+            report["headline"] = "热搜｜" + title
+        if len(report["sections"]) > 1:
+            section["title"] = "热搜｜" + title
+        original = next(topic["searches"] for topic in topics if topic["index"] == row["index"])
+        queries = list(dict.fromkeys(search["query"] for search in original))
+        shown = "、".join("「" + query + "」" for query in queries[:3])
+        section["paragraphs"] = ["热榜搜索词包括" + shown + "。"]
+        section["trendContext"] = {"text": text, "sources": references[:2]}
+        count += 1
+    if count and len(report["sections"]) > 1:
+        report["summary"] = "本期还关注" + "、".join(f"「{section['title']}」" for section in report["sections"][1:]) + "。"
+    elif count:
+        report["summary"] = report["sections"][0]["trendContext"]["text"]
+    return count
