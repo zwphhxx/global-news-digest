@@ -7,7 +7,7 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import Mock, patch
 
-from backend.collect_voices import fill_topic_photos, official
+from backend.collect_voices import MAINLAND_OFFICIAL, baidu_trends, fill_topic_photos, mainland_official, official
 
 from backend.voices_report import add_reading_aids, make_report, new_items, prepare_reports
 from backend.voices_research import complete_sentences, enrich_trends
@@ -32,6 +32,52 @@ def lead(id, kind, title, **fields):
 
 
 class HourlyVoicesReport(unittest.TestCase):
+    def test_baidu_uses_observation_time_and_excludes_pinned_placements(self):
+        card = {"data": {"cards": [{"component": "rankList", "content": [
+            {"query": "置顶议题", "isTop": True}, {"query": "居民买房问什么", "desc": "房屋和贷款话题。"},
+            {"query": "居民买房问什么"},
+        ]}]}}
+        with patch("backend.collect_voices.NOW", datetime.fromisoformat(NOW)), patch(
+            "backend.collect_voices.fetch", return_value=f"<!--s-data:{json.dumps(card)}-->".encode()
+        ):
+            rows = baidu_trends()
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["time"], NOW)
+        self.assertTrue(rows[0]["observedOnly"])
+        self.assertEqual(rows[0]["region"], "中国大陆")
+        self.assertIn("https://www.baidu.com/s?wd=", rows[0]["url"])
+
+    def test_mainland_statistical_release_preserves_publisher_time(self):
+        article = """
+        <meta name="PubDate" content="2026/12/10 20:30">
+        <div class="trs_editor_view TRS_UEDITOR"><p>国家统计局公布年度统计数据，并说明统计范围和同比计算方法以方便查阅，此次公告同时附有分省明细和历史对照数据。</p></div>
+        """
+        listing = '<a href="./202612/t20261210_123456.html">国家统计局发布年度数据</a>'
+        with patch("backend.collect_voices.NOW", datetime.fromisoformat(NOW)), patch(
+            "backend.collect_voices.fetch", side_effect=[listing.encode(), article.encode()]
+        ):
+            rows = mainland_official(*MAINLAND_OFFICIAL["nbs"])
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["time"], "2026-12-10T12:30:00+00:00")
+        self.assertIn("同比计算方法", rows[0]["excerpt"])
+
+    def test_substantive_baidu_interest_and_recreation_caps(self):
+        def trend(key, title, source="Google Trends", region="英国"):
+            return lead(key, "地区搜索趋势", title, source=source, region=region,
+                        url=f"https://example.org/{key}")
+
+        items = [
+            trend("housing", "普通居民买房前关心哪些问题", "百度热搜", "中国大陆"),
+            trend("sports1", "英国足球联赛公布主场赛程"),
+            trend("sports2", "印度板球联赛公布比赛阵容", region="印度"),
+            trend("film1", "日本电影公布最新预告片"),
+            trend("film2", "澳大利亚歌手宣布巡回演唱会", region="澳大利亚"),
+        ]
+        result = make_report(snapshot(), None, items, [])
+        self.assertEqual(len(result["sections"]), 3)
+        self.assertIn("居民买房", result["sections"][0]["title"])
+        self.assertEqual(result["sections"][0]["sources"][0]["label"], "百度热搜 · 中国大陆")
+
     def test_original_excerpt_preserves_abbreviated_months_in_dates(self):
         opening = "The space agency displayed a replica spacesuit in Washington on Tuesday, Dec. 8, 2026."
         follow_up = "Officials from both space agencies signed a separate agreement at the event."

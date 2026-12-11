@@ -14,12 +14,14 @@ from urllib.request import Request, urlopen
 from xml.etree import ElementTree
 if __package__:
     from .voices_zh import chinese_translator, localize
-    from .voices_research import enrich_trends, research
+    from .voices_research import complete_sentences, enrich_trends, research
     from .voices_report import add_reading_aids, hour_id, load_news, make_report, new_items, read_report, reports
+    from .voices_topics import terms
 else:
     from voices_zh import chinese_translator, localize
-    from voices_research import enrich_trends, research
+    from voices_research import complete_sentences, enrich_trends, research
     from voices_report import add_reading_aids, hour_id, load_news, make_report, new_items, read_report, reports
+    from voices_topics import terms
 
 ROOT = Path(__file__).resolve().parents[1]
 MAX_BYTES = 2_000_000
@@ -45,6 +47,12 @@ PROFILES = {
     "pkrugman.bsky.social": "Paul Krugman",
 }
 MFA_URL = "https://www.fmprc.gov.cn/wjdt_674879/fyrbt_674889/index.shtml"
+BAIDU_BOARD = "https://top.baidu.com/board?tab=realtime"
+MAINLAND_OFFICIAL = {
+    "nbs": ("国家统计局", "https://www.stats.gov.cn/sj/zxfb/", r"/sj/zxfb/\d{6}/t(\d{8})_\d+\.html", "trs_editor_view "),
+    "sse": ("上海证券交易所", "https://www.sse.com.cn/aboutus/mediacenter/hotandd/",
+            r"/aboutus/mediacenter/hotandd/c/c_(\d{8})_\d+\.shtml", 'class="allZoom"'),
+}
 HN_URL = "https://hacker-news.firebaseio.com/v0/"
 NOW = datetime.now(timezone.utc)
 
@@ -279,6 +287,74 @@ def trends(region):
     return rows
 
 
+def baidu_trends():
+    html = fetch(BAIDU_BOARD).decode("utf-8")
+    match = re.search(r"<!--s-data:(.*?)-->", html, re.S)
+    if not match:
+        raise ValueError("Baidu ranking data not found")
+    cards = json.loads(match[1])["data"]["cards"]
+    ranking = next((card["content"] for card in cards if card["component"] == "rankList"), [])
+    if not isinstance(ranking, list) or not ranking:
+        raise ValueError("Baidu ranking list not found")
+    rows = {}
+    observed = NOW.isoformat(timespec="seconds")
+    for row in ranking[:20]:
+        title = clean(row.get("query") or row.get("word"))
+        if row.get("isTop") or not title:
+            continue
+        identifier = "trend:baidu:" + title.casefold()
+        rows.setdefault(identifier, {
+            "id": identifier, "title": title, "url": "https://www.baidu.com/s?" + urlencode({"wd": title}),
+            "source": "百度热搜", "time": observed, "observedOnly": True,
+            "kind": "地区搜索趋势", "region": "中国大陆", "excerpt": excerpt(clean(row.get("desc"))),
+        })
+    return list(rows.values())
+
+
+def mainland_official(name, index_url, path_pattern, body_marker):
+    html = fetch(index_url).decode("utf-8")
+    host = urlsplit(index_url).hostname
+    rows = {}
+    found_links = False
+    for href, label in re.findall(r'<a\b[^>]*href=["\']([^"\']+)["\'][^>]*>(.*?)</a>', html, re.S | re.I):
+        link = safe_url(urljoin(index_url, href))
+        parts = urlsplit(link)
+        matched = re.fullmatch(path_pattern, parts.path)
+        title = clean(label)
+        if parts.hostname != host or not matched or not title or link in rows:
+            continue
+        found_links = True
+        published_day = datetime.strptime(matched[1], "%Y%m%d").date().isoformat()
+        published = date(published_day + "T00:00:00+08:00")
+        if not within_window(published):
+            continue
+        try:
+            article = fetch(link).decode("utf-8")
+        except (OSError, EOFError, ValueError):
+            continue
+        meta = re.search(r'<meta\b[^>]*name="PubDate"\s+content="(\d{4}/\d{2}/\d{2}) (\d{2}:\d{2})"', article, re.I)
+        if meta:
+            published = date(meta[1].replace("/", "-") + "T" + meta[2] + ":00+08:00")
+        if not within_window(published):
+            continue
+        body = article.partition(body_marker)[2].split("</div>", 1)[0]
+        body = re.sub(r"<(?:style|script)\b[^>]*>.*?</(?:style|script)>", "", body, flags=re.S | re.I)
+        snippets = (clean(p) for p in re.findall(r"<p\b[^>]*>(.*?)</p>", body, re.S | re.I)[:8])
+        headline_terms = terms(title)
+        summary = max(complete_sentences(snippets), key=lambda text: len(terms(text) & headline_terms), default="")
+        if not summary:
+            continue
+        rows[link] = {"id": link, "title": title, "url": link, "source": name, "time": published,
+                      "kind": "官方原文", "desk": "economy", "region": "中国大陆", "excerpt": summary}
+        if not meta:
+            rows[link]["day"] = published_day
+        if len(rows) == 4:
+            break
+    if not found_links:
+        raise ValueError(f"{name} article links not found")
+    return list(rows.values())
+
+
 def hacker_news():
     ids = json.loads(fetch(HN_URL + "topstories.json"))[:18]
 
@@ -307,6 +383,8 @@ def collect(previous):
     configs = {
         **{key: (name, "voices", official, (name, url, key, desk)) for key, (name, url, desk) in OFFICIAL.items()},
         "mfa": ("中国外交部", "voices", mfa, ()),
+        **{key: (args[0], "voices", mainland_official, args) for key, args in MAINLAND_OFFICIAL.items()},
+        "trends-baidu": ("百度热搜 · 中国大陆", "topics", baidu_trends, ()),
         "who": ("世界卫生组织", "voices", who_news, ()),
         **{f"bsky-{handle}": (f"Bluesky · {name}", "voices", bluesky, (handle, name))
            for handle, name in PROFILES.items()},
@@ -398,7 +476,9 @@ def replay_snapshot(data, previous):
 
 def attach_trend_context(report, media, editions):
     secret = os.getenv("GND_OPENAI_API_KEY")
-    if not secret or not any(section.get("kind") == "trend" for section in report["sections"]):
+    if not secret or not any(section.get("kind") == "trend" or any(
+        source["label"] == "百度热搜 · 中国大陆" for source in section["sources"]
+    ) for section in report["sections"]):
         return 0
     from cloud_publish import request_openai
 
@@ -435,6 +515,7 @@ def main():
         path = arguments.reports / f"{report['id']}.json"
         path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         return
+    current = NOW.replace(minute=0, second=0, microsecond=0)
     ends = due_hours(NOW, archive)
     if arguments.check_due:
         print(f"due={str(bool(ends)).lower()}")
@@ -456,7 +537,6 @@ def main():
     media_path = arguments.reports / "visual-references.json"
     media = json.loads(media_path.read_text(encoding="utf-8")) if media_path.exists() else None
     arguments.reports.mkdir(parents=True, exist_ok=True)
-    current = NOW.replace(minute=0, second=0, microsecond=0)
     published_links = {row["url"] for report in archive.values()
                        for section in report["sections"] for row in section["sources"]}
     frozen = []
@@ -472,9 +552,12 @@ def main():
             start = end - timedelta(hours=1)
         cursor = {"windowEnd": start.isoformat(timespec="seconds"), "observedIds": before["observedIds"] if before else []}
         recovered = hour_id(end) != hour_id(current)
+        if not recovered:
+            end = datetime.fromisoformat(data["checkedAt"])
         snapshot = {**(replay if recovered else data), "checkedAt": end.isoformat(timespec="seconds")}
         selected = [item for item in new_items(snapshot, cursor, include_recent=not recovered)
-                    if item["url"] not in published_links and (not recovered or not item.get("day"))]
+                    if item["url"] not in published_links
+                    and (not recovered or not (item.get("day") or item.get("observedOnly")))]
         research(selected, translator, fetch)
         report = make_report(snapshot, cursor, selected, editions, media)
         if recovered:

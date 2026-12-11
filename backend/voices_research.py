@@ -211,18 +211,22 @@ TREND_CONTEXT_INSTRUCTIONS = """你为中文栏目《全球声音》核实已入
 def enrich_trends(report, request, secret, model):
     topics = []
     for index, section in enumerate(report["sections"]):
-        if section.get("kind") != "trend" or section.get("trendContext"):
+        if section.get("trendContext"):
             continue
         searches = []
         links = []
         for row in section["sources"]:
             url = row["url"]
             parsed = urlsplit(url)
-            if parsed.hostname == "trends.google.com":
+            if parsed.hostname == "trends.google.com" and section.get("kind") == "trend":
                 query = parse_qs(parsed.query)
                 original = query.get("q", [""])[0]
                 if original:
                     searches.append({"region": query.get("geo", [""])[0], "query": original})
+            elif parsed.hostname == "www.baidu.com" and parsed.path == "/s" and row["label"] == "百度热搜 · 中国大陆":
+                original = parse_qs(parsed.query).get("wd", [""])[0]
+                if original:
+                    searches.append({"region": "中国大陆", "platform": "百度热搜", "query": original})
             else:
                 links.append(url)
         if searches:
@@ -286,14 +290,15 @@ def enrich_trends(report, request, secret, model):
             continue
         original = editorial.pop(row["index"])["searches"]
         section = report["sections"][row["index"]]
-        if 3 <= len(title) <= 68 and "https://" not in title:
+        if section.get("kind") == "trend" and 3 <= len(title) <= 68 and "https://" not in title:
             if report["headline"] == section["title"] or (row["index"] == 0 and len(report["sections"]) == 1):
                 report["headline"] = "热搜｜" + title
             if len(report["sections"]) > 1:
                 section["title"] = "热搜｜" + title
         queries = list(dict.fromkeys(search["query"] for search in original))
         shown = "、".join("「" + query + "」" for query in queries[:3])
-        section["paragraphs"] = ["热榜搜索词包括" + shown + "。"]
+        if not any(search.get("platform") == "百度热搜" for search in original):
+            section["paragraphs"] = ["热榜搜索词包括" + shown + "。"]
         section["trendContext"] = {"text": text, "sources": references[:2]}
         count += 1
     if count and len(report["sections"]) > 1:
