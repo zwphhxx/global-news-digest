@@ -10,6 +10,7 @@ from unittest.mock import Mock, patch
 from backend.collect_voices import fill_topic_photos, official
 
 from backend.voices_report import add_reading_aids, make_report, new_items, prepare_reports
+from backend.voices_research import enrich_trends
 
 
 START = "2026-12-10T13:17:00+00:00"
@@ -31,6 +32,35 @@ def lead(id, kind, title, **fields):
 
 
 class HourlyVoicesReport(unittest.TestCase):
+    def test_recent_institutional_and_community_leads_can_carry_forward(self):
+        time = "2026-12-10T09:05:00+00:00"
+        official = lead("official", "官方原文", "本地新增一条公开说明", time=time)
+        discussion = lead("discussion", "社区讨论", "关于新政策如何执行的讨论", time=time)
+        trend = lead("trend", "地区搜索趋势", "已过时的地区热搜", time=time)
+        data = snapshot(recent=("ok", [official, discussion, trend]))
+        previous = {"windowEnd": START, "observedIds": ["official", "discussion"]}
+        self.assertEqual([row["id"] for row in new_items(data, previous, include_recent=True)], ["official", "discussion"])
+        self.assertEqual(new_items(data, previous), [])
+
+    def test_trend_context_requires_an_actual_web_search_source(self):
+        report = {"headline": "热搜｜原热搜", "windowEnd": NOW, "sections": [{
+            "kind": "trend", "title": "地区搜索关注", "paragraphs": ["原热搜简介。"],
+            "sources": [{"url": "https://trends.google.com/trending?geo=GB&q=city+rail"}],
+        }]}
+        valid = "https://city.example.org/news/rail"
+        generated = {"topics": [{"index": 0, "title": "城市铁路增开列车", "urls": ["https://invented.example.org/news", valid],
+                               "text": "市交通部门公布了铁路增开列车的时间表，通勤时段新增两个班次。晚高峰的线路和时刻安排可能是上榜搜索关注的内容。"}]}
+        response = {"status": "completed", "output": [
+            {"type": "web_search_call", "status": "completed", "action": {"sources": [{"url": valid}]}},
+            {"type": "message", "role": "assistant", "content": [{"type": "output_text", "text": json.dumps(generated)}]},
+        ]}
+        request = Mock(return_value=response)
+        self.assertEqual(enrich_trends(report, request, "example", "model"), 1)
+        self.assertEqual(report["headline"], "热搜｜城市铁路增开列车")
+        self.assertEqual([row["url"] for row in report["sections"][0]["trendContext"]["sources"]], [valid])
+        self.assertEqual(enrich_trends(report, request, "example", "model"), 0)
+        request.assert_called_once()
+
     def test_sources_on_the_same_topic_join_into_one_report(self):
         official = lead("official", "官方原文", "两国签署月球居住舱合作协议",
                         summaryZh="双方签署合作协议，将分别负责研制、集成与发射。")
