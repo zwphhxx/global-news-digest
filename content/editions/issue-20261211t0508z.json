@@ -1,0 +1,527 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261211t0508z",
+  "windowStart": "2026-12-11T04:05:00Z",
+  "windowEnd": "2026-12-11T05:08:00Z",
+  "publishedAt": "2026-12-11T05:08:30Z",
+  "label": "北京时间12月11日13时全球新闻动态",
+  "counts": {
+    "S": 0,
+    "A": 6,
+    "B": 2,
+    "C": 0
+  },
+  "total": 8,
+  "story_ids": [
+    "ningbo-beilun-factory-fire-casualties-20261211",
+    "eu-india-fta-council-signature-authorised-20261209",
+    "nepal-imf-emergency-flood-credit-approved-20261210",
+    "ecuador-el-nino-rains-199077-affected-20261210",
+    "indonesia-aceh-floods-central-regency-isolation-20261210",
+    "paho-yellow-fever-americas-new-areas-alert-20261210",
+    "greater-bay-area-non-convention-vessels-inspection-recognition-20261210",
+    "asia-stocks-japan-midday-sharp-decline-20261211"
+  ],
+  "crossWindowCount": 6,
+  "coverage": "跨窗口补报保留原始时间。分频道及地区扩展检索仍有缺口。",
+  "stories": [
+    {
+      "level": "A",
+      "id": "ningbo-beilun-factory-fire-casualties-20261211",
+      "channel": "社会、文化与公共政策",
+      "region": "中国",
+      "title": "宁波北仑厂房火灾造成3人死亡、33人受伤",
+      "summary": "北仑区应急管理局12月11日更新伤亡数字。明火已扑灭，伤者在院救治，起火原因仍在调查。",
+      "topic": {
+        "id": "ningbo-beilun-factory-fire",
+        "label": "宁波北仑厂房火灾"
+      },
+      "source": "央广网",
+      "url": "https://zj.cnr.cn/mlnb/nbgd/20261211/t20261211_527900296.shtml",
+      "sources": [
+        {
+          "name": "央视新闻／中新网",
+          "url": "https://www.chinanews.com.cn/sh/2026/12-11/10746789.shtml"
+        },
+        {
+          "name": "联合报",
+          "url": "https://udn.com/news/story/7332/9934097"
+        }
+      ],
+      "event": "北京时间2026-12-10 14:52起火",
+      "reported": "2026-12-11",
+      "sections": [
+        {
+          "title": "火情从昨日下午持续至今晨",
+          "paragraphs": [
+            "据北仑区应急管理局，12月10日14时52分，大碶街道一处厂房发生火情，涉及宁波德业科技有限公司的一处车间和宁波睿诺包装材料有限公司。现场应急指挥部组织人员搜救、排险，并安排医疗专家参与救治。",
+            "应急管理局称，现场为单层大跨度钢结构厂房，堆放了珍珠棉等易燃可燃材料。火势蔓延快，直至11日3时39分扑灭。上述现场情况来自主管部门通报。"
+          ],
+          "sourceUrls": [
+            "https://zj.cnr.cn/mlnb/nbgd/20261211/t20261211_527900296.shtml",
+            "https://www.chinanews.com.cn/sh/2026/12-11/10746789.shtml"
+          ]
+        },
+        {
+          "title": "已开展安全生产专项排查",
+          "paragraphs": [
+            "《联合报》转述医院方面消息称，北仑区人民医院接诊多名伤员，部分伤员已经转院。北仑区应急管理局随后公布3人死亡、33人受伤的统计，并称伤者在院接受救治。",
+            "北仑区已组织安全生产专项排查。应急管理局称，涉事企业相关人员已被控制。火灾的起始点、致灾经过和责任认定仍待调查结果。"
+          ],
+          "sourceUrls": [
+            "https://zj.cnr.cn/mlnb/nbgd/20261211/t20261211_527900296.shtml",
+            "https://udn.com/news/story/7332/9934097"
+          ]
+        }
+      ],
+      "details": [
+        "据北仑区应急管理局，12月10日14时52分，大碶街道一处厂房发生火情，涉及宁波德业科技有限公司的一处车间和宁波睿诺包装材料有限公司。现场应急指挥部组织人员搜救、排险，并安排医疗专家参与救治。",
+        "应急管理局称，现场为单层大跨度钢结构厂房，堆放了珍珠棉等易燃可燃材料。火势蔓延快，直至11日3时39分扑灭。上述现场情况来自主管部门通报。",
+        "《联合报》转述医院方面消息称，北仑区人民医院接诊多名伤员，部分伤员已经转院。北仑区应急管理局随后公布3人死亡、33人受伤的统计，并称伤者在院接受救治。",
+        "北仑区已组织安全生产专项排查。应急管理局称，涉事企业相关人员已被控制。火灾的起始点、致灾经过和责任认定仍待调查结果。"
+      ],
+      "update": "北仑区公布伤亡统计、扑灭时间和专项排查安排。",
+      "crossWindow": false,
+      "evidence": "伤亡以属地应急管理局为准；医院接诊信息由《联合报》补充，不能独立确认伤亡总数。",
+      "eventAt": "2026-12-10T14:52:00+08:00",
+      "reportedAt": "2026-12-11T12:40:03+08:00",
+      "status": "明火已扑灭，伤员救治和原因调查仍在进行。",
+      "watch": "属地应急管理部门披露事故调查结果。",
+      "homepagePriority": 3
+    },
+    {
+      "level": "A",
+      "id": "eu-india-fta-council-signature-authorised-20261209",
+      "channel": "商业与企业",
+      "region": "全球",
+      "title": "欧盟理事会授权签署欧印自贸协定，并批准临时适用",
+      "summary": "欧盟理事会12月9日授权签署欧印自贸协定。印度媒体报道，双方预计12月16日在布鲁塞尔签署。",
+      "topic": {
+        "id": "eu-india-trade-agreement",
+        "label": "欧印贸易协定"
+      },
+      "source": "欧盟理事会",
+      "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/09/eu-india-council-greenlights-signature-of-historic-free-trade-agreement/",
+      "sources": [
+        {
+          "name": "印度新特快报",
+          "url": "https://www.newindianexpress.com/business/2026/Dec/11/european-union-clears-india-trade-pact-for-december-16-signing-exporters-eye-better-access"
+        }
+      ],
+      "event": "2026-12-09",
+      "reported": "2026-12-09",
+      "sections": [
+        {
+          "title": "谈判完成后进入签署阶段",
+          "paragraphs": [
+            "协定于1月27日第16届欧印峰会达成政治层面的协议。欧盟理事会在12月9日批准签署，并授权在正式生效前临时适用；实际签署和开始适用的日期须以双方完成相应程序为准。",
+            "印度《新特快报》报道，签署拟安排在印度总理莫迪访问布鲁塞尔期间。该报采访印度出口组织，受访人士认为随着欧洲市场准入改善，企业仍需时间调整订单和货运。"
+          ],
+          "sourceUrls": [
+            "https://www.consilium.europa.eu/en/press/press-releases/2026/12/09/eu-india-council-greenlights-signature-of-historic-free-trade-agreement/",
+            "https://www.newindianexpress.com/business/2026/Dec/11/european-union-clears-india-trade-pact-for-december-16-signing-exporters-eye-better-access"
+          ]
+        },
+        {
+          "title": "关税减让按既有贸易额衡量",
+          "paragraphs": [
+            "欧盟理事会按当前贸易额估算，印度将对来自欧盟的93%进口额全面减让、另有3.6%部分减让；欧盟对来自印度的91.4%进口额全面减让，计入部分减让后接近99%。部分商品适用三年、五年或七年的过渡安排。",
+            "欧盟理事会将双方年度贸易规模估为约1,800亿欧元。上述比例反映协定所覆盖的既有贸易额，企业实际享惠仍取决于产品适用条款。"
+          ],
+          "sourceUrls": [
+            "https://www.consilium.europa.eu/en/press/press-releases/2026/12/09/eu-india-council-greenlights-signature-of-historic-free-trade-agreement/"
+          ]
+        }
+      ],
+      "details": [
+        "协定于1月27日第16届欧印峰会达成政治层面的协议。欧盟理事会在12月9日批准签署，并授权在正式生效前临时适用；实际签署和开始适用的日期须以双方完成相应程序为准。",
+        "印度《新特快报》报道，签署拟安排在印度总理莫迪访问布鲁塞尔期间。该报采访印度出口组织，受访人士认为随着欧洲市场准入改善，企业仍需时间调整订单和货运。",
+        "欧盟理事会按当前贸易额估算，印度将对来自欧盟的93%进口额全面减让、另有3.6%部分减让；欧盟对来自印度的91.4%进口额全面减让，计入部分减让后接近99%。部分商品适用三年、五年或七年的过渡安排。",
+        "欧盟理事会将双方年度贸易规模估为约1,800亿欧元。上述比例反映协定所覆盖的既有贸易额，企业实际享惠仍取决于产品适用条款。"
+      ],
+      "update": "跨窗口补报。欧盟理事会作出签署及临时适用授权。",
+      "crossWindow": true,
+      "evidence": "授权和贸易额口径来自欧盟理事会；印度媒体提供签署日程预期及出口行业采访。",
+      "watch": "12月16日前后双方公布的签署及临时适用安排。",
+      "glossary": [
+        {
+          "term": "自由贸易协定",
+          "definition": "两个或多个经济体就降低贸易壁垒、改善市场准入等事项达成的正式协议。",
+          "url": "https://zh.wikipedia.org/wiki/自由貿易協定"
+        }
+      ],
+      "photoCandidates": [
+        {
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:16th_India%E2%80%93EU_summit_in_New_Delhi.jpg",
+          "kind": "reference-photo",
+          "credit": "印度总理办公室",
+          "license": "Government Open Data License – India"
+        }
+      ]
+    },
+    {
+      "level": "A",
+      "id": "nepal-imf-emergency-flood-credit-approved-20261210",
+      "channel": "宏观经济",
+      "region": "南亚",
+      "title": "IMF批准尼泊尔约1.05亿美元紧急融资，用于洪灾救援和重建",
+      "summary": "国际货币基金组织执行董事会12月10日批准尼泊尔动用约1.05亿美元紧急信贷。",
+      "topic": {
+        "id": "nepal-glacial-flood-2026",
+        "label": "尼泊尔洪灾恢复"
+      },
+      "source": "国际货币基金组织",
+      "url": "https://www.imf.org/en/news/articles/2026/12/10/pr263402-nepal-imf-executive-board-approves-us-105m-in-emergency-financial-support",
+      "sources": [
+        {
+          "name": "CNA",
+          "url": "https://www.channelnewsasia.com/asia/imf-nepal-floods-105-million-6709411"
+        }
+      ],
+      "event": "2026-12-10",
+      "reported": "2026-12-10",
+      "sections": [
+        {
+          "title": "资金支持重建预算与国际收支",
+          "paragraphs": [
+            "IMF执行董事会批准快速信贷机制下发放7,845万特别提款权，约合1.05亿美元，相当于尼泊尔在基金组织份额的50%。按公告，尼泊尔可立即动用该额度，为紧急救援与重建提供预算支持。",
+            "基金组织说，8月26日洪灾损坏水电设施、交通基础设施、农业资产及重要贸易通道；旅游活动也受冲击。这些损失加重财政与国际收支压力。"
+          ],
+          "sourceUrls": [
+            "https://www.imf.org/en/news/articles/2026/12/10/pr263402-nepal-imf-executive-board-approves-us-105m-in-emergency-financial-support"
+          ]
+        },
+        {
+          "title": "既有国内措施仍在执行",
+          "paragraphs": [
+            "IMF列举了尼泊尔政府已采取的临时安置救助、税务与关务支持、受灾借款人贷款重组以及加快保险理赔等措施。基金组织希望紧急融资带动更多发展伙伴支持，额外融资仍取决于各方决定。",
+            "CNA报道，该项快速信贷采用优惠融资条件。具体救灾项目及支出是尼泊尔政府执行层面的后续事项。"
+          ],
+          "sourceUrls": [
+            "https://www.imf.org/en/news/articles/2026/12/10/pr263402-nepal-imf-executive-board-approves-us-105m-in-emergency-financial-support",
+            "https://www.channelnewsasia.com/asia/imf-nepal-floods-105-million-6709411"
+          ]
+        }
+      ],
+      "details": [
+        "IMF执行董事会批准快速信贷机制下发放7,845万特别提款权，约合1.05亿美元，相当于尼泊尔在基金组织份额的50%。按公告，尼泊尔可立即动用该额度，为紧急救援与重建提供预算支持。",
+        "基金组织说，8月26日洪灾损坏水电设施、交通基础设施、农业资产及重要贸易通道；旅游活动也受冲击。这些损失加重财政与国际收支压力。",
+        "IMF列举了尼泊尔政府已采取的临时安置救助、税务与关务支持、受灾借款人贷款重组以及加快保险理赔等措施。基金组织希望紧急融资带动更多发展伙伴支持，额外融资仍取决于各方决定。",
+        "CNA报道，该项快速信贷采用优惠融资条件。具体救灾项目及支出是尼泊尔政府执行层面的后续事项。"
+      ],
+      "update": "跨窗口补报。IMF董事会批准了可立即动用的紧急信贷。",
+      "crossWindow": true,
+      "evidence": "金额、日期和用途来自董事会公告；CNA报道核对了融资工具。",
+      "watch": "尼泊尔政府公布资金拨付与重建预算。",
+      "glossary": [
+        {
+          "term": "特别提款权",
+          "definition": "国际货币基金组织创设的一种国际储备资产，价值按一篮子主要货币计算。",
+          "url": "https://zh.wikipedia.org/wiki/特別提款權"
+        }
+      ]
+    },
+    {
+      "level": "A",
+      "id": "ecuador-el-nino-rains-199077-affected-20261210",
+      "channel": "环境与气候",
+      "region": "拉美",
+      "title": "厄瓜多尔持续降雨累计致56人死亡，约19.9万人受影响",
+      "summary": "厄瓜多尔灾管机构12月10日更新全国累计雨灾数字，涉及24个省。",
+      "topic": {
+        "id": "ecuador-el-nino-2026",
+        "label": "厄瓜多尔极端天气"
+      },
+      "source": "Teleamazonas",
+      "url": "https://www.teleamazonas.com/actualidad/noticias/ecuador/lluvias-ecuador-56-muertos-199077-impactados-gestion-riesgos-135550/",
+      "sources": [
+        {
+          "name": "Ecuavisa",
+          "url": "https://www.ecuavisa.com/ecuador/lluvias-ecuador-24-provincias-afectadas-56-fallecidos-y-casi-57-000-viviendas-danadas-20261210-0062.html"
+        },
+        {
+          "name": "厄瓜多尔国家风险管理秘书处报告索引",
+          "url": "https://www.gestionderiesgos.gob.ec/sitrep-eventos-de-lluvias-por-alerta-roja/"
+        }
+      ],
+      "event": "2026-08-29至2026-12-10",
+      "reported": "2026-12-10",
+      "sections": [
+        {
+          "title": "最新全国累计数字升至约19.9万人",
+          "paragraphs": [
+            "当地媒体援引国家风险管理秘书处统计，从8月29日启动红色警报至12月10日，累计56人死亡、76人受伤，199,077人受到影响。该数据覆盖全国24省及多个月份。",
+            "Teleamazonas刊载的统计表把受影响总人数进一步列为不同受灾类别。住房方面，56,793所房屋受损，另有228所被毁。"
+          ],
+          "sourceUrls": [
+            "https://www.teleamazonas.com/actualidad/noticias/ecuador/lluvias-ecuador-56-muertos-199077-impactados-gestion-riesgos-135550/",
+            "https://www.ecuavisa.com/ecuador/lluvias-ecuador-24-provincias-afectadas-56-fallecidos-y-casi-57-000-viviendas-danadas-20261210-0062.html"
+          ]
+        },
+        {
+          "title": "按全国累计与个别灾害分别追踪",
+          "paragraphs": [
+            "Ecuavisa援引通报称，11月是报告所列灾害事件最多的月份，也是人口受影响最集中的月份。国家风险管理秘书处继续通过情况报告更新跨省累计。",
+            "此前报道的圣多明各滑坡是其中一项地方灾害。全国汇总数据包含多个省份、不同时段的降雨事件，伤亡和房屋损失均按主管机构累计口径列出。"
+          ],
+          "sourceUrls": [
+            "https://www.teleamazonas.com/actualidad/noticias/ecuador/lluvias-ecuador-56-muertos-199077-impactados-gestion-riesgos-135550/",
+            "https://www.ecuavisa.com/ecuador/lluvias-ecuador-24-provincias-afectadas-56-fallecidos-y-casi-57-000-viviendas-danadas-20261210-0062.html",
+            "https://www.gestionderiesgos.gob.ec/sitrep-eventos-de-lluvias-por-alerta-roja/"
+          ]
+        }
+      ],
+      "details": [
+        "当地媒体援引国家风险管理秘书处统计，从8月29日启动红色警报至12月10日，累计56人死亡、76人受伤，199,077人受到影响。该数据覆盖全国24省及多个月份。",
+        "Teleamazonas刊载的统计表把受影响总人数进一步列为不同受灾类别。住房方面，56,793所房屋受损，另有228所被毁。",
+        "Ecuavisa援引通报称，11月是报告所列灾害事件最多的月份，也是人口受影响最集中的月份。国家风险管理秘书处继续通过情况报告更新跨省累计。",
+        "此前报道的圣多明各滑坡是其中一项地方灾害。全国汇总数据包含多个省份、不同时段的降雨事件，伤亡和房屋损失均按主管机构累计口径列出。"
+      ],
+      "update": "跨窗口补报。灾管机构更新全国连续雨灾的累计损失和受影响人数。",
+      "crossWindow": true,
+      "evidence": "两家当地媒体均引述同一主管机构，数字按12月10日统计口径。",
+      "watch": "国家风险管理秘书处下一份全国情况报告。",
+      "glossary": [
+        {
+          "term": "厄尔尼诺",
+          "definition": "赤道中东太平洋海温偏高并影响大气环流的一种周期性海气现象。",
+          "url": "https://zh.wikipedia.org/wiki/聖嬰現象"
+        }
+      ]
+    },
+    {
+      "level": "A",
+      "id": "indonesia-aceh-floods-central-regency-isolation-20261210",
+      "channel": "环境与气候",
+      "region": "东南亚",
+      "title": "印尼亚齐七个县市再次受灾，中亚齐县逾5000人一度与外界隔绝",
+      "summary": "亚齐灾害管理机构12月10日通报暴雨、洪水及滑坡新一轮影响，数村交通仍受阻。",
+      "topic": {
+        "id": "indonesia-aceh-floods",
+        "label": "印度尼西亚亚齐洪灾"
+      },
+      "source": "印尼国家通讯社",
+      "url": "https://www.antaranews.com/berita/5912943/bpba-tujuh-daerah-di-aceh-kembali-dilanda-bencana-hidrometeorologi",
+      "sources": [
+        {
+          "name": "印尼国家广播电台",
+          "url": "https://rri.co.id/voice-of-indonesia/archipelago/2970949/thousands-isolated-as-fresh-floods-and-landslides-strike-acehs-gayo-highlands"
+        }
+      ],
+      "event": "2026-12月上旬至12-10",
+      "reported": "2026-12-10",
+      "sections": [
+        {
+          "title": "中亚齐县部分村庄交通受阻",
+          "paragraphs": [
+            "地方灾害管理机构通报，中亚齐县27个村庄共16,465人受影响，其中12个村庄的5,034人截至12月10日仍与外界隔绝。这个数字是中亚齐县受影响人数的一部分。",
+            "邻近的贝纳梅里亚县有28,460人受影响，通报记录67户撤离；亚齐辛基尔县有8,952人受影响，2,254所房屋进水。各地数据对应不同灾情调查范围。"
+          ],
+          "sourceUrls": [
+            "https://www.antaranews.com/berita/5912943/bpba-tujuh-daerah-di-aceh-kembali-dilanda-bencana-hidrometeorologi",
+            "https://rri.co.id/voice-of-indonesia/archipelago/2970949/thousands-isolated-as-fresh-floods-and-landslides-strike-acehs-gayo-highlands"
+          ]
+        },
+        {
+          "title": "新增受灾地区仍在清点损失",
+          "paragraphs": [
+            "12月10日持续降雨和河水溢出又影响苏布卢萨兰市及东南亚齐县。管理机构表示，部分地方的受灾人口、公共设施和农业用地损失仍在清点。"
+          ],
+          "sourceUrls": [
+            "https://www.antaranews.com/berita/5912943/bpba-tujuh-daerah-di-aceh-kembali-dilanda-bencana-hidrometeorologi",
+            "https://rri.co.id/voice-of-indonesia/archipelago/2970949/thousands-isolated-as-fresh-floods-and-landslides-strike-acehs-gayo-highlands"
+          ]
+        }
+      ],
+      "details": [
+        "地方灾害管理机构通报，中亚齐县27个村庄共16,465人受影响，其中12个村庄的5,034人截至12月10日仍与外界隔绝。这个数字是中亚齐县受影响人数的一部分。",
+        "邻近的贝纳梅里亚县有28,460人受影响，通报记录67户撤离；亚齐辛基尔县有8,952人受影响，2,254所房屋进水。各地数据对应不同灾情调查范围。",
+        "12月10日持续降雨和河水溢出又影响苏布卢萨兰市及东南亚齐县。管理机构表示，部分地方的受灾人口、公共设施和农业用地损失仍在清点。"
+      ],
+      "update": "跨窗口补报。亚齐地方机构更新七个县市受灾范围及中亚齐县交通隔绝人数。",
+      "crossWindow": true,
+      "evidence": "两家媒体以同一地方灾管报告为数据源，事故范围和数据时点依通报。",
+      "watch": "亚齐灾管机构更新通行恢复、转移安置及受灾人口。",
+      "glossary": [
+        {
+          "term": "亚齐省",
+          "definition": "印度尼西亚位于苏门答腊岛北端的省份，首府是班达亚齐。",
+          "url": "https://zh.wikipedia.org/wiki/亞齊"
+        }
+      ]
+    },
+    {
+      "level": "A",
+      "id": "paho-yellow-fever-americas-new-areas-alert-20261210",
+      "channel": "医学与生命科学",
+      "region": "拉美",
+      "title": "泛美卫生组织发布黄热病警报，部分国家出现新报告地区",
+      "summary": "泛美卫生组织说，美洲部分国家在过去没有记录当地传播的地区报告病例，呼吁加强监测、接种和重症识别。",
+      "topic": {
+        "id": "americas-yellow-fever",
+        "label": "美洲黄热病监测"
+      },
+      "source": "泛美卫生组织／世界卫生组织",
+      "url": "https://www.paho.org/en/documents/epidemiological-alert-yellow-fever-americas-region-10-december-2026",
+      "sources": [
+        {
+          "name": "El Diario",
+          "url": "https://eldiario.com/2026/12/10/fiebre-amarilla-venezuela-2026/"
+        }
+      ],
+      "event": "2026年下半年",
+      "reported": "2026-12-10",
+      "sections": [
+        {
+          "title": "区域警报警示监测范围变化",
+          "paragraphs": [
+            "12月10日的警报指出，2026年下半年，美洲部分国家在此前没有记录黄热病传播的地区报告病例。泛美卫生组织呼吁成员国强化监测，并重点推进高风险人群的接种。",
+            "警报同时要求向前往有传播地区的旅客及时提供预防信息，并建议各国按本国供应条件保有战略疫苗储备，以便出现疫情时及时调配。"
+          ],
+          "sourceUrls": [
+            "https://www.paho.org/en/documents/epidemiological-alert-yellow-fever-americas-region-10-december-2026"
+          ]
+        },
+        {
+          "title": "委内瑞拉通报七州监测结果",
+          "paragraphs": [
+            "委内瑞拉媒体 El Diario 援引该国卫生部门第47周公报称，截至11月28日，全国在七个州确认17例病例，其中8人死亡。当地在前11个月开展约1.5万项相关实验室检测，第47周未新增病例。",
+            "区域警报还要求提高早期识别和重症临床处置能力。委内瑞拉数字采用该国监测口径，只反映该国在相应时段的确诊和死亡统计。"
+          ],
+          "sourceUrls": [
+            "https://www.paho.org/en/documents/epidemiological-alert-yellow-fever-americas-region-10-december-2026",
+            "https://eldiario.com/2026/12/10/fiebre-amarilla-venezuela-2026/"
+          ]
+        }
+      ],
+      "details": [
+        "12月10日的警报指出，2026年下半年，美洲部分国家在此前没有记录黄热病传播的地区报告病例。泛美卫生组织呼吁成员国强化监测，并重点推进高风险人群的接种。",
+        "警报同时要求向前往有传播地区的旅客及时提供预防信息，并建议各国按本国供应条件保有战略疫苗储备，以便出现疫情时及时调配。",
+        "委内瑞拉媒体 El Diario 援引该国卫生部门第47周公报称，截至11月28日，全国在七个州确认17例病例，其中8人死亡。当地在前11个月开展约1.5万项相关实验室检测，第47周未新增病例。",
+        "区域警报还要求提高早期识别和重症临床处置能力。委内瑞拉数字采用该国监测口径，只反映该国在相应时段的确诊和死亡统计。"
+      ],
+      "update": "跨窗口补报。泛美卫生组织更新风险提示，点出以往无传播记录的报告地区。",
+      "crossWindow": true,
+      "evidence": "区域判断来自泛美卫生组织；委内瑞拉统计由当地媒体引述国家卫生公报。",
+      "watch": "泛美卫生组织及各国主管部门后续公布的病例地域和接种情况。",
+      "glossary": [
+        {
+          "term": "黄热病",
+          "definition": "一种主要通过受感染蚊虫叮咬传播的病毒病，严重病例可能发生黄疸和出血。",
+          "url": "https://zh.wikipedia.org/wiki/黃熱病"
+        }
+      ]
+    },
+    {
+      "level": "B",
+      "id": "greater-bay-area-non-convention-vessels-inspection-recognition-20261210",
+      "channel": "商业与企业",
+      "region": "中国",
+      "title": "粤港澳三地签署安排，拟互认非公约船舶安全检查",
+      "summary": "三地海事部门12月10日在上海签署合作安排，计划统一检查程序并共享信息。",
+      "topic": {
+        "id": "greater-bay-area-maritime-regulation",
+        "label": "粤港澳大湾区海事监管"
+      },
+      "source": "交通运输部转载中国交通新闻网",
+      "url": "https://www.mot.gov.cn/xinwen/jiaotongyaowen/202612/t20261211_4229649.html",
+      "sources": [
+        {
+          "name": "21财经转载中国交通报",
+          "url": "https://m.21jingji.com/article/20261210/herald/b29881ad6cd1045aabdb5a88648eadb4.html"
+        }
+      ],
+      "event": "2026-12-10",
+      "reported": "2026-12-10",
+      "sections": [
+        {
+          "title": "三地计划共建检查信息系统",
+          "paragraphs": [
+            "安排涉及往来大湾区港口的非公约船舶。交通运输部网站介绍，经常往来三地港口的此类船舶约2,000艘。三方拟建设安全检查信息系统，推进标准互通、结果互认与执法培训。",
+            "报道所引减少重复检查的测算，以机制落地为前提。具体开始日期和可互认的检查项目仍待主管机构公布。"
+          ],
+          "sourceUrls": [
+            "https://www.mot.gov.cn/xinwen/jiaotongyaowen/202612/t20261211_4229649.html",
+            "https://m.21jingji.com/article/20261210/herald/b29881ad6cd1045aabdb5a88648eadb4.html"
+          ]
+        }
+      ],
+      "details": [
+        "安排涉及往来大湾区港口的非公约船舶。交通运输部网站介绍，经常往来三地港口的此类船舶约2,000艘。三方拟建设安全检查信息系统，推进标准互通、结果互认与执法培训。",
+        "报道所引减少重复检查的测算，以机制落地为前提。具体开始日期和可互认的检查项目仍待主管机构公布。"
+      ],
+      "update": "跨窗口补报。三地主管部门签署协同检查安排。",
+      "crossWindow": true,
+      "evidence": "两处报道同出中国交通报系，只计一条报道链，事实以交通运输部刊载的签署消息归因。"
+    },
+    {
+      "level": "B",
+      "id": "asia-stocks-japan-midday-sharp-decline-20261211",
+      "channel": "全球资本市场",
+      "region": "日韩",
+      "title": "日经225指数午盘下跌3.22%，亚洲股市承压",
+      "summary": "美股上一交易日走弱后，东京市场早盘显著下跌。日经225午盘报57,888.12点。",
+      "topic": {
+        "id": "asia-equity-markets",
+        "label": "亚洲股票市场"
+      },
+      "source": "路透社／NTT Docomo",
+      "url": "https://topics.smt.docomo.ne.jp/article/reuters/business/reuters-20261211055",
+      "sources": [
+        {
+          "name": "美联社",
+          "url": "https://apnews.com/article/stocks-markets-inflation-nvidia-oil-rates-c7c4583ff8491399ed73805531756146"
+        }
+      ],
+      "event": "东京时间2026-12-11午盘",
+      "reported": "2026-12-11",
+      "sections": [
+        {
+          "title": "东京午盘两大指数明显下跌",
+          "paragraphs": [
+            "路透社报道，日经225较前一交易日下跌1,925.92点，午盘收于57,888.12点。东证指数午盘下降2.5%至3,797.34点。",
+            "美联社报道同期亚洲股市普遍下跌，市场关注美国公布的11月消费者价格同比上涨3.7%，以及人工智能相关投资前景。东京数据均为当地午盘，收盘数据有待更新。"
+          ],
+          "sourceUrls": [
+            "https://topics.smt.docomo.ne.jp/article/reuters/business/reuters-20261211055",
+            "https://apnews.com/article/stocks-markets-inflation-nvidia-oil-rates-c7c4583ff8491399ed73805531756146"
+          ]
+        }
+      ],
+      "details": [
+        "路透社报道，日经225较前一交易日下跌1,925.92点，午盘收于57,888.12点。东证指数午盘下降2.5%至3,797.34点。",
+        "美联社报道同期亚洲股市普遍下跌，市场关注美国公布的11月消费者价格同比上涨3.7%，以及人工智能相关投资前景。东京数据均为当地午盘，收盘数据有待更新。"
+      ],
+      "update": "本轮读取了午盘数据及美联社亚洲交易时段报道。",
+      "crossWindow": false,
+      "evidence": "沪深港及东京收盘及跨资产实时价格未在此条引用。"
+    }
+  ],
+  "market": [
+    {
+      "title": "日经225东京午盘报57,888.12点，跌3.22%",
+      "url": "https://topics.smt.docomo.ne.jp/article/reuters/business/reuters-20261211055"
+    }
+  ],
+  "schedule": [
+    {
+      "date": "2026-12-16",
+      "title": "日本财务省短期国库券招标",
+      "url": "https://www.mof.go.jp/english/public_relations/whats_new/202612.html"
+    },
+    {
+      "date": "2026-12-17",
+      "title": "英国央行货币政策决议",
+      "url": "https://www.bankofengland.co.uk/monetary-policy/upcoming-mpc-dates"
+    },
+    {
+      "date": "2026-12-17",
+      "title": "欧洲央行货币政策会议",
+      "url": "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html"
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 8
+  }
+}
