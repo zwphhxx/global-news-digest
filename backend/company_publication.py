@@ -83,6 +83,18 @@ def collect_one(store, directory, windows, trigger, secret):
     return False
 
 
+def collect_due(store, directory, now, trigger, secret):
+    latest = due_windows(now, False)
+    if trigger != "recover":
+        return collect_one(store, directory, latest, trigger, secret)
+    # News completion is also a wake-up for the regular company scan when
+    # the independent cron never arrives. Historical windows remain exact.
+    if collect_one(store, directory, latest, "refresh", secret):
+        return True
+    overdue = [window for window in due_windows(now, True) if window != latest[0]]
+    return collect_one(store, directory, overdue, "recover", secret)
+
+
 def public_bytes(path):
     with urlopen(f"{PUBLIC}/{path}?readback={time_ns()}", timeout=15) as response:
         return response.read()
@@ -199,8 +211,7 @@ def main():
             parser.error("Provide a completed backfill window of up to two hours")
         accepted = collect_one(store, directory, [(start, end)], "backfill", secret)
     else:
-        accepted = collect_one(store, directory, due_windows(datetime.now(timezone.utc), args.trigger == "recover"),
-                               args.trigger, secret)
+        accepted = collect_due(store, directory, datetime.now(timezone.utc), args.trigger, secret)
         if not accepted:
             # Cover retries cannot block collecting or publishing a qualified new issue.
             backlog = next((item for item in store.image_backlog() if item["kind"] == "company"

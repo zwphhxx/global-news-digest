@@ -1,3 +1,4 @@
+from datetime import timedelta
 import json
 from pathlib import Path
 import sys
@@ -6,7 +7,7 @@ import unittest
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "backend"))
-from company_publication import collect_one, due_windows, read_public, window_id
+from company_publication import collect_due, collect_one, due_windows, read_public, window_id
 from company_reports import ROOT, filing_document, make_report, within_window
 from edition_validation import timestamp
 from publication import Store
@@ -21,6 +22,16 @@ class CompanyRecovery(unittest.TestCase):
         now = timestamp("2026-12-11T06:20:00Z")
         self.assertEqual(due_windows(now, False), [(self.start, self.end)])
         self.assertEqual(due_windows(now, True)[-1][1], self.start)
+
+    def test_event_wake_up_prioritizes_regular_scan_and_keeps_history_separate(self):
+        now = timestamp("2026-12-11T06:45:00Z")
+        with patch("company_publication.collect_one", side_effect=[False, True]) as scan:
+            self.assertTrue(collect_due(None, None, now, "recover", "test"))
+        self.assertEqual(scan.call_args_list[0].args[2:4], ([(self.start, self.end)], "refresh"))
+        windows, trigger = scan.call_args_list[1].args[2:4]
+        self.assertEqual(trigger, "recover")
+        self.assertTrue(windows)
+        self.assertTrue(all(end <= self.end - timedelta(hours=1) for _, end in windows))
 
     def test_strict_backfill_requires_timestamp_and_primary_time_source(self):
         row = {"publishedAt": "2026-12-11T13:30:00+08:00", "sources": self.section["sources"],
