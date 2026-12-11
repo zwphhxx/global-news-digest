@@ -14,15 +14,17 @@ from urllib.request import Request, urlopen
 from xml.etree import ElementTree
 if __package__:
     from .content_items import freeze_voice_identities
+    from .voice_enrichment import enrich_frozen
     from .voices_zh import chinese_translator, localize
     from .voices_research import complete_sentences, enrich_trends, research
-    from .voices_report import add_reading_aids, hour_id, load_news, make_report, new_items, read_report, reports
+    from .voices_report import add_reading_aids, hour_id, lead_key, load_news, make_report, new_items, read_report, reports
     from .voices_topics import terms
 else:
     from content_items import freeze_voice_identities
+    from voice_enrichment import enrich_frozen
     from voices_zh import chinese_translator, localize
     from voices_research import complete_sentences, enrich_trends, research
-    from voices_report import add_reading_aids, hour_id, load_news, make_report, new_items, read_report, reports
+    from voices_report import add_reading_aids, hour_id, lead_key, load_news, make_report, new_items, read_report, reports
     from voices_topics import terms
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -513,7 +515,7 @@ def keep_explained_topics(report):
     report["sections"] = retained
     if not retained:
         report["headline"] = "本时段暂无可收录的话题"
-        report["summary"] = "本时段已检查公开发言、地区热搜和社区讨论，未发现有足够来源的选题。"
+        report["summary"] = "本时段暂无可刊发内容。"
     else:
         if retained[0] is not sections[0]:
             report["headline"] = retained[0]["title"]
@@ -540,11 +542,10 @@ def main():
             parser.error("--enrich-issue must name an archived report")
         media_path = arguments.reports / "visual-references.json"
         media = json.loads(media_path.read_text(encoding="utf-8")) if media_path.exists() else None
-        count = attach_trend_context(report, media, load_news(arguments.content))
-        if not count and not any(section.get("trendContext") for section in report["sections"]):
+        editions = load_news(arguments.content)
+        if not enrich_frozen(report, arguments.content / "additions/voice",
+                             lambda candidate: attach_trend_context(candidate, media, editions)):
             raise SystemExit("No cited trend context could be added to the requested report.")
-        path = arguments.reports / f"{report['id']}.json"
-        path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         return
     current = NOW.replace(minute=0, second=0, microsecond=0)
     current_id = hour_id(current)
@@ -571,8 +572,8 @@ def main():
     if media:
         media = {**media, "photos": []}
     arguments.reports.mkdir(parents=True, exist_ok=True)
-    published_links = {row["url"] for report in archive.values()
-                       for section in report["sections"] for row in section["sources"]}
+    published_evidence = {key for report in archive.values()
+                          for section in report["sections"] for key in section.get("evidenceKeys", [])}
     frozen = []
     for end in ends:
         before = archive.get(hour_id(end - timedelta(hours=1)))
@@ -590,7 +591,7 @@ def main():
             end = datetime.fromisoformat(data["checkedAt"])
         snapshot = {**(replay if recovered else data), "checkedAt": end.isoformat(timespec="seconds")}
         selected = [item for item in new_items(snapshot, cursor, include_recent=not recovered)
-                    if item["url"] not in published_links
+                    if lead_key(item) not in published_evidence
                     and (not recovered or not (item.get("day") or item.get("observedOnly")))]
         research(selected, translator, fetch)
         recent_titles = [section["title"] for prior in archive.values()
@@ -608,7 +609,7 @@ def main():
         else:
             frozen.append(report)
         archive[report["id"]] = report
-        published_links.update(row["url"] for section in report["sections"] for row in section["sources"])
+        published_evidence.update(key for section in report["sections"] for key in section.get("evidenceKeys", []))
         report_path = arguments.reports / f"{report['id']}.json"
         report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         print(f"{report_path.stem}: {len(report['sections'])} sections, {report['coverage']['followUps']} follow-up findings")

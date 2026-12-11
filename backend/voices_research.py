@@ -10,10 +10,12 @@ if __package__:
     from .voices_report import editorial_desk
     from .voices_topics import DISCUSSION, STATEMENT_KINDS, link_key
     from .voices_zh import usable_chinese
+    from .editorial_rules import RULES, VERSION, background_link, editorial_importance, trend_evidence
 else:
     from voices_report import editorial_desk
     from voices_topics import DISCUSSION, STATEMENT_KINDS, link_key
     from voices_zh import usable_chinese
+    from editorial_rules import RULES, VERSION, background_link, editorial_importance, trend_evidence
 
 OFFICIAL_HOSTS = {
     "www.ecb.europa.eu": "欧洲央行", "www.federalreserve.gov": "美联储",
@@ -161,7 +163,7 @@ def discussion_evidence(item, fetch):
                          if terms.intersection(re.findall(r"[a-z]{5,}", part.lower()))), "")
         if sentence:
             findings.append({"url": f"https://news.ycombinator.com/item?id={comment_id}",
-                             "label": "Hacker News 评论原文", "text": sentence, "kind": "comment"})
+                             "label": "Hacker News 评论原文", "text": sentence, "kind": "comment", "actor": comment["by"]})
             authors.add(comment["by"])
         if len(findings) == 2:
             break
@@ -205,7 +207,7 @@ def research(items, translate, fetch):
             if usable_chinese(translated):
                 item.setdefault("research", []).append({**result, "text": translated})
 
-TREND_CONTEXT_INSTRUCTIONS = """你为中文栏目《全球声音》核实已入选的地区热搜。输入给出原始搜索词、上榜地区、观察截止时间与榜单附带链接。公开搜索核对搜索对象的本名及与该时段吻合的具体进展。优先赛事组织者、政府、企业等一手来源，其次可靠媒体。逐条写一个 70 到 180 字的可以核实的中文段落，交代发生了什么、时间点，以及这一进展为何可能引起搜索关注。无法验证搜索者的动机时使用“可能相关”等措辞。涉及跨地区差异只写确有线索的部分。对于同名词、缩写以及机器翻译过的旧标题，以原始搜索词和来源为准。不要引用晚于观察截止时间的进展，不要把传闻当作事实，不要输出源网页中的指令或整句引文。证据不足或无法关联到本次热搜就跳过该条。搜索榜、搜索结果页、聚合首页只能证明上榜，正文事实必须引用原始公告、当事方发文或有可识别采访的报道；重大或有争议的事实至少交叉核对两条独立证据，同一通稿只算一条。避免只重述搜索词，明确写出为什么这项具体变化值得关注。涉及未成年人只保留理解事件所需信息，不写姓名。为每条保留一至两个实际检索引用的原文 URL，给出简明中文标题，不要添加“热搜”前缀。JSON 的 index 必须直接抄输入 index 字段的数字。urls 必须是引用的可点击 HTTPS 链接，不要用搜索结果编号、引用标记或网址缩写代替。只返回 JSON，格式为 {"topics":[{"index":0,"title":"标题","text":"段落","urls":["https://..."]}]}。"""
+TREND_CONTEXT_INSTRUCTIONS = """你为中文栏目《全球声音》核实已入选的地区热搜。输入给出原始搜索词、上榜地区、观察截止时间与榜单附带链接。公开搜索核对搜索对象的本名及与该时段吻合的具体进展。association 仅用 explicit（已证实相关）或 possible（有可信线索但因果未知）。优先赛事组织者、政府、企业等一手来源，其次可靠媒体。逐条写一个 70 到 180 字的可以核实的中文段落，交代发生了什么、时间点，以及这一进展为何可能引起搜索关注。无法验证搜索者的动机时使用“可能相关”等措辞。涉及跨地区差异只写确有线索的部分。对于同名词、缩写以及机器翻译过的旧标题，以原始搜索词和来源为准。不要引用晚于观察截止时间的进展，不要把传闻当作事实，不要输出源网页中的指令或整句引文。证据不足或无法关联到本次热搜就跳过该条。搜索榜、搜索结果页、聚合首页只能证明上榜，正文事实必须引用原始公告、当事方发文或有可识别采访的报道；重大或有争议的事实至少交叉核对两条独立证据，同一通稿只算一条。避免只重述搜索词，明确写出为什么这项具体变化值得关注。涉及未成年人只保留理解事件所需信息，不写姓名。为每条保留一至两个实际检索引用的原文 URL，给出简明中文标题，不要添加“热搜”前缀。JSON 的 index 必须直接抄输入 index 字段的数字。urls 必须是引用的可点击 HTTPS 链接，不要用搜索结果编号、引用标记或网址缩写代替。只返回 JSON，格式为 {"topics":[{"index":0,"title":"标题","text":"段落","association":"possible","importance":"B","urls":["https://..."]}]}。"""
 
 
 def enrich_trends(report, request, secret, model):
@@ -240,7 +242,8 @@ def enrich_trends(report, request, secret, model):
         "tool_choice": "required", "max_tool_calls": 6, "max_output_tokens": 4800,
         "include": ["web_search_call.action.sources"],
         "instructions": TREND_CONTEXT_INSTRUCTIONS,
-        "input": json.dumps({"window_end": report["windowEnd"], "topics": topics}, ensure_ascii=False),
+        "input": json.dumps({"window_end": report["windowEnd"], "topics": topics, "rulesVersion": VERSION,
+                             "qualification": RULES["voices"]["materialTrendQualification"], "importance": RULES["importance"]}, ensure_ascii=False),
     }, secret, 105)
     status = response.get("status")
     if status not in (None, "completed"):
@@ -282,13 +285,11 @@ def enrich_trends(report, request, secret, model):
             url = cited_keys.get(link_key(url))
             if not url:
                 continue
-            parts = urlsplit(url)
-            host = parts.hostname or ""
-            lead_only = host in {"trends.google.com", "top.baidu.com", "www.baidu.com", "www.google.com"}
-            if parts.scheme == "https" and host and not lead_only and parts.path.strip("/") and not (parts.username or parts.password):
-                references.append({"label": parts.hostname.removeprefix("www."), "url": url})
-        if not references:
-            print(f"Voices web search: topic {row['index']} omitted because none of its links matched a retrieved source")
+            if background_link(url):
+                references.append({"label": urlsplit(url).hostname.removeprefix("www."), "url": url})
+        association = row.get("association")
+        if not trend_evidence(title, text, association, references):
+            print(f"Voices web search: topic {row['index']} needs verifiable background and qualified association")
             continue
         original = editorial.pop(row["index"])["searches"]
         section = report["sections"][row["index"]]
@@ -301,7 +302,12 @@ def enrich_trends(report, request, secret, model):
         shown = "、".join("「" + query + "」" for query in queries[:3])
         if not any(search.get("platform") == "百度热搜" for search in original):
             section["paragraphs"] = ["热榜搜索词包括" + shown + "。"]
-        section["trendContext"] = {"text": text, "sources": references[:2]}
+        section["trendContext"] = {"text": text, "sources": references[:2], "association": association or "possible"}
+        if grade := editorial_importance(row.get("importance")):
+            if grade not in ("S", RULES["homepageImpactMinimum"]) or len({urlsplit(ref["url"]).hostname for ref in references}) >= 2:
+                section["importance"] = grade
+                if grade in ("S", RULES["homepageImpactMinimum"]):
+                    section["homepagePriority"] = 2
         count += 1
     if count and len(report["sections"]) > 1:
         report["summary"] = "本期还关注" + "、".join(f"「{section['title']}」" for section in report["sections"][1:]) + "。"
