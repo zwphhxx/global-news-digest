@@ -24,7 +24,7 @@
 }
 
 .voices-report > .back { display: inline-block; margin-bottom: 18px }
-.voices-section h2 { scroll-margin-top: 20px }
+.voices-section[id], .voices-section h2 { scroll-margin-top: 20px }
 .voices-archive { max-width: 960px; margin: 0 auto 38px }
 .voices-filter { grid-template-columns: minmax(0, 420px) minmax(150px, 185px) minmax(0, max-content) }
 @media (max-width: 740px) {

@@ -228,17 +228,21 @@ function startNews(archive, loadHistory) {
     const licenseLink = safeUrl(photo.licenseUrl);
     const ref = (url, name) => url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(name)}</a>` : esc(name);
     const illustration = photo.kind === "editorial-illustration" ? "AI 主题插画" : "";
-    const kind = illustration || (photoPriority(photo) === 2 ? "现场照片" : "资料图");
+    const kind = illustration ? "AI 插画"
+      : photo.kind === "ai-illustration" || photo.kind === "concept-illustration" ? "AI 示意图"
+      : photo.kind === "data-visual" ? "数据图" : photo === story.sourceScreenshot ? "来源截图"
+      : photoPriority(photo) === 2 ? "现场照片" : "资料图";
     const hasSize = [photo.width, photo.height].every(value => Number.isInteger(value) && value > 0);
     const size = hasSize ? ` width="${photo.width}" height="${photo.height}"` : "";
     const small = placement === "thumbnail";
     const alt = mediaCaption(photo.alt) || caption;
     const description = placement !== "detail" && illustration && alt ? `${illustration}：${alt}` : alt || kind;
-    const figcaption = placement === "detail"
-      ? [esc(caption === "资料图" ? "" : caption), photo.credit && ref(source, photo.credit),
-        photo.license && ref(licenseLink, photo.license)].filter(Boolean).join(" · ") || illustration
-      : "";
-    return `<figure class="${small ? "thumb-frame" : "cover"}"><img class="${small ? "thumb" : ""}" src="${esc(url)}" alt="${esc(description)}"${size} loading="${small ? "lazy" : "eager"}" decoding="async">${figcaption ? `<figcaption>${figcaption}</figcaption>` : ""}</figure>`;
+    const notes = placement === "detail" ? [
+      caption && ![kind, illustration].includes(caption) && esc(illustration ? caption.replace(/^AI\s*主题插画\s*·?\s*/u, "") : caption),
+      photo.credit && ref(source, photo.credit),
+      photo.license && ref(licenseLink, photo.license)
+    ].filter(Boolean).join(" · ") : "";
+    return `<figure class="${small ? "thumb-frame" : "cover"}"><img class="${small ? "thumb" : ""}" src="${esc(url)}" alt="${esc(description)}"${size} loading="${small ? "lazy" : "eager"}" decoding="async"><figcaption class="media-caption"><span class="media-kind">${kind}</span>${notes ? ` · ${notes}` : ""}</figcaption></figure>`;
   }
   const titledLink = (entry, context) => `<a href="${storyUrl(entry, context)}" data-open-story>${esc(entry.story.title)}</a>`;
   const thumbnail = story => picture(story, story.photo, "thumbnail");
@@ -907,15 +911,21 @@ function startNews(archive, loadHistory) {
   }
   let archiveRequest;
   const reportRequests = new Map(), reportPages = new Map(), reportData = new Map();
+  let reportCorrections;
   function loadReportData(column) {
     if (!reportData.has(column.archive)) {
-      reportData.set(column.archive, getJson(`./${column.archive}.json`).then(data => {
+      reportCorrections ||= getJson("./report-corrections.json").catch(() => {
+        reportCorrections = null;
+        return null;
+      });
+      const request = Promise.all([getJson(`./${column.archive}.json`), reportCorrections]).then(([data, corrections]) => {
         if (!Array.isArray(data.reports)) throw new Error("Incomplete column archive");
-        return data;
+        return reviseReports(data, corrections, column.prefix);
       }).catch(error => {
         reportData.delete(column.archive);
         throw error;
-      }));
+      });
+      reportData.set(column.archive, request);
     }
     return reportData.get(column.archive);
   }
@@ -1249,6 +1259,27 @@ function applyEditorialAdditions(archive, additions) {
     }
   }
 }
+function reviseReports(data, ledger, prefix) {
+  if (ledger?.schema !== "REPORT_CORRECTIONS_V1" || !Array.isArray(ledger.corrections)) return data;
+  const reports = new Map(data.reports.map(report => [report.id, report]));
+  const kind = prefix === "company" ? "company" : "voice";
+  for (const correction of ledger.corrections) {
+    const {reportId, section, field, index, previous, replacement} = correction;
+    if (correction.kind !== kind || typeof previous !== "string" || typeof replacement !== "string") continue;
+    const report = reports.get(reportId);
+    const target = section === undefined ? report : report?.sections?.[section - 1];
+    const container = field === "paragraphs" && Number.isInteger(index) ? target?.paragraphs
+      : (section === undefined ? ["summary", "headline"] : ["title"]).includes(field) ? target : null;
+    const key = field === "paragraphs" ? index : field;
+    if (!container || ![previous, replacement].includes(container[key])) continue;
+    container[key] = replacement;
+    if (!target.corrections?.some(entry => entry.field === field && entry.index === index && entry.revisedAt === correction.revisedAt)) {
+      (target.corrections ||= []).push(correction);
+    }
+  }
+  return data;
+}
+
 async function getJson(path) {
   const response = await fetch(archiveOrigin ? new URL(path, archiveOrigin) : path, {cache: "no-cache", credentials: "same-origin"});
   if (!response.ok) throw new Error(response.status);

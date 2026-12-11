@@ -54,6 +54,10 @@
   .search-actions a { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); font-size: 14px }
   figure img { display: block; width: 100%; height: auto; border-radius: 3px }
   .article figcaption { color: var(--muted); font-size: 12px; margin-top: 5px }
+  .media-caption { display: block; margin-top: 4px; color: var(--muted); font: 12px/1.4 var(--sans) }
+  .media-kind { font-weight: 650 }
+  .revision-note { margin-top: 14px; color: var(--muted); font: 13px/1.6 var(--sans) }
+  .revision-note summary { cursor: pointer }
   .thumb-frame { margin: 0; flex: 0 0 auto; position: relative; align-self: center }
   .thumb { width: clamp(110px, 16vw, 190px); height: auto; aspect-ratio: 4 / 3; object-fit: cover; display: block }
   .news-row article { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:start; gap:clamp(12px,3vw,32px) }

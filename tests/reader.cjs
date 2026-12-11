@@ -91,13 +91,13 @@ location.search='?view=daily&day=2026-12-07&issue=latest&story=new';
 vm.runInContext('applyPhotoAdditions(data, addition); startNews(data)',script);
 assert.match(app.innerHTML,/src="https:\/\/example.org\/media\/news.webp"/);
 assert.match(app.innerHTML,/width="1200" height="800"/);
-assert.match(app.innerHTML,/AI 主题插画/);
+assert.match(app.innerHTML, /<figcaption[^>]*><span class="media-kind">AI 插画<\/span>/);
 story.photo={...coverPhoto, kind:'reference-photo', label:'资料图', url:'/media/photo.webp'};
 vm.runInContext('applyPhotoAdditions(data, addition)',script);
 assert.equal(story.photo.url,'/media/photo.webp');
 location.search='?view=daily&day=2026-12-07';
 vm.runInContext('startNews(data)',script);
-assert.match(app.innerHTML,/<img class="thumb" src="https:\/\/example.org\/media\/photo.webp"[^>]+><\/figure>/);
+assert.match(app.innerHTML,/<img class="thumb" src="https:\/\/example.org\/media\/photo.webp"[^>]+><figcaption[^>]*><span class="media-kind">资料图<\/span>/);
 assert.match(app.innerHTML,/<time class="collection-time"[^>]+>收录 12\/07 23:58<\/time>/);
 assert.doesNotMatch(app.innerHTML,/<figcaption>/);
 
