@@ -1,0 +1,225 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261211t2000z",
+  "windowStart": "2026-12-11T19:00:00Z",
+  "windowEnd": "2026-12-11T20:00:00Z",
+  "publishedAt": "2026-12-11T20:00:45Z",
+  "label": "北京时间12月12日04时全球新闻动态",
+  "counts": {
+    "S": 0,
+    "A": 2,
+    "B": 0,
+    "C": 0
+  },
+  "total": 2,
+  "crossWindowCount": 2,
+  "story_ids": [
+    "bepicolombo-mercury-orbiters-separation-20261210",
+    "canada-csis-intelligence-strategy-20261210"
+  ],
+  "stories": [
+    {
+      "id": "bepicolombo-mercury-orbiters-separation-20261210",
+      "level": "A",
+      "channel": "科学与前沿技术",
+      "region": "全球",
+      "title": "欧日水星探测任务两台轨道器成功分离",
+      "summary": "贝皮可伦坡号的欧洲轨道器MPO与日本轨道器Mio成功分离。两台探测器将从不同轨道同步研究水星，计划于2027年4月开始科学观测。",
+      "source": "欧洲航天局",
+      "url": "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/arrival-bepicolombo-becomes-first-two-spacecraft-mission-at-mercury",
+      "sources": [
+        {
+          "name": "Space.com",
+          "url": "https://www.space.com/space-exploration/missions/watch-live-bepicolombos-2-orbiters-to-separate-at-mercury-today"
+        }
+      ],
+      "topic": {
+        "id": "bepicolombo-mercury-mission",
+        "label": "贝皮可伦坡号水星探测"
+      },
+      "crossWindow": true,
+      "reported": "2026-12-10",
+      "details": [
+        "北京时间12月10日06:47，贝皮可伦坡号的两台探测器在距离水星表面8847公里处脱离。欧洲航天局后来分析遥测，确认两台设备已沿各自的轨迹运行，系统检查也确认了主要系统状态。Space.com 同期跟进了分离和地面接收信号的过程。",
+        "这项欧日合作任务经历了约八年飞行。一次计划中的入轨点火提前结束后，团队重算了日本轨道器的入轨路线，无需增加点火次数。分离前的最后一次相关点火已于12月7日完成。",
+        "欧洲的水星行星轨道器MPO将从较低轨道研究水星表面及内部。日本的Mio将在更远的轨道研究太阳如何影响水星磁场，并观测逸出气体和星际空间尘埃。两台探测器都携带磁力计，可以在不同位置同时取样。",
+        "按任务方安排，欧洲轨道器接下来还要释放曾保护Mio的遮阳罩，并继续调整轨道。两台探测器计划在2027年4月开始科学观测。"
+      ],
+      "sections": [
+        {
+          "title": "任务控制中心用通信和遥测确认分离",
+          "paragraphs": [
+            "北京时间12月10日06:47，贝皮可伦坡号的两台探测器在距离水星表面8847公里处脱离。欧洲航天局后来分析遥测，确认两台设备已沿各自的轨迹运行，系统检查也确认了主要系统状态。Space.com 同期跟进了分离和地面接收信号的过程。",
+            "这项欧日合作任务经历了约八年飞行。一次计划中的入轨点火提前结束后，团队重算了日本轨道器的入轨路线，无需增加点火次数。分离前的最后一次相关点火已于12月7日完成。"
+          ],
+          "sourceUrls": [
+            "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/arrival-bepicolombo-becomes-first-two-spacecraft-mission-at-mercury",
+            "https://www.space.com/space-exploration/missions/watch-live-bepicolombos-2-orbiters-to-separate-at-mercury-today"
+          ]
+        },
+        {
+          "title": "两台轨道器分别研究水星本体与周围环境",
+          "paragraphs": [
+            "欧洲的水星行星轨道器MPO将从较低轨道研究水星表面及内部。日本的Mio将在更远的轨道研究太阳如何影响水星磁场，并观测逸出气体和星际空间尘埃。两台探测器都携带磁力计，可以在不同位置同时取样。",
+            "按任务方安排，欧洲轨道器接下来还要释放曾保护Mio的遮阳罩，并继续调整轨道。两台探测器计划在2027年4月开始科学观测。"
+          ],
+          "sourceUrls": [
+            "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/arrival-bepicolombo-becomes-first-two-spacecraft-mission-at-mercury",
+            "https://www.space.com/space-exploration/missions/watch-live-bepicolombos-2-orbiters-to-separate-at-mercury-today"
+          ]
+        }
+      ],
+      "event": "北京时间2026年12月10日06:47分离",
+      "eventAt": "2026-12-09T22:47:00Z",
+      "update": "跨窗口补报。欧日任务团队确认两台轨道器已经分离，已核对通信及系统状态。",
+      "status": "分离已确认，后续开展轨道调整和仪器准备。",
+      "background": "两台轨道器共乘飞行约八年，抵达水星后才分开运行。",
+      "why": "同时在两个位置获取测量值，有助于区分水星周围环境的空间变化与随时间发生的变化。",
+      "impactScope": "欧洲航天局MPO和日本宇宙航空研究开发机构Mio，以及两台轨道器承担的联合观测。",
+      "impact": "分离后两台探测器可独立运行。科学数据待仪器和轨道准备完成后取得。",
+      "watch": "关注12月16日遮阳罩计划释放及2027年4月科学观测启动。",
+      "evidence": "分离、轨道与系统状态来自任务方遥测说明，媒体跟进引用任务团队消息。",
+      "contextSources": {
+        "background": [
+          "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/arrival-bepicolombo-becomes-first-two-spacecraft-mission-at-mercury"
+        ],
+        "why": [
+          "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/arrival-bepicolombo-becomes-first-two-spacecraft-mission-at-mercury"
+        ],
+        "impactScope": [
+          "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/arrival-bepicolombo-becomes-first-two-spacecraft-mission-at-mercury"
+        ],
+        "impact": [
+          "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/arrival-bepicolombo-becomes-first-two-spacecraft-mission-at-mercury",
+          "https://www.space.com/space-exploration/missions/watch-live-bepicolombos-2-orbiters-to-separate-at-mercury-today"
+        ],
+        "evidence": [
+          "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/arrival-bepicolombo-becomes-first-two-spacecraft-mission-at-mercury",
+          "https://www.space.com/space-exploration/missions/watch-live-bepicolombos-2-orbiters-to-separate-at-mercury-today"
+        ]
+      },
+      "glossary": [
+        {
+          "term": "贝皮可伦坡号",
+          "aliases": [
+            "BepiColombo"
+          ],
+          "definition": "欧洲航天局与日本宇宙航空研究开发机构合作的水星探测任务，包含研究水星本体和周围磁层的两台轨道器。",
+          "url": "https://zh.wikipedia.org/wiki/貝皮可倫坡號"
+        }
+      ]
+    },
+    {
+      "id": "canada-csis-intelligence-strategy-20261210",
+      "level": "A",
+      "channel": "国际政治与外交",
+      "region": "北美",
+      "title": "加拿大发布情报战略，拟扩大境外人力情报权限",
+      "summary": "加拿大总理卡尼发布情报战略，拟让加拿大安全情报局在境外收集与地缘政治及经济有关的人力情报。政府已宣布推进法律修订，具体次序尚待公布。",
+      "source": "加拿大总理办公室",
+      "url": "https://www.pm.gc.ca/en/news/news-releases/2026/12/10/prime-minister-carney-launches-canadas-intelligence-strategy",
+      "sources": [
+        {
+          "name": "Unite.AI",
+          "url": "https://www.unite.ai/canada-intelligence-strategy-foreign-spying-sovereign-ai"
+        }
+      ],
+      "topic": {
+        "id": "canada-intelligence-strategy",
+        "label": "加拿大情报战略"
+      },
+      "crossWindow": true,
+      "reported": "2026-12-10",
+      "details": [
+        "加拿大总理卡尼12月10日在渥太华发布情报战略。总理办公室说，政府计划扩大加拿大安全情报局的职权，使其能够在境外收集地缘战略和经济方面的人力情报，同时深化与五眼伙伴、欧洲和北约伙伴的合作。",
+        "据报道，卡尼说加拿大已有境外人力情报能力，已经运转数月。新战略拟扩大可以收集的情报范围。加拿大安全情报局现行职权包含调查境内外危及国家安全的威胁，草案将如何规定经济、贸易和外交情报的收集授权，仍待法案文本公布。",
+        "总理办公室列出拟修订的《加拿大安全情报局法》和《通信安全机构法》等法规，并表示稍后公布立法次序。政府也在评估国会国家安全与情报委员会及国家安全与情报审查局的法定框架，以使监督工作跟上情报活动的变化。",
+        "预算文件为加拿大安全情报局从2027至2028财年开始安排十年共60亿加元，用于支持战略及机构能力建设。已公布的金额涵盖该局的整体投入，政府尚未单列新增境外职能的人员和经费。"
+      ],
+      "sections": [
+        {
+          "title": "境外收集拟覆盖经济和外交议题",
+          "paragraphs": [
+            "加拿大总理卡尼12月10日在渥太华发布情报战略。总理办公室说，政府计划扩大加拿大安全情报局的职权，使其能够在境外收集地缘战略和经济方面的人力情报，同时深化与五眼伙伴、欧洲和北约伙伴的合作。",
+            "据报道，卡尼说加拿大已有境外人力情报能力，已经运转数月。新战略拟扩大可以收集的情报范围。加拿大安全情报局现行职权包含调查境内外危及国家安全的威胁，草案将如何规定经济、贸易和外交情报的收集授权，仍待法案文本公布。"
+          ],
+          "sourceUrls": [
+            "https://www.pm.gc.ca/en/news/news-releases/2026/12/10/prime-minister-carney-launches-canadas-intelligence-strategy",
+            "https://www.unite.ai/canada-intelligence-strategy-foreign-spying-sovereign-ai"
+          ]
+        },
+        {
+          "title": "修法次序待公布，监督制度正在评估",
+          "paragraphs": [
+            "总理办公室列出拟修订的《加拿大安全情报局法》和《通信安全机构法》等法规，并表示稍后公布立法次序。政府也在评估国会国家安全与情报委员会及国家安全与情报审查局的法定框架，以使监督工作跟上情报活动的变化。",
+            "预算文件为加拿大安全情报局从2027至2028财年开始安排十年共60亿加元，用于支持战略及机构能力建设。已公布的金额涵盖该局的整体投入，政府尚未单列新增境外职能的人员和经费。"
+          ],
+          "sourceUrls": [
+            "https://www.pm.gc.ca/en/news/news-releases/2026/12/10/prime-minister-carney-launches-canadas-intelligence-strategy",
+            "https://www.unite.ai/canada-intelligence-strategy-foreign-spying-sovereign-ai"
+          ]
+        }
+      ],
+      "event": "加拿大当地时间2026年12月10日发布战略",
+      "update": "跨窗口补报。加拿大正式公布扩大境外人力情报职能的计划，并列出拟修法范围。",
+      "status": "战略已发布，立法次序和条文待公布。",
+      "background": "加拿大政府10月公布国家安全战略，并承诺推动情报能力现代化。",
+      "why": "拟修法决定经济和外交议题能否成为独立的收集依据，也关系到机构内部如何授权、外部如何监督。",
+      "impactScope": "直接涉及加拿大安全情报局及监督机构，并涉及加拿大与五眼、欧洲和北约伙伴的合作。",
+      "impact": "政策方向与拟立法范围已公开。扩大后的权力须看立法结果和实施细则。",
+      "watch": "关注政府公布修法次序及正式向议会提交法案。",
+      "evidence": "总理办公室新闻稿确认战略、预算口径和修法方向。Unite.AI补充现行权限和政策提案的关系。",
+      "contextSources": {
+        "background": [
+          "https://www.pm.gc.ca/en/news/news-releases/2026/12/10/prime-minister-carney-launches-canadas-intelligence-strategy"
+        ],
+        "why": [
+          "https://www.pm.gc.ca/en/news/news-releases/2026/12/10/prime-minister-carney-launches-canadas-intelligence-strategy",
+          "https://www.unite.ai/canada-intelligence-strategy-foreign-spying-sovereign-ai"
+        ],
+        "impactScope": [
+          "https://www.pm.gc.ca/en/news/news-releases/2026/12/10/prime-minister-carney-launches-canadas-intelligence-strategy"
+        ],
+        "impact": [
+          "https://www.pm.gc.ca/en/news/news-releases/2026/12/10/prime-minister-carney-launches-canadas-intelligence-strategy",
+          "https://www.unite.ai/canada-intelligence-strategy-foreign-spying-sovereign-ai"
+        ],
+        "evidence": [
+          "https://www.pm.gc.ca/en/news/news-releases/2026/12/10/prime-minister-carney-launches-canadas-intelligence-strategy",
+          "https://www.unite.ai/canada-intelligence-strategy-foreign-spying-sovereign-ai"
+        ]
+      },
+      "glossary": [
+        {
+          "term": "加拿大安全情报局",
+          "aliases": [
+            "CSIS"
+          ],
+          "definition": "加拿大的联邦情报机构，负责调查危及国家安全的威胁，并向政府提供相关情报和评估。",
+          "url": "https://en.wikipedia.org/wiki/Canadian_Security_Intelligence_Service"
+        }
+      ]
+    }
+  ],
+  "coverage": {
+    "included": [
+      "科学与前沿技术",
+      "国际政治与外交"
+    ],
+    "gaps": [
+      "12频道、11地区与72小时热点均为部分复核。"
+    ]
+  },
+  "market": [],
+  "schedule": [
+    {
+      "date": "2026-12-16",
+      "title": "贝皮可伦坡号计划释放遮阳罩",
+      "url": "https://www.space.com/space-exploration/missions/watch-live-bepicolombos-2-orbiters-to-separate-at-mercury-today"
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 2
+  }
+}
