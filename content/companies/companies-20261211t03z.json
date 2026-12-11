@@ -32,7 +32,28 @@
           "role": "reporting"
         }
       ],
-      "relatedNews": []
+      "relatedNews": [],
+      "companies": [
+        {
+          "term": "珂玛科技",
+          "definition": "苏州珂玛材料科技股份有限公司，深交所创业板上市，代码 301611。主营先进陶瓷材料零部件等业务，产品应用包括半导体设备。",
+          "url": "https://www.cninfo.com.cn/new/snapshot/companyDetailCn?code=301611",
+          "aliases": [
+            "苏州珂玛材料科技股份有限公司"
+          ]
+        }
+      ],
+      "glossary": [
+        {
+          "term": "可转换债券",
+          "definition": "债券持有人可按发行条款，在规定期限和条件下将所持债券转换为股票。转股条件及价格以发行文件为准。",
+          "url": "https://zh.wikipedia.org/wiki/可轉換債券",
+          "aliases": [
+            "可转债",
+            "转债"
+          ]
+        }
+      ]
     },
     {
       "eventId": "infineon-cumi-india-sic-wafer-partnership-2026-12-10",
@@ -68,7 +89,43 @@
           "role": "reporting"
         }
       ],
-      "relatedNews": []
+      "relatedNews": [],
+      "companies": [
+        {
+          "term": "英飞凌",
+          "definition": "总部位于德国的半导体公司，主要业务涉及功率半导体、汽车电子及安全芯片。此项目中提供碳化硅衬底工艺支持，并拟采购产品。",
+          "url": "https://www.infineon.com/about/company",
+          "aliases": [
+            "Infineon"
+          ]
+        },
+        {
+          "term": "CUMI",
+          "definition": "Carborundum Universal 是印度 Murugappa 集团旗下的材料公司，业务包括磨料、工业矿物和陶瓷。本项目拟由它建设、持有并运营。",
+          "url": "https://www.cumi-murugappa.com/about-us/",
+          "aliases": [
+            "Carborundum Universal"
+          ]
+        }
+      ],
+      "glossary": [
+        {
+          "term": "碳化硅",
+          "definition": "由碳和硅组成的化合物。作为宽禁带半导体材料，它适用于电动车、充电和电网等场景中的高压功率器件。",
+          "url": "https://zh.wikipedia.org/wiki/碳化矽",
+          "aliases": [
+            "SiC"
+          ]
+        },
+        {
+          "term": "晶圆",
+          "definition": "用来制作集成电路或其他半导体器件的薄片。衬底晶圆是后续加工所用的基底，材料包括硅和碳化硅等。",
+          "url": "https://zh.wikipedia.org/wiki/晶圓",
+          "aliases": [
+            "衬底晶圆"
+          ]
+        }
+      ]
     },
     {
       "eventId": "tsmc-november-revenue-2026-12-10",
@@ -102,6 +159,25 @@
           "edition": "issue-20261210t0700z",
           "story": "tsmc-november-revenue-20261210"
         }
+      ],
+      "companies": [
+        {
+          "term": "台积电",
+          "definition": "台湾积体电路制造股份有限公司，以晶圆代工为主营业务，为客户生产其设计的芯片。台湾上市代码 2330，美国存托凭证代码 TSM。",
+          "url": "https://www.tsmc.com/chinese/aboutTSMC/company_profile",
+          "aliases": [
+            "台積電",
+            "TSMC"
+          ]
+        }
+      ],
+      "glossary": [
+        {
+          "term": "合并营收",
+          "definition": "按合并报表口径汇总母公司及纳入合并范围的子公司收入，并抵销集团内部交易，反映集团整体对外收入。",
+          "url": "https://zh.wikipedia.org/wiki/合併財務報表",
+          "aliases": []
+        }
       ]
     },
     {
@@ -125,7 +201,29 @@
           "role": "primary"
         }
       ],
-      "relatedNews": []
+      "relatedNews": [],
+      "companies": [
+        {
+          "term": "Adobe",
+          "definition": "美国软件公司，在纳斯达克上市，代码 ADBE。产品包括 Photoshop 和 Acrobat，业务涵盖创意软件、数字文档和客户体验工具。",
+          "url": "https://www.adobe.com/about-adobe.html",
+          "aliases": [
+            "奥多比"
+          ]
+        }
+      ],
+      "glossary": [
+        {
+          "term": "财年",
+          "definition": "企业编制年度财务报告所采用的会计期间。财年起止可以与公历年不同，因此要用披露的日期和周数对比业绩。",
+          "url": "https://zh.wikipedia.org/wiki/會計年度",
+          "aliases": [
+            "财季",
+            "财政年度",
+            "会计年度"
+          ]
+        }
+      ]
     }
   ]
 }

@@ -48,3 +48,8 @@
   .voices-archive-time, .voices-archive-topics, .voices-archive-copy .voices-coverage { grid-column: 1 / -1 }
   .voices-archive-photo { grid-column: 2; grid-row: 2 }
 }
+
+.report-byline { display:flex; align-items:center; justify-content:space-between; gap:8px }
+.report-byline .save-story { flex-shrink:0 }
+
+.voices-section .company-names { margin:.5em 0; color:var(--muted); font:14px/1.6 var(--sans) }

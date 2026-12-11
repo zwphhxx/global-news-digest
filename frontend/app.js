@@ -336,11 +336,18 @@ function startNews(archive, loadHistory) {
   }
   let filtersExpanded;
   const filterLabel = open => open ? "收起筛选" : "筛选新闻";
-  function viewTabs(query, all) {
+  function viewTabs(query, active) {
     const range = rangeFor(query);
     const day = query.get("day");
     const featuredRange = range === "date" ? "24h" : range;
-    return `<nav class="feed-tabs" aria-label="阅读视图"><a href="${rangeUrl(featuredRange)}"${all ? "" : ' aria-current="page"'}>要闻</a><a href="${rangeUrl(range, day, true)}"${all ? ' aria-current="page"' : ""}>全部新闻</a></nav>`;
+    const views = [
+      ["要闻", rangeUrl(featuredRange)],
+      ["全部新闻", rangeUrl(range, day, true)],
+      ["每日回顾", href(new URLSearchParams({view: "daily", ...(selectDay(day) ? {day} : {})}))],
+      ["按期归档", "?view=archive"],
+    ];
+    return `<nav class="feed-tabs" aria-label="全球新闻视图">${views.map(([label, url]) =>
+      `<a href="${url}"${label === active ? ' aria-current="page"' : ""}>${label}</a>`).join("")}</nav>`;
   }
   function renderTopic(query, entries) {
     const [latest] = entries;
@@ -373,20 +380,20 @@ function startNews(archive, loadHistory) {
       const headlines = featured(entriesShown);
       const range = rangeFor(query);
       app.innerHTML = `<header class="featured-header">
-        <h1>${rangeNames.get(range) || "过去 24 小时"}要闻</h1>
-        <p class="range-caption">精选 ${headlines.length} 条${recentTime != null ? ` · 最近出刊 ${timeText(recentTime)}（北京时间）` : ""}</p>
-        ${viewTabs(query, false)}
+        <h1>全球新闻</h1>
+        <p class="range-caption">${rangeNames.get(range) || "过去 24 小时"}要闻 · 精选 ${headlines.length} 条${recentTime != null ? ` · 最近出刊 ${timeText(recentTime)}（北京时间）` : ""}</p>
+        ${viewTabs(query, "要闻")}
       </header>${highlights(headlines, query)}${renderTopics(entriesShown, query)}
       <p class="all-news-link"><a class="reading-link" href="${rangeUrl(range, query.get("day"), true)}">查看全部 ${entries.length} 条新闻</a></p>`;
       return;
     }
     const heading = searching ? "历史搜索" : edition ? entries[0]?.edition.label || "简报" : "全部新闻";
     const caption = edition ? `${entries.length} 条 · 按本站收录时间倒序` : rangeCaption(query, entries);
-    app.innerHTML = `<header class="section-head list-header">${edition ? '<a class="back" href="?r=24h">返回要闻</a>' : ""}
+    app.innerHTML = `<header class="section-head list-header">${edition ? '<a class="back" href="?view=archive">返回按期归档</a>' : ""}
       <div class="list-title-row"><h1>${esc(heading)}</h1>
         <button class="filter-toggle" type="button" aria-controls="edition-filters" aria-expanded="${showFilters}">${filterLabel(showFilters)}</button>
       </div>${searching ? searchForm(query) : `<p class="range-caption">${esc(caption)}</p>`}
-      ${general ? viewTabs(query, true) : ""}
+      ${general ? viewTabs(query, "全部新闻") : ""}
       <div class="edition-filters" id="edition-filters"${showFilters ? "" : " hidden"}>${general ? rangeBar(query) : ""}${filters(entries, query)}${general ? dateJump(query) : ""}</div></header>
       <div class="feed"><section aria-label="新闻列表">${emptySearch ? "" : `<div class="feed-meta"><h2>${searching ? "搜索结果" : "报道列表"}</h2><span class="count">${entriesShown.length} 条</span></div>`}
       ${entriesShown.length ? `<ul class="news-list">${entriesShown.map(entry => row(entry, query)).join("")}</ul>` : `<p class="empty">${emptySearch ? "输入关键词，或选择日期、频道、地区。" : "当前范围没有匹配的新闻。"}</p>`}
@@ -461,11 +468,12 @@ function startNews(archive, loadHistory) {
       <div class="daily-controls"><form id="daily-date">
         <select name="day" aria-label="简报日期">${dates.map(date => `<option value="${date}"${date === day ? " selected" : ""}>${dayText(date)}${date === today ? "（今天）" : ""}</option>`).join("")}</select>
         <button type="submit">查看</button></form>
-        <a href="${rangeUrl("date", day)}">查看当天全部新闻</a></div></header>
+        <a href="${rangeUrl("date", day, true)}">查看当天全部新闻</a></div>
+      ${viewTabs(context, "每日回顾")}</header>
       ${selected.length ? `<ul class="daily-list" aria-label="精选事件">${selected.map(group => dailyItem(group, context)).join("")}</ul>` : '<p class="empty">这一天暂无可纳入简报的重大事件。</p>'}`;
   }
   function renderArchive() {
-    app.innerHTML = '<header class="section-head"><h1>按日归档</h1></header>'
+    app.innerHTML = `<header class="section-head"><h1>按期归档</h1>${viewTabs(params(), "按期归档")}</header>`
       + `<section class="archive-days" aria-label="归档日期">${archiveDays().map(([day, items]) => {
         const uniqueCount = new Set(items.flatMap(({edition}) => asArray(edition.stories).map(story => story.id))).size;
         return `<div class="day-summary"><a href="${rangeUrl("date", day)}">${dayText(day)}</a><span class="count">${items.length} 期 / ${uniqueCount} 条 · <a class="daily-archive-link" href="${href(dailyQuery(day))}">重大事件</a></span></div>
@@ -569,16 +577,23 @@ function startNews(archive, loadHistory) {
     return `${evidence}${illustration}`;
   }
   function glossaryEntries(story) {
-    return asArray(story.glossary).flatMap(entry => {
+    const companies = asArray(story.sections).flatMap(section => asArray(section.companies));
+    const sections = asArray(story.sections).flatMap(section => asArray(section.glossary));
+    const entries = [...asArray(story.glossary), ...sections, ...companies.map(item => ({...item, type: "company"}))];
+    const accepted = new Map();
+    for (const entry of entries) {
       const term = typeof entry?.term === "string" ? entry.term.trim() : "";
       const definition = typeof entry?.definition === "string" ? entry.definition.trim() : "";
       const source = safeUrl(entry?.url);
-      if (!term || !definition || !source) return [];
+      if (!term || !definition || !source || accepted.has(term)) continue;
       const url = new URL(source);
-      if (url.username || url.password || !/^(zh|en)\.wikipedia\.org$/u.test(url.host) || !/^\/wiki\/[^/]/u.test(url.pathname)) return [];
-      return [{term, definition, aliases: textList(entry.aliases).map(alias => alias.trim())}];
-    });
+      if (url.username || url.password) continue;
+      if (entry.type !== "company" && (!/^(zh|en)\.wikipedia\.org$/u.test(url.host) || !/^\/wiki\/[^/]/u.test(url.pathname))) continue;
+      accepted.set(term, {term, definition, source, aliases: textList(entry.aliases).map(alias => alias.trim())});
+    }
+    return [...accepted.values()];
   }
+
   function termHighlighter(entries) {
     if (!entries.length) return esc;
     const terms = new Map(entries.map(({term}, index) => [term, index]));
@@ -669,12 +684,34 @@ function startNews(archive, loadHistory) {
       return new Set(Array.isArray(list) ? list : []);
     } catch { return new Set(); }
   }
+  const savedReportKey = (view, issue) => JSON.stringify([view, issue]);
+  const savedReportLists = new Map();
+  function savedIssues(view) {
+    return [...savedArticles()].flatMap(key => {
+      try {
+        const value = JSON.parse(key);
+        return Array.isArray(value) && value[0] === view && typeof value[1] === "string" ? [value[1]] : [];
+      } catch { return []; }
+    });
+  }
   function renderSaved() {
     const saved = savedArticles();
     const entries = allEntries.filter(entry => saved.has(accessKey(entry)));
-    app.innerHTML = `<header class="section-head"><h1>稍后读</h1></header>${entries.length
-      ? `<ul class="news-list">${entries.map(entry => row(entry, new URLSearchParams({view:"saved"}))).join("")}</ul>`
-      : '<p class="empty">在报道标题下点「收藏」，即可在这台设备上继续阅读。</p>'}`;
+    const groups = Object.entries(reportColumns).map(([view, column]) => {
+      const ids = savedIssues(view);
+      if (!ids.length) return "";
+      const list = savedReportLists.get(view);
+      const reports = Array.isArray(list) ? list : [];
+      return `<section class="saved-column"><h2>${column.title}</h2><ul class="news-list">${ids.reverse().map(id => {
+        const report = reports.find(item => item.id === id);
+        const url = href(new URLSearchParams({view, [column.prefix + "Issue"]: id}));
+        const date = readTime(report?.windowEnd);
+        return `<li class="news-row">${date !== null ? `<p class="range-caption">${timeText(date)}（北京时间）</p>` : ""}<h3><a href="${url}">${esc(report?.headline || id)}</a></h3></li>`;
+      }).join("")}</ul></section>`;
+    }).join("");
+    app.innerHTML = `<header class="section-head"><h1>收藏</h1></header>${entries.length
+      ? `<section class="saved-column"><h2>全球新闻</h2><ul class="news-list">${entries.map(entry => row(entry, new URLSearchParams({view:"saved"}))).join("")}</ul></section>`
+      : ""}${groups || (entries.length ? "" : '<p class="empty">在新闻、全球声音或全球公司的详情页点「收藏」。</p>')}`;
   }
   function renderDetail(query) {
     const entry = allEntries.find(item => item.edition.id === query.get("issue") && item.story.id === query.get("story"));
@@ -705,7 +742,7 @@ function startNews(archive, loadHistory) {
     ], seen), renderText);
     const body = articleContent(story, seen, citations.links, renderText);
     const sameContext = history.state?.reader === true;
-    app.innerHTML = `<article class="article"><a class="back" href="${href(back)}"${sameContext ? " data-back-feed" : ""}>返回${reportColumn(back) ? reportColumn(back).title : back.get("view") === "saved" ? "稍后读" : isDaily(back) ? "每日重大事件" : isSearch(back) ? "搜索结果" : query.get("topic") ? "专题" : back.has("edition") ? "本期简报" : isAllNews(back) ? "全部新闻" : "要闻"}</a>
+    app.innerHTML = `<article class="article"><a class="back" href="${href(back)}"${sameContext ? " data-back-feed" : ""}>返回${reportColumn(back) ? reportColumn(back).title : back.get("view") === "saved" ? "收藏" : isDaily(back) ? "每日重大事件" : isSearch(back) ? "搜索结果" : query.get("topic") ? "专题" : back.has("edition") ? "本期简报" : isAllNews(back) ? "全部新闻" : "要闻"}</a>
       <div class="desk">${esc(story.channel || story.category)}</div><h1 tabindex="-1">${esc(story.title)}</h1><div class="byline">${safeUrl(story.url) ? `<a target="_blank" rel="noopener noreferrer" href="${esc(safeUrl(story.url))}">${esc(story.source || "来源报道")}</a>` : ""}${sourceTime(story)}${collectionTime(entry.edition)}<button class="save-story" type="button" data-save="${esc(accessKey(entry))}" aria-pressed="${savedArticles().has(accessKey(entry))}">${savedArticles().has(accessKey(entry)) ? "已收藏" : "收藏"}</button></div>${dek}${quickNotes}
       ${picture(story)}
       <div class="body">${body}${supportingVisuals(story)}${articleGlossary(terms)}
@@ -749,7 +786,11 @@ function startNews(archive, loadHistory) {
       const moduleUrl = document.querySelector("script[data-voices-src]").dataset.voicesSrc;
       if (!reportRequests.has(column.archive)) {
         const request = Promise.all([import(moduleUrl), getJson(`./${column.archive}.json`)]).then(([module, data]) => {
-          reportPages.set(column.archive, query => module.renderVoices(app, query, data, report => termHighlighter(glossaryEntries(report))));
+          reportPages.set(column.archive, query => module.renderVoices(app, query, data, report => termHighlighter(glossaryEntries(report)),
+            (view, issue) => {
+              const key = savedReportKey(view, issue);
+              return {key, saved: savedArticles().has(key)};
+            }));
         }).catch(error => {
           reportRequests.delete(column.archive);
           throw error;
@@ -777,7 +818,7 @@ function startNews(archive, loadHistory) {
         throw error;
       });
       archiveRequest.then(() => {
-        if (version === renderVersion) renderPage(query, options);
+        if (version === renderVersion) render(options);
       }).catch(() => {
         if (version !== renderVersion) return;
         app.innerHTML = '<p class="empty" role="alert">新闻归档暂时无法读取。<button type="button">重试</button></p>';
@@ -786,6 +827,18 @@ function startNews(archive, loadHistory) {
         retry.focus({preventScroll: true});
       });
       return;
+    }
+    if (query.get("view") === "saved" && !query.has("story")) {
+      const missing = Object.entries(reportColumns).filter(([view]) => savedIssues(view).length && !savedReportLists.has(view));
+      if (missing.length) {
+        Promise.all(missing.map(([view, column]) => getJson(`./${column.archive}.json`)
+          .then(data => savedReportLists.set(view, data.reports))
+          .catch(() => savedReportLists.set(view, [])))).then(() => {
+            if (version === renderVersion) renderPage(query, options);
+          });
+        app.innerHTML = '<p class="empty" role="status">正在读取收藏…</p>';
+        return;
+      }
     }
     renderPage(query, options);
   }
@@ -796,10 +849,9 @@ function startNews(archive, loadHistory) {
     const dailyView = isDaily(query);
     const searchView = isSearch(query) && !archiveView && !dailyView;
     const column = reportColumn(query);
-    const homeView = !column && !savedView && !archiveView && !searchView && !dailyView;
+    const newsView = !column && !savedView && !searchView;
     for (const [id, active] of [
-      ["nav-feed", homeView], ["nav-daily", dailyView], ["nav-voices", column?.prefix === "voice"], ["nav-companies", column?.prefix === "company"],
-      ["nav-archive", archiveView], ["nav-archive-mobile", archiveView],
+      ["nav-feed", newsView], ["nav-voices", column?.prefix === "voice"], ["nav-companies", column?.prefix === "company"],
       ["nav-saved", savedView], ["nav-saved-mobile", savedView],
       ["nav-search", searchView], ["nav-search-mobile", searchView],
     ]) {

@@ -26,6 +26,7 @@ PUBLISHER_HOSTS = {
     "www.un.org", "www.federalreserve.gov", "www.ecb.europa.eu", "www.boj.or.jp",
     "www.bankofcanada.ca", "www.esa.int", "www.iea.org",
     "www.whitehouse.gov", "www.consilium.europa.eu", "www.mee.gov.cn", "www.sse.com.cn",
+    "www.infineon.com", "pr.tsmc.com", "news.adobe.com", "www.adobe.com",
 }
 LICENSE = {
     "cc0": ("CC0 1.0", "https://creativecommons.org/publicdomain/zero/1.0/"),
@@ -447,7 +448,7 @@ def render_covers(content, jobs, secret, api, existing, save_row):
         for path in (content / folder).glob(pattern):
             for row in voice_photos(json.loads(path.read_text(encoding="utf-8"))):
                 seen.update(photo_keys(row.get("photo")))
-    if any(issue.startswith("voices-") for _, issue, _ in jobs):
+    if any(issue.startswith(("voices-", "companies-")) for _, issue, _ in jobs):
         if (content / "baseline/news-data.json").is_file():
             archive = json.loads((content / "baseline/news-data.json").read_text(encoding="utf-8"))
             additions = json.loads((content / "baseline/news-photo-additions.json").read_text(encoding="utf-8"))

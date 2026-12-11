@@ -22,7 +22,7 @@ assert.doesNotMatch(app.innerHTML,/small专用标题|next专用标题/);
 assert.match(app.innerHTML,/当日回顾/);
 assert.match(app.innerHTML,/view=daily&amp;day=2026-12-07&amp;issue=latest&amp;story=new/);
 assert.match(app.innerHTML,/https:\/\/source.example\/report/);
-assert.equal(nav.get('nav-daily')['aria-current'],'page');
+assert.equal(nav.get('nav-feed')['aria-current'],'page');
 testEvents.submit({target:{id:'daily-date'},preventDefault(){}});
 assert.equal(location.search,'?view=daily&day=2026-12-08');
 assert.match(app.innerHTML,/next专用标题/);
@@ -190,7 +190,7 @@ assert.match(app.innerHTML, /<a href="\?search=1">清除筛选<\/a>/);
 assert.equal(nav.get('nav-search-mobile')['aria-current'], 'page');
 location.search='?view=archive';
 vm.runInContext('startNews(topicArchive)',script);
-assert.equal(nav.get('nav-archive-mobile')['aria-current'], 'page');
+assert.equal(nav.get('nav-feed')['aria-current'], 'page');
 assert.equal(nav.get('nav-search-mobile')['aria-current'], undefined);
 console.log('Search date labels, empty state, clear link, and mobile navigation state passed.');
 
