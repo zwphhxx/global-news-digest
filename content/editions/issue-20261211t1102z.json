@@ -1,0 +1,479 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261211t1102z",
+  "windowStart": "2026-12-11T10:20:00Z",
+  "windowEnd": "2026-12-11T11:02:00Z",
+  "publishedAt": "2026-12-11T11:02:11Z",
+  "label": "北京时间12月11日19时全球新闻动态",
+  "counts": {
+    "S": 0,
+    "A": 4,
+    "B": 2,
+    "C": 0
+  },
+  "total": 6,
+  "story_ids": [
+    "france-social-security-budget-first-no-confidence-rejected-20261211",
+    "china-food-safety-23-standards-labels-20261211",
+    "colorado-proposition-134-temporary-restraining-order-20261210",
+    "nigeria-immigration-confirms-2025-data-incident-20261211",
+    "uk-mhra-ai-medical-devices-change-control-consultation-20261211",
+    "us-india-energy-security-partnership-formal-launch-20261210"
+  ],
+  "crossWindowCount": 5,
+  "coverage": {
+    "included": [
+      "人工智能与软件",
+      "医学与生命科学",
+      "国际政治与外交",
+      "社会、文化与公共政策",
+      "能源与大宗商品"
+    ],
+    "gaps": [
+      "12频道、11地区、滚动72小时和顺延七日均为部分复核。"
+    ]
+  },
+  "stories": [
+    {
+      "level": "A",
+      "id": "france-social-security-budget-first-no-confidence-rejected-20261211",
+      "channel": "国际政治与外交",
+      "region": "欧洲",
+      "title": "法国国民议会否决社保预算程序引发的第一项不信任动议",
+      "summary": "法国国民议会12月11日否决第一项不信任动议。动议获125票支持，低于通过所需的288票。",
+      "topic": {
+        "id": "france-2027-budget",
+        "label": "法国2027年预算与议会程序"
+      },
+      "source": "法国议会频道LCP",
+      "url": "https://lcp.fr/index%2ephp/actualites/budget-de-la-securite-sociale-une-premiere-motion-de-censure-de-gauche-rejetee-par-l",
+      "sources": [
+        {
+          "name": "法国国民议会",
+          "url": "https://www.assemblee-nationale.fr/dyn/actualites-accueil-hub/examen-de-2-motions-de-censure-apres-engagement-de-la-responsabilite-du-gouvernement-49-al.3-sur-l-article-liminaire-et-la-1ere-partie-du-projet"
+        },
+        {
+          "name": "英国《卫报》",
+          "url": "https://www.theguardian.com/world/live/2026/dec/11/france-lecornu-national-rally-ukraine-zelenskyy-latest-news-updates"
+        }
+      ],
+      "event": "法国当地2026-12-11国民议会表决",
+      "reported": "2026-12-11",
+      "sections": [
+        {
+          "title": "第一项动议未达通过门槛",
+          "paragraphs": [
+            "总理塞巴斯蒂安·勒科尔尼12月8日援引宪法第49条第3款，推进2027年社会保障融资法案新一读的开篇条款和第一部分。法国国民议会随后收到两项不信任动议。",
+            "LCP和《卫报》报道，第一项动议由不屈法国、绿党及共产党等议员提出，表决获得125票，未达通过所需的288票。"
+          ],
+          "sourceUrls": [
+            "https://www.assemblee-nationale.fr/dyn/actualites-accueil-hub/examen-de-2-motions-de-censure-apres-engagement-de-la-responsabilite-du-gouvernement-49-al.3-sur-l-article-liminaire-et-la-1ere-partie-du-projet",
+            "https://lcp.fr/index%2ephp/actualites/budget-de-la-securite-sociale-une-premiere-motion-de-censure-de-gauche-rejetee-par-l",
+            "https://www.theguardian.com/world/live/2026/dec/11/france-lecornu-national-rally-ukraine-zelenskyy-latest-news-updates"
+          ]
+        },
+        {
+          "title": "第二项动议另行表决",
+          "paragraphs": [
+            "国民议会议程显示，两项动议各自表决。第二项由社会党议员鲍里斯·瓦洛和其他议员提交。政府援引该条款的范围限于本次列出的社保融资法案条款。"
+          ],
+          "sourceUrls": [
+            "https://www.assemblee-nationale.fr/dyn/actualites-accueil-hub/examen-de-2-motions-de-censure-apres-engagement-de-la-responsabilite-du-gouvernement-49-al.3-sur-l-article-liminaire-et-la-1ere-partie-du-projet",
+            "https://www.theguardian.com/world/live/2026/dec/11/france-lecornu-national-rally-ukraine-zelenskyy-latest-news-updates"
+          ]
+        }
+      ],
+      "details": [
+        "总理塞巴斯蒂安·勒科尔尼12月8日援引宪法第49条第3款，推进2027年社会保障融资法案新一读的开篇条款和第一部分。法国国民议会随后收到两项不信任动议。",
+        "LCP和《卫报》报道，第一项动议由不屈法国、绿党及共产党等议员提出，表决获得125票，未达通过所需的288票。",
+        "国民议会议程显示，两项动议各自表决。第二项由社会党议员鲍里斯·瓦洛和其他议员提交。政府援引该条款的范围限于本次列出的社保融资法案条款。"
+      ],
+      "update": "由先前讨论是否动用49.3条推进至实际援引及首项表决结果。",
+      "crossWindow": false,
+      "evidence": "国民议会证实动议程序，LCP与《卫报》报道第一项票数。",
+      "reportedAt": "2026-12-11T11:36:00+01:00",
+      "background": "12月8日，首相对法案开篇条款及第一部分援引宪法第49条第3款。",
+      "why": "不信任动议关系政府能否继续履职及相关预算条款能否依此程序推进。",
+      "impactScope": "涉及法国政府及2027年社会保障融资法案的上述条款。",
+      "watch": "第二项动议的表决结果及法案后续审议。",
+      "contextSources": {
+        "background": [
+          "https://www.assemblee-nationale.fr/dyn/actualites-accueil-hub/examen-de-2-motions-de-censure-apres-engagement-de-la-responsabilite-du-gouvernement-49-al.3-sur-l-article-liminaire-et-la-1ere-partie-du-projet"
+        ],
+        "why": [
+          "https://www.assemblee-nationale.fr/dyn/actualites-accueil-hub/examen-de-2-motions-de-censure-apres-engagement-de-la-responsabilite-du-gouvernement-49-al.3-sur-l-article-liminaire-et-la-1ere-partie-du-projet",
+          "https://lcp.fr/index%2ephp/actualites/budget-de-la-securite-sociale-une-premiere-motion-de-censure-de-gauche-rejetee-par-l"
+        ],
+        "impactScope": [
+          "https://www.assemblee-nationale.fr/dyn/actualites-accueil-hub/examen-de-2-motions-de-censure-apres-engagement-de-la-responsabilite-du-gouvernement-49-al.3-sur-l-article-liminaire-et-la-1ere-partie-du-projet"
+        ],
+        "evidence": [
+          "https://www.assemblee-nationale.fr/dyn/actualites-accueil-hub/examen-de-2-motions-de-censure-apres-engagement-de-la-responsabilite-du-gouvernement-49-al.3-sur-l-article-liminaire-et-la-1ere-partie-du-projet",
+          "https://lcp.fr/index%2ephp/actualites/budget-de-la-securite-sociale-une-premiere-motion-de-censure-de-gauche-rejetee-par-l",
+          "https://www.theguardian.com/world/live/2026/dec/11/france-lecornu-national-rally-ukraine-zelenskyy-latest-news-updates"
+        ]
+      },
+      "glossary": [
+        {
+          "term": "不信任动议",
+          "definition": "议会用来表达不再支持政府的正式提案。通过后的程序及效果由各国法律规定。",
+          "url": "https://zh.wikipedia.org/wiki/不信任動議"
+        }
+      ]
+    },
+    {
+      "level": "A",
+      "id": "china-food-safety-23-standards-labels-20261211",
+      "channel": "社会、文化与公共政策",
+      "region": "中国",
+      "title": "中国发布23项食品安全国家标准及修改单，更新乳品和熟肉标签规则",
+      "summary": "国家卫生健康委和市场监管总局公布23项食品安全国家标准及修改单，涉及调制乳、糕点面包、食用盐和熟肉制品。",
+      "topic": {
+        "id": "china-food-safety-standards",
+        "label": "中国食品安全国家标准"
+      },
+      "source": "新华社",
+      "url": "https://www.news.cn/health/20261211/214addb1f1ab4dd88e4b95f3bc060524/c.html",
+      "sources": [
+        {
+          "name": "食品伙伴网公告转载",
+          "url": "https://down.foodmate.net/info/sort/2/46977.html"
+        }
+      ],
+      "event": "北京时间2026-12-11公布",
+      "reported": "2026-12-11",
+      "sections": [
+        {
+          "title": "调制乳原料与复原乳标注更具体",
+          "paragraphs": [
+            "据新华社采访国家食品安全风险评估中心，调制乳新标准明确，产品须以合计占比不低于80%的生乳、符合条件的浓缩乳制品或乳粉为主要原料。浓缩乳制品中的调制炼乳不在这一范围。",
+            "全部使用乳粉制作的产品须在产品名称紧邻位置标示“复原乳”或“复原奶”。部分使用乳粉的产品须标明复原乳比例，标注字号不得小于产品名称字号。"
+          ],
+          "sourceUrls": [
+            "https://www.news.cn/health/20261211/214addb1f1ab4dd88e4b95f3bc060524/c.html",
+            "https://down.foodmate.net/info/sort/2/46977.html"
+          ]
+        },
+        {
+          "title": "熟肉贮存类别和低钠盐提示分别细化",
+          "paragraphs": [
+            "熟肉制品标准新增冷藏、冷冻产品贮存温度的标示要求，并要求标明产品类别。对低钠盐，新标准细化面向肾功能不全及高钾血症人群的标签提示。",
+            "糕点和面包标准也调整了原料分类，并对含未经灭活发酵配料的预包装产品新增大肠菌群指标。这些条款分属不同标准，实施日期需逐项查看。"
+          ],
+          "sourceUrls": [
+            "https://www.news.cn/health/20261211/214addb1f1ab4dd88e4b95f3bc060524/c.html",
+            "https://down.foodmate.net/info/sort/2/46977.html"
+          ]
+        }
+      ],
+      "details": [
+        "据新华社采访国家食品安全风险评估中心，调制乳新标准明确，产品须以合计占比不低于80%的生乳、符合条件的浓缩乳制品或乳粉为主要原料。浓缩乳制品中的调制炼乳不在这一范围。",
+        "全部使用乳粉制作的产品须在产品名称紧邻位置标示“复原乳”或“复原奶”。部分使用乳粉的产品须标明复原乳比例，标注字号不得小于产品名称字号。",
+        "熟肉制品标准新增冷藏、冷冻产品贮存温度的标示要求，并要求标明产品类别。对低钠盐，新标准细化面向肾功能不全及高钾血症人群的标签提示。",
+        "糕点和面包标准也调整了原料分类，并对含未经灭活发酵配料的预包装产品新增大肠菌群指标。这些条款分属不同标准，实施日期需逐项查看。"
+      ],
+      "update": "跨窗口补报。补报新公布的23项标准及消费者可以从标签识别的变化。",
+      "crossWindow": true,
+      "evidence": "公告转载核对发布范围，新华社对评估中心人员的直接采访确认所述技术条款。",
+      "reportedAt": "2026-12-11T16:45:31+08:00",
+      "background": "公告一并发布产品标准和基础限量标准修改单，各条款按自身适用范围执行。",
+      "why": "原料比例、贮存温度和适用人群标注，会影响产品合规审核和消费者识别。",
+      "impactScope": "涉及调制乳、糕点面包、食用盐和熟肉制品的生产、销售及消费。",
+      "watch": "各项标准正文载明的正式实施时间。",
+      "contextSources": {
+        "background": [
+          "https://www.news.cn/health/20261211/214addb1f1ab4dd88e4b95f3bc060524/c.html",
+          "https://down.foodmate.net/info/sort/2/46977.html"
+        ],
+        "why": [
+          "https://www.news.cn/health/20261211/214addb1f1ab4dd88e4b95f3bc060524/c.html"
+        ],
+        "impactScope": [
+          "https://www.news.cn/health/20261211/214addb1f1ab4dd88e4b95f3bc060524/c.html",
+          "https://down.foodmate.net/info/sort/2/46977.html"
+        ],
+        "evidence": [
+          "https://www.news.cn/health/20261211/214addb1f1ab4dd88e4b95f3bc060524/c.html",
+          "https://down.foodmate.net/info/sort/2/46977.html"
+        ]
+      }
+    },
+    {
+      "level": "A",
+      "id": "colorado-proposition-134-temporary-restraining-order-20261210",
+      "channel": "社会、文化与公共政策",
+      "region": "北美",
+      "title": "科罗拉多州法院暂缓执行第134号学生体育提案",
+      "summary": "美国科罗拉多州博尔德县地区法院签发临时限制令，暂停州官员实施原定于2027年1月1日生效的学生体育规则。",
+      "topic": {
+        "id": "colorado-student-sports-proposition-134",
+        "label": "科罗拉多州学生体育规则诉讼"
+      },
+      "source": "科罗拉多公共广播电台",
+      "url": "https://www.cpr.org/2026/12/10/judge-blocks-proposition-134-transgender-sports-law/",
+      "sources": [
+        {
+          "name": "美联社",
+          "url": "https://apnews.com/article/colorado-transgender-sports-ballot-measure-03dae0e36cd23e43ac04dae8a1ccd682"
+        },
+        {
+          "name": "诉讼参与方Rocky Mountain Equality",
+          "url": "https://www.rmequality.org/post/rmeq-statement-on-court-s-temporary-restraining-order-for-prop-134"
+        }
+      ],
+      "event": "科罗拉多当地2026-12-10裁定",
+      "reported": "2026-12-10",
+      "sections": [
+        {
+          "title": "临时命令暂停执行措施",
+          "paragraphs": [
+            "科罗拉多公共广播电台报道，博尔德县地区法官签发临时限制令，州官员暂时不得实施第134号提案，包括依提案排除学生参加与其性别认同相符的队伍，或要求学生及家长披露出生时被指定的性别。",
+            "提案在11月公投中获得约52%支持，原定2027年1月1日生效。美联社报道，提案要求各教育阶段的学校体育队伍按其规定的性别类别设置。"
+          ],
+          "sourceUrls": [
+            "https://www.cpr.org/2026/12/10/judge-blocks-proposition-134-transgender-sports-law/",
+            "https://apnews.com/article/colorado-transgender-sports-ballot-measure-03dae0e36cd23e43ac04dae8a1ccd682"
+          ]
+        },
+        {
+          "title": "诉讼进入临时救济阶段",
+          "paragraphs": [
+            "诉讼参与方Rocky Mountain Equality于12月10日发布声明，证实其与学生家庭在前一日提交诉讼。提案支持方对科罗拉多公共广播电台说，他们预期会有法律挑战，正在评估下一步行动。",
+            "本次裁定为临时限制令。公共广播电台报道，法院将安排后续聆讯，决定是否在案件审理期间继续限制执行。"
+          ],
+          "sourceUrls": [
+            "https://www.cpr.org/2026/12/10/judge-blocks-proposition-134-transgender-sports-law/",
+            "https://apnews.com/article/colorado-transgender-sports-ballot-measure-03dae0e36cd23e43ac04dae8a1ccd682",
+            "https://www.rmequality.org/post/rmeq-statement-on-court-s-temporary-restraining-order-for-prop-134"
+          ]
+        }
+      ],
+      "details": [
+        "科罗拉多公共广播电台报道，博尔德县地区法官签发临时限制令，州官员暂时不得实施第134号提案，包括依提案排除学生参加与其性别认同相符的队伍，或要求学生及家长披露出生时被指定的性别。",
+        "提案在11月公投中获得约52%支持，原定2027年1月1日生效。美联社报道，提案要求各教育阶段的学校体育队伍按其规定的性别类别设置。",
+        "诉讼参与方Rocky Mountain Equality于12月10日发布声明，证实其与学生家庭在前一日提交诉讼。提案支持方对科罗拉多公共广播电台说，他们预期会有法律挑战，正在评估下一步行动。",
+        "本次裁定为临时限制令。公共广播电台报道，法院将安排后续聆讯，决定是否在案件审理期间继续限制执行。"
+      ],
+      "update": "跨窗口补报。补报临时限制令及其对原定生效安排的影响。",
+      "crossWindow": true,
+      "evidence": "两家媒体独立报道裁定，诉讼参与方确认临时限制令；后续实体争议仍待法院处理。",
+      "reportedAt": "2026-12-10T15:48:00-07:00",
+      "background": "第134号提案在11月获约52%投票支持，生效原定于2027年元旦。",
+      "why": "临时限制令影响学校体育队伍的资格规则及学校可要求提供的信息。",
+      "impactScope": "涉及科罗拉多州学校和体育协会的学生体育参赛规则。",
+      "impact": "州官员暂时不得实施或执行第134号提案。",
+      "watch": "博尔德县地区法院确定后续聆讯日期及临时命令是否延续。",
+      "contextSources": {
+        "background": [
+          "https://www.cpr.org/2026/12/10/judge-blocks-proposition-134-transgender-sports-law/",
+          "https://apnews.com/article/colorado-transgender-sports-ballot-measure-03dae0e36cd23e43ac04dae8a1ccd682"
+        ],
+        "why": [
+          "https://www.cpr.org/2026/12/10/judge-blocks-proposition-134-transgender-sports-law/"
+        ],
+        "impactScope": [
+          "https://www.cpr.org/2026/12/10/judge-blocks-proposition-134-transgender-sports-law/",
+          "https://apnews.com/article/colorado-transgender-sports-ballot-measure-03dae0e36cd23e43ac04dae8a1ccd682"
+        ],
+        "impact": [
+          "https://www.cpr.org/2026/12/10/judge-blocks-proposition-134-transgender-sports-law/",
+          "https://www.rmequality.org/post/rmeq-statement-on-court-s-temporary-restraining-order-for-prop-134"
+        ],
+        "evidence": [
+          "https://www.cpr.org/2026/12/10/judge-blocks-proposition-134-transgender-sports-law/",
+          "https://apnews.com/article/colorado-transgender-sports-ballot-measure-03dae0e36cd23e43ac04dae8a1ccd682",
+          "https://www.rmequality.org/post/rmeq-statement-on-court-s-temporary-restraining-order-for-prop-134"
+        ]
+      }
+    },
+    {
+      "level": "A",
+      "id": "nigeria-immigration-confirms-2025-data-incident-20261211",
+      "channel": "人工智能与软件",
+      "region": "非洲",
+      "title": "尼日利亚移民局确认2025年发生边境系统数据安全事件",
+      "summary": "尼日利亚移民局在英国政府宣布调查可能的境外资料泄露后，确认其边境系统于2025年发生数据安全事件。",
+      "topic": {
+        "id": "uk-foreign-immigration-data-exposure",
+        "label": "英国公民境外移民资料调查"
+      },
+      "source": "尼日利亚《Punch》",
+      "url": "https://punchng.com/immigration-confirms-2025-border-system-cyberattack-says-security-strengthened/",
+      "sources": [
+        {
+          "name": "美联社",
+          "url": "https://apnews.com/article/nigeria-immigration-breach-a82c296bab52506a727f79530b0c07d3"
+        }
+      ],
+      "event": "尼日利亚当地2026-12-10移民局发布回应",
+      "reported": "2026-12-11",
+      "sections": [
+        {
+          "title": "移民局确认事件并称事后加固防护",
+          "paragraphs": [
+            "尼日利亚《Punch》刊登移民局12月10日的回应。该机构确认2025年发生数据安全事件，称当时已采取措施处理问题，并增加边境系统的安全防护。",
+            "美联社随后报道了尼日利亚政府的确认。此前英国政府曾宣布对英国公民资料可能在境外数据库泄露展开调查。"
+          ],
+          "sourceUrls": [
+            "https://punchng.com/immigration-confirms-2025-border-system-cyberattack-says-security-strengthened/",
+            "https://apnews.com/article/nigeria-immigration-breach-a82c296bab52506a727f79530b0c07d3"
+          ]
+        },
+        {
+          "title": "旅客影响和披露范围尚不清楚",
+          "paragraphs": [
+            "《Punch》指出，移民局的回应没有提供受影响记录的详细范围，也没有说明是否已通知受影响旅客。尼日利亚方面的确认可用于核实该国事件，公开说法中其他系统的情况仍有待各自主管机关说明。"
+          ],
+          "sourceUrls": [
+            "https://punchng.com/immigration-confirms-2025-border-system-cyberattack-says-security-strengthened/",
+            "https://apnews.com/article/nigeria-immigration-breach-a82c296bab52506a727f79530b0c07d3"
+          ]
+        }
+      ],
+      "details": [
+        "尼日利亚《Punch》刊登移民局12月10日的回应。该机构确认2025年发生数据安全事件，称当时已采取措施处理问题，并增加边境系统的安全防护。",
+        "美联社随后报道了尼日利亚政府的确认。此前英国政府曾宣布对英国公民资料可能在境外数据库泄露展开调查。",
+        "《Punch》指出，移民局的回应没有提供受影响记录的详细范围，也没有说明是否已通知受影响旅客。尼日利亚方面的确认可用于核实该国事件，公开说法中其他系统的情况仍有待各自主管机关说明。"
+      ],
+      "update": "跨窗口补报。接续英国宣布调查的既刊报道，补报尼日利亚移民主管机关确认发生过事件。",
+      "crossWindow": true,
+      "evidence": "《Punch》与美联社分别报道主管机关的公开回应。已确认事件，具体受影响记录和旅客范围仍待核。",
+      "reportedAt": "2026-12-11T00:16:00+01:00",
+      "background": "移民局此次回应起于英国媒体关于边境系统安全的报道。",
+      "impactScope": "尼日利亚边境管理系统涉及的记录与旅客，确切人数尚未公布。",
+      "impact": "尼日利亚移民局称已采取加固防护措施。",
+      "watch": "主管机关公布影响范围、针对受影响人员的通知或调查结论。",
+      "contextSources": {
+        "background": [
+          "https://punchng.com/immigration-confirms-2025-border-system-cyberattack-says-security-strengthened/"
+        ],
+        "impactScope": [
+          "https://punchng.com/immigration-confirms-2025-border-system-cyberattack-says-security-strengthened/",
+          "https://apnews.com/article/nigeria-immigration-breach-a82c296bab52506a727f79530b0c07d3"
+        ],
+        "impact": [
+          "https://punchng.com/immigration-confirms-2025-border-system-cyberattack-says-security-strengthened/"
+        ],
+        "evidence": [
+          "https://punchng.com/immigration-confirms-2025-border-system-cyberattack-says-security-strengthened/",
+          "https://apnews.com/article/nigeria-immigration-breach-a82c296bab52506a727f79530b0c07d3"
+        ]
+      },
+      "glossary": [
+        {
+          "term": "数据泄露",
+          "definition": "个人或组织持有的私密资料被披露到未经授权的环境，可由蓄意行为或处理失误引起。",
+          "url": "https://zh.wikipedia.org/wiki/資料外洩"
+        }
+      ]
+    },
+    {
+      "level": "B",
+      "id": "uk-mhra-ai-medical-devices-change-control-consultation-20261211",
+      "channel": "医学与生命科学",
+      "region": "欧洲",
+      "title": "英国药械监管机构就软件和AI医疗器械变更计划征求意见",
+      "summary": "英国药品和医疗产品监管局12月11日就医疗器械预定变更控制计划使用指南草案开启公开咨询。",
+      "topic": {
+        "id": "uk-medical-device-software-regulation",
+        "label": "英国软件医疗器械监管"
+      },
+      "source": "英国药品和医疗产品监管局",
+      "url": "https://www.gov.uk/government/news/mhra-seeks-views-on-software-and-ai-medical-devices-improvements",
+      "sources": [
+        {
+          "name": "英国政府正式咨询文件",
+          "url": "https://www.gov.uk/government/consultations/draft-guidance-on-predetermined-change-control-plans-pccps"
+        }
+      ],
+      "event": "英国当地2026-12-11公布咨询",
+      "reported": "2026-12-11",
+      "sections": [
+        {
+          "title": "征求意见持续至明年2月",
+          "paragraphs": [
+            "英国政府的咨询页面列明，意见收集于2027年2月12日17时30分截止。指南针对软件及人工智能医疗器械怎样提前说明预期变化及其评估办法，供监管部门和业界讨论。拟议法规仍须完成正式程序，现阶段文件为征求意见稿。"
+          ],
+          "sourceUrls": [
+            "https://www.gov.uk/government/news/mhra-seeks-views-on-software-and-ai-medical-devices-improvements",
+            "https://www.gov.uk/government/consultations/draft-guidance-on-predetermined-change-control-plans-pccps"
+          ]
+        }
+      ],
+      "details": [
+        "英国政府的咨询页面列明，意见收集于2027年2月12日17时30分截止。指南针对软件及人工智能医疗器械怎样提前说明预期变化及其评估办法，供监管部门和业界讨论。拟议法规仍须完成正式程序，现阶段文件为征求意见稿。"
+      ],
+      "update": "跨窗口补报。补报指南草案、拟纳入的对象和公众咨询期限。",
+      "crossWindow": true,
+      "evidence": "咨询状态及时间来自英国政府文件。",
+      "watch": "英国当地2027年2月12日17时30分咨询截止。"
+    },
+    {
+      "level": "B",
+      "id": "us-india-energy-security-partnership-formal-launch-20261210",
+      "channel": "能源与大宗商品",
+      "region": "南亚",
+      "title": "美国和印度正式启动能源安全伙伴关系，纳入关键矿产合作",
+      "summary": "美国能源部说，两国主管部长于12月10日正式启动能源安全伙伴关系。关键矿产将与油气、电力以及新兴燃料和技术并列为合作领域。",
+      "topic": {
+        "id": "us-india-energy-cooperation",
+        "label": "美印能源合作"
+      },
+      "source": "美国能源部",
+      "url": "https://www.energy.gov/articles/launch-us-india-energy-security-partnership",
+      "sources": [
+        {
+          "name": "印度《经济时报》",
+          "url": "https://economictimes.indiatimes.com/industry/energy/india-us-unveil-energy-pact-with-focus-on-nuclear-critical-minerals/articleshow/136641141.cms"
+        }
+      ],
+      "event": "2026-12-10部长视频会正式启动",
+      "reported": "2026-12-10",
+      "sections": [
+        {
+          "title": "双方拟推进三份合作备忘录",
+          "paragraphs": [
+            "美国能源部公告说，双方计划借产业工作组促进投资合作，并就煤气化、战略石油储备及天然气水合物研究推进三份备忘录。印度《经济时报》也报道了四类合作方向。备忘录仍处推进阶段。"
+          ],
+          "sourceUrls": [
+            "https://www.energy.gov/articles/launch-us-india-energy-security-partnership",
+            "https://economictimes.indiatimes.com/industry/energy/india-us-unveil-energy-pact-with-focus-on-nuclear-critical-minerals/articleshow/136641141.cms"
+          ]
+        }
+      ],
+      "details": [
+        "美国能源部公告说，双方计划借产业工作组促进投资合作，并就煤气化、战略石油储备及天然气水合物研究推进三份备忘录。印度《经济时报》也报道了四类合作方向。备忘录仍处推进阶段。"
+      ],
+      "update": "跨窗口补报。补报正式启动、关键矿产工作领域和拟推进备忘录。",
+      "crossWindow": true,
+      "evidence": "启动时间和拟议合作事项以美国能源部公告正文为准。"
+    }
+  ],
+  "market": [
+    {
+      "title": "北京时间16:07欧洲STOXX 600早盘报637.56点，跌1.6%",
+      "url": "https://www.investing.com/news/economy-news/european-shares-head-for-weekly-loss-as-hawkish-fed-outlook-ai-concerns-weigh-5081282"
+    }
+  ],
+  "schedule": [
+    {
+      "date": "2026-12-12",
+      "title": "北京时间08:00东京全民健康覆盖高级别论坛",
+      "url": "https://www.who.int/news-room/events/detail/2026/12/12/default-calendar/universal-health-coverage-(uhc)-high-level-forum-2026"
+    },
+    {
+      "date": "2026-12-17",
+      "title": "英国央行利率决定",
+      "url": "https://www.bankofengland.co.uk/monetary-policy/upcoming-mpc-dates"
+    },
+    {
+      "date": "2026-12-17",
+      "title": "欧洲央行货币政策表决及记者会",
+      "url": "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html"
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 6
+  }
+}
