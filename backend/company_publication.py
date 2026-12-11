@@ -1,0 +1,211 @@
+"""Recover company collection windows and publish through the shared packet writer."""
+import argparse
+from datetime import datetime, timedelta, timezone
+from hashlib import sha256
+import json
+import os
+from pathlib import Path
+import subprocess
+from tempfile import TemporaryDirectory
+from time import monotonic, sleep, time_ns
+from urllib.request import urlopen
+
+from check_release import assets
+from company_reports import ROOT, fill_company_photos, issue_id, make_report, read_reports, search_window
+from edition_validation import timestamp
+from publication import GitPublication, Store, persist_git_state, publish_next
+
+SCOPE = "company-global-primary"
+HOUR = timedelta(hours=1)
+GRACE = timedelta(minutes=40)
+PUBLIC = "https://zwphhxx.github.io/global-news-digest"
+
+
+def due_windows(now, recover):
+    end = (now - (GRACE if recover else timedelta())).replace(minute=0, second=0, microsecond=0)
+    return [(end - HOUR * i - HOUR, end - HOUR * i) for i in reversed(range(4 if recover else 1))]
+
+
+def window_id(end):
+    return "company-" + end.strftime("%Y%m%d-%H%M%Sz")
+
+
+def receipt_for(store, run_id):
+    try:
+        return store.run(run_id)
+    except FileNotFoundError:
+        return {}
+
+
+def collection_record(store, run_id, start, end, trigger, attempts, *, finished=False, candidates=0,
+                      selected=0, failure=None):
+    window = {"start": start.isoformat(), "end": end.isoformat()}
+    receipt = store.record({
+        "runId": run_id, "scheduledWindow": window, "expectedScopes": [SCOPE],
+        "sourceChecks": {SCOPE: {"status": "partial" if finished else "uncovered"}},
+        "finished": finished, "candidates": candidates, "selected": selected, "failureStage": failure,
+    })
+    receipt.update(trigger=trigger, attempts=attempts, workflowRun=os.getenv("GITHUB_RUN_ID"))
+    return store.write_run(receipt)
+
+
+def collect_one(store, directory, windows, trigger, secret):
+    history = read_reports(directory)
+    existing = {report["id"] for report in history}
+    windows = sorted(windows, key=lambda window: receipt_for(store, window_id(window[1])).get("attempts", 0))
+    for start, end in windows:
+        run_id = window_id(end)
+        receipt = receipt_for(store, run_id)
+        attempts = receipt.get("attempts", 0)
+        if (issue_id(end) in existing or receipt.get("packetHash") or receipt.get("scopeComplete")
+            or attempts >= (2 if trigger == "recover" else 1)):
+            continue
+        collection_record(store, run_id, start, end, trigger, attempts + 1)
+        persist_git_state(store)
+        print(f"Company window {start.isoformat()} to {end.isoformat()} ({trigger}, attempt {attempts + 1})", flush=True)
+        try:
+            candidates, sections = search_window(history, start, end, secret, strict=trigger == "backfill")
+        except Exception:
+            collection_record(store, run_id, start, end, trigger, attempts + 1, failure="source-search")
+            persist_git_state(store)
+            raise
+        collection_record(store, run_id, start, end, trigger, attempts + 1,
+                          finished=True, candidates=candidates, selected=len(sections))
+        if sections:
+            pending = [section.get("articleId") or section["eventId"] for section in sections]
+            store.freeze(run_id, "company", make_report(start, end, sections), None, pending)
+        persist_git_state(store)
+        print(f"Company candidates: {candidates}; accepted: {len(sections)}; full source coverage unconfirmed", flush=True)
+        return bool(sections)
+    print("No eligible company window to retry", flush=True)
+    return False
+
+
+def public_bytes(path):
+    with urlopen(f"{PUBLIC}/{path}?readback={time_ns()}", timeout=15) as response:
+        return response.read()
+
+
+def read_public(packet):
+    try:
+        report = packet["payload"]
+        reports = json.loads(public_bytes("company-reports.json"))["reports"]
+        if packet["kind"] == "company-photo":
+            section = next(row for item in reports if item["id"] == report["editionId"]
+                           for row in item["sections"] if (row.get("articleId") or row["eventId"]) == report["storyId"])
+            if section.get("photo") != report["photo"]:
+                return False
+        else:
+            public_report = next(item for item in reports if item["id"] == report["id"])
+            # Supplements can update the reader's photo while the original copy stays frozen.
+            original = {**public_report, "sections": [
+                {key: value for key, value in row.items() if key != "photo"} for row in public_report["sections"]]}
+            if original != report:
+                return False
+            aliases = json.loads(public_bytes("legacy-index.json"))["entries"]
+            for index, row in enumerate(report["sections"], 1):
+                identifier = aliases[f"company/{report['id']}/{index}"]
+                item = json.loads(public_bytes(f"articles/{identifier}/item.json"))
+                if item["item"]["title"] != row["title"] or item["body"]["paragraphs"] != row["paragraphs"]:
+                    return False
+        for name, expected in packet["media"].items():
+            if sha256(public_bytes(f"media/{name}")).hexdigest() != expected:
+                return False
+        return True
+    except (OSError, ValueError, KeyError, StopIteration):
+        return False
+
+
+def publish_pending(store, origin):
+    pending = [row for row in store.pending() if row["kind"] in {"company", "company-photo"}]
+    for packet in pending:
+        def deploy(commit):
+            subprocess.run(["gh", "workflow", "run", "check.yml", "--ref", "main"], check=True,
+                           capture_output=True)
+            deadline = monotonic() + 240
+            while monotonic() < deadline:
+                if read_public(packet):
+                    return {"requestedFor": commit}
+                sleep(10)
+            raise RuntimeError("Pages readback remains pending")
+
+        try:
+            receipt = publish_next(store, packet, GitPublication(origin, deploy, read_public))
+            print(f"{packet['runId']}: {receipt['status']} {receipt.get('commit', '')}", flush=True)
+        finally:
+            persist_git_state(store)
+
+
+def collect_photos(store, directory, issue, secret):
+    reports = read_reports(directory, with_photos=True)
+    report = next((row for row in reports if row["id"] == issue), None)
+    if report is None:
+        raise ValueError("Company issue does not exist")
+    missing = [row for row in report["sections"] if not row.get("photo")]
+    missing = [row for row in missing if not receipt_for(
+        store, photo_run_id(issue, row.get("articleId") or row["eventId"])).get("packetHash")]
+    if not missing:
+        return False
+    with TemporaryDirectory() as temp:
+        media = Path(temp) / "media"
+        staging = Path(temp)
+        for name in ("baseline", "editions", "voices", "companies", "additions"):
+            if (directory.parent / name).exists():
+                (staging / name).symlink_to(directory.parent / name, target_is_directory=True)
+        fill_company_photos({**report, "sections": missing[:2]}, staging, secret)
+        for row in missing[:2]:
+            if not row.get("photo"):
+                continue
+            story = row.get("articleId") or row["eventId"]
+            packet = {"editionId": issue, "storyId": story, "photo": row["photo"]}
+            run_id = photo_run_id(issue, story)
+            collection_record(store, run_id, timestamp(report["windowStart"]), timestamp(report["windowEnd"]),
+                              "photo", 1, finished=True, candidates=1, selected=1)
+            with TemporaryDirectory() as selected:
+                found = next(iter(assets(packet)), None)
+                if found and (media / Path(found).name).is_file():
+                    (Path(selected) / Path(found).name).write_bytes((media / Path(found).name).read_bytes())
+                store.freeze(run_id, "company-photo", packet, Path(selected), [])
+        persist_git_state(store)
+    return any(row.get("photo") for row in missing[:2])
+
+
+def photo_run_id(issue, story):
+    return "company-cover-" + sha256(f"{issue}/{story}".encode()).hexdigest()
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--state", type=Path, required=True)
+    parser.add_argument("--origin", required=True)
+    parser.add_argument("--trigger", choices=("schedule", "recover", "manual"), required=True)
+    parser.add_argument("--window-start", default="")
+    parser.add_argument("--window-end", default="")
+    parser.add_argument("--photo-issue", default="")
+    args = parser.parse_args()
+    store = Store(args.state)
+    directory = ROOT / "content/companies"
+    publish_pending(store, args.origin)
+    secret = os.environ["GND_OPENAI_API_KEY"]
+    if args.photo_issue:
+        accepted = collect_photos(store, directory, args.photo_issue, secret)
+    elif args.window_start or args.window_end:
+        start, end = timestamp(args.window_start), timestamp(args.window_end)
+        if not timedelta() < end - start <= 2 * HOUR or end > datetime.now(timezone.utc):
+            parser.error("Provide a completed backfill window of up to two hours")
+        accepted = collect_one(store, directory, [(start, end)], "backfill", secret)
+    else:
+        accepted = collect_one(store, directory, due_windows(datetime.now(timezone.utc), args.trigger == "recover"),
+                               args.trigger, secret)
+        if not accepted:
+            # Cover retries cannot block collecting or publishing a qualified new issue.
+            backlog = next((item for item in store.image_backlog() if item["kind"] == "company"
+                            and not receipt_for(store, photo_run_id(item["issue"], item["content"])).get("packetHash")), None)
+            if backlog and any(report["id"] == backlog["issue"] for report in read_reports(directory)):
+                accepted = collect_photos(store, directory, backlog["issue"], secret)
+    if accepted:
+        publish_pending(store, args.origin)
+
+
+if __name__ == "__main__":
+    main()

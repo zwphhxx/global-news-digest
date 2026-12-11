@@ -20,6 +20,7 @@ from prepare_reader import prepare
 STATE_BRANCH = "gnd-publication-state"
 RUN_ID = re.compile(r"[a-z0-9][a-z0-9._-]{0,127}")
 MEDIA = re.compile(r"([a-f0-9]{64})\.(?:webp|png|jpe?g)")
+PHOTO_KINDS = {"photo": "news", "company-photo": "company"}
 KINDS = {"news": ("editions", r"issue-\d{8}t\d{4}z"),
          "voice": ("voices", r"voices-\d{8}t\d{2}z"),
          "company": ("companies", r"companies-\d{8}t\d{2}z")}
@@ -161,7 +162,7 @@ class Store:
         if receipt["status"] not in {"needs_review", "frozen", "awaiting_public", "online"} or not receipt["selected"]:
             raise ValueError("Only a run with accepted content can freeze")
         path = package_path(kind, payload)
-        accepted = payload["total"] if kind == "news" else 1 if kind == "photo" else len(payload["sections"])
+        accepted = payload["total"] if kind == "news" else 1 if kind in PHOTO_KINDS else len(payload["sections"])
         if accepted != receipt["selected"]:
             raise ValueError("Frozen content count does not match accepted selection")
         included = {}
@@ -179,7 +180,10 @@ class Store:
             if sha256(cache.read_bytes()).hexdigest() != digest:
                 raise ValueError(f"Corrupt queued media: {item.name}")
             included[item.name] = digest
-        image_backlog = sorted({safe_id(value, "pending image") for value in pending_images})
+        image_backlog = sorted(set(pending_images))
+        if any(not isinstance(value, str) or not re.fullmatch(r"[a-z0-9][a-z0-9._-]{0,195}", value)
+               for value in image_backlog):
+            raise ValueError("Invalid pending image ID")
         body = {"kind": kind, "path": str(path), "payload": payload, "media": included, "pendingImages": image_backlog}
         packet_hash = fingerprint(body)
         if receipt.get("packetHash") not in (None, packet_hash):
@@ -218,12 +222,12 @@ class Store:
         packets = [self.read_packet(path) for path in self.queue_paths()]
         completed = {
             (packet["payload"]["editionId"], packet["payload"]["storyId"]) for packet in packets
-            if packet["kind"] == "photo" and self.run(packet["runId"])["status"] == "online"
+            if packet["kind"] in PHOTO_KINDS and self.run(packet["runId"])["status"] == "online"
         }
         return [
             {"kind": packet["kind"], "issue": packet["payload"]["id"], "content": story,
              "packetHash": packet["packetHash"]}
-            for packet in packets if packet["kind"] != "photo"
+            for packet in packets if packet["kind"] not in PHOTO_KINDS
             for story in packet["pendingImages"] if (packet["payload"]["id"], story) not in completed
         ]
 
@@ -267,13 +271,13 @@ def validate_report(payload, kind, path):
 
 
 def package_path(kind, payload):
-    if kind == "photo":
+    if kind in PHOTO_KINDS:
         issue, story = payload["editionId"], payload["storyId"]
-        if not re.fullmatch(KINDS["news"][1], issue) or not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,159}", story):
+        if not re.fullmatch(KINDS[PHOTO_KINDS[kind]][1], issue) or not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,195}", story):
             raise ValueError("Invalid photo supplement locator")
         if not isinstance(payload.get("photo"), dict) or not payload["photo"].get("url"):
             raise ValueError("Photo supplement needs verified media")
-        return Path("content/additions/photo", issue, story + ".json")
+        return Path("content/additions", kind, issue, story + ".json")
     if kind not in KINDS:
         raise ValueError("Unsupported publication kind")
     folder, pattern = KINDS[kind]
@@ -304,6 +308,13 @@ def apply_packet(root, store, packet):
         if not any(row["id"] == parent["editionId"] and any(s["id"] == parent["storyId"] for s in row["stories"])
                    for row in issues):
             raise ValueError("Photo supplement cannot resolve its frozen story")
+    if packet["kind"] == "company-photo":
+        supplement = packet["payload"]
+        reports = read_companies(root / "content/companies")
+        if not any(row["id"] == supplement["editionId"] and
+                   any((section.get("articleId") or section["eventId"]) == supplement["storyId"]
+                       for section in row["sections"]) for row in reports):
+            raise ValueError("Company cover cannot resolve its frozen story")
     changed = [path]
     for name, digest in packet["media"].items():
         medium = MEDIA.fullmatch(name)
@@ -493,7 +504,7 @@ def main():
     record.add_argument("input", type=Path)
     freeze = commands.add_parser("freeze")
     freeze.add_argument("run")
-    freeze.add_argument("kind", choices=[*KINDS, "photo"])
+    freeze.add_argument("kind", choices=[*KINDS, *PHOTO_KINDS])
     freeze.add_argument("payload", type=Path)
     freeze.add_argument("--media", type=Path)
     freeze.add_argument("--pending-image", action="append", default=[])

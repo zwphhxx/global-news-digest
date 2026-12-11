@@ -136,7 +136,7 @@ def prepare(content, output, *, frontend=ROOT / "frontend", thumbnails=False):
     prepare_reports(content / "voices", voices_path, content / "additions/voice")
     voices = json.loads(voices_path.read_text(encoding="utf-8"))
     verify_media(voices["reports"], present)
-    companies = read_company_reports(content / "companies")
+    companies = read_company_reports(content / "companies", with_photos=True)
     verify_media(companies, present)
     archive["suppressedCovers"] = prioritize_covers(
         archive["editions"], overlays["photo"]["photos"], [*voices["reports"], *companies], timestamp

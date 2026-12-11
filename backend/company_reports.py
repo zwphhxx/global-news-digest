@@ -38,7 +38,7 @@ def safe_document(value):
     return ""
 
 
-def read_reports(directory):
+def read_reports(directory, *, with_photos=False):
     reports = []
     for path in sorted(directory.glob("companies-*.json"), reverse=True):
         report = json.loads(path.read_text(encoding="utf-8"))
@@ -51,6 +51,15 @@ def read_reports(directory):
                     or not any(row.get("role") == "primary" and safe_document(row.get("url")) for row in section["sources"]):
                 raise ValueError(f"Missing company title, paragraphs or primary evidence: {path.name}")
         reports.append(report)
+    if with_photos:
+        by_locator = {(report["id"], row.get("articleId") or row["eventId"]): row
+                      for report in reports for row in report["sections"]}
+        for path in sorted((directory.parent / "additions/company-photo").glob("*/*.json")):
+            addition = json.loads(path.read_bytes())
+            locator = (addition["editionId"], addition["storyId"])
+            if locator != (path.parent.name, path.stem) or locator not in by_locator:
+                raise ValueError(f"Unknown company cover locator: {path}")
+            by_locator[locator]["photo"] = addition["photo"]
     return reports
 
 
@@ -105,7 +114,7 @@ def material_update(item, documents, known, event, published):
     return update_key, {"fact": fact, "sourceUrl": update["sourceUrl"]}
 
 
-def make_sections(events, cited, history, end):
+def make_sections(events, cited, history, end, *, exact_time=False):
     previous_sections = [section for report in history for section in report["sections"]]
     used_ids = {section["eventId"] for section in previous_sections}
     known_updates = {section.get("updateId") for section in previous_sections}
@@ -168,6 +177,9 @@ def make_sections(events, cited, history, end):
             section.update(updateId=update[0], materialUpdate=update[1])
             if reused_event:
                 section["articleId"] = f"{event}-u-{update[0]}"
+        if exact_time:
+            section["sourcePublishedAt"] = item["publishedAt"]
+            section["publicationTimeSource"] = item["publicationTimeSource"]
         for field in ("transactionStage", "numbers"):
             if item.get(field):
                 section[field] = item[field]
@@ -208,9 +220,41 @@ def write_report(directory, report):
     (directory / f"{report['id']}.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
-def collect(directory, photo_issue=""):
+def within_window(item, start, end):
+    if not isinstance(item, dict):
+        return False
+    try:
+        published = datetime.fromisoformat(item.get("publishedAt", ""))
+        source = safe_document(item.get("publicationTimeSource"))
+        return (published.tzinfo is not None and start <= published < end and bool(source)
+                and any(isinstance(row, dict) and row.get("role") == "primary"
+                        and safe_document(row.get("url")) == source for row in item.get("sources", [])))
+    except (TypeError, ValueError):
+        return False
+
+
+def search_window(history, start, end, secret, *, strict=False):
     from cloud_publish import request_openai
 
+    payload = {
+        "model": os.getenv("GND_COMPANY_SEARCH_MODEL") or "gpt-5.4-mini",
+        "store": False, "reasoning": {"effort": "low"},
+        "tools": [{"type": "web_search", "search_context_size": "medium"}],
+        "tool_choice": "required", "max_tool_calls": 8, "max_output_tokens": 5400,
+        "include": ["web_search_call.action.sources"], "instructions": INSTRUCTIONS + (" 本次仅核对指定窗口内的披露。每条必须从一手出处核实并返回 publishedAt（带时区的 ISO 8601 时间）和 publicationTimeSource（列入 primary 的可核时间出处）。只有日期、时区不明或不能确认处于窗口内的事件不要入选。" if strict else ""),
+        "input": json.dumps({"windowStart": start.isoformat(), "windowEnd": end.isoformat(),
+                             "rules": {"version": VERSION, **RULES["companies"], "importance": RULES["importance"], "statistics": RULES["statistics"]},
+                             "recentTitles": [s["title"] for r in history[:12] for s in r["sections"]]}, ensure_ascii=False),
+    }
+    events, cited = result_data(request_openai("responses", payload, secret, 130))
+    candidates = len(events)
+    if strict:
+        events = [item for item in events if within_window(item, start, end)
+                  and safe_document(item["publicationTimeSource"]) in cited]
+    return candidates, make_sections(events, cited, history, end, exact_time=strict)
+
+
+def collect(directory, photo_issue=""):
     history = read_reports(directory)
     secret = os.environ["GND_OPENAI_API_KEY"]
     if photo_issue:
@@ -227,18 +271,7 @@ def collect(directory, photo_issue=""):
     start = (end - timedelta(hours=1)).replace(minute=0, second=0, microsecond=0)
     if history:
         start = max(start, datetime.fromisoformat(history[0]["windowEnd"]))
-    payload = {
-        "model": os.getenv("GND_COMPANY_SEARCH_MODEL") or "gpt-5.4-mini",
-        "store": False, "reasoning": {"effort": "low"},
-        "tools": [{"type": "web_search", "search_context_size": "medium"}],
-        "tool_choice": "required", "max_tool_calls": 8, "max_output_tokens": 5400,
-        "include": ["web_search_call.action.sources"], "instructions": INSTRUCTIONS,
-        "input": json.dumps({"windowStart": start.isoformat(), "windowEnd": end.isoformat(),
-                             "rules": {"version": VERSION, **RULES["companies"], "importance": RULES["importance"], "statistics": RULES["statistics"]},
-                             "recentTitles": [s["title"] for r in history[:12] for s in r["sections"]]}, ensure_ascii=False),
-    }
-    events, cited = result_data(request_openai("responses", payload, secret, 130))
-    sections = make_sections(events, cited, history, end)
+    _, sections = search_window(history, start, end, secret)
     if history:
         # Retry the previous issue independently of whether the current issue gets a picture.
         fill_company_photos(history[0], directory.parent, secret)
