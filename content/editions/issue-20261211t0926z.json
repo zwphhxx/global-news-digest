@@ -1,0 +1,360 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261211t0926z",
+  "windowStart": "2026-12-11T09:00:00Z",
+  "windowEnd": "2026-12-11T09:26:00Z",
+  "publishedAt": "2026-12-11T09:26:41Z",
+  "label": "北京时间12月11日17时独立补报",
+  "counts": {
+    "S": 0,
+    "A": 3,
+    "B": 1,
+    "C": 0
+  },
+  "total": 4,
+  "story_ids": [
+    "china-xi-miami-g20-attendance-confirmed-20261211",
+    "us-fda-myeloma-talquetamab-teclistamab-label-decisions-20261210",
+    "australia-aged-care-discharge-delays-3894-20261211",
+    "indonesia-aceh-floods-officials-relief-shelter-review-20261211"
+  ],
+  "crossWindowCount": 4,
+  "coverage": {
+    "included": [
+      "医学与生命科学",
+      "国际政治与外交",
+      "环境与气候",
+      "社会、文化与公共政策"
+    ],
+    "gaps": [
+      "本轮覆盖为部分复查。"
+    ]
+  },
+  "stories": [
+    {
+      "level": "A",
+      "id": "china-xi-miami-g20-attendance-confirmed-20261211",
+      "channel": "国际政治与外交",
+      "region": "中国",
+      "title": "中国外交部确认习近平将赴迈阿密出席G20峰会",
+      "summary": "中国外交部12月11日宣布，习近平将于12月13日至16日赴迈阿密，应美国总统特朗普邀请出席二十国集团领导人峰会。",
+      "topic": {
+        "id": "g20-summit-2026",
+        "label": "G20峰会与国际合作"
+      },
+      "source": "中国外交部",
+      "url": "https://www.mfa.gov.cn/web/wjdt_674879/wsrc_674883/202612/t20261211_12077749.shtml",
+      "sources": [
+        {
+          "name": "新华社",
+          "url": "https://www.news.cn/world/20261211/8dfbb59473064a02b37e78b8d59b9c6e/c.html"
+        },
+        {
+          "name": "美联社",
+          "url": "https://apnews.com/article/china-xi-jinping-g20-trump-94e8982d64faf43f20c6ef1e95e9efc1"
+        }
+      ],
+      "event": "北京时间2026-12-11公布参会安排",
+      "reported": "2026-12-11",
+      "sections": [
+        {
+          "title": "外交部公布访问日期与发言安排",
+          "paragraphs": [
+            "中国外交部宣布，习近平将于12月13日至16日赴美国迈阿密，出席二十国集团领导人第二十一次峰会。这是中方公告所列的赴美日期。",
+            "新华社报道，外交部发言人毛宁在11日例行记者会上说，习近平将发表讲话，围绕“促进经济增长和繁荣”主题阐述中方主张。她说，中方希望峰会推动国际经济合作与全球治理协调。"
+          ],
+          "sourceUrls": [
+            "https://www.mfa.gov.cn/web/wjdt_674879/wsrc_674883/202612/t20261211_12077749.shtml",
+            "https://www.news.cn/world/20261211/8dfbb59473064a02b37e78b8d59b9c6e/c.html"
+          ]
+        },
+        {
+          "title": "双边议程仍待公布",
+          "paragraphs": [
+            "美联社跟进报道了参会和发言安排，并询及中美贸易休战是否会延长。出席公告确认的是多边峰会行程，之后的双边会见与经贸议程要看双方发布的具体安排。"
+          ],
+          "sourceUrls": [
+            "https://www.mfa.gov.cn/web/wjdt_674879/wsrc_674883/202612/t20261211_12077749.shtml",
+            "https://apnews.com/article/china-xi-jinping-g20-trump-94e8982d64faf43f20c6ef1e95e9efc1"
+          ]
+        }
+      ],
+      "details": [
+        "中国外交部宣布，习近平将于12月13日至16日赴美国迈阿密，出席二十国集团领导人第二十一次峰会。这是中方公告所列的赴美日期。",
+        "新华社报道，外交部发言人毛宁在11日例行记者会上说，习近平将发表讲话，围绕“促进经济增长和繁荣”主题阐述中方主张。她说，中方希望峰会推动国际经济合作与全球治理协调。",
+        "美联社跟进报道了参会和发言安排，并询及中美贸易休战是否会延长。出席公告确认的是多边峰会行程，之后的双边会见与经贸议程要看双方发布的具体安排。"
+      ],
+      "update": "跨窗口补报。补报中方正式确认参会日期、地点及发言主题。",
+      "crossWindow": true,
+      "evidence": "参会安排由外交部确认，新华社报道记者会内容，美联社独立跟进中美经贸问题。",
+      "background": "公开的赴美行程由东道国总统邀请启动，本次为二十国集团第二十一次领导人峰会。",
+      "why": "中方将在主要经济体的多边论坛公开提出增长和治理主张，具体政策内容以峰会发言为准。",
+      "impactScope": "涉及二十国集团成员与峰会列入日程的经济合作议题。",
+      "watch": "峰会发言、正式文件及双方公布的双边会见安排。",
+      "contextSources": {
+        "background": [
+          "https://www.mfa.gov.cn/web/wjdt_674879/wsrc_674883/202612/t20261211_12077749.shtml"
+        ],
+        "why": [
+          "https://www.news.cn/world/20261211/8dfbb59473064a02b37e78b8d59b9c6e/c.html"
+        ],
+        "impactScope": [
+          "https://www.news.cn/world/20261211/8dfbb59473064a02b37e78b8d59b9c6e/c.html"
+        ],
+        "evidence": [
+          "https://www.mfa.gov.cn/web/wjdt_674879/wsrc_674883/202612/t20261211_12077749.shtml",
+          "https://www.news.cn/world/20261211/8dfbb59473064a02b37e78b8d59b9c6e/c.html",
+          "https://apnews.com/article/china-xi-jinping-g20-trump-94e8982d64faf43f20c6ef1e95e9efc1"
+        ]
+      },
+      "glossary": [
+        {
+          "term": "二十国集团",
+          "definition": "由主要经济体及区域组织组成的国际经济合作论坛，成员通过会议协调宏观经济与全球治理议题。",
+          "url": "https://zh.wikipedia.org/wiki/二十國集團",
+          "aliases": [
+            "G20"
+          ]
+        }
+      ]
+    },
+    {
+      "level": "A",
+      "id": "us-fda-myeloma-talquetamab-teclistamab-label-decisions-20261210",
+      "channel": "医学与生命科学",
+      "region": "北美",
+      "title": "美国FDA更新两种多发性骨髓瘤药物的适应证",
+      "summary": "FDA扩大了两种药物对部分复发或难治成人患者的适用范围，并将其中一种药物此前加速批准的适应证转为常规批准。",
+      "topic": {
+        "id": "us-multiple-myeloma-treatment-approvals",
+        "label": "美国多发性骨髓瘤药物审批"
+      },
+      "source": "美国食品药品监督管理局",
+      "url": "https://www.fda.gov/drugs/cancer-approvals/fda-approves-two-additional-multiple-myeloma-indications-talquetamab-tgvs",
+      "sources": [
+        {
+          "name": "美国食品药品监督管理局另一份批准公告",
+          "url": "https://www.fda.gov/drugs/cancer-approvals/fda-approves-teclistamab-relapsed-or-refractory-multiple-myeloma"
+        },
+        {
+          "name": "FDA Web",
+          "url": "https://www.fdaweb.com/fda-approves-janssens-tecvayli-for-some-multiple-myeloma/"
+        }
+      ],
+      "event": "美国当地2026-12-10批准",
+      "reported": "2026-12-10",
+      "sections": [
+        {
+          "title": "两项决定有不同的既往治疗门槛",
+          "paragraphs": [
+            "FDA批准talquetamab与达雷妥尤单抗和透明质酸酶组合使用，可加用泊马度胺。对象是既往至少接受一线治疗的复发或难治成人患者，其中既往方案须包括蛋白酶体抑制剂和免疫调节剂。",
+            "同日单独公布的teclistamab单药批准涵盖两类患者。仅接受一线既往治疗的患者，该线方案须包含免疫调节剂和抗CD38单抗。接受两线及以上治疗的患者还须曾用蛋白酶体抑制剂。"
+          ],
+          "sourceUrls": [
+            "https://www.fda.gov/drugs/cancer-approvals/fda-approves-two-additional-multiple-myeloma-indications-talquetamab-tgvs",
+            "https://www.fda.gov/drugs/cancer-approvals/fda-approves-teclistamab-relapsed-or-refractory-multiple-myeloma",
+            "https://www.fdaweb.com/fda-approves-janssens-tecvayli-for-some-multiple-myeloma/"
+          ]
+        },
+        {
+          "title": "一项旧适应证完成确证程序",
+          "paragraphs": [
+            "FDA还将talquetamab对接受过至少四种既往疗法患者的适应证转为常规批准。此前该项在2023年获加速批准，监管机构将MonumenTAL-3作为确证试验。",
+            "FDA称，teclistamab单药审批所依据的随机试验纳入593名患者，主要疗效指标为无进展生存期。两份监管决定分别列明适用人群和各自试验。"
+          ],
+          "sourceUrls": [
+            "https://www.fda.gov/drugs/cancer-approvals/fda-approves-two-additional-multiple-myeloma-indications-talquetamab-tgvs",
+            "https://www.fda.gov/drugs/cancer-approvals/fda-approves-teclistamab-relapsed-or-refractory-multiple-myeloma"
+          ]
+        }
+      ],
+      "details": [
+        "FDA批准talquetamab与达雷妥尤单抗和透明质酸酶组合使用，可加用泊马度胺。对象是既往至少接受一线治疗的复发或难治成人患者，其中既往方案须包括蛋白酶体抑制剂和免疫调节剂。",
+        "同日单独公布的teclistamab单药批准涵盖两类患者。仅接受一线既往治疗的患者，该线方案须包含免疫调节剂和抗CD38单抗。接受两线及以上治疗的患者还须曾用蛋白酶体抑制剂。",
+        "FDA还将talquetamab对接受过至少四种既往疗法患者的适应证转为常规批准。此前该项在2023年获加速批准，监管机构将MonumenTAL-3作为确证试验。",
+        "FDA称，teclistamab单药审批所依据的随机试验纳入593名患者，主要疗效指标为无进展生存期。两份监管决定分别列明适用人群和各自试验。"
+      ],
+      "update": "跨窗口补报。补报两项正式审批的适用范围，并说明既有适应证转为常规批准。",
+      "crossWindow": true,
+      "evidence": "FDA是审批及试验口径的原始来源，FDA Web补充报道了teclistamab单药决定。",
+      "background": "talquetamab及teclistamab分别于2023年、2022年首次在美国获批。",
+      "why": "两项决定让部分既往用药经历符合条件的患者，可在此前标签限制的不同治疗阶段纳入考虑。",
+      "impactScope": "适用于美国批准标签规定的复发或难治成人患者，既往治疗要求因方案而异。",
+      "contextSources": {
+        "background": [
+          "https://www.fda.gov/drugs/cancer-approvals/fda-approves-two-additional-multiple-myeloma-indications-talquetamab-tgvs",
+          "https://www.fda.gov/drugs/cancer-approvals/fda-approves-teclistamab-relapsed-or-refractory-multiple-myeloma"
+        ],
+        "why": [
+          "https://www.fda.gov/drugs/cancer-approvals/fda-approves-two-additional-multiple-myeloma-indications-talquetamab-tgvs",
+          "https://www.fda.gov/drugs/cancer-approvals/fda-approves-teclistamab-relapsed-or-refractory-multiple-myeloma"
+        ],
+        "impactScope": [
+          "https://www.fda.gov/drugs/cancer-approvals/fda-approves-two-additional-multiple-myeloma-indications-talquetamab-tgvs",
+          "https://www.fda.gov/drugs/cancer-approvals/fda-approves-teclistamab-relapsed-or-refractory-multiple-myeloma"
+        ],
+        "evidence": [
+          "https://www.fda.gov/drugs/cancer-approvals/fda-approves-two-additional-multiple-myeloma-indications-talquetamab-tgvs",
+          "https://www.fda.gov/drugs/cancer-approvals/fda-approves-teclistamab-relapsed-or-refractory-multiple-myeloma",
+          "https://www.fdaweb.com/fda-approves-janssens-tecvayli-for-some-multiple-myeloma/"
+        ]
+      },
+      "glossary": [
+        {
+          "term": "多发性骨髓瘤",
+          "definition": "一种起源于浆细胞的恶性肿瘤，异常浆细胞可在骨髓中累积并影响正常造血。",
+          "url": "https://zh.wikipedia.org/wiki/多發性骨髓瘤"
+        }
+      ]
+    },
+    {
+      "level": "A",
+      "id": "australia-aged-care-discharge-delays-3894-20261211",
+      "channel": "社会、文化与公共政策",
+      "region": "大洋洲",
+      "title": "澳大利亚约3,900名老年患者在公立医院等候后续照护",
+      "summary": "澳大利亚州和领地卫生部长公布的统计显示，约3,894名老年患者因等待养老护理安排而延迟出院，高于上年同期。",
+      "topic": {
+        "id": "australia-aged-care-hospital-discharge",
+        "label": "澳大利亚养老照护与出院延迟"
+      },
+      "source": "澳大利亚广播公司",
+      "url": "https://www.abc.net.au/news/2026-12-11/aged-care-patients-stranded-in-australian-hospitals/107486706",
+      "sources": [
+        {
+          "name": "昆士兰州政府",
+          "url": "https://statements.qld.gov.au/statements/106633"
+        },
+        {
+          "name": "州和领地卫生部长联合声明／The National Tribune",
+          "url": "https://www.nationaltribune.com.au/almost-4000-older-australians-stuck-in-hospital-waiting-for-aged-care/"
+        }
+      ],
+      "event": "澳大利亚当地2026-12-11报道和州级回应",
+      "reported": "2026-12-11",
+      "sections": [
+        {
+          "title": "全国统计较一年前增加",
+          "paragraphs": [
+            "州和领地卫生部长联合声明给出的全国估计为3,894名等待养老护理安排的老年患者，上年同期为3,061名。ABC分别采访了部分州级负责人和医院方面。",
+            "昆士兰州卫生部长发布的1,481人为本州延迟出院者总体，其中大多数为老年养老护理患者。ABC报道的该州老年患者子集超过1,300人，两项统计口径不同。"
+          ],
+          "sourceUrls": [
+            "https://www.abc.net.au/news/2026-12-11/aged-care-patients-stranded-in-australian-hospitals/107486706",
+            "https://statements.qld.gov.au/statements/106633",
+            "https://www.nationaltribune.com.au/almost-4000-older-australians-stuck-in-hospital-waiting-for-aged-care/"
+          ]
+        },
+        {
+          "title": "住院床位与养老服务出现衔接压力",
+          "paragraphs": [
+            "州级卫生主管官员表示，一些患者已达到临床出院条件，仍需等待养老机构床位或居家护理安排。州和领地要求联邦政府提供额外支持。",
+            "新南威尔士州与西澳州的卫生负责人表示，延迟出院会占用本可接收急症患者的床位。全国估计与各州发言反映的是出院衔接压力，服务资金仍有待州与联邦协商。"
+          ],
+          "sourceUrls": [
+            "https://www.abc.net.au/news/2026-12-11/aged-care-patients-stranded-in-australian-hospitals/107486706",
+            "https://www.nationaltribune.com.au/almost-4000-older-australians-stuck-in-hospital-waiting-for-aged-care/"
+          ]
+        }
+      ],
+      "details": [
+        "州和领地卫生部长联合声明给出的全国估计为3,894名等待养老护理安排的老年患者，上年同期为3,061名。ABC分别采访了部分州级负责人和医院方面。",
+        "昆士兰州卫生部长发布的1,481人为本州延迟出院者总体，其中大多数为老年养老护理患者。ABC报道的该州老年患者子集超过1,300人，两项统计口径不同。",
+        "州级卫生主管官员表示，一些患者已达到临床出院条件，仍需等待养老机构床位或居家护理安排。州和领地要求联邦政府提供额外支持。",
+        "新南威尔士州与西澳州的卫生负责人表示，延迟出院会占用本可接收急症患者的床位。全国估计与各州发言反映的是出院衔接压力，服务资金仍有待州与联邦协商。"
+      ],
+      "update": "跨窗口补报。补报本轮全国估计、同比对照与昆士兰州口径差异。",
+      "crossWindow": true,
+      "evidence": "全国估计来自州和领地卫生部长联合声明，州政府和ABC提供地区口径及采访。",
+      "reportedAt": "2026-12-11T06:25:16+11:00",
+      "background": "去年同期联合声明统计约3,061名老年人仍在医院等待养老照护。",
+      "why": "患者达到出院条件后仍留院，会压缩医院可用于急症患者的床位。",
+      "impactScope": "涉及澳大利亚公立医院等待机构养老床位或居家护理安排的老年患者。",
+      "impact": "多州卫生负责人报告床位调度压力增加。",
+      "contextSources": {
+        "background": [
+          "https://www.nationaltribune.com.au/almost-4000-older-australians-stuck-in-hospital-waiting-for-aged-care/"
+        ],
+        "why": [
+          "https://www.abc.net.au/news/2026-12-11/aged-care-patients-stranded-in-australian-hospitals/107486706",
+          "https://www.nationaltribune.com.au/almost-4000-older-australians-stuck-in-hospital-waiting-for-aged-care/"
+        ],
+        "impactScope": [
+          "https://www.abc.net.au/news/2026-12-11/aged-care-patients-stranded-in-australian-hospitals/107486706",
+          "https://www.nationaltribune.com.au/almost-4000-older-australians-stuck-in-hospital-waiting-for-aged-care/"
+        ],
+        "impact": [
+          "https://www.abc.net.au/news/2026-12-11/aged-care-patients-stranded-in-australian-hospitals/107486706",
+          "https://statements.qld.gov.au/statements/106633",
+          "https://www.nationaltribune.com.au/almost-4000-older-australians-stuck-in-hospital-waiting-for-aged-care/"
+        ],
+        "evidence": [
+          "https://www.abc.net.au/news/2026-12-11/aged-care-patients-stranded-in-australian-hospitals/107486706",
+          "https://statements.qld.gov.au/statements/106633",
+          "https://www.nationaltribune.com.au/almost-4000-older-australians-stuck-in-hospital-waiting-for-aged-care/"
+        ]
+      },
+      "glossary": [
+        {
+          "term": "长期护理",
+          "definition": "为因慢性疾病或身心障碍长期难以自理的人提供日常生活与医疗等支持。",
+          "url": "https://zh.wikipedia.org/wiki/長期照護",
+          "aliases": [
+            "养老护理"
+          ]
+        }
+      ]
+    },
+    {
+      "level": "B",
+      "id": "indonesia-aceh-floods-officials-relief-shelter-review-20261211",
+      "channel": "环境与气候",
+      "region": "东南亚",
+      "title": "印尼灾管部门赴亚齐检查灾后避难和临时住房安排",
+      "summary": "印尼林业部长和国家灾害管理局负责人到亚齐查看洪水和滑坡后的救援及安置。",
+      "topic": {
+        "id": "indonesia-aceh-floods",
+        "label": "印度尼西亚亚齐洪灾"
+      },
+      "source": "安塔拉通讯社",
+      "url": "https://en.antaranews.com/news/449387/forestry-minister-bnpb-chief-review-aceh-disaster-relief-efforts",
+      "sources": [
+        {
+          "name": "印尼国家灾害管理局",
+          "url": "https://www.bnpb.go.id/berita/dukungan-bnpb-terhadap-penanggulangan-bencana-aceh-tengah"
+        },
+        {
+          "name": "Jawa Pos",
+          "url": "https://www.jawapos.com/berita-daerah/2612110164/tak-ingin-banjir-jadi-bencana-tahunan-bnpb-dorong-pembenahan-empat-das-di-aceh"
+        }
+      ],
+      "event": "2026-12-11印尼媒体报道现场安排",
+      "reported": "2026-12-11",
+      "sections": [
+        {
+          "title": "查看两地安置设施",
+          "paragraphs": [
+            "安塔拉通讯社报道，官员查看了中央亚齐塔肯贡的撤离安置点，以及本纳梅里亚的临时住房地点。印尼国家灾害管理局介绍了向中央亚齐提供或准备提供救援专用车辆和后勤物资的安排。",
+            "Jawa Pos报道，相关官员也提出评估当地流域状况。此次报道更新安置和救援安排，受灾规模仍须以灾管部门的后续通报为准。"
+          ],
+          "sourceUrls": [
+            "https://en.antaranews.com/news/449387/forestry-minister-bnpb-chief-review-aceh-disaster-relief-efforts",
+            "https://www.bnpb.go.id/berita/dukungan-bnpb-terhadap-penanggulangan-bencana-aceh-tengah",
+            "https://www.jawapos.com/berita-daerah/2612110164/tak-ingin-banjir-jadi-bencana-tahunan-bnpb-dorong-pembenahan-empat-das-di-aceh"
+          ]
+        }
+      ],
+      "details": [
+        "安塔拉通讯社报道，官员查看了中央亚齐塔肯贡的撤离安置点，以及本纳梅里亚的临时住房地点。印尼国家灾害管理局介绍了向中央亚齐提供或准备提供救援专用车辆和后勤物资的安排。",
+        "Jawa Pos报道，相关官员也提出评估当地流域状况。此次报道更新安置和救援安排，受灾规模仍须以灾管部门的后续通报为准。"
+      ],
+      "update": "跨窗口补报。在已刊洪灾和地区隔绝的基础上补报官方安置、物资及现场核查。",
+      "crossWindow": true,
+      "evidence": "安置点见安塔拉原文，物资与车辆安排由国家灾害管理局说明。"
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 4
+  }
+}
