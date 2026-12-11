@@ -35,6 +35,6 @@ New frozen issues pass the same strict validator in cloud and Mac submissions, s
 
 ## Reader indexes
 
-`home-index.json` uses `HOME_INDEX_V1` with `asOf`, `items` and `topicCounts`. Cards arrive in display order, with additional perspectives on the same event in `related`. Explicit priority and importance lead, followed by the newest sourced company disclosures and the latest well-sourced voices. Editorial eligibility depends on time window and available evidence. The index has no fixed number of places.
+`home-index.json` uses `HOME_INDEX_V1` with `asOf`, `items` and `topicCounts`. Cards arrive in display order, with additional perspectives on the same event in `related`. Editorial priority and importance determine eligibility. Historical section promotions are pinned to the documented entries in `content/identity/homepage-legacy.json`. A source count alone does not qualify a report. The index has no fixed number of places.
 
 `search-index.json` uses `SEARCH_INDEX_V1` to identify the `news`, `voice` and `company` search shards. Each shard uses `CONTENT_ITEMS_V1`. Item fields include aliases where recorded and a condensed `searchText` with source names, company codes, contextual terms and body text. Results can be scored together while unavailable shards are reported independently.

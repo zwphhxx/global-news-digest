@@ -3,7 +3,7 @@ from collections import Counter, defaultdict
 from datetime import timedelta
 from pathlib import Path
 
-from content_items import KIND, source_key, strings, write_json
+from content_items import KIND, strings, write_json
 from edition_validation import timestamp
 
 IMPORTANT = {"S": 0, "A": 1, "B": 3, "C": 4, None: 2}
@@ -13,36 +13,35 @@ def order_time(item):
     return timestamp(item["windowEnd"])
 
 
-def home_priority(record):
+def home_grade(record, promotions):
+    item, body = record["item"], record["body"]
+    return item["importance"] or body.get("homepageLevel") or promotions.get(item["contentId"], {}).get("importance")
+
+
+def home_priority(record, promotions):
     item, body = record["item"], record["body"]
     priority = body.get("homepagePriority")
     return (
-        IMPORTANT.get(item["importance"], IMPORTANT[None]),
+        IMPORTANT.get(home_grade(record, promotions), IMPORTANT[None]),
         -(priority if type(priority) is int else 0),
         -order_time(item).timestamp(),
         item["contentId"],
     )
 
 
-def home_eligible(record, newest):
+def home_eligible(record, newest, promotions):
     item, body = record["item"], record["body"]
     age = newest - order_time(item)
-    grade = item["importance"]
     if age > timedelta(days=1):
         return False
+    priority = body.get("homepagePriority")
+    explicit = type(priority) is int and priority >= 2
+    grade = home_grade(record, promotions)
+    if item["kind"] != "news":
+        return bool(item["sources"]) and (grade in ("A", "S") or explicit)
     if grade in ("S", "A") and (grade == "S" or age <= timedelta(hours=3)):
         return True
-    if item["kind"] == "news":
-        priority = body.get("homepagePriority")
-        return grade in ("A", "B") and type(priority) is int and priority >= 2
-    if item["kind"] == "company":
-        return age <= timedelta(hours=6) and any(row.get("role") == "primary" for row in item["sources"])
-    if age > timedelta(hours=4):
-        return False
-    if item["format"] == "trend":
-        sources = body.get("trendContext", {}).get("sources", [])
-        return len({source_key(row["url"]) for row in sources if source_key(row["url"])}) >= 2
-    return item["format"] == "statement" and len(item["sources"]) >= 2
+    return grade in ("A", "B") and explicit
 
 
 def qualified_terms(body):
@@ -64,16 +63,16 @@ def searchable(record):
     return {**item, "searchText": search_text[:2400]}
 
 
-def groups_for(records):
+def groups_for(records, promotions):
     groups = defaultdict(list)
-    for record in sorted(records, key=home_priority):
+    for record in sorted(records, key=lambda record: home_priority(record, promotions)):
         item = record["item"]
         groups[item.get("eventId") or item["contentId"]].append(item)
     return groups
 
 
-def write_indexes(output: Path, records):
-    groups = groups_for(records)
+def write_indexes(output: Path, records, promotions):
+    groups = groups_for(records, promotions)
     topic_counts = Counter(record["item"]["topicId"] for record in records if "topicId" in record["item"])
     data = {kind: [] for kind in KIND}
     ranked = sorted(records, key=lambda record: (-order_time(record["item"]).timestamp(), record["item"]["contentId"]))
@@ -89,10 +88,10 @@ def write_indexes(output: Path, records):
     if ranked:
         newest = order_time(ranked[0]["item"])
         selected_events = set()
-        for record in sorted(ranked, key=home_priority):
+        for record in sorted(ranked, key=lambda record: home_priority(record, promotions)):
             item = record["item"]
             event = item.get("eventId") or item["contentId"]
-            if event in selected_events or not home_eligible(record, newest):
+            if event in selected_events or not home_eligible(record, newest, promotions):
                 continue
             selected_events.add(event)
             related = [other for other in groups[event] if other["contentId"] != item["contentId"]]
