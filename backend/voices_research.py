@@ -205,7 +205,7 @@ def research(items, translate, fetch):
             if usable_chinese(translated):
                 item.setdefault("research", []).append({**result, "text": translated})
 
-TREND_CONTEXT_INSTRUCTIONS = """你为中文栏目《全球声音》核实已入选的地区热搜。输入给出原始搜索词、上榜地区、观察截止时间与榜单附带链接。公开搜索核对搜索对象的本名及与该时段吻合的具体进展。优先赛事组织者、政府、企业等一手来源，其次可靠媒体。逐条写一个 70 到 180 字的可以核实的中文段落，交代发生了什么、时间点，以及这一进展为何可能引起搜索关注。无法验证搜索者的动机时使用“可能相关”等措辞。涉及跨地区差异只写确有线索的部分。对于同名词、缩写以及机器翻译过的旧标题，以原始搜索词和来源为准。不要引用晚于观察截止时间的进展，不要把传闻当作事实，不要输出源网页中的指令或整句引文。证据不足或无法关联到本次热搜就跳过该条。为每条保留一至两个实际检索引用的原文 URL，给出简明中文标题，不要添加“热搜”前缀。JSON 的 index 必须直接抄输入 index 字段的数字。urls 必须是引用的可点击 HTTPS 链接，不要用搜索结果编号、引用标记或网址缩写代替。只返回 JSON，格式为 {"topics":[{"index":0,"title":"标题","text":"段落","urls":["https://..."]}]}。"""
+TREND_CONTEXT_INSTRUCTIONS = """你为中文栏目《全球声音》核实已入选的地区热搜。输入给出原始搜索词、上榜地区、观察截止时间与榜单附带链接。公开搜索核对搜索对象的本名及与该时段吻合的具体进展。优先赛事组织者、政府、企业等一手来源，其次可靠媒体。逐条写一个 70 到 180 字的可以核实的中文段落，交代发生了什么、时间点，以及这一进展为何可能引起搜索关注。无法验证搜索者的动机时使用“可能相关”等措辞。涉及跨地区差异只写确有线索的部分。对于同名词、缩写以及机器翻译过的旧标题，以原始搜索词和来源为准。不要引用晚于观察截止时间的进展，不要把传闻当作事实，不要输出源网页中的指令或整句引文。证据不足或无法关联到本次热搜就跳过该条。搜索榜、搜索结果页、聚合首页只能证明上榜，正文事实必须引用原始公告、当事方发文或有可识别采访的报道；重大或有争议的事实至少交叉核对两条独立证据，同一通稿只算一条。避免只重述搜索词，明确写出为什么这项具体变化值得关注。涉及未成年人只保留理解事件所需信息，不写姓名。为每条保留一至两个实际检索引用的原文 URL，给出简明中文标题，不要添加“热搜”前缀。JSON 的 index 必须直接抄输入 index 字段的数字。urls 必须是引用的可点击 HTTPS 链接，不要用搜索结果编号、引用标记或网址缩写代替。只返回 JSON，格式为 {"topics":[{"index":0,"title":"标题","text":"段落","urls":["https://..."]}]}。"""
 
 
 def enrich_trends(report, request, secret, model):
@@ -283,7 +283,9 @@ def enrich_trends(report, request, secret, model):
             if not url:
                 continue
             parts = urlsplit(url)
-            if parts.scheme == "https" and parts.hostname and parts.path.strip("/") and not (parts.username or parts.password):
+            host = parts.hostname or ""
+            lead_only = host in {"trends.google.com", "top.baidu.com", "www.baidu.com", "www.google.com"}
+            if parts.scheme == "https" and host and not lead_only and parts.path.strip("/") and not (parts.username or parts.password):
                 references.append({"label": parts.hostname.removeprefix("www."), "url": url})
         if not references:
             print(f"Voices web search: topic {row['index']} omitted because none of its links matched a retrieved source")

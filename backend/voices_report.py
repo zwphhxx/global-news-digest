@@ -17,7 +17,9 @@ REPORT_SCHEMA = "GLOBAL_VOICE_REPORT_V1"
 ARCHIVE_SCHEMA = "GLOBAL_VOICE_REPORTS_V1"
 ID_FORMAT = re.compile(r"voices-\d{8}t\d{2}z")
 MAX_SECTIONS = 5
-SELECTION_VERSION = 2
+MAX_SEARCH_TOPICS = 2
+LOW_VALUE_SEARCH = re.compile(r"星座|星象运势|生肖运势|horoscop|rashifal|astrolog|राशिफल", re.I)
+SELECTION_VERSION = 3
 GENERIC_SEARCHES = {
     "bbc news", "breaking news", "cnn", "google", "latest news", "news", "sky news", "sky news uk",
     "weather", "today news", "bbc 新闻", "天空新闻", "天空新闻uk", "突发新闻", "新闻", "天气", "今日新闻",
@@ -297,7 +299,7 @@ def add_reading_aids(report, media, editions):
                     break
 
 
-def make_report(data, previous, items, editions, media=None):
+def make_report(data, previous, items, editions, media=None, recent_titles=()):
     end = utc(data["checkedAt"])
     archive = list(news_topics(editions, end))
     readable = [item for item in items if usable_chinese(item.get("titleZh", ""))]
@@ -323,10 +325,16 @@ def make_report(data, previous, items, editions, media=None):
             continue
         section = trend_section(group)
         if section:
+            desk = editorial_desk(group)
+            text = " ".join(f"{item.get('titleZh', '')} {item.get('trendQuery', '')}" for item in group)
+            if LOW_VALUE_SEARCH.search(text) or (desk in RECREATION_DESKS and any(
+                section["title"] == title or likeness(terms(section["title"]), terms(title)) for title in recent_titles
+            )):
+                continue
             regions = {item["region"] for item in group if item["kind"] == TREND and item.get("region")}
             mainland_interest = any(item["source"] == "百度热搜" and MAINLAND_PUBLIC_INTEREST.search(item["titleZh"])
                                     for item in group)
-            searches.append((editorial_desk(group), regions, utc(article["time"]), section, mainland_interest))
+            searches.append((desk, regions, utc(article["time"]), section, mainland_interest))
     candidates.sort(key=lambda value: value[0], reverse=True)
 
     selected = []
@@ -347,7 +355,8 @@ def make_report(data, previous, items, editions, media=None):
         covered_titles.add(community["title"])
 
     highlighted_regions = set()
-    while searches and len(selected) < MAX_SECTIONS:
+    trend_count = sum(section["kind"] == "trend" for section in selected)
+    while searches and len(selected) < MAX_SECTIONS and trend_count < MAX_SEARCH_TOPICS:
         best = max(searches, key=lambda entry: (
             entry[0] not in RECREATION_DESKS, entry[4] and "中国大陆" not in highlighted_regions,
             len(entry[1]) > 1, len(entry[1] - highlighted_regions), entry[0] not in covered_desks,
@@ -355,12 +364,13 @@ def make_report(data, previous, items, editions, media=None):
         ))
         searches.remove(best)
         desk, regions, _, section, _ = best
-        if section["title"] in covered_titles or (desk in RECREATION_DESKS and desk in covered_desks):
+        if section["title"] in covered_titles or (desk in RECREATION_DESKS and covered_desks & RECREATION_DESKS):
             continue
         selected.append(section)
         covered_titles.add(section["title"])
         covered_desks.add(desk)
         highlighted_regions.update(regions)
+        trend_count += 1
 
     counts = Counter(item["kind"] for item in items)
     availability = Counter(source["status"] for source in data["sources"].values())

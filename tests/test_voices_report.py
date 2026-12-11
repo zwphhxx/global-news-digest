@@ -85,13 +85,14 @@ class HourlyVoicesReport(unittest.TestCase):
 
         items = [
             trend("housing", "普通居民买房前关心哪些问题", "百度热搜", "中国大陆"),
+            trend("horoscope", "水瓶座今日星座运势更新预测"),
             trend("sports1", "英国足球联赛公布主场赛程"),
             trend("sports2", "印度板球联赛公布比赛阵容", region="印度"),
             trend("film1", "日本电影公布最新预告片"),
             trend("film2", "澳大利亚歌手宣布巡回演唱会", region="澳大利亚"),
         ]
         result = make_report(snapshot(), None, items, [])
-        self.assertEqual(len(result["sections"]), 3)
+        self.assertEqual(len(result["sections"]), 2)
         self.assertIn("居民买房", result["sections"][0]["title"])
         self.assertEqual(result["sections"][0]["sources"][0]["label"], "百度热搜 · 中国大陆")
 
