@@ -1,5 +1,6 @@
 """Recover company collection windows and publish through the shared packet writer."""
 import argparse
+from copy import deepcopy
 from datetime import datetime, timedelta, timezone
 from hashlib import sha256
 import json
@@ -12,6 +13,7 @@ from urllib.request import urlopen
 
 from check_release import assets
 from company_reports import ROOT, fill_company_photos, issue_id, make_report, read_reports, search_window
+from content_items import correct_report, correction_rows
 from edition_validation import timestamp
 from publication import GitPublication, Store, persist_git_state, publish_next
 
@@ -64,7 +66,7 @@ def collect_one(store, directory, windows, trigger, secret):
         persist_git_state(store)
         print(f"Company window {start.isoformat()} to {end.isoformat()} ({trigger}, attempt {attempts + 1})", flush=True)
         try:
-            candidates, sections = search_window(history, start, end, secret, strict=trigger == "backfill")
+            candidates, sections = search_window(history, start, end, secret, strict=trigger in {"backfill", "recover"})
         except Exception:
             collection_record(store, run_id, start, end, trigger, attempts + 1, failure="source-search")
             persist_git_state(store)
@@ -97,6 +99,8 @@ def read_public(packet):
                 return False
         else:
             public_report = next(item for item in reports if item["id"] == report["id"])
+            report = deepcopy(report)
+            correct_report("company", report, correction_rows(ROOT / "frontend"))
             # Supplements can update the reader's photo while the original copy stays frozen.
             original = {**public_report, "sections": [
                 {key: value for key, value in row.items() if key != "photo"} for row in public_report["sections"]]}

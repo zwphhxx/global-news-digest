@@ -11,7 +11,7 @@ from article_pages import write_article_pages
 from edition_validation import ROOT, read_news_archive, timestamp
 from check_release import verify_media
 from content_indexes import write_indexes
-from content_items import legacy_key, project, read_json, write_json
+from content_items import correct_report, correction_rows, legacy_key, project, read_json, write_json
 from company_reports import ARCHIVE_SCHEMA as COMPANY_SCHEMA, read_reports as read_company_reports
 from photo_reuse import prioritize_covers
 from voices_report import prepare_reports
@@ -137,6 +137,9 @@ def prepare(content, output, *, frontend=ROOT / "frontend", thumbnails=False):
     voices = json.loads(voices_path.read_text(encoding="utf-8"))
     verify_media(voices["reports"], present)
     companies = read_company_reports(content / "companies", with_photos=True)
+    company_corrections = correction_rows(frontend)
+    for report in companies:
+        correct_report("company", report, company_corrections)
     verify_media(companies, present)
     archive["suppressedCovers"] = prioritize_covers(
         archive["editions"], overlays["photo"]["photos"], [*voices["reports"], *companies], timestamp
