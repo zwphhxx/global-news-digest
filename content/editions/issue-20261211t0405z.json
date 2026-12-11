@@ -1,0 +1,162 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261211t0405z",
+  "windowStart": "2026-12-11T03:03:00Z",
+  "windowEnd": "2026-12-11T04:05:00Z",
+  "publishedAt": "2026-12-11T04:05:11.150712Z",
+  "label": "北京时间12月11日全球新闻动态｜中国大陆专项补报",
+  "coverage": "本期为中国大陆固定来源专项验证，政策工具、农业经济与地方民生共补报三条。其他地区和频道未作完整扫查。",
+  "counts": {
+    "S": 0,
+    "A": 1,
+    "B": 2,
+    "C": 0
+  },
+  "total": 3,
+  "story_ids": [
+    "china-2026-grain-output-nbs-20261211",
+    "china-pbc-overnight-repo-2560-20261211",
+    "guilin-jiqi-housing-renovation-resumes-20261211"
+  ],
+  "stories": [
+    {
+      "id": "china-2026-grain-output-nbs-20261211",
+      "level": "A",
+      "channel": "宏观经济",
+      "region": "中国",
+      "title": "国家统计局：2026年粮食总产量7.22亿吨，同比增长1.0%",
+      "summary": "国家统计局公布，全国全年粮食产量为72,235万吨，比上年增加747万吨。播种面积和单位面积产量均上涨。",
+      "source": "国家统计局",
+      "url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261211_1966059.html",
+      "reported": "2026-12-11",
+      "event": "2026年全国粮食统计，12月11日发布",
+      "topic": {
+        "id": "china-2026-grain-output-nbs-20261211",
+        "label": "国家统计局：2026年粮食总产量7.22亿吨，同比增长1.0%"
+      },
+      "sources": [
+        {
+          "name": "新湖南刊载的国家统计局公告",
+          "url": "https://www.hunantoday.cn/news/xhn/202612/34485503.html"
+        }
+      ],
+      "sections": [
+        {
+          "title": "面积微增，单产提高",
+          "paragraphs": [
+            "全国播种面积约1.196亿公顷，比上年增长0.2%。全国粮食平均单产为每公顷6,040公斤，比上年提高0.9%。",
+            "公告把粮食和其中的谷物分别列示。谷物全年产量约66,896万吨，较上年增长1.3%。这与全年粮食总量的统计口径对应关系，需要在引用时保留。"
+          ],
+          "sourceUrls": [
+            "https://www.stats.gov.cn/sj/zxfb/202612/t20261211_1966059.html"
+          ]
+        },
+        {
+          "title": "秋粮约占全年四分之三",
+          "paragraphs": [
+            "官方分季表显示，秋粮产量约54,352万吨，占全年粮食约四分之三。年度总产量及分类比例是供给统计，公告没有给出市场价格或农户收入变化。"
+          ],
+          "sourceUrls": [
+            "https://www.stats.gov.cn/sj/zxfb/202612/t20261211_1966059.html"
+          ]
+        }
+      ],
+      "update": "跨窗口补报。国家统计局公布，全国全年粮食产量为72,235万吨，比上年增加747万吨。播种面积和单位面积产量均上涨。",
+      "crossWindow": true,
+      "evidence": "关键数字核对国家统计局公告及同文刊载，后者是转载。这里复核的是官方数字及口径，没有独立产量测算。",
+      "watch": "后续可对照分省产量和市场价格数据，分别观察产出与价格。"
+    },
+    {
+      "id": "china-pbc-overnight-repo-2560-20261211",
+      "level": "B",
+      "channel": "全球资本市场",
+      "region": "中国",
+      "title": "人民银行开展2,560亿元隔夜逆回购，操作利率1.25%",
+      "summary": "人民银行12月11日开展2,560亿元隔夜逆回购，投标量和中标量均为2,560亿元，操作利率为1.25%。",
+      "source": "中国人民银行",
+      "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026121108493130809/index.html",
+      "reported": "2026-12-11 09:20（北京时间）",
+      "event": "2026-12-11公开市场操作",
+      "topic": {
+        "id": "china-pbc-overnight-repo-2560-20261211",
+        "label": "人民银行开展2,560亿元隔夜逆回购，操作利率1.25%"
+      },
+      "sources": [
+        {
+          "name": "人民银行上一交易日操作公告",
+          "url": "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026121008502832851/index.html"
+        }
+      ],
+      "sections": [
+        {
+          "title": "连续两日操作利率持平",
+          "paragraphs": [
+            "人民银行采用固定利率、数量招标方式，称一级交易商的投标需求全部获满足。上一交易日同期限操作为2,445亿元，利率同为1.25%。操作金额是当日投放量，计算净投放还需扣除当日到期额。"
+          ],
+          "sourceUrls": [
+            "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026121108493130809/index.html",
+            "https://www.pbc.gov.cn/zhengcehuobisi/125207/125213/125431/125475/2026121008502832851/index.html"
+          ]
+        }
+      ],
+      "update": "跨窗口补报。人民银行12月11日开展2,560亿元隔夜逆回购，投标量和中标量均为2,560亿元，操作利率为1.25%。",
+      "crossWindow": true,
+      "evidence": "核对人民银行第241号和第240号公告，文中仅列操作口径，不推算净投放。",
+      "watch": "关注后续公开市场操作与到期金额。"
+    },
+    {
+      "id": "guilin-jiqi-housing-renovation-resumes-20261211",
+      "level": "B",
+      "channel": "社会、文化与公共政策",
+      "region": "中国",
+      "title": "桂林集琦小区停工改造项目恢复施工，177万元进度款已拨付",
+      "summary": "广西日报刊载的现场报道显示，改造停工大半年的桂林集琦小区已恢复部分施工，当地研究后续资金拨付和工期安排。",
+      "source": "广西日报／广西云-南国早报（澎湃刊载）",
+      "url": "https://www.thepaper.cn/newsDetail_forward_34672073",
+      "reported": "2026-12-11 02:01（北京时间）",
+      "event": "2026-12-10现场整改及复工",
+      "topic": {
+        "id": "guilin-jiqi-housing-renovation-resumes-20261211",
+        "label": "桂林集琦小区停工改造项目恢复施工，177万元进度款已拨付"
+      },
+      "sources": [
+        {
+          "name": "政知见援引桂林日报的整改消息",
+          "url": "https://cj.sina.com.cn/articles/view/5633055981/14fc19ced01902dk31"
+        }
+      ],
+      "sections": [
+        {
+          "title": "现场已施工，后续工期仍待跟踪",
+          "paragraphs": [
+            "广西云-南国早报记者在集琦小区看到工人恢复外墙施工，并向施工方及七星区住建部门了解后续安排。区住建部门提出在2027年春节前完成该小区2栋、3栋外墙施工并拆除脚手架。部分住户因屋顶修缮需要临时搬离。"
+          ],
+          "sourceUrls": [
+            "https://www.thepaper.cn/newsDetail_forward_34672073"
+          ]
+        },
+        {
+          "title": "资金与整改进展",
+          "paragraphs": [
+            "桂林日报也报道了当地研究资金拨付和复工安排。已拨付的是这一笔工程进度款，春节前的完工安排是当地提出的目标。"
+          ],
+          "sourceUrls": [
+            "https://www.thepaper.cn/newsDetail_forward_34672073",
+            "https://cj.sina.com.cn/articles/view/5633055981/14fc19ced01902dk31"
+          ]
+        }
+      ],
+      "update": "跨窗口补报。广西日报刊载的现场报道显示，改造停工大半年的桂林集琦小区已恢复部分施工，当地研究后续资金拨付和工期安排。",
+      "crossWindow": true,
+      "evidence": "广西云-南国早报提供现场观察与采访，桂林日报提供地方协调及整改进展；本文区分已恢复施工与拟完成工期。",
+      "watch": "跟进两栋楼外墙施工、拆除脚手架和受影响住户返回的实际进度。"
+    }
+  ],
+  "crossWindowCount": 3,
+  "market": [],
+  "schedule": [],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 3
+  }
+}
