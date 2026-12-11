@@ -14,9 +14,7 @@ jobs:
     if: github.ref != 'refs/heads/gnd-publication-state' && github.head_ref != 'gnd-publication-state'
     runs-on: ubuntu-latest
     outputs:
-      archive_sha: ${{ steps.digest.outputs.sha }}
-      voices_sha: ${{ steps.digest.outputs.voices_sha }}
-      companies_sha: ${{ steps.digest.outputs.companies_sha }}
+      reader_release_sha: ${{ steps.digest.outputs.sha }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -32,11 +30,35 @@ jobs:
       - run: node --check frontend/voices.js
       - run: node tests/reader.cjs
       - run: python3 backend/prepare_reader.py
-      - id: digest
+      - name: Record key reader files for public readback
+        id: digest
         run: |
-          echo "sha=$(sha256sum reader-dist/news-data.json | cut -d ' ' -f1)" >> "$GITHUB_OUTPUT"
-          echo "voices_sha=$(sha256sum reader-dist/voices-reports.json | cut -d ' ' -f1)" >> "$GITHUB_OUTPUT"
-          echo "companies_sha=$(sha256sum reader-dist/company-reports.json | cut -d ' ' -f1)" >> "$GITHUB_OUTPUT"
+          python3 - <<'PYTHON'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+
+          root = Path("reader-dist")
+          files = [
+              "index.html", "app.js", "styles.css", "voices.js", "voices.css", "assets.js",
+              "news-data.json", "voices-reports.json",
+              "company-reports.json", "report-corrections.json", "legacy-index.json",
+              "home-index.json", "search-index.json",
+          ]
+          for kind in ("news", "voice", "company"):
+              shard = f"search-{kind}.json"
+              files.append(shard)
+              items = json.loads((root / shard).read_bytes())["items"]
+              if items:
+                  first = items[0]
+                  files.extend((first["bodyRef"], f'articles/{first["contentId"]}/index.html'))
+
+          hashes = {filename: hashlib.sha256((root / filename).read_bytes()).hexdigest() for filename in files}
+          release = {"commit": os.environ["GITHUB_SHA"], "sha256": hashes}
+          (root / "reader-release.json").write_text(json.dumps(release, sort_keys=True) + "\n", encoding="utf-8")
+          PYTHON
+          echo "sha=$(sha256sum reader-dist/reader-release.json | cut -d ' ' -f1)" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-pages-artifact@v3
         if: github.ref == 'refs/heads/main'
         with:
@@ -58,22 +80,43 @@ jobs:
       - name: Publish reader
         id: publish
         uses: actions/deploy-pages@v4
-      - name: Verify published news archive
+      - name: Read back the published reader release
         env:
           PAGES_URL: ${{ steps.publish.outputs.page_url }}
-          EXPECTED_SHA: ${{ needs.verify.outputs.archive_sha }}
-          VOICES_SHA: ${{ needs.verify.outputs.voices_sha }}
-          COMPANIES_SHA: ${{ needs.verify.outputs.companies_sha }}
+          EXPECTED_SHA: ${{ needs.verify.outputs.reader_release_sha }}
         run: |
-          for attempt in {1..12}; do
-            if curl -fsSL --max-time 15 "${PAGES_URL%/}/news-data.json?revision=${GITHUB_SHA}&check=${attempt}" -o /tmp/news-data.json &&
-               echo "$EXPECTED_SHA  /tmp/news-data.json" | sha256sum -c - &&
-               curl -fsSL --max-time 15 "${PAGES_URL%/}/voices-reports.json?revision=${GITHUB_SHA}&check=${attempt}" -o /tmp/voices-reports.json &&
-               echo "$VOICES_SHA  /tmp/voices-reports.json" | sha256sum -c - &&
-               curl -fsSL --max-time 15 "${PAGES_URL%/}/company-reports.json?revision=${GITHUB_SHA}&check=${attempt}" -o /tmp/company-reports.json &&
-               echo "$COMPANIES_SHA  /tmp/company-reports.json" | sha256sum -c -; then
-              exit 0
-            fi
-            sleep 5
-          done
-          exit 1
+          python3 - <<'PYTHON'
+          import hashlib
+          import json
+          import os
+          from time import sleep
+          from urllib.request import urlopen
+
+          base = os.environ["PAGES_URL"].rstrip("/")
+          commit = os.environ["GITHUB_SHA"]
+
+          def digest(data):
+              return hashlib.sha256(data).hexdigest()
+
+          def download(filename, attempt):
+              with urlopen(f"{base}/{filename}?revision={commit}&check={attempt}", timeout=15) as response:
+                  return response.read()
+
+          for attempt in range(1, 13):
+              try:
+                  manifest = download("reader-release.json", attempt)
+                  if digest(manifest) != os.environ["EXPECTED_SHA"]:
+                      raise ValueError("Reader release manifest has not been deployed")
+                  release = json.loads(manifest)
+                  for filename, expected in release["sha256"].items():
+                      if digest(download(filename, attempt)) != expected:
+                          raise ValueError(f"Unexpected public bytes for {filename}")
+              except (OSError, ValueError) as error:
+                  print(f"Readback {attempt}: {error}", flush=True)
+                  if attempt == 12:
+                      raise
+                  sleep(5)
+              else:
+                  print(f"Verified {len(release['sha256'])} reader files at {commit}")
+                  break
+          PYTHON

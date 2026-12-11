@@ -16,6 +16,7 @@ const clock = new Intl.DateTimeFormat("zh-CN", {
   timeZone: "Asia/Shanghai", hour: "2-digit", minute: "2-digit", hourCycle: "h23",
 });
 const readableDay = new Intl.DateTimeFormat("zh-CN", {timeZone: "Asia/Shanghai", dateStyle: "long"});
+const sectionNumber = (report, index) => report.sections[index]?.legacySection || index + 1;
 const normalize = value => String(value ?? "").normalize("NFKC").toLowerCase().trim();
 const pageSize = 12;
 
@@ -72,7 +73,7 @@ function queryFor(report, context) {
 }
 
 function reportLink(label, report, context, sectionIndex) {
-  const fragment = sectionIndex === undefined ? "" : `#article-section-${sectionIndex + 1}`;
+  const fragment = sectionIndex === undefined ? "" : `#article-section-${sectionNumber(report, sectionIndex)}`;
   return link(label, `?${queryFor(report, context)}${fragment}`);
 }
 
@@ -281,12 +282,17 @@ function reportSummary(report) {
   return summary.replace(workflowSentence, "").trim();
 }
 
-function sectionContent(section, report, context, index, paragraph) {
+function sectionContent(section, report, context, index, paragraph, independent) {
   const block = node("section", "", "voices-section");
   const duplicatesHeadline = index === 0 && section.title.trim() === report.headline.trim();
-  const heading = duplicatesHeadline ? block : node("h2", section.title);
-  heading.id = `article-section-${index + 1}`;
+  const heading = duplicatesHeadline ? block : node("h2", independent ? "" : section.title);
+  heading.id = `article-section-${sectionNumber(report, index)}`;
   heading.tabIndex = -1;
+  if (independent) {
+    const article = reportLink(duplicatesHeadline ? "阅读单篇" : section.title, report, context, index);
+    if (duplicatesHeadline) article.className = "reading-link voice-single-link";
+    heading.append(article);
+  }
   if (!duplicatesHeadline) block.append(heading);
   if (section.companies?.length) {
     const companies = paragraph(section.companies.map(company => company.term).join("、"));
@@ -321,7 +327,7 @@ function sectionContent(section, report, context, index, paragraph) {
   return block;
 }
 
-export function renderVoices(app, query, data, createTextRenderer, bookmark) {
+export function renderVoices(app, query, data, createTextRenderer, bookmark, independent = false) {
   const column = publication(query);
   if (data.schema !== column.schema || !Array.isArray(data.reports)) throw new Error("Incomplete voices reports");
   const reports = data.reports;
@@ -361,7 +367,7 @@ export function renderVoices(app, query, data, createTextRenderer, bookmark) {
     element.innerHTML = renderText(text);
     return element;
   };
-  report.sections.forEach((section, index) => body.append(sectionContent(section, report, query, index, paragraph)));
+  report.sections.forEach((section, index) => body.append(sectionContent(section, report, query, index, paragraph, independent)));
   article.append(body);
 
   const revisions = correctionNote(report.corrections);
