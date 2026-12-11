@@ -4,6 +4,7 @@ from datetime import timedelta
 from hashlib import sha256
 from shutil import copytree, ignore_patterns
 
+from article_pages import write_article_pages
 from edition_validation import ROOT, read_news_archive, timestamp
 from check_release import verify_media
 from content_indexes import write_indexes
@@ -116,6 +117,7 @@ def prepare(content, output, *, frontend=ROOT / "frontend"):
         html = html.replace(f'"./{filename}"', f'"./{filename}?v={version}"')
     html = html.replace('data-recent-src=', 'data-content-indexes data-recent-src=')
     page.write_text(html)
+    write_article_pages(output, html, records)
 
 
 if __name__ == "__main__":
