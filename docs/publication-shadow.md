@@ -14,12 +14,13 @@ python3 backend/publication.py --state /path/to/state progress
 python3 backend/publication.py --state /path/to/state image-backlog
 ~~~
 
-A run must list each expected source scope, even if the source could not be reached. `complete` requires the actual checked window and a redacted evidence reference. Example structure follows.
+A run lists immutable `expectedScopes`. Each omitted check is recorded as uncovered and prevents `no_new`. The accepted count must match the frozen articles or supplement. `complete` requires the actual checked window and a redacted evidence reference. Example structure follows.
 
 ~~~json
 {
   "runId": "news-run-1",
   "scheduledWindow": {"start":"2026-12-11T04:00:00Z","end":"2026-12-11T05:00:00Z"},
+  "expectedScopes": ["official-filings", "local-asia"],
   "sourceChecks": {
     "official-filings": {
       "status": "complete",
@@ -40,8 +41,8 @@ Source progress uses completed source intervals, without using publication compl
 
 ## Application cutover acceptance
 
-The shared runtime stages news editions, voice reports, company reports and news photo supplements. The state writer keeps packets until recovery, independent of Actions concurrency. The application writer must implement the transport interface in `publish_next`. The runtime rechecks the latest base, transparently retries bounded compare-and-swap conflicts, confirms public content, and uses a main-branch release manifest to recover when a push succeeded before the state receipt.
+The shared runtime stages news editions, voice reports, company reports and news photo supplements. The state writer keeps packets until recovery, independent of Actions concurrency. Use the opt-in `GitPublication` transport with approved deployment and public readback callbacks. The transport has been exercised against a local bare repository. The runtime rechecks the latest base, transparently retries bounded compare-and-swap conflicts, confirms public content, and uses a main-branch release manifest to recover when a push succeeded before the state receipt.
 
 Before swapping writers, confirm the repository state ref, actual Worker handoff, application Git write privilege, producer source evidence IDs, exact production Pages readback for each content kind, and that the reader build excludes the state ref. Run concurrent-change, missing notification, missing media and receipt-loss scenarios on frozen samples first.
 
-The existing GitHub Actions and Mac backup can currently write directly. Repository scripts also submit Voices and Companies directly. Shadow stages all three but has no production transport wiring. A proposed cutover must route new writes from each enabled producer through the one approved writer, leave collection running during the handoff, and disable old write routes before the new writer is armed. Roll back by disarming the new writer and re-enabling the previous entry point only after checking the main release manifests and queue. No production activation is included in the shadow.
+The existing GitHub Actions and Mac backup can currently write directly. Repository scripts also submit Voices and Companies directly. Shadow stages all three but has no production transport wiring. It stages news photo supplements separately. The existing voice/company writers still own their cover retries until a corresponding dedicated transport is connected. A proposed cutover must route new writes from each enabled producer through the one approved writer, leave collection running during the handoff, and disable old write routes before the new writer is armed. Roll back by disarming the new writer and re-enabling the previous entry point only after checking the main release manifests and queue. No production activation is included in the shadow.
