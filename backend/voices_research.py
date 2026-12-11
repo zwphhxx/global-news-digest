@@ -224,7 +224,7 @@ def enrich_trends(report, request, secret, model):
         "model": model, "store": False, "reasoning": {"effort": "low"},
         "tools": [{"type": "web_search", "search_context_size": "medium"}],
         "tool_choice": "required", "max_tool_calls": 8, "max_output_tokens": 4800,
-        "include": ["web_search_call.action.sources"], "text": {"format": {"type": "json_object"}},
+        "include": ["web_search_call.action.sources"],
         "instructions": TREND_CONTEXT_INSTRUCTIONS,
         "input": json.dumps({"window_end": report["windowEnd"], "topics": topics}, ensure_ascii=False),
     }, secret, 105)
@@ -239,7 +239,10 @@ def enrich_trends(report, request, secret, model):
                 for part in item.get("content", []) if part.get("type") == "output_text"]
     cited.update(row["url"] for part in messages for row in part.get("annotations", [])
                  if row.get("type") == "url_citation" and row.get("url"))
-    payload = json.loads("".join(part["text"] for part in messages))
+    raw = "".join(part["text"] for part in messages).strip()
+    if raw.startswith("```"):
+        raw = raw.partition("\n")[2].rpartition("```")[0]
+    payload = json.loads(raw)
     editorial = {topic["index"] for topic in topics}
     count = 0
     for row in payload.get("topics", []):
