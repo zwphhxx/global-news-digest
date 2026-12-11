@@ -35,7 +35,7 @@ def validate_feature_articles(edition):
 
 def recent_news(archive, overlays):
     feed_fields = {
-        "id", "title", "source", "reported", "summary", "update", "why", "photo",
+        "id", "title", "source", "url", "reported", "summary", "update", "why", "photo",
         "channel", "category", "region", "level", "topic", "homepagePriority",
     }
     editions = archive["editions"]

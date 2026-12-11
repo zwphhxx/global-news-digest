@@ -56,7 +56,7 @@ ctx.topicArchive = {
 vm.runInContext('startNews(topicArchive)', script);
 const topicList = app.innerHTML.split('id="topic-list"')[1];
 assert.deepEqual([...topicList.matchAll(/href="\?topic=([^"]+)"/g)].map(match => match[1]), topicIds);
-assert.match(app.innerHTML,/精选 5 条/);
+assert.match(app.innerHTML,/精选 8 条/);
 assert.match(app.innerHTML,/查看全部 17 条新闻/);
 assert.doesNotMatch(app.innerHTML,/one-story专用标题|prior-topic-1专用标题/);
 
@@ -70,7 +70,7 @@ location.search='?topic=topic-1';
 vm.runInContext('startNews(topicArchive)', script);
 assert.match(app.innerHTML,/完整专题时间线/);
 assert.ok(app.innerHTML.indexOf('current-topic-1专用标题') < app.innerHTML.indexOf('prior-topic-1专用标题'));
-console.log('The five-story cap, topic tracking, all-news entry and topic timeline passed.');
+console.log('Importance-based selection, topic tracking, all-news entry and topic timeline passed.');
 
 const coverPhoto = {kind:'editorial-illustration', url:'/media/news.webp', alt:'港口等待出口的乘用车', label:'AI 主题插画 · 汽车出口', credit:'OpenAI ImageGen', license:'本站原创插画', width:1200, height:800};
 for (const entry of ctx.topicArchive.editions[0].stories.slice(0, 5)) entry.photo = coverPhoto;
