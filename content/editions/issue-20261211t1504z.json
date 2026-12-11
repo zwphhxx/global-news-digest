@@ -1,0 +1,127 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261211t1504z",
+  "windowStart": "2026-12-11T14:05:00Z",
+  "windowEnd": "2026-12-11T15:04:00Z",
+  "publishedAt": "2026-12-11T15:04:44Z",
+  "label": "北京时间12月11日23时全球新闻动态",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 2,
+    "C": 0
+  },
+  "total": 2,
+  "crossWindowCount": 1,
+  "story_ids": [
+    "turkiye-bilge-open-weights-community-license-20261211",
+    "shanghai-central-safety-inspection-rectification-list-20261211"
+  ],
+  "stories": [
+    {
+      "id": "turkiye-bilge-open-weights-community-license-20261211",
+      "level": "B",
+      "channel": "人工智能与软件",
+      "region": "中东",
+      "title": "土耳其发布BİLGE基础模型，9B权重按社区许可证提供",
+      "summary": "土耳其发布BİLGE模型系列。9B基础模型提供权重，下载前须接受社区许可证和使用条款。",
+      "topic": {
+        "id": "turkiye-bilge-ai",
+        "label": "土耳其BİLGE模型"
+      },
+      "source": "BİLGE项目官网",
+      "url": "https://bilge.gov.tr/en/open-models/",
+      "sources": [
+        {
+          "name": "BİLGE许可证",
+          "url": "https://bilge.gov.tr/license/"
+        },
+        {
+          "name": "BİLGE 9B模型卡",
+          "url": "https://huggingface.co/BILGEM-AI/Bilge-9B-base"
+        },
+        {
+          "name": "BBC土耳其语",
+          "url": "https://www.bbc.com/turkce/articles/cmjwjgxwy3j6o"
+        }
+      ],
+      "details": [
+        "项目官网列有约10亿和90亿参数的基础模型，其中9B基础模型从零开始训练，数据以土耳其语为主。BBC土耳其语报道，发布方将这两种基础模型提供给希望使用自身数据的机构和个人。",
+        "9B的模型卡要求访问者先同意社区许可证以及配套的可接受使用和命名条款。许可证以Apache 2.0条款为基础，另规定公开分发衍生模型或提供相关产品服务时须作指定署名。其许可标识为bilge-community-1.0。"
+      ],
+      "sections": [
+        {
+          "title": "模型规模与下载条件",
+          "paragraphs": [
+            "项目官网列有约10亿和90亿参数的基础模型，其中9B基础模型从零开始训练，数据以土耳其语为主。BBC土耳其语报道，发布方将这两种基础模型提供给希望使用自身数据的机构和个人。",
+            "9B的模型卡要求访问者先同意社区许可证以及配套的可接受使用和命名条款。许可证以Apache 2.0条款为基础，另规定公开分发衍生模型或提供相关产品服务时须作指定署名。其许可标识为bilge-community-1.0。"
+          ],
+          "sourceUrls": [
+            "https://bilge.gov.tr/en/open-models/",
+            "https://bilge.gov.tr/license/",
+            "https://huggingface.co/BILGEM-AI/Bilge-9B-base",
+            "https://www.bbc.com/turkce/articles/cmjwjgxwy3j6o"
+          ]
+        }
+      ],
+      "reported": "2026-12-11",
+      "event": "12月11日发布，活动开始时分未确认",
+      "reportedAt": "2026-12-11T13:48:00Z",
+      "crossWindow": true,
+      "update": "跨窗口补报。已核实模型卡和社区许可原文，明确权重访问和再分发条件。",
+      "evidence": "项目官网和模型卡核对型号、许可及下载条件，BBC土耳其语独立报道发布。"
+    },
+    {
+      "id": "shanghai-central-safety-inspection-rectification-list-20261211",
+      "level": "B",
+      "channel": "社会、文化与公共政策",
+      "region": "中国",
+      "title": "中央安全生产考核巡查组向上海移交整改问责清单",
+      "summary": "中央安全生产考核巡查组结束在沪巡查并移交重大事故隐患和典型问题整改问责清单，上海市政府表示将推进整改与责任倒查。",
+      "topic": {
+        "id": "shanghai-safety-inspections",
+        "label": "上海安全生产考核巡查"
+      },
+      "source": "澎湃新闻",
+      "url": "https://www.thepaper.cn/newsDetail_forward_34677700",
+      "sources": [],
+      "details": [
+        "据澎湃新闻报道，中央安全生产考核巡查组第六组从11月30日至12月11日对上海进行年度巡查，同期检查消防安全，并核查群众和职工反映的问题线索。12月11日反馈会上，巡查组移交《重大事故隐患和典型问题整改问责交办单》。",
+        "上海市政府在会上表示，将同步开展隐患整改和责任倒查。报道披露了交办及整改要求，具体交办事项的完整清单和后续处置进度仍待公开。"
+      ],
+      "sections": [
+        {
+          "title": "安全生产与消防同步检查",
+          "paragraphs": [
+            "据澎湃新闻报道，中央安全生产考核巡查组第六组从11月30日至12月11日对上海进行年度巡查，同期检查消防安全，并核查群众和职工反映的问题线索。12月11日反馈会上，巡查组移交《重大事故隐患和典型问题整改问责交办单》。",
+            "上海市政府在会上表示，将同步开展隐患整改和责任倒查。报道披露了交办及整改要求，具体交办事项的完整清单和后续处置进度仍待公开。"
+          ],
+          "sourceUrls": [
+            "https://www.thepaper.cn/newsDetail_forward_34677700"
+          ]
+        }
+      ],
+      "reported": "2026-12-11",
+      "event": "北京时间12月11日召开反馈会",
+      "reportedAt": "2026-12-11T22:08:00+08:00",
+      "crossWindow": false,
+      "update": "本窗口公开反馈会和整改问责清单移交。",
+      "evidence": "澎湃新闻会议报道，具体个案以公开交办和后续通报为准。"
+    }
+  ],
+  "coverage": {
+    "included": [
+      "人工智能与软件",
+      "社会、文化与公共政策"
+    ],
+    "gaps": [
+      "12频道、11地区、72小时和顺延7日为部分复核。"
+    ]
+  },
+  "market": [],
+  "schedule": [],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 2
+  }
+}
