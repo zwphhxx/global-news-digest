@@ -10,7 +10,7 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "backend"))
 from edition_validation import ROOT
-from publication import BaseChanged, STATE_BRANCH, Store, git, publish_next
+from publication import BaseChanged, GitPublication, STATE_BRANCH, Store, git, persist_git_state, publish_next
 
 
 def window(offset=0, duration=1):
@@ -24,7 +24,7 @@ def source_check(offset=0, status="complete"):
 
 
 def receipt(id="run-a", offset=0, source=None, selected=0, stage=None):
-    return {"runId": id, "scheduledWindow": window(offset), "sourceChecks": {"issuer": source or source_check(offset)},
+    return {"runId": id, "scheduledWindow": window(offset), "expectedScopes": ["issuer"], "sourceChecks": {"issuer": source or source_check(offset)},
             "candidates": selected, "selected": selected, "failureStage": stage, "finished": True}
 
 
@@ -93,6 +93,18 @@ class Publication(unittest.TestCase):
         self.assertEqual(self.store.record(receipt("run-e", 2))["status"], "no_new")
         self.assertEqual(self.store.source_progress()["issuer"]["coveredThrough"], window(3)["end"])
 
+    def test_no_new_requires_the_whole_planned_scope_and_a_boolean(self):
+        first = {**receipt(), "expectedScopes": ["issuer", "regional"]}
+        self.assertEqual(self.store.record(first)["status"], "partial")
+        self.assertEqual(self.store.run("run-a")["sourceChecks"]["regional"]["status"], "uncovered")
+        with self.assertRaisesRegex(ValueError, "boolean"):
+            self.store.record({**first, "finished": "false"})
+        with self.assertRaisesRegex(ValueError, "conflicting run scope"):
+            self.store.record(receipt())
+        with self.assertRaisesRegex(ValueError, "accepted selection"):
+            second = self.store.record(receipt("run-b", selected=2))
+            self.store.freeze(second["runId"], "news", self.edition, None, [])
+
     def test_publish_replays_after_lost_notification_cas_conflict_and_deploy_failure(self):
         self.assertEqual(self.store.record(receipt(selected=1))["status"], "needs_review")
         packet = self.store.freeze("run-a", "news", self.edition, None, ["library-photo"])
@@ -129,6 +141,24 @@ class Publication(unittest.TestCase):
         self.assertEqual(run["status"], "online")
         self.assertEqual(len(transport.writes), 1)
 
+    def test_bare_git_writer_commits_and_recovers_the_actual_release_manifest(self):
+        remote = self.root / "publication.git"
+        git(self.root, "init", "--bare", str(remote))
+        git(ROOT, "push", str(remote), "HEAD:refs/heads/main")
+        self.store.record(receipt(selected=1))
+        packet = self.store.freeze("run-a", "news", self.edition, None, [])
+        deployed = []
+        writer = GitPublication(str(remote), lambda commit: deployed.append(commit) or "mock-pages-id",
+                                lambda selected: bool(deployed))
+        start = writer.head()
+        result = publish_next(self.store, packet, writer)
+        self.assertEqual(result["status"], "online")
+        self.assertNotEqual(result["commit"], start)
+        self.assertEqual(writer.release_commit(packet["packetHash"], writer.head()), result["commit"])
+        with writer.checkout(start) as stale:
+            with self.assertRaises(BaseChanged):
+                writer.commit(start, stale, [])
+
     def test_state_survives_a_fresh_clone_and_process(self):
         origin = self.root / "state-origin.git"
         checkout = self.root / "first"
@@ -148,3 +178,7 @@ class Publication(unittest.TestCase):
         packet = list(Store(refreshed).pending())[0]
         self.assertEqual(packet["packetHash"], json.loads(saved.stdout)["packetHash"])
         self.assertEqual(git(refreshed, "rev-parse", "HEAD"), json.loads(saved.stdout)["stateCommit"])
+        (refreshed / "unrelated.txt").write_text("unrelated")
+        git(refreshed, "add", "--", "unrelated.txt")
+        with self.assertRaisesRegex(ValueError, "unrelated"):
+            persist_git_state(Store(refreshed))
