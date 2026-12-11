@@ -437,13 +437,14 @@ def fill_topic_photos(report, content):
     sections = {}
     for index, section in pending:
         story_id = f"topic-{index + 1}"
-        sources = [row["url"] for row in section["sources"]]
+        research = section.get("trendContext", {})
+        sources = list(dict.fromkeys(row["url"] for row in [*section["sources"], *research.get("sources", [])]))
         url = next((url for url in sources if urlsplit(url).netloc in PUBLISHER_HOSTS), sources[0] if sources else "")
         paragraphs = section["paragraphs"]
         jobs.append((0, report["id"], {
             "id": story_id, "title": section["title"], "url": url,
             "summary": paragraphs[0] if paragraphs else report["summary"],
-            "update": " ".join(paragraphs[1:]),
+            "update": " ".join(filter(None, [*paragraphs[1:], research.get("text")])),
             "photoCandidates": [{"sourceUrl": source} for source in sources],
         }))
         sections[story_id] = section

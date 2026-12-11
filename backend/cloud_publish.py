@@ -125,6 +125,10 @@ def cover_plan(content, editions, target, now):
                     expected.append(row)
                 continue
             if photo_usable(story.get("photo"), content):
+                if story["photo"].get("kind") == "editorial-illustration" and (
+                    target or end >= now - timedelta(hours=2)
+                ) and not row:
+                    candidates.append((end, issue, {**story, "sourcePhotoOnly": True}))
                 continue
             # Editorial additions are immutable. Report malformed existing rows for review.
             if row:
@@ -132,7 +136,8 @@ def cover_plan(content, editions, target, now):
                 continue
             candidates.append((end, issue, story))
     recent = now - timedelta(hours=48)
-    candidates.sort(key=lambda x: (x[0] < recent, LEVELS.index(x[2]["level"]), -x[0].timestamp()))
+    candidates.sort(key=lambda x: (x[0] < recent, bool(x[2].get("sourcePhotoOnly")),
+                                   LEVELS.index(x[2]["level"]), -x[0].timestamp()))
     existing.extend(story.get("photo") for edition in editions.values() for story in edition["stories"])
     return candidates, expected, existing
 

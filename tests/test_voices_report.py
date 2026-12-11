@@ -328,7 +328,9 @@ class HourlyVoicesReport(unittest.TestCase):
             {"title": "第二条", "paragraphs": ["第二条的原文已经核对。", "更多细节。"], "sources": [
                 {"url": "https://example.org/forum"},
                 {"url": "https://www.nasa.gov/news-release/example"},
-            ]},
+            ], "trendContext": {"text": "另有报道核实了这项变化。", "sources": [
+                {"url": "https://www.esa.int/verified"},
+            ]}},
         ]}
 
         def render(root, jobs, secret, api, existing, save):
@@ -336,6 +338,7 @@ class HourlyVoicesReport(unittest.TestCase):
             self.assertEqual(report_id, report["id"])
             self.assertEqual(story["id"], "topic-2")
             self.assertEqual(story["url"], "https://www.nasa.gov/news-release/example")
+            self.assertIn({"sourceUrl": "https://www.esa.int/verified"}, story["photoCandidates"])
             self.assertEqual(existing, [earlier_photo])
             save({"storyId": story["id"], "photo": new_photo})
 

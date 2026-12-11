@@ -2,7 +2,7 @@ import sys
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "backend"))
 import cloud_covers as covers
@@ -48,9 +48,34 @@ class CloudCovers(unittest.TestCase):
            "license": "https://creativecommons.org/licenses/by/4.0/"}]}
         </script>'''
         with patch.object(covers, "direct_download", return_value=article):
-            row, = covers.original_candidates({"url": "https://www.nasa.gov/story"})
+            row, = covers.original_candidates("https://www.nasa.gov/story")
         self.assertEqual(row[0], "https://www.nasa.gov/licensed.jpg")
         self.assertEqual(row[2]["credit"], "Photographer")
+
+    def test_supporting_article_photo_is_tried_before_commons(self):
+        story = {"id": "example", "url": "https://www.nasa.gov/story",
+                 "sources": [{"url": "https://www.esa.int/story"}]}
+        image = Mock(width=900, height=600)
+        with patch.object(covers, "original_candidates", side_effect=[
+            iter(()), iter([("https://www.esa.int/photo", {"www.esa.int"}, {}, "飞船")])
+        ]) as originals, patch.object(covers, "photo_asset", return_value=(b"photo", image, "jpg")), patch.object(
+            covers, "review_covers", return_value=["飞船停在平台上"]
+        ), patch.object(covers, "wikimedia_candidates") as commons:
+            photo, _, _ = covers.lookup_photo(None, "unused", story)
+        self.assertEqual([call.args[0] for call in originals.call_args_list],
+                         ["https://www.nasa.gov/story", "https://www.esa.int/story"])
+        self.assertEqual(photo["kind"], "reference-photo")
+        commons.assert_not_called()
+
+    def test_source_only_rechecks_never_generate_again(self):
+        with TemporaryDirectory() as tmp, patch.object(covers, "lookup_photo", return_value=None), patch.object(
+            covers, "draw_panels", return_value=[None]
+        ) as draw:
+            covers.render_covers(Path(tmp), [
+                (0, "issue", {"id": "existing-illustration", "sourcePhotoOnly": True}),
+                (0, "issue", {"id": "missing"}),
+            ], "unused", None, [], Mock())
+        draw.assert_called_once_with(None, "unused", [{"id": "missing"}])
 
     def test_illustration_caption_rejects_invented_official_scenes(self):
         self.assertFalse(covers.safe_illustration_caption("韩国贸易部长在讲台上讲话，背景为国旗"))
