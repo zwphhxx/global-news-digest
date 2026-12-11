@@ -29,7 +29,8 @@ jobs:
       - run: node --check frontend/assets.js
       - run: node --check frontend/voices.js
       - run: node tests/reader.cjs
-      - run: python3 backend/prepare_reader.py
+      - run: python3 -m pip install Pillow==12.2.0
+      - run: python3 backend/prepare_reader.py --thumbnails
       - name: Record key reader files for public readback
         id: digest
         run: |
@@ -53,6 +54,15 @@ jobs:
               if items:
                   first = items[0]
                   files.extend((first["bodyRef"], f'articles/{first["contentId"]}/index.html'))
+
+          home = json.loads((root / "home-index.json").read_bytes())
+          for item in home["items"]:
+              cover = (item.get("media") or {}).get("cover") or {}
+              thumbnails = [v["url"].lstrip("/") for v in cover.get("variants", [])
+                            if v["url"].startswith("/media/thumbs/")]
+              if thumbnails:
+                  files.extend(thumbnails)
+                  break
 
           hashes = {filename: hashlib.sha256((root / filename).read_bytes()).hexdigest() for filename in files}
           release = {"commit": os.environ["GITHUB_SHA"], "sha256": hashes}

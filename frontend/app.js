@@ -21,6 +21,11 @@ const safeUrl = (value, allowLocal = false) => {
 };
 
 function watchImages(app) {
+  app.addEventListener?.("load", event => {
+    if (event.target.tagName === "IMG" && event.target.naturalWidth) {
+      event.target.closest("figure[data-image-pending]")?.removeAttribute("data-image-pending");
+    }
+  }, true);
   app.addEventListener?.("error", event => {
     if (event.target.tagName === "IMG") event.target.closest("figure")?.setAttribute("data-empty-image", "");
   }, true);
@@ -241,7 +246,7 @@ function startNews(archive, loadHistory, indexed = false) {
     const processingNote = /^(?:等比例缩小|等比缩小|已压缩|压缩后|已转码|WebP\s*(?:压缩|转码)|已裁切|待补图)$/iu;
     return value.split(/\s+·\s+/u).map(part => part.trim()).filter(part => part && !processingNote.test(part)).join(" · ");
   }
-  function picture(story, photo = story.photo, placement = "detail") {
+  function picture(story, photo = story.photo, placement = "detail", homePosition = null) {
     const url = safeUrl(photo?.url, true);
     const cover = photo === story.photo;
     if (!url || (cover && !photoPriority(photo))) return "";
@@ -264,8 +269,8 @@ function startNews(archive, loadHistory, indexed = false) {
       if (file && Number.isInteger(variant.width) && variant.width > 0) candidates.set(variant.width, file);
     }
     const srcset = [...candidates].sort(([a], [b]) => a - b).map(([width, file]) => `${file} ${width}w`).join(", ");
-    const sizes = small ? "(max-width: 640px) 29vw, 190px" : placement === "lead"
-      ? "(max-width: 640px) 29vw, (max-width: 1244px) 42vw, 480px" : "(max-width: 920px) 92vw, 850px";
+    const sizes = small ? "(max-width: 700px) clamp(92px, 29vw, 168px), clamp(110px, 16vw, 190px)" : placement === "lead"
+      ? "(max-width: 700px) clamp(92px, 29vw, 168px), (max-width: 1244px) 42vw, 480px" : "(max-width: 920px) 92vw, 850px";
     const responsive = srcset ? ` srcset="${esc(srcset)}" sizes="${sizes}"` : "";
     const alt = mediaCaption(photo.alt) || caption;
     const description = placement !== "detail" && illustration && alt ? `${illustration}：${alt}` : alt || kind;
@@ -274,7 +279,10 @@ function startNews(archive, loadHistory, indexed = false) {
       photo.credit && ref(source, photo.credit),
       photo.license && ref(licenseLink, photo.license)
     ].filter(Boolean).join(" · ") : "";
-    return `<figure class="${small ? "thumb-frame" : "cover"}"><img class="${small ? "thumb" : ""}" src="${esc(url)}" alt="${esc(description)}"${size}${responsive} loading="${small ? "lazy" : "eager"}" decoding="async"><figcaption class="media-caption"><span class="media-kind">${kind}</span>${notes ? ` · ${notes}` : ""}</figcaption></figure>`;
+    const eager = !small || (homePosition !== null && homePosition < 3);
+    const priority = homePosition === 0 ? ' fetchpriority="high"' : "";
+    const pending = homePosition !== null ? " data-image-pending" : "";
+    return `<figure class="${small ? "thumb-frame" : "cover"}"${pending}><img class="${small ? "thumb" : ""}" src="${esc(url)}" alt="${esc(description)}"${size}${responsive} loading="${eager ? "eager" : "lazy"}"${priority} decoding="async"><figcaption class="media-caption"><span class="media-kind">${kind}</span>${notes ? ` · ${notes}` : ""}</figcaption></figure>`;
   }
   const titledLink = (entry, context) => indexed
     ? contentLink({contentId: `news--${entry.story.id}`, title: entry.story.title})
@@ -467,12 +475,12 @@ function startNews(archive, loadHistory, indexed = false) {
       const heading = lead ? "h2" : "h3";
       return `<article class="${lead ? "featured-lead" : ""}" data-home-source="${column}">
         <div class="${lead ? "lead-heading" : ""}">${storyMeta({story: {...story, channel: desk}, edition: {publishedAt: item.collectedAt}})}
-        <${heading}>${contentLink(item)}</${heading}></div>${picture(story, story.photo, lead ? "lead" : "thumbnail")}
-        <div class="${lead ? "lead-notes" : "featured-notes"}">${item.summary ? `<p>${esc(item.summary)}</p>` : ""}
+        <${heading}>${contentLink(item)}</${heading}></div>${picture(story, story.photo, lead ? "lead" : "thumbnail", index)}
+        <div class="${lead ? "lead-notes" : "featured-notes"}">${item.summary ? `<p class="home-summary">${esc(item.summary)}</p>` : ""}
         ${relatedContent(item)}</div></article>`;
     });
     const [lead, ...others] = cards;
-    app.innerHTML = `<header class="featured-header"><h1>首页</h1><p class="range-caption">${title}</p></header>
+    app.innerHTML = `<header class="featured-header"><h1>${esc(title)}</h1></header>
       <div id="homepage-reports">${lead ? `<section aria-label="首页要闻">${lead}${others.length
         ? `<ul class="featured-list">${others.map(card => `<li>${card}</li>`).join("")}</ul>` : ""}</section>`
         : '<p class="empty">当前时段没有可展示的要闻。</p>'}</div>
