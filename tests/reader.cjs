@@ -78,11 +78,11 @@ location.search='?r=24h';
 vm.runInContext('startNews(topicArchive)', script);
 const secondaryHeadlines = app.innerHTML.split('class="featured-list"')[1];
 assert.equal([...secondaryHeadlines.matchAll(/<img class="thumb"[^>]*loading="lazy"/g)].length, 4);
-assert.equal([...secondaryHeadlines.matchAll(/<figcaption><span class="thumb-kind">AI 插画<\/span><\/figcaption>/g)].length, 4);
-assert.match(app.innerHTML, /class="lead-image-kind">AI 主题插画/);
+assert.doesNotMatch(app.innerHTML, /<figcaption>/);
+assert.match(app.innerHTML, /alt="AI 主题插画：港口等待出口的乘用车"/);
 location.search='?r=24h&view=all';
 vm.runInContext('startNews(topicArchive)',script);
-assert.equal([...app.innerHTML.matchAll(/class="thumb-kind">AI 插画/g)].length, 5);
+assert.doesNotMatch(app.innerHTML, /<figcaption>/);
 assert.equal([...app.innerHTML.matchAll(/class="thumb-frame"/g)].length, 5);
 
 const story = data.editions[0].stories[0];
@@ -97,9 +97,9 @@ vm.runInContext('applyPhotoAdditions(data, addition)',script);
 assert.equal(story.photo.url,'/media/photo.webp');
 location.search='?view=daily&day=2026-12-07';
 vm.runInContext('startNews(data)',script);
-assert.match(app.innerHTML,/<img class="thumb" src="https:\/\/example.org\/media\/photo.webp"[^>]+><figcaption><span class="thumb-kind">资料图<\/span><\/figcaption><\/figure>/);
+assert.match(app.innerHTML,/<img class="thumb" src="https:\/\/example.org\/media\/photo.webp"[^>]+><\/figure>/);
 assert.match(app.innerHTML,/<time class="collection-time"[^>]+>收录 12\/07 23:58<\/time>/);
-assert.doesNotMatch(app.innerHTML,/class="thumb-kind">AI 插画/);
+assert.doesNotMatch(app.innerHTML,/<figcaption>/);
 
 const primary = ctx.topicArchive.editions[0].stories[0];
 Object.assign(primary, {

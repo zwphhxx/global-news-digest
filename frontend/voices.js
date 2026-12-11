@@ -133,7 +133,29 @@ function archiveItem({report, matchingSections}, context) {
     copy.append(topics);
   }
   item.append(stamp, copy);
+  const image = archiveImage(report, matchingSections, context);
+  if (image) item.append(image);
   return item;
+}
+
+function archiveImage(report, matchingSections, context) {
+  const coverUrl = normalize(context.get("voiceQuery")) ? "" : imageUrl(report.photo);
+  const section = coverUrl ? undefined : matchingSections.find(({index}) => imageUrl(report.sections[index].photo));
+  const photo = section ? report.sections[section.index].photo : report.photo;
+  const url = coverUrl || (section && imageUrl(photo));
+  if (!url) return null;
+  const label = section ? report.sections[section.index].title : report.headline;
+  const anchor = reportLink("", report, context, section?.index);
+  anchor.className = "voices-archive-photo";
+  anchor.setAttribute("aria-label", photo.kind === "editorial-illustration" ? `${label}（AI 插画）` : label);
+  const image = node("img", "", "thumb");
+  image.src = url;
+  image.alt = photo.alt;
+  image.loading = "lazy";
+  image.decoding = "async";
+  image.addEventListener("error", () => anchor.remove(), {once: true});
+  anchor.append(image);
+  return anchor;
 }
 
 function renderArchive(app, context, reports) {
