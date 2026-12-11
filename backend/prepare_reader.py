@@ -6,6 +6,7 @@ from shutil import copytree, ignore_patterns
 
 from build import ROOT, timestamp, validate
 from check_release import verify_media
+from photo_reuse import prioritize_covers
 from voices_report import prepare_reports
 
 
@@ -108,7 +109,12 @@ def prepare(content, output):
     verify_media(rows, present)
     voices_path = output / "voices-reports.json"
     prepare_reports(content / "voices", voices_path)
-    verify_media(json.loads(voices_path.read_text(encoding="utf-8"))["reports"], present)
+    voices = json.loads(voices_path.read_text(encoding="utf-8"))
+    verify_media(voices["reports"], present)
+    archive["suppressedCovers"] = prioritize_covers(
+        archive["editions"], overlays["photo"]["photos"], voices["reports"], timestamp
+    )
+    voices_path.write_text(json.dumps(voices, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     (output / "news-data.json").write_text(json.dumps(archive, ensure_ascii=False, separators=(",", ":")))
     recent = recent_news(archive, overlays)
     recent_path = output / "news-recent.json"

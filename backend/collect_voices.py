@@ -503,6 +503,25 @@ def attach_trend_context(report, media, editions):
     return count
 
 
+def keep_explained_topics(report):
+    sections = report["sections"]
+    retained = [section for section in sections if section.get("kind") != "trend" or section.get("trendContext")]
+    if len(retained) == len(sections):
+        return
+    report["sections"] = retained
+    if not retained:
+        report["headline"] = "本时段暂无可收录的话题"
+        report["summary"] = "本时段已检查公开发言、地区热搜和社区讨论，未发现有足够来源的选题。"
+    else:
+        if retained[0] is not sections[0]:
+            report["headline"] = retained[0]["title"]
+        if len(retained) == 1:
+            report["summary"] = (retained[0].get("trendContext") or {}).get("text") or retained[0]["paragraphs"][0]
+        else:
+            topics = "、".join(f"「{section['title']}」" for section in retained[1:])
+            report["summary"] = f"本期还关注{topics}。"
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=ROOT / "frontend/voices-data.json")
@@ -551,6 +570,8 @@ def main():
     editions = load_news(arguments.content)
     media_path = arguments.reports / "visual-references.json"
     media = json.loads(media_path.read_text(encoding="utf-8")) if media_path.exists() else None
+    if media:
+        media = {**media, "photos": []}
     arguments.reports.mkdir(parents=True, exist_ok=True)
     published_links = {row["url"] for report in archive.values()
                        for section in report["sections"] for row in section["sources"]}
@@ -574,7 +595,12 @@ def main():
                     if item["url"] not in published_links
                     and (not recovered or not (item.get("day") or item.get("observedOnly")))]
         research(selected, translator, fetch)
-        report = make_report(snapshot, cursor, selected, editions, media)
+        recent_titles = [section["title"] for prior in archive.values()
+                         if start - timedelta(hours=12) <= datetime.fromisoformat(prior["windowEnd"]) <= end
+                         for section in prior["sections"]]
+        report = make_report(snapshot, cursor, selected, editions, media, recent_titles)
+        if recovered:
+            keep_explained_topics(report)
         if recovered:
             report["recoveredAt"] = data["checkedAt"]
             if not report["sections"]:
@@ -593,6 +619,7 @@ def main():
     # Keep automatic image generation bounded while replaying a long gap.
     for report in frozen:
         attach_trend_context(report, media, editions)
+        keep_explained_topics(report)
         try:
             fill_topic_photos(report, arguments.content)
         except (OSError, RuntimeError, ValueError) as error:

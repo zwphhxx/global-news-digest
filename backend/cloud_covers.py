@@ -12,6 +12,11 @@ import re
 from urllib.parse import unquote, urlencode, urljoin, urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
+if __package__:
+    from .photo_reuse import photo_keys, voice_photos
+else:
+    from photo_reuse import photo_keys, voice_photos
+
 GENERATED = "本站使用 OpenAI 生成的原创编辑插画"
 USER_AGENT = "GlobalNewsDigest/1.0 (https://github.com/zwphhxx/global-news-digest)"
 ALLOWED_IMAGE_HOSTS = {"upload.wikimedia.org", "thumb.wikimedia.org"}
@@ -288,18 +293,22 @@ def wikimedia_candidates(api, secret, story):
         yield wikimedia_files(query=query[:100] + " filetype:bitmap")
 
 
-def lookup_photo(api, secret, story):
+def lookup_photo(api, secret, story, used=frozenset()):
     originals = (url for url in source_urls(story) if urlsplit(url).netloc in PUBLISHER_HOSTS)
     for source in islice(originals, 3):
         try:
             for url, hosts, photo, description in islice(original_candidates(source), 2):
                 try:
+                    if photo_keys({**photo, "assetUrl": url}) & used:
+                        continue
                     data, image, suffix = photo_asset(url, hosts)
+                    if sha256(data).hexdigest() in used:
+                        continue
                 except (ValueError, OSError):
                     continue
                 caption, = review_covers(api, secret, [(story, description, image)], generated=False)
                 if caption:
-                    photo.update(kind="reference-photo", alt=caption, label=f"原文图片 · {caption}",
+                    photo.update(kind="reference-photo", alt=caption, label=f"原文图片 · {caption}", assetUrl=url,
                                  width=image.width, height=image.height)
                     return photo, data, suffix
         except (ValueError, KeyError, OSError, TypeError, AttributeError):
@@ -310,10 +319,12 @@ def lookup_photo(api, secret, story):
         for page in pages:
             try:
                 photo = commons_photo(page)
-                if not photo or photo["download"] in seen:
+                if not photo or photo["download"] in seen or photo_keys(photo) & used:
                     continue
                 seen.add(photo["download"])
                 data, image, suffix = photo_asset(photo.pop("download"), ALLOWED_IMAGE_HOSTS)
+                if sha256(data).hexdigest() in used:
+                    continue
                 description = photo.pop("description")
                 proposals.append((story, description, image))
                 if photo.pop("sized"):
@@ -416,12 +427,10 @@ def draw_panels(api, secret, stories):
 def save_cover(content, issue, story, result, seen):
     photo, data, suffix = result
     digest = sha256(data).hexdigest()
-    source = photo.get("sourceUrl")
-    if digest in seen or (source and source in seen):
+    keys = photo_keys(photo) | {digest}
+    if keys & seen:
         return None
-    seen.add(digest)
-    if source:
-        seen.add(source)
+    seen.update(keys)
     name = f"{digest}.{suffix}"
     asset = content / "media" / name
     asset.parent.mkdir(parents=True, exist_ok=True)
@@ -432,7 +441,21 @@ def save_cover(content, issue, story, result, seen):
 
 def render_covers(content, jobs, secret, api, existing, save_row):
     seen = {path.stem for path in (content / "media").glob("*") if path.is_file()}
-    seen.update(photo["sourceUrl"] for photo in existing if photo and photo.get("sourceUrl"))
+    for photo in existing:
+        seen.update(photo_keys(photo))
+    for path in (content / "voices").glob("voices-*.json"):
+        for row in voice_photos(json.loads(path.read_text(encoding="utf-8"))):
+            seen.update(photo_keys(row.get("photo")))
+    if any(issue.startswith("voices-") for _, issue, _ in jobs):
+        if (content / "baseline/news-data.json").is_file():
+            archive = json.loads((content / "baseline/news-data.json").read_text(encoding="utf-8"))
+            additions = json.loads((content / "baseline/news-photo-additions.json").read_text(encoding="utf-8"))
+            editions = [*archive["editions"], *(json.loads(path.read_text(encoding="utf-8"))
+                                                for path in (content / "editions").glob("*.json"))]
+            overlay = [*additions["photos"], *(json.loads(path.read_text(encoding="utf-8"))
+                                               for path in (content / "additions/photo").glob("*/*.json"))]
+            for row in [*(story for edition in editions for story in edition["stories"]), *overlay]:
+                seen.update(photo_keys(row.get("photo")))
     generated_jobs = []
 
     def record(issue, story, result):
@@ -443,7 +466,8 @@ def render_covers(content, jobs, secret, api, existing, save_row):
         return bool(row)
 
     with ThreadPoolExecutor(max_workers=4) as pool:
-        tasks = [(issue, story, pool.submit(lookup_photo, api, secret, story)) for _, issue, story in jobs]
+        used = frozenset(seen)
+        tasks = [(issue, story, pool.submit(lookup_photo, api, secret, story, used)) for _, issue, story in jobs]
         for issue, story, future in tasks:
             try:
                 found = record(issue, story, future.result())

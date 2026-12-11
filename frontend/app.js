@@ -1035,6 +1035,12 @@ async function getJson(path) {
 function mergeArchive(archive, additions, editorial, corrections) {
   if (archive?.schema !== "NEWS_MIRROR_V8" || !Array.isArray(archive.editions) || !archive.editions.length) throw new Error("Incomplete archive");
   applyPhotoAdditions(archive, additions);
+  for (const edition of archive.editions) {
+    const suppressed = new Set(archive.suppressedCovers?.[edition.id]);
+    for (const story of edition.stories) {
+      if (suppressed.has(story.id)) delete story.photo;
+    }
+  }
   applyEditorialAdditions(archive, editorial);
   for (const correction of corrections) {
     const story = archive.editions.find(e => e.id === correction.edition)?.stories.find(s => s.id === correction.story);
