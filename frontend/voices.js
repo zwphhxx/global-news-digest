@@ -99,7 +99,15 @@ function filterForm(context) {
   keyword.maxLength = 160;
   const dateField = node("label", "日期（北京时间）");
   const keywordField = node("label", "内容关键词");
-  dateField.append(date);
+  const dateControl = node("span", "", "voices-date-control");
+  const allDates = node("span", "全部日期", "voices-date-placeholder");
+  allDates.setAttribute("aria-hidden", "true");
+  const updateDate = () => dateControl.classList.toggle("is-empty", !date.value);
+  date.addEventListener("input", updateDate);
+  date.addEventListener("change", updateDate);
+  updateDate();
+  dateControl.append(date, allDates);
+  dateField.append(dateControl);
   keywordField.append(keyword);
   const submit = node("button", "筛选");
   submit.type = "submit";

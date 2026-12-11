@@ -26,11 +26,41 @@
 .voices-report > .back { display: inline-block; margin-bottom: 18px }
 .voices-section h2 { scroll-margin-top: 20px }
 .voices-archive { max-width: 960px; margin: 0 auto 38px }
-.voices-filter { align-items: flex-end }
-.voices-filter label { display: grid; gap: 4px; font-size: 13px; color: var(--muted) }
-.voices-filter label:has(input[type="search"]) { flex: 1 1 245px; max-width: 420px }
-.voices-filter input[type="search"] { width: 100% }
-.voices-filter > a { color: var(--accent); align-self: center; margin-inline: 6px; font-size: 14px }
+.search-form.voices-filter {
+  display: grid;
+  grid-template-columns: minmax(145px, 185px) minmax(0, 420px) max-content max-content;
+  align-items: end;
+}
+.voices-filter label { display: grid; min-width: 0; gap: 4px; font-size: 13px; color: var(--muted) }
+.voices-filter .voices-date-control { display: block; position: relative; min-width: 0 }
+.voices-filter input[type="date"], .voices-filter input[type="search"] {
+  display: block;
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-inline-size: 0;
+  max-inline-size: none;
+  block-size: 44px;
+  line-height: 1.25;
+}
+.voices-filter input[type="date"] { appearance: none; -webkit-appearance: none }
+.voices-filter input[type="date"]::-webkit-date-and-time-value { min-height: 1.25em; text-align: start }
+.voices-date-placeholder {
+  display: none;
+  position: absolute;
+  top: 50%;
+  inset-inline-start: 9px;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.voices-date-control.is-empty:not(:focus-within) .voices-date-placeholder { display: block }
+.voices-date-control.is-empty:not(:focus-within) input { color: transparent }
+.voices-date-control.is-empty:not(:focus-within) input::-webkit-datetime-edit { opacity: 0 }
+.voices-filter > button { justify-self: start }
+.voices-filter > a { color: var(--accent); align-self: center; justify-self: start; margin-inline: 6px; font-size: 14px }
+@media (max-width: 620px) {
+  .search-form.voices-filter { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.35fr) }
+  .voices-filter input[type="date"], .voices-filter input[type="search"], .voices-date-placeholder { font-size: 16px }
+}
 .voices-archive-count { margin: 18px 0 10px }
 .voices-archive-day h2 { margin: 19px 0 8px; font: 750 23px/1.45 var(--serif) }
 .voices-archive-list, .voices-archive-topics { margin: 0; padding: 0; list-style: none }
