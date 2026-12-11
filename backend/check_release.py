@@ -2,7 +2,7 @@
 import json
 from urllib.parse import urljoin, urlsplit
 from urllib.request import Request, urlopen
-from build import validate
+from edition_validation import validate
 
 ORIGIN = "https://global-news-vercel.vercel.app"
 READER = "https://zwphhxx.github.io"

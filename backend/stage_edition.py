@@ -6,7 +6,7 @@ from shutil import copytree
 from tempfile import TemporaryDirectory
 from urllib.parse import unquote, urlsplit
 
-from build import validate
+from edition_validation import validate
 from check_release import verify_media
 
 
@@ -27,6 +27,7 @@ def stage(previous, payload, output):
         archive = json.loads(index.read_text())
         if archive.get("schema") != "NEWS_MIRROR_V8":
             raise ValueError("Unsupported archive")
+        validate(issue, archive["editions"])
         matches = [e for e in archive["editions"] if e["id"] == issue["id"]]
         if matches and matches != [issue]:
             raise ValueError("Conflicting frozen edition")

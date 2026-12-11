@@ -24,7 +24,7 @@
         "本条为仓库自带的合成样例。"
       ],
       "source": "示例来源",
-      "url": "https://example.org/",
+      "url": "https://example.org/library-pilot",
       "channel": "社会与公共政策",
       "region": "演示城市",
       "topic": {
@@ -32,7 +32,33 @@
         "label": "公共图书馆夜间服务"
       },
       "level": "A",
-      "watch": "试点结束后的使用人数与后续安排。"
+      "watch": "试点结束后的使用人数与后续安排。",
+      "sources": [
+        {
+          "name": "演示档案",
+          "url": "https://example.org/library-pilot/notes"
+        }
+      ],
+      "evidence": "虚构档案供演示。",
+      "sections": [
+        {
+          "title": "试点安排",
+          "paragraphs": [
+            "两处分馆参加夜间服务试点。",
+            "参与分馆按各自安排记录到访人数。"
+          ]
+        },
+        {
+          "title": "后续观察",
+          "paragraphs": [
+            "试点结束后的使用人数与后续安排。"
+          ]
+        }
+      ]
     }
-  ]
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 1
+  }
 }

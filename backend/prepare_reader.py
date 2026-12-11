@@ -4,33 +4,12 @@ from datetime import timedelta
 from hashlib import sha256
 from shutil import copytree, ignore_patterns
 
-from build import ROOT, timestamp, validate
+from edition_validation import ROOT, read_baseline, timestamp, validate_archived
 from check_release import verify_media
+from content_items import legacy_key, project, write_json
 from company_reports import ARCHIVE_SCHEMA as COMPANY_SCHEMA, read_reports as read_company_reports
 from photo_reuse import prioritize_covers
 from voices_report import prepare_reports
-
-
-def validate_feature_articles(edition):
-    # Earlier frozen editions predate the sectioned feature format.
-    if timestamp(edition["windowEnd"]) < timestamp("2026-12-08T08:59:59Z"):
-        return
-    for story in edition["stories"]:
-        if story["level"] not in ("S", "A"):
-            continue
-        seen = {story["summary"].strip()}
-        headings = set()
-        for section in story.get("sections", []):
-            heading = section.get("title", "").strip()
-            paragraphs = {
-                part.strip() for part in section.get("paragraphs", [])
-                if isinstance(part, str) and part.strip()
-            }
-            if heading and paragraphs - seen:
-                headings.add(heading)
-                seen.update(paragraphs)
-        if len(headings) < 2 or len(seen) < 4:
-            raise ValueError(f'{story["id"]}: feature requires two sections and three distinct paragraphs')
 
 
 def recent_news(archive, overlays):
@@ -76,12 +55,11 @@ def prepare(content, output):
     baseline = content / "baseline"
     copytree(ROOT / "frontend", output, dirs_exist_ok=True, ignore=ignore_patterns("voices-data.json"))
     copytree(content / "media", output / "media", dirs_exist_ok=True)
-    archive = json.loads((baseline / "news-data.json").read_text())
+    archive = read_baseline(content)
     issues = {edition["id"]: edition for edition in archive["editions"]}
     for path in sorted((content / "editions").glob("*.json")):
         edition = json.loads(path.read_text())
-        validate(edition)
-        validate_feature_articles(edition)
+        validate_archived(edition, issues.values())
         if path.stem != edition["id"] or edition["id"] in issues:
             raise ValueError(f"Duplicate or misnamed edition: {path.name}")
         issues[path.stem] = edition
@@ -121,6 +99,17 @@ def prepare(content, output):
         {"schema": COMPANY_SCHEMA, "reports": companies}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     voices_path.write_text(json.dumps(voices, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     (output / "news-data.json").write_text(json.dumps(archive, ensure_ascii=False, separators=(",", ":")))
+    records, pending = project(content, archive, overlays, voices, companies)
+    for record in records:
+        write_json(output / record["item"]["bodyRef"], record)
+    write_json(output / "legacy-index.json", {
+        "schema": "LEGACY_CONTENT_INDEX_V1",
+        "entries": {legacy_key(record["item"]): record["item"]["contentId"] for record in records},
+    })
+    if pending:
+        print(f"{len(pending)} cross-column event matches need review:")
+        for candidate in pending:
+            print(json.dumps(candidate, ensure_ascii=False))
     recent = recent_news(archive, overlays)
     recent_path = output / "news-recent.json"
     recent_path.write_text(json.dumps(recent, ensure_ascii=False, separators=(",", ":")))

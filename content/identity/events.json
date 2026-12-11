@@ -1,0 +1,27 @@
+{
+  "schema": "EVENT_IDENTITIES_V1",
+  "events": [
+    {
+      "eventId": "tsmc-november-revenue-2026-12-10",
+      "subject": "TSMC",
+      "action": "publish November 2026 consolidated revenue",
+      "date": "2026-12-10",
+      "sourceUrl": "https://pr.tsmc.com/chinese/news/3361",
+      "contentIds": [
+        "news--tsmc-november-revenue-20261210",
+        "company--tsmc-november-revenue-2026-12-10"
+      ]
+    },
+    {
+      "eventId": "infineon-cumi-india-sic-wafer-partnership-2026-12-10",
+      "subject": "Infineon and Carborundum Universal",
+      "action": "announce proposed SiC substrate wafer project partnership",
+      "date": "2026-12-10",
+      "sourceUrl": "https://www.infineon.com/press-release/2026/infpr202612-040",
+      "contentIds": [
+        "news--cumi-infineon-india-sic-wafer-partnership-20261210",
+        "company--infineon-cumi-india-sic-wafer-partnership-2026-12-10"
+      ]
+    }
+  ]
+}

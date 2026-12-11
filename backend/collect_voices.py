@@ -13,14 +13,16 @@ from urllib.parse import urlencode, urljoin, urlsplit
 from urllib.request import Request, urlopen
 from xml.etree import ElementTree
 if __package__:
+    from .content_items import freeze_voice_identities
     from .voices_zh import chinese_translator, localize
     from .voices_research import complete_sentences, enrich_trends, research
-    from .voices_report import SELECTION_VERSION, add_reading_aids, hour_id, load_news, make_report, new_items, read_report, reports
+    from .voices_report import add_reading_aids, hour_id, load_news, make_report, new_items, read_report, reports
     from .voices_topics import terms
 else:
+    from content_items import freeze_voice_identities
     from voices_zh import chinese_translator, localize
     from voices_research import complete_sentences, enrich_trends, research
-    from voices_report import SELECTION_VERSION, add_reading_aids, hour_id, load_news, make_report, new_items, read_report, reports
+    from voices_report import add_reading_aids, hour_id, load_news, make_report, new_items, read_report, reports
     from voices_topics import terms
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -546,10 +548,6 @@ def main():
         return
     current = NOW.replace(minute=0, second=0, microsecond=0)
     current_id = hour_id(current)
-    current_report = archive.get(current_id)
-    if current_report and current_report["coverage"].get("selectionVersion") != SELECTION_VERSION:
-        # Refresh this hour once when its first edition used the previous selection rules.
-        archive.pop(current_id)
     ends = due_hours(NOW, archive)
     if arguments.check_due:
         print(f"due={str(bool(ends)).lower()}")
@@ -602,6 +600,7 @@ def main():
         if recovered:
             keep_explained_topics(report)
         if recovered:
+            freeze_voice_identities(report)
             report["recoveredAt"] = data["checkedAt"]
             if not report["sections"]:
                 report["headline"] = "本时段暂无可核实的补发内容"
@@ -620,6 +619,7 @@ def main():
     for report in frozen:
         attach_trend_context(report, media, editions)
         keep_explained_topics(report)
+        freeze_voice_identities(report)
         try:
             fill_topic_photos(report, arguments.content)
         except (OSError, RuntimeError, ValueError) as error:
