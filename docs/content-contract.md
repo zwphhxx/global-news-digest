@@ -14,7 +14,7 @@ The reader build projects existing editions and reports to individual article fi
 | `bodyRef` | Site-relative `articles/<contentId>/item.json`, with a `CONTENT_BODY_V1` object containing `item`, the resolved native `body` and lightweight `edition` metadata. |
 | `revision` | Null or revision metadata. Corrections preserve the before and after values, evidence and revision time when recorded. |
 | `legacyLocator` | `issueId`, plus either `storyId` or the original one-based `section`. |
-| `eventId` | One specific event. Cross-column matches are reviewed against shared documentary URL, subject, action and date, or supplied as matching structured event evidence. |
+| `eventId` | One specific event. Publisher-provided event IDs are scoped to their column. Cross-column matches are reviewed against shared documentary URL, subject, action and date, or supplied as matching structured event evidence. |
 | `updateId`, `topicId` | Optional material update identifier and long-running subject identifier. |
 | Times | `eventAt`, `sourcePublishedAt`, `collectedAt`, `sitePublishedAt` and `windowEnd` retain their individual meanings. Unknown values are omitted and known dates retain their precision. |
 

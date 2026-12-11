@@ -8,7 +8,7 @@ import unittest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "backend"))
 from build import ROOT, build
 from cloud_publish import ingest
-from content_items import freeze_voice_identities, voice_identity
+from content_items import assign_events, freeze_voice_identities, make_record, voice_identity
 from edition_validation import read_news_archive, timestamp, validate_archived
 from prepare_reader import prepare
 from stage_edition import stage
@@ -58,6 +58,18 @@ class FrozenContract(unittest.TestCase):
             (directory / (edition["id"] + ".json")).write_text(json.dumps(edition))
             with self.assertRaisesRegex(ValueError, f"overlaps {pinned.stem}"):
                 read_news_archive(content)
+
+    def test_same_raw_event_id_different_evidence_does_not_join_columns(self):
+        url = "https://example.org/company/disclosures"
+        records = []
+        for kind, subject, action in (("news", "Firm A", "January revenue"), ("company", "Firm B", "asset sale")):
+            body = {"eventIdentity": {"subject": subject, "action": action, "date": "2026-12-10", "sourceUrl": url}}
+            records.append(make_record(f"{kind}--test", kind, {}, body, {}, [{"label": "Issuer", "url": url}],
+                                       title=action, summary=action, format="report", eventId="reused-id",
+                                       sourcePublishedAt="2026-12-10"))
+        pending = assign_events(records, [])
+        self.assertEqual(len(pending), 1)
+        self.assertNotEqual(records[0]["item"]["eventId"], records[1]["item"]["eventId"])
 
     def test_voice_identity_survives_reordering_title_and_media(self):
         report = {"id": "voices-20261210t07z", "sections": [{"title": "两家公司披露新进展"}, {"title": "国际市场"}]}

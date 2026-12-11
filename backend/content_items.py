@@ -157,6 +157,8 @@ def make_record(identifier, kind, locator, body, edition, sources, revision=None
         "bodyRef": f"articles/{identifier}/item.json", "revision": revision,
         "legacyLocator": locator,
     }
+    if fields.get("eventId"):
+        fields["eventId"] = f'{kind}:{fields["eventId"]}'
     for key in ("eventAt", "sourcePublishedAt", "collectedAt", "sitePublishedAt", "windowEnd"):
         if key in fields:
             fields[key] = documented_time(fields[key])
@@ -264,6 +266,7 @@ def verified_event_key(record):
 def assign_events(records, reviewed):
     """An editorial match includes the shared source, actor, action, and day."""
     by_id = {record["item"]["contentId"]: record for record in records}
+    reviewed_ids = set()
     for definition in reviewed:
         required = ("eventId", "subject", "action", "date", "sourceUrl", "contentIds")
         if any(not definition.get(field) for field in required):
@@ -277,12 +280,13 @@ def assign_events(records, reviewed):
             if key not in {source_key(source["url"]) for source in item["sources"]} or known_date != definition["date"]:
                 raise ValueError(f"Reviewed event evidence no longer matches {identifier}")
             item["eventId"] = definition["eventId"]
+            reviewed_ids.add(definition["eventId"])
     verified = defaultdict(list)
     for record in records:
         if key := verified_event_key(record):
             verified[key].append(record["item"])
     for key, items in verified.items():
-        events = {item["eventId"] for item in items if "eventId" in item}
+        events = {item.get("eventId") for item in items} & reviewed_ids
         if len(items) > 1 and len(events) <= 1:
             identifier = next(iter(events)) if events else "event-" + fingerprint(key)[:24]
             for item in items:
