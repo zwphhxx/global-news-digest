@@ -840,12 +840,20 @@ function startNews(archive, loadHistory, indexed = false) {
     return facts + exhibits + supportingImage + context;
   }
   function exhibitTables(story, renderText) {
-    return asArray(story.exhibits).map(exhibit => {
-      const rows = asArray(exhibit.items).filter(item => item && item.label != null && item.value != null);
-      if (!exhibit.title || !rows.length) return "";
+    return asArray(story.exhibits).map((exhibit, index) => {
+      const cellValue = value => typeof value === "string" || (typeof value === "number" && Number.isFinite(value));
+      const itemRows = asArray(exhibit.items).filter(item => item && cellValue(item.label) && cellValue(item.value));
+      const headers = itemRows.length ? ["项目", exhibit.unit || "数值"] : asArray(exhibit.headers);
+      const rows = itemRows.length ? itemRows.map(({label, value}) => [label, value])
+        : asArray(exhibit.rows).filter(row => Array.isArray(row) && row.length === headers.length && row.every(cellValue));
+      if (!exhibit.title || !headers.length || !headers.every(cellValue) || !rows.length) return "";
+      const id = `article-exhibit-${index + 1}`;
       const url = safeUrl(exhibit.source?.url);
-      return `<h2>${esc(exhibit.title)}</h2><table><thead><tr><th scope="col">项目</th><th scope="col">${esc(exhibit.unit || "数值")}</th></tr></thead>
-        <tbody>${rows.map(item => `<tr><th scope="row">${renderText(item.label)}</th><td>${renderText(item.value)}</td></tr>`).join("")}</tbody></table>
+      const body = rows.map(([rowLabel, ...values]) => `<tr><th scope="row">${renderText(rowLabel)}</th>${values.map(value =>
+        `<td>${renderText(value)}</td>`).join("")}</tr>`).join("");
+      return `<h2 id="${id}">${esc(exhibit.title)}</h2><div class="article-table" role="region" aria-labelledby="${id}" tabindex="0">
+        <table><thead><tr>${headers.map(value => `<th scope="col">${renderText(value)}</th>`).join("")}</tr></thead>
+        <tbody>${body}</tbody></table></div>
         ${exhibit.note || url ? `<p class="exhibit-note">${exhibit.note ? renderText(exhibit.note) : ""}${exhibit.note && url ? " · " : ""}${url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(exhibit.source.name || "数据来源")}</a>` : ""}</p>` : ""}`;
     }).join("");
   }

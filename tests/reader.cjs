@@ -31,6 +31,14 @@ location.search='?view=daily&day=2026-12-07&issue=latest&story=new';
 Object.assign(data.editions[0].stories[0], {reported:'2026-12-07', reportedAt:'2026-12-07T01:55:00-05:00'});
 vm.runInContext('startNews(data)',script);
 assert.match(app.innerHTML,/返回每日重大事件/);
+const historical = JSON.parse(fs.readFileSync('content/baseline/news-data.json','utf8')).editions
+  .find(edition => edition.stories.some(story => story.id === 'ai-chip-budget'));
+ctx.historical = {editions: [historical]};
+location.search = `?issue=${historical.id}&story=ai-chip-budget`;
+vm.runInContext('startNews(historical)',script);
+assert.match(app.innerHTML, /<div class="article-table" role="region"[^>]+>[\s\S]*?<table>[\s\S]*?据报道的进展[\s\S]*?<td>[^<]*至少300亿元/);
+location.search='?view=daily&day=2026-12-07&issue=latest&story=new';
+vm.runInContext('startNews(data)',script);
 assert.match(app.innerHTML,/详细内容/);
 assert.match(app.innerHTML,/<time datetime="2026-12-07T06:55:00.000Z">原文 2026-12-07 14:55（北京时间）<\/time>/);
 assert.match(app.innerHTML,/<time class="collection-time" datetime="2026-12-07T15:58:00.000Z">本站收录 2026-12-07 23:58（北京时间）<\/time>/);
@@ -157,7 +165,7 @@ primary.exhibits = [{title:'FERC 预算对照',unit:'S.5848',items:[{label:'FERC
 vm.runInContext('startNews(topicArchive)',script);
 assert.match(app.innerHTML, /<h1[^>]*>S\.5848 的表决<\/h1>/);
 assert.match(app.innerHTML, /<h2 id="article-section-1" tabindex="-1">FERC 与 S\.5848<\/h2>/);
-assert.match(app.innerHTML, /<h2>FERC 预算对照<\/h2>/);
+assert.match(app.innerHTML, /<h2 id="article-exhibit-1">FERC 预算对照<\/h2>/);
 assert.match(app.innerHTML, /<th scope="col">S\.5848<\/th>/);
 assert.match(app.innerHTML, /与 <span class="article-term-wrap"><button[^>]+aria-controls="term-bubble-0" aria-describedby="term-bubble-0">S\.5848<\/button>/);
 assert.doesNotMatch(app.innerHTML, /显示全部术语|<button[^>]+class="article-term"[^>]+hidden/);
