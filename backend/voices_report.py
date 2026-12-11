@@ -371,6 +371,11 @@ def make_report(data, previous, items, editions, media=None):
         "headline": "本时段暂无可收录的话题",
         "summary": "本时段检查了公开发言、地区热搜和社区讨论。",
     }
+    mainland = {"trends-baidu", "nbs", "sse"}
+    report["coverage"]["mainlandSources"] = {
+        source["name"]: {"status": source["status"], "items": len(source["items"]) if source["status"] == "ok" else 0}
+        for key, source in data["sources"].items() if key in mainland
+    }
     if selected:
         headline = selected[0]["title"]
         if len(selected) > 1:
