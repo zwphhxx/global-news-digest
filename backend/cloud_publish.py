@@ -8,17 +8,13 @@ from pathlib import Path
 import re
 import time
 from urllib.error import HTTPError, URLError
-from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
 
-from build import ROOT, LEVELS, timestamp, validate
+from edition_validation import ISSUE, LEVELS, ROOT, timestamp, validate
 from cloud_covers import GENERATED, render_covers
-from prepare_reader import validate_feature_articles
 
 CONTENT = ROOT / "content"
 SITE = "https://zwphhxx.github.io/global-news-digest"
-ISSUE = re.compile(r"issue-\d{8}t\d{4}z")
-STORY = re.compile(r"[a-z0-9][a-z0-9-]{0,159}")
 LOCAL_MEDIA = re.compile(r"/media/([a-f0-9]{64})\.(?:webp|jpe?g|png)")
 
 
@@ -41,39 +37,11 @@ def history(content):
     return editions
 
 
-def public_url(url):
-    parts = urlsplit(url)
-    return parts.scheme == "https" and parts.hostname and not (parts.username or parts.password)
-
-
 def ingest(content, edition, editions, now):
-    validate(edition)
-    validate_feature_articles(edition)
+    validate(edition, editions.values(), now=now)
     issue = edition["id"]
-    if edition.get("end") != {"schema": "END_NEWS_V2", "total": edition["total"]}:
-        raise ValueError("Missing or mismatched END_NEWS_V2")
-    if timestamp(edition["windowEnd"]) > now:
-        raise ValueError("Editorial cutoff is in the future")
     if issue in editions:
-        if edition != editions[issue]:
-            raise ValueError("Existing edition has different content")
         return
-    start, end = (timestamp(edition[field]) for field in ("windowStart", "windowEnd"))
-    for previous in editions.values():
-        if "windowStart" in previous and "windowEnd" in previous:
-            if timestamp(previous["windowStart"]) < end and timestamp(previous["windowEnd"]) > start:
-                raise ValueError(f"Edition overlaps {previous['id']}")
-    existing_ids = {s["id"] for e in editions.values() for s in e["stories"]}
-    if existing_ids.intersection(edition["story_ids"]):
-        raise ValueError("Story ID has already been published")
-    for story in edition["stories"]:
-        if not STORY.fullmatch(story["id"]):
-            raise ValueError("Invalid story ID")
-        if story["level"] in ("S", "A") and (
-            not story.get("evidence") or not story.get("sources")
-            or any(not public_url(row.get("url", "")) for row in story["sources"])
-        ):
-            raise ValueError(f"{story['id']}: S/A requires evidence and valid supporting sources")
     write(content / "editions" / f"{issue}.json", edition)
     editions[issue] = edition
 

@@ -1,52 +1,21 @@
 """Build the static site from a directory of frozen NEWS_V2 editions."""
 import argparse
 import json
-from collections import Counter
-from datetime import datetime, timezone
 from pathlib import Path
 from shutil import copyfile, copytree
 from tempfile import NamedTemporaryFile
-from urllib.parse import urlsplit
 
-ROOT = Path(__file__).resolve().parents[1]
-LEVELS = ("S", "A", "B", "C")
-
-
-def timestamp(value):
-    dt = datetime.fromisoformat(value.replace("Z", "+00:00"))
-    if dt.tzinfo is None:
-        raise ValueError("Timestamp requires a timezone")
-    return dt.astimezone(timezone.utc)
-
-
-def validate(edition):
-    end = timestamp(edition["windowEnd"])
-    if timestamp(edition["windowStart"]) >= end or timestamp(edition["publishedAt"]) < end:
-        raise ValueError("Invalid window or publication time")
-    if edition["schema"] != "NEWS_V2" or edition["id"] != end.strftime("issue-%Y%m%dt%H%Mz"):
-        raise ValueError("Schema or edition ID does not match window")
-    stories = edition["stories"]
-    ids = [story["id"] for story in stories]
-    counts = Counter(story["level"] for story in stories)
-    if not ids or len(ids) != len(set(ids)) or edition["story_ids"] != ids:
-        raise ValueError("Empty edition, duplicate or mismatched story IDs")
-    if edition["total"] != len(ids) or set(counts) - set(LEVELS) or edition["counts"] != {k: counts[k] for k in LEVELS}:
-        raise ValueError("Story count or grade mismatch")
-    for story in stories:
-        for field in ("id", "title", "source", "summary", "channel", "region"):
-            if not isinstance(story[field], str) or not story[field].strip():
-                raise ValueError(f"Missing story field: {field}")
-        link = urlsplit(story["url"])
-        if link.scheme != "https" or not link.hostname or link.username or link.password:
-            raise ValueError("Original source requires a public HTTPS link")
-
+if __package__:
+    from .edition_validation import ROOT, validate
+else:
+    from edition_validation import ROOT, validate
 
 def build(source, output, demo=False):
     editions = {}
     for path in sorted(source.glob("*.json")):
         try:
             edition = json.loads(path.read_text(encoding="utf-8"))
-            validate(edition)
+            validate(edition, editions.values())
             previous = editions.setdefault(edition["id"], edition)
             if previous != edition:
                 raise ValueError("Conflicting content for frozen edition")
@@ -54,7 +23,7 @@ def build(source, output, demo=False):
             raise ValueError(f"{path.name}: {exc}") from exc
     if not editions:
         raise ValueError("No editions to publish")
-    ordered = sorted(editions.values(), key=lambda e: timestamp(e["windowEnd"]), reverse=True)
+    ordered = sorted(editions.values(), key=lambda e: e["id"], reverse=True)
     archive = {"schema": "NEWS_MIRROR_V8", "editions": ordered}
     if demo:
         archive["demo"] = True

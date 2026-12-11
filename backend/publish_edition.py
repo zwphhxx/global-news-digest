@@ -10,8 +10,9 @@ from tempfile import TemporaryDirectory
 import time
 from urllib.request import urlopen
 
-from build import validate, timestamp
-from prepare_reader import validate_feature_articles
+from datetime import datetime, timezone
+
+from edition_validation import validate
 from check_release import assets
 
 REPO = "git@github.com:zwphhxx/global-news-digest.git"
@@ -39,8 +40,7 @@ def check_live(edition):
 
 def publish(path):
     edition = json.loads(path.read_text())
-    validate(edition)
-    validate_feature_articles(edition)
+    validate(edition, now=datetime.now(timezone.utc))
     with TemporaryDirectory() as tmp:
         root = Path(tmp)
         git(root, "clone", "--depth=1", "--branch", "main", REPO, ".")
@@ -52,13 +52,7 @@ def publish(path):
         else:
             history = json.loads((content / "baseline/news-data.json").read_text())["editions"]
             history.extend(json.loads(item.read_text()) for item in target.parent.glob("*.json"))
-            start, end = timestamp(edition["windowStart"]), timestamp(edition["windowEnd"])
-            if any(timestamp(e["windowEnd"]) > start and timestamp(e["windowStart"]) < end for e in history
-                   if "windowStart" in e and "windowEnd" in e):
-                raise ValueError("Window already covered; refresh the archive before recovering")
-            known = {s["id"] for e in history for s in e["stories"]}
-            if known.intersection(edition["story_ids"]):
-                raise ValueError("Previously published story ID; review before submitting")
+            validate(edition, history, now=datetime.now(timezone.utc))
             for url in set(assets(edition)):
                 if not re.fullmatch(r"/media/[a-f0-9]{64}\.(webp|jpg|jpeg|png)", url):
                     raise ValueError("Local media needs a SHA-256 filename")
