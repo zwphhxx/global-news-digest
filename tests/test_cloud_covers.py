@@ -1,3 +1,4 @@
+from datetime import datetime, timezone
 import sys
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -6,6 +7,7 @@ from unittest.mock import Mock, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "backend"))
 import cloud_covers as covers
+from cloud_publish import cover_plan
 
 
 class StubImage:
@@ -16,6 +18,24 @@ class StubImage:
 
 
 class CloudCovers(unittest.TestCase):
+    def test_cover_plan_queues_missing_cover_and_retains_valid_reference(self):
+        issue = "issue-20261211t0525z"
+        photo = {"url": "https://example.org/cover.webp", "credit": "Photographer",
+                 "license": "CC BY 4.0", "kind": "reference-photo", "label": "资料图"}
+        edition = {issue: {"windowEnd": "2026-12-11T05:25:00Z", "stories": [
+            {"id": "without-cover", "level": "A"},
+            {"id": "with-cover", "level": "B", "photo": photo},
+            {"id": "invalid id", "level": "C"},
+        ]}}
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "baseline").mkdir()
+            (root / "baseline" / "news-photo-additions.json").write_text('{"photos": []}')
+            now = datetime(2026, 12, 11, 6, tzinfo=timezone.utc)
+            candidates, _, existing = cover_plan(root, edition, issue, now)
+        self.assertEqual([(job[1], job[2]["id"]) for job in candidates], [(issue, "without-cover")])
+        self.assertIn(photo, existing)
+
     def test_panel_crops_skip_grid_seams_and_keep_article_order(self):
         boxes = list(covers.panel_crops(StubImage(), 4))
         self.assertEqual(len(boxes), 4)

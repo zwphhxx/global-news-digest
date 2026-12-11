@@ -10,7 +10,7 @@ import time
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
-from edition_validation import ISSUE, LEVELS, ROOT, timestamp, validate
+from edition_validation import ISSUE, LEVELS, ROOT, STORY, public_url, timestamp, validate
 from cloud_covers import GENERATED, render_covers
 
 CONTENT = ROOT / "content"
