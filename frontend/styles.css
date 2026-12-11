@@ -31,15 +31,31 @@
   .section-head { padding: 35px 0 19px; border-bottom: 1px solid var(--rule) }
   .section-head h1 { margin: 0 0 8px; font: 800 clamp(32px, 5vw, 53px)/1.15 var(--serif) }
   .range-caption { color: var(--muted); margin: 0; font-size: 13px }
-  .search-form input { min-height: 44px; border: 1px solid var(--control-rule); background: transparent; border-radius: 4px; padding: 5px 8px; font-size: 13px }
-  .search-form { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px }
-  .search-form input[type="search"] { flex: 1 1 230px; max-width: 420px }
-  .search-form input[type="date"] { width: 139px }
+  .search-form { display: grid; align-items: end; gap: 8px; margin-top: 18px }
+  .history-search { grid-template-columns: minmax(0, 420px) repeat(2, minmax(146px, max-content)) minmax(0, max-content) }
+  .search-field { display: grid; min-inline-size: 0; gap: 4px; color: var(--muted); font-size: 13px }
+  .search-form input {
+    display: block; inline-size: 100%; min-inline-size: 0; min-block-size: 44px;
+    border: 1px solid var(--control-rule); background: transparent; border-radius: 4px;
+    padding: 5px 8px; color: var(--ink); font: 16px/1.25 var(--sans);
+  }
+  .search-date-control { position: relative; min-inline-size: 0 }
+  .search-date-control input::-webkit-date-and-time-value { min-height: 1.25em; text-align: start }
+  .search-date-placeholder {
+    display: none; position: absolute; inset-inline-start: 9px; inset-block-start: 50%;
+    transform: translateY(-50%); pointer-events: none; font-size: 16px;
+  }
+  .search-date-control.is-empty:not(:focus-within) .search-date-placeholder { display: block }
+  .search-date-control.is-empty:not(:focus-within) input { color: transparent }
+  .search-date-control.is-empty:not(:focus-within) input::-webkit-datetime-edit { opacity: 0 }
+  .search-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px }
   .search-form button { min-height: 44px; padding: 5px 14px; border: 1px solid var(--accent); border-radius: 4px; background: var(--accent); color: white }
+  .search-actions a { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); font-size: 14px }
   figure img { display: block; width: 100%; height: auto; border-radius: 3px }
   .featured-lead figcaption, .article figcaption { color: var(--muted); font-size: 12px; margin-top: 5px }
   .thumb-frame { margin: 0; flex: 0 0 auto; position: relative; align-self: center }
   .thumb { width: clamp(84px, 12vw, 150px); aspect-ratio: 1.4; object-fit: cover; border-radius: 3px; display: block }
+  .thumb-frame figcaption { margin-top: 3px; color: var(--muted); font: 12px/1.35 var(--sans) }
   .news-row article { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:start; gap:clamp(12px,3vw,32px) }
   .news-row .thumb-frame { align-self:start }
   .news-row .summary { max-width:58em }
@@ -111,7 +127,6 @@
   }
   @media (max-width: 560px) {
     .shell { width: calc(100% - 32px) }
-    .masthead .shell { min-height: 59px; flex-wrap: wrap; justify-content: flex-start; column-gap: 20px; row-gap: 0; padding: 12px 0 7px }
     nav { gap: 1px 16px; font-size: 13px }
     .section-head { padding-top: 26px }
     .news-row h3 { font-size: 18px }
@@ -186,10 +201,6 @@
 @media(max-width:940px) {
   .masthead nav { column-gap:12px }
 }
-@media(max-width:740px) {
-  .masthead .shell { flex-wrap:wrap }
-  .masthead nav { width:100% }
-}
 .byline { display:flex; flex-wrap:wrap; align-items:center; gap:12px; font-size:13px; color:var(--muted) }
 .filter-toggle { min-height:44px; padding:0 17px; border:1px solid var(--accent); border-radius:4px; background:var(--accent); color:white; font-size:14px; font-weight:700; white-space:nowrap }
 .filter-toggle:hover { filter:brightness(.9) }
@@ -227,13 +238,11 @@
 .article .body > p { margin:1em 0 }
 
 @media(max-width:700px) {
-  .masthead .shell { min-height:0; padding-block:10px; gap:5px }
   .article { margin-top:20px }
   .article .body { font-size:17px }
 }
 .save-story { border:0; background:transparent; color:var(--accent); padding:6px 0 6px 8px; font:inherit }
 .save-story[aria-pressed="true"] { font-weight:700 }
-@media(max-width:560px){ .masthead nav { width:100%; justify-content:space-between; column-gap:5px; font-size:13px } }
 
 .visually-hidden { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
 .search-form input::placeholder { color:var(--muted); opacity:1 }
@@ -241,6 +250,32 @@
 .masthead .shell { min-height:86px }
 .masthead nav a { padding:6px 8px }
 .masthead nav a[aria-current] { background:none; color:var(--accent); font-weight:750 }
+.masthead-search,.masthead-more,.masthead-label-short { display:none }
+@media(max-width:740px) {
+  .masthead .shell { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; min-height:0; gap:0; padding-block:4px 0 }
+  .masthead .brand { justify-self:start }
+  .masthead .masthead-search { display:inline-flex; align-items:center; justify-content:center; min-height:44px; min-width:44px; color:var(--muted); font-size:14px }
+  .masthead .masthead-search[aria-current] { color:var(--accent); font-weight:750; text-decoration:underline; text-underline-offset:4px }
+  .masthead .masthead-nav { grid-column:1 / -1; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:0; font-size:13px }
+  .masthead .masthead-nav > a,.masthead-more > summary {
+    display:flex; align-items:center; justify-content:center; gap:4px; min-height:44px; padding:3px 0;
+    border-bottom:2px solid transparent; text-align:center; color:var(--muted);
+  }
+  .masthead .masthead-nav > a[aria-current],.masthead-more:has(a[aria-current]) > summary { color:var(--accent); border-bottom-color:var(--accent); font-weight:750 }
+  .masthead .masthead-nav > .masthead-desktop,.masthead-label-wide { display:none }
+  .masthead-label-short,.masthead-more { display:block }
+  .masthead-more { position:relative }
+  .masthead-more > summary { cursor:pointer }
+  .masthead-more > summary::after { content:""; inline-size:5px; block-size:5px; border:solid currentColor; border-width:0 1px 1px 0; transform:rotate(45deg); margin-block-start:-3px }
+  .masthead-more[open] > summary::after { transform:rotate(225deg); margin-block-start:3px }
+  .masthead-more-links {
+    position:absolute; z-index:3; inset-inline-end:0; inset-block-start:100%;
+    min-inline-size:116px; padding:4px 8px; background:var(--paper); border:1px solid var(--rule);
+  }
+  .masthead-more-links a { display:flex; align-items:center; min-height:44px }
+  .history-search { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .search-keyword,.history-search .search-actions { grid-column:1 / -1 }
+}
 select { cursor:pointer }
 summary::marker { content:"" }
 figure img,.thumb { border-radius:0 }
@@ -305,8 +340,6 @@ figure img,.thumb { border-radius:0 }
 .term-bubble-copy strong { display:block; margin-bottom:3px; color:var(--accent) }
 ::selection { background:#edddd0; color:var(--ink) }
 @media(max-width:700px) {
-  .masthead .shell { min-height:0; padding-block:8px 0 }
-  .masthead nav a { display:inline-flex; justify-content:center; align-items:center; min-width:44px; min-height:44px; padding:3px 0 }
   .article .dek { font-size:18px }
   .progress-row { grid-template-columns: minmax(0,1fr) auto; gap:3px 12px }
   .progress-row time { grid-column:1/-1 }
@@ -394,7 +427,6 @@ figure img,.thumb { border-radius:0 }
   .featured-lead:has(figure:not([data-empty-image])) { grid-template-columns:minmax(0,1fr) clamp(86px,26vw,154px) }
   .featured-lead figure { grid-row:1; align-self:start }
   .featured-lead figure img { aspect-ratio:1.2 }
-  .featured-lead figcaption:not(:has(.lead-image-kind)) { display:none }
   .lead-caption { display:none }
   .lead-image-kind { display:inline }
   .featured-lead h2 { margin-bottom:4px; text-wrap:wrap }
@@ -408,10 +440,6 @@ figure img,.thumb { border-radius:0 }
   .reading-facts > div + div { border-inline-start:0; border-top:1px solid var(--rule) }
   .article .reading-facts > div { padding:9px 12px }
   .featured-header { padding-top:15px }
-}
-@media(max-width:360px) {
-  .masthead nav { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)) minmax(0,1.25fr) repeat(3,minmax(0,1fr)); gap:0 }
-  .masthead nav a { min-width:0; text-align:center; white-space:normal; line-height:1.25 }
 }
 
 /* Full-width topic tracking beneath the headlines. */

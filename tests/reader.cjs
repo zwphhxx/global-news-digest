@@ -78,7 +78,12 @@ location.search='?r=24h';
 vm.runInContext('startNews(topicArchive)', script);
 const secondaryHeadlines = app.innerHTML.split('class="featured-list"')[1];
 assert.equal([...secondaryHeadlines.matchAll(/<img class="thumb"[^>]*loading="lazy"/g)].length, 4);
-assert.doesNotMatch(secondaryHeadlines, /<figcaption>/);
+assert.equal([...secondaryHeadlines.matchAll(/<figcaption><span class="thumb-kind">AI 插画<\/span><\/figcaption>/g)].length, 4);
+assert.match(app.innerHTML, /class="lead-image-kind">AI 主题插画/);
+location.search='?r=24h&view=all';
+vm.runInContext('startNews(topicArchive)',script);
+assert.equal([...app.innerHTML.matchAll(/class="thumb-kind">AI 插画/g)].length, 5);
+assert.equal([...app.innerHTML.matchAll(/class="thumb-frame"/g)].length, 5);
 
 const story = data.editions[0].stories[0];
 ctx.addition = {schema:'NEWS_PHOTO_ADDITIONS_V1',photos:[{editionId:'latest',storyId:story.id,photo:coverPhoto}]};
@@ -92,9 +97,9 @@ vm.runInContext('applyPhotoAdditions(data, addition)',script);
 assert.equal(story.photo.url,'/media/photo.webp');
 location.search='?view=daily&day=2026-12-07';
 vm.runInContext('startNews(data)',script);
-assert.match(app.innerHTML,/<img class="thumb" src="https:\/\/example.org\/media\/photo.webp"[^>]+><\/figure>/);
+assert.match(app.innerHTML,/<img class="thumb" src="https:\/\/example.org\/media\/photo.webp"[^>]+><figcaption><span class="thumb-kind">资料图<\/span><\/figcaption><\/figure>/);
 assert.match(app.innerHTML,/<time class="collection-time"[^>]+>收录 12\/07 23:58<\/time>/);
-assert.doesNotMatch(app.innerHTML,/<figcaption>资料图<\/figcaption>/);
+assert.doesNotMatch(app.innerHTML,/class="thumb-kind">AI 插画/);
 
 const primary = ctx.topicArchive.editions[0].stories[0];
 Object.assign(primary, {
@@ -176,6 +181,18 @@ for (const {groups} of timeLinks) {
 }
 assert.match(app.innerHTML,/<option value="北美" selected>/);
 console.log('Time links preserve active filters, including selections with no results.');
+
+location.search='?search=1&from=2026-12-08&q=时事';
+vm.runInContext('startNews(topicArchive)',script);
+assert.match(app.innerHTML, /<span>开始日期<\/span><span class="search-date-control">\s*<input type="date" name="from" value="2026-12-08"/);
+assert.match(app.innerHTML, /<span>结束日期<\/span><span class="search-date-control is-empty">\s*<input type="date" name="to" value=""/);
+assert.match(app.innerHTML, /<a href="\?search=1">清除筛选<\/a>/);
+assert.equal(nav.get('nav-search-mobile')['aria-current'], 'page');
+location.search='?view=archive';
+vm.runInContext('startNews(topicArchive)',script);
+assert.equal(nav.get('nav-archive-mobile')['aria-current'], 'page');
+assert.equal(nav.get('nav-search-mobile')['aria-current'], undefined);
+console.log('Search date labels, empty state, clear link, and mobile navigation state passed.');
 
 async function testLazyHistory() {
   const [current, previous] = ctx.topicArchive.editions;

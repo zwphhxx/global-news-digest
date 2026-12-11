@@ -219,8 +219,8 @@ function startNews(archive, loadHistory) {
     const hasSize = [photo.width, photo.height].every(value => Number.isInteger(value) && value > 0);
     const size = hasSize ? ` width="${photo.width}" height="${photo.height}"` : "";
     const fullCaption = [esc(caption === "资料图" ? "" : caption), credit, licence].filter(Boolean).join(" · ");
-    const figcaption = small ? "" : withCredit ? fullCaption || illustration :
-      (fullCaption || illustration) && `<span class="lead-caption">${fullCaption || illustration}</span>${illustration ? `<span class="lead-image-kind">${illustration}</span>` : ""}`;
+    const figcaption = small ? `<span class="thumb-kind">${illustration ? "AI 插画" : kind}</span>` : withCredit ? fullCaption || illustration :
+      (fullCaption || illustration) && `<span class="lead-caption">${fullCaption || illustration}</span><span class="lead-image-kind">${kind}</span>`;
     return `<figure class="${small ? "thumb-frame" : "cover"}"><img class="${small ? "thumb" : ""}" src="${esc(url)}" alt="${esc(mediaCaption(photo.alt) || caption || kind)}"${size} loading="${small ? "lazy" : "eager"}" decoding="async">${figcaption ? `<figcaption>${figcaption}</figcaption>` : ""}</figure>`;
   }
   const titledLink = (entry, context) => `<a href="${storyUrl(entry, context)}" data-open-story>${esc(entry.story.title)}</a>`;
@@ -309,11 +309,21 @@ function startNews(archive, loadHistory) {
     toggle.textContent = topicsExpanded ? "收起专题" : `展开全部（${items.length}）`;
   }
   function searchForm(query) {
-    return `<form class="search-form" id="history-search">
-      <input type="search" aria-label="搜索关键词" name="q" placeholder="标题、正文、来源或专题" value="${esc(query.get("q"))}">
-      <input type="date" aria-label="开始日期（北京时间）" name="from" value="${selectDay(query.get("from"))}" max="${today}">
-      <input type="date" aria-label="结束日期（北京时间）" name="to" value="${selectDay(query.get("to"))}" max="${today}">
-      <button type="submit">搜索</button>
+    const hasFilters = ["q", "from", "to", "channel", "region", "level"].some(key => query.get(key));
+    const dateField = (name, label) => {
+      const value = selectDay(query.get(name));
+      return `<label class="search-field"><span>${label}</span><span class="search-date-control${value ? "" : " is-empty"}">
+        <input type="date" name="${name}" value="${value}" max="${today}" aria-description="北京时间">
+        <span class="search-date-placeholder" aria-hidden="true">不限</span>
+      </span></label>`;
+    };
+    return `<form class="search-form history-search" id="history-search">
+      <label class="search-field search-keyword"><span>关键词</span>
+        <input type="search" name="q" placeholder="标题、正文、来源或专题" value="${esc(query.get("q"))}">
+      </label>
+      ${dateField("from", "开始日期")}
+      ${dateField("to", "结束日期")}
+      <div class="search-actions"><button type="submit">搜索</button>${hasFilters ? '<a href="?search=1">清除筛选</a>' : ""}</div>
     </form>`;
   }
   let filtersExpanded;
@@ -775,7 +785,13 @@ function startNews(archive, loadHistory) {
     const dailyView = isDaily(query);
     const searchView = isSearch(query) && !archiveView && !dailyView;
     const voicesView = isVoices(query);
-    for (const [id, active] of [["nav-saved", savedView], ["nav-feed", !voicesView && !savedView && !archiveView && !searchView && !dailyView], ["nav-daily", dailyView], ["nav-voices", voicesView], ["nav-archive", archiveView], ["nav-search", searchView]]) {
+    const homeView = !voicesView && !savedView && !archiveView && !searchView && !dailyView;
+    for (const [id, active] of [
+      ["nav-feed", homeView], ["nav-daily", dailyView], ["nav-voices", voicesView],
+      ["nav-archive", archiveView], ["nav-archive-mobile", archiveView],
+      ["nav-saved", savedView], ["nav-saved-mobile", savedView],
+      ["nav-search", searchView], ["nav-search-mobile", searchView],
+    ]) {
       const link = document.getElementById(id);
       if (!link) continue;
       if (active) link.setAttribute("aria-current", "page");
@@ -893,7 +909,14 @@ function startNews(archive, loadHistory) {
     toggle.setAttribute("aria-expanded", String(filtersExpanded));
     toggle.textContent = filterLabel(filtersExpanded);
   });
+  function updateDatePlaceholder(input) {
+    if (input.matches(".search-date-control input")) {
+      input.parentElement.classList.toggle("is-empty", !input.value);
+    }
+  }
+  app.addEventListener("input", event => updateDatePlaceholder(event.target));
   app.addEventListener("change", event => {
+    updateDatePlaceholder(event.target);
     if (!event.target.matches("#filters select")) return;
     const query = feedQuery(params());
     const {name, value} = event.target;
@@ -1049,6 +1072,17 @@ async function loadNews() {
   }
 }
 watchImages(document.getElementById("app"));
+const moreNavigation = document.querySelector?.(".masthead-more");
+if (moreNavigation) {
+  document.addEventListener("click", event => {
+    if (moreNavigation.open && !moreNavigation.contains(event.target)) moreNavigation.open = false;
+  });
+  moreNavigation.addEventListener("keydown", event => {
+    if (event.key !== "Escape" || !moreNavigation.open) return;
+    moreNavigation.open = false;
+    moreNavigation.querySelector("summary").focus();
+  });
+}
 const initialRoute = new URLSearchParams(location.search);
 // Old dispatch links may include an article destination. Keep its original IDs.
 if (initialRoute.get("view") === "wire") {
