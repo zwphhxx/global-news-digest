@@ -1,5 +1,9 @@
 name: Cloud news publisher
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'content/editions/issue-*.json'
   schedule:
     - cron: '25 * * * *'
   workflow_dispatch:
@@ -39,6 +43,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
+          fetch-depth: 0
       - name: Record checkout base
         id: base
         run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
@@ -58,14 +63,27 @@ jobs:
       - name: Run the production build
         run: python backend/prepare_reader.py
       - name: Commit validated news and media
+        id: commit
         if: env.GND_PREVIEW != 'true'
         run: |
           git add -- content/editions content/media
           if [[ -d content/additions/photo ]]; then git add -- content/additions/photo; fi
           if git diff --cached --quiet; then exit 0; fi
-          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
-            commit -m 'Publish validated cloud news and covers'
-          git push origin HEAD:main
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Publish validated cloud news and covers'
+          echo "candidate=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then exit 0; fi
+            if [[ "$attempt" == 3 ]]; then break; fi
+            git fetch origin main
+            if ! git rebase origin/main; then
+              git rebase --abort
+              exit 1
+            fi
+            python backend/prepare_reader.py
+          done
+          exit 1
       - name: Request and verify public deployment
         if: env.GND_PREVIEW != 'true'
         env:
@@ -80,11 +98,16 @@ jobs:
         if: failure() && env.GND_PREVIEW != 'true' && steps.base.outputs.sha != ''
         env:
           BASE_SHA: ${{ steps.base.outputs.sha }}
+          CANDIDATE_SHA: ${{ steps.commit.outputs.candidate }}
         run: |
           mkdir -p "$RUNNER_TEMP/news-recovery"
-          git add -N -- content/editions content/media
-          if [[ -d content/additions/photo ]]; then git add -N -- content/additions/photo; fi
-          git diff --binary "$BASE_SHA" -- content/editions content/additions/photo content/media > "$RUNNER_TEMP/news-recovery/news.patch"
+          if [[ -n "$CANDIDATE_SHA" ]]; then
+            git diff --binary "$BASE_SHA" "$CANDIDATE_SHA" -- content/editions content/additions/photo content/media > "$RUNNER_TEMP/news-recovery/news.patch"
+          else
+            git add -N -- content/editions content/media
+            if [[ -d content/additions/photo ]]; then git add -N -- content/additions/photo; fi
+            git diff --binary "$BASE_SHA" -- content/editions content/additions/photo content/media > "$RUNNER_TEMP/news-recovery/news.patch"
+          fi
           if [[ -f "$RUNNER_TEMP/news-manifest.json" ]]; then
             cp "$RUNNER_TEMP/news-manifest.json" "$RUNNER_TEMP/news-recovery/"
           fi

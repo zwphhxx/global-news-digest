@@ -7,7 +7,7 @@ from unittest.mock import Mock, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "backend"))
 import cloud_covers as covers
-from cloud_publish import cover_plan
+from cloud_publish import cover_plan, render_selected_covers
 
 
 class StubImage:
@@ -35,6 +35,24 @@ class CloudCovers(unittest.TestCase):
             candidates, _, existing = cover_plan(root, edition, issue, now)
         self.assertEqual([(job[1], job[2]["id"]) for job in candidates], [(issue, "without-cover")])
         self.assertIn(photo, existing)
+
+    def test_cover_retry_keeps_completed_and_source_only_jobs_out_of_second_pass(self):
+        issue = "issue-20261211t0525z"
+        jobs = [(0, issue, {"id": name, "sourcePhotoOnly": name == "source-only"})
+                for name in ("first", "source-only", "retry-1", "retry-2", "retry-3", "retry-4", "retry-5")]
+        saved = []
+
+        def render(content, batch, secret, api, existing, record):
+            if len(batch) == len(jobs):
+                record({"editionId": issue, "storyId": "first", "photo": {"url": "/media/first.webp"}})
+
+        with patch("cloud_publish.render_covers", side_effect=render) as render_batch:
+            render_selected_covers(Path("."), jobs, "unused", [], saved.append)
+        first, second = render_batch.call_args_list
+        self.assertEqual(first.args[1], jobs)
+        self.assertEqual([job[2]["id"] for job in second.args[1]],
+                         ["retry-1", "retry-2", "retry-3", "retry-4"])
+        self.assertEqual(second.args[4], [saved[0]["photo"]])
 
     def test_panel_crops_skip_grid_seams_and_keep_article_order(self):
         boxes = list(covers.panel_crops(StubImage(), 4))

@@ -124,6 +124,22 @@ def select_cover_jobs(candidates, limit, target, now):
     return selected
 
 
+def render_selected_covers(content, selected, secret, existing, save_row):
+    completed = {}
+
+    def record(row):
+        save_row(row)
+        completed[key(row)] = row["photo"]
+
+    render_covers(content, selected, secret, request_openai, existing, record)
+    pending = [job for job in selected
+               if not job[2].get("sourcePhotoOnly") and (job[1], job[2]["id"]) not in completed]
+    if pending:
+        retry = pending[:4]
+        print(f"Retrying {len(retry)} unfinished covers")
+        render_covers(content, retry, secret, request_openai, [*existing, *completed.values()], record)
+
+
 def request_openai(endpoint, payload, secret, timeout):
     req = Request(
         "https://api.openai.com/v1/" + endpoint, method="POST",
@@ -212,7 +228,8 @@ def main():
     now = datetime.now(timezone.utc)
     # A new submission can attempt its whole issue up to the workflow limit.
     # The smaller hourly budget applies to recovery across the archive.
-    default_limit = "12" if edition else os.getenv("GND_MAX_IMAGES") or "6"
+    fresh_publication = edition is not None or os.getenv("GITHUB_EVENT_NAME") == "push"
+    default_limit = "12" if fresh_publication else os.getenv("GND_MAX_IMAGES") or "6"
     limit = int(inputs.get("max_images") or default_limit)
     if not 1 <= limit <= 12:
         raise ValueError("max_images must be from 1 to 12")
@@ -239,7 +256,7 @@ def main():
                 write(CONTENT / "additions/photo" / issue / (story + ".json"), row)
                 expected.append(row)
 
-            render_covers(CONTENT, selected, secret, request_openai, existing, save_row)
+            render_selected_covers(CONTENT, selected, secret, existing, save_row)
         else:
             print("Cover queue pending: repository secret GND_OPENAI_API_KEY is absent")
     covered = {key(row) for row in expected}
@@ -249,6 +266,10 @@ def main():
             pending.append((issue, story["id"]))
     for issue, story in pending[:limit]:
         print(f"Cover pending: {issue}/{story}")
+    attempted_pending = [story["id"] for _, issue, story in selected
+                         if not story.get("sourcePhotoOnly") and (issue, story["id"]) not in covered]
+    if attempted_pending and not args.preview:
+        print(f"::warning title=News covers pending::{len(attempted_pending)} attempted covers remain in the backlog")
     added = [row for row in expected if key(row) not in previous_keys]
     originals = sum(row["photo"]["kind"] != "editorial-illustration" for row in added)
     print(f"New covers: {len(added)} ({originals} source photographs, "
