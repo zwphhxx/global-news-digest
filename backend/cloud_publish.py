@@ -135,11 +135,25 @@ def cover_plan(content, editions, target, now):
                 print(f"Existing cover addition requires review: {issue}/{story['id']}")
                 continue
             candidates.append((end, issue, story))
-    recent = now - timedelta(hours=48)
-    candidates.sort(key=lambda x: (x[0] < recent, bool(x[2].get("sourcePhotoOnly")),
-                                   LEVELS.index(x[2]["level"]), -x[0].timestamp()))
+    candidates.sort(key=lambda job: (bool(job[2].get("sourcePhotoOnly")), -job[0].timestamp(),
+                                     LEVELS.index(job[2]["level"])))
     existing.extend(story.get("photo") for edition in editions.values() for story in edition["stories"])
     return candidates, expected, existing
+
+
+def select_cover_jobs(candidates, limit, target, now):
+    selected = candidates[:limit]
+    if target or limit < 2 or len(selected) < limit:
+        return selected
+    # Keep one slot available for earlier editions even when new stories fill the queue.
+    cutoff = now - timedelta(hours=2)
+    older_missing = [job for job in candidates[limit - 1:] if job[0] < cutoff and not job[2].get("sourcePhotoOnly")]
+    if older_missing:
+        hour = now.strftime("%Y-%m-%dT%H")
+        reserved = min(older_missing, key=lambda job: sha256(f"{hour}:{job[1]}:{job[2]['id']}".encode()).digest())
+        if selected[-1][0] >= cutoff or selected[-1][2].get("sourcePhotoOnly"):
+            selected[-1] = reserved
+    return selected
 
 
 def request_openai(endpoint, payload, secret, timeout):
@@ -228,7 +242,10 @@ def main():
     frozen = inputs.get("edition_json", "").strip()
     edition = json.loads(frozen) if frozen else None
     now = datetime.now(timezone.utc)
-    limit = int(inputs.get("max_images") or os.getenv("GND_MAX_IMAGES") or "6")
+    # A new submission can attempt its whole issue up to the workflow limit.
+    # The smaller hourly budget applies to recovery across the archive.
+    default_limit = "12" if edition else os.getenv("GND_MAX_IMAGES") or "6"
+    limit = int(inputs.get("max_images") or default_limit)
     if not 1 <= limit <= 12:
         raise ValueError("max_images must be from 1 to 12")
     if edition:
@@ -243,7 +260,8 @@ def main():
     if target and target not in editions:
         raise ValueError("Requested issue is missing from main")
     candidates, expected, existing = cover_plan(CONTENT, editions, target, now)
-    print(f"Missing covers: {len(candidates)}; selected: {min(len(candidates), limit)}")
+    selected = select_cover_jobs(candidates, limit, target, now)
+    print(f"Missing covers: {len(candidates)}; selected: {len(selected)}")
     previous_keys = {key(row) for row in expected}
     secret = os.getenv("GND_OPENAI_API_KEY")
     if candidates and not args.preview:
@@ -253,7 +271,7 @@ def main():
                 write(CONTENT / "additions/photo" / issue / (story + ".json"), row)
                 expected.append(row)
 
-            render_covers(CONTENT, candidates[:limit], secret, request_openai, existing, save_row)
+            render_covers(CONTENT, selected, secret, request_openai, existing, save_row)
         else:
             print("Cover queue pending: repository secret GND_OPENAI_API_KEY is absent")
     covered = {key(row) for row in expected}
