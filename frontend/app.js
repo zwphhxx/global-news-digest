@@ -153,18 +153,17 @@ function startNews(archive, loadHistory) {
         return (!from || date >= from) && (!to || date <= to);
       }));
     }
-    const date = query.get("day");
-    const range = rangeFor(query);
-    return unique(allEntries.filter(entry => {
-      const publishedDay = dateOf(entry.time);
-      switch (range) {
-        case "today": return publishedDay === today;
-        case "yesterday": return publishedDay === yesterday;
-        case "3d": return publishedDay >= dayBefore && publishedDay <= today;
-        case "date": return publishedDay === date;
-        default: return entry.time >= currentTime - dayMs && entry.time <= currentTime;
-      }
-    }));
+    return unique(allEntries.filter(entry => inRange(entry.time, query)));
+  }
+  function inRange(time, query) {
+    const publishedDay = dateOf(time);
+    switch (rangeFor(query)) {
+      case "today": return publishedDay === today;
+      case "yesterday": return publishedDay === yesterday;
+      case "3d": return publishedDay >= dayBefore && publishedDay <= today;
+      case "date": return publishedDay === query.get("day");
+      default: return time >= currentTime - dayMs && time <= currentTime;
+    }
   }
   function matching(entries, query) {
     const channel = query.get("channel");
@@ -180,7 +179,7 @@ function startNews(archive, loadHistory) {
       return words.every(word => text.includes(word));
     });
   }
-  function featured(entries) {
+  function featuredGroups(entries) {
     const groups = new Map();
     for (const entry of entries) {
       const {story} = entry;
@@ -193,8 +192,12 @@ function startNews(archive, loadHistory) {
       group.priority = Math.max(group.priority, priority);
       groups.set(key, group);
     }
-    return [...groups.values()].sort((a, b) => a.rank - b.rank || b.priority - a.priority || b.latest.time - a.latest.time)
-      .slice(0, 5).map(group => group.latest);
+    return [...groups.values()].map(({latest, rank, priority}) => ({
+      entry: latest, rank, priority, time: latest.time, column: "news",
+    }));
+  }
+  function featured(entries) {
+    return selectHomeStories(featuredGroups(entries)).map(item => item.entry);
   }
   function collectionTime(edition, compact = false) {
     const time = readTimestamp(edition.publishedAt);
@@ -249,18 +252,25 @@ function startNews(archive, loadHistory) {
     const why = textList(story.why)[0];
     return `${update ? `<p class="highlight-update"><strong>本次新增</strong> ${esc(update)}</p>` : ""}${why && paragraphKey(why) !== paragraphKey(update || "") ? `<p class="highlight-why"><strong>为什么重要</strong> ${esc(why)}</p>` : ""}`;
   }
-  function highlights(entries, query, columns) {
-    const [first, ...others] = entries;
-    if (!first) return '<p class="empty">当前时段没有可展示的要闻。</p>' + columns;
-    const {story} = first;
-    const secondary = others.map(entry => `<li><article>
-      <div>${storyMeta(entry)}<h3>${titledLink(entry, query)}</h3></div>${thumbnail(entry.story)}
-      <div class="featured-notes">${highlightNotes(entry.story)}${topicLink(entry.story)}</div>
+  function highlightTitle(item, query) {
+    return item.url
+      ? `<a href="${item.url}">${esc(item.entry.story.title)}</a>`
+      : titledLink(item.entry, query);
+  }
+
+  function highlights(items, query) {
+    const [first, ...others] = items;
+    if (!first) return '<p class="empty">当前时段没有可展示的要闻。</p>';
+    const {entry} = first;
+    const {story} = entry;
+    const secondary = others.map(item => `<li data-home-source="${item.column}"><article>
+      <div>${storyMeta(item.entry)}<h3>${highlightTitle(item, query)}</h3></div>${thumbnail(item.entry.story)}
+      <div class="featured-notes">${highlightNotes(item.entry.story)}${item.column === "news" ? topicLink(item.entry.story) : ""}</div>
     </article></li>`).join("");
-    return `<section aria-label="新闻列表"><article class="featured-lead">
-      <div class="lead-heading">${storyMeta(first)}<h2>${titledLink(first, query)}</h2></div>${picture(story, story.photo, "lead")}
-      <div class="lead-notes">${highlightNotes(story)}${topicLink(story)}</div>
-    </article></section>${columns}${secondary ? `<ul class="featured-list" aria-label="其余要闻">${secondary}</ul>` : ""}`;
+    return `<section aria-label="首页要闻"><article class="featured-lead" data-home-source="${first.column}">
+      <div class="lead-heading">${storyMeta(entry)}<h2>${highlightTitle(first, query)}</h2></div>${picture(story, story.photo, "lead")}
+      <div class="lead-notes">${highlightNotes(story)}${first.column === "news" ? topicLink(story) : ""}</div>
+    </article>${secondary ? `<ul class="featured-list">${secondary}</ul>` : ""}</section>`;
   }
   function row(entry, query) {
     const {story} = entry;
@@ -346,41 +356,82 @@ function startNews(archive, loadHistory) {
   }
   let filtersExpanded;
   const filterLabel = open => open ? "收起筛选" : "筛选新闻";
-  function homeColumnPanels() {
-    return `<div class="home-columns">${Object.entries(reportColumns).map(([view, column]) =>
-      `<section class="home-column" data-home-column="${view}"><header><h2>${column.title}</h2><a class="reading-link" href="?view=${view}">查看栏目</a></header><time hidden></time><ul></ul></section>`
-    ).join("")}</div>`;
+  function homeDocument(value) {
+    try {
+      const url = new URL(value);
+      return url.hostname.replace(/^www\./u, "") + url.pathname.replace(/\/$/u, "");
+    } catch { return ""; }
   }
 
-  function fillHomeColumns(headlines) {
-    const newsIDs = new Set(headlines.map(entry => entry.story.id));
-    const normalize = title => title.replace(/^热搜[｜|]/u, "").replace(/[\s\p{P}]/gu, "").toLowerCase();
-    const newsTitles = new Set(headlines.map(entry => normalize(entry.story.title)));
-    for (const [view, column] of Object.entries(reportColumns)) {
-      const panel = app.querySelector(`[data-home-column="${view}"] ul`);
-      if (!panel) continue;
-      loadReportData(column).then(data => {
-        if (!panel.isConnected) return;
-        const report = data.reports.find(row => row.sections?.length);
-        if (!report) return;
-        const topics = report.sections.map((section, index) => ({
-          section, index, title: report.sections.length === 1 ? report.headline : section.title,
-        })).filter(({section, title}) => !newsTitles.has(normalize(title))
-          && !asArray(section.relatedNews).some(related => newsIDs.has(related.story))).slice(0, 2);
-        const time = readTime(report.windowEnd);
-        const timestamp = panel.previousElementSibling;
-        if (time !== null && topics.length) {
-          timestamp.dateTime = new Date(time).toISOString();
-          timestamp.textContent = `${timeText(time)}（北京时间）`;
-          timestamp.hidden = false;
-        }
-        panel.innerHTML = topics.map(({title, index}) => {
-          const url = href(new URLSearchParams({view, [column.prefix + "Issue"]: report.id}));
-          return `<li><a href="${url}#article-section-${index + 1}">${esc(title)}</a></li>`;
-        }).join("");
-      }).catch(() => {});
+  function selectHomeStories(items) {
+    const selected = [];
+    const titles = new Set();
+    const cutoff = 12;
+    const titleKey = title => searchText(title).replace(/^热搜[｜|]/u, "").replace(/[\s\p{P}]/gu, "");
+    const prioritized = [...items].sort((a, b) => a.rank - b.rank || b.priority - a.priority || b.time - a.time);
+    const haveImportant = prioritized.some(item => item.rank < 2);
+    for (const item of prioritized) {
+      if (item.rank > 0 && selected.length >= cutoff) break;
+      if (item.rank === 2 && (haveImportant ? item.priority === 0 : selected.length >= 5)) continue;
+      const key = titleKey(item.entry.story.title);
+      if (titles.has(key)) continue;
+      if (selected.some(previous => {
+        if (previous.column === item.column) return false;
+        const news = previous.column === "news" ? previous : item.column === "news" ? item : null;
+        if (!news) return false;
+        const report = news === item ? previous : item;
+        const document = homeDocument(news.entry.story.url);
+        return report.related?.includes(news.entry.story.id) || (document && report.documents?.includes(document));
+      })) continue;
+      selected.push(item);
+      titles.add(key);
     }
+    return selected;
   }
+
+  function reportHomeRank(view, section) {
+    const stated = rankOrder.indexOf(section.homepageLevel);
+    if (stated >= 0) return stated;
+    const title = section.title || "";
+    if (view === "companies" && asArray(section.sources).some(source => source?.role === "primary")
+      && /财报|财季|业绩指引|年度营收|月度营收|[0-9一二三四五六七八九十]+月营收|量产|重大投资|收购完成|完成收购|监管批准|签署|合作推进/u.test(title)) return 1;
+    if (view === "voices" && section.kind === "trend" && section.trendContext?.sources?.length
+      && /股市.{0,5}(暴跌|重挫)|美股.{0,5}(暴跌|重挫)|央行.{0,6}(加息|降息)|选举.{0,5}(结果|当选)|停火协议|重大灾害/u.test(title)) return 1;
+    if (view === "voices" && section.kind === "statement"
+      && /央行|国家统计局|联合国|卫生组织|退出|停火|应急通报/u.test(title)) return 1;
+    return 2;
+  }
+
+  function addHomeReports(query, news, update) {
+    const element = app.querySelector("#homepage-reports");
+    if (!element) return;
+    const columns = Object.entries(reportColumns);
+    Promise.allSettled(columns.map(([, column]) => loadReportData(column))).then(results => {
+      if (!element.isConnected) return;
+      const candidates = results.flatMap((result, position) => {
+        if (result.status !== "fulfilled") return [];
+        const [view, column] = columns[position];
+        return result.value.reports.flatMap(report => {
+          const time = readTime(report.windowEnd);
+          if (time === null || !inRange(time, query)) return [];
+          return asArray(report.sections).flatMap((section, index) => {
+            const title = report.sections.length === 1 ? report.headline : section.title;
+            const rank = reportHomeRank(view, {...section, title});
+            if (!title || rank > 1) return [];
+            const sources = [...asArray(section.trendContext?.sources), ...asArray(section.sources)];
+            const story = {title, channel: column.title, source: sources[0]?.label || "",
+              update: section.trendContext?.text || section.paragraphs?.[0], why: section.paragraphs?.[1], photo: section.photo};
+            const url = href(new URLSearchParams({view, [column.prefix + "Issue"]: report.id}));
+            return [{entry: {story, edition: {publishedAt: report.windowEnd}}, column: view, time, rank, priority: 0,
+              url: `${url}#article-section-${index + 1}`, related: asArray(section.relatedNews).map(related => related.story),
+              documents: sources.map(source => homeDocument(source.url)).filter(Boolean)}];
+          });
+        });
+      });
+      update(element, selectHomeStories([...news, ...candidates]));
+    });
+  }
+
   function renderTopic(query, entries) {
     const [latest] = entries;
     const heading = topicLabel(latest?.story || {}) || "专题";
@@ -466,14 +517,19 @@ function startNews(archive, loadHistory) {
     const showFilters = filtersExpanded ?? true;
     const recentTime = allEntries[0]?.time;
     if (general && !isAllNews(query)) {
-      const headlines = featured(entriesShown);
+      const news = featuredGroups(entriesShown);
+      const headlines = selectHomeStories(news);
       const range = rangeFor(query);
+      const caption = count => `${rangeNames.get(range) || "过去 24 小时"}要闻 · 精选 ${count} 条${recentTime != null ? ` · 新闻最近出刊 ${timeText(recentTime)}（北京时间）` : ""}`;
       app.innerHTML = `<header class="featured-header">
-        <h1>首页</h1>
-        <p class="range-caption">${rangeNames.get(range) || "过去 24 小时"}要闻 · 精选 ${headlines.length} 条${recentTime != null ? ` · 最近出刊 ${timeText(recentTime)}（北京时间）` : ""}</p>
-      </header>${highlights(headlines, query, homeColumnPanels())}${renderTopics(entriesShown, query)}
+        <h1>首页</h1><p class="range-caption" id="homepage-caption">${caption(headlines.length)}</p>
+      </header><div id="homepage-reports">${highlights(headlines, query)}</div>${renderTopics(entriesShown, query)}
       <p class="all-news-link"><a class="reading-link" href="${rangeUrl(range, query.get("day"), true)}">查看全部 ${entries.length} 条新闻</a></p>`;
-      fillHomeColumns(headlines);
+      addHomeReports(query, news, (element, items) => {
+        if (!items.some(item => item.column !== "news")) return;
+        element.innerHTML = highlights(items, query);
+        app.querySelector("#homepage-caption").textContent = caption(items.length);
+      });
       return;
     }
     const heading = edition ? entries[0]?.edition.label || "简报" : "全球新闻";
