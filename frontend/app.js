@@ -246,7 +246,7 @@ function startNews(archive, loadHistory, indexed = false) {
     const processingNote = /^(?:等比例缩小|等比缩小|已压缩|压缩后|已转码|WebP\s*(?:压缩|转码)|已裁切|待补图)$/iu;
     return value.split(/\s+·\s+/u).map(part => part.trim()).filter(part => part && !processingNote.test(part)).join(" · ");
   }
-  function picture(story, photo = story.photo, placement = "detail", homePosition = null) {
+  function picture(story, photo = story.photo, placement = "detail", listPosition = null) {
     const url = safeUrl(photo?.url, true);
     const cover = photo === story.photo;
     if (!url || (cover && !photoPriority(photo))) return "";
@@ -279,9 +279,9 @@ function startNews(archive, loadHistory, indexed = false) {
       photo.credit && ref(source, photo.credit),
       photo.license && ref(licenseLink, photo.license)
     ].filter(Boolean).join(" · ") : "";
-    const eager = !small || (homePosition !== null && homePosition < 3);
-    const priority = homePosition === 0 ? ' fetchpriority="high"' : "";
-    const pending = homePosition !== null ? " data-image-pending" : "";
+    const eager = !small || (listPosition !== null && listPosition < 3);
+    const priority = placement === "lead" && listPosition === 0 ? ' fetchpriority="high"' : "";
+    const pending = listPosition !== null ? " data-image-pending" : "";
     return `<figure class="${small ? "thumb-frame" : "cover"}"${pending}><img class="${small ? "thumb" : ""}" src="${esc(url)}" alt="${esc(description)}"${size}${responsive} loading="${eager ? "eager" : "lazy"}"${priority} decoding="async"><figcaption class="media-caption"><span class="media-kind">${kind}</span>${notes ? ` · ${notes}` : ""}</figcaption></figure>`;
   }
   const titledLink = (entry, context) => indexed
@@ -318,9 +318,9 @@ function startNews(archive, loadHistory, indexed = false) {
       <div class="lead-notes">${highlightNotes(story)}${first.column === "news" ? topicLink(story) : ""}</div>
     </article>${secondary ? `<ul class="featured-list">${secondary}</ul>` : ""}</section>`;
   }
-  function row(entry, query) {
+  function row(entry, query, index) {
     const {story} = entry;
-    return `<li class="news-row"><article><div>${storyMeta(entry)}<h3>${titledLink(entry, query)}</h3><p class="summary">${esc(story.summary)}</p></div>${thumbnail(story)}</article></li>`;
+    return `<li class="news-row"><article><div>${storyMeta(entry)}<h2>${titledLink(entry, query)}</h2><p class="summary">${esc(story.summary)}</p></div>${picture(story, story.photo, "thumbnail", index)}</article></li>`;
   }
   function options(label, field, values, query) {
     const selected = query.get(field);
@@ -672,15 +672,15 @@ function startNews(archive, loadHistory, indexed = false) {
       return;
     }
     const heading = edition ? entries[0]?.edition.label || "简报" : "全球新闻";
-    const caption = edition ? `${entries.length} 条 · 按本站收录时间倒序` : rangeCaption(query, entries);
+    const caption = edition ? `${entriesShown.length} 条 · 按本站收录时间倒序` : rangeCaption(query, entriesShown);
     app.innerHTML = `<header class="section-head list-header">${edition ? '<a class="back" href="?view=archive">返回按期归档</a>' : ""}
       <div class="list-title-row"><h1>${esc(heading)}</h1>
         <button class="filter-toggle" type="button" aria-controls="edition-filters" aria-expanded="${showFilters}">${filterLabel(showFilters)}</button>
       </div><p class="range-caption">${esc(caption)}</p>
       <div class="edition-filters" id="edition-filters"${showFilters ? "" : " hidden"}>${general ? rangeBar(query) : ""}${filters(entries, query)}${general ? dateJump(query) : ""}</div></header>
-      <div class="feed"><section aria-label="新闻列表"><div class="feed-meta"><h2>${general ? "全部新闻" : "报道列表"}</h2><span class="count">${entriesShown.length} 条</span></div>
-      ${entriesShown.length ? `<ul class="news-list">${entriesShown.map(entry => row(entry, query)).join("")}</ul>` : '<p class="empty">当前范围没有匹配的新闻。</p>'}
-      </section></div>`;
+      <section class="feed news-feed" aria-label="新闻列表">
+      ${entriesShown.length ? `<ul class="news-list">${entriesShown.map((entry, index) => row(entry, query, index)).join("")}</ul>` : '<p class="empty">当前范围没有匹配的新闻。</p>'}
+      </section>`;
   }
   function archiveDays() {
     const dated = new Map();

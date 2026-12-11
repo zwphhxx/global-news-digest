@@ -70,7 +70,8 @@ assert.doesNotMatch(app.innerHTML,/one-story专用标题|prior-topic-1专用标�
 
 location.search='?r=24h&view=all';
 vm.runInContext('startNews(topicArchive)', script);
-assert.match(app.innerHTML,/全部新闻/);
+assert.match(app.innerHTML,/<h1>全球新闻<\/h1>/);
+assert.doesNotMatch(app.innerHTML,/<h2>全部新闻<\/h2>/);
 assert.match(app.innerHTML,/one-story专用标题/);
 assert.match(app.innerHTML,/prior-topic-1专用标题/);
 assert.match(app.innerHTML,/view=all&amp;r=24h&amp;issue=current&amp;story=current-topic-1/);
@@ -222,10 +223,10 @@ async function testLazyHistory() {
   assert.match(app.innerHTML,/正在读取新闻归档/);
   location.search='?r=24h&view=all';
   testEvents.popstate();
-  assert.match(app.innerHTML,/全部新闻/);
+  assert.match(app.innerHTML,/<h1>全球新闻<\/h1>/);
   resolveHistory({demo:true, editions:[current, previous]});
   await new Promise(resolve => setImmediate(resolve));
-  assert.match(app.innerHTML,/全部新闻/);
+  assert.match(app.innerHTML,/<h1>全球新闻<\/h1>/);
   location.search='?topic=topic-1';
   testEvents.popstate();
   assert.match(app.innerHTML,/prior-topic-1专用标题/);
