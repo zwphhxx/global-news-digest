@@ -204,7 +204,7 @@ function startNews(archive, loadHistory) {
     const processingNote = /^(?:等比例缩小|等比缩小|已压缩|压缩后|已转码|WebP\s*(?:压缩|转码)|已裁切|待补图)$/iu;
     return value.split(/\s+·\s+/u).map(part => part.trim()).filter(part => part && !processingNote.test(part)).join(" · ");
   }
-  function picture(story, withCredit = false, photo = story.photo, small = false) {
+  function picture(story, photo = story.photo, placement = "detail") {
     const url = safeUrl(photo?.url, true);
     const cover = photo === story.photo;
     if (!url || (cover && !photoPriority(photo))) return "";
@@ -212,19 +212,21 @@ function startNews(archive, loadHistory) {
     const source = safeUrl(photo.creditUrl);
     const licenseLink = safeUrl(photo.licenseUrl);
     const ref = (url, name) => url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(name)}</a>` : esc(name);
-    const credit = photo.credit ? ref(withCredit ? source : "", photo.credit) : "";
-    const licence = withCredit && photo.license ? ref(licenseLink, photo.license) : "";
     const illustration = photo.kind === "editorial-illustration" ? "AI 主题插画" : "";
     const kind = illustration || (photoPriority(photo) === 2 ? "现场照片" : "资料图");
     const hasSize = [photo.width, photo.height].every(value => Number.isInteger(value) && value > 0);
     const size = hasSize ? ` width="${photo.width}" height="${photo.height}"` : "";
-    const fullCaption = [esc(caption === "资料图" ? "" : caption), credit, licence].filter(Boolean).join(" · ");
-    const figcaption = small ? `<span class="thumb-kind">${illustration ? "AI 插画" : kind}</span>` : withCredit ? fullCaption || illustration :
-      (fullCaption || illustration) && `<span class="lead-caption">${fullCaption || illustration}</span><span class="lead-image-kind">${kind}</span>`;
-    return `<figure class="${small ? "thumb-frame" : "cover"}"><img class="${small ? "thumb" : ""}" src="${esc(url)}" alt="${esc(mediaCaption(photo.alt) || caption || kind)}"${size} loading="${small ? "lazy" : "eager"}" decoding="async">${figcaption ? `<figcaption>${figcaption}</figcaption>` : ""}</figure>`;
+    const small = placement === "thumbnail";
+    const alt = mediaCaption(photo.alt) || caption;
+    const description = placement !== "detail" && illustration && alt ? `${illustration}：${alt}` : alt || kind;
+    const figcaption = placement === "detail"
+      ? [esc(caption === "资料图" ? "" : caption), photo.credit && ref(source, photo.credit),
+        photo.license && ref(licenseLink, photo.license)].filter(Boolean).join(" · ") || illustration
+      : "";
+    return `<figure class="${small ? "thumb-frame" : "cover"}"><img class="${small ? "thumb" : ""}" src="${esc(url)}" alt="${esc(description)}"${size} loading="${small ? "lazy" : "eager"}" decoding="async">${figcaption ? `<figcaption>${figcaption}</figcaption>` : ""}</figure>`;
   }
   const titledLink = (entry, context) => `<a href="${storyUrl(entry, context)}" data-open-story>${esc(entry.story.title)}</a>`;
-  const thumbnail = story => picture(story, false, story.photo, true);
+  const thumbnail = story => picture(story, story.photo, "thumbnail");
   function topicLink(story, label) {
     const id = topicId(story);
     const count = countTopic(id);
@@ -244,7 +246,7 @@ function startNews(archive, loadHistory) {
       <div class="featured-notes">${highlightNotes(entry.story)}${topicLink(entry.story)}</div>
     </article></li>`).join("");
     return `<section aria-label="新闻列表"><article class="featured-lead">
-      <div class="lead-heading">${storyMeta(first)}<h2>${titledLink(first, query)}</h2></div>${picture(story)}
+      <div class="lead-heading">${storyMeta(first)}<h2>${titledLink(first, query)}</h2></div>${picture(story, story.photo, "lead")}
       <div class="lead-notes">${highlightNotes(story)}${topicLink(story)}</div>
     </article>${secondary ? `<ul class="featured-list">${secondary}</ul>` : ""}</section>`;
   }
@@ -525,7 +527,7 @@ function startNews(archive, loadHistory) {
     };
     const explainer = story.explainerImage;
     const supportingImage = explainer?.credit && explainer.license && ["concept-illustration", "data-visual", "ai-illustration"].includes(explainer.kind)
-      ? picture(story, true, explainer) : "";
+      ? picture(story, explainer) : "";
     const sections = asArray(story.sections).filter(part => part?.title).map(part => {
       const paragraphs = newText(part.paragraphs, seen);
       return section(part.title, articleReportParagraphs(paragraphs, renderText), part.sourceUrls);
@@ -555,9 +557,9 @@ function startNews(archive, loadHistory) {
     const shot = story.sourceScreenshot;
     const source = safeUrl(shot?.creditUrl);
     const evidence = safeUrl(shot?.url, true) && source && new URL(source).origin !== production && shot?.credit && shot?.license
-      ? `<details><summary>查看原始来源截图</summary>${picture(story, true, shot)}</details>` : "";
+      ? `<details><summary>查看原始来源截图</summary>${picture(story, shot)}</details>` : "";
     const illustration = story.photo?.kind === "ai-illustration" && /^AI\s*示意图/u.test(story.photo.label || "") && story.photo.credit && story.photo.license
-      ? `<details><summary>查看 AI 示意图</summary>${picture(story, true, {...story.photo})}</details>` : "";
+      ? `<details><summary>查看 AI 示意图</summary>${picture(story, {...story.photo})}</details>` : "";
     return `${evidence}${illustration}`;
   }
   function glossaryEntries(story) {
@@ -699,7 +701,7 @@ function startNews(archive, loadHistory) {
     const sameContext = history.state?.reader === true;
     app.innerHTML = `<article class="article"><a class="back" href="${href(back)}"${sameContext ? " data-back-feed" : ""}>返回${isVoices(back) ? "全球声音" : back.get("view") === "saved" ? "稍后读" : isDaily(back) ? "每日重大事件" : isSearch(back) ? "搜索结果" : query.get("topic") ? "专题" : back.has("edition") ? "本期简报" : isAllNews(back) ? "全部新闻" : "要闻"}</a>
       <div class="desk">${esc(story.channel || story.category)}</div><h1 tabindex="-1">${esc(story.title)}</h1><div class="byline">${safeUrl(story.url) ? `<a target="_blank" rel="noopener noreferrer" href="${esc(safeUrl(story.url))}">${esc(story.source || "来源报道")}</a>` : ""}${sourceTime(story)}${collectionTime(entry.edition)}<button class="save-story" type="button" data-save="${esc(accessKey(entry))}" aria-pressed="${savedArticles().has(accessKey(entry))}">${savedArticles().has(accessKey(entry)) ? "已收藏" : "收藏"}</button></div>${dek}${quickNotes}
-      ${picture(story, true)}
+      ${picture(story)}
       <div class="body">${body}${supportingVisuals(story)}${articleGlossary(terms)}
       ${citations.list ? `<h2>原文与来源</h2><ol class="all-links">${citations.list}</ol>` : ""}${articleTopic(entry, back)}</div>
       ${prev || next ? `<nav class="pager" aria-label="连续阅读"><div>${prev ? `<small>上一条</small>${titledLink(prev, back)}` : ""}</div><div>${next ? `<small>下一条</small>${titledLink(next, back)}` : ""}</div></nav>` : ""}</article>`;

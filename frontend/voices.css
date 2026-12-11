@@ -34,11 +34,17 @@
 .voices-archive-day h2 { margin: 19px 0 8px; font: 750 23px/1.45 var(--serif) }
 .voices-archive-list, .voices-archive-topics { margin: 0; padding: 0; list-style: none }
 .voices-archive-item { display: grid; grid-template-columns: 68px minmax(0, 1fr); gap: 12px; padding: 15px 0; border-top: 1px solid var(--rule) }
+.voices-archive-item:has(.voices-archive-photo) { grid-template-columns: 68px minmax(0, 1fr) auto }
+.voices-archive-photo { align-self: start; display: block }
 .voices-archive-time { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums }
 .voices-archive-copy h3 { margin: 0; font: 750 clamp(19px, 2.5vw, 24px)/1.45 var(--serif) }
 .voices-archive-topics { margin-top: 7px; display: flex; flex-wrap: wrap; gap: 0 16px }
 .voices-archive-topics a { display: inline-block; padding: 5px 0; color: var(--accent); font-size: 14px }
 .voices-archive a:hover { text-decoration: underline }
 @media (max-width: 590px) {
-  .voices-archive-item { grid-template-columns: minmax(0, 1fr); gap: 4px }
+  .voices-archive-item { grid-template-columns: minmax(0, 1fr); gap: 4px 12px }
+  .voices-archive-item:has(.voices-archive-photo) { grid-template-columns: minmax(0, 1fr) auto }
+  .voices-archive-copy { display: contents }
+  .voices-archive-time, .voices-archive-topics, .voices-archive-copy .voices-coverage { grid-column: 1 / -1 }
+  .voices-archive-photo { grid-column: 2; grid-row: 2 }
 }

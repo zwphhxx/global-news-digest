@@ -53,10 +53,9 @@
   .search-form button { min-height: 44px; padding: 5px 14px; border: 1px solid var(--accent); border-radius: 4px; background: var(--accent); color: white }
   .search-actions a { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); font-size: 14px }
   figure img { display: block; width: 100%; height: auto; border-radius: 3px }
-  .featured-lead figcaption, .article figcaption { color: var(--muted); font-size: 12px; margin-top: 5px }
+  .article figcaption { color: var(--muted); font-size: 12px; margin-top: 5px }
   .thumb-frame { margin: 0; flex: 0 0 auto; position: relative; align-self: center }
-  .thumb { width: clamp(84px, 12vw, 150px); aspect-ratio: 1.4; object-fit: cover; border-radius: 3px; display: block }
-  .thumb-frame figcaption { margin-top: 3px; color: var(--muted); font: 12px/1.35 var(--sans) }
+  .thumb { width: clamp(110px, 16vw, 190px); height: auto; aspect-ratio: 4 / 3; object-fit: cover; display: block }
   .news-row article { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:start; gap:clamp(12px,3vw,32px) }
   .news-row .thumb-frame { align-self:start }
   .news-row .summary { max-width:58em }
@@ -365,7 +364,7 @@ figure img,.thumb { border-radius:0 }
   .article .dek { font-size:18px }
   .progress-row { grid-template-columns: minmax(0,1fr) auto; gap:3px 12px }
   .progress-row time { grid-column:1/-1 }
-  .thumb { width:clamp(84px,24vw,150px) }
+  .thumb { width:clamp(92px,29vw,168px) }
   .article > .cover img { max-height:min(68vh, 620px) }
   .progress-row h3 { font-size:17px }
 }
@@ -381,7 +380,6 @@ figure img,.thumb { border-radius:0 }
 .featured-lead h2 { margin:6px 0 8px; font:800 clamp(23px,3.2vw,39px)/1.27 var(--serif); text-wrap:balance }
 .featured-lead figure { grid-column:2; grid-row:1 / span 2; margin:0 }
 .featured-lead figure img { aspect-ratio:2; object-fit:cover }
-.lead-image-kind { display:none }
 .featured-lead p,.featured-list p { margin:4px 0; color:var(--muted); overflow-wrap:anywhere }
 .featured-lead p strong,.featured-list p strong { font-weight:700; color:var(--ink) }
 .featured-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 24px; margin:0; list-style:none; padding:0; border-bottom:1px solid var(--rule) }
@@ -446,11 +444,9 @@ figure img,.thumb { border-radius:0 }
   .featured-header { padding-bottom:10px }
   .featured-list { grid-template-columns:minmax(0,1fr) }
   .featured-lead { align-items:start; column-gap:12px; padding:12px 0 }
-  .featured-lead:has(figure:not([data-empty-image])) { grid-template-columns:minmax(0,1fr) clamp(86px,26vw,154px) }
+  .featured-lead:has(figure:not([data-empty-image])) { grid-template-columns:minmax(0,1fr) clamp(92px,29vw,168px) }
   .featured-lead figure { grid-row:1; align-self:start }
   .featured-lead figure img { aspect-ratio:1.2 }
-  .lead-caption { display:none }
-  .lead-image-kind { display:inline }
   .featured-lead h2 { margin-bottom:4px; text-wrap:wrap }
   .lead-notes { grid-column:1 / -1 }
   .featured-lead .highlight-why,.featured-list .highlight-why { display:none }
