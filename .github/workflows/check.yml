@@ -1,5 +1,9 @@
 name: Verify
-on: [push, pull_request, workflow_dispatch]
+on:
+  push:
+    branches-ignore: [gnd-publication-state]
+  pull_request:
+  workflow_dispatch:
 concurrency:
   group: verify-${{ github.ref }}
   cancel-in-progress: false
@@ -7,6 +11,7 @@ permissions:
   contents: read
 jobs:
   verify:
+    if: github.ref != 'refs/heads/gnd-publication-state' && github.head_ref != 'gnd-publication-state'
     runs-on: ubuntu-latest
     outputs:
       archive_sha: ${{ steps.digest.outputs.sha }}

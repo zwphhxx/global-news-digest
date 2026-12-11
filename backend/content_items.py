@@ -118,8 +118,8 @@ def freeze_voice_identities(report):
         section.setdefault("legacySection", legacy_section)
 
 
-def correction_rows():
-    data = read_json(ROOT / "frontend/report-corrections.json", {"schema": "REPORT_CORRECTIONS_V1", "corrections": []})
+def correction_rows(frontend):
+    data = read_json(frontend / "report-corrections.json", {"schema": "REPORT_CORRECTIONS_V1", "corrections": []})
     if data["schema"] != "REPORT_CORRECTIONS_V1":
         raise ValueError("Unknown correction schema")
     return data["corrections"]
@@ -317,13 +317,13 @@ def legacy_key(item):
     return f'{item["kind"]}/{locator["issueId"]}/{target}'
 
 
-def project(content, archive, overlays, voices, companies):
+def project(content, archive, overlays, voices, companies, frontend=ROOT / "frontend"):
     identity = content / "identity"
     voice_ids = read_json(identity / "voice-content-ids.json", {}).get("entries", {})
     events = read_json(identity / "events.json", {}).get("events", [])
-    corrections = correction_rows()
+    corrections = correction_rows(frontend)
     records = [
-        *build_news(archive, overlays, read_json(ROOT / "frontend/corrections.json", [])),
+        *build_news(archive, overlays, read_json(frontend / "corrections.json", [])),
         *build_sections("voice", voices["reports"], voice_ids, corrections),
         *build_sections("company", companies, {}, corrections),
     ]

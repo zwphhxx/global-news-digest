@@ -51,11 +51,11 @@ def recent_news(archive, overlays):
     }
 
 
-def prepare(content, output):
+def prepare(content, output, *, frontend=ROOT / "frontend"):
     baseline = content / "baseline"
     archive = read_news_archive(content)
     issues = {edition["id"]: edition for edition in archive["editions"]}
-    copytree(ROOT / "frontend", output, dirs_exist_ok=True, ignore=ignore_patterns("voices-data.json"))
+    copytree(frontend, output, dirs_exist_ok=True, ignore=ignore_patterns("voices-data.json"))
     copytree(content / "media", output / "media", dirs_exist_ok=True)
     rows = [s for edition in issues.values() for s in edition["stories"]]
     overlays = {}
@@ -92,7 +92,7 @@ def prepare(content, output):
         {"schema": COMPANY_SCHEMA, "reports": companies}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     voices_path.write_text(json.dumps(voices, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     (output / "news-data.json").write_text(json.dumps(archive, ensure_ascii=False, separators=(",", ":")))
-    records, pending = project(content, archive, overlays, voices, companies)
+    records, pending = project(content, archive, overlays, voices, companies, frontend)
     for record in records:
         write_json(output / record["item"]["bodyRef"], record)
     write_json(output / "legacy-index.json", {
