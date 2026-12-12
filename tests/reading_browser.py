@@ -62,7 +62,11 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Silent, directory=str(root)))
         for width in widths:
             page.set_viewport_size({"width":width,"height":820})
             overflow = page.evaluate("document.documentElement.scrollWidth - innerWidth")
-            assert overflow <= 1, (path, width, overflow)
+            if overflow > 1:
+                elements = page.evaluate("""Array.from(document.querySelectorAll('#app *'))
+                    .filter(n => n.getBoundingClientRect().right > innerWidth+1).slice(0,6)
+                    .map(n => [n.tagName,n.className, n.textContent.slice(0,30)])""")
+                raise AssertionError((path, width, overflow, elements))
             if article:
                 assert page.locator(".article .body").first.bounding_box()["width"] <= min(width, 701)
                 assert page.locator(".article-citations a").count(), path
