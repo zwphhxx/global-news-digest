@@ -466,18 +466,26 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Silent, directory=str(root)))
     assert alternatives.count() >= 2
 
     # The asynchronous magazine cover must not displace the restored list.
-    stream.locator("nav [data-act=magazine]").click()
-    stream.locator(".catalog .cover").wait_for()
-    stream.wait_for_function("Array.from(document.images).every(img=>img.loading==='lazy' || img.complete)")
-    stories = stream.locator(".catalog .grid .story")
-    edition_ids = card_ids(stories)
-    _, before = open_card(stories.last)
-    assert before > 0
-    stream.go_back()
-    stream.locator(".catalog .cover").wait_for()
-    stream.wait_for_function("Array.from(document.images).every(img=>img.loading==='lazy' || img.complete)")
-    stream.wait_for_function("y=>Math.abs(scrollY-y)<=2", arg=before)
-    assert card_ids(stories) == edition_ids
+    for missing in (False, True):
+        if missing:
+            stream.route("**/media/**", lambda route: route.abort())
+        stream.locator("nav [data-act=magazine]").click()
+        stream.locator(".catalog .cover").wait_for()
+        stream.wait_for_function("Array.from(document.images).every(img=>img.loading==='lazy' || img.complete)")
+        stories = stream.locator(".catalog .grid .story")
+        edition_ids = card_ids(stories)
+        _, before = open_card(stories.last)
+        assert before > 0
+        stream.go_back()
+        stream.locator(".catalog .cover").wait_for()
+        stream.wait_for_function("Array.from(document.images).every(img=>img.loading==='lazy' || img.complete)")
+        stream.wait_for_function("n=>document.querySelectorAll('.catalog .grid .story').length===n", arg=len(edition_ids))
+        stream.evaluate("new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done(true))))")
+        after = stream.evaluate("scrollY")
+        assert abs(after - before) <= 2, (missing, before, after)
+        assert card_ids(stories) == edition_ids
+        if missing:
+            stream.unroute("**/media/**")
 
     # Prefer current stories. Keep the real archived edition testable after the
     # rolling feed expires by listing it only in this browser's inventory.

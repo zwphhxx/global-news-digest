@@ -507,7 +507,10 @@
       '</span><span><small>'+discoveryMeta(row)+'</small>'+title+'</span></button>';
   }
   function rowButton(row){
-    return '<button class="story" data-act="open:'+row.id+'">'+previewImage(row)+
+    const image=previewImage(row);
+    // Keep row geometry stable even if a lazy thumbnail is offloaded or fails.
+    const tile=image?'<span class="story-media" aria-hidden="true">'+esc(desks[row.kind])+image+'</span>':"";
+    return '<button class="story" data-act="open:'+row.id+'">'+tile+
       '<small>'+tag(row)+'</small><strong>'+esc(row.title)+'</strong></button>';
   }
   function drawAlternatives(){
@@ -557,10 +560,13 @@
       if(img)fitImage(img);
       if(y){
         const restore=()=>{if(ver===serial)window.scrollTo(0,y)};
-        if(img&&!img.complete){
+        // A failed request can be marked complete before its error event removes
+        // the figure. Restore after that event as well as on a cached success.
+        if(img&&!img.naturalWidth){
           img.addEventListener("load",restore,{once:true});
           img.addEventListener("error",restore,{once:true});
-        }else restore();
+        }
+        restore();
       }
     }).catch(()=>{});
   }
