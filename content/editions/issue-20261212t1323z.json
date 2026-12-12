@@ -1,0 +1,170 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261212t1323z",
+  "windowStart": "2026-12-12T13:02:00Z",
+  "windowEnd": "2026-12-12T13:23:00Z",
+  "publishedAt": "2026-12-12T13:23:00Z",
+  "label": "北京时间12月12日21时独立补报",
+  "counts": {
+    "S": 0,
+    "A": 1,
+    "B": 1,
+    "C": 0
+  },
+  "total": 2,
+  "crossWindowCount": 2,
+  "story_ids": [
+    "serbia-baric-police-seven-dead-parliament-20261212",
+    "pakistan-bajaur-polio-guard-killed-20261212"
+  ],
+  "stories": [
+    {
+      "id": "serbia-baric-police-seven-dead-parliament-20261212",
+      "level": "A",
+      "channel": "社会、文化与公共政策",
+      "region": "欧洲",
+      "title": "塞尔维亚警方确认巴里奇爆炸已致7人死亡",
+      "summary": "塞尔维亚警方12月12日在议会联合会议上说，按当地时间11时30分的统计，巴里奇工厂爆炸已造成7人死亡。塞尔维亚广播电视台援引会上数据称，约1,300人寻求医疗帮助。",
+      "source": "塞尔维亚N1电视台",
+      "url": "https://n1info.rs/vesti/sedmoro-stradalih-u-eksploziji-u-fabrici-prva-iskra-u-baricu-potvrdjeno-iz-policije/",
+      "sources": [
+        {
+          "name": "塞尔维亚广播电视台，报道议会简报与就医数据",
+          "url": "https://www.rts.rs/lat/vesti/hronika/6105180/razorne-eksplozije-u-fabrici-namenske-industrije-u-baricu-kod-obrenovca--najmanje-sedam-osoba-poginulo-vise-od-1300-povredjenih.html"
+        },
+        {
+          "name": "塞尔维亚卫生部，较早的医院接诊和留院通报",
+          "url": "https://zdravlje.gov.rs/vest/500323/u-beogradskim-zdravstvenim-ustanovama-zbrinuto-vise-od-1000-povredjenih-122-pacijenta-zadrzana-na-lecenju-i-opservaciji.php"
+        },
+        {
+          "name": "塞尔维亚政府，此前的撤离通报",
+          "url": "https://www.srbija.gov.rs/vest/en/291735/evacuation-of-residents-following-explosion-at-prva-iskra-in-baric.php"
+        }
+      ],
+      "topic": {
+        "id": "serbia-baric-industrial-explosion-202612",
+        "label": "塞尔维亚巴里奇工厂爆炸"
+      },
+      "reported": "2026-12-12",
+      "event": "2026年12月12日，警方在议会联合会议公布截至11:30的统计",
+      "update": "警方公布7名死者的统计截点，议会简报另给出约1,300人求医的新口径。",
+      "crossWindow": true,
+      "reportedAt": "2026-12-12T13:32:00+01:00",
+      "status": "警方已公布阶段性死亡数字，检方尚未发布事故原因。",
+      "background": "此前内务部确认至少一名应急部门人员死亡，卫生部公布贝尔格莱德医疗机构接诊逾千人和122人留院。",
+      "why": "死亡统计、向医疗机构求助和留院治疗或观察是不同口径。求医人数反映接收规模，无法直接推算住院数。",
+      "impactScope": "警方数字对应巴里奇工厂爆炸，求医数字采用议会通报截至当地时间11时30分的统计。",
+      "impact": "当地此前安排居民撤离。警方表示现场仍在排查，居民何时可返回尚未确定。",
+      "watch": "警方说将由有组织犯罪检察机关现场勘查，须先确认火已扑灭，并从确认灭火起等待24小时。",
+      "evidence": "FoNet经N1和塞尔维亚广播电视台均报道议会简报，7人死亡来自同一警方统计。较早接诊及留院数据见卫生部原文。",
+      "contextSources": {
+        "background": [
+          "https://n1info.rs/vesti/sedmoro-stradalih-u-eksploziji-u-fabrici-prva-iskra-u-baricu-potvrdjeno-iz-policije/",
+          "https://zdravlje.gov.rs/vest/500323/u-beogradskim-zdravstvenim-ustanovama-zbrinuto-vise-od-1000-povredjenih-122-pacijenta-zadrzana-na-lecenju-i-opservaciji.php",
+          "https://www.srbija.gov.rs/vest/en/291735/evacuation-of-residents-following-explosion-at-prva-iskra-in-baric.php"
+        ],
+        "why": [
+          "https://www.rts.rs/lat/vesti/hronika/6105180/razorne-eksplozije-u-fabrici-namenske-industrije-u-baricu-kod-obrenovca--najmanje-sedam-osoba-poginulo-vise-od-1300-povredjenih.html",
+          "https://zdravlje.gov.rs/vest/500323/u-beogradskim-zdravstvenim-ustanovama-zbrinuto-vise-od-1000-povredjenih-122-pacijenta-zadrzana-na-lecenju-i-opservaciji.php"
+        ],
+        "impactScope": [
+          "https://n1info.rs/vesti/sedmoro-stradalih-u-eksploziji-u-fabrici-prva-iskra-u-baricu-potvrdjeno-iz-policije/",
+          "https://www.rts.rs/lat/vesti/hronika/6105180/razorne-eksplozije-u-fabrici-namenske-industrije-u-baricu-kod-obrenovca--najmanje-sedam-osoba-poginulo-vise-od-1300-povredjenih.html"
+        ],
+        "impact": [
+          "https://n1info.rs/vesti/sedmoro-stradalih-u-eksploziji-u-fabrici-prva-iskra-u-baricu-potvrdjeno-iz-policije/",
+          "https://www.srbija.gov.rs/vest/en/291735/evacuation-of-residents-following-explosion-at-prva-iskra-in-baric.php"
+        ],
+        "evidence": [
+          "https://n1info.rs/vesti/sedmoro-stradalih-u-eksploziji-u-fabrici-prva-iskra-u-baricu-potvrdjeno-iz-policije/",
+          "https://www.rts.rs/lat/vesti/hronika/6105180/razorne-eksplozije-u-fabrici-namenske-industrije-u-baricu-kod-obrenovca--najmanje-sedam-osoba-poginulo-vise-od-1300-povredjenih.html",
+          "https://zdravlje.gov.rs/vest/500323/u-beogradskim-zdravstvenim-ustanovama-zbrinuto-vise-od-1000-povredjenih-122-pacijenta-zadrzana-na-lecenju-i-opservaciji.php"
+        ]
+      },
+      "updateId": "baric-7-dead-police-parliament-dec12",
+      "sections": [
+        {
+          "title": "第一次了解",
+          "paragraphs": [
+            "巴里奇位于贝尔格莱德近郊。工厂爆炸后，当地政府要求居民撤离，伤者由首都多家医院分流。卫生部此前公布逾千人接受诊疗、122人留院治疗或观察。警方这次在议会联合会议上提供了明确的死亡人数和新的求医截点。"
+          ],
+          "sourceUrls": [
+            "https://n1info.rs/vesti/sedmoro-stradalih-u-eksploziji-u-fabrici-prva-iskra-u-baricu-potvrdjeno-iz-policije/",
+            "https://zdravlje.gov.rs/vest/500323/u-beogradskim-zdravstvenim-ustanovama-zbrinuto-vise-od-1000-povredjenih-122-pacijenta-zadrzana-na-lecenju-i-opservaciji.php",
+            "https://www.srbija.gov.rs/vest/en/291735/evacuation-of-residents-following-explosion-at-prva-iskra-in-baric.php"
+          ]
+        },
+        {
+          "title": "截至11时30分，两项统计分别是多少",
+          "paragraphs": [
+            "贝尔格莱德警察局助理负责人伊万·茨维约维奇说，截至当天11时30分，该局掌握7人死亡，其中一人为应急部门人员。塞尔维亚广播电视台援引同一场会议的数据称，截至这一截点约有1,300人寻求医疗帮助。较早卫生部所说的122人是留院治疗和观察人数。",
+            "塞尔维亚广播电视台另引述军事医学科学院负责人称，该院急诊处理逾120人，当时有14人在重症监护。院方数据是单院分项，不能与全市求医统计直接相加。"
+          ],
+          "sourceUrls": [
+            "https://n1info.rs/vesti/sedmoro-stradalih-u-eksploziji-u-fabrici-prva-iskra-u-baricu-potvrdjeno-iz-policije/",
+            "https://www.rts.rs/lat/vesti/hronika/6105180/razorne-eksplozije-u-fabrici-namenske-industrije-u-baricu-kod-obrenovca--najmanje-sedam-osoba-poginulo-vise-od-1300-povredjenih.html",
+            "https://zdravlje.gov.rs/vest/500323/u-beogradskim-zdravstvenim-ustanovama-zbrinuto-vise-od-1000-povredjenih-122-pacijenta-zadrzana-na-lecenju-i-opservaciji.php"
+          ]
+        },
+        {
+          "title": "检方何时能勘查现场",
+          "paragraphs": [
+            "警方告诉议会，检方现场勘查要在确认火已扑灭后至少等待24小时。警方仍在排查现场危险，目前尚不能全面确认当地环境对居民安全。"
+          ],
+          "sourceUrls": [
+            "https://n1info.rs/vesti/sedmoro-stradalih-u-eksploziji-u-fabrici-prva-iskra-u-baricu-potvrdjeno-iz-policije/"
+          ]
+        }
+      ],
+      "details": [
+        "巴里奇位于贝尔格莱德近郊。工厂爆炸后，当地政府要求居民撤离，伤者由首都多家医院分流。卫生部此前公布逾千人接受诊疗、122人留院治疗或观察。警方这次在议会联合会议上提供了明确的死亡人数和新的求医截点。",
+        "贝尔格莱德警察局助理负责人伊万·茨维约维奇说，截至当天11时30分，该局掌握7人死亡，其中一人为应急部门人员。塞尔维亚广播电视台援引同一场会议的数据称，截至这一截点约有1,300人寻求医疗帮助。较早卫生部所说的122人是留院治疗和观察人数。",
+        "塞尔维亚广播电视台另引述军事医学科学院负责人称，该院急诊处理逾120人，当时有14人在重症监护。院方数据是单院分项，不能与全市求医统计直接相加。",
+        "警方告诉议会，检方现场勘查要在确认火已扑灭后至少等待24小时。警方仍在排查现场危险，目前尚不能全面确认当地环境对居民安全。"
+      ]
+    },
+    {
+      "id": "pakistan-bajaur-polio-guard-killed-20261212",
+      "level": "B",
+      "channel": "社会、文化与公共政策",
+      "region": "南亚",
+      "title": "巴基斯坦巴焦尔接种行动遇袭，一名警员死亡",
+      "summary": "巴基斯坦开伯尔－普什图省巴焦尔地区警方12月12日通报，一名负责保护脊灰疫苗接种人员的警员在枪击中死亡，一名儿童受伤并送医。",
+      "source": "Geo News",
+      "url": "https://www.geo.tv/latest/694800-policeman-guarding-polio-vaccination-team-martyred-in-kps-bajaur",
+      "sources": [
+        {
+          "name": "Dunya News，报道当地警方通报",
+          "url": "https://www.dunyanews.tv/en/Pakistan/987899-policeman-guarding-antipolio-team-shot-dead-in-bajaur"
+        }
+      ],
+      "topic": {
+        "id": "series-pakistan-bajaur-polio-drive-attack-202612",
+        "label": "巴基斯坦巴焦尔接种行动遇袭"
+      },
+      "reported": "2026-12-12",
+      "event": "2026年12月12日，巴焦尔地区警方公布伤亡",
+      "update": "地方警方确认接种行动护卫人员遇袭伤亡，省长就事件公开回应。",
+      "crossWindow": true,
+      "details": [
+        "当地警务负责人说，受伤儿童是路人，已送往医院。开伯尔－普什图省省长对枪击表示谴责。已读报道未说明调查机关已确认袭击者身份。",
+        "Geo News报道，巴基斯坦本年度最后一轮全国脊灰疫苗接种行动计划在167个地区开展，目标覆盖约4,500万名儿童，原定持续至12月18日。全国计划的目标值与巴焦尔实际接种进展属于不同统计。"
+      ],
+      "evidence": "两家巴基斯坦媒体报道当地警方说法。全国覆盖数字为接种计划目标。",
+      "updateId": "bajaur-polio-drive-guard-death-dec12"
+    }
+  ],
+  "coverage": {
+    "included": [
+      "社会、文化与公共政策",
+      "社会、文化与公共政策"
+    ],
+    "gaps": [
+      "12频道、11地区、72小时为部分覆盖。"
+    ]
+  },
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 2
+  }
+}
