@@ -11,10 +11,16 @@ const timeText = value => `${dateOf(value).slice(5).replace("-", "/")} ${timeOf(
 const esc = value => String(value ?? "").replace(/[&<>"']/g, char => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"})[char]);
 const imageRoute = null;
 const routePaths = new Set(imageRoute?.paths);
+const routeExceptions = new Set(imageRoute?.exceptions);
 function routedImage(value) {
   if (!imageRoute || typeof value !== "string" ||
       !/^\/media\/(?:[a-f0-9]{64}\.(?:jpe?g|webp|png)|thumbs\/[a-f0-9]{64}-(?:320|480)\.webp)$/.test(value)) return "";
   const ready = routePaths.has(value.slice(1)) === imageRoute.allow;
+  if (imageRoute.direct && imageRoute.fallback) {
+    if (!ready) return imageRoute.reader + value;
+    const useBackup = routeExceptions.has(value.slice(1)) !== imageRoute.preferBackup;
+    return (useBackup ? imageRoute.fallback : imageRoute.base) + value;
+  }
   if (ready && imageRoute.direct) return imageRoute.base + value;
   if (!imageRoute.proxy) return ready ? imageRoute.base + value : "";
   if (location.origin === imageRoute.proxy) return imageRoute.proxy + (ready ? "" : "/pending") + value;
@@ -31,7 +37,9 @@ function retryOriginal(event) {
   if (!routedImage(path)) return false;
   img.dataset.retried = "1";
   img.removeAttribute("srcset");
-  if (!imageRoute.proxy) {
+  if (imageRoute.direct && imageRoute.fallback) {
+    img.src = imageRoute.fallback + path;
+  } else if (!imageRoute.proxy) {
     img.src = new URL(archiveOrigin ? path : "." + path, archiveOrigin || document.baseURI).href;
   } else {
     // Cached pending pages may outlive their temporary local copy.
@@ -63,6 +71,12 @@ function watchImages(app) {
   app.addEventListener?.("error", event => {
     if (event.target.tagName === "IMG" && !retryOriginal(event)) event.target.closest("figure")?.setAttribute("data-empty-image", "");
   }, true);
+  // Pre-rendered article covers may finish before this deferred script runs.
+  if (imageRoute?.fallback) {
+    for (const target of app.querySelectorAll("img")) {
+      if (target.complete && !target.naturalWidth) retryOriginal({target, stopImmediatePropagation() {}});
+    }
+  }
 }
 
 const searchCriteria = ["q", "from", "to", "region", "level", "channel"];

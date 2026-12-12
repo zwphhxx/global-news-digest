@@ -68,3 +68,10 @@ diff -qr "$work/compact" "$work/restored"
 - 新闻归档目录 archive/index.json 只含各日的期次和条数。按北京时间分月存放 archive/YYYY-MM/DD.json，按期和每日页面只取所需日期。正文沿用 articles 下的单篇资料。旧链接、跨期专题和异常降级保留全量归档。
 - Vercel 在线首页和文章页读取源站，超时或上游异常时跳转 /standby/ 对应静态页面。可直接打开 /standby/。静态版只在 Vercel 重新构建时更新，页面标明新闻截止时间，行情、外链等外部服务不保证可用。更新时把 standby-revision.txt 改为已通过校验的主线 SHA，再部署 vercel.json、api/entry.js、standby-revision.txt 和 build-standby.sh。不要将备用版当作最新发布回执。
 - 每天北京时间 04:11 调度 Reader recovery drill，在临时目录重建全站、逐文件恢复及验证阅读流程。七天内可下载源码版本和校验清单。任务不公开上传恢复 ZIP。需要独立长期对象备份时配置私有 GND_READER_BUCKET 等参数。可在干净检出上运行 python3 backend/prepare_reader.py --thumbnails 后运行 python3 backend/recovery.py pack reader-dist reader.zip 源码SHA，再用 python3 backend/recovery.py recover reader.zip 新目录 ZIP校验值 恢复。使用与工作流相同版本的 Pillow。先查验，后切换，避免覆盖现有服务。
+
+### R2 主图源与 GitHub 故障回退
+
+- 使用专用 R2 公共图片桶。S3 Endpoint 与图片公开域名分别配置。写权限仅限这个桶。两项访问凭据只放在 Actions Secrets，禁止放入前端和 Git 文件。
+- 主站的 Verify 成功后，图片镜像工作流读取独立图片仓库最新清单。首次手动选择 full。每个新增对象均先比对存储接口和公开 URL 的 SHA-256，全部通过才发布清单。首次切换前还要核对主站和图片站清单，确保没有滞后的新图。
+- 将 GND_IMAGE_ORIGIN 指向通过验证的 GND_R2_PUBLIC 后重新运行 Verify。线上 media-status.json 的 primary、fallbackCount、pending 分别统计 R2、GitHub 图片站、主站临时保留的文件数。前三者之和应等于当期清单文件数。
+- 构建时 R2 缺图、探测错误或超时，改用已验证的 GitHub 图片站副本。两处均不可用时，保留主站副本。浏览器加载 R2 图片失败会直接用 GitHub 图片站重试一次。整站回退时将 GND_IMAGE_ORIGIN 恢复为 https://zwphhxx.github.io/global-news-media 后重跑 Verify。保留 Release 暂存和 GitHub 镜像任务。

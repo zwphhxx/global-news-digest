@@ -20,7 +20,10 @@ class BucketMirror(TestCase):
             index = site / "media-index.json"
             index.write_text(json.dumps(files))
             publish = store.path(index.name).write_bytes
-            self.assertEqual(sync(site, store, publish)["created"], 1)
+            with self.assertRaisesRegex(ValueError, "Incorrect public object"):
+                sync(site, store, self.fail, public_read=lambda name: b"wrong")
+            self.assertFalse(store.path(index.name).exists())
+            self.assertEqual(sync(site, store, publish, public_read=store.get)["verified"], 1)
             self.assertEqual(sync(site, store, self.fail, files)["verified"], 0)
             store.path(key).write_bytes(b"corrupt")
             with self.assertRaises(ValueError):

@@ -80,3 +80,39 @@ class ImageOrigin(unittest.TestCase):
         self.assertTrue(public_image_matches(key, digest, lambda p: b"correct"))
         self.assertTrue(public_image_matches(key, digest, missing, lambda *a, **kw: BytesIO(b"correct")))
         self.assertFalse(public_image_matches(key, digest, missing, lambda *a, **kw: BytesIO(b"bad")))
+
+    def test_r2_partial_complete_and_dual_outage(self):
+        from image_origin import MEDIA, READER, export_pages
+        primary = "https://photos.example.org"
+        a, b, c = ["media/" + letter * 64 + ".webp" for letter in "abc"]
+        for down, github_down in [(False, False), (True, False), (True, True)]:
+            with self.subTest(down=down, github_down=github_down), TemporaryDirectory() as tmp:
+                root = Path(tmp) / "reader"
+                (root / "media").mkdir(parents=True)
+                (root / "app.js").write_text("const imageRoute = null;")
+                page = Path("articles/issue/index.html")
+                (root / page).parent.mkdir(parents=True)
+                (root / page).write_text("".join(f'<img src="./{key}">' for key in (a,b,c)))
+                for key in (a,b,c):
+                    (root / key).write_bytes(b"cover")
+                files = image_manifest(root)
+
+                def serve(url, timeout):
+                    github = url.startswith(MEDIA + "/")
+                    if (github and github_down) or (not github and down):
+                        raise TimeoutError()
+                    keys = (a,b) if github else (a,)
+                    if url.endswith(".json"):
+                        return BytesIO(json.dumps({k:files[k] for k in keys}).encode())
+                    return BytesIO(b"cover")
+
+                backup = set()
+                ready = configure(root, primary, serve, lean=True, backup=backup)
+                target = Path(tmp) / "site"
+                export_pages(root, target, primary, ready, backup=backup)
+                self.assertEqual(ready, set() if github_down else {a,b})
+                self.assertEqual(backup, set() if github_down else {a,b} if down else {b})
+                for key in (a,b,c):
+                    self.assertEqual((target / key).exists(), key not in ready)
+                    host = MEDIA if key in backup else primary if key in ready else READER
+                    self.assertIn(f'src="{host}/{key}"', (target / page).read_text())

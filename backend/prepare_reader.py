@@ -202,7 +202,8 @@ def prepare(content, output, *, frontend=ROOT / "frontend", thumbnails=False, pa
     if thumbnails:
         add_thumbnails(output)
         origin = os.getenv("GND_IMAGE_ORIGIN")
-        ready = configure(output, origin, lean=pages is not None)
+        backup = set()
+        ready = configure(output, origin, lean=pages is not None, backup=backup)
     for column in ("voices-reports", "company-reports"):
         write_report_front(output, column)
     page = output / "index.html"
@@ -214,7 +215,7 @@ def prepare(content, output, *, frontend=ROOT / "frontend", thumbnails=False, pa
     page.write_text(html)
     write_article_pages(output, html, records)
     if pages is not None:
-        export_pages(output, pages, origin, ready)
+        export_pages(output, pages, origin, ready, backup=backup)
     elif thumbnails:
         history = os.getenv("GND_CAPACITY_HISTORY")
         capacity(output, Path(history) if history else None)
