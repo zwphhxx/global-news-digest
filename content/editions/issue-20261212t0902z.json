@@ -1,0 +1,386 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261212t0902z",
+  "windowStart": "2026-12-12T08:22:00Z",
+  "windowEnd": "2026-12-12T09:02:00Z",
+  "publishedAt": "2026-12-12T09:02:46Z",
+  "label": "北京时间12月12日17时全球新闻动态",
+  "counts": {
+    "S": 0,
+    "A": 2,
+    "B": 3,
+    "C": 0
+  },
+  "total": 5,
+  "crossWindowCount": 5,
+  "story_ids": [
+    "china-ndrc-2027-work-conference-109-projects-20261211",
+    "europol-epris-cross-border-police-record-index-launch-20261209",
+    "south-pacific-yani-category-one-tokelau-cook-islands-alerts-20261212",
+    "openai-gpt-6-3-astra-audio-video-release-20261211",
+    "who-mifepristone-first-international-quality-monographs-20261209"
+  ],
+  "stories": [
+    {
+      "id": "china-ndrc-2027-work-conference-109-projects-20261211",
+      "level": "A",
+      "channel": "宏观经济",
+      "region": "中国",
+      "title": "国家发改委部署2027年工作，提出推进109项重大工程和老旧水库改造",
+      "summary": "国家发展改革委12月11日公布年度工作会议部署，提出加快推进“十五五”规划109项重大工程项目，全面推进老旧水库改造，并从教育、卫生健康与社区服务等领域加大投资。",
+      "source": "国家发展改革委",
+      "url": "https://www.ndrc.gov.cn/xwdt/xwfb/202612/t20261211_1410533.html",
+      "sources": [
+        {
+          "name": "新华社，公开报道会议安排与项目口径",
+          "url": "https://www.news.cn/fortune/20261212/69a2378d12384c649dbee2ff9a990f67/c.html"
+        },
+        {
+          "name": "中国证券报，报道统一大市场安排",
+          "url": "https://www.cs.com.cn/xwzx/01/2026/12/12/detail_2026121210058617.html"
+        }
+      ],
+      "topic": {
+        "id": "china-macro-policy-2027",
+        "label": "中国2027年宏观经济政策"
+      },
+      "reported": "2026-12-11",
+      "event": "2026年12月10日至11日，全国发展和改革工作会议召开",
+      "update": "跨窗口补报。中央经济工作会议提出总体方向后，发改委公布本部门的项目、公共服务和市场制度安排。",
+      "crossWindow": true,
+      "status": "年度工作任务已部署，项目时间与资金安排仍待分别公布。",
+      "background": "此次会议于12月10日至11日在北京举行，由国家发展改革委主任郑栅洁作工作报告，落实此前中央经济工作会议的总体部署。",
+      "why": "工程和公共服务投资的分项方向可供地方编制项目计划。政策执行仍取决于后续立项、预算与配套文件。",
+      "impactScope": "涉及地方政府、公共服务项目和工业、交通、水利等工程建设相关主体，具体项目和资金安排尚未列明。",
+      "impact": "已公布的是发改部门工作部署。各地项目是否启动及支出规模，须以具体文件为准。",
+      "watch": "关注后续重大工程项目清单和年度投资计划。",
+      "evidence": "发改委会议通稿确认任务，新华社和中国证券报另行报道。未将年度部署表述为已批准的预算或新投资额。",
+      "contextSources": {
+        "background": [
+          "https://www.ndrc.gov.cn/xwdt/xwfb/202612/t20261211_1410533.html",
+          "https://www.news.cn/fortune/20261212/69a2378d12384c649dbee2ff9a990f67/c.html"
+        ],
+        "why": [
+          "https://www.ndrc.gov.cn/xwdt/xwfb/202612/t20261211_1410533.html",
+          "https://www.news.cn/fortune/20261212/69a2378d12384c649dbee2ff9a990f67/c.html"
+        ],
+        "impactScope": [
+          "https://www.ndrc.gov.cn/xwdt/xwfb/202612/t20261211_1410533.html",
+          "https://www.news.cn/fortune/20261212/69a2378d12384c649dbee2ff9a990f67/c.html",
+          "https://www.cs.com.cn/xwzx/01/2026/12/12/detail_2026121210058617.html"
+        ],
+        "impact": [
+          "https://www.ndrc.gov.cn/xwdt/xwfb/202612/t20261211_1410533.html",
+          "https://www.news.cn/fortune/20261212/69a2378d12384c649dbee2ff9a990f67/c.html"
+        ],
+        "evidence": [
+          "https://www.ndrc.gov.cn/xwdt/xwfb/202612/t20261211_1410533.html",
+          "https://www.news.cn/fortune/20261212/69a2378d12384c649dbee2ff9a990f67/c.html",
+          "https://www.cs.com.cn/xwzx/01/2026/12/12/detail_2026121210058617.html"
+        ]
+      },
+      "eventIdentity": {
+        "subject": "国家发展改革委",
+        "action": "在全国发展和改革工作会议部署2027年重大工程及公共服务投资工作",
+        "date": "2026-12-11",
+        "sourceUrl": "https://www.ndrc.gov.cn/xwdt/xwfb/202612/t20261211_1410533.html"
+      },
+      "updateId": "china-ndrc-2027-work-conference-project-plan-20261211",
+      "sections": [
+        {
+          "title": "重大工程与公共服务投资",
+          "paragraphs": [
+            "会议通稿提出，加快推进“十五五”规划109项重大工程项目和“六张网”规划建设，并全面系统推进老旧水库改造。通稿还提出高质量实施设备更新和消费品以旧换新等政策，支持地方激活民间投资。",
+            "新华社报道，教育、卫生健康、社会关爱和社区服务被列为加大投资的重点方向。会议还提出优化公共服务资源配置，建立健全在常住地提供基本公共服务的制度。"
+          ],
+          "sourceUrls": [
+            "https://www.ndrc.gov.cn/xwdt/xwfb/202612/t20261211_1410533.html",
+            "https://www.news.cn/fortune/20261212/69a2378d12384c649dbee2ff9a990f67/c.html"
+          ]
+        },
+        {
+          "title": "市场建设与执行安排",
+          "paragraphs": [
+            "中国证券报报道，发改委提出完善全国统一大市场的基础制度、规范招商引资行为，并推进民营经济发展环境优化。发改委也要求加强政策协调和宏观政策取向一致性评估。具体项目的资金、开工时间和适用范围仍需查阅后续文件。"
+          ],
+          "sourceUrls": [
+            "https://www.ndrc.gov.cn/xwdt/xwfb/202612/t20261211_1410533.html",
+            "https://www.news.cn/fortune/20261212/69a2378d12384c649dbee2ff9a990f67/c.html",
+            "https://www.cs.com.cn/xwzx/01/2026/12/12/detail_2026121210058617.html"
+          ]
+        }
+      ],
+      "details": [
+        "会议通稿提出，加快推进“十五五”规划109项重大工程项目和“六张网”规划建设，并全面系统推进老旧水库改造。通稿还提出高质量实施设备更新和消费品以旧换新等政策，支持地方激活民间投资。",
+        "新华社报道，教育、卫生健康、社会关爱和社区服务被列为加大投资的重点方向。会议还提出优化公共服务资源配置，建立健全在常住地提供基本公共服务的制度。",
+        "中国证券报报道，发改委提出完善全国统一大市场的基础制度、规范招商引资行为，并推进民营经济发展环境优化。发改委也要求加强政策协调和宏观政策取向一致性评估。具体项目的资金、开工时间和适用范围仍需查阅后续文件。"
+      ]
+    },
+    {
+      "id": "europol-epris-cross-border-police-record-index-launch-20261209",
+      "level": "A",
+      "channel": "社会、文化与公共政策",
+      "region": "欧洲",
+      "title": "欧盟启动跨境警务记录索引，查询先返回是否命中",
+      "summary": "欧洲刑警组织于12月9日宣布启动欧洲警务记录索引系统。参与方的授权机构可跨境查询某成员国是否持有相关记录。需要查看详情时，仍须沿用既有协作渠道。",
+      "source": "欧洲刑警组织",
+      "url": "https://www.europol.europa.eu/media-press/newsroom/news/new-eu-wide-system-helps-police-identify-suspects-known-across-borders",
+      "sources": [
+        {
+          "name": "德国Heise，独立报道索引查询和后续程序",
+          "url": "https://www.heise.de/en/news/EPRIS-lets-police-search-EU-wide-police-record-indexes-11555238.html"
+        },
+        {
+          "name": "欧盟委员会，12月9日公告",
+          "url": "https://ec.europa.eu/commission/presscorner/detail/en/mex_26_2789"
+        }
+      ],
+      "topic": {
+        "id": "eu-cross-border-police-records",
+        "label": "欧盟跨境警务记录交换"
+      },
+      "reported": "2026-12-09",
+      "event": "2026年12月9日，欧洲刑警组织宣布新索引启动",
+      "update": "跨窗口补报。参与机构可一次查询多国索引，原先通常需要逐国询问。",
+      "crossWindow": true,
+      "status": "系统已启动，覆盖实际参与国家及其授权机关。",
+      "background": "现有跨国警务协作中，请求方有时需要向各国逐一确认是否保存有关警务记录。",
+      "why": "索引集中的是记录是否可能存在这一环节，随后调取实质信息仍需要另外的请求和审查。",
+      "impactScope": "参与欧盟成员国的授权执法机构，以及索引涉及的嫌疑人和已定罪者的警务记录。",
+      "impact": "查询结果可提示记录可能所在的国家。命中结果仍需请求方进一步核实。",
+      "watch": "关注参与国范围和实际应用规则的公开更新。",
+      "evidence": "欧洲刑警组织直接确认启动和结果口径，德国Heise另核查了多国查询及其工作流程。",
+      "contextSources": {
+        "background": [
+          "https://www.europol.europa.eu/media-press/newsroom/news/new-eu-wide-system-helps-police-identify-suspects-known-across-borders",
+          "https://www.heise.de/en/news/EPRIS-lets-police-search-EU-wide-police-record-indexes-11555238.html"
+        ],
+        "why": [
+          "https://www.europol.europa.eu/media-press/newsroom/news/new-eu-wide-system-helps-police-identify-suspects-known-across-borders",
+          "https://www.heise.de/en/news/EPRIS-lets-police-search-EU-wide-police-record-indexes-11555238.html"
+        ],
+        "impactScope": [
+          "https://www.europol.europa.eu/media-press/newsroom/news/new-eu-wide-system-helps-police-identify-suspects-known-across-borders"
+        ],
+        "impact": [
+          "https://www.europol.europa.eu/media-press/newsroom/news/new-eu-wide-system-helps-police-identify-suspects-known-across-borders",
+          "https://www.heise.de/en/news/EPRIS-lets-police-search-EU-wide-police-record-indexes-11555238.html"
+        ],
+        "evidence": [
+          "https://www.europol.europa.eu/media-press/newsroom/news/new-eu-wide-system-helps-police-identify-suspects-known-across-borders",
+          "https://www.heise.de/en/news/EPRIS-lets-police-search-EU-wide-police-record-indexes-11555238.html",
+          "https://ec.europa.eu/commission/presscorner/detail/en/mex_26_2789"
+        ]
+      },
+      "glossary": [
+        {
+          "term": "欧洲刑警组织",
+          "definition": "欧盟执法合作机构，为成员国跨境调查和信息交换提供支持。",
+          "url": "https://zh.wikipedia.org/wiki/歐洲刑警組織",
+          "aliases": [
+            "Europol"
+          ]
+        }
+      ],
+      "eventIdentity": {
+        "subject": "欧洲刑警组织",
+        "action": "宣布欧洲警务记录索引系统正式启动",
+        "date": "2026-12-09",
+        "sourceUrl": "https://www.europol.europa.eu/media-press/newsroom/news/new-eu-wide-system-helps-police-identify-suspects-known-across-borders"
+      },
+      "updateId": "europol-epris-launched-20261209",
+      "sections": [
+        {
+          "title": "先确定哪些国家可能保存相关记录",
+          "paragraphs": [
+            "欧洲刑警组织宣布，参与成员国的授权执法机构可使用系统对跨境索引发起一次查询。过去，调查人员常需向多个国家分别提出请求，事前未必知道哪个国家可能持有记录。",
+            "索引适用范围包括嫌疑人及已定罪者。当查询命中时，系统提示哪个成员国可能持有相关警务记录。德国媒体Heise报道，返回结果还可提示记录与查询资料的匹配程度。"
+          ],
+          "sourceUrls": [
+            "https://www.europol.europa.eu/media-press/newsroom/news/new-eu-wide-system-helps-police-identify-suspects-known-across-borders",
+            "https://www.heise.de/en/news/EPRIS-lets-police-search-EU-wide-police-record-indexes-11555238.html"
+          ]
+        },
+        {
+          "title": "进一步调取沿用既有渠道",
+          "paragraphs": [
+            "调查人员如果需要相关记录的具体内容，仍要联系对应国家的主管机关，依既有警务合作程序提出请求。系统上线后，实际覆盖范围取决于各国接入和授权情况。"
+          ],
+          "sourceUrls": [
+            "https://www.europol.europa.eu/media-press/newsroom/news/new-eu-wide-system-helps-police-identify-suspects-known-across-borders",
+            "https://www.heise.de/en/news/EPRIS-lets-police-search-EU-wide-police-record-indexes-11555238.html",
+            "https://ec.europa.eu/commission/presscorner/detail/en/mex_26_2789"
+          ]
+        }
+      ],
+      "details": [
+        "欧洲刑警组织宣布，参与成员国的授权执法机构可使用系统对跨境索引发起一次查询。过去，调查人员常需向多个国家分别提出请求，事前未必知道哪个国家可能持有记录。",
+        "索引适用范围包括嫌疑人及已定罪者。当查询命中时，系统提示哪个成员国可能持有相关警务记录。德国媒体Heise报道，返回结果还可提示记录与查询资料的匹配程度。",
+        "调查人员如果需要相关记录的具体内容，仍要联系对应国家的主管机关，依既有警务合作程序提出请求。系统上线后，实际覆盖范围取决于各国接入和授权情况。"
+      ]
+    },
+    {
+      "id": "south-pacific-yani-category-one-tokelau-cook-islands-alerts-20261212",
+      "level": "B",
+      "channel": "环境与气候",
+      "region": "大洋洲",
+      "title": "气旋亚尼在托克劳附近形成，北库克群岛发布警戒",
+      "summary": "斐济气象部门12月12日将托克劳附近的气旋亚尼列为一级。托克劳已发布陆地和水域强风警报，北库克群岛也进入气旋警戒。",
+      "source": "新西兰国家电台",
+      "url": "https://www.rnz.co.nz/news/pacific/3182119/third-tropical-cyclone-forms-in-south-pacific",
+      "sources": [
+        {
+          "name": "Fiji Sun，报道斐济气象部门午间位置和级别",
+          "url": "https://fijisun.com.fj/news/weather/fiji-met-monitors-cyclone-yani-no-direct-threat-to-fiji"
+        },
+        {
+          "name": "Kaniva Tonga News，报道北库克群岛警戒及区域影响",
+          "url": "https://kanivatonga.co.nz/2026/12/cyclone-yani-heads-towards-cook-islands-as-drought-stricken-tonga-faces-strong-winds-but-little-rain/"
+        }
+      ],
+      "topic": {
+        "id": "south-pacific-cyclone-yani-202612",
+        "label": "南太平洋气旋亚尼"
+      },
+      "reported": "2026-12-12",
+      "event": "2026年12月12日南太平洋气旋亚尼获命名并触发地区警报",
+      "update": "跨窗口补报。补录当地气象部门发布的气旋级别和岛屿预警。",
+      "crossWindow": true,
+      "details": [
+        "新西兰国家电台报道，位于托克劳附近的热带系统增强至一级并获名亚尼。托克劳气象部门对陆地及水域发出强风警报，北库克群岛气象部门也发布气旋警戒。",
+        "斐济媒体引述气象部门称，系统正缓慢向东偏北移动。当地预报北库克群岛部分区域将出现强降雨及海况恶化，具体路径以气象部门后续公告为准。"
+      ],
+      "evidence": "RNZ、Fiji Sun和汤加媒体分别报道，气旋级别和预警均归因于区域气象机构。",
+      "updateId": "yani-named-category-one-regional-alerts-20261212"
+    },
+    {
+      "id": "openai-gpt-6-3-astra-audio-video-release-20261211",
+      "level": "B",
+      "channel": "人工智能与软件",
+      "region": "全球",
+      "title": "OpenAI发布GPT-6.3 Astra，增加音频和视频联合处理",
+      "summary": "OpenAI在12月11日发布GPT-6.3 Astra，称新模型可以直接处理音频和视频，并提高部分ChatGPT套餐的使用额度。",
+      "source": "OpenAI",
+      "url": "https://openai.com/index/introducing-gpt-6-3-astra",
+      "sources": [
+        {
+          "name": "The Verge，报道发布和音视频演示",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1054987/openai-gpt-6-3-astra"
+        },
+        {
+          "name": "CNBC，报道产品发布与供应",
+          "url": "https://www.cnbc.com/2026/12/11/openai-announces-gpt-6point3-astra-its-latest-ai-model.html"
+        }
+      ],
+      "topic": {
+        "id": "openai-gpt-model-releases",
+        "label": "OpenAI模型发布"
+      },
+      "reported": "2026-12-11",
+      "event": "2026年12月11日 OpenAI公布GPT-6.3 Astra",
+      "update": "跨窗口补报。新增发布版本及直接联合处理音频和视频的能力。",
+      "crossWindow": true,
+      "reportedAt": "2026-12-11T19:00:00Z",
+      "details": [
+        "OpenAI表示，新版本可把声音与画面放到同一处理流程中，对照动作发生与声音出现的时间。The Verge报道了公司在发布会展示的一段体育视频分析。",
+        "公司称，Plus、Pro和Business用户的新模型使用额度较上一代提高至三倍，并发布API服务速度的内部对比。具体效果和产品限制可能随使用场景不同。"
+      ],
+      "evidence": "产品开放及额度来自公司公告。The Verge和CNBC另行报道，性能数字来自公司测试。",
+      "companies": [
+        {
+          "term": "OpenAI",
+          "definition": "从事人工智能研究和产品开发的机构，提供ChatGPT及开发者API。",
+          "url": "https://openai.com/about/",
+          "aliases": []
+        }
+      ],
+      "eventIdentity": {
+        "subject": "OpenAI",
+        "action": "发布支持直接音频视频处理的GPT-6.3 Astra版本",
+        "date": "2026-12-11",
+        "sourceUrl": "https://openai.com/index/introducing-gpt-6-3-astra"
+      },
+      "updateId": "openai-gpt-6-3-astra-audio-video-release-20261211"
+    },
+    {
+      "id": "who-mifepristone-first-international-quality-monographs-20261209",
+      "level": "B",
+      "channel": "医学与生命科学",
+      "region": "全球",
+      "title": "世卫组织发布米非司酮原料药和片剂首批国际质量规范",
+      "summary": "世界卫生组织12月9日宣布，《国际药典》首次纳入米非司酮原料药和片剂质量专论，为监管、检测和采购提供统一参考。",
+      "source": "世界卫生组织",
+      "url": "https://www.who.int/news/item/09-12-2026-who-publishes-first-global-mifepristone-quality-standards",
+      "sources": [
+        {
+          "name": "Quotidiano Sanità，报道质量专论及其用途",
+          "url": "https://www.quotidianosanita.it/scienza-e-farmaci/aborto-farmacologico-loms-pubblica-i-primi-standard-globali-sulla-qualita-del-mifepristone/"
+        }
+      ],
+      "topic": {
+        "id": "who-international-pharmacopoeia-standards",
+        "label": "世卫组织国际药典质量标准"
+      },
+      "reported": "2026-12-09",
+      "event": "2026年12月9日世卫组织宣布米非司酮质量专论",
+      "update": "跨窗口补报。药品活性成分与成品首次拥有《国际药典》共用质量参考。",
+      "crossWindow": true,
+      "details": [
+        "世界卫生组织称，新专论涵盖活性药物成分和片剂，为确认成分、检测质量及保障药品在有效期内符合要求提供参考。此前监管部门和采购机构需各自寻找标准。",
+        "专论可供各地监管机构、检测实验室、制造商及采购方使用。各国何时纳入本地监管或采购，仍由其各自程序决定。"
+      ],
+      "evidence": "世界卫生组织发布专论消息，意大利医药媒体报道其用途，具体采用情况仍需当地文件。",
+      "glossary": [
+        {
+          "term": "米非司酮",
+          "definition": "一种可阻断孕激素受体的药物，部分适应证涉及药物流产等医疗用途。",
+          "url": "https://zh.wikipedia.org/wiki/米非司酮",
+          "aliases": []
+        }
+      ],
+      "eventIdentity": {
+        "subject": "世界卫生组织",
+        "action": "公布米非司酮活性成分和片剂首批国际药典质量专论",
+        "date": "2026-12-09",
+        "sourceUrl": "https://www.who.int/news/item/09-12-2026-who-publishes-first-global-mifepristone-quality-standards"
+      },
+      "updateId": "who-mifepristone-first-intl-monographs-20261209"
+    }
+  ],
+  "coverage": {
+    "included": [
+      "宏观经济",
+      "社会、文化与公共政策",
+      "环境与气候",
+      "人工智能与软件",
+      "医学与生命科学"
+    ],
+    "gaps": [
+      "12频道、11地区、72小时为部分覆盖。"
+    ]
+  },
+  "market": [
+    {
+      "title": "美东12月11日收盘：标普500涨0.28%至7,066.17点，纳斯达克综合指数涨1.09%，道指跌0.31%。",
+      "url": "https://live.euronext.com/en/financial-news/us-stocks-end-mostly-higher-and-bonds-gain-oil-drops"
+    }
+  ],
+  "schedule": [
+    {
+      "title": "北京时间12月14日07:50，日本央行发布短观调查；日本央行12月17至18日召开货币政策会议。",
+      "url": "https://www.boj.or.jp/en/about/calendar"
+    },
+    {
+      "title": "北京时间12月15日21:30，美国劳工统计局发布11月生产者价格指数。",
+      "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm"
+    },
+    {
+      "title": "12月16至17日，欧洲央行理事会召开货币政策会议，17日举行记者会。",
+      "url": "https://www.ecb.europa.eu/events/calendar/mgcgc/html/index.en.html"
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 5
+  }
+}
