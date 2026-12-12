@@ -1,0 +1,146 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261212t0306z",
+  "windowStart": "2026-12-12T02:25:00Z",
+  "windowEnd": "2026-12-12T03:06:00Z",
+  "publishedAt": "2026-12-12T03:06:47Z",
+  "label": "北京时间12月12日11时全球新闻动态",
+  "counts": {
+    "S": 0,
+    "A": 1,
+    "B": 0,
+    "C": 0
+  },
+  "total": 1,
+  "crossWindowCount": 1,
+  "story_ids": [
+    "us-supreme-court-kagan-venezuela-tps-administrative-stay-20261211"
+  ],
+  "stories": [
+    {
+      "id": "us-supreme-court-kagan-venezuela-tps-administrative-stay-20261211",
+      "level": "A",
+      "channel": "社会、文化与公共政策",
+      "region": "北美",
+      "title": "美国最高法院大法官暂缓执行委内瑞拉移民保护案下级法院命令",
+      "summary": "美国最高法院大法官埃琳娜·卡根签署临时命令，暂缓执行加州联邦地区法院可能恢复委内瑞拉移民临时保护身份的命令。申请答复须于北京时间12月19日01:00前提交。",
+      "source": "美国最高法院",
+      "url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26a841.html",
+      "sources": [
+        {
+          "name": "美联社，程序及司法部影响估算",
+          "url": "https://www.greenwichtime.com/news/article/supreme-court-temporarily-halts-order-that-could-22576931.php"
+        },
+        {
+          "name": "Courthouse News，程序及各方立场",
+          "url": "https://www.courthousenews.com/supreme-court-keeps-protected-status-for-venezuelan-migrants-on-ice"
+        },
+        {
+          "name": "美国第九巡回上诉法院，12月8日判决",
+          "url": "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/08/25-5724.pdf"
+        }
+      ],
+      "topic": {
+        "id": "us-venezuela-temporary-protected-status",
+        "label": "美国委内瑞拉临时保护身份"
+      },
+      "crossWindow": true,
+      "reported": "2026-12-11",
+      "event": "美国当地时间2026年12月11日，最高法院案卷日期",
+      "update": "跨窗口补报。继第九巡回上诉法院维持撤销终止决定后，卡根大法官暂缓执行地区法院命令。",
+      "status": "临时暂缓已生效，最高法院仍待处理政府申请。",
+      "background": "第九巡回上诉法院12月8日重审后维持地区法院撤销行政部门终止决定的判决，并维持当时的暂缓安排至该判决发布七天后。",
+      "why": "临时暂缓使相关人士无法立即依下级法院命令恢复该项保护，直接关系工作许可和移民执行。",
+      "impactScope": "涉及原适用委内瑞拉临时保护身份的人员，个案可能另有身份或程序。",
+      "impact": "新命令已暂停执行下级法院命令。美联社引述司法部估计，若原命令生效，可能影响约2,000名被拘留者和逾300份遣返令。估算仍取决于后续裁定和个案。",
+      "watch": "反对方须在美国东部时间12月18日12:00（北京时间12月19日01:00）前提交答复。",
+      "evidence": "最高法院案卷确认命令范围及答复期限。下级法院判决确认先前处置。美联社与Courthouse News分别报道了暂缓，各方规模估计保留原归因。",
+      "contextSources": {
+        "background": [
+          "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/08/25-5724.pdf"
+        ],
+        "why": [
+          "https://www.supremecourt.gov/docket/docketfiles/html/public/26a841.html",
+          "https://www.greenwichtime.com/news/article/supreme-court-temporarily-halts-order-that-could-22576931.php"
+        ],
+        "impactScope": [
+          "https://www.supremecourt.gov/docket/docketfiles/html/public/26a841.html",
+          "https://www.greenwichtime.com/news/article/supreme-court-temporarily-halts-order-that-could-22576931.php"
+        ],
+        "impact": [
+          "https://www.supremecourt.gov/docket/docketfiles/html/public/26a841.html",
+          "https://www.greenwichtime.com/news/article/supreme-court-temporarily-halts-order-that-could-22576931.php"
+        ],
+        "evidence": [
+          "https://www.supremecourt.gov/docket/docketfiles/html/public/26a841.html",
+          "https://www.greenwichtime.com/news/article/supreme-court-temporarily-halts-order-that-could-22576931.php",
+          "https://www.courthousenews.com/supreme-court-keeps-protected-status-for-venezuelan-migrants-on-ice",
+          "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/08/25-5724.pdf"
+        ]
+      },
+      "glossary": [
+        {
+          "term": "临时保护身份",
+          "aliases": [
+            "TPS"
+          ],
+          "definition": "美国为符合条件的特定国家或地区人士提供的临时移民保护。获准者可在保护期间免于被遣返，并可取得工作许可。",
+          "url": "https://en.wikipedia.org/wiki/Temporary_protected_status"
+        }
+      ],
+      "homepagePriority": 2,
+      "sections": [
+        {
+          "title": "暂缓对象是地区法院命令",
+          "paragraphs": [
+            "美国最高法院26A841号案卷显示，政府12月10日向卡根大法官提交暂缓申请。卡根次日签署命令，暂停执行加州北区联邦地区法院2025年9月5日的命令，直至她本人或最高法院另有命令。",
+            "反对方已在12月11日就行政暂缓提出反对。新命令要求对政府申请的正式答复在美国东部时间12月18日中午前提交。此后最高法院仍需处理政府关于继续暂缓的请求。"
+          ],
+          "sourceUrls": [
+            "https://www.supremecourt.gov/docket/docketfiles/html/public/26a841.html",
+            "https://www.courthousenews.com/supreme-court-keeps-protected-status-for-venezuelan-migrants-on-ice"
+          ]
+        },
+        {
+          "title": "上诉法院裁定后的执行仍待定",
+          "paragraphs": [
+            "第九巡回上诉法院12月8日维持撤销终止决定的原判，同时延续此前暂缓安排至判决发布后七天。政府再次申请介入后，卡根的新命令延后了下级法院命令的执行。",
+            "美联社引述美国司法部说，下级法院命令若生效，可能导致约2,000名在移民拘留中的委内瑞拉人获释，并阻止有关部门执行超过300份遣返令。这是司法部对可能后果的估计。"
+          ],
+          "sourceUrls": [
+            "https://www.supremecourt.gov/docket/docketfiles/html/public/26a841.html",
+            "https://www.greenwichtime.com/news/article/supreme-court-temporarily-halts-order-that-could-22576931.php",
+            "https://www.courthousenews.com/supreme-court-keeps-protected-status-for-venezuelan-migrants-on-ice",
+            "https://cdn.ca9.uscourts.gov/datastore/opinions/2026/12/08/25-5724.pdf"
+          ]
+        }
+      ],
+      "details": [
+        "美国最高法院26A841号案卷显示，政府12月10日向卡根大法官提交暂缓申请。卡根次日签署命令，暂停执行加州北区联邦地区法院2025年9月5日的命令，直至她本人或最高法院另有命令。",
+        "反对方已在12月11日就行政暂缓提出反对。新命令要求对政府申请的正式答复在美国东部时间12月18日中午前提交。此后最高法院仍需处理政府关于继续暂缓的请求。",
+        "第九巡回上诉法院12月8日维持撤销终止决定的原判，同时延续此前暂缓安排至判决发布后七天。政府再次申请介入后，卡根的新命令延后了下级法院命令的执行。",
+        "美联社引述美国司法部说，下级法院命令若生效，可能导致约2,000名在移民拘留中的委内瑞拉人获释，并阻止有关部门执行超过300份遣返令。这是司法部对可能后果的估计。"
+      ]
+    }
+  ],
+  "coverage": {
+    "included": [
+      "社会、文化与公共政策"
+    ],
+    "gaps": [
+      "12频道、11地区、72小时为部分覆盖。"
+    ]
+  },
+  "market": [],
+  "schedule": [
+    {
+      "date": "2026-12-19 01:00",
+      "title": "美国最高法院26A841案的申请答复期限（北京时间）",
+      "url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26a841.html"
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 1
+  }
+}
