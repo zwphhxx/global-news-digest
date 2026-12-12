@@ -114,6 +114,18 @@ def reading_html(reading, item):
     return "".join(result)
 
 
+def next_html(record):
+    choices = record.get("nextReads", [])[:3]
+    if not choices:
+        return ""
+    links = "".join(
+        f'<li><span>{escape(other["label"])}　/　{NAMES[other["kind"]]}</span>'
+        f'<h3><a href="./articles/{escape(other["contentId"])}/">{escape(other["title"])}</a></h3>'
+        f'<p>{escape(other["reason"])}</p></li>' for other in choices
+    )
+    return f'<section class="reading-next"><h2>接着读</h2><ul>{links}</ul></section>'
+
+
 def main_content(record):
     item, body = record["item"], record["body"]
     sections = body.get("sections", [])
@@ -140,7 +152,7 @@ def main_content(record):
         f'<main id="app" class="shell" tabindex="-1" data-content-id="{item["contentId"]}">'
         f'<article class="article"><header><p class="range-caption">{NAMES[item["kind"]]} {date}</p>'
         f'<h1>{escape(item.get("displayTitle", item["title"]))}</h1><p class="dek">{escape(item["summary"])}</p></header>'
-        f'{cover_html(item)}<div class="body">{text}{exhibit_tables(body)}{company_cards(body)}{glossary_html(body)}</div>'
+        f'{cover_html(item)}<div class="body">{text}{exhibit_tables(body)}{next_html(record)}{company_cards(body)}{glossary_html(body)}</div>'
         + (f'<section aria-label="来源"><h2>来源</h2><ul class="all-links">{origins}</ul></section>' if origins else "")
         + "</article></main>"
     )

@@ -1535,6 +1535,7 @@ function startNews(archive, loadHistory, indexed = false) {
       return;
     }
     const {item, body} = record;
+    if (item.canonicalId) readIds.add(item.canonicalId);
     readIds.delete(item.contentId);
     readIds.add(item.contentId);
     try { localStorage.setItem("gnd.read.v1", JSON.stringify([...readIds].slice(-1500))); } catch {}
@@ -1561,8 +1562,21 @@ function startNews(archive, loadHistory, indexed = false) {
       issue === locator.issueId && story === locator.storyId ? item.contentId : null) : readContentSaves();
     const isSaved = saved.items.has(item.contentId);
     const voiceType = {statement:"公开发言", trend:"地区热搜", discussion:"社区讨论"}[item.format];
-    const references = asArray(record.related).map(other=>`<li>${contentKinds[other.kind]}　${contentLink(other)}</li>`).concat(asArray(body.relatedNews).filter(row => row?.edition && row.story).map(row =>
-      `<li><a href="${href(new URLSearchParams({issue:row.edition, story:row.story}))}" data-open-story>相关全球新闻报道</a></li>`));
+    const paths = asArray(record.nextReads).filter(r => validContent(r) && r.contentId !== item.contentId);
+    const ranked = paths.sort((a,b) => Number(readIds.has(a.contentId))-Number(readIds.has(b.contentId)));
+    const selected = [], labels = new Set();
+    for (const fresh of [true,false]) {
+      const pool = ranked.filter(r => readIds.has(r.contentId) !== fresh);
+      for (const r of pool) if (!labels.has(r.label)) { selected.push(r); labels.add(r.label); }
+      for (const r of pool) if (!selected.includes(r)) selected.push(r);
+    }
+    const references = selected.slice(0,3).map(r => `<li><span>${esc(r.label)}　/　${contentKinds[r.kind]}${readIds.has(r.contentId) ? "　已读" : ""}</span>
+      <h3>${contentLink(r)}</h3><p>${esc(r.reason)}</p></li>`);
+    if (!references.length) {
+      for (const row of asArray(body.relatedNews).filter(r => r?.edition && r.story).slice(0,3)) {
+        references.push(`<li><a href="${href(new URLSearchParams({issue:row.edition, story:row.story}))}" data-open-story>${esc(row.title || "相关全球新闻报道")}</a></li>`);
+      }
+    }
     const more = item.topicId ? `<a class="reading-link" href="${topicUrl(item.topicId)}">专题 · ${esc(item.topicLabel || "查看进展")}</a>` : "";
     const glossary = companyCards(terms) + articleGlossary(terms);
     app.innerHTML = `<article class="article reading-page">
@@ -1574,7 +1588,7 @@ function startNews(archive, loadHistory, indexed = false) {
       <h1 tabindex="-1">${headlineText(item.displayTitle || item.title)}</h1><div class="byline">${times}</div></header>
       ${lead}${picture(story)}
       <div class="body"><div class="reading-copy">${facts}${eventChart(item)}${supportingVisuals(story)}</div>
-      ${references.length ? `<h2>继续阅读</h2><ul class="content-related">${references.join("")}</ul>` : ""}
+      ${references.length ? `<section class="reading-next"><h2>接着读</h2><ul>${references.join("")}</ul></section>` : ""}
       <div class="reader-links">${track({...item,related:record.related})}${more}</div>
       ${glossary ? `<details class="reading-notes" data-entry="terms"><summary>名词与资料　${terms.length}</summary>${glossary}</details>` : ""}
       ${citations.list ? `<details class="reading-notes" data-entry="sources"><summary>报道依据与原文　${item.sources.length}</summary><ol class="all-links">${citations.list}</ol>${metadata}</details>` : ""}

@@ -14,6 +14,7 @@ from media_intake import hydrate
 from image_origin import configure, export_pages
 from archive_days import FIELDS, write_calendar
 from article_pages import write_article_pages
+from reading_paths import attach_paths
 from edition_validation import ROOT, read_news_archive, timestamp
 from check_release import verify_media
 from content_indexes import groups_for, write_indexes
@@ -192,6 +193,7 @@ def prepare(content, output, *, frontend=ROOT / "frontend", thumbnails=False, pa
         {"schema": COMPANY_SCHEMA, "reports": companies}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     voices_path.write_text(json.dumps(voices, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     (output / "news-data.json").write_text(json.dumps(archive, ensure_ascii=False, separators=(",", ":")))
+    attach_paths(records, read_json(content / "identity/reading-paths.json", {}))
     grouped = groups_for(records, {})
     comparisons = read_json(content / "identity/comparisons.json", {})
     for record in records:
