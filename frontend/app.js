@@ -853,6 +853,7 @@ function startNews(archive, loadHistory, indexed = false) {
         <div>${meta}<h2>${contentLink(item)}</h2>
         ${!compact && item.summary ? `<p class="home-summary">${esc(item.summary)}</p>` : ""}
         ${slot === "lead" ? `<div class="lead-actions"><a href="${esc(contentHref(item.contentId))}" data-content-id="${esc(item.contentId)}">阅读全文 →</a>
+          <a href="./read.html?start=${encodeURIComponent(item.contentId)}">连续阅读</a>
           <button class="save-story" data-save="${contentSaveToken(item.contentId)}" aria-pressed="${saved}">${saved?"已收藏":"收藏"}</button></div>` : ""}
         ${timeline}${track(item)}${relatedContent(item)}</div></article>`;
     }
@@ -1735,7 +1736,7 @@ function startNews(archive, loadHistory, indexed = false) {
       <div class="body"><div class="reading-copy">${numbers}${facts}${eventChart(item)}${supportingVisuals(story)}</div>
       ${sequence.end || ""}
       ${references.length ? `<section class="reading-next"><h2>接着读</h2><ul>${references.join("")}</ul></section>` : ""}
-      <div class="reader-links">${track({...item,related:record.related})}${more}</div>
+      <div class="reader-links"><a class="reading-link" href="./read.html?after=${encodeURIComponent(item.canonicalId || item.contentId)}">继续读下一篇 →</a>${track({...item,related:record.related})}${more}</div>
       ${glossary ? `<details class="reading-notes" data-entry="terms"><summary>名词与资料　${terms.length}</summary>${glossary}</details>` : ""}
       ${citations.list ? `<details class="reading-notes" data-entry="sources"><summary>报道依据与原文　${item.sources.length}</summary><ol class="all-links">${citations.list}</ol>${metadata}</details>` : ""}
       ${revisedDetails(item.revision)}</div></article>`;

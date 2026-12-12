@@ -17,6 +17,7 @@ from continuity import compile_series
 from reading_visuals import add_locator
 from article_pages import write_article_pages
 from reading_paths import attach_paths
+from reading_supply import build_supply
 from edition_validation import ROOT, read_news_archive, timestamp
 from check_release import verify_media
 from content_indexes import groups_for, write_indexes
@@ -223,6 +224,7 @@ def prepare(content, output, *, frontend=ROOT / "frontend", thumbnails=False, pa
     })
     promotions = read_json(content / "identity/homepage-legacy.json", {"entries": {}})
     write_indexes(output, records, promotions["entries"])
+    build_supply(content, output, records)
     if pending:
         print(f"{len(pending)} cross-column event matches need review:")
         for candidate in pending:

@@ -1,0 +1,141 @@
+"""Collect RSS/Atom metadata into a bounded editorial inbox. No publishing."""
+import argparse
+from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timedelta, timezone
+from hashlib import sha256
+import json
+from pathlib import Path
+import re
+import sqlite3
+from urllib.parse import urlsplit, urlunsplit, parse_qsl, urlencode
+
+if __package__:
+    from .collect_voices import OFFICIAL, clean, date, official_entries, safe_url
+    from .reading_supply import tags
+else:
+    from collect_voices import OFFICIAL, clean, date, official_entries, safe_url
+    from reading_supply import tags
+
+ROOT = Path(__file__).resolve().parents[1]
+EXTRA = json.loads((Path(__file__).with_name("radar-feeds.json")).read_text())
+FEEDS = {**{k: v[1] for k, v in OFFICIAL.items() if k not in {"nasa", "statcan"}}, **EXTRA}
+
+
+def canonical(url):
+    if not safe_url(url) or len(url) > 1500 or re.search(r"[\s\\]", url):
+        return ""
+    u = urlsplit(url)
+    query = [(k, v) for k, v in parse_qsl(u.query, keep_blank_values=True)
+             if not k.lower().startswith(("utm_", "fbclid", "gclid"))]
+    return urlunsplit(("https", u.netloc.lower(), u.path, urlencode(query), ""))
+
+
+def pull(name, now, fetch=official_entries):
+    rows = []
+    try:
+        for title, link, published, _ in fetch(FEEDS[name]):
+            try:
+                when = datetime.fromisoformat(date(published))
+                title = clean(title)[:220]
+                link = canonical(link)
+                if title and link and now-timedelta(hours=72) <= when <= now+timedelta(minutes=5):
+                    rows.append((link, name, when.isoformat(), title))
+            except (ValueError, TypeError, OverflowError, AttributeError):
+                continue
+    except Exception as exc:
+        return name, [], type(exc).__name__
+    return name, rows, ""
+
+
+def init(db):
+    db.executescript("""
+    CREATE TABLE IF NOT EXISTS leads (url TEXT PRIMARY KEY, feed TEXT, published TEXT, title TEXT);
+    CREATE TABLE IF NOT EXISTS health (feed TEXT PRIMARY KEY, checked TEXT, error TEXT, found INTEGER);
+    CREATE TABLE IF NOT EXISTS spend (day TEXT PRIMARY KEY, reserved INTEGER, usage_json TEXT);
+    """)
+
+
+def collect(db, now, names, fetch=official_entries):
+    with ThreadPoolExecutor(max_workers=5) as pool, db:
+        counts = Counter()
+        for name, rows, error in pool.map(lambda n: pull(n, now, fetch), names):
+            db.execute("INSERT OR REPLACE INTO health VALUES(?,?,?,?)",
+                       (name, now.isoformat(), error, len(rows)))
+            counts["failed" if error else "checked"] += 1
+            for row in rows:
+                counts["new"] += db.execute("INSERT OR IGNORE INTO leads VALUES(?,?,?,?)", row).rowcount
+        db.execute("DELETE FROM leads WHERE published < ?", ((now-timedelta(days=7)).isoformat(),))
+    return dict(counts)
+
+
+def candidates(db, now, published, limit=40):
+    known = set(published)
+    out, host_count = [], Counter()
+    for url, feed, stamp, title in db.execute(
+            "SELECT * FROM leads WHERE published >= ? ORDER BY published DESC,url LIMIT 1500",
+            ((now-timedelta(hours=48)).isoformat(),)):
+        key = re.sub(r"\W+", "", title.casefold())
+        host = urlsplit(url).hostname
+        if url in known or key in known or host_count[host] >= 4:
+            continue
+        host_count[host] += 1
+        known.update((key, url))
+        out.append(dict(feed=feed, url=url, title=title, published=stamp,
+                        id=sha256(url.encode()).hexdigest()[:16]))
+        if len(out) >= limit:
+            break
+    return out
+
+
+def snapshot(content, now):
+    """Demand proxy, not individual user analytics. Only reference archived sources."""
+    known, groups = set(), Counter()
+    for p in sorted((content / "editions").glob("issue-*.json"), reverse=True)[:200]:
+        issue = json.loads(p.read_bytes())
+        when = datetime.fromisoformat(issue["windowEnd"].replace("Z", "+00:00"))
+        if not now-timedelta(days=3) <= when <= now:
+            continue
+        for row in issue["stories"]:
+            known.add(re.sub(r"\W+", "", row["title"].casefold()))
+            for source in row.get("sources", []):
+                known.add(canonical(source.get("url", "")))
+            for label in tags(row["title"], row.get("channel")):
+                groups[label] += 1
+    return known, groups
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--state", type=Path, required=True)
+    parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--daily", action="store_true")
+    parser.add_argument("--all", action="store_true")
+    args = parser.parse_args()
+    now = datetime.now(timezone.utc)
+    args.out.mkdir(exist_ok=True, parents=True)
+    args.state.parent.mkdir(exist_ok=True, parents=True)
+    db = sqlite3.connect(args.state)
+    init(db)
+    # The daily digest reuses the hourly cache, even if a feed is unavailable.
+    names = list(FEEDS) if args.all else list(FEEDS)[now.hour % 4::4]
+    stats = {} if args.daily and not args.all else collect(db, now, names)
+    known, count = snapshot(ROOT / "content", now)
+    leads = candidates(db, now, known)
+    report = dict(asOf=now.isoformat(), stats=stats, coverage=count, candidates=leads,
+                  health=[dict(zip(("feed","checked","error","found"), row))
+                          for row in db.execute("SELECT * FROM health ORDER BY feed")])
+    if args.daily:
+        if __package__:
+            from .reading_brief import briefing
+        else:
+            from reading_brief import briefing
+        report["desk"] = briefing(db, now, leads, count)
+    (args.out / "inbox.json").write_text(json.dumps(report, ensure_ascii=False, indent=2))
+    print("Feed health:", stats, "unverified leads:", len(leads), "recent coverage:", dict(count))
+    if stats and not stats.get("checked"):
+        print("::warning::No feed confirmed in this window. Do not interpret as no news.")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>连续阅读 · Global News Digest</title>
+<link rel="stylesheet" href="./reading.css">
+<link rel="icon" href="./favicon.ico">
+<script src="./queue.js" defer></script>
+<script src="./reading.js" defer></script>
+</head>
+<body>
+<header><nav aria-label="阅读导航">
+<a class="brand" href="./">GND</a><button data-act="now">沉浸</button>
+<button data-act="magazine">杂志</button><button data-act="explore">探索</button>
+<button data-act="options" aria-label="阅读偏好">偏好</button>
+</nav></header>
+<main id="stream" tabindex="-1"><p class="message" role="status">正在整理可读内容…</p></main>
+<dialog id="options"><form method="dialog"><button>关闭</button></form><h2>阅读偏好</h2>
+<label><input type="checkbox" id="personal"> 根据本机阅读记录推荐</label>
+<p>优先阅读的领域</p><div class="tags" id="fields"></div>
+<p class="hint">仅保存在当前浏览器。关闭个性化后仍会排除读过的内容，优先选择与本文有关的报道。</p>
+<button data-act="clear">清除连续阅读记录和偏好</button></dialog>
+<div id="tip" role="status"></div>
+</body></html>
