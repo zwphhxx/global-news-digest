@@ -177,7 +177,10 @@
       document.head.append(pinned);
     }
   }
+  let originalPrefs;
+  const preferenceKey=()=>JSON.stringify([prefs.personal,prefs.favorites,prefs.read]);
   function openMenu(){
+    originalPrefs=preferenceKey();
     $("toc").innerHTML=current?group.map((id,i)=>'<button data-act="step:'+id+'"'+
       (id===current.id?' aria-current="step"':'')+'><b>'+num(i+1)+'</b>'+esc(items.get(id).title)+'</button>').join(""):"";
     fieldsUI();
@@ -413,8 +416,11 @@
     document.body.classList.toggle("on-cover",!!current && scrollY<32);
     if(!current)return;
     const article=$("body");
-    const length=article.offsetTop+article.offsetHeight-innerHeight;
-    $("reading-progress").value=scrollY<=0?0:scrollY>=length-1?100:Math.floor(100*scrollY/length);
+    // The full-screen cover does not count as reading the article.
+    const start=article.offsetTop-document.querySelector("header").offsetHeight-12;
+    const end=article.offsetTop+article.offsetHeight-innerHeight;
+    $("reading-progress").value=scrollY<=0?0:scrollY>=end-1?100:
+      Math.floor(100*Math.max(0,scrollY-start)/Math.max(1,end-start));
   }
   window.addEventListener("resize",headerState);
   const progressObserver=new ResizeObserver(headerState);
@@ -465,6 +471,7 @@
     }).join("");
     return cards ? '<section><h2>随刊词条</h2>'+cards+'</section>' : "";
   }
+
   const narrow=matchMedia("(max-width: 880px)");
   let directory=null;
   function filters(active,isExplore){
@@ -555,7 +562,7 @@
       }
     }).catch(()=>{});
   }
-  // Browser history stores just the visible selection and order, not article bodies.
+  // Store identifiers so Back restores the selected issue and topic order.
   function saveDirectory(push=false){
     if(mode==="now"||!directory)return;
     const {rows,filter,count}=directory;
@@ -702,6 +709,7 @@
   $("personal").onchange=e=>{prefs.personal=e.target.checked;save()};
   settings.onclose=()=>{
     $("toc").replaceChildren();
+    if(originalPrefs===preferenceKey())return;
     if(mode==="now")renderNext();
     else catalog(mode,directory?.filter||"");
   };

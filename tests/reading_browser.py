@@ -319,6 +319,7 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Silent, directory=str(root)))
     hero.locator("[data-act=copy]").click()
     stream.wait_for_function("scrollY > 0 && document.querySelector('#body').getBoundingClientRect().top < innerHeight")
     # A scroll alone must not advance. Only a second vertical gesture at the end does.
+    stream.wait_for_function("document.getElementById('reading-progress').value<=1 || document.getElementById('body').getBoundingClientRect().bottom<=innerHeight+1")
     stream.set_viewport_size({"width":390,"height":750})
     start_url = stream.url
     stream.wait_for_function("Array.from(document.images).every(img=>img.loading==='lazy' || img.complete)")
@@ -453,6 +454,10 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Silent, directory=str(root)))
     stream.locator("[data-act=more]").click()
     expanded = card_ids(cards)
     assert len(expanded) > len(changed) and expanded[:len(changed)] == changed
+    stream.get_by_role("button", name="阅读偏好").click()
+    stream.keyboard.press("Escape")
+    stream.locator("#options").wait_for(state="hidden")
+    assert card_ids(cards) == expanded
     stream.locator(".tags [data-act='only:科技']").click()
     assert all("科技" in rows[key]["tags"] for key in card_ids(cards))
     stream.locator(".tags [data-act='only:saved']").click()
