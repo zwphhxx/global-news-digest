@@ -80,24 +80,24 @@
     const caption=img.closest("figure").querySelector("figcaption");
     if(img.naturalWidth)caption.style.width=Math.min(img.clientWidth,img.clientHeight*img.naturalWidth/img.naturalHeight)+"px";
   }));
-  function cover(item,row) {
+  function cover(item,row,actionText="开始阅读") {
     const fig=figure(item);
     return '<section class="cover'+(fig?'':' plain')+'">'+fig+'<div><div class="label">'+tag(row)+
       '</div><h1>'+esc(row.title)+'</h1><p class="lead">'+esc(item.summary)+'</p><div class="actions">'+
-      button("copy","开始阅读","primary")+button("skip","换一篇")+'<a href="'+readURL(row.id)+'">完整报道</a></div></div></section>';
+      button("copy",actionText,"primary")+button("skip","换一篇")+'<a href="'+readURL(row.id)+'">完整报道</a></div></div></section>';
   }
   function article(data,row){
     const {item,reading}=data;
     const blocks=arr(reading?.blocks).map(b=>(b.heading?'<h2>'+esc(b.heading)+'</h2>':'')+
       arr(b.rows).flatMap(x=>arr(x.text)).map(t=>'<p>'+esc(t)+'</p>').join("")).join("");
     const sourceList=arr(item.sources).map(s=>'<li>'+link(s.url,s.label||s.url)+'</li>').join("");
-    const notes=row.terms.map(t=>{
+    const notes=row.terms.map((t,index)=>{
       const g=inventory.notes[t];
       if(!g) return "";
-      return '<details><summary>'+esc(t)+'</summary><p>'+esc(g.text)+'</p>'+
+      return '<details'+(!blocks && index===0?' open':'')+'><summary>'+esc(t)+'</summary><p>'+esc(g.text)+'</p>'+
         (g.example?'<p>'+esc(g.example)+'</p>':'')+link(g.url,"词条出处 ↗")+"</details>";
     }).join("");
-    return cover(item,row)+'<article id="body">'+blocks+(notes?'<div class="notes">随文读懂'+notes+'</div>':'')+
+    return cover(item,row,blocks?"开始阅读":notes?"了解背景":"查看来源")+'<article id="body">'+blocks+(notes?'<div class="notes">随文读懂'+notes+'</div>':'')+
       '<details><summary>报道依据与原文</summary><ol>'+sourceList+'</ol></details>'+
       '<div class="actions"><a href="'+readURL(row.id)+'">查看完整报道、图表与修订记录 →</a>'+button("explore","探索其他领域")+
       '</div></article><section id="next" class="reading-end"></section>';

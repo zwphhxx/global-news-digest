@@ -232,6 +232,27 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Silent, directory=str(root)))
     for width in (320,390,768,1440):
         stream.set_viewport_size({"width":width,"height":850})
         assert stream.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
+    # A scroll alone must not advance. Only a second vertical gesture at the end does.
+    stream.set_viewport_size({"width":390,"height":750})
+    start_url = stream.url
+    stream.wait_for_function("Array.from(document.images).every(img=>img.complete)")
+    stream.evaluate("scrollTo(0,document.documentElement.scrollHeight)")
+    stream.wait_for_function("innerHeight+scrollY>=document.documentElement.scrollHeight-8")
+    assert stream.url == start_url
+    stream.evaluate("""() => {
+      const fire = (kind, y) => {
+        const el = document.getElementById("next");
+        const touch = new Touch({identifier:1,target:el,clientX:128,clientY:y});
+        el.dispatchEvent(new TouchEvent(kind,{bubbles:true,touches:kind==="touchstart"?[touch]:[],changedTouches:[touch]}));
+      };
+      fire('touchstart',490);
+      fire('touchend',300);
+    }""")
+    stream.wait_for_function("url => location.href !== url", arg=start_url)
+    stream.go_back()
+    stream.locator("#body").wait_for()
+    assert stream.url == start_url
+    stream.wait_for_function("scrollY>0")
     seen = set()
     for _ in range(4):
         stream.locator("#next .next").wait_for()
