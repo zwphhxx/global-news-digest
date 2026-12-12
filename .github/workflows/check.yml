@@ -54,6 +54,14 @@ jobs:
           GND_IMAGE_ORIGIN: ${{ github.ref == 'refs/heads/main' && vars.GND_IMAGE_ORIGIN || '' }}
           GND_CAPACITY_HISTORY: .reader-metrics/capacity.json
       - run: node tests/reader-scale.cjs pages-dist
+      - name: Check reading layouts and citation navigation in Chrome
+        run: |
+          python3 -m pip install playwright==1.55.0
+          if ! fc-list :lang=zh | grep -q .; then
+            sudo apt-get update -qq
+            sudo apt-get install -y fonts-noto-cjk
+          fi
+          python3 tests/reading_browser.py pages-dist
       - name: Record key reader files for public readback
         id: digest
         run: |

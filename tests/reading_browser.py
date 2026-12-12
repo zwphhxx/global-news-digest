@@ -1,0 +1,81 @@
+"""Exercise the built Pages files. Only serve the output directory on loopback."""
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+import json
+import shutil
+import sys
+from threading import Thread
+
+from playwright.sync_api import sync_playwright
+
+
+class Silent(SimpleHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+
+root = Path(sys.argv[1]).resolve()
+edits = json.loads(Path("content/identity/reading-edits.json").read_text())
+for slug in edits:
+    article = root / "articles" / slug
+    record = json.loads((article / "item.json").read_text())
+    assert record["item"]["displayTitle"] == edits[slug]["headline"], slug
+    assert "跨窗口补报" not in (article / "index.html").read_text(), slug
+    if "timeline" in edits[slug]:
+        assert not record["item"].get("media"), slug
+
+pages = ["", "?view=all&r=24h", "?view=voices", "?view=companies",
+         "articles/news--china-winter-storm-interagency-preparations-20261211/",
+         "articles/news--us-medicaid-26-states-work-requirement-grace-period-20261211/",
+         "articles/voice--voices-20261212t10z-1/", "articles/company--company-event-2026-12-12-cnecc-002/"]
+widths = [320, 375, 390, 430, 740, 768, 1024, 1440]
+with ThreadingHTTPServer(("127.0.0.1", 0), partial(Silent, directory=str(root))) as server, sync_playwright() as pw:
+    Thread(target=server.serve_forever, daemon=True).start()
+    base = f"http://127.0.0.1:{server.server_port}/"
+    browser = pw.chromium.launch(executable_path=shutil.which("google-chrome"))
+    page = browser.new_page()
+    page.set_default_timeout(6500)
+    page.route("**/*", lambda route: route.continue_() if route.request.url.startswith(base) else route.abort())
+    errors = []
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    for path in pages:
+        print("Testing", path or "home", flush=True)
+        page.goto(base + path)
+        article = path.startswith("articles/")
+        page.wait_for_selector(".article-bar" if article else "#app h1")
+        for width in widths:
+            page.set_viewport_size({"width":width,"height":820})
+            overflow = page.evaluate("document.documentElement.scrollWidth - innerWidth")
+            assert overflow <= 1, (path, width, overflow)
+            if article:
+                assert page.locator(".article .body").first.bounding_box()["width"] <= min(width, 701)
+                assert page.locator(".article-citations a").count(), path
+                assert not page.locator(".body > .article-citations").count(), path
+                if "news--" in path:
+                    assert page.locator(".reading-dates dt").count() == 3
+                if width in (390, 1440):
+                    term = page.locator(".article-term").first
+                    term.click()
+                    bubble = page.locator(".term-bubble:visible")
+                    bounds = bubble.bounding_box()
+                    assert bounds["x"] >= -1 and bounds["x"] + bounds["width"] <= width+1, bounds
+                    if width == 390:
+                        assert abs(bounds["y"]+bounds["height"]-820) < 2, bounds
+                    assert bubble.locator("a").first.get_attribute("href").startswith("https://")
+                    before = page.evaluate("scrollY")
+                    bubble.locator(".term-close").click()
+                    assert term.get_attribute("aria-expanded") == "false"
+                    assert abs(page.evaluate("scrollY") - before) <= 1
+            else:
+                assert not page.locator(".headline-unit").evaluate_all(
+                    "nodes=>nodes.some(n=>n.clientWidth && n.scrollWidth>n.clientWidth+1)")
+        if article:
+            link = page.locator(".article-citations a").first
+            fragment = link.get_attribute("href")
+            link.click()
+            assert page.url.endswith(fragment) and page.locator(fragment).count() == 1, page.url
+    assert not errors, errors
+    print(f"{len(pages)*len(widths)} responsive checks passed")
+    browser.close()
+    server.shutdown()
