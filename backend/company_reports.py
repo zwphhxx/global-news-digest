@@ -49,7 +49,9 @@ def filing_document(value):
     route = urlsplit(value).path.rstrip("/").lower()
     if route in {"/new/disclosure/stock", "/new/commonurl/pageofsearch", "/announcements", "/disclosures",
                  "/new/snapshot/companydetailcn", "/new/commonurl", "/assortment/stock/list/info/company/index.shtml",
-                 "/news", "/press-releases", "/investors", "/investor-relations"}:
+                 "/news", "/press-releases", "/investors", "/investor-relations",
+                 "/about", "/about-us", "/company", "/company-profile", "/sobre-a-mills",
+                 "/securities/company-announcements", "/newsroom", "/press", "/investor-center"}:
         return ""
     return key
 
@@ -283,6 +285,8 @@ def make_sections(events, cited, history, end, *, exact_time=False, lookback=24)
             section.update(updateId=update[0], materialUpdate=update[1])
             if reused_event:
                 section["articleId"] = f"{event}-u-{update[0]}"
+        if item.get("dateLine") and dated_primary(item, cited):
+            section.update(dateLine=item["dateLine"], publicationTimeSource=item["publicationTimeSource"])
         if exact_time:
             section["sourcePublishedAt"] = item["publishedAt"]
             section["publicationTimeSource"] = item["publicationTimeSource"]
@@ -339,6 +343,38 @@ def within_window(item, start, end):
         return False
 
 
+def dated_primary(event, cited):
+    """Require the document date, not the search engine crawl date."""
+    if not isinstance(event, dict) or not valid_day(event.get("published", "")):
+        return False
+    url = event.get("publicationTimeSource")
+    if not filing_document(url) or safe_document(url) not in cited:
+        return False
+    if not any(isinstance(row, dict) and row.get("role") == "primary" and row.get("url") == url
+               for row in (event.get("sources") or [])):
+        return False
+    quoted = event.get("dateLine")
+    if not isinstance(quoted, str) or len(quoted) > 110:
+        return False
+    day = datetime.strptime(event["published"], "%Y-%m-%d")
+    # Both English-language and localized written datelines occur on original filings.
+    line = re.sub(r"[,./年月日\-]|\bde\b", " ", quoted.casefold())
+    for months in ("january february march april may june july august september october november december",
+                   "janeiro fevereiro março abril maio junho julho agosto setembro outubro novembro dezembro",
+                   "janvier février mars avril mai juin juillet août septembre octobre novembre décembre",
+                   "enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre"):
+        name = months.split()[day.month - 1]
+        line = re.sub(rf"\b(?:{name}|{name[:3]})\b", str(day.month), line)
+    nums = [int(n) for n in re.findall(r"\d+", line)]
+    if len(nums) != 3:
+        return False
+    if nums == [day.year, day.month, day.day]:
+        return True
+    if nums == [day.day, day.month, day.year]:
+        return True
+    return nums == [day.month, day.day, day.year] and bool(re.match(r"\s*[a-z]+\s+\d", quoted, re.I))
+
+
 def market_queries(end):
     markets = json.loads((ROOT / "backend/company-watch.json").read_text())["markets"]
     hour = int(end.timestamp() // 3600)
@@ -355,6 +391,8 @@ def search_window(history, start, end, secret, *, strict=False, expand=False):
         "tools": [{"type": "web_search", "search_context_size": "medium"}],
         "tool_choice": "required", "max_tool_calls": 5, "max_output_tokens": 4400,
         "include": ["web_search_call.action.sources"], "instructions": INSTRUCTIONS + CONTEXT_INSTRUCTIONS +
+        "每条均必须从一手公告抄录 dateLine（仅原文落款日期，不含时分、地点）及 publicationTimeSource（与 primary 原文网址完全相同）。"
+        "优先选择有明确日期的原始文件。禁止用网页抓取日、榜单日期或本轮查询日代替公告落款，禁止引用检索结果页、公告列表或公司简介作一手披露。"
         "逐一比对历史披露，沿用同一事件的 eventId。换标题、重发同一公告不得再发，新增必须有可指向原文的具体变化。"
         "核对公告首页证券代码、公司与议案对象。董事会决议必须提取实质议案、回避表决及待审事项，无法查实跳过。"
         "财报区分同比环比、利润和现金流；并购区分估值和支付、控制权、审批；融资区分额度和到账。"
@@ -398,6 +436,9 @@ def search_window(history, start, end, secret, *, strict=False, expand=False):
         rows = []
         for event in events[:12]:
             try:
+                if not dated_primary(event, cited):
+                    print(f"Missing or conflicting primary dateline: {market}")
+                    continue
                 rows.extend(make_sections([event], cited, [*history, {"sections": rows}], end,
                                           exact_time=strict, lookback=lookback))
             except (TypeError, ValueError, KeyError, AttributeError):

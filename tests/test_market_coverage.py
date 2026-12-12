@@ -6,7 +6,7 @@ from unittest.mock import patch
 
 from backend import collect_voices as voices
 from backend.cloud_covers import ai_subject, panel_subjects
-from backend.company_reports import market_queries, repeated_event, filing_document, search_window
+from backend.company_reports import dated_primary, safe_document, market_queries, repeated_event, filing_document, search_window
 
 
 class Coverage(TestCase):
@@ -42,7 +42,7 @@ class Coverage(TestCase):
             if index == 0:
                 raise ValueError("one feed unavailable")
             url = f"https://example.com/filing/{index}"
-            event = dict(eventId=f"firm-event-{index}", title=f"公司{index}：公布新财季收入", published="2026-12-12",
+            event = dict(dateLine="12 December 2026", publicationTimeSource=url, eventId=f"firm-event-{index}", title=f"公司{index}：公布新财季收入", published="2026-12-12",
                          paragraphs=["该公司在正式公告中公布了新一季收入。", "公司将在下次会议提供新的年度预期。"],
                          sources=[dict(label="原文", url=url, role="primary")])
             return {"output": [{"type": "web_search_call", "action": {"sources": [{"url": url if index != 1 else "https://example.com/filing/2"}]}},
@@ -71,3 +71,16 @@ class Coverage(TestCase):
         self.assertEqual(len({p["artDirection"] for p in panels}), 3)
         self.assertEqual([p["objects"][0] for p in panels], ["空白文件夹", "麦克风", "无字电表"])
         self.assertIsNone(ai_subject({"title": "AI 数据中心新增服务器"}))
+
+    def test_reject_index_and_crawl_date(self):
+        self.assertFalse(filing_document("https://www.sgx.com/securities/company-announcements?value=Other"))
+        self.assertFalse(filing_document("https://www.transurban.com/about-us"))
+        url = "https://example.com/filing/2026"
+        event = dict(published="2026-12-12", publicationTimeSource=url, dateLine="7 de dezembro de 2026",
+                     sources=[dict(url=url, role="primary")])
+        cited = {safe_document(url)}
+        self.assertFalse(dated_primary(event, cited))
+        self.assertFalse(dated_primary(dict(event, dateLine=""), cited))
+        self.assertTrue(dated_primary(dict(event, published="2026-12-07"), cited))
+        self.assertTrue(dated_primary(dict(event, dateLine="2026年12月12日"), cited))
+        self.assertFalse(dated_primary(dict(event, dateLine="2026年12月12日"), set()))
