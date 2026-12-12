@@ -1,0 +1,332 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261212t0723z",
+  "windowStart": "2026-12-12T07:07:00Z",
+  "windowEnd": "2026-12-12T07:23:00Z",
+  "publishedAt": "2026-12-12T07:23:25Z",
+  "label": "北京时间12月12日15时20分独立补报",
+  "counts": {
+    "S": 0,
+    "A": 2,
+    "B": 2,
+    "C": 0
+  },
+  "total": 4,
+  "crossWindowCount": 4,
+  "story_ids": [
+    "brazil-fiscal-constitutional-amendment-143-promulgated-20261211",
+    "unsc-sudan-darfur-sanctions-resolution-2841-20261211",
+    "gabon-libreville-floods-emergency-shelters-20261209",
+    "nz-havelock-north-vegetation-fires-8500sqm-20261212"
+  ],
+  "stories": [
+    {
+      "id": "brazil-fiscal-constitutional-amendment-143-promulgated-20261211",
+      "level": "A",
+      "channel": "宏观经济",
+      "region": "拉美",
+      "title": "巴西国会公布财政约束修宪，债务率上升将触发支出上限",
+      "summary": "巴西国会12月11日公布第143号宪法修正案。若政府总债务占国内生产总值的比重上升，预算将适用更紧的实际基本支出增长上限和行政开支约束。",
+      "source": "巴西参议院",
+      "url": "https://www12.senado.leg.br/noticias/materias/2026/12/11/congresso-promulga-emenda-do-ajuste-que-pode-poupar-r-1-trilhao-em-10-anos",
+      "sources": [
+        {
+          "name": "巴西众议院，确认两轮表决及预算条款",
+          "url": "https://www.camara.leg.br/noticias/1328732-camara-aprova-pec-do-ajuste-fiscal-em-dois-turnos-texto-foi-promulgado-nesta-sexta-feira"
+        },
+        {
+          "name": "埃菲社，独立报道触发条件和支出范围",
+          "url": "https://efe.com/economia/2026-12-11/congreso-brasil-aprueba-ajuste-fiscal-lula/"
+        }
+      ],
+      "topic": {
+        "id": "brazil-fiscal-policy",
+        "label": "巴西财政政策"
+      },
+      "reported": "2026-12-11",
+      "event": "2026年12月11日巴西国会正式公布第143号宪法修正案",
+      "update": "跨窗口补报。此前报道是修宪提议，本次确认两院通过并已公布。",
+      "crossWindow": true,
+      "status": "宪法修正案已公布，后续通过预算编制落实。",
+      "background": "巴西众议院把新触发条件下的1.8%实际增速上限与2023年财政框架下的2.5%上限作比较。",
+      "why": "规则把上年债务占经济总量的比重与下一年基本支出权限直接挂钩，预算编制需要识别适用科目和例外。",
+      "impactScope": "涉及巴西联邦预算中的基本支出和行政经费，卫生、教育的部分经费有例外。",
+      "impact": "宪法修正案已经完成公布。节约金额是报告人的估算，实际结果取决于预算和执行。",
+      "watch": "关注2027年预算采用的2025至2026年债务率比较结果及行政经费基数。",
+      "evidence": "巴西参众两院消息确认公布及预算条款，埃菲社独立报道表决和主要限制。",
+      "contextSources": {
+        "background": [
+          "https://www.camara.leg.br/noticias/1328732-camara-aprova-pec-do-ajuste-fiscal-em-dois-turnos-texto-foi-promulgado-nesta-sexta-feira"
+        ],
+        "why": [
+          "https://www12.senado.leg.br/noticias/materias/2026/12/11/congresso-promulga-emenda-do-ajuste-que-pode-poupar-r-1-trilhao-em-10-anos",
+          "https://www.camara.leg.br/noticias/1328732-camara-aprova-pec-do-ajuste-fiscal-em-dois-turnos-texto-foi-promulgado-nesta-sexta-feira"
+        ],
+        "impactScope": [
+          "https://www.camara.leg.br/noticias/1328732-camara-aprova-pec-do-ajuste-fiscal-em-dois-turnos-texto-foi-promulgado-nesta-sexta-feira",
+          "https://efe.com/economia/2026-12-11/congreso-brasil-aprueba-ajuste-fiscal-lula/"
+        ],
+        "impact": [
+          "https://www12.senado.leg.br/noticias/materias/2026/12/11/congresso-promulga-emenda-do-ajuste-que-pode-poupar-r-1-trilhao-em-10-anos",
+          "https://www.camara.leg.br/noticias/1328732-camara-aprova-pec-do-ajuste-fiscal-em-dois-turnos-texto-foi-promulgado-nesta-sexta-feira"
+        ],
+        "evidence": [
+          "https://www12.senado.leg.br/noticias/materias/2026/12/11/congresso-promulga-emenda-do-ajuste-que-pode-poupar-r-1-trilhao-em-10-anos",
+          "https://www.camara.leg.br/noticias/1328732-camara-aprova-pec-do-ajuste-fiscal-em-dois-turnos-texto-foi-promulgado-nesta-sexta-feira",
+          "https://efe.com/economia/2026-12-11/congreso-brasil-aprueba-ajuste-fiscal-lula/"
+        ]
+      },
+      "glossary": [
+        {
+          "term": "国内生产总值",
+          "definition": "一定时期内一个经济体生产的最终产品与服务的价值总和。债务与GDP之比衡量债务相对于经济总量的规模。",
+          "url": "https://zh.wikipedia.org/wiki/國內生產總值",
+          "aliases": [
+            "GDP"
+          ]
+        }
+      ],
+      "eventIdentity": {
+        "subject": "巴西国会",
+        "action": "正式公布财政调整第143号宪法修正案",
+        "date": "2026-12-11",
+        "sourceUrl": "https://www12.senado.leg.br/noticias/materias/2026/12/11/congresso-promulga-emenda-do-ajuste-que-pode-poupar-r-1-trilhao-em-10-anos"
+      },
+      "updateId": "brazil-amendment-143-promulgated-20261211",
+      "sections": [
+        {
+          "title": "债务率上升时启动新的预算限制",
+          "paragraphs": [
+            "巴西参议院12月10日通过修宪方案，众议院11日完成两轮表决。国会当天举行公布仪式，方案成为2026年第143号宪法修正案。",
+            "按众议院公开说明，政府总债务占国内生产总值的比重上升时，次年预算中的基本支出实际增幅上限降至1.8%。现行财政框架的上限为2.5%。编制2027年预算时，纳入比较的是2025年与2026年的债务率。"
+          ],
+          "sourceUrls": [
+            "https://www12.senado.leg.br/noticias/materias/2026/12/11/congresso-promulga-emenda-do-ajuste-que-pode-poupar-r-1-trilhao-em-10-anos",
+            "https://www.camara.leg.br/noticias/1328732-camara-aprova-pec-do-ajuste-fiscal-em-dois-turnos-texto-foi-promulgado-nesta-sexta-feira",
+            "https://efe.com/economia/2026-12-11/congreso-brasil-aprueba-ajuste-fiscal-lula/"
+          ]
+        },
+        {
+          "title": "行政开支与实际节约",
+          "paragraphs": [
+            "新规则还约束行政运行经费。众议院说明，列入预算指导法相关口径的行政经费总额须压减30%，这类费用包括服务合同、耗材和差旅等。埃菲社报道，部分卫生和教育开支有例外。",
+            "众议院报告人估计，修正案十年财政影响可能达到1万亿雷亚尔。该数字取决于债务率是否触发约束以及预算执行结果。国会同日还处理了数字平台等税收法案，属于独立立法。"
+          ],
+          "sourceUrls": [
+            "https://www12.senado.leg.br/noticias/materias/2026/12/11/congresso-promulga-emenda-do-ajuste-que-pode-poupar-r-1-trilhao-em-10-anos",
+            "https://www.camara.leg.br/noticias/1328732-camara-aprova-pec-do-ajuste-fiscal-em-dois-turnos-texto-foi-promulgado-nesta-sexta-feira",
+            "https://efe.com/economia/2026-12-11/congreso-brasil-aprueba-ajuste-fiscal-lula/"
+          ]
+        }
+      ],
+      "details": [
+        "巴西参议院12月10日通过修宪方案，众议院11日完成两轮表决。国会当天举行公布仪式，方案成为2026年第143号宪法修正案。",
+        "按众议院公开说明，政府总债务占国内生产总值的比重上升时，次年预算中的基本支出实际增幅上限降至1.8%。现行财政框架的上限为2.5%。编制2027年预算时，纳入比较的是2025年与2026年的债务率。",
+        "新规则还约束行政运行经费。众议院说明，列入预算指导法相关口径的行政经费总额须压减30%，这类费用包括服务合同、耗材和差旅等。埃菲社报道，部分卫生和教育开支有例外。",
+        "众议院报告人估计，修正案十年财政影响可能达到1万亿雷亚尔。该数字取决于债务率是否触发约束以及预算执行结果。国会同日还处理了数字平台等税收法案，属于独立立法。"
+      ]
+    },
+    {
+      "id": "unsc-sudan-darfur-sanctions-resolution-2841-20261211",
+      "level": "A",
+      "channel": "国际政治与外交",
+      "region": "非洲",
+      "title": "安理会一致通过第2841号决议，苏丹达尔富尔制裁延至明年2月",
+      "summary": "联合国安理会12月11日一致通过第2841号决议，将针对苏丹达尔富尔的现行制裁延至2027年2月12日，并继续授权专家组监督执行。",
+      "source": "联合国安理会会议报道",
+      "url": "https://press.un.org/en/2026/sc16536.doc.htm",
+      "sources": [
+        {
+          "name": "Sudan Tribune，报道苏丹常驻代表回应",
+          "url": "https://sudantribune.com/article/322261"
+        },
+        {
+          "name": "Arab News，报道表决和磋商分歧",
+          "url": "https://www.arabnews.com/middle-east/un-extends-sudan-sanctions-for-2-months-as-russia-blocks-tougher-us-action-on-drone-attacks-3016147"
+        }
+      ],
+      "topic": {
+        "id": "sudan-civil-war-external-support",
+        "label": "苏丹内战与外部支持"
+      },
+      "reported": "2026-12-11",
+      "event": "2026年12月11日联合国安理会通过第2841号决议",
+      "update": "跨窗口补报。安理会完成第三次技术性续期，保留现行制裁范围。",
+      "crossWindow": true,
+      "status": "现有制裁延长两个月，安理会继续磋商后续安排。",
+      "background": "第1591号决议于2005年建立面向达尔富尔的制裁和监督机制，上一轮技术性续期在2026年10月。",
+      "why": "短期续期维持监督和定向制裁的法律基础，也为理事国继续就措施范围谈判保留时间。",
+      "impactScope": "涉及达尔富尔相关活动方及列名的个人和实体。",
+      "impact": "定向制裁和监督授权延续，执行成效仍取决于会员国行动。",
+      "watch": "关注制裁于2027年2月12日到期前公布的后续磋商与表决。",
+      "evidence": "联合国会议报道确认决议和制裁期限，地区媒体的专家组到期日与会议稿相差一天，等待决议正文统一口径。",
+      "contextSources": {
+        "background": [
+          "https://press.un.org/en/2026/sc16536.doc.htm"
+        ],
+        "why": [
+          "https://press.un.org/en/2026/sc16536.doc.htm",
+          "https://www.arabnews.com/middle-east/un-extends-sudan-sanctions-for-2-months-as-russia-blocks-tougher-us-action-on-drone-attacks-3016147"
+        ],
+        "impactScope": [
+          "https://press.un.org/en/2026/sc16536.doc.htm"
+        ],
+        "impact": [
+          "https://press.un.org/en/2026/sc16536.doc.htm",
+          "https://sudantribune.com/article/322261"
+        ],
+        "evidence": [
+          "https://press.un.org/en/2026/sc16536.doc.htm",
+          "https://sudantribune.com/article/322261",
+          "https://www.arabnews.com/middle-east/un-extends-sudan-sanctions-for-2-months-as-russia-blocks-tougher-us-action-on-drone-attacks-3016147"
+        ]
+      },
+      "glossary": [
+        {
+          "term": "联合国安全理事会",
+          "definition": "根据《联合国宪章》设立、负责维护国际和平与安全的联合国主要机构，可以通过决议设立或调整制裁措施。",
+          "url": "https://zh.wikipedia.org/wiki/聯合國安全理事會",
+          "aliases": [
+            "安理会"
+          ]
+        }
+      ],
+      "eventIdentity": {
+        "subject": "联合国安全理事会",
+        "action": "以第2841号决议延长苏丹达尔富尔现行制裁措施",
+        "date": "2026-12-11",
+        "sourceUrl": "https://press.un.org/en/2026/sc16536.doc.htm"
+      },
+      "updateId": "unsc-resolution-2841-renews-darfur-sanctions-20261211",
+      "sections": [
+        {
+          "title": "既有制裁继续生效",
+          "paragraphs": [
+            "安理会15个成员一致同意，将现行制裁延长至2027年2月12日。措施包括对达尔富尔相关活动方实施武器禁运，以及对指定个人和实体实施旅行限制或资产冻结。",
+            "联合国称这是该机制的第三次技术性续期。负责协助制裁委员会的五人专家组也获得续期。专家组跟踪措施执行情况，任务包括调查及向委员会提供信息。"
+          ],
+          "sourceUrls": [
+            "https://press.un.org/en/2026/sc16536.doc.htm",
+            "https://sudantribune.com/article/322261",
+            "https://www.arabnews.com/middle-east/un-extends-sudan-sanctions-for-2-months-as-russia-blocks-tougher-us-action-on-drone-attacks-3016147"
+          ]
+        },
+        {
+          "title": "理事国仍在磋商措施范围",
+          "paragraphs": [
+            "美国代表欢迎两个月的延长，同时批评更强的保护平民条款未能取得一致。苏丹驻联合国代表欢迎续期，并称关键问题在于现行措施执行不足。",
+            "决议继续沿用现有制裁体系。距离下一个到期节点还有两个月，会员国是否加强执行、安理会是否调整措施，将分别取决于后续行动和表决。"
+          ],
+          "sourceUrls": [
+            "https://press.un.org/en/2026/sc16536.doc.htm",
+            "https://sudantribune.com/article/322261",
+            "https://www.arabnews.com/middle-east/un-extends-sudan-sanctions-for-2-months-as-russia-blocks-tougher-us-action-on-drone-attacks-3016147"
+          ]
+        }
+      ],
+      "details": [
+        "安理会15个成员一致同意，将现行制裁延长至2027年2月12日。措施包括对达尔富尔相关活动方实施武器禁运，以及对指定个人和实体实施旅行限制或资产冻结。",
+        "联合国称这是该机制的第三次技术性续期。负责协助制裁委员会的五人专家组也获得续期。专家组跟踪措施执行情况，任务包括调查及向委员会提供信息。",
+        "美国代表欢迎两个月的延长，同时批评更强的保护平民条款未能取得一致。苏丹驻联合国代表欢迎续期，并称关键问题在于现行措施执行不足。",
+        "决议继续沿用现有制裁体系。距离下一个到期节点还有两个月，会员国是否加强执行、安理会是否调整措施，将分别取决于后续行动和表决。"
+      ]
+    },
+    {
+      "id": "gabon-libreville-floods-emergency-shelters-20261209",
+      "level": "B",
+      "channel": "环境与气候",
+      "region": "非洲",
+      "title": "加蓬首都地区洪水致一人死亡，政府启动临时安置",
+      "summary": "加蓬政府12月9日通报，大利伯维尔多处道路和住宅被淹，至少一人死亡。公共卫生机构进入警戒，部分家庭已被转移到临时场所。",
+      "source": "加蓬政府",
+      "url": "https://gouvernement.ga/2026/12/09/inondations-dans-le-grand-libreville-le-gouvernement-mobilise-aux-cotes-des-populations-sinistrees/",
+      "sources": [
+        {
+          "name": "法国国际广播电台，驻地采访及临时安置现场",
+          "url": "https://www.rfi.fr/fr/afrique/20261209-au-gabon-les-inondations-font-un-mort-et-causent-de-nombreux-d%C3%A9g%C3%A2ts"
+        }
+      ],
+      "topic": {
+        "id": "gabon-libreville-floods-202612",
+        "label": "加蓬利伯维尔洪灾"
+      },
+      "reported": "2026-12-09",
+      "event": "12月6日至7日强降雨，12月9日政府通报",
+      "update": "跨窗口补报。官方通报确认死亡、受灾范围和紧急安置措施。",
+      "crossWindow": true,
+      "details": [
+        "加蓬政府称，洪水波及首都利伯维尔多个街区和阿坎达市镇。政府启动紧急安置并要求公共医疗机构做好救治准备。政府通报确认一名儿童遇难。",
+        "法国国际广播电台驻地记者采访了转移居民，并报道约十户家庭临时安置在利伯维尔体育馆，其他一些居民投靠亲友。政府尚未公布完整损失统计。"
+      ],
+      "evidence": "加蓬政府确认遇难及安置措施，RFI记者独立采访安置居民。",
+      "glossary": [
+        {
+          "term": "利伯维尔",
+          "definition": "加蓬首都，位于该国西部大西洋沿岸。",
+          "url": "https://zh.wikipedia.org/wiki/利伯維爾",
+          "aliases": []
+        }
+      ],
+      "eventIdentity": {
+        "subject": "加蓬政府",
+        "action": "通报大利伯维尔洪灾遇难及临时安置",
+        "date": "2026-12-09",
+        "sourceUrl": "https://gouvernement.ga/2026/12/09/inondations-dans-le-grand-libreville-le-gouvernement-mobilise-aux-cotes-des-populations-sinistrees/"
+      },
+      "updateId": "gabon-libreville-official-flood-response-20261209"
+    },
+    {
+      "id": "nz-havelock-north-vegetation-fires-8500sqm-20261212",
+      "level": "B",
+      "channel": "社会、文化与公共政策",
+      "region": "大洋洲",
+      "title": "新西兰哈韦洛克北部三处植被起火，两栋建筑受损",
+      "summary": "新西兰消防与紧急事务部门12月12日通报，哈韦洛克北部三处火场合计烧过约8500平方米植被，两栋建筑受到火灾损坏。",
+      "source": "新西兰消防与紧急事务部门",
+      "url": "https://www.fireandemergency.nz/incidents-and-news/news-and-media/havelock-north-vegetation-fire/",
+      "sources": [
+        {
+          "name": "新西兰国家电台，当地采访及消防通报",
+          "url": "https://www.rnz.co.nz/news/emergencies_local/3181859/firefighters-battling-three-blazes-in-havelock-north"
+        }
+      ],
+      "topic": {
+        "id": "nz-havelock-north-vegetation-fires",
+        "label": "新西兰哈韦洛克北部火灾"
+      },
+      "reported": "2026-12-12",
+      "event": "2026年12月12日，新西兰消防部门接警并处置哈韦洛克北部火情",
+      "update": "跨窗口补报。消防部门确认三处火场、过火面积及建筑损害。",
+      "crossWindow": true,
+      "details": [
+        "新西兰消防与紧急事务部门称，当地时间12月12日下午约1时接警，三个火场合计过火约8500平方米。霍克斯湾消防队出动，多辆水罐车到场，附近部分道路封闭。",
+        "消防部门称两栋建筑受损。新西兰国家电台采访的一名附近工作人员称曾听到警报，电力中断约40分钟。该说法只涉及受访者所在地点。"
+      ],
+      "evidence": "官方通报确认三处火灾和过火面积，RNZ另采访附近人员。",
+      "eventIdentity": {
+        "subject": "新西兰消防与紧急事务部门",
+        "action": "通报哈韦洛克北部三处植被火灾及两栋建筑受损",
+        "date": "2026-12-12",
+        "sourceUrl": "https://www.fireandemergency.nz/incidents-and-news/news-and-media/havelock-north-vegetation-fire/"
+      },
+      "updateId": "havelock-north-three-vegetation-fires-20261212"
+    }
+  ],
+  "coverage": {
+    "included": [
+      "宏观经济",
+      "国际政治与外交",
+      "环境与气候",
+      "社会、文化与公共政策"
+    ],
+    "gaps": [
+      "12频道、11地区、72小时为部分覆盖。"
+    ]
+  },
+  "market": [],
+  "schedule": [],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 4
+  }
+}
