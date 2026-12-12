@@ -1,0 +1,224 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261212t0225z",
+  "windowStart": "2026-12-12T02:00:00Z",
+  "windowEnd": "2026-12-12T02:25:00Z",
+  "publishedAt": "2026-12-12T02:25:55Z",
+  "label": "北京时间12月12日10时独立补报",
+  "counts": {
+    "S": 0,
+    "A": 2,
+    "B": 0,
+    "C": 0
+  },
+  "total": 2,
+  "crossWindowCount": 2,
+  "story_ids": [
+    "us-medicaid-26-states-work-requirement-grace-period-20261211",
+    "us-cste-measles-associated-death-definition-20261207"
+  ],
+  "stories": [
+    {
+      "id": "us-medicaid-26-states-work-requirement-grace-period-20261211",
+      "level": "A",
+      "channel": "社会、文化与公共政策",
+      "region": "北美",
+      "title": "美国26州和华盛顿特区推迟执行医疗补助就业要求",
+      "summary": "据 NBC News，美国26个州及华盛顿特区选择联邦提供的宽限期，推迟对未能证明符合就业等要求的医疗补助申请人和参保人采取拒绝申请或终止参保措施。",
+      "source": "NBC News",
+      "url": "https://www.nbcnews.com/health/health-care/medicaid-work-requirements-26-states-are-delaying-enforcement-new-rule-rcna613513",
+      "sources": [
+        {
+          "name": "美国医疗保险和医疗补助服务中心，宽限范围和期限",
+          "url": "https://www.medicaid.gov/Federal-Policy-Guidance/Downloads/smd26006.pdf"
+        },
+        {
+          "name": "KFF，联邦执行安排和通知截止日",
+          "url": "https://www.kff.org/quick-insights/cms-announces-optional-6-month-delay-for-enforcing-medicaid-work-requirements"
+        }
+      ],
+      "topic": {
+        "id": "us-medicaid-work-requirements",
+        "label": "美国医疗补助就业要求"
+      },
+      "reported": "2026-12-11",
+      "event": "美国当地时间2026年12月11日为通知截止日",
+      "crossWindow": true,
+      "update": "跨窗口补报。NBC News 在州通知期限附近报道，26州及华盛顿特区已选择宽限。联邦文件确认宽限最长可到2027年6月30日。",
+      "status": "各地宽限安排进入实施阶段，具体期限和资格规则可因州而异。",
+      "background": "联邦医疗保险和医疗补助服务中心曾于2026年11月13日致函各州，提供最长六个月的可选宽限。",
+      "why": "选择宽限的州可以暂缓因特定就业要求启动的拒保或退保流程，给仍须接受资格核验的居民更多时间提交信息。",
+      "impactScope": "适用于选用宽限州的潜在适用申请人和参保人，州可选择较短期限；规则本身有例外和豁免。",
+      "impact": "NBC News 报道了各州选择。申请能否获批仍由州依资格审查，宽限结束后资格处理依相应规则执行。",
+      "watch": "核对各州公布的实施日期及联邦最晚宽限日2027年6月30日。",
+      "evidence": "联邦原函确认政策和最长期限，KFF核对执行安排。26州及华盛顿特区的数字来自NBC News统计。",
+      "contextSources": {
+        "background": [
+          "https://www.medicaid.gov/Federal-Policy-Guidance/Downloads/smd26006.pdf"
+        ],
+        "why": [
+          "https://www.nbcnews.com/health/health-care/medicaid-work-requirements-26-states-are-delaying-enforcement-new-rule-rcna613513",
+          "https://www.medicaid.gov/Federal-Policy-Guidance/Downloads/smd26006.pdf"
+        ],
+        "impactScope": [
+          "https://www.nbcnews.com/health/health-care/medicaid-work-requirements-26-states-are-delaying-enforcement-new-rule-rcna613513",
+          "https://www.medicaid.gov/Federal-Policy-Guidance/Downloads/smd26006.pdf"
+        ],
+        "impact": [
+          "https://www.nbcnews.com/health/health-care/medicaid-work-requirements-26-states-are-delaying-enforcement-new-rule-rcna613513",
+          "https://www.medicaid.gov/Federal-Policy-Guidance/Downloads/smd26006.pdf"
+        ],
+        "evidence": [
+          "https://www.nbcnews.com/health/health-care/medicaid-work-requirements-26-states-are-delaying-enforcement-new-rule-rcna613513",
+          "https://www.medicaid.gov/Federal-Policy-Guidance/Downloads/smd26006.pdf",
+          "https://www.kff.org/quick-insights/cms-announces-optional-6-month-delay-for-enforcing-medicaid-work-requirements"
+        ]
+      },
+      "glossary": [
+        {
+          "term": "医疗补助",
+          "aliases": [
+            "Medicaid"
+          ],
+          "definition": "美国联邦与各州共同资助的医疗保障计划。各州在联邦规则下管理本州计划。",
+          "url": "https://en.wikipedia.org/wiki/Medicaid"
+        }
+      ],
+      "homepagePriority": 2,
+      "sections": [
+        {
+          "title": "州可暂缓拒保和退保",
+          "paragraphs": [
+            "美国医疗保险和医疗补助服务中心在11月致各州的函中明确，各州如采用可选宽限期，可暂停因申请人未能证明符合要求或符合相关例外而作出的拒绝资格和终止参保决定。该安排覆盖新申请和资格续审，也允许各州选择较短的宽限期。",
+            "各州须在12月11日前通知联邦是否采用这项安排。NBC News 报道，26个州及华盛顿特区选择延后执行。蒙大拿州和内布拉斯加州先行实施，艾奥瓦州12月1日起已对新申请人实施本州要求。"
+          ],
+          "sourceUrls": [
+            "https://www.nbcnews.com/health/health-care/medicaid-work-requirements-26-states-are-delaying-enforcement-new-rule-rcna613513",
+            "https://www.medicaid.gov/Federal-Policy-Guidance/Downloads/smd26006.pdf",
+            "https://www.kff.org/quick-insights/cms-announces-optional-6-month-delay-for-enforcing-medicaid-work-requirements"
+          ]
+        },
+        {
+          "title": "宽限期间仍需核验资格",
+          "paragraphs": [
+            "在适用的医疗补助扩展州，联邦要求部分65岁以下成人每月至少参加80小时工作、志愿服务或就学等合格活动。采取宽限的州仍需核验受益人是否履行要求或符合豁免，可以先通过政府记录查证。现有参保人也可能在续审环节被要求补交材料。",
+            "联邦允许的最晚宽限日为2027年6月30日，涵盖在此日期前收到的申请或开始的续审。实际宽限期限和申请人该何时提交文件，应以各州实施公告为准。"
+          ],
+          "sourceUrls": [
+            "https://www.nbcnews.com/health/health-care/medicaid-work-requirements-26-states-are-delaying-enforcement-new-rule-rcna613513",
+            "https://www.medicaid.gov/Federal-Policy-Guidance/Downloads/smd26006.pdf",
+            "https://www.kff.org/quick-insights/cms-announces-optional-6-month-delay-for-enforcing-medicaid-work-requirements"
+          ]
+        }
+      ],
+      "details": [
+        "美国医疗保险和医疗补助服务中心在11月致各州的函中明确，各州如采用可选宽限期，可暂停因申请人未能证明符合要求或符合相关例外而作出的拒绝资格和终止参保决定。该安排覆盖新申请和资格续审，也允许各州选择较短的宽限期。",
+        "各州须在12月11日前通知联邦是否采用这项安排。NBC News 报道，26个州及华盛顿特区选择延后执行。蒙大拿州和内布拉斯加州先行实施，艾奥瓦州12月1日起已对新申请人实施本州要求。",
+        "在适用的医疗补助扩展州，联邦要求部分65岁以下成人每月至少参加80小时工作、志愿服务或就学等合格活动。采取宽限的州仍需核验受益人是否履行要求或符合豁免，可以先通过政府记录查证。现有参保人也可能在续审环节被要求补交材料。",
+        "联邦允许的最晚宽限日为2027年6月30日，涵盖在此日期前收到的申请或开始的续审。实际宽限期限和申请人该何时提交文件，应以各州实施公告为准。"
+      ]
+    },
+    {
+      "id": "us-cste-measles-associated-death-definition-20261207",
+      "level": "A",
+      "channel": "医学与生命科学",
+      "region": "北美",
+      "title": "美国州和领地流行病学家委员会通过麻疹相关死亡统计定义",
+      "summary": "美国州和领地流行病学家委员会批准统一的麻疹相关死亡分类标准，并建议美国疾控中心审阅各州此前报送的2026年死亡病例。联邦统计是否更新仍待确认。",
+      "source": "美国州和领地流行病学家委员会",
+      "url": "https://www.cste.org/news/740112/",
+      "sources": [
+        {
+          "name": "Becker’s Hospital Review，采纳时点及美国疾控中心回应报道",
+          "url": "https://www.beckershospitalreview.com/quality/public-health/new-measles-death-definition-could-raise-cdcs-2026-toll-5-notes"
+        }
+      ],
+      "topic": {
+        "id": "measles-resurgence",
+        "label": "麻疹疫情"
+      },
+      "reported": "2026-12-08",
+      "event": "当地时间2026年12月7日通过",
+      "crossWindow": true,
+      "update": "跨窗口补报。新定义把发病后死亡时间、康复情况与有记录的并发症纳入统一判定，并提出联邦回读此前上报病例。",
+      "status": "委员会已通过，联邦采用及历史数字更新待确认。",
+      "background": "美国疾控中心12月4日已就节假日传播风险发布卫生警报。委员会随后提出统一死亡分类，以便各地按共同标准报告。",
+      "why": "统一口径有助于公共卫生部门比较地区间数据及追踪同一年度死亡情况。",
+      "impactScope": "适用于美国各参与辖区的麻疹相关死亡监测，由各地公共卫生机构核查个案。",
+      "impact": "委员会已批准定义，当前联邦累计死亡数是否调整仍取决于美国疾控中心的复核。",
+      "watch": "关注美国疾控中心是否采纳该定义，以及是否在年底前公布复核后的汇总。",
+      "evidence": "委员会原文确认投票、分类原则及年底前发布的建议。美国疾控中心正在评估的说法见媒体转引其回应。",
+      "contextSources": {
+        "background": [
+          "https://www.cste.org/news/740112/",
+          "https://www.beckershospitalreview.com/quality/public-health/new-measles-death-definition-could-raise-cdcs-2026-toll-5-notes"
+        ],
+        "why": [
+          "https://www.cste.org/news/740112/"
+        ],
+        "impactScope": [
+          "https://www.cste.org/news/740112/"
+        ],
+        "impact": [
+          "https://www.cste.org/news/740112/",
+          "https://www.beckershospitalreview.com/quality/public-health/new-measles-death-definition-could-raise-cdcs-2026-toll-5-notes"
+        ],
+        "evidence": [
+          "https://www.cste.org/news/740112/",
+          "https://www.beckershospitalreview.com/quality/public-health/new-measles-death-definition-could-raise-cdcs-2026-toll-5-notes"
+        ]
+      },
+      "glossary": [
+        {
+          "term": "麻疹",
+          "definition": "由麻疹病毒引起的传染病，可经飞沫传播，常见表现包括发热和皮疹。",
+          "url": "https://zh.wikipedia.org/wiki/麻疹"
+        }
+      ],
+      "sections": [
+        {
+          "title": "委员会通过全国性死亡分类口径",
+          "paragraphs": [
+            "委员会说，新定义通过各州、领地、地方和部落卫生部门参与的共识程序形成。各投票辖区均未投反对票。今后，辖区公共卫生部门将依据定义判断个案是否应作为麻疹相关死亡随病例报告。",
+            "按照委员会公布的概要，首先须满足麻疹病例条件。符合条件者在急性发病或感染后30天内死亡且期间未康复，或死于有记录的麻疹并发症，可纳入分类。交通事故等外部或非自然死亡原因应排除。"
+          ],
+          "sourceUrls": [
+            "https://www.cste.org/news/740112/"
+          ]
+        },
+        {
+          "title": "联邦汇总仍需复核",
+          "paragraphs": [
+            "委员会建议，美国疾控中心接收各州已提交的2026年麻疹相关死亡病例数据，并在年底前公开汇总。Becker’s Hospital Review 转引的回应称，美国疾控中心将评估新口径及更新数字的建议。",
+            "该行业媒体同时提到，美国疾控中心此前已在12月4日就节假日出行和聚集带来的传播风险发出卫生警报。本次发布涉及死亡监测的分类方式，新的联邦汇总仍有待公布。"
+          ],
+          "sourceUrls": [
+            "https://www.cste.org/news/740112/",
+            "https://www.beckershospitalreview.com/quality/public-health/new-measles-death-definition-could-raise-cdcs-2026-toll-5-notes"
+          ]
+        }
+      ],
+      "details": [
+        "委员会说，新定义通过各州、领地、地方和部落卫生部门参与的共识程序形成。各投票辖区均未投反对票。今后，辖区公共卫生部门将依据定义判断个案是否应作为麻疹相关死亡随病例报告。",
+        "按照委员会公布的概要，首先须满足麻疹病例条件。符合条件者在急性发病或感染后30天内死亡且期间未康复，或死于有记录的麻疹并发症，可纳入分类。交通事故等外部或非自然死亡原因应排除。",
+        "委员会建议，美国疾控中心接收各州已提交的2026年麻疹相关死亡病例数据，并在年底前公开汇总。Becker’s Hospital Review 转引的回应称，美国疾控中心将评估新口径及更新数字的建议。",
+        "该行业媒体同时提到，美国疾控中心此前已在12月4日就节假日出行和聚集带来的传播风险发出卫生警报。本次发布涉及死亡监测的分类方式，新的联邦汇总仍有待公布。"
+      ]
+    }
+  ],
+  "coverage": {
+    "included": [
+      "社会、文化与公共政策",
+      "医学与生命科学"
+    ],
+    "gaps": [
+      "12频道、11地区、72小时为部分覆盖。"
+    ]
+  },
+  "market": [],
+  "schedule": [],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 2
+  }
+}
