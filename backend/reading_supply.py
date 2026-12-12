@@ -66,6 +66,8 @@ def inventory(records, lead, catalog, examples):
         rows.append({"id": key, "title": title, "time": i["windowEnd"], "kind": i["kind"],
                      "tags": tags(title, i.get("channel"), i["kind"]), "level": i.get("importance"),
                      "terms": hints[:3], "source": token(refs[0]), "keys": sorted(identities)})
+        if i["kind"] == "voice" and r["body"].get("sourceBrief"):
+            rows[-1]["brief"] = True
         if len(rows) == LIMIT:
             break
     available = {r["id"] for r in rows}

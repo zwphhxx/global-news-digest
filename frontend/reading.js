@@ -28,7 +28,7 @@
   const readURL = id => "./articles/"+id+"/";
   const visibleRead = () => [...new Set([...prefs.read, ...arr(get("gnd.read.v1")).filter(valid)])];
   const list = (other=false,from=current) => chooseReading(inventory.items,from,{...prefs,read:visibleRead()},Date.now(),other);
-  const tag = r => esc(desks[r.kind])+"　/　"+esc(r.tags[0])+"　 "+date(r.time)+" 收录";
+  const tag = r => esc(r.brief?"机构原文":desks[r.kind])+"　/　"+esc(r.tags[0])+"　 "+date(r.time)+" 收录";
   const json = async path => {
     const response=await fetch(path,{cache:"no-cache"});
     if(!response.ok) throw Error(String(response.status));
@@ -90,6 +90,11 @@
     const {item,reading}=data;
     const blocks=arr(reading?.blocks).map(b=>(b.heading?'<h2>'+esc(b.heading)+'</h2>':'')+
       arr(b.rows).flatMap(x=>arr(x.text)).map(t=>'<p>'+esc(t)+'</p>').join("")).join("");
+    const brief = data.body?.sourceBrief, source = item.sources?.[0];
+    const citation = brief && source && item.sourcePublishedAt ?
+      '<aside class="origin"><small>'+esc(source.label)+'　'+date(item.sourcePublishedAt)+' 发布</small>'+
+      (brief.translated?'<p lang="en">'+esc(brief.title)+'</p>':'')+
+      link(source.url,"阅读机构原文 ↗")+'</aside>' : "";
     const sourceList=arr(item.sources).map(s=>'<li>'+link(s.url,s.label||s.url)+'</li>').join("");
     const notes=row.terms.map((t,index)=>{
       const g=inventory.notes[t];
@@ -97,8 +102,8 @@
       return '<details'+(!blocks && index===0?' open':'')+'><summary>'+esc(t)+'</summary><p>'+esc(g.text)+'</p>'+
         (g.example?'<p>'+esc(g.example)+'</p>':'')+link(g.url,"词条出处 ↗")+"</details>";
     }).join("");
-    return cover(item,row,blocks?"开始阅读":notes?"了解背景":"查看来源")+'<article id="body">'+blocks+(notes?'<div class="notes">随文读懂'+notes+'</div>':'')+
-      '<details><summary>报道依据与原文</summary><ol>'+sourceList+'</ol></details>'+
+    return cover(item,row,citation?"查看原文出处":blocks?"开始阅读":notes?"了解背景":"查看来源")+'<article id="body">'+citation+blocks+(notes?'<div class="notes">随文读懂'+notes+'</div>':'')+
+      (citation && item.sources.length===1?'':'<details><summary>报道依据与原文</summary><ol>'+sourceList+'</ol></details>')+
       '<div class="actions"><a href="'+readURL(row.id)+'">查看完整报道、图表与修订记录 →</a>'+button("explore","探索其他领域")+
       '</div></article><section id="next" class="reading-end"></section>';
   }
@@ -228,13 +233,13 @@
   document.addEventListener("touchstart",e=>{
     swipe=null;
     if(e.touches.length!==1||!current||!candidate||settings.open||e.target.closest("a,button,input,summary"))return;
-    if(scrollY+innerHeight>=document.documentElement.scrollHeight-8)
+    if(!window.getSelection()?.toString() && scrollY+innerHeight>=document.documentElement.scrollHeight-8)
       swipe={y:e.touches[0].clientY,x:e.touches[0].clientX,id:current.id};
   },{passive:true});
   document.addEventListener("touchend",e=>{
     const start=swipe;
     swipe=null;
-    if(!start||current?.id!==start.id||!candidate||!e.changedTouches.length)return;
+    if(!start||current?.id!==start.id||!candidate||settings.open||!e.changedTouches.length)return;
     const point=e.changedTouches[0];
     if(start.y-point.clientY>85&&Math.abs(start.x-point.clientX)<55)action("next");
   },{passive:true});

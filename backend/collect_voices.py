@@ -13,6 +13,7 @@ from urllib.parse import urlencode, urljoin, urlsplit
 from urllib.request import Request, urlopen
 from xml.etree import ElementTree
 if __package__:
+    from .verified_voices import supplement
     from .content_items import freeze_voice_identities
     from .voice_enrichment import enrich_frozen
     from .voices_zh import chinese_translator, localize
@@ -20,6 +21,7 @@ if __package__:
     from .voices_report import add_reading_aids, hour_id, lead_key, load_news, make_report, new_items, read_report, reports
     from .voices_topics import terms
 else:
+    from verified_voices import supplement
     from content_items import freeze_voice_identities
     from voice_enrichment import enrich_frozen
     from voices_zh import chinese_translator, localize
@@ -431,7 +433,7 @@ def collect(previous):
 
 
 def fill_topic_photos(report, content):
-    pending = [(index, section) for index, section in enumerate(report["sections"]) if not section.get("photo")]
+    pending = [(index, section) for index, section in enumerate(report["sections"]) if not section.get("photo") and not section.get("sourceBrief")]
     if not pending:
         return
     secret = os.getenv("GND_OPENAI_API_KEY")
@@ -657,6 +659,13 @@ def main():
         else:
             report["coverage"]["expandedLookback"] = expand
             verify_shortlist(report, media, editions)
+            inbox = os.getenv("GND_VOICE_INBOX")
+            if inbox:
+                try:
+                    report = supplement(report, archive, editions, media, inbox, translator)
+                except Exception as error:
+                    # A missing or incompatible cache must never block the primary edition.
+                    print(f"::warning::Reading desk skipped ({type(error).__name__})")
             freeze_voice_identities(report)
             frozen.append(report)
         archive[report["id"]] = report

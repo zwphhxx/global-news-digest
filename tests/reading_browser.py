@@ -229,9 +229,28 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Silent, directory=str(root)))
     stream.route("**/*", lambda route: route.continue_() if route.request.url.startswith(base) else route.abort())
     stream.goto(base+"read.html")
     stream.locator("#next .next").wait_for()
-    for width in (320,390,768,1440):
-        stream.set_viewport_size({"width":width,"height":850})
-        assert stream.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
+    def check_responsive():
+        for width, height in [(320,568),(375,667),(390,844),(430,932),(667,375),(700,880),
+                              (701,880),(768,1024),(1024,768),(1440,900),(1920,1080)]:
+            stream.set_viewport_size({"width":width,"height":height})
+            assert stream.evaluate("document.documentElement.scrollWidth <= innerWidth+1"), width
+            assert stream.evaluate("""() => Array.from(document.querySelectorAll('nav button')).every(el => {
+                const box=el.getBoundingClientRect();
+                return box.width>=43.9 && box.height>=43.9 && box.right<=innerWidth &&
+                    el.scrollWidth<=el.clientWidth+1;
+            })"""), width
+            stream.evaluate("new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done(true))))")
+            img = stream.locator(".cover img")
+            if img.count():
+                assert img.first.evaluate("""el => {
+                    if(!el.naturalWidth) return true;
+                    const b=el.getBoundingClientRect();
+                    const c=el.closest("figure").querySelector("figcaption").getBoundingClientRect();
+                    const painted=Math.min(b.width,b.height*el.naturalWidth/el.naturalHeight);
+                    return Math.abs(c.width-painted)<2 && Math.abs(c.left-b.left-(b.width-painted)/2)<2;
+                }"""), width
+    stream.wait_for_function("Array.from(document.images).every(img=>img.complete)")
+    check_responsive()
     # A scroll alone must not advance. Only a second vertical gesture at the end does.
     stream.set_viewport_size({"width":390,"height":750})
     start_url = stream.url
@@ -269,6 +288,18 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Silent, directory=str(root)))
     stream.locator("#body").wait_for()
     stream.locator("nav [data-act=magazine]").click()
     stream.locator(".catalog .cover").wait_for()
+    stream.wait_for_function("Array.from(document.images).every(img=>img.complete)")
+    check_responsive()
+    stream.emulate_media(color_scheme="dark")
+    stream.locator("nav [data-act=explore]").click()
+    stream.locator(".catalog details").first.locator("summary").click()
+    check_responsive()
+    for width, height in [(320,568), (667,375), (768,1024)]:
+        stream.set_viewport_size({"width":width,"height":height})
+        stream.get_by_role("button", name="阅读偏好").click()
+        assert stream.locator("dialog").evaluate("""el=>el.scrollWidth<=el.clientWidth+1 &&
+            el.getBoundingClientRect().bottom<=innerHeight+1""")
+        stream.keyboard.press("Escape")
     stream.close()
     assert not errors, errors
     browser.close()

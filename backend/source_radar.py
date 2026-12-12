@@ -13,9 +13,11 @@ from urllib.parse import urlsplit, urlunsplit, parse_qsl, urlencode
 if __package__:
     from .collect_voices import OFFICIAL, clean, date, official_entries, safe_url
     from .reading_supply import tags
+    from .verified_voices import shortlist
 else:
     from collect_voices import OFFICIAL, clean, date, official_entries, safe_url
     from reading_supply import tags
+    from verified_voices import shortlist
 
 ROOT = Path(__file__).resolve().parents[1]
 EXTRA = json.loads((Path(__file__).with_name("radar-feeds.json")).read_text())
@@ -52,6 +54,7 @@ def init(db):
     db.executescript("""
     CREATE TABLE IF NOT EXISTS leads (url TEXT PRIMARY KEY, feed TEXT, published TEXT, title TEXT);
     CREATE TABLE IF NOT EXISTS health (feed TEXT PRIMARY KEY, checked TEXT, error TEXT, found INTEGER);
+    CREATE TABLE IF NOT EXISTS desk_priority (url TEXT PRIMARY KEY, expires TEXT);
     CREATE TABLE IF NOT EXISTS spend (day TEXT PRIMARY KEY, reserved INTEGER, usage_json TEXT);
     """)
 
@@ -105,6 +108,19 @@ def snapshot(content, now):
     return known, groups
 
 
+def prioritize(db, now, leads, desk):
+    """Carry only source identities forward. Text and prompts never become news."""
+    if desk.get("status") != "review":
+        return
+    urls = {lead["id"]: lead["url"] for lead in leads}
+    with db:
+        db.execute("DELETE FROM desk_priority")
+        for item in desk.get("suggestions", [])[:5]:
+            if item["id"] in urls:
+                db.execute("INSERT OR IGNORE INTO desk_priority VALUES(?,?)",
+                           (urls[item["id"]], (now + timedelta(hours=24)).isoformat()))
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--state", type=Path, required=True)
@@ -130,7 +146,17 @@ def main():
             from .reading_brief import briefing
         else:
             from reading_brief import briefing
+        # Reserve a few of the 20 positions for sources that support a direct check.
+        review = []
+        for row in shortlist(db, now, set()):
+            if row["url"] not in known and re.sub(r"\W+", "", row["title"].casefold()) not in known:
+                review.append({**row, "id": sha256(row["url"].encode()).hexdigest()[:16]})
+        distinct = {}
+        for row in [*review[:6], *leads]:
+            distinct.setdefault(row["url"], row)
+        report["candidates"] = leads = list(distinct.values())[:40]
         report["desk"] = briefing(db, now, leads, count)
+        prioritize(db, now, leads, report["desk"])
     (args.out / "inbox.json").write_text(json.dumps(report, ensure_ascii=False, indent=2))
     print("Feed health:", stats, "unverified leads:", len(leads), "recent coverage:", dict(count))
     if stats and not stats.get("checked"):

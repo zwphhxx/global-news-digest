@@ -47,9 +47,19 @@ jobs:
           python3 backend/voices_zh.py "$RUNNER_TEMP/voices-models"
       - run: python3 backend/media_intake.py hydrate
         if: steps.slots.outputs.due == 'true' || inputs.enrich_issue != ''
+      - name: Restore latest lead snapshot without updating the desk cache
+        id: desk
+        if: steps.slots.outputs.due == 'true' && inputs.enrich_issue == '' && vars.GND_INBOX_DISABLED != 'true' && vars.GND_VOICE_BRIEFS_DISABLED != 'true'
+        continue-on-error: true
+        uses: actions/cache/restore@v4
+        with:
+          path: .reading-state
+          key: gnd-inbox-v1-voices-${{ github.run_id }}
+          restore-keys: gnd-inbox-v1-
       - name: Collect public sources, research trends, and prepare topic images
         if: steps.slots.outputs.due == 'true' || inputs.enrich_issue != ''
         env:
+          GND_VOICE_INBOX: ${{ steps.desk.outcome == 'success' && '.reading-state/inbox.sqlite' || '' }}
           ENRICH_ISSUE: ${{ inputs.enrich_issue }}
           GND_OPENAI_API_KEY: ${{ secrets.GND_OPENAI_API_KEY }}
           GND_VOICES_SEARCH_MODEL: ${{ vars.GND_VOICES_SEARCH_MODEL }}
