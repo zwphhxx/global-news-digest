@@ -45,6 +45,9 @@ jobs:
         with:
           ref: main
           persist-credentials: false
+      - name: Stage images outside Git
+        if: github.ref == 'refs/heads/main'
+        run: echo 'GND_MEDIA_INTAKE=release' >> "$GITHUB_ENV"
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'

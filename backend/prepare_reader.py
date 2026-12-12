@@ -9,6 +9,7 @@ from hashlib import sha256
 from reader_media import add_thumbnails, capacity, covers
 from shutil import copytree, ignore_patterns
 
+from media_intake import hydrate
 from image_origin import configure, export_pages
 from article_pages import write_article_pages
 from edition_validation import ROOT, read_news_archive, timestamp
@@ -116,6 +117,7 @@ def prepare(content, output, *, frontend=ROOT / "frontend", thumbnails=False, pa
     archive = read_news_archive(content)
     issues = {edition["id"]: edition for edition in archive["editions"]}
     copytree(frontend, output, dirs_exist_ok=True, ignore=ignore_patterns("voices-data.json"))
+    hydrate(content)
     copytree(content / "media", output / "media", dirs_exist_ok=True)
     rows = [s for edition in issues.values() for s in edition["stories"]]
     overlays = {}
