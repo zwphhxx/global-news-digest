@@ -6,7 +6,7 @@ import re
 from pathlib import Path
 from datetime import timedelta
 from hashlib import sha256
-from reader_media import add_thumbnails, capacity
+from reader_media import add_thumbnails, capacity, covers
 from shutil import copytree, ignore_patterns
 
 from article_pages import write_article_pages
@@ -97,6 +97,18 @@ def company_brief(section, registry):
     return brief
 
 
+def write_report_front(output, archive):
+    """Keep the old archive URL for issue links, search, saved reports and publishers."""
+    data = json.loads((output / (archive + ".json")).read_bytes())
+    rows = data["reports"]
+    recent = rows[:12]
+    images = {photo.get("url") for photo in covers(recent)}
+    doc = {**data, "reports": recent,
+           "totals": {"reports": len(rows), "stories": sum(len(r["sections"]) for r in rows)},
+           "thumbnails": {url: thumb for url, thumb in data.get("thumbnails", {}).items() if url in images}}
+    write_json(output / (archive + "-front.json"), doc)
+
+
 def prepare(content, output, *, frontend=ROOT / "frontend", thumbnails=False):
     baseline = content / "baseline"
     archive = read_news_archive(content)
@@ -184,6 +196,8 @@ def prepare(content, output, *, frontend=ROOT / "frontend", thumbnails=False):
     recent_path.write_text(json.dumps(recent, ensure_ascii=False, separators=(",", ":")))
     if thumbnails:
         add_thumbnails(output)
+    for column in ("voices-reports", "company-reports"):
+        write_report_front(output, column)
     page = output / "index.html"
     html = page.read_text()
     for filename in ("styles.css", "app.js", "assets.js", "voices.css", "voices.js", "favicon.ico", recent_path.name):

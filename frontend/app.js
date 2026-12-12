@@ -1498,13 +1498,20 @@ function startNews(archive, loadHistory, indexed = false) {
   let archiveRequest, recentRequest;
   const reportRequests = new Map(), reportPages = new Map(), reportData = new Map();
   let reportCorrections;
-  function loadReportData(column) {
-    if (!reportData.has(column.archive)) {
+  function reportKey(column, query) {
+    const front = indexed && !["Issue","Day","Query","Page"].some(s => query.has(column.prefix + s));
+    return column.archive + (front ? "-front" : "");
+  }
+  function loadReportData(column, key = column.archive) {
+    if (!reportData.has(key)) {
       reportCorrections ||= getJson("./report-corrections.json").catch(() => {
         reportCorrections = null;
         return null;
       });
-      const request = Promise.all([getJson(`./${column.archive}.json`), reportCorrections]).then(([data, corrections]) => {
+      const request = Promise.all([getJson(`./${key}.json`).catch(error => {
+        if (key === column.archive) throw error;
+        return getJson(`./${column.archive}.json`);
+      }), reportCorrections]).then(([data, corrections]) => {
         if (!Array.isArray(data.reports)) throw new Error("Incomplete column archive");
         for (const report of data.reports) {
           for (const {photo} of [report, ...asArray(report.sections)]) {
@@ -1514,12 +1521,12 @@ function startNews(archive, loadHistory, indexed = false) {
         }
         return reviseReports(data, corrections, column.prefix);
       }).catch(error => {
-        reportData.delete(column.archive);
+        reportData.delete(key);
         throw error;
       });
-      reportData.set(column.archive, request);
+      reportData.set(key, request);
     }
-    return reportData.get(column.archive);
+    return reportData.get(key);
   }
   let renderVersion = 0;
   let renderedRoute;
@@ -1600,26 +1607,27 @@ function startNews(archive, loadHistory, indexed = false) {
       return;
     }
     if (column && !query.has("story")) {
-      if (reportPages.has(column.archive)) {
+      const requestKey = reportKey(column,query);
+      if (reportPages.has(requestKey)) {
         renderPage(query, options);
         return;
       }
       app.innerHTML = `<p class="empty" role="status">正在读取${column.title}…</p>`;
       const moduleUrl = document.querySelector("script[data-voices-src]").dataset.voicesSrc;
-      if (!reportRequests.has(column.archive)) {
-        const request = Promise.all([import(moduleUrl), loadReportData(column)]).then(([module, data]) => {
-          reportPages.set(column.archive, query => module.renderVoices(app, query, data, report => termHighlighter(glossaryEntries(report)),
+      if (!reportRequests.has(requestKey)) {
+        const request = Promise.all([import(moduleUrl), loadReportData(column,requestKey)]).then(([module, data]) => {
+          reportPages.set(requestKey, query => module.renderVoices(app, query, data, report => termHighlighter(glossaryEntries(report)),
             (view, issue) => {
               const key = savedReportKey(view, issue);
               return {key, saved: savedArticles().has(key)};
             }, indexed));
         }).catch(error => {
-          reportRequests.delete(column.archive);
+          reportRequests.delete(requestKey);
           throw error;
         });
-        reportRequests.set(column.archive, request);
+        reportRequests.set(requestKey, request);
       }
-      reportRequests.get(column.archive).then(() => {
+      reportRequests.get(requestKey).then(() => {
         if (version === renderVersion) renderPage(query, options);
       }).catch(() => {
         if (version !== renderVersion) return;
@@ -1700,7 +1708,7 @@ function startNews(archive, loadHistory, indexed = false) {
     }
     if (indexed && (query.get("content") || legacyTarget(query, location.hash))) standaloneArticle(activeArticle);
     else if (query.get("story")) renderDetail(query);
-    else if (column) reportPages.get(column.archive)(query);
+    else if (column) reportPages.get(reportKey(column,query))(query);
     else if (eventsView && showEvents(query)) renderEvents(query);
     else if (eventsView) renderTracking(query);
     else if (savedView) renderSaved();

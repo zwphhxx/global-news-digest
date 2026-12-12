@@ -40,6 +40,7 @@ jobs:
       - run: python3 backend/prepare_reader.py --thumbnails
         env:
           GND_CAPACITY_HISTORY: .reader-metrics/capacity.json
+      - run: node tests/reader-scale.cjs
       - name: Record key reader files for public readback
         id: digest
         run: |
@@ -52,8 +53,8 @@ jobs:
           root = Path("reader-dist")
           files = [
               "index.html", "app.js", "styles.css", "voices.js", "voices.css", "assets.js",
-              "capacity.json", "voices-reports.json",
-              "company-reports.json", "report-corrections.json", "legacy-index.json",
+              "capacity.json", "voices-reports-front.json",
+              "company-reports-front.json", "report-corrections.json", "legacy-index.json",
               "home-index.json", "search-index.json", "events.json", "news-recent.json", "tracking.json",
           ]
           topics = json.loads((root / "tracking.json").read_bytes())["topics"]
@@ -79,7 +80,7 @@ jobs:
                   break
 
           if os.environ["GITHUB_EVENT_NAME"] == "workflow_dispatch":
-              files.extend(["news-data.json", "search-news.json", "search-voice.json", "search-company.json"])
+              files.extend(["news-data.json", "company-reports.json", "voices-reports.json", "search-news.json", "search-voice.json", "search-company.json"])
           hashes = {filename: hashlib.sha256((root / filename).read_bytes()).hexdigest() for filename in files}
           release = {"commit": os.environ["GITHUB_SHA"], "sha256": hashes}
           (root / "reader-release.json").write_text(json.dumps(release, sort_keys=True) + "\n", encoding="utf-8")

@@ -189,10 +189,11 @@ function archiveItem({report, matchingSections}, context, firstReport, independe
   return item;
 }
 
-function renderArchive(app, context, reports, independent) {
+function renderArchive(app, context, reports, independent, totals) {
   const column = publication(context);
   const results = searchReports(reports, context);
-  const pages = Math.max(1, Math.ceil(results.length / pageSize));
+  const total = totals?.reports ?? results.length;
+  const pages = Math.max(1, Math.ceil(total / pageSize));
   const page = Math.min(pages, Math.max(1, parseInt(setting(context, "Page"), 10) || 1));
   const view = node("div", "", "voices-archive " + column.view + "-list");
   const header = node("header", "", "section-head");
@@ -204,7 +205,7 @@ function renderArchive(app, context, reports, independent) {
   }
   if (results.length) {
     const count = results.reduce((total, item) => total + item.matchingSections.length, 0);
-    header.append(node("p", `${count} 条 · ${results.length} 期`, "voices-archive-count range-caption"));
+    header.append(node("p", `${totals?.stories ?? count} 条 · ${total} 期`, "voices-archive-count range-caption"));
   }
   view.append(header);
   if (!results.length) {
@@ -363,7 +364,7 @@ export function renderVoices(app, query, data, createTextRenderer, bookmark, ind
   const reports = data.reports;
   const index = reports.findIndex(report => report.id === setting(query, "Issue"));
   if (index === -1) {
-    renderArchive(app, query, reports, independent);
+    renderArchive(app, query, reports, independent, data.totals);
     return;
   }
   const report = reports[index];
