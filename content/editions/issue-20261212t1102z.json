@@ -1,0 +1,320 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261212t1102z",
+  "windowStart": "2026-12-12T10:20:00Z",
+  "windowEnd": "2026-12-12T11:02:00Z",
+  "publishedAt": "2026-12-12T11:02:38Z",
+  "label": "北京时间12月12日19时全球新闻动态",
+  "counts": {
+    "S": 0,
+    "A": 2,
+    "B": 1,
+    "C": 0
+  },
+  "total": 3,
+  "crossWindowCount": 3,
+  "story_ids": [
+    "who-world-malaria-report-2026-287m-cases-20261209",
+    "state-grid-electrical-undergraduate-recruitment-retest-20261212",
+    "tf1-m6-exclusive-negotiations-19-billion-20261209"
+  ],
+  "stories": [
+    {
+      "id": "who-world-malaria-report-2026-287m-cases-20261209",
+      "level": "A",
+      "channel": "医学与生命科学",
+      "region": "全球",
+      "title": "世卫估计全球去年有2.87亿例疟疾，减负未达标",
+      "summary": "世界卫生组织12月9日发布报告，估计2025年全球约有2.87亿例疟疾病例、63.4万人死亡。全球发病率和死亡率均未达到2025年减负阶段目标。",
+      "source": "世界卫生组织",
+      "url": "https://www.who.int/publications/i/item/9789240127111",
+      "sources": [
+        {
+          "name": "世卫组织，年度报告发布说明与资金口径",
+          "url": "https://www.who.int/news/item/09-12-2026-malaria-gains-under-pressure-as-disease-changes-and-progress-slows"
+        },
+        {
+          "name": "美联社，报道发病、死亡与资金缺口",
+          "url": "https://apnews.com/article/malaria-cases-worldwide-who-funding-cuts-0de04104dcacd0eac30cc63e52fbc3da"
+        }
+      ],
+      "topic": {
+        "id": "who-global-malaria-burden",
+        "label": "全球疟疾负担与防控"
+      },
+      "reported": "2026-12-09",
+      "event": "2026年12月9日发布，统计期为2025年",
+      "update": "2026年版报告更新全球疾病负担估计，并评估2025年阶段目标完成情况。",
+      "crossWindow": true,
+      "status": "年度报告已发布，2025年全球发病率和死亡率阶段目标均未实现。",
+      "background": "世卫组织《全球疟疾技术战略》覆盖2016至2030年，2026年版报告回顾该战略启动后的十年。",
+      "why": "发病率目标按存在感染风险的人群计算。资金缺口还会制约基层防控项目持续覆盖和监测。",
+      "impactScope": "报告覆盖80个有本地疟疾传播的国家。全球估计显示，五岁以下儿童约占死亡人数的73%。",
+      "impact": "部分国家实现阶段目标，防控资金到位程度仍低于报告估计的需求。",
+      "evidence": "病例、死亡和经费需求均为世卫组织估计。美联社独立报道报告发布，疾病负担数字同源。",
+      "contextSources": {
+        "background": [
+          "https://www.who.int/publications/i/item/9789240127111"
+        ],
+        "why": [
+          "https://www.who.int/publications/i/item/9789240127111",
+          "https://www.who.int/news/item/09-12-2026-malaria-gains-under-pressure-as-disease-changes-and-progress-slows"
+        ],
+        "impactScope": [
+          "https://www.who.int/publications/i/item/9789240127111",
+          "https://www.who.int/news/item/09-12-2026-malaria-gains-under-pressure-as-disease-changes-and-progress-slows"
+        ],
+        "impact": [
+          "https://www.who.int/publications/i/item/9789240127111",
+          "https://www.who.int/news/item/09-12-2026-malaria-gains-under-pressure-as-disease-changes-and-progress-slows"
+        ],
+        "evidence": [
+          "https://www.who.int/publications/i/item/9789240127111",
+          "https://www.who.int/news/item/09-12-2026-malaria-gains-under-pressure-as-disease-changes-and-progress-slows",
+          "https://apnews.com/article/malaria-cases-worldwide-who-funding-cuts-0de04104dcacd0eac30cc63e52fbc3da"
+        ]
+      },
+      "glossary": [
+        {
+          "term": "疟疾",
+          "definition": "由疟原虫引起的传染病，主要经受感染的雌性疟蚊叮咬传播。",
+          "url": "https://zh.wikipedia.org/wiki/疟疾",
+          "aliases": []
+        }
+      ],
+      "eventIdentity": {
+        "subject": "世界卫生组织",
+        "action": "发布2026年世界疟疾报告及2025年全球疾病负担估计",
+        "date": "2026-12-09",
+        "sourceUrl": "https://www.who.int/publications/i/item/9789240127111"
+      },
+      "updateId": "who-malaria-report-2026-publication",
+      "sections": [
+        {
+          "title": "全球发病率距目标有多远",
+          "paragraphs": [
+            "世卫组织估计，2025年每千名面临感染风险的人中约有64.2例疟疾，是该年度阶段目标对应水平的四倍以上。报告对国家分别评估，在所纳入的93个国家中，25个达到发病率阶段目标，36个达到死亡率阶段目标。",
+            "报告估计，2025年五岁以下儿童约有46.4万人死于疟疾。该年龄组占全部疟疾死亡人数约73%，是死亡负担最集中的年龄段。"
+          ],
+          "sourceUrls": [
+            "https://www.who.int/publications/i/item/9789240127111",
+            "https://www.who.int/news/item/09-12-2026-malaria-gains-under-pressure-as-disease-changes-and-progress-slows"
+          ]
+        },
+        {
+          "title": "防控覆盖与资金缺口",
+          "paragraphs": [
+            "世卫组织说，疟疾疫苗已在25个国家陆续推广。自2015年以来，13个原本有本地传播的国家已消除疟疾。疫苗推广和消除进展在各国各有差别。",
+            "2025年全球可用于疟疾防控的经费约35.5亿美元，仅为估计需求的38%。世卫组织同时指出，冲突、极端天气和部分地区出现的抗药性，使防控工作面临额外压力。"
+          ],
+          "sourceUrls": [
+            "https://www.who.int/publications/i/item/9789240127111",
+            "https://www.who.int/news/item/09-12-2026-malaria-gains-under-pressure-as-disease-changes-and-progress-slows",
+            "https://apnews.com/article/malaria-cases-worldwide-who-funding-cuts-0de04104dcacd0eac30cc63e52fbc3da"
+          ]
+        }
+      ],
+      "details": [
+        "世卫组织估计，2025年每千名面临感染风险的人中约有64.2例疟疾，是该年度阶段目标对应水平的四倍以上。报告对国家分别评估，在所纳入的93个国家中，25个达到发病率阶段目标，36个达到死亡率阶段目标。",
+        "报告估计，2025年五岁以下儿童约有46.4万人死于疟疾。该年龄组占全部疟疾死亡人数约73%，是死亡负担最集中的年龄段。",
+        "世卫组织说，疟疾疫苗已在25个国家陆续推广。自2015年以来，13个原本有本地传播的国家已消除疟疾。疫苗推广和消除进展在各国各有差别。",
+        "2025年全球可用于疟疾防控的经费约35.5亿美元，仅为估计需求的38%。世卫组织同时指出，冲突、极端天气和部分地区出现的抗药性，使防控工作面临额外压力。"
+      ]
+    },
+    {
+      "id": "state-grid-electrical-undergraduate-recruitment-retest-20261212",
+      "level": "A",
+      "channel": "社会、文化与公共政策",
+      "region": "中国",
+      "title": "国家电网将重组电工类招考，武汉警方已立案",
+      "summary": "国家电网12月12日表示，2027年第一批招聘考试的电工类本科试卷有部分试题与网传题库相似，将重新组织该专业考试。武汉警方确认已立案调查。",
+      "source": "澎湃新闻",
+      "url": "https://www.thepaper.cn/newsDetail_forward_34685056",
+      "sources": [
+        {
+          "name": "中国新闻网，转述武汉警方的立案通报",
+          "url": "https://www.chinanews.com.cn/sh/2026/12-12/10747494.shtml"
+        },
+        {
+          "name": "新京报，报道国家电网重考通报",
+          "url": "https://www.bjnews.com.cn/detail/1797066177129365.html"
+        }
+      ],
+      "topic": {
+        "id": "state-grid-recruitment-exam-investigation",
+        "label": "国家电网招聘考试调查"
+      },
+      "reported": "2026-12-12",
+      "event": "2026年12月12日国家电网公布重考安排，武汉警方通报立案",
+      "update": "国家电网公布受影响专业的重考决定，警方说明了接报和立案情况。",
+      "crossWindow": true,
+      "reportedAt": "2026-12-12T17:52:00+08:00",
+      "status": "警方已立案调查，重考时间尚未公布。",
+      "background": "2027届高校毕业生第一批招聘笔试于12月6日在各地举行。",
+      "why": "受影响考生的招聘流程取决于重考安排，其余专业则沿用原程序。",
+      "impactScope": "重考范围为第一批招聘考试中的电工类本科专业。",
+      "impact": "该专业考生需要等待新的考试安排。公司说其他9个专业按既定程序推进。",
+      "watch": "国家电网将在人力资源招聘平台公布具体重考安排。",
+      "evidence": "澎湃新闻和中新网分别引述公司与警方通报。警方确认已立案，试题是否泄露仍待调查。",
+      "contextSources": {
+        "background": [
+          "https://www.thepaper.cn/newsDetail_forward_34685056"
+        ],
+        "why": [
+          "https://www.thepaper.cn/newsDetail_forward_34685056",
+          "https://www.bjnews.com.cn/detail/1797066177129365.html"
+        ],
+        "impactScope": [
+          "https://www.thepaper.cn/newsDetail_forward_34685056",
+          "https://www.bjnews.com.cn/detail/1797066177129365.html"
+        ],
+        "impact": [
+          "https://www.thepaper.cn/newsDetail_forward_34685056"
+        ],
+        "evidence": [
+          "https://www.thepaper.cn/newsDetail_forward_34685056",
+          "https://www.chinanews.com.cn/sh/2026/12-12/10747494.shtml",
+          "https://www.bjnews.com.cn/detail/1797066177129365.html"
+        ]
+      },
+      "updateId": "state-grid-retest-wuhan-police-case-dec12",
+      "sections": [
+        {
+          "title": "重考涉及哪个专业",
+          "paragraphs": [
+            "国家电网称，经核查，2027年第一批招聘考试中，电工类本科专业试卷有部分题目与网传培训机构题库相似。公司将重新组织该专业招聘考试，其他9个专业继续按原定程序招聘。",
+            "澎湃新闻此前报道，12月6日笔试在各地同步举行，考试结束后有考生反映题干、选项和部分计算数据相似。公众比对的题量尚无调查机关结论。"
+          ],
+          "sourceUrls": [
+            "https://www.thepaper.cn/newsDetail_forward_34685056",
+            "https://www.bjnews.com.cn/detail/1797066177129365.html"
+          ]
+        },
+        {
+          "title": "警方调查已经到哪一步",
+          "paragraphs": [
+            "武汉市东湖新技术开发区公安分局通报，12月8日接到国家电网有关疑似泄题的报案，随后立案调查。公司将通过人力资源招聘平台另行公布重考安排，警方尚未公布调查结论。"
+          ],
+          "sourceUrls": [
+            "https://www.thepaper.cn/newsDetail_forward_34685056",
+            "https://www.chinanews.com.cn/sh/2026/12-12/10747494.shtml"
+          ]
+        }
+      ],
+      "details": [
+        "国家电网称，经核查，2027年第一批招聘考试中，电工类本科专业试卷有部分题目与网传培训机构题库相似。公司将重新组织该专业招聘考试，其他9个专业继续按原定程序招聘。",
+        "澎湃新闻此前报道，12月6日笔试在各地同步举行，考试结束后有考生反映题干、选项和部分计算数据相似。公众比对的题量尚无调查机关结论。",
+        "武汉市东湖新技术开发区公安分局通报，12月8日接到国家电网有关疑似泄题的报案，随后立案调查。公司将通过人力资源招聘平台另行公布重考安排，警方尚未公布调查结论。"
+      ]
+    },
+    {
+      "id": "tf1-m6-exclusive-negotiations-19-billion-20261209",
+      "level": "B",
+      "channel": "商业与企业",
+      "region": "欧洲",
+      "title": "法国TF1拟收购M6，三方签署排他谈判备忘录",
+      "summary": "布依格、TF1和RTL集团签署备忘录，拟就TF1收购竞争对手M6展开排他谈判。提案对M6估值为19亿欧元，交易仍须取得批准。",
+      "source": "RTL集团",
+      "url": "https://company.rtl.com/en/media/overview/press-releases-and-news/THE-BOUYGUES-GROUP-TF1-GROUP-AND-RTL-GROUP-SIGN-A-MEMORANDUM-OF-UNDERSTANDING-TO-ENTER-INTO-EXCLUSIVE-NEGOTIATIONS-TO-CREATE-A-LEADING-FRENCH-PLAYER-IN-TV-BROADCASTING-AND-FREE-STREAMING/",
+      "sources": [
+        {
+          "name": "路透社经泛欧交易所发布，独立报道交易结构及前次审查",
+          "url": "https://live.euronext.com/en/financial-news/french-broadcaster-tf1-talks-acquire-rival-m6-eu19-billion-deal"
+        },
+        {
+          "name": "TF1集团，联合公告",
+          "url": "https://groupe-tf1.fr/en/communiques/bouygues-group-tf1-group-and-rtl-group-sign-memorandum-understanding-enter-exclusive-negotiations"
+        }
+      ],
+      "topic": {
+        "id": "tf1-m6-proposed-merger",
+        "label": "法国TF1与M6拟议合并"
+      },
+      "reported": "2026-12-09",
+      "event": "2026年12月9日，交易各方公布排他谈判备忘录",
+      "update": "三方签署排他谈判备忘录，公布估值、拟议支付方式和交割条件。",
+      "crossWindow": true,
+      "status": "已签谈判备忘录，尚待必要咨询和批准。",
+      "details": [
+        "路透社报道，拟议方案先由布依格和TF1以现金及换股方式购买RTL持有的M6约49.5%股份，再向其余股东提出要约。若完成，布依格预计持有TF1约45%股份并保有控制权，RTL预计持有约15%。",
+        "公司预计每年约3亿欧元协同收益，属于交易方估算。公司预计有条件于2028年下半年交割。2022年，两家电视集团曾在法国竞争监管机构对电视广告市场提出担忧后放弃合并。"
+      ],
+      "evidence": "联合公告确认备忘录和估值，路透社另行报道交易安排和竞争审查背景。",
+      "companies": [
+        {
+          "term": "TF1集团",
+          "definition": "法国电视广播及免费流媒体业务集团，是拟议收购方。",
+          "url": "https://company.rtl.com/en/media/overview/press-releases-and-news/THE-BOUYGUES-GROUP-TF1-GROUP-AND-RTL-GROUP-SIGN-A-MEMORANDUM-OF-UNDERSTANDING-TO-ENTER-INTO-EXCLUSIVE-NEGOTIATIONS-TO-CREATE-A-LEADING-FRENCH-PLAYER-IN-TV-BROADCASTING-AND-FREE-STREAMING/",
+          "aliases": [
+            "TF1"
+          ]
+        },
+        {
+          "term": "M6集团",
+          "definition": "法国电视及流媒体集团，是拟议交易标的。",
+          "url": "https://company.rtl.com/en/media/overview/press-releases-and-news/THE-BOUYGUES-GROUP-TF1-GROUP-AND-RTL-GROUP-SIGN-A-MEMORANDUM-OF-UNDERSTANDING-TO-ENTER-INTO-EXCLUSIVE-NEGOTIATIONS-TO-CREATE-A-LEADING-FRENCH-PLAYER-IN-TV-BROADCASTING-AND-FREE-STREAMING/",
+          "aliases": [
+            "M6"
+          ]
+        },
+        {
+          "term": "RTL集团",
+          "definition": "欧洲广播和流媒体集团，在拟议交易中为M6股份出售方。",
+          "url": "https://company.rtl.com/en/media/overview/press-releases-and-news/THE-BOUYGUES-GROUP-TF1-GROUP-AND-RTL-GROUP-SIGN-A-MEMORANDUM-OF-UNDERSTANDING-TO-ENTER-INTO-EXCLUSIVE-NEGOTIATIONS-TO-CREATE-A-LEADING-FRENCH-PLAYER-IN-TV-BROADCASTING-AND-FREE-STREAMING/",
+          "aliases": [
+            "RTL"
+          ]
+        },
+        {
+          "term": "布依格集团",
+          "definition": "法国多元化集团，在拟议方案中为TF1的控股方。",
+          "url": "https://company.rtl.com/en/media/overview/press-releases-and-news/THE-BOUYGUES-GROUP-TF1-GROUP-AND-RTL-GROUP-SIGN-A-MEMORANDUM-OF-UNDERSTANDING-TO-ENTER-INTO-EXCLUSIVE-NEGOTIATIONS-TO-CREATE-A-LEADING-FRENCH-PLAYER-IN-TV-BROADCASTING-AND-FREE-STREAMING/",
+          "aliases": [
+            "布依格"
+          ]
+        }
+      ],
+      "eventIdentity": {
+        "subject": "布依格集团、TF1集团和RTL集团",
+        "action": "公布拟收购M6的排他谈判备忘录及19亿欧元估值",
+        "date": "2026-12-09",
+        "sourceUrl": "https://company.rtl.com/en/media/overview/press-releases-and-news/THE-BOUYGUES-GROUP-TF1-GROUP-AND-RTL-GROUP-SIGN-A-MEMORANDUM-OF-UNDERSTANDING-TO-ENTER-INTO-EXCLUSIVE-NEGOTIATIONS-TO-CREATE-A-LEADING-FRENCH-PLAYER-IN-TV-BROADCASTING-AND-FREE-STREAMING/"
+      },
+      "updateId": "tf1-m6-exclusivity-dec09-2026"
+    }
+  ],
+  "coverage": {
+    "included": [
+      "医学与生命科学",
+      "社会、文化与公共政策",
+      "商业与企业"
+    ],
+    "gaps": [
+      "12频道、11地区、72小时为部分覆盖。"
+    ]
+  },
+  "market": [
+    {
+      "title": "美东12月11日收盘：标普500涨0.28%至7,066.17点，纳斯达克综合指数涨1.09%，道指跌0.31%。",
+      "url": "https://live.euronext.com/en/financial-news/us-stocks-end-mostly-higher-and-bonds-gain-oil-drops"
+    }
+  ],
+  "schedule": [
+    {
+      "title": "北京时间12月14日07:50，日本央行发布短观调查；日本央行12月17至18日召开货币政策会议。",
+      "url": "https://www.boj.or.jp/en/about/calendar"
+    },
+    {
+      "title": "北京时间12月15日21:30，美国劳工统计局发布11月生产者价格指数。",
+      "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm"
+    },
+    {
+      "title": "12月16至17日，欧洲央行理事会召开货币政策会议，17日举行记者会。",
+      "url": "https://www.ecb.europa.eu/events/calendar/mgcgc/html/index.en.html"
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 3
+  }
+}
