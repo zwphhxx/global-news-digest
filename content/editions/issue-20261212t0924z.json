@@ -1,0 +1,204 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261212t0924z",
+  "windowStart": "2026-12-12T09:02:00Z",
+  "windowEnd": "2026-12-12T09:24:00Z",
+  "publishedAt": "2026-12-12T09:24:08Z",
+  "label": "北京时间12月12日17时独立补报",
+  "counts": {
+    "S": 0,
+    "A": 2,
+    "B": 0,
+    "C": 0
+  },
+  "total": 2,
+  "crossWindowCount": 2,
+  "story_ids": [
+    "zaporizhzhia-dec12-mourning-27-deaths-20261212",
+    "sri-lanka-severe-weather-88138-affected-20261212"
+  ],
+  "stories": [
+    {
+      "id": "zaporizhzhia-dec12-mourning-27-deaths-20261212",
+      "level": "A",
+      "channel": "战争与国际安全",
+      "region": "欧洲",
+      "title": "扎波罗热州宣布哀悼日，州政府通报此前一天市内袭击造成27人死亡",
+      "summary": "乌克兰扎波罗热州宣布12月12日为哀悼日，并通报11日市内多轮袭击共造成27人死亡。袭击波及公共交通和住宅。",
+      "source": "扎波罗热州政府",
+      "url": "https://www.zoda.gov.ua/news/81613/v-zaporizkiy-oblasti-ogolosheno-den-zhalobi.html",
+      "sources": [
+        {
+          "name": "基辅独立报，报道住院人数与地区伤亡口径",
+          "url": "https://kyivindependent.com/russian-attacks-kill-31-injure-92-across-ukraine-over-past-day-as-russia-strikes-zaporizhzhia-public-transport/"
+        },
+        {
+          "name": "法新社，记者到访其中一处遇袭现场",
+          "url": "https://www.afp.com/en/bus-strikes-kill-25-ukraine-holiday-truce-takes-shape"
+        }
+      ],
+      "topic": {
+        "id": "russia-ukraine-war",
+        "label": "俄乌战争"
+      },
+      "reported": "2026-12-12",
+      "event": "2026年12月11日发生袭击；12日公布哀悼安排",
+      "update": "跨窗口补报。州政府更新市内多轮袭击汇总，并发布哀悼安排。",
+      "crossWindow": true,
+      "reportedAt": "2026-12-12T09:30:00+02:00",
+      "status": "州政府已宣布哀悼日，当地医院仍收治伤者。",
+      "background": "本站此前分别报道两起客车遇袭，法新社称两处发生在不同地点，时间相隔数小时。",
+      "why": "两次客车遇袭的伤亡、全市多轮袭击汇总以及全乌各州的伤亡统计，分别对应不同范围。",
+      "impactScope": "本稿的27人死亡数字采用州政府哀悼公告对扎波罗热市内多轮袭击的表述。",
+      "impact": "多处公共交通和住宅受袭。当地医疗系统仍在救治伤者。",
+      "evidence": "州政府公告确认哀悼安排和27人死亡的汇总，法新社现场报道仅支持其到访现场的事实。州方公布了住院人数，未逐起拆分最新汇总。",
+      "contextSources": {
+        "background": [
+          "https://www.afp.com/en/bus-strikes-kill-25-ukraine-holiday-truce-takes-shape"
+        ],
+        "why": [
+          "https://www.zoda.gov.ua/news/81613/v-zaporizkiy-oblasti-ogolosheno-den-zhalobi.html",
+          "https://kyivindependent.com/russian-attacks-kill-31-injure-92-across-ukraine-over-past-day-as-russia-strikes-zaporizhzhia-public-transport/",
+          "https://www.afp.com/en/bus-strikes-kill-25-ukraine-holiday-truce-takes-shape"
+        ],
+        "impactScope": [
+          "https://www.zoda.gov.ua/news/81613/v-zaporizkiy-oblasti-ogolosheno-den-zhalobi.html"
+        ],
+        "impact": [
+          "https://www.zoda.gov.ua/news/81613/v-zaporizkiy-oblasti-ogolosheno-den-zhalobi.html",
+          "https://kyivindependent.com/russian-attacks-kill-31-injure-92-across-ukraine-over-past-day-as-russia-strikes-zaporizhzhia-public-transport/"
+        ],
+        "evidence": [
+          "https://www.zoda.gov.ua/news/81613/v-zaporizkiy-oblasti-ogolosheno-den-zhalobi.html",
+          "https://kyivindependent.com/russian-attacks-kill-31-injure-92-across-ukraine-over-past-day-as-russia-strikes-zaporizhzhia-public-transport/",
+          "https://www.afp.com/en/bus-strikes-kill-25-ukraine-holiday-truce-takes-shape"
+        ]
+      },
+      "eventIdentity": {
+        "subject": "扎波罗热州政府",
+        "action": "就12月11日发生的市内多轮袭击公布27人死亡并宣布哀悼日",
+        "date": "2026-12-12",
+        "sourceUrl": "https://www.zoda.gov.ua/news/81613/v-zaporizkiy-oblasti-ogolosheno-den-zhalobi.html"
+      },
+      "updateId": "zaporizhzhia-dec12-mourning-and-revised-total",
+      "sections": [
+        {
+          "title": "州政府更新伤亡并宣布哀悼",
+          "paragraphs": [
+            "州政府在当地时间12日上午发布公告，宣布当天为哀悼日。公告称，前一天扎波罗热市多个地区的公交通行线路和住宅受到袭击，共27人死亡，数十人受伤。公告没有逐起列出最新伤亡。",
+            "《基辅独立报》引述州官员说，截至当天早间，仍有41人住院，其中11人情况严重。多数住院者在公共交通遇袭时受伤。"
+          ],
+          "sourceUrls": [
+            "https://www.zoda.gov.ua/news/81613/v-zaporizkiy-oblasti-ogolosheno-den-zhalobi.html",
+            "https://kyivindependent.com/russian-attacks-kill-31-injure-92-across-ukraine-over-past-day-as-russia-strikes-zaporizhzhia-public-transport/"
+          ]
+        },
+        {
+          "title": "两处客车袭击的现场证据",
+          "paragraphs": [
+            "法新社记者到访较早遇袭的小巴现场。该社报道，另一起市政巴士遇袭发生在数小时后，两处地点不同。此前两起客车的已报死亡人数分别为5人和20人，州政府此次公布的是涵盖多个地区和目标的汇总。"
+          ],
+          "sourceUrls": [
+            "https://www.zoda.gov.ua/news/81613/v-zaporizkiy-oblasti-ogolosheno-den-zhalobi.html",
+            "https://www.afp.com/en/bus-strikes-kill-25-ukraine-holiday-truce-takes-shape"
+          ]
+        }
+      ],
+      "details": [
+        "州政府在当地时间12日上午发布公告，宣布当天为哀悼日。公告称，前一天扎波罗热市多个地区的公交通行线路和住宅受到袭击，共27人死亡，数十人受伤。公告没有逐起列出最新伤亡。",
+        "《基辅独立报》引述州官员说，截至当天早间，仍有41人住院，其中11人情况严重。多数住院者在公共交通遇袭时受伤。",
+        "法新社记者到访较早遇袭的小巴现场。该社报道，另一起市政巴士遇袭发生在数小时后，两处地点不同。此前两起客车的已报死亡人数分别为5人和20人，州政府此次公布的是涵盖多个地区和目标的汇总。"
+      ]
+    },
+    {
+      "id": "sri-lanka-severe-weather-88138-affected-20261212",
+      "level": "A",
+      "channel": "环境与气候",
+      "region": "南亚",
+      "title": "斯里兰卡恶劣天气累计影响逾8.8万人，东部洪水阻断公路",
+      "summary": "斯里兰卡媒体引述灾害管理中心12月12日晨报称，23个地区的受影响人数累计达88,138人，逾9,200人入住安置点。当地媒体另引述警方和灌溉部门报道东部洪水封路。",
+      "source": "Hiru News",
+      "url": "https://hirunews.lk/en/506690/88138-people-in-23-districts-affected-by-adverse-weather-9244-in-shelters",
+      "sources": [
+        {
+          "name": "Newsline，援引同一灾情通报并另报封路、公交及转移进展",
+          "url": "https://newsline.lk/mahaweli-floods-shut-the-kantale-seruwila-road-as-88138-people-are-hit-across-23-districts/"
+        }
+      ],
+      "topic": {
+        "id": "sri-lanka-cyclone-kaani",
+        "label": "斯里兰卡气旋Kaani"
+      },
+      "reported": "2026-12-12",
+      "event": "2026年12月12日06:00当地灾情统计",
+      "update": "跨窗口补报。更新全国受影响与安置人数，并补充东部公路中断。",
+      "crossWindow": true,
+      "eventAt": "2026-12-12T06:00:00+05:30",
+      "background": "本站此前报道的12月10日同类累计统计为22个地区41,159人。新的报告继续汇总自12月1日晚发生的多种恶劣天气灾情。",
+      "why": "全国安置总数与灾区公路通行状况共同反映地方救助和基本交通的压力。",
+      "impactScope": "灾害管理中心统计覆盖23个地区的202个分区，涉及27,177个家庭。",
+      "impact": "部分公共汽车调整终点，部分村民被转移。安置中心的实际需求随积水和道路情况变化。",
+      "evidence": "两家媒体的全国数字来自同一份灾害管理中心晨报，中心网站可读列表尚未取得该期原文件。Newsline另引述警方和灌溉部门信息。",
+      "contextSources": {
+        "background": [
+          "https://hirunews.lk/en/506690/88138-people-in-23-districts-affected-by-adverse-weather-9244-in-shelters"
+        ],
+        "why": [
+          "https://hirunews.lk/en/506690/88138-people-in-23-districts-affected-by-adverse-weather-9244-in-shelters",
+          "https://newsline.lk/mahaweli-floods-shut-the-kantale-seruwila-road-as-88138-people-are-hit-across-23-districts/"
+        ],
+        "impactScope": [
+          "https://hirunews.lk/en/506690/88138-people-in-23-districts-affected-by-adverse-weather-9244-in-shelters"
+        ],
+        "impact": [
+          "https://newsline.lk/mahaweli-floods-shut-the-kantale-seruwila-road-as-88138-people-are-hit-across-23-districts/"
+        ],
+        "evidence": [
+          "https://hirunews.lk/en/506690/88138-people-in-23-districts-affected-by-adverse-weather-9244-in-shelters",
+          "https://newsline.lk/mahaweli-floods-shut-the-kantale-seruwila-road-as-88138-people-are-hit-across-23-districts/"
+        ]
+      },
+      "updateId": "sri-lanka-adverse-weather-dec12-0600-dmc",
+      "sections": [
+        {
+          "title": "最新统计涵盖23个地区",
+          "paragraphs": [
+            "Hiru News引述灾害管理中心当地时间12日06:00的报告称，统计涵盖自1日18:00以来发生的洪水、强风、雷击、强降雨及滑坡风险。报告记录1人死亡、10人受伤，10栋房屋完全损毁、1,363栋部分受损。",
+            "巴蒂卡洛地区报告受影响人数最多，达27,996人。全国有9,244人分住89处安置中心，另有1,652人在亲属家暂住。"
+          ],
+          "sourceUrls": [
+            "https://hirunews.lk/en/506690/88138-people-in-23-districts-affected-by-adverse-weather-9244-in-shelters",
+            "https://newsline.lk/mahaweli-floods-shut-the-kantale-seruwila-road-as-88138-people-are-hit-across-23-districts/"
+          ]
+        },
+        {
+          "title": "东部部分公交改在中途折返",
+          "paragraphs": [
+            "Newsline引述当地灌溉部门报道，马哈韦利河漫溢后，坎塔莱至塞鲁维拉的主路中断。沿线多地的公交目前只开往苏里亚普拉。当地警方称，有村庄已被淹，另外两村部分居民正在向安全地点转移。"
+          ],
+          "sourceUrls": [
+            "https://newsline.lk/mahaweli-floods-shut-the-kantale-seruwila-road-as-88138-people-are-hit-across-23-districts/"
+          ]
+        }
+      ],
+      "details": [
+        "Hiru News引述灾害管理中心当地时间12日06:00的报告称，统计涵盖自1日18:00以来发生的洪水、强风、雷击、强降雨及滑坡风险。报告记录1人死亡、10人受伤，10栋房屋完全损毁、1,363栋部分受损。",
+        "巴蒂卡洛地区报告受影响人数最多，达27,996人。全国有9,244人分住89处安置中心，另有1,652人在亲属家暂住。",
+        "Newsline引述当地灌溉部门报道，马哈韦利河漫溢后，坎塔莱至塞鲁维拉的主路中断。沿线多地的公交目前只开往苏里亚普拉。当地警方称，有村庄已被淹，另外两村部分居民正在向安全地点转移。"
+      ]
+    }
+  ],
+  "coverage": {
+    "included": [
+      "战争与国际安全",
+      "环境与气候"
+    ],
+    "gaps": [
+      "12频道、11地区、72小时为部分覆盖。"
+    ]
+  },
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 2
+  }
+}
