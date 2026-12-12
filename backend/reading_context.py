@@ -77,7 +77,7 @@ def visible(value):
         for key, part in value.items():
             if key in ("title", "summary", "text", "event", "background", "update", "why", "impact",
                        "status", "watch", "paragraphs", "details", "sections", "trendContext", "exhibits",
-                       "blocks", "heading", "rows", "columns", "headers", "label", "evidence", "impactScope"):
+                       "timeline", "blocks", "heading", "rows", "columns", "headers", "label", "evidence", "impactScope"):
                 yield from visible(part)
 
 

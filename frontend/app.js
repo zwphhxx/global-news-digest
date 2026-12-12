@@ -377,7 +377,10 @@ function startNews(archive, loadHistory, indexed = false) {
     const eager = !small || (listPosition !== null && listPosition < 3);
     const priority = placement === "lead" && listPosition === 0 ? ' fetchpriority="high"' : "";
     const pending = listPosition !== null ? " data-image-pending" : "";
-    return `<figure class="${small ? "thumb-frame" : "cover"}"${pending}><img class="${small ? "thumb" : ""}" src="${esc(url)}" alt="${esc(description)}"${size}${responsive} loading="${eager ? "eager" : "lazy"}"${priority} decoding="async"><figcaption class="media-caption"><span class="media-kind">${kind}</span>${notes ? ` · ${notes}` : ""}</figcaption></figure>`;
+    const full = placement === "detail";
+    const chart = photo.kind === "data-visual" || /折线图|柱状图|趋势图|统计图/u.test(alt);
+    const original = full ? `<a class="full-image" href="${esc(url)}" aria-label="查看原图" target="_blank" rel="noopener noreferrer">` : "";
+    return `<figure class="${small ? "thumb-frame" : "cover"}"${pending}${chart ? " data-chart" : ""}>${original}<img class="${small ? "thumb" : ""}" src="${esc(url)}" alt="${esc(description)}"${size}${responsive} loading="${eager ? "eager" : "lazy"}"${priority} decoding="async">${full ? "</a>" : ""}<figcaption class="media-caption"><span class="media-kind">${kind}</span>${notes ? ` · ${notes}` : ""}</figcaption></figure>`;
   }
   const titledLink = (entry, context) => indexed
     ? contentLink({contentId: `news--${entry.story.id}`, title: entry.story.title})
@@ -1208,8 +1211,11 @@ function startNews(archive, loadHistory, indexed = false) {
       if (!exhibit.title || !headers.length || !headers.every(cellValue) || !rows.length) return "";
       const id = `article-exhibit-${index + 1}`;
       const url = safeUrl(exhibit.source?.url);
+      const comparable = itemRows.length > 1 && exhibit.unit && itemRows.every(({value}) => Number.isFinite(value) && value >= 0);
+      const maximum = comparable ? Math.max(...itemRows.map(item => item.value)) : 0;
+      const bar = value => maximum > 0 ? `<meter class="reading-bar" min="0" max="${maximum}" value="${value}" aria-hidden="true"></meter>` : "";
       const body = rows.map(([rowLabel, ...values]) => `<tr><th scope="row">${renderText(rowLabel)}</th>${values.map(value =>
-        `<td>${renderText(value)}</td>`).join("")}</tr>`).join("");
+        `<td>${renderText(value)}${bar(value)}</td>`).join("")}</tr>`).join("");
       return `<h2 id="${id}">${esc(exhibit.title)}</h2><div class="article-table" role="region" aria-labelledby="${id}" tabindex="0">
         <table><thead><tr>${headers.map(value => `<th scope="col">${renderText(value)}</th>`).join("")}</tr></thead>
         <tbody>${body}</tbody></table></div>
@@ -1507,7 +1513,10 @@ function startNews(archive, loadHistory, indexed = false) {
     }).join(" ")}</p>`).join("")}</details>`;
   }
   function readingBlocks(reading, renderText, links) {
-    return reading.blocks.map(({heading, rows}) => {
+    const timeline = reading.timeline;
+    const dates = timeline ? `<section class="reading-dates"><h2>${esc(timeline.title)}</h2><dl>${timeline.rows.map(row =>
+      `<div><dt>${esc(row.label)}</dt><dd>${renderText(row.text)}${links(row.refs)}</dd></div>`).join("")}</dl></section>` : "";
+    return dates + reading.blocks.map(({heading, rows}) => {
       const copy = rows.map(row => withCitations(articleParagraphs(row.text, renderText), links(row.refs))).join("");
       if (!heading) return copy;
       if (heading === "核实说明") return `<details class="evidence-note"><summary>核实说明</summary>${copy}</details>`;
@@ -1877,7 +1886,7 @@ function startNews(archive, loadHistory, indexed = false) {
       const wrapper = termButton.parentElement;
       const sameTerm = activeTerm?.wrapper === wrapper;
       if (sameTerm && activeTerm.pinned) closeTerm();
-      else showTerm(wrapper, !sameTerm || event.detail === 0);
+      else showTerm(wrapper, true);
       return;
     }
     if (activeTerm && !activeTerm.wrapper.contains(event.target)) closeTerm();

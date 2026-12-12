@@ -64,7 +64,7 @@ def reading_edition(record, edits):
             blocks.append({"heading": heading, "rows": []})
         blocks[-1]["rows"].append({"text": text, "refs": urls})
 
-    lead_refs = []
+    lead_refs = sources[:1] if kind != "news" else []
     if patch.get("replaceBody"):
         if not patch.get("notes") or not patch.get("leadRefs"):
             raise ValueError("Replacement requires cited notes and lead")
@@ -103,4 +103,12 @@ def reading_edition(record, edits):
     lead_refs = patch.get("leadRefs", lead_refs)
     if not set(lead_refs).issubset(sources):
         raise ValueError("Unlisted lead source")
-    return {"blocks": blocks, "leadRefs": lead_refs}
+    result = {"blocks": blocks, "leadRefs": lead_refs}
+    if timeline := patch.get("timeline"):
+        if not clean(timeline["title"]) or len(timeline["rows"]) < 2:
+            raise ValueError("Missing timeline heading or dates")
+        for row in timeline["rows"]:
+            if not clean(row["text"]) or not clean(row["label"]) or not row["refs"] or not set(row["refs"]).issubset(sources):
+                raise ValueError("Invalid date or unlisted timeline source")
+        result["timeline"] = timeline
+    return result

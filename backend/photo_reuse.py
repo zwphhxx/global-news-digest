@@ -56,7 +56,11 @@ def voice_photos(report):
 def incompatible_cover(row, photo):
     """Conservative vetoes. Do not infer a match just because a town has the same name."""
     title = row.get("title") or row.get("headline") or ""
-    description = " ".join(str(photo.get(k, "")) for k in ("alt", "label", "sourceUrl"))
+    description = " ".join(str(photo.get(k, "")) for k in ("alt", "label", "sourceUrl", "creditUrl"))
+    if "医疗补助" in title and "就业" in title and re.search(r"出生占比|birth.rate", description, re.I):
+        return True
+    if re.search(r"雨雪|冻雨|暴雪", title) and re.search(r"气象局大楼|Meteorological.Administration.headquarters", description, re.I):
+        return True
     for family in ("GPT", "Claude", "Gemini"):
         pattern = rf"{family}[-_ ]?(\d+(?:\.\d+)*)"
         expected = set(re.findall(pattern, title, re.I))
