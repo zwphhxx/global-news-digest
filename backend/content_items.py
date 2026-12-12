@@ -346,4 +346,44 @@ def project(content, archive, overlays, voices, companies, frontend=ROOT / "fron
     report_terms = {report["id"]: report.get("glossary") or [] for report in voices["reports"]}
     apply_context(records, catalog, report_terms)
     pending = assign_events(records, events)
+    assign_topics(records)
     return records, pending
+
+
+def assign_topics(records):
+    """Link perspectives to topics without promoting a topical match to an event."""
+    labels, source_topics, event_topics = {}, defaultdict(set), defaultdict(set)
+    for record in records:
+        item = record["item"]
+        if item["kind"] != "news" or not (topic := item.get("topicId")):
+            continue
+        labels.setdefault(topic, item.get("topicLabel") or topic)
+        if item.get("eventId"):
+            event_topics[item["eventId"]].add(topic)
+        if item["sources"]:
+            url = source_key(item["sources"][0]["url"])
+            if urlsplit(url).path.count("/") >= 2:
+                source_topics[url].add(topic)
+    for record in records:
+        item, body = record["item"], record["body"]
+        if item["kind"] == "news":
+            continue
+        choices = event_topics.get(item.get("eventId"), set()).copy()
+        declared = item.pop("topicId", None)
+        links = {source_key(s["url"]) for s in item["sources"]}
+        if item["kind"] == "voice":
+            context = body.get("trendContext") or {}
+            if item["format"] == "trend":
+                if context.get("association") != "explicit":
+                    continue
+                links &= {source_key(s["url"]) for s in context.get("sources", [])}
+            # Reuse the primary document as topical evidence only. Never infer event equality.
+            for url in links:
+                choices.update(source_topics.get(url, ()))
+        if isinstance(declared, str) and declared in labels and source_key(body.get("topicSourceUrl")) in links:
+            choices.add(declared)
+        if len(choices) == 1:
+            topic = choices.pop()
+            item.update(topicId=topic, topicLabel=labels[topic])
+        elif choices:
+            print("Review topic association", item["contentId"], sorted(choices))

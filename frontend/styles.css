@@ -623,3 +623,44 @@ tv-mini-chart[hidden] { display:none }
   .edition-recent { gap:12px; padding:12px 0 }
   #search-filter[aria-expanded=false] ~ form .search-actions { grid-column:auto; flex-wrap:wrap }
 }
+
+/* Tracking uses the same reading column and rules as the front page. */
+.front-column { min-width:0 }
+.front-tracking { margin:20px 0 0 }
+.front-tracking .edition-title { padding-bottom:4px }
+.tracking-link { display:block; padding:10px 0; font-size:15px; line-height:1.55; overflow-wrap:anywhere }
+.tracking-link + .tracking-link,.tracking-row + .tracking-row { border-top:1px solid var(--rule) }
+.tracking-link span,.tracking-page > header,.tracking-filter,.tracking-pager { display:flex; align-items:center; gap:8px }
+.tracking-link strong { color:var(--accent); font-size:15px; font-weight:700 }
+.tracking-link small { margin-left:auto; white-space:nowrap; color:var(--muted) }
+.tracking-page { max-width:800px; margin:22px auto; overflow-wrap:anywhere }
+.tracking-page > header,.tracking-filter { justify-content:space-between }
+.tracking-page h1 { font:800 clamp(26px,4vw,38px)/1.3 var(--serif); margin:6px 0 12px }
+.tracking-tabs { display:flex; gap:28px; border-bottom:1px solid var(--ink) }
+.tracking-tabs a,.tracking-pager a { min-height:44px; display:inline-flex; align-items:center; font-size:16px }
+.tracking-tabs a[aria-current] { background:none; box-shadow:inset 0 -3px var(--accent) }
+.tracking-page em,.tracking-link em { font:650 12px var(--sans); color:var(--accent); margin-left:4px; white-space:nowrap }
+.tracking-filter { font-size:14px; color:var(--muted); margin:14px 0 0 }
+.tracking-filter select { max-width:70%; font-size:16px; min-height:44px; padding:6px 10px; background:var(--paper); color:var(--ink); border:1px solid var(--control-rule) }
+.tracking-row { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:4px 12px; padding:16px 0 }
+.tracking-row h2 { margin:6px 0 0; font:750 21px/1.4 var(--serif) }
+.tracking-row p { grid-column:1/-1; margin:0; color:var(--muted); font-size:15px; line-height:1.65 }
+.follow { flex:none; min-width:74px; min-height:44px; padding:6px 12px; border:1px solid var(--accent); border-radius:4px; color:var(--accent); background:transparent; font:650 14px var(--sans); cursor:pointer }
+.follow[aria-pressed=true] { color:var(--muted); border-color:var(--rule) }
+.tracking-pager { justify-content:center; gap:24px; color:var(--accent); border-top:1px solid var(--rule) }
+.tracking-brief { border-top:2px solid var(--ink); padding-top:14px; line-height:1.8 }
+.tracking-brief strong { margin-right:10px; color:var(--ink) }
+.tracking-page summary { padding:10px 0; cursor:pointer; font-weight:650 }
+.tracking-page details { border-top:1px solid var(--rule) }
+.other-view { color:var(--accent); margin:8px 0 }
+@media(max-width:740px) {
+  .front-tracking { margin:0 0 14px }
+  .tracking-tabs { justify-content:space-between; gap:4px }
+  .tracking-tabs a { font-size:15px }
+  .tracking-row .tagline { font-size:12px }
+  .tracking-row h2 { font-size:19px }
+  .tracking-link { padding:9px 0; font-size:14px }
+}
+.tracking-brief .tagline { margin:6px 0 10px }
+.tracking-page details summary::after { content:"＋"; float:right; color:var(--muted) }
+.tracking-page details[open] summary::after { content:"−" }

@@ -45,8 +45,11 @@ jobs:
               "index.html", "app.js", "styles.css", "voices.js", "voices.css", "assets.js",
               "news-data.json", "voices-reports.json",
               "company-reports.json", "report-corrections.json", "legacy-index.json",
-              "home-index.json", "search-index.json", "events.json", "news-recent.json",
+              "home-index.json", "search-index.json", "events.json", "news-recent.json", "tracking.json",
           ]
+          topics = json.loads((root / "tracking.json").read_bytes())["topics"]
+          if topics:
+              files.append(topics[0]["path"])
           for kind in ("news", "voice", "company"):
               shard = f"search-{kind}.json"
               files.append(shard)

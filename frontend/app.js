@@ -477,19 +477,145 @@ function startNews(archive, loadHistory, indexed = false) {
       <i style="width:${value/peak*100}%"></i></div>`).join("")}
       <a href="${esc(safeUrl(chart.source))}" target="_blank" rel="noopener">原始数据 ↗</a></figure>`;
   }
+  const followKey = "gnd.follows.v1";
+  function follows() {
+    try {
+      const rows = JSON.parse(localStorage.getItem(followKey) || "[]");
+      if (Array.isArray(rows) && rows.every(row => Array.isArray(row) && row.length === 2 &&
+          row.every(value => typeof value === "string"))) return new Map(rows);
+    } catch {}
+    return null;
+  }
+  function saveFollow(topic, enabled) {
+    const entries = follows();
+    if (!entries) return false;
+    if (enabled) entries.set(topic.id,topic.version);
+    else entries.delete(topic.id);
+    try {
+      localStorage.setItem(followKey, JSON.stringify([...entries]));
+      return true;
+    } catch { return false; }
+  }
+  const followButton = (row, saved) => `<button class="follow" type="button" data-follow="${esc(row.id)}"
+    aria-label="关注专题 ${esc(row.label)}" aria-pressed="${saved}">${saved ? "已关注" : "关注"}</button>`;
+  const unseen = (row, saved) => saved?.has(row.id) && saved.get(row.id) !== row.version;
+  const trackUrl = (tab, channel = "", page = 1) => {
+    const q = new URLSearchParams({view:"events"});
+    if (tab !== "latest") q.set("tab",tab);
+    if (channel) q.set("channel",channel);
+    if (page > 1) q.set("page",page);
+    return href(q);
+  };
+  const trackCount = row => row.count === row.articles ? `${row.count} 条进展` : `${row.count} 条进展 · ${row.articles} 篇`;
+  function frontTracking(rows) {
+    if (!rows.length) return "";
+    const saved = follows();
+    return `<section class="front-tracking" aria-label="持续追踪"><div class="edition-title">持续追踪<a href="?view=events">全部追踪 →</a></div>
+      ${rows.map(row => `<a class="tracking-link" href="${topicUrl(row.id)}"><span><strong>${esc(row.label)}</strong>
+        ${unseen(row,saved)?'<em>有更新</em>':""}<small>${trackCount(row)}</small></span>${esc(row.change || row.headline)}</a>`).join("")}</section>`;
+  }
+
+  let trackingIndex, currentTopic;
+  async function loadTracking(query, version) {
+    const data = await fetchIndex("tracking.json", "TRACKING_V1", index => Array.isArray(index.topics)
+      && index.topics.every(row => typeof row.id === "string" && typeof row.label === "string"
+        && /^tracking\/[a-f0-9]{24}\.json$/u.test(row.path) && readTimestamp(row.updated) !== null));
+    const row = data.topics.find(x => x.id === query.get("topic"));
+    const detail = row && await fetchIndex(row.path, "TRACKING_TOPIC_V1", file => file.topic?.id === row.id
+      && Array.isArray(file.nodes) && file.nodes.length && file.nodes.every(node => Array.isArray(node.items)
+      && node.items.length && node.items.every(validContent)) && Array.isArray(file.voices) && file.voices.every(validContent));
+    if (version === renderVersion) {
+      trackingIndex = data;
+      currentTopic = detail;
+    }
+  }
+
+  function renderTracking(query) {
+    if (query.has("topic")) return renderTimeline(currentTopic);
+    const saved = follows();
+    const all = trackingIndex.topics;
+    const unread = all.filter(row => unseen(row,saved)).length;
+    const tabs = {latest:"最新进展", all:"全部专题", following:"我的关注"};
+    const tab = Object.hasOwn(tabs,query.get("tab")) ? query.get("tab") : "latest";
+    const channel = tab === "all" && query.get("channel") || "";
+    const channels = [...new Set(all.map(row => row.channel))].sort((a,b) => a.localeCompare(b,"zh"));
+    const entries = all.filter(row => tab === "following" ? saved?.has(row.id)
+      : tab === "all" ? !channel || row.channel === channel : row.articles > 1);
+    if (tab === "following") entries.sort((a,b) => Number(unseen(b,saved)) - Number(unseen(a,saved)));
+    const pages = Math.ceil(entries.length/18);
+    const page = Math.max(1, Math.min(pages, parseInt(query.get("page"),10) || 1));
+    const empty = tab !== "following" ? "暂无符合条件的专题。" : saved
+      ? '还没有关注的专题。<a class="reading-link" href="?view=events&amp;tab=all">浏览全部专题</a>' : "当前浏览器无法读取关注记录。";
+    app.innerHTML = `<section class="tracking-page"><header><h1>追踪</h1><a class="reading-link" href="?view=events&amp;tab=events">关联事件 →</a></header>
+      <nav class="tracking-tabs" aria-label="追踪栏目">${Object.entries(tabs).map(([key,label]) =>
+        `<a href="${trackUrl(key)}"${key===tab?' aria-current="page"':""}>${label}${key==="following" && unread ? `<em>${unread}</em>`:""}</a>`).join("")}</nav>
+      ${tab==="all" ? `<div class="tracking-filter"><select aria-label="按频道浏览专题" id="tracking-channel"><option value="">全部频道</option>
+        ${channels.map(name=>`<option${name===channel?" selected":""}>${esc(name)}</option>`).join("")}</select>${entries.length} 个专题</div>`:""}
+      ${entries.slice((page-1)*18,page*18).map(row=>`<article class="tracking-row">
+        <div><div class="tagline"><span class="desk">${esc(row.channel)}</span>${timeText(readTimestamp(row.updated))} · ${trackCount(row)}
+        ${unseen(row,saved)?"<em>有更新</em>":""}</div>
+        <h2><a href="${topicUrl(row.id)}">${esc(row.label)}</a></h2></div>${followButton(row,Boolean(saved?.has(row.id)))}
+        ${row.headline!==row.label?`<p>${esc(row.headline)}</p>`:""}</article>`).join("") || `<p class="empty">${empty}</p>`}
+      ${pages>1?`<div class="tracking-pager">${page>1?`<a href="${trackUrl(tab,channel,page-1)}">上一页</a>`:""}${page} / ${pages}
+        ${page<pages?`<a href="${trackUrl(tab,channel,page+1)}">下一页</a>`:""}</div>`:""}</section>`;
+  }
+
+  function renderTimeline(data) {
+    const back = `<a class="back" href="?view=events"${history.state?.trackingReturn?" data-back-feed":""}>返回追踪</a>`;
+    if (!data) {
+      app.innerHTML = `<section class="tracking-page">${back}<h1>未找到该专题</h1></section>`;
+      return;
+    }
+    const {topic, nodes, voices, terms} = data;
+    const saved = follows();
+    const markFailed = unseen(topic,saved) && !saveFollow(topic,true);
+    const latest = nodes[0].items[0];
+    const shown = new Set([latest.title,latest.summary]);
+    function fact(title,text) {
+      if (!text || shown.has(text)) return "";
+      shown.add(text);
+      return `<p><strong>${title}</strong>${esc(text)}</p>`;
+    }
+    const label = item => item.kind === "voice"
+      ? ({statement:"公开发言",trend:"地区热搜",discussion:"社区讨论"}[item.format] || contentKinds.voice) : contentKinds[item.kind];
+    const byline = item => `<div class="tagline"><span class="desk">${label(item)}</span>${esc(item.source)}　${timeText(readTimestamp(item.windowEnd))}</div>`;
+    app.innerHTML = `<section class="tracking-page events-page">${back}
+      <header><h1>${esc(topic.label)}</h1>${followButton(topic,Boolean(saved?.has(topic.id)))}</header>
+      <p class="range-caption">${trackCount(topic)} · 按收录窗口倒序 · 北京时间</p>
+      ${markFailed?'<p role="alert">未能保存专题已读状态。</p>':""}
+      <div class="tracking-brief"><div class="desk">最新进展</div><h2>${contentLink(latest)}</h2>${byline(latest)}
+        ${latest.summary && latest.title!==latest.summary?`<p>${esc(latest.summary)}</p>`:""}
+        ${fact("当前情况",data.status)}${eventChart(data)}${fact("接下来关注",data.watch)}</div>
+      ${nodes.length>1 || nodes[0].items.length>1 ? `<section><h2>${nodes.length>1?"发展时间线":"相关报道"}</h2>${nodes.map(({items},i)=>{
+        const first=items[0];
+        if (i===0 && items.length===1) return "";
+        return `<article>${i===0 ? "" : `${byline(first)}<h3>${contentLink(first)}</h3><p>${esc(first.summary)}</p>`}
+          ${items.slice(1).map(item=>`<div class="other-view">${label(item)}　${contentLink(item)}</div>`).join("")}
+          ${items.length>1 && first.eventId ? `<a class="track" href="${eventUrl(first.eventId)}">对照同一事件的报道 →</a>`:""}</article>`;
+      }).join("")}</section>`:""}
+      ${voices.length?`<section><h2>相关声音</h2>${voices.map(item=>`<article>${byline(item)}<h3>${contentLink(item)}</h3><p>${esc(item.summary)}</p></article>`).join("")}</section>`:""}
+      ${terms.length || data.background?`<section><h2>背景知识</h2>${fact("",data.background)}
+        ${terms.map(term=>`<details><summary>${esc(term.term)}${term.company?" · 公司资料":""}</summary><p>${esc(term.definition)}</p></details>`).join("")}</section>`:""}
+      </section>`;
+  }
+
+  const showEvents = query => query.get("view")==="events" && (query.has("event") || query.get("tab")==="events");
+  const trackingRoute = query => query.has("topic") || query.get("view")==="events";
   function renderEvents(query) {
     const id = query.get("event");
     const groups = eventIndex.groups.filter(group => !id || group[0].eventId === id);
-    const heading = id ? groups[0]?.[0].title || "未找到该事件" : "事件追踪";
-    app.innerHTML = `<section class="events-page">${id?'<a class="back" href="?view=events">全部事件</a>':""}
+    const heading = id ? groups[0]?.[0].title || "未找到该事件" : "关联事件";
+    app.innerHTML = `<section class="events-page"><a class="back" href="?view=events"${history.state?.trackingReturn?" data-back-feed":""}>返回追踪</a>
       <h1>${esc(heading)}</h1><p class="range-caption">按本站收录窗口倒序 · 北京时间</p>
       ${groups.map(group => {
         const first = group[0];
         return `<section>${id ? "" : `<h2><a href="${eventUrl(first.eventId)}">${esc(first.title)} →</a></h2>`}
+          ${first.topicId ? `<a class="reading-link" href="${topicUrl(first.topicId)}">相关专题 · ${esc(first.topicLabel)}</a>`:""}
           ${id ? eventChart(group.find(x=>x.comparison)||first) : ""}
-          ${group.map(item=>`<article><div class="tagline"><span class="desk">${contentKinds[item.kind]}</span>
+          ${group.map((item,index)=>`<article><div class="tagline"><span class="desk">${contentKinds[item.kind]}</span>
             ${timeText(readTimestamp(item.windowEnd))}　${esc(item.sources?.[0]?.label)}</div>
-            <h3>${contentLink(item)}</h3><p>${esc(item.summary)}</p></article>`).join("")}</section>`;
+            ${index ? `<h3>${contentLink(item)}</h3>` : ""}<p>${esc(item.summary)}</p>
+            ${index ? "" : `<a class="reading-link" href="${contentHref(item.contentId)}" data-content-id="${item.contentId}">阅读全文 →</a>`}</article>`).join("")}</section>`;
       }).join("") || '<p class="empty">暂时没有关联报道。</p>'}</section>`;
   }
   function renderIndexedHome(query) {
@@ -528,14 +654,13 @@ function startNews(archive, loadHistory, indexed = false) {
         ${track(item)}${relatedContent(item)}</div></article>`;
     }
     app.innerHTML = `<header class="edition-date"><h1>${esc(title)}</h1><span>${newest===null?"":dayText(dateOf(newest))+"　"+timeOf(newest)+" · 北京时间"}</span></header>
-      <div id="homepage-reports">${lead ? `<div class="edition-front">${card(lead,"lead",0)}
+      <div id="homepage-reports">${lead ? `<div class="edition-front"><div class="front-column">${card(lead,"lead",0)}
+        ${frontTracking(asArray(homeIndex.tracking).filter(row=>inRange(readTimestamp(row.updated),query)))}</div>
         ${latest.length ? `<aside><div class="edition-title">最新动态<a href="?view=all&amp;r=24h">全球新闻 →</a></div>
         ${latest.map((item,i)=>card(item,"recent",i+1)).join("")}</aside>` : ""}</div>
-        ${picks.length ? `<div class="edition-title">编辑精选<a href="?view=events">事件追踪 →</a></div>
+        ${picks.length ? `<div class="edition-title">编辑精选</div>
         <div class="edition-grid">${picks.map((item,i)=>card(item,"pick",i+5)).join("")}</div>` : ""}`
         : '<p class="empty">当前时段没有可展示的要闻。</p>'}</div>
-      ${renderTopics(items.flatMap(item => [item, ...asArray(item.related)]).filter(item => item.kind === "news")
-        .map(item => ({story: contentStory(item)})), query, homeIndex.topicCounts || {})}
       <p class="all-news-link"><a class="reading-link" href="${rangeUrl(range, query.get("day"), true)}">查看全部新闻</a></p>`;
   }
 
@@ -1209,7 +1334,7 @@ function startNews(archive, loadHistory, indexed = false) {
     const backState = history.state?.contentReturn;
     const fallback = kind => kind === "voice" ? "view=voices" : kind === "company" ? "view=companies" : "view=all&r=24h";
     const back = new URLSearchParams(backState || fallback(record?.item.kind));
-    const backLabel = back.get("view") === "events" ? "事件追踪" : isSearch(back) ? "搜索结果" : back.get("view") === "saved" ? "收藏"
+    const backLabel = back.get("view") === "events" ? "追踪" : isSearch(back) ? "搜索结果" : back.get("view") === "saved" ? "收藏"
       : reportColumn(back)?.title || (isDaily(back) ? "每日重大事件" : back.has("topic") ? "专题" : "新闻");
     const backLink = `<a class="back" href="${href(back)}"${history.state?.reader ? " data-back-feed" : ""}>返回${backLabel}</a>`;
     if (!record) {
@@ -1241,7 +1366,7 @@ function startNews(archive, loadHistory, indexed = false) {
     const voiceType = {statement:"公开发言", trend:"地区热搜", discussion:"社区讨论"}[item.format];
     const references = asArray(record.related).map(other=>`<li>${contentKinds[other.kind]}　${contentLink(other)}</li>`).concat(asArray(body.relatedNews).filter(row => row?.edition && row.story).map(row =>
       `<li><a href="${href(new URLSearchParams({issue:row.edition, story:row.story}))}" data-open-story>相关全球新闻报道</a></li>`));
-    const more = item.topicId ? `<a class="reading-link" href="${topicUrl(item.topicId)}">查看专题进展</a>` : "";
+    const more = item.topicId ? `<a class="reading-link" href="${topicUrl(item.topicId)}">专题 · ${esc(item.topicLabel || "查看进展")}</a>` : "";
     app.innerHTML = `<article class="article">${backLink}<header><p class="desk">${contentKinds[item.kind]}${item.kind === "voice" && voiceType ? ` · ${voiceType}` : ""}</p>
       <h1 tabindex="-1">${esc(item.title)}</h1><div class="byline">${times}<button class="save-story" type="button"
       data-save="${contentSaveToken(item.contentId)}" aria-pressed="${isSaved}">${isSaved ? "已收藏" : "收藏"}</button>
@@ -1341,7 +1466,11 @@ function startNews(archive, loadHistory, indexed = false) {
       awaitRoute(request, "正在读取收藏…", "收藏暂时无法读取。");
       return;
     }
-    if (indexed && query.get("view") === "events") {
+    if (indexed && trackingRoute(query) && !showEvents(query)) {
+      awaitRoute(loadTracking(query,version), "正在读取专题…", "追踪内容暂时无法读取。");
+      return;
+    }
+    if (indexed && showEvents(query)) {
       awaitRoute(fetchIndex("events.json", "EVENTS_V1", data=>Array.isArray(data.groups)
         && data.groups.every(group=>Array.isArray(group) && group.length>1 && group.every(validContent)))
         .then(data=>{ eventIndex=data; }), "正在读取事件…", "事件暂时无法读取。");
@@ -1444,7 +1573,7 @@ function startNews(archive, loadHistory, indexed = false) {
     const searchView = isSearch(query) && !archiveView && !dailyView;
     const column = reportColumn(query);
     const articleKind = indexed && query.has("content") && activeArticle?.item.kind;
-    const eventsView = indexed && query.get("view") === "events";
+    const eventsView = indexed && trackingRoute(query);
     const newsArea = !eventsView && ((!column && !articleKind && !savedView && !searchView) || articleKind === "news");
     const homeView = newsArea && !articleKind && !archiveView && !dailyView && !isAllNews(query)
       && !query.has("topic") && !query.has("edition") && (!query.has("issue") || query.has("story"));
@@ -1461,7 +1590,8 @@ function startNews(archive, loadHistory, indexed = false) {
     if (indexed && (query.get("content") || legacyTarget(query, location.hash))) standaloneArticle(activeArticle);
     else if (query.get("story")) renderDetail(query);
     else if (column) reportPages.get(column.archive)(query);
-    else if (eventsView) renderEvents(query);
+    else if (eventsView && showEvents(query)) renderEvents(query);
+    else if (eventsView) renderTracking(query);
     else if (savedView) renderSaved();
     else if (dailyView) renderDaily(query);
     else if (archiveView) renderArchive();
@@ -1500,6 +1630,21 @@ function startNews(archive, loadHistory, indexed = false) {
   }
   history.scrollRestoration = "manual";
   document.addEventListener("click", event => {
+    const follow = event.target.closest("button[data-follow]");
+    if (follow) {
+      const row = trackingIndex.topics.find(t => t.id === follow.dataset.follow);
+      const enable = follow.getAttribute("aria-pressed") !== "true";
+      if (!row || !saveFollow(row,enable)) {
+        follow.textContent = "无法保存";
+        return;
+      }
+      if (params().get("tab")==="following") renderPage(params(),{focus:"h1"});
+      else {
+        follow.setAttribute("aria-pressed",String(enable));
+        follow.textContent = enable ? "已关注" : "关注";
+      }
+      return;
+    }
     if (event.target.id === "search-filter") {
       event.target.setAttribute("aria-expanded",String(event.target.getAttribute("aria-expanded")!=="true"));
       return;
@@ -1582,6 +1727,8 @@ function startNews(archive, loadHistory, indexed = false) {
     if (!toDetail || !fromDetail) retainPosition(anchor);
     event.preventDefault();
     const state = toDetail && (history.state?.reader || !fromDetail) ? {reader: true} : {};
+    if (indexed && trackingRoute(query) && trackingRoute(new URLSearchParams(queryText))
+        && !anchor.closest(".masthead") && !anchor.classList.contains("back")) state.trackingReturn = true;
     if (indexed && toDetail) state.contentReturn = fromDetail ? history.state?.contentReturn : feedQuery(query).toString();
     if (toDetail && fromDetail && state.reader) history.replaceState(state, "", siteDestination(url));
     else history.pushState(state, "", siteDestination(url));
@@ -1659,6 +1806,14 @@ function startNews(archive, loadHistory, indexed = false) {
     },250);
   });
   app.addEventListener("change", event => {
+    if (event.target.id === "tracking-channel") {
+      const next = new URLSearchParams({view:"events",tab:"all"});
+      if (event.target.value) next.set("channel",event.target.value);
+      retainPosition();
+      history.pushState({}, "", siteDestination("?"+next));
+      render({focus:"#tracking-channel",scroll:true});
+      return;
+    }
     updateDatePlaceholder(event.target);
     if (event.target.id==="unread") {
       const next = params();
