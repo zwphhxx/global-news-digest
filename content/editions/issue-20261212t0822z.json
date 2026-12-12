@@ -1,0 +1,339 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261212t0822z",
+  "windowStart": "2026-12-12T08:09:00Z",
+  "windowEnd": "2026-12-12T08:22:00Z",
+  "publishedAt": "2026-12-12T08:22:00Z",
+  "label": "北京时间12月12日16时20分独立补报",
+  "counts": {
+    "S": 0,
+    "A": 2,
+    "B": 2,
+    "C": 0
+  },
+  "total": 4,
+  "crossWindowCount": 4,
+  "story_ids": [
+    "us-cdc-adopts-measles-death-definition-17-deaths-20261211",
+    "australia-mainland-heatwave-warnings-weekend-dec12-20261212",
+    "drc-haut-uele-abianagama-abductions-20261210",
+    "fda-kindosys-primary-pdcd-first-approval-20261211"
+  ],
+  "stories": [
+    {
+      "id": "us-cdc-adopts-measles-death-definition-17-deaths-20261211",
+      "level": "A",
+      "channel": "医学与生命科学",
+      "region": "北美",
+      "title": "美国疾控中心采用全国麻疹相关死亡定义，将年度统计修订为17例",
+      "summary": "美国疾控中心12月11日宣布正式实施全国统一的麻疹相关死亡定义。在各州重新确认病例后，2026年联邦统计从13例修订为17例。",
+      "source": "美国疾病控制与预防中心",
+      "url": "https://www.cdc.gov/media/releases/2026/cdc-director-dr-erica-schwartz-adopts-national-definition-for-measles-associated-deaths.html",
+      "sources": [
+        {
+          "name": "美联社，报道联邦统计与州报告对齐",
+          "url": "https://apnews.com/article/measles-deaths-definition-cdc-b458508c336215f74d37b1ebd561d6a3"
+        },
+        {
+          "name": "明尼苏达大学传染病研究与政策中心，独立采访宾夕法尼亚州卫生部门",
+          "url": "https://www.cidrap.umn.edu/measles/cdc-updates-measles-death-toll-tacitly-acknowledges-pennsylvanias-first-measles-deaths-were"
+        }
+      ],
+      "topic": {
+        "id": "measles-resurgence",
+        "label": "麻疹疫情"
+      },
+      "reported": "2026-12-11",
+      "event": "2026年12月11日美国疾控中心正式采用统一口径并修改死亡统计",
+      "update": "跨窗口补报。此前报道涉及流行病学家委员会发布定义，本次为联邦机构实施定义并修订累计数。",
+      "crossWindow": true,
+      "status": "全国定义已实施，联邦年度死亡统计已修订。",
+      "background": "此前州和领地流行病学家委员会制定并发布了统一定义。美国疾控中心称，这项工作旨在给各州和辖区提供共同标准。",
+      "why": "同一口径便于州及联邦合并并复核死亡记录，可减少跨辖区统计不可比的问题。",
+      "impactScope": "美国麻疹监测涉及各州和辖区的死亡报告，以及全国累计统计。",
+      "impact": "已修订的是既有报告的归类和汇总。17例为采用定义后的年内统计，尚会随病例复核更新。",
+      "watch": "关注州和联邦机构后续使用统一口径的更新。",
+      "evidence": "疾控中心原文直接确认13至17的变更；美联社独立报道，明尼苏达大学研究中心采访了州卫生部门。",
+      "contextSources": {
+        "background": [
+          "https://www.cdc.gov/media/releases/2026/cdc-director-dr-erica-schwartz-adopts-national-definition-for-measles-associated-deaths.html",
+          "https://www.cidrap.umn.edu/measles/cdc-updates-measles-death-toll-tacitly-acknowledges-pennsylvanias-first-measles-deaths-were"
+        ],
+        "why": [
+          "https://www.cdc.gov/media/releases/2026/cdc-director-dr-erica-schwartz-adopts-national-definition-for-measles-associated-deaths.html",
+          "https://www.cidrap.umn.edu/measles/cdc-updates-measles-death-toll-tacitly-acknowledges-pennsylvanias-first-measles-deaths-were"
+        ],
+        "impactScope": [
+          "https://www.cdc.gov/media/releases/2026/cdc-director-dr-erica-schwartz-adopts-national-definition-for-measles-associated-deaths.html"
+        ],
+        "impact": [
+          "https://www.cdc.gov/media/releases/2026/cdc-director-dr-erica-schwartz-adopts-national-definition-for-measles-associated-deaths.html",
+          "https://apnews.com/article/measles-deaths-definition-cdc-b458508c336215f74d37b1ebd561d6a3"
+        ],
+        "evidence": [
+          "https://www.cdc.gov/media/releases/2026/cdc-director-dr-erica-schwartz-adopts-national-definition-for-measles-associated-deaths.html",
+          "https://apnews.com/article/measles-deaths-definition-cdc-b458508c336215f74d37b1ebd561d6a3",
+          "https://www.cidrap.umn.edu/measles/cdc-updates-measles-death-toll-tacitly-acknowledges-pennsylvanias-first-measles-deaths-were"
+        ]
+      },
+      "glossary": [
+        {
+          "term": "麻疹",
+          "definition": "由麻疹病毒导致的传染病，可出现发热、咳嗽和皮疹，部分病例会出现严重并发症。",
+          "url": "https://zh.wikipedia.org/wiki/麻疹",
+          "aliases": []
+        },
+        {
+          "term": "美国疾病控制与预防中心",
+          "definition": "美国联邦公共卫生机构，承担疾病监测和防控等职责。",
+          "url": "https://zh.wikipedia.org/wiki/美國疾病管制與預防中心",
+          "aliases": [
+            "美国疾控中心",
+            "CDC"
+          ]
+        }
+      ],
+      "eventIdentity": {
+        "subject": "美国疾病控制与预防中心",
+        "action": "采用全国麻疹相关死亡统一定义并将2026年统计修订为17例",
+        "date": "2026-12-11",
+        "sourceUrl": "https://www.cdc.gov/media/releases/2026/cdc-director-dr-erica-schwartz-adopts-national-definition-for-measles-associated-deaths.html"
+      },
+      "updateId": "cdc-adopts-measles-associated-death-definition-17-20261211",
+      "sections": [
+        {
+          "title": "联邦与州报告采用共同标准",
+          "paragraphs": [
+            "美国疾控中心称，在各州复核并确认17例均符合新定义后，联邦年度累计数由13例改为17例。更新将此前的州级报告纳入全国同一口径。",
+            "州和领地流行病学家委员会先行制定了定义。美国疾控中心主任埃丽卡·施瓦茨说，她要求委员会提出标准，以便各州和辖区用统一规则识别和复核死亡。"
+          ],
+          "sourceUrls": [
+            "https://www.cdc.gov/media/releases/2026/cdc-director-dr-erica-schwartz-adopts-national-definition-for-measles-associated-deaths.html",
+            "https://apnews.com/article/measles-deaths-definition-cdc-b458508c336215f74d37b1ebd561d6a3",
+            "https://www.cidrap.umn.edu/measles/cdc-updates-measles-death-toll-tacitly-acknowledges-pennsylvanias-first-measles-deaths-were"
+          ]
+        },
+        {
+          "title": "本轮变化发生在报告口径",
+          "paragraphs": [
+            "明尼苏达大学传染病研究与政策中心采访了宾夕法尼亚州卫生部门。州方说，联邦修订有助于更准确地反映疫情严重程度。同一篇报道援引州数据称，宾夕法尼亚州当年报告9例麻疹相关死亡。",
+            "美联社报道，联邦同时列出年内逾7,800例确认病例。死亡统计此次增加反映已报告事件的重新核定，后续比较还需核对各统计周期及适用口径。"
+          ],
+          "sourceUrls": [
+            "https://www.cdc.gov/media/releases/2026/cdc-director-dr-erica-schwartz-adopts-national-definition-for-measles-associated-deaths.html",
+            "https://apnews.com/article/measles-deaths-definition-cdc-b458508c336215f74d37b1ebd561d6a3",
+            "https://www.cidrap.umn.edu/measles/cdc-updates-measles-death-toll-tacitly-acknowledges-pennsylvanias-first-measles-deaths-were"
+          ]
+        }
+      ],
+      "details": [
+        "美国疾控中心称，在各州复核并确认17例均符合新定义后，联邦年度累计数由13例改为17例。更新将此前的州级报告纳入全国同一口径。",
+        "州和领地流行病学家委员会先行制定了定义。美国疾控中心主任埃丽卡·施瓦茨说，她要求委员会提出标准，以便各州和辖区用统一规则识别和复核死亡。",
+        "明尼苏达大学传染病研究与政策中心采访了宾夕法尼亚州卫生部门。州方说，联邦修订有助于更准确地反映疫情严重程度。同一篇报道援引州数据称，宾夕法尼亚州当年报告9例麻疹相关死亡。",
+        "美联社报道，联邦同时列出年内逾7,800例确认病例。死亡统计此次增加反映已报告事件的重新核定，后续比较还需核对各统计周期及适用口径。"
+      ]
+    },
+    {
+      "id": "australia-mainland-heatwave-warnings-weekend-dec12-20261212",
+      "level": "A",
+      "channel": "环境与气候",
+      "region": "大洋洲",
+      "title": "澳大利亚周末热浪警报覆盖大陆各州和领地",
+      "summary": "澳大利亚气象局发布新一轮周末热浪警报，覆盖大陆各州和领地。新南威尔士州中北部沿海面临极端热浪警报，部分地区最高气温预计升至40摄氏度以上。",
+      "source": "澳大利亚气象局",
+      "url": "https://www.bom.gov.au/video/weather-update-heatwaves-for-large-parts-of-australia",
+      "sources": [
+        {
+          "name": "澳联社经SBS刊发，核实地区警报、观测值及预报时段",
+          "url": "https://www.sbs.com.au/news/article/temperatures-in-sydney-melbourne-brisbane-adelaide-as-heatwave-grows/iqz7b4khw"
+        },
+        {
+          "name": "澳大利亚第九新闻，报道新南威尔士州及首都领地警报",
+          "url": "https://www.nine.com.au/australia-news/weather-forecast-fresh-heatwave-warning-for-millions-20261212-p61lxb.html"
+        }
+      ],
+      "topic": {
+        "id": "el-nino-2026-2027",
+        "label": "厄尔尼诺与全球极端天气"
+      },
+      "reported": "2026-12-11",
+      "event": "澳大利亚气象局11日发布12日至14日热浪预报和警报",
+      "update": "跨窗口补报。与12月初的新南威尔士州预警相比，本次为大陆各州和领地的新一轮预警。",
+      "crossWindow": true,
+      "status": "警报覆盖周末及下周一，局部缓解时点不同。",
+      "background": "澳大利亚气象局将热浪评估建立在至少三天的连续异常高温上，同时考虑白天和夜间。",
+      "why": "夜间高温限制了持续热暴露后降温的机会。跨州警报反映公众需要按所在地和时间段分别查阅预警。",
+      "impactScope": "澳大利亚大陆各州和领地；塔斯马尼亚未纳入本轮热浪警报。",
+      "impact": "昆士兰偏远城镇乌兰丹吉11日实测44.5摄氏度。周末其余地区的最高温及缓解时点仍属预报。",
+      "watch": "关注周日高温峰值及新南威尔士州东海岸周一晚间前后的降温。",
+      "evidence": "气象局直接发布覆盖范围。澳联社和第九新闻分别报道，区分实测与预报。",
+      "contextSources": {
+        "background": [
+          "https://www.bom.gov.au/video/weather-update-heatwaves-for-large-parts-of-australia"
+        ],
+        "why": [
+          "https://www.bom.gov.au/video/weather-update-heatwaves-for-large-parts-of-australia",
+          "https://www.sbs.com.au/news/article/temperatures-in-sydney-melbourne-brisbane-adelaide-as-heatwave-grows/iqz7b4khw"
+        ],
+        "impactScope": [
+          "https://www.bom.gov.au/video/weather-update-heatwaves-for-large-parts-of-australia",
+          "https://www.sbs.com.au/news/article/temperatures-in-sydney-melbourne-brisbane-adelaide-as-heatwave-grows/iqz7b4khw"
+        ],
+        "impact": [
+          "https://www.sbs.com.au/news/article/temperatures-in-sydney-melbourne-brisbane-adelaide-as-heatwave-grows/iqz7b4khw",
+          "https://www.nine.com.au/australia-news/weather-forecast-fresh-heatwave-warning-for-millions-20261212-p61lxb.html"
+        ],
+        "evidence": [
+          "https://www.bom.gov.au/video/weather-update-heatwaves-for-large-parts-of-australia",
+          "https://www.sbs.com.au/news/article/temperatures-in-sydney-melbourne-brisbane-adelaide-as-heatwave-grows/iqz7b4khw",
+          "https://www.nine.com.au/australia-news/weather-forecast-fresh-heatwave-warning-for-millions-20261212-p61lxb.html"
+        ]
+      },
+      "glossary": [
+        {
+          "term": "热浪",
+          "definition": "一段持续异常炎热的天气，可同时涉及日间高温和夜间降温不足。",
+          "url": "https://zh.wikipedia.org/wiki/熱浪",
+          "aliases": []
+        }
+      ],
+      "eventIdentity": {
+        "subject": "澳大利亚气象局",
+        "action": "就2026年12月12日至14日向大陆各州和领地发布热浪警报",
+        "date": "2026-12-11",
+        "sourceUrl": "https://www.bom.gov.au/video/weather-update-heatwaves-for-large-parts-of-australia"
+      },
+      "updateId": "australia-mainland-heatwave-dec12-20261211",
+      "sections": [
+        {
+          "title": "本轮警报覆盖澳大利亚大陆",
+          "paragraphs": [
+            "澳大利亚气象局11日公布了覆盖周六至周一的三日预警。新南威尔士州内陆和南澳大利亚州内陆多地面临严重热浪，东海岸局部有极端热浪风险。塔斯马尼亚未列入本轮热浪警报。",
+            "澳联社报道，昆士兰乌兰丹吉11日录得44.5摄氏度，为当天最高观测值。昆士兰多地周末还可能达到40摄氏度以上。"
+          ],
+          "sourceUrls": [
+            "https://www.bom.gov.au/video/weather-update-heatwaves-for-large-parts-of-australia",
+            "https://www.sbs.com.au/news/article/temperatures-in-sydney-melbourne-brisbane-adelaide-as-heatwave-grows/iqz7b4khw"
+          ]
+        },
+        {
+          "title": "高温峰值和降温时间因地而异",
+          "paragraphs": [
+            "气象预报显示，新南威尔士州包括悉尼西部、纽卡斯尔和中北岸在内的多个区域受影响，预计周日达到高峰。维多利亚州与南澳大利亚州部分地区周日起缓解，新南威尔士州东海岸可能要等到周一晚间。"
+          ],
+          "sourceUrls": [
+            "https://www.bom.gov.au/video/weather-update-heatwaves-for-large-parts-of-australia",
+            "https://www.sbs.com.au/news/article/temperatures-in-sydney-melbourne-brisbane-adelaide-as-heatwave-grows/iqz7b4khw",
+            "https://www.nine.com.au/australia-news/weather-forecast-fresh-heatwave-warning-for-millions-20261212-p61lxb.html"
+          ]
+        }
+      ],
+      "details": [
+        "澳大利亚气象局11日公布了覆盖周六至周一的三日预警。新南威尔士州内陆和南澳大利亚州内陆多地面临严重热浪，东海岸局部有极端热浪风险。塔斯马尼亚未列入本轮热浪警报。",
+        "澳联社报道，昆士兰乌兰丹吉11日录得44.5摄氏度，为当天最高观测值。昆士兰多地周末还可能达到40摄氏度以上。",
+        "气象预报显示，新南威尔士州包括悉尼西部、纽卡斯尔和中北岸在内的多个区域受影响，预计周日达到高峰。维多利亚州与南澳大利亚州部分地区周日起缓解，新南威尔士州东海岸可能要等到周一晚间。"
+      ]
+    },
+    {
+      "id": "drc-haut-uele-abianagama-abductions-20261210",
+      "level": "B",
+      "channel": "战争与国际安全",
+      "region": "非洲",
+      "title": "刚果（金）上韦莱省阿比亚纳加马发生袭击，地方负责人证实有平民被掳",
+      "summary": "刚果（金）上韦莱省地方负责人称，12月10日阿比亚纳加马遭武装人员袭击，有平民被带走。当地媒体报道交通受影响，伊西罗周边加强安保。",
+      "source": "Actualité.cd",
+      "url": "https://actualite.cd/2026/12/10/haut-uele-des-affrontements-signales-ce-jeudi-entre-les-fardc-et-les-adf-33-kilometres",
+      "sources": [
+        {
+          "name": "MediaCongo，复核地方负责人说法与现场情况",
+          "url": "https://www.mediacongo.net/article-actualite-170538_insecurite_a_l_est_les_adf_attaquent_abianagama_des_civils_pris_en_otage_et_la_ville_d_isiro_sous_tension.html"
+        },
+        {
+          "name": "KivuMedia，报道省长次日回应",
+          "url": "https://kivumedia.com/haut-uele-le-gouverneur-affirme-que-la-situation-est-sous-controle-apres-les-incursions-des-adf-pres-d-isiro/"
+        }
+      ],
+      "topic": {
+        "id": "drc-haut-uele-isiro-civilian-security",
+        "label": "刚果（金）上韦莱省平民安全"
+      },
+      "reported": "2026-12-10",
+      "event": "2026年12月10日阿比亚纳加马遭袭",
+      "update": "跨窗口补报。补录地方负责人确认的平民被掳和交通中断。",
+      "crossWindow": true,
+      "details": [
+        "当地媒体报道称，阿比亚纳加马10日遭武装人员袭击，地方负责人在电话采访中确认有平民被掳，确切人数尚不清楚。他说，事发后通往伊西罗方向的交通曾中断，有居民前往省会暂避。",
+        "当地媒体将袭击归于民主同盟军。KivuMedia次日报道了省长关于安全局势的回应。被掳人员人数和下落仍需核实。"
+      ],
+      "evidence": "两家当地媒体均报道事件，涉及被掳情况主要基于同一名地方负责人的说法；省长回应由另一媒体报道。",
+      "updateId": "abianagama-civilian-abductions-local-confirmation-20261210"
+    },
+    {
+      "id": "fda-kindosys-primary-pdcd-first-approval-20261211",
+      "level": "B",
+      "channel": "医学与生命科学",
+      "region": "北美",
+      "title": "美国批准原发性丙酮酸脱氢酶复合体缺乏症首款治疗药物",
+      "summary": "美国食品药品管理局12月11日批准Kindosys，用于原发性丙酮酸脱氢酶复合体缺乏症。这是该适应证首款在美国获批的药物。",
+      "source": "美国食品药品管理局",
+      "url": "https://www.fda.gov/news-events/press-announcements/fda-approves-first-treatment-primary-pyruvate-dehydrogenase-complex-deficiency",
+      "sources": [
+        {
+          "name": "联合线粒体疾病基金会，患者组织公告及影响",
+          "url": "https://umdf.org/pdcd_approval/"
+        },
+        {
+          "name": "Clinical Observer，报道监管批准",
+          "url": "https://www.clinicalobserver.com/policy/fda-approves-kindosys-as-first-treatment-for-primary-pdcd"
+        }
+      ],
+      "topic": {
+        "id": "primary-pdcd-treatment",
+        "label": "原发性丙酮酸脱氢酶复合体缺乏症治疗"
+      },
+      "reported": "2026-12-11",
+      "event": "2026年12月11日美国食品药品管理局宣布批准",
+      "update": "跨窗口补报。首次确认该适应证获美国监管批准。",
+      "crossWindow": true,
+      "details": [
+        "美国食品药品管理局称，批准考虑了随机试验、患者自然病程资料及扩大使用项目的证据。该病多在婴幼儿期出现，影响细胞利用营养产生能量。",
+        "监管机构给出的生存分析比较用药患者和匹配的未用药患者。相关数字来自综合证据分析，适用范围以获批说明书为准。"
+      ],
+      "evidence": "FDA原文确认批准及证据构成，患者组织和行业媒体另行报道。",
+      "glossary": [
+        {
+          "term": "原发性丙酮酸脱氢酶复合体缺乏症",
+          "definition": "一种影响细胞能量代谢的遗传性疾病，通常在婴儿期或儿童期出现。",
+          "url": "https://en.wikipedia.org/wiki/Pyruvate_dehydrogenase_deficiency",
+          "aliases": [
+            "PDCD"
+          ]
+        }
+      ],
+      "eventIdentity": {
+        "subject": "美国食品药品管理局",
+        "action": "批准Kindosys作为原发性丙酮酸脱氢酶复合体缺乏症首款获批治疗",
+        "date": "2026-12-11",
+        "sourceUrl": "https://www.fda.gov/news-events/press-announcements/fda-approves-first-treatment-primary-pyruvate-dehydrogenase-complex-deficiency"
+      },
+      "updateId": "fda-kindosys-primary-pdcd-initial-approval-20261211"
+    }
+  ],
+  "coverage": {
+    "included": [
+      "医学与生命科学",
+      "环境与气候",
+      "战争与国际安全",
+      "医学与生命科学"
+    ],
+    "gaps": [
+      "12频道、11地区、72小时为部分覆盖。"
+    ]
+  },
+  "market": [],
+  "schedule": [],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 4
+  }
+}
