@@ -1,0 +1,181 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261212t1205z",
+  "windowStart": "2026-12-12T11:21:00Z",
+  "windowEnd": "2026-12-12T12:05:00Z",
+  "publishedAt": "2026-12-12T12:05:29Z",
+  "label": "北京时间12月12日20时全球新闻动态",
+  "counts": {
+    "S": 0,
+    "A": 1,
+    "B": 0,
+    "C": 1
+  },
+  "total": 2,
+  "crossWindowCount": 2,
+  "story_ids": [
+    "serbia-baric-health-ministry-over-1000-treated-122-retained-20261212",
+    "yanan-baota-police-seven-administrative-detentions-20261212"
+  ],
+  "stories": [
+    {
+      "id": "serbia-baric-health-ministry-over-1000-treated-122-retained-20261212",
+      "level": "A",
+      "channel": "社会、文化与公共政策",
+      "region": "欧洲",
+      "title": "巴里奇爆炸后逾千人获诊治，122人留院",
+      "summary": "塞尔维亚卫生部12月12日通报，贝尔格莱德多家医疗机构为巴里奇爆炸相关的逾千人提供诊疗，122人留院治疗或观察。检方已着手为现场勘查创造安全条件。",
+      "source": "塞尔维亚卫生部",
+      "url": "https://zdravlje.gov.rs/vest/500323/u-beogradskim-zdravstvenim-ustanovama-zbrinuto-vise-od-1000-povredjenih-122-pacijenta-zadrzana-na-lecenju-i-opservaciji.php",
+      "sources": [
+        {
+          "name": "塞尔维亚N1电视台，报道检方现场安排及医院接诊",
+          "url": "https://n1info.rs/english/news/prosecutors-secure-baric-blast-site-as-118-remain-hospitalised-across-belgrade/"
+        },
+        {
+          "name": "塞尔维亚政府，记录较早的疏散安排",
+          "url": "https://www.srbija.gov.rs/vest/en/291735/evacuation-of-residents-following-explosion-at-prva-iskra-in-baric.php"
+        }
+      ],
+      "topic": {
+        "id": "serbia-baric-industrial-explosion-202612",
+        "label": "塞尔维亚巴里奇工厂爆炸"
+      },
+      "reported": "2026-12-12",
+      "event": "2026年12月12日，塞尔维亚卫生部更新医院诊疗数据",
+      "update": "卫生部将贝尔格莱德医疗机构的累计诊疗规模更新至逾千人，并公布留院治疗或观察人数。",
+      "crossWindow": true,
+      "status": "伤员诊疗继续，检方正协调现场勘查准备。",
+      "background": "卫生部门较早通报为逾600人提供诊疗。此次公布全市多家医疗机构的分项数据。",
+      "why": "累计诊疗反映医疗机构接收规模，留院治疗和观察则反映病例后续处置，两项统计不能相加。",
+      "impactScope": "统计涵盖贝尔格莱德急诊中心、临床医院中心及儿科机构。部分医院分项截至当地时间11时。",
+      "impact": "卫生部门调配了额外的破伤风疫苗，输血机构延长服务时间。检方继续为进入现场开展调查作准备。",
+      "evidence": "留院122人采用卫生部公布的治疗及观察合计口径。N1报道的住院118人未含单列的4名观察病例。检方进展来自N1引述的声明。",
+      "contextSources": {
+        "background": [
+          "https://zdravlje.gov.rs/vest/500323/u-beogradskim-zdravstvenim-ustanovama-zbrinuto-vise-od-1000-povredjenih-122-pacijenta-zadrzana-na-lecenju-i-opservaciji.php",
+          "https://www.srbija.gov.rs/vest/en/291735/evacuation-of-residents-following-explosion-at-prva-iskra-in-baric.php"
+        ],
+        "why": [
+          "https://zdravlje.gov.rs/vest/500323/u-beogradskim-zdravstvenim-ustanovama-zbrinuto-vise-od-1000-povredjenih-122-pacijenta-zadrzana-na-lecenju-i-opservaciji.php",
+          "https://n1info.rs/english/news/prosecutors-secure-baric-blast-site-as-118-remain-hospitalised-across-belgrade/"
+        ],
+        "impactScope": [
+          "https://zdravlje.gov.rs/vest/500323/u-beogradskim-zdravstvenim-ustanovama-zbrinuto-vise-od-1000-povredjenih-122-pacijenta-zadrzana-na-lecenju-i-opservaciji.php",
+          "https://n1info.rs/english/news/prosecutors-secure-baric-blast-site-as-118-remain-hospitalised-across-belgrade/"
+        ],
+        "impact": [
+          "https://zdravlje.gov.rs/vest/500323/u-beogradskim-zdravstvenim-ustanovama-zbrinuto-vise-od-1000-povredjenih-122-pacijenta-zadrzana-na-lecenju-i-opservaciji.php",
+          "https://n1info.rs/english/news/prosecutors-secure-baric-blast-site-as-118-remain-hospitalised-across-belgrade/"
+        ],
+        "evidence": [
+          "https://zdravlje.gov.rs/vest/500323/u-beogradskim-zdravstvenim-ustanovama-zbrinuto-vise-od-1000-povredjenih-122-pacijenta-zadrzana-na-lecenju-i-opservaciji.php",
+          "https://n1info.rs/english/news/prosecutors-secure-baric-blast-site-as-118-remain-hospitalised-across-belgrade/",
+          "https://www.srbija.gov.rs/vest/en/291735/evacuation-of-residents-following-explosion-at-prva-iskra-in-baric.php"
+        ]
+      },
+      "eventIdentity": {
+        "subject": "塞尔维亚卫生部",
+        "action": "更新巴里奇工厂爆炸相关患者的全天接诊与留院阶段统计",
+        "date": "2026-12-12",
+        "sourceUrl": "https://zdravlje.gov.rs/vest/500323/u-beogradskim-zdravstvenim-ustanovama-zbrinuto-vise-od-1000-povredjenih-122-pacijenta-zadrzana-na-lecenju-i-opservaciji.php"
+      },
+      "updateId": "baric-hospital-count-treatment-observation-dec12",
+      "sections": [
+        {
+          "title": "各医院怎样分流患者",
+          "paragraphs": [
+            "塞尔维亚卫生部公布的分项显示，贝尔格莱德大学临床中心急诊部门接诊575人，其中43人住院。泽蒙临床医院中心截至当地时间11时接诊235人，25人留院治疗。另有一家临床医院中心安排4人留院观察。",
+            "两家儿科机构也接收了伤者。蒂尔绍瓦大学儿童诊所接诊90人，其中26人住院，1人在重症监护中。另一家妇幼机构有儿童在儿科和外科留院。卫生部仅公布机构和人数，未披露个人身份。"
+          ],
+          "sourceUrls": [
+            "https://zdravlje.gov.rs/vest/500323/u-beogradskim-zdravstvenim-ustanovama-zbrinuto-vise-od-1000-povredjenih-122-pacijenta-zadrzana-na-lecenju-i-opservaciji.php",
+            "https://n1info.rs/english/news/prosecutors-secure-baric-blast-site-as-118-remain-hospitalised-across-belgrade/"
+          ]
+        },
+        {
+          "title": "救治仍在继续，检方准备勘查",
+          "paragraphs": [
+            "卫生部表示，已调配更多破伤风疫苗，国家输血机构延长服务时间以补充血液库存，并为受影响居民提供心理支持。",
+            "塞尔维亚N1电视台引述有组织犯罪检察机关声明说，检方自当天清晨已在现场，并与警方等单位协作，为勘查创造安全条件。现有通报尚未公布爆炸原因。"
+          ],
+          "sourceUrls": [
+            "https://zdravlje.gov.rs/vest/500323/u-beogradskim-zdravstvenim-ustanovama-zbrinuto-vise-od-1000-povredjenih-122-pacijenta-zadrzana-na-lecenju-i-opservaciji.php",
+            "https://n1info.rs/english/news/prosecutors-secure-baric-blast-site-as-118-remain-hospitalised-across-belgrade/"
+          ]
+        }
+      ],
+      "details": [
+        "塞尔维亚卫生部公布的分项显示，贝尔格莱德大学临床中心急诊部门接诊575人，其中43人住院。泽蒙临床医院中心截至当地时间11时接诊235人，25人留院治疗。另有一家临床医院中心安排4人留院观察。",
+        "两家儿科机构也接收了伤者。蒂尔绍瓦大学儿童诊所接诊90人，其中26人住院，1人在重症监护中。另一家妇幼机构有儿童在儿科和外科留院。卫生部仅公布机构和人数，未披露个人身份。",
+        "卫生部表示，已调配更多破伤风疫苗，国家输血机构延长服务时间以补充血液库存，并为受影响居民提供心理支持。",
+        "塞尔维亚N1电视台引述有组织犯罪检察机关声明说，检方自当天清晨已在现场，并与警方等单位协作，为勘查创造安全条件。现有通报尚未公布爆炸原因。"
+      ]
+    },
+    {
+      "id": "yanan-baota-police-seven-administrative-detentions-20261212",
+      "level": "C",
+      "channel": "社会、文化与公共政策",
+      "region": "中国",
+      "title": "延安警方通报未成年人遭殴打，7人被治安拘留",
+      "summary": "延安市公安局宝塔分局12月12日通报，一名未成年人在宿舍遭殴打，7名相关人员被给予治安拘留处罚。",
+      "source": "新京报",
+      "url": "https://www.bjnews.com.cn/detail/1797069456129385.html",
+      "sources": [
+        {
+          "name": "澎湃新闻，转引宝塔公安通报",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34685027"
+        },
+        {
+          "name": "央视网，报道警方通报",
+          "url": "https://news.cctv.com/2026/12/12/ARTIx455Ar1V76KxdXIAdzyt261212.shtml"
+        }
+      ],
+      "topic": {
+        "id": "yanan-baota-minor-assault-police-response",
+        "label": "延安宝塔未成年人遭殴打事件"
+      },
+      "reported": "2026-12-12",
+      "event": "2026年12月12日，警方公布处置情况",
+      "update": "警方公布7名相关人员的行政处罚结果。",
+      "crossWindow": true,
+      "details": [
+        "新京报和澎湃新闻援引延安市公安局宝塔分局的警情通报称，事件发生在宿舍，七名相关人员受到治安拘留处罚。现有公开报道均援引同一警方通报。"
+      ],
+      "evidence": "处罚性质依警方通报。报道仅保留理解事件所需的信息。"
+    }
+  ],
+  "coverage": {
+    "included": [
+      "社会、文化与公共政策",
+      "社会、文化与公共政策"
+    ],
+    "gaps": [
+      "12频道、11地区、72小时为部分覆盖。"
+    ]
+  },
+  "market": [
+    {
+      "title": "美东12月11日收盘：标普500涨0.28%至7,066.17点，纳斯达克综合指数涨1.09%，道指跌0.31%。",
+      "url": "https://live.euronext.com/en/financial-news/us-stocks-end-mostly-higher-and-bonds-gain-oil-drops"
+    }
+  ],
+  "schedule": [
+    {
+      "title": "北京时间12月14日07:50，日本央行发布短观调查；日本央行12月17至18日召开货币政策会议。",
+      "url": "https://www.boj.or.jp/en/about/calendar"
+    },
+    {
+      "title": "北京时间12月15日21:30，美国劳工统计局发布11月生产者价格指数。",
+      "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm"
+    },
+    {
+      "title": "12月16至17日，欧洲央行理事会召开货币政策会议，17日举行记者会。",
+      "url": "https://www.ecb.europa.eu/events/calendar/mgcgc/html/index.en.html"
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 2
+  }
+}
