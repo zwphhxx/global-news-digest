@@ -144,11 +144,24 @@ def prepare(content, output, *, frontend=ROOT / "frontend", thumbnails=False):
     archive["suppressedCovers"] = prioritize_covers(
         archive["editions"], overlays["photo"]["photos"], [*voices["reports"], *companies], timestamp
     )
+    records, pending = project(content, archive, overlays, voices, companies, frontend)
+    # The old collection URLs use these derived files. Never edit the original reports.
+    report_sections = {(r["id"], section.get("legacySection", i)): section for r in [*voices["reports"], *companies]
+                       for i, section in enumerate(r["sections"], 1)}
+    for record in records:
+        item = record["item"]
+        if item["kind"] == "news":
+            continue
+        locator = item["legacyLocator"]
+        section = report_sections.get((locator["issueId"], locator["section"]))
+        if section is None or section.get("contentId", item["contentId"]) != item["contentId"]:
+            continue
+        for field in ("companies", "glossary"):
+            section[field] = record["body"].get(field, [])
     (output / "company-reports.json").write_text(json.dumps(
         {"schema": COMPANY_SCHEMA, "reports": companies}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     voices_path.write_text(json.dumps(voices, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     (output / "news-data.json").write_text(json.dumps(archive, ensure_ascii=False, separators=(",", ":")))
-    records, pending = project(content, archive, overlays, voices, companies, frontend)
     grouped = groups_for(records, {})
     comparisons = read_json(content / "identity/comparisons.json", {})
     for record in records:

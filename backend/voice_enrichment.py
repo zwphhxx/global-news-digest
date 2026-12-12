@@ -53,6 +53,12 @@ def apply_enrichment(report, directory):
         if key not in keys:
             raise ValueError(f"No stable Voice section for enrichment: {key}")
         keys[key].setdefault("trendContext", valid_context(context))
+    for key, data in sidecar.get("reading", {}).items():
+        if key not in keys:
+            raise ValueError(f"No stable Voice section for reading context: {key}")
+        for field in ("glossary", "companies", "eventIdentity"):
+            if field in data:
+                keys[key][field] = data[field]
     terms = allowed_terms(sidecar.get("glossary", []))
     if terms:
         original = {row["term"]: row for row in report.get("glossary", [])}
@@ -72,9 +78,15 @@ def enrich_frozen(frozen, directory, enrich):
         for key, section in sections_by_id(candidate).items()
         if section.get("trendContext") and not source[key].get("trendContext")
     }
-    if entries:
+    reading = {}
+    for key, section in sections_by_id(candidate).items():
+        changes = {field: section[field] for field in ("glossary", "companies", "eventIdentity")
+                   if section.get(field) and section[field] != source[key].get(field)}
+        if changes:
+            reading[key] = changes
+    if entries or reading:
         terms = allowed_terms(candidate.get("glossary", []))
         write_json(directory / f'{frozen["id"]}.json', {
-            "schema": SCHEMA, "reportId": frozen["id"], "sections": entries, "glossary": list(terms.values()),
+            "schema": SCHEMA, "reportId": frozen["id"], "sections": entries, "reading": reading, "glossary": list(terms.values()),
         })
-    return count or any(section.get("trendContext") for section in candidate["sections"])
+    return count or bool(reading) or any(section.get("trendContext") for section in candidate["sections"])

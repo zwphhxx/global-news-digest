@@ -66,6 +66,12 @@ def exhibit_tables(body):
     return "".join(tables)
 
 
+def glossary_html(body):
+    entries = "".join(f'<div><dt>{escape(entry["term"])}</dt><dd>{escape(entry["definition"])}</dd></div>'
+                      for entry in body.get("glossary", []) if entry.get("term") and entry.get("definition"))
+    return f'<h2>名词解释</h2><dl class="article-glossary">{entries}</dl>' if entries else ""
+
+
 def company_cards(body):
     details = {}
     for section in (body, *body.get("sections", [])):
@@ -105,7 +111,7 @@ def main_content(record):
         f'<main id="app" class="shell" tabindex="-1" data-content-id="{item["contentId"]}">'
         f'<article class="article"><header><p class="range-caption">{NAMES[item["kind"]]} {date}</p>'
         f'<h1>{escape(item["title"])}</h1><p class="dek">{escape(item["summary"])}</p></header>'
-        f'{cover_html(item)}<div class="body">{text}{exhibit_tables(body)}{company_cards(body)}</div>'
+        f'{cover_html(item)}<div class="body">{text}{exhibit_tables(body)}{company_cards(body)}{glossary_html(body)}</div>'
         + (f'<section aria-label="来源"><h2>来源</h2><ul class="all-links">{origins}</ul></section>' if origins else "")
         + "</article></main>"
     )

@@ -490,9 +490,7 @@ def replay_snapshot(data, previous):
 
 def attach_trend_context(report, media, editions):
     secret = os.getenv("GND_OPENAI_API_KEY")
-    if not secret or not any(section.get("kind") == "trend" or any(
-        source["label"] == "百度热搜 · 中国大陆" for source in section["sources"]
-    ) for section in report["sections"]):
+    if not secret or not report["sections"]:
         return 0
     from cloud_publish import request_openai
 
