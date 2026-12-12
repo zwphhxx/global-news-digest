@@ -46,7 +46,7 @@ node --check frontend/app.js
 node tests/reader.cjs
 ~~~
 
-将仓库导入独立 Vercel 项目即可按 vercel.json 构建样例站，也可将 dist 发布到静态主机。将自有内容接入部署时，构建命令应显式指定期次目录。线上正式站的发布由既有定时任务管理。
+演示站可将 backend/build.py 的 dist 输出发布到静态主机。使用自有内容时应显式指定期次目录。本仓库的 vercel.json 专用于正式阅读站的备用入口。
 
 ## 许可
 
@@ -56,6 +56,14 @@ node tests/reader.cjs
 ## 阅读站部署与更新
 
 合入 main 后，GitHub Actions 先运行回归测试，再检查公开新闻归档、最新期清单及该期引用的站内图片，全部通过后部署到 GitHub Pages。正文、图片和增补文件随同一次 Pages 部署上线，浏览器从同一站点读取。每小时任务只需提交 content/editions 下的当期文件及新增媒体。
+
+### Vercel 备用入口
+
+[备用阅读站](https://global-news-vercel.vercel.app/) 由 Vercel 在服务端读取 [GitHub Pages](https://zwphhxx.github.io/global-news-digest/) 的已发布文件。浏览器从备用域名加载正文、索引和站内图片。源站中断会影响备用入口，两个域名的浏览器收藏独立保存。
+
+内容更新只需走原有 Pages 发布流程。每次正式发布后，Verify 的 Check Vercel reader 用构建时的 SHA-256 核对备用站版本清单、首页、事件、三栏索引、文章和抽样缩略图。检查失败时查看该作业日志，先排查源站、缓存及路由，勿重复交稿。备用站检查不影响 Pages 上线判定。
+
+仅路由变更时需把 vercel.json 单独部署到现有 global-news-vercel 项目。先验证预览地址的根路径、reader-release.json 和 articles 下带尾斜杠的详情，再发布至生产。回退时将该项目切回上一份可用部署，仓库配置另行回退。请勿把演示 dist 作为正式内容发布。
 
 报道页可收藏至「稍后读」，保存在当前设备的浏览器中。首页按重要性混排全球新闻、全球声音与全球公司，条数随有价值的新进展变化。统一搜索覆盖三个栏目。
 

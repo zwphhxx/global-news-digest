@@ -1,1 +1,36 @@
-{"buildCommand":"python3 backend/build.py","outputDirectory":"dist","framework":null}
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "mkdir -p public && printf 'Not found' > public/404.html",
+  "outputDirectory": "public",
+  "headers": [
+    {
+      "source": "/:path((?!media/).*)",
+      "headers": [
+        {
+          "key": "x-vercel-enable-rewrite-caching",
+          "value": "0"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "https://zwphhxx.github.io/global-news-digest/index.html"
+    },
+    {
+      "source": "/articles/:id/",
+      "destination": "https://zwphhxx.github.io/global-news-digest/articles/:id/index.html"
+    },
+    {
+      "source": "/:path*",
+      "destination": "https://zwphhxx.github.io/global-news-digest/:path*"
+    }
+  ]
+}
