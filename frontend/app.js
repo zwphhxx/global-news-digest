@@ -185,7 +185,7 @@ function startNews(archive, loadHistory, indexed = false) {
       }
     } catch {}
   }
-  const contentLink = item => `<a href="${esc(contentHref(item.contentId))}" data-content-id="${esc(item.contentId)}" aria-label="${esc(item.title)}">${headlineText(item.shortTitle || item.title)}</a>`;
+  const contentLink = item => `<a href="${esc(contentHref(item.contentId))}" data-content-id="${esc(item.contentId)}" aria-label="${esc(item.displayTitle || item.shortTitle || item.title)}">${headlineText(item.shortTitle || item.title)}</a>`;
   const contentTime = item => readTimestamp(item.collectedAt) ?? readTimestamp(item.windowEnd);
   const contentDate = item => selectDay(item.sourcePublishedAt)
     || dateOfOrEmpty(readTimestamp(item.sourcePublishedAt) ?? contentTime(item));
@@ -1187,7 +1187,7 @@ function startNews(archive, loadHistory, indexed = false) {
       const additional = [["本次进展", "update"], ["当前状态", "status"], ...fields, ["后续观察", "watch"]];
       const context = additional.map(([, key]) => {
         const paragraphs = newText(story[key], seen);
-        return paragraphs.length ? articleParagraphs(paragraphs, renderText) + citations(story.contextSources?.[key]) : "";
+        return paragraphs.length ? withCitations(articleParagraphs(paragraphs, renderText), citations(story.contextSources?.[key])) : "";
       }).join("");
       return facts + exhibits + supportingImage + (format === "brief" ? context : section("背景与后续", context));
     }

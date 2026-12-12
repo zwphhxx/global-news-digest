@@ -37,7 +37,7 @@ def reading_edition(record, edits):
     intro = clean(patch.get("lead", item["summary"]))
     context = body.get("trendContext") or {}
     original = clean(context.get("text"))
-    if kind != "news" and len(intro) > 60:
+    if not patch and kind != "news" and len(intro) > 60:
         first = END.split(intro)[0]
         if len(first) >= 15:
             intro = first
@@ -65,7 +65,10 @@ def reading_edition(record, edits):
         blocks[-1]["rows"].append({"text": text, "refs": urls})
 
     lead_refs = []
-    if kind == "news":
+    if patch.get("replaceBody"):
+        if not patch.get("notes") or not patch.get("leadRefs"):
+            raise ValueError("Replacement requires cited notes and lead")
+    elif kind == "news":
         for section in body.get("sections", []):
             add(clean(section.get("title")), section.get("paragraphs"), section.get("sourceUrls") or [])
         add("", body.get("details"), sources[:1])
@@ -91,10 +94,13 @@ def reading_edition(record, edits):
         else:
             add("", paragraphs, sources[:1])
             add("相关背景", original, [s.get("url") for s in context.get("sources", [])])
-    if kind != "news" and full_intro.startswith(intro) and full_intro != intro:
+    if not patch and kind != "news" and full_intro.startswith(intro) and full_intro != intro:
         add("", full_intro, lead_refs)
     for row in patch.get("notes", []):
-        if not set(row["refs"]).issubset(sources):
+        if not row["refs"] or not set(row["refs"]).issubset(sources):
             raise ValueError("Unlisted source in reading notes")
         add(row["heading"], row["text"], row["refs"])
+    lead_refs = patch.get("leadRefs", lead_refs)
+    if not set(lead_refs).issubset(sources):
+        raise ValueError("Unlisted lead source")
     return {"blocks": blocks, "leadRefs": lead_refs}
