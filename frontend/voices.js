@@ -110,6 +110,7 @@ function archiveStory(report, index, context, eager, independent) {
   const title = section.kind === "trend" ? section.title.replace(/^热搜[｜|]\s*/u, "") : section.title;
   const prefix = section.brief?.issuer && section.brief.issuer + "：";
   const anchor = storyLink(prefix && title.startsWith(prefix) ? title.slice(prefix.length) : title);
+  if (typeof headlineText === "function") anchor.innerHTML = headlineText(section.shortTitle || anchor.textContent);
   anchor.setAttribute("aria-label", section.title);
   headline.append(anchor);
   const meta = node("div", "", "tagline");

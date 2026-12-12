@@ -787,3 +787,39 @@ tv-mini-chart[hidden] { display:none }
 .new-progress p { display:grid; grid-template-columns:6.7em 1fr; gap:12px; margin:12px 0 0 }
 .new-progress time { color:var(--muted); font-size:13px; font-variant-numeric:tabular-nums }
 .new-progress a { line-height:1.55; overflow-wrap:anywhere }
+
+/* Chinese headlines follow the available column, not the viewport. */
+.headline-unit { display:inline-block; max-width:100%; vertical-align:baseline; overflow-wrap:anywhere; text-indent:0 }
+.edition-front h2,.edition-pick h2,.article h1,.digest-story :is(h2,h3) {
+  text-wrap:pretty; line-break:strict; word-break:normal; overflow-wrap:anywhere; letter-spacing:-.012em
+}
+.edition-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr)); gap:26px clamp(20px,2vw,30px) }
+.edition-pick { margin:0; container-type:inline-size; min-width:0 }
+.edition-grid .edition-pick h2,.edition-grid .edition-pick:not(:has(.edition-photo)) h2 {
+  font-size:clamp(19px, 5.6cqi, 23px); line-height:1.43
+}
+.edition-pick .tagline,.edition-lead .tagline { flex-wrap:wrap; overflow-wrap:anywhere; gap:4px 10px }
+.article { width:100%; max-width:1000px }
+.article :is(.body,.dek),.article > header,.article > .article-bar,.article > section,.article > .byline {
+  max-width: min(100%, 700px); margin-inline:auto
+}
+.article .body { line-height:1.86; line-break:strict }
+.article .body p { margin:.86em 0 }
+.article .body .article-citations {
+  display:inline; margin:0 0 0 .22em; font:500 .69em/0 var(--sans); vertical-align:super;
+  white-space:nowrap; font-variant-numeric:tabular-nums
+}
+.article .body .article-citations a { text-decoration:none; padding:4px 2px }
+.article .body .article-citations a:hover { text-decoration:underline }
+.article .all-links li { scroll-margin-top:105px; overflow-wrap:anywhere }
+.article .body h2 { margin:1.55em 0 .48em; font:750 clamp(20px,2.1vw,24px)/1.42 var(--serif) }
+.article .body .article-section:first-child h2 { margin-top:.9em }
+.article .article-bar + header h1,.article > header h1 { font:800 clamp(26px,4.4vw,41px)/1.32 var(--serif); text-wrap:pretty }
+@media(max-width:740px) {
+  .article .body { font-size:var(--reading-size,17px); line-height:1.8 }
+  .article .dek { font-size:18px }
+  .article .article-bar + header h1,.article > header h1 { font-size:clamp(25px,6.8vw,30px); line-height:1.38 }
+  .edition-grid { grid-template-columns:1fr; gap:24px }
+  .edition-front .edition-lead h2 { font-size:clamp(25px,6.8vw,30px) }
+  .edition-grid .edition-pick h2,.edition-grid .edition-pick:not(:has(.edition-photo)) h2 {font-size:clamp(19px,5.6cqi,21px)}
+}

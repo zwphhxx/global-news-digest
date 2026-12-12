@@ -9,6 +9,22 @@ const dateOf = value => dayFormatter.format(value);
 const timeOf = value => timeFormatter.format(value);
 const timeText = value => `${dateOf(value).slice(5).replace("-", "/")} ${timeOf(value)}`;
 const esc = value => String(value ?? "").replace(/[&<>"']/g, char => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"})[char]);
+// Keep short semantic units intact, with emergency breaks on very narrow cards.
+const headlineWords = typeof Intl.Segmenter === "function" ? new Intl.Segmenter("zh", {granularity:"word"}) : null;
+const headlineUnits = /(?:\d{1,3}(?:,\d{3})+|\d{1,8})(?:\.\d+)?(?:万亿|亿|万)?(?:个省份|个州|个月|美元|欧元|港元|亿元|元|人|例|架|宗|起|票|股|吨|家|天|年|月|日|州|省|个|%|％)|华盛顿特区|医疗补助|就业要求|定向增发|定增|暂缓执行|推迟执行|同意注册|雨雪冰冻|两轮|会商|向特定对象|人工智能/gu;
+function headlineText(value) {
+  const text = String(value ?? "");
+  const unit = word => '<span class="headline-unit">' + esc(word) + '</span>';
+  const words = part => !headlineWords || !/\p{Script=Han}/u.test(part) ? esc(part)
+    : Array.from(headlineWords.segment(part), ({segment}) =>
+        segment.length > 1 && segment.length <= 9 && /\p{Script=Han}/u.test(segment) ? unit(segment) : esc(segment)).join("");
+  let output = "", last = 0;
+  for (const match of text.matchAll(headlineUnits)) {
+    output += words(text.slice(last, match.index)) + unit(match[0]);
+    last = match.index + match[0].length;
+  }
+  return output + words(text.slice(last));
+}
 const imageRoute = null;
 const routePaths = new Set(imageRoute?.paths);
 const routeExceptions = new Set(imageRoute?.exceptions);
@@ -169,10 +185,7 @@ function startNews(archive, loadHistory, indexed = false) {
       }
     } catch {}
   }
-  // Escape each title before marking short number-and-unit pairs as indivisible.
-  const headlineText = value => esc(value).replace(/(?:\d{1,3}(?:,\d{3})+|\d{1,8})(?:\.\d+)?(?:万亿|亿|万)?(?:美元|欧元|港元|亿元|元|人|例|架|宗|起|票|股|吨|家|天|%|％)/gu,
-    part => '<span class="numeric-unit">' + part + '</span>');
-  const contentLink = item => `<a href="${esc(contentHref(item.contentId))}" data-content-id="${esc(item.contentId)}">${headlineText(item.title)}</a>`;
+  const contentLink = item => `<a href="${esc(contentHref(item.contentId))}" data-content-id="${esc(item.contentId)}" aria-label="${esc(item.title)}">${headlineText(item.shortTitle || item.title)}</a>`;
   const contentTime = item => readTimestamp(item.collectedAt) ?? readTimestamp(item.windowEnd);
   const contentDate = item => selectDay(item.sourcePublishedAt)
     || dateOfOrEmpty(readTimestamp(item.sourcePublishedAt) ?? contentTime(item));
@@ -368,7 +381,7 @@ function startNews(archive, loadHistory, indexed = false) {
   }
   const titledLink = (entry, context) => indexed
     ? contentLink({contentId: `news--${entry.story.id}`, title: entry.story.title})
-    : `<a href="${storyUrl(entry, context)}" data-open-story>${esc(entry.story.title)}</a>`;
+    : `<a href="${storyUrl(entry, context)}" data-open-story aria-label="${esc(entry.story.title)}">${headlineText(entry.story.title)}</a>`;
   const thumbnail = story => picture(story, story.photo, "thumbnail");
   function topicLink(story, label) {
     const id = topicId(story);
@@ -527,7 +540,7 @@ function startNews(archive, loadHistory, indexed = false) {
     return {
       title: item.title,
       channel: item.channel || contentKinds[item.kind],
-      source: item.sources?.[0]?.label || "",
+      source: item.sourceLabel || item.sources?.[0]?.label || "",
       reported: selectDay(item.sourcePublishedAt),
       reportedAt: item.sourcePublishedAt,
       level: item.importance,
@@ -1112,11 +1125,15 @@ function startNews(archive, loadHistory, indexed = false) {
     }
     function links(urls) {
       const numbers = new Set(asArray(urls).map(url => indexed.get(safeUrl(url))?.index).filter(Boolean));
-      return numbers.size ? `<p class="article-citations">${[...numbers].map(index =>
-        `<a href="#source-${index}" aria-label="查看来源 ${index}">[${index}]</a>`).join("")}</p>` : "";
+      return numbers.size ? `<sup class="article-citations">${[...numbers].map(index =>
+        `<a href="#source-${index}" aria-label="查看来源 ${index}">[${index}]</a>`).join("")}</sup>` : "";
     }
     const list = [...indexed].map(([url, {index, name}]) => `<li id="source-${index}" tabindex="-1"><a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(name)}</a></li>`).join("");
     return {links, list};
+  }
+  function withCitations(html, links) {
+    if (!html || !links) return html;
+    return html.endsWith("</p>") ? html.slice(0, -4) + links + "</p>" : html + links;
   }
   const articleParagraphs = (parts, renderText = esc) => parts.map(part => `<p>${renderText(part)}</p>`).join("");
   function articleReportParagraphs(parts, renderText) {
@@ -1153,7 +1170,7 @@ function startNews(archive, loadHistory, indexed = false) {
     const section = (label, copy, sourceUrls, style = "") => {
       if (!copy) return "";
       const id = `article-section-${++sectionNumber}`;
-      return `<section class="article-section${style}"><h2 id="${id}" tabindex="-1">${esc(label)}</h2>${copy}${citations(sourceUrls)}</section>`;
+      return `<section class="article-section${style}"><h2 id="${id}" tabindex="-1">${esc(label)}</h2>${withCitations(copy, citations(sourceUrls))}</section>`;
     };
     const explainer = story.explainerImage;
     const supportingImage = explainer?.credit && explainer.license && ["concept-illustration", "data-visual", "ai-illustration"].includes(explainer.kind)
@@ -1526,7 +1543,7 @@ function startNews(archive, loadHistory, indexed = false) {
       data-save="${contentSaveToken(item.contentId)}" aria-pressed="${isSaved}">${isSaved ? "已收藏" : "收藏"}</button>
       <button class="save-story" type="button" id="text-size" aria-label="调整正文字号">Aa</button></div>
       <header><p class="desk">${contentKinds[item.kind]}${item.kind === "voice" && voiceType ? ` · ${voiceType}` : ""}</p>
-      <h1 tabindex="-1">${esc(item.title)}</h1><div class="byline">${times}</div></header>
+      <h1 tabindex="-1">${headlineText(item.displayTitle || item.title)}</h1><div class="byline">${times}</div></header>
       ${lead}${picture(story)}
       <div class="body">${facts}${eventChart(item)}${supportingVisuals(story)}${companyCards(terms)}${articleGlossary(terms)}
       ${citations.list ? `<h2>原文与来源</h2><ol class="all-links">${citations.list}</ol>` : ""}
