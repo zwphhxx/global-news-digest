@@ -6,7 +6,15 @@ END = re.compile(r"(?<=[。！？])")
 
 
 def clean(text):
-    return WORKFLOW.sub("", text.strip()) if isinstance(text, str) else ""
+    if not isinstance(text, str):
+        return ""
+    text = WORKFLOW.sub("", text.strip())
+    # In older editions these notes are also suffixes, sometimes after dated evidence.
+    text = re.sub(r"本期为(\d+月\d+日)机构发布的补报", r"相关机构于\1发布消息", text)
+    text = text.replace("本次补报反映", "这一情况反映").replace("在上一窗口截止前，属于本轮补报，", "")
+    text = text.replace("决议时间略早于本期窗口，补报。", "").replace("本条属前窗口补报。", "")
+    text = text.replace("在本窗口跟进", "随后跟进").replace("。补报，", "。")
+    return re.sub(r"[；，](?:列|本次按)?(?:跨窗口)?(?:重要|科学)?补报(?=。|$)", "", text).strip()
 
 
 def parts(value):
@@ -17,7 +25,11 @@ def reading_edition(record, edits):
     item, body = record["item"], record["body"]
     kind = item["kind"]
     if isinstance(body.get("update"), str):
-        record["body"] = body = {**body, "update":clean(body["update"])}
+        update = clean(body["update"])
+        # The update field doubles as an editor's intake reason. Keep the original in the frozen issue.
+        if re.search(r"补报|跨窗口|本窗口|未入库|生产归档", update):
+            update = ""
+        record["body"] = body = {**body, "update": update}
     patch = edits.get(item["contentId"], {})
     sources = [s["url"] for s in item["sources"]]
     if patch and patch["source"] not in sources:

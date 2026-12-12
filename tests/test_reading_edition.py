@@ -25,6 +25,12 @@ class ReadingEdition(TestCase):
                                               "rows":[{"text":["另一项决定。"],"refs":[self.url]}]}])
         self.assertTrue(self.body["update"].startswith("跨窗口补报"))
 
+    def test_late_workflow_suffixes_keep_dates_and_qualifications(self):
+        self.body.update(why="",update="跨窗口科学补报。", evidence="12月4日公布，未独立核实，列跨窗口补报。")
+        edition = reading_edition(self.record, {})
+        self.assertEqual(edition["blocks"][0]["rows"][0]["text"], ["12月4日公布，未独立核实。"])
+        self.assertEqual(len(edition["blocks"]), 1)
+
     def test_no_unlisted_citations_or_stale_overrides(self):
         for change in [dict(source="other"), dict(notes=[dict(text="解释",heading="背景",refs=[])]),
                        dict(leadRefs=["other"]), dict(timeline=dict(title="日期",

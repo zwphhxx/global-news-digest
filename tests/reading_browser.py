@@ -17,6 +17,10 @@ class Silent(SimpleHTTPRequestHandler):
 
 root = Path(sys.argv[1]).resolve()
 edits = json.loads(Path("content/identity/reading-edits.json").read_text())
+for file in (root / "articles").glob("*/index.html"):
+    html = file.read_text()
+    for marker in ("跨窗口补报", "跨窗口重要补报", "本窗口新增", "本条属前窗口补报"):
+        assert marker not in html, (file, marker)
 for slug in edits:
     article = root / "articles" / slug
     record = json.loads((article / "item.json").read_text())
