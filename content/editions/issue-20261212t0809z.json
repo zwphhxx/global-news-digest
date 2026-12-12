@@ -1,0 +1,226 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261212t0809z",
+  "windowStart": "2026-12-12T08:03:00Z",
+  "windowEnd": "2026-12-12T08:09:00Z",
+  "publishedAt": "2026-12-12T08:09:50Z",
+  "label": "北京时间12月12日16时后续增刊",
+  "counts": {
+    "S": 0,
+    "A": 2,
+    "B": 0,
+    "C": 0
+  },
+  "total": 2,
+  "crossWindowCount": 2,
+  "story_ids": [
+    "serbia-baric-explosion-official-confirms-firefighter-death-20261212",
+    "china-industrial-park-water-pollution-national-plan-20261211"
+  ],
+  "stories": [
+    {
+      "id": "serbia-baric-explosion-official-confirms-firefighter-death-20261212",
+      "level": "A",
+      "channel": "社会、文化与公共政策",
+      "region": "欧洲",
+      "title": "塞尔维亚应急部门确认巴里奇爆炸已有人员遇难",
+      "summary": "塞尔维亚内务部应急部门负责人12月12日称，巴里奇工厂爆炸已造成人员死亡，其中一人为消防员。现场救援人员开始逐户排查，死亡总数尚未公布。",
+      "source": "塞尔维亚B92",
+      "url": "https://www.b92.net/info/hronika/292878/ima-mrtvih-u-eksploziji-u-baricu/vest",
+      "sources": [
+        {
+          "name": "Mondo，刊载应急部门负责人的说法及逐户搜索进度",
+          "url": "https://mondo.rs/Info/Crna-hronika/a2324932/vatrogasac-poginuo-u-eksploziji-kod-barica.html"
+        },
+        {
+          "name": "BBC，核对卫生部门此前跨院接诊数据",
+          "url": "https://www.bbc.com/news/live/cv5y1kekj08jt"
+        },
+        {
+          "name": "塞尔维亚国家电视台，早前应急部门采访与疏散背景",
+          "url": "https://www.rts.rs/vesti/drustvo/6105200/causic-gotovo-da-nema-kuce-koja-nije-ostecena-veliki-broj-povredjenih.html"
+        }
+      ],
+      "topic": {
+        "id": "serbia-baric-industrial-explosion-202612",
+        "label": "塞尔维亚巴里奇工厂爆炸"
+      },
+      "reported": "2026-12-12",
+      "event": "2026年12月12日塞尔维亚应急部门负责人通报死亡及搜索进度",
+      "update": "跨窗口补报。应急部门首次确认有消防员遇难，受损住宅开始逐户排查。",
+      "crossWindow": true,
+      "status": "搜救与医疗处置进行中，死亡总数待公布。",
+      "background": "此前奥布雷诺瓦茨市镇下令全镇撤离，贝尔格莱德卫生部门公布多家医疗机构合计逾600人接受诊疗。",
+      "why": "行动由疏散和集中接诊扩展至逐户排查，现场是否仍有受困人员是下一项可核验信息。",
+      "impactScope": "搜救涉及巴里奇受损住宅、疏散居民及参与处置的应急人员。",
+      "impact": "已经确认发生人员死亡。应急部门的受伤估计和卫生部门的接诊统计是不同口径，最终各项数字仍有待汇总。",
+      "watch": "关注应急部门逐户排查结束后的统一伤亡和救援通报。",
+      "evidence": "两家塞尔维亚媒体分别刊载同一名应急部门负责人对死亡和搜救的公开说明；数字为初步信息。",
+      "contextSources": {
+        "background": [
+          "https://www.bbc.com/news/live/cv5y1kekj08jt",
+          "https://www.rts.rs/vesti/drustvo/6105200/causic-gotovo-da-nema-kuce-koja-nije-ostecena-veliki-broj-povredjenih.html"
+        ],
+        "why": [
+          "https://www.b92.net/info/hronika/292878/ima-mrtvih-u-eksploziji-u-baricu/vest",
+          "https://mondo.rs/Info/Crna-hronika/a2324932/vatrogasac-poginuo-u-eksploziji-kod-barica.html"
+        ],
+        "impactScope": [
+          "https://www.b92.net/info/hronika/292878/ima-mrtvih-u-eksploziji-u-baricu/vest",
+          "https://mondo.rs/Info/Crna-hronika/a2324932/vatrogasac-poginuo-u-eksploziji-kod-barica.html",
+          "https://www.rts.rs/vesti/drustvo/6105200/causic-gotovo-da-nema-kuce-koja-nije-ostecena-veliki-broj-povredjenih.html"
+        ],
+        "impact": [
+          "https://www.b92.net/info/hronika/292878/ima-mrtvih-u-eksploziji-u-baricu/vest",
+          "https://mondo.rs/Info/Crna-hronika/a2324932/vatrogasac-poginuo-u-eksploziji-kod-barica.html",
+          "https://www.bbc.com/news/live/cv5y1kekj08jt"
+        ],
+        "evidence": [
+          "https://www.b92.net/info/hronika/292878/ima-mrtvih-u-eksploziji-u-baricu/vest",
+          "https://mondo.rs/Info/Crna-hronika/a2324932/vatrogasac-poginuo-u-eksploziji-kod-barica.html",
+          "https://www.bbc.com/news/live/cv5y1kekj08jt"
+        ]
+      },
+      "updateId": "baric-firefighter-death-confirmed-20261212",
+      "sections": [
+        {
+          "title": "应急部门确认一名消防员遇难",
+          "paragraphs": [
+            "塞尔维亚内务部应急部门负责人卢卡·乔希奇说，爆炸已造成人员死亡，其中包括一名消防员。B92和Mondo分别报道这项说法，尚未公布遇难总数。",
+            "他说，事故波及邻近住宅，有房屋受损或倒塌。救援人员已经开始逐户搜索，查看是否仍有人受伤被困。此前当地已组织镇内居民撤离。"
+          ],
+          "sourceUrls": [
+            "https://www.b92.net/info/hronika/292878/ima-mrtvih-u-eksploziji-u-baricu/vest",
+            "https://mondo.rs/Info/Crna-hronika/a2324932/vatrogasac-poginuo-u-eksploziji-kod-barica.html",
+            "https://www.rts.rs/vesti/drustvo/6105200/causic-gotovo-da-nema-kuce-koja-nije-ostecena-veliki-broj-povredjenih.html"
+          ]
+        },
+        {
+          "title": "应急伤情估计与跨院接诊数据",
+          "paragraphs": [
+            "乔希奇给出的现场初步估计约为700人受伤。此前，塞尔维亚卫生部门公布贝尔格莱德医疗机构合计接诊逾600人，其中逾300人由塞尔维亚大学临床中心的急诊部门接收。"
+          ],
+          "sourceUrls": [
+            "https://www.b92.net/info/hronika/292878/ima-mrtvih-u-eksploziji-u-baricu/vest",
+            "https://mondo.rs/Info/Crna-hronika/a2324932/vatrogasac-poginuo-u-eksploziji-kod-barica.html",
+            "https://www.bbc.com/news/live/cv5y1kekj08jt"
+          ]
+        }
+      ],
+      "details": [
+        "塞尔维亚内务部应急部门负责人卢卡·乔希奇说，爆炸已造成人员死亡，其中包括一名消防员。B92和Mondo分别报道这项说法，尚未公布遇难总数。",
+        "他说，事故波及邻近住宅，有房屋受损或倒塌。救援人员已经开始逐户搜索，查看是否仍有人受伤被困。此前当地已组织镇内居民撤离。",
+        "乔希奇给出的现场初步估计约为700人受伤。此前，塞尔维亚卫生部门公布贝尔格莱德医疗机构合计接诊逾600人，其中逾300人由塞尔维亚大学临床中心的急诊部门接收。"
+      ]
+    },
+    {
+      "id": "china-industrial-park-water-pollution-national-plan-20261211",
+      "level": "A",
+      "channel": "环境与气候",
+      "region": "中国",
+      "title": "中国将工业园区水污染排查整治扩至全国",
+      "summary": "生态环境部会同有关部门印发行动计划，将工业园区水污染排查整治从长江经济带和沿黄省份扩至全国，其他工业集聚区也纳入排查。",
+      "source": "中国生态环境部",
+      "url": "https://www.mee.gov.cn/ywdt/zbft/202612/t20261211_1189283.shtml",
+      "sources": [
+        {
+          "name": "新华社，报道计划印发与主要范围",
+          "url": "https://www.news.cn/politics/20261211/180cae01313644c182f78e317e92e3e8/c.html"
+        },
+        {
+          "name": "新京报，报道排查范围及地方监管要求",
+          "url": "https://www.bjnews.com.cn/detail/1797037788019190.html"
+        }
+      ],
+      "topic": {
+        "id": "china-industrial-water-pollution-enforcement",
+        "label": "中国工业园区水污染整治"
+      },
+      "reported": "2026-12-11",
+      "event": "2026年12月11日，生态环境部公布工业园区水污染攻坚计划解读",
+      "update": "跨窗口补报。新计划把重点区域专项整治扩展至全国，并纳入其他工业集聚区。",
+      "crossWindow": true,
+      "status": "行动计划已公布，地方将按要求组织排查和制定整治方案。",
+      "background": "此前专项行动主要覆盖长江经济带和沿黄河省份。部委称，中央环保督察和投诉也在其他地区发现问题。",
+      "why": "园区外集聚区也被纳入后，地方需同时核对企业排污许可、污水收集处理和受纳水体监测。",
+      "impactScope": "全国工业园区及其他工业集聚区，特别涉及化工园区与县城、城乡接合部等监管薄弱区域。",
+      "impact": "排查范围扩大已经明确。具体项目整改进度及水质改善要等各地实施后观察。",
+      "watch": "关注地方公布排查方案及年度进度。",
+      "evidence": "生态环境部原文解释政策范围及任务；新华社和新京报公开报道，政策安排均以正式发布为据。",
+      "contextSources": {
+        "background": [
+          "https://www.mee.gov.cn/ywdt/zbft/202612/t20261211_1189283.shtml"
+        ],
+        "why": [
+          "https://www.mee.gov.cn/ywdt/zbft/202612/t20261211_1189283.shtml",
+          "https://www.bjnews.com.cn/detail/1797037788019190.html"
+        ],
+        "impactScope": [
+          "https://www.mee.gov.cn/ywdt/zbft/202612/t20261211_1189283.shtml",
+          "https://www.news.cn/politics/20261211/180cae01313644c182f78e317e92e3e8/c.html",
+          "https://www.bjnews.com.cn/detail/1797037788019190.html"
+        ],
+        "impact": [
+          "https://www.mee.gov.cn/ywdt/zbft/202612/t20261211_1189283.shtml",
+          "https://www.news.cn/politics/20261211/180cae01313644c182f78e317e92e3e8/c.html"
+        ],
+        "evidence": [
+          "https://www.mee.gov.cn/ywdt/zbft/202612/t20261211_1189283.shtml",
+          "https://www.news.cn/politics/20261211/180cae01313644c182f78e317e92e3e8/c.html",
+          "https://www.bjnews.com.cn/detail/1797037788019190.html"
+        ]
+      },
+      "eventIdentity": {
+        "subject": "中国生态环境部等部门",
+        "action": "公布工业园区水污染整治攻坚行动计划并将范围扩展至全国",
+        "date": "2026-12-11",
+        "sourceUrl": "https://www.mee.gov.cn/ywdt/zbft/202612/t20261211_1189283.shtml"
+      },
+      "updateId": "china-industrial-water-pollution-plan-national-coverage-20261211",
+      "sections": [
+        {
+          "title": "从两大地区专项整治扩展至全国",
+          "paragraphs": [
+            "生态环境部在12月11日公布的解读中说，此前专项工作主要集中在长江经济带和沿黄河省份。新计划把排查范围扩至全国，整治对象由工业园区延伸到其他工业集聚区。",
+            "对园区以外的工业集聚区，地方需检查涉水企业是否按要求开展环境影响评价、取得排污许可，以及废水是否规范收集处理。主管部门提出根据当地条件完善集中处理设施和配套管网。"
+          ],
+          "sourceUrls": [
+            "https://www.mee.gov.cn/ywdt/zbft/202612/t20261211_1189283.shtml",
+            "https://www.news.cn/politics/20261211/180cae01313644c182f78e317e92e3e8/c.html",
+            "https://www.bjnews.com.cn/detail/1797037788019190.html"
+          ]
+        },
+        {
+          "title": "园区监管和地方落实",
+          "paragraphs": [
+            "计划同时要求加强化工园区认定复核、工业废水分类处理、入河排污口监测及环境风险防范。生态环境部提出按地区条件设置目标，逐年检查整治进展。"
+          ],
+          "sourceUrls": [
+            "https://www.mee.gov.cn/ywdt/zbft/202612/t20261211_1189283.shtml",
+            "https://www.bjnews.com.cn/detail/1797037788019190.html"
+          ]
+        }
+      ],
+      "details": [
+        "生态环境部在12月11日公布的解读中说，此前专项工作主要集中在长江经济带和沿黄河省份。新计划把排查范围扩至全国，整治对象由工业园区延伸到其他工业集聚区。",
+        "对园区以外的工业集聚区，地方需检查涉水企业是否按要求开展环境影响评价、取得排污许可，以及废水是否规范收集处理。主管部门提出根据当地条件完善集中处理设施和配套管网。",
+        "计划同时要求加强化工园区认定复核、工业废水分类处理、入河排污口监测及环境风险防范。生态环境部提出按地区条件设置目标，逐年检查整治进展。"
+      ]
+    }
+  ],
+  "coverage": {
+    "included": [
+      "社会、文化与公共政策",
+      "环境与气候"
+    ],
+    "gaps": [
+      "12频道、11地区、72小时为部分覆盖。"
+    ]
+  },
+  "market": [],
+  "schedule": [],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 2
+  }
+}
