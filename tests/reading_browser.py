@@ -274,7 +274,7 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Silent, directory=str(root)))
                     const painted=Math.min(b.width,b.height*el.naturalWidth/el.naturalHeight);
                     return Math.abs(c.width-painted)<2 && Math.abs(c.left-b.left-(b.width-painted)/2)<2;
                 }"""), width
-    stream.wait_for_function("Array.from(document.images).every(img=>img.loading==="lazy" || img.complete)")
+    stream.wait_for_function("Array.from(document.images).every(img=>img.loading==='lazy' || img.complete)")
     check_responsive()
     # Compare the first-screen composition against the two prototype canvases.
     # A side-by-side magazine layout also passes horizontal overflow checks.
@@ -321,7 +321,7 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Silent, directory=str(root)))
     # A scroll alone must not advance. Only a second vertical gesture at the end does.
     stream.set_viewport_size({"width":390,"height":750})
     start_url = stream.url
-    stream.wait_for_function("Array.from(document.images).every(img=>img.loading==="lazy" || img.complete)")
+    stream.wait_for_function("Array.from(document.images).every(img=>img.loading==='lazy' || img.complete)")
     stream.evaluate("scrollTo(0,document.documentElement.scrollHeight)")
     stream.wait_for_function("innerHeight+scrollY>=document.documentElement.scrollHeight-8")
     assert stream.url == start_url
@@ -349,16 +349,17 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Silent, directory=str(root)))
     # The phone cover uses its sequence number to open the contents and preferences.
     stream.locator("#position").click()
     assert stream.locator("#toc button[aria-current=step]").count() == 1
+    assert stream.locator("#toc b").evaluate_all("els=>els.every(el=>el.offsetHeight<=32)")
     stream.locator("#fields button").first.click()
     assert stream.locator("#personal").is_checked()
-    stream.locator("dialog form button").click()
+    stream.locator("#options form button").click()
     stream.locator("nav [data-act=explore]").click()
     stream.locator(".story").first.click()
     stream.locator("#body").wait_for()
     stream.locator("nav [data-act=magazine]").click()
     stream.locator(".catalog .cover").wait_for()
     assert hero.count() == 0
-    stream.wait_for_function("Array.from(document.images).every(img=>img.loading==="lazy" || img.complete)")
+    stream.wait_for_function("Array.from(document.images).every(img=>img.loading==='lazy' || img.complete)")
     check_responsive()
     stream.emulate_media(color_scheme="dark")
     stream.locator("nav [data-act=explore]").click()
@@ -367,7 +368,7 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Silent, directory=str(root)))
     for width, height in [(320,568), (667,375), (768,1024)]:
         stream.set_viewport_size({"width":width,"height":height})
         stream.get_by_role("button", name="阅读偏好").click()
-        assert stream.locator("dialog").evaluate("""el=>el.scrollWidth<=el.clientWidth+1 &&
+        assert stream.locator("#options").evaluate("""el=>el.scrollWidth<=el.clientWidth+1 &&
             el.getBoundingClientRect().bottom<=innerHeight+1""")
         stream.keyboard.press("Escape")
     # A synthetic translated source brief stays in this browser context only.

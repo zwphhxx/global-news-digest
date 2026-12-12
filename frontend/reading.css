@@ -89,7 +89,7 @@ nav button,nav a{display:inline-flex;align-items:center;justify-content:center;m
 .immersive::before{content:"";grid-area:count / count / preview / preview;align-self:start;border-top:1px solid #fff6}
 #position{grid-area:count;color:#e4e3df;font-size:18px;white-space:nowrap}
 #position b{font:700 38px Georgia,serif;color:white;margin-right:9px}
-.progress{grid-area:steps;display:flex;align-items:center;width:min(68%,264px);margin-left:clamp(18px,2.7vw,48px)}
+.progress{grid-area:steps;display:flex;align-items:center;width:min(90%,264px);margin-left:clamp(18px,2.7vw,48px)}
 .progress button{flex:1;max-width:72px;padding:0 3px}
 .progress button::before{content:"";display:block;background:#fff6;height:3px}
 .progress button[aria-current=step]::before,.progress button:hover::before{background:var(--gold)}
@@ -147,6 +147,7 @@ dialog input{width:18px;height:18px;accent-color:var(--accent)}
 dialog h2{margin:6px 0 18px}
 .tags button{min-width:44px;text-align:center}
 #toc button{width:100%;display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+#toc b{flex:0 0 2em;white-space:nowrap;font-variant-numeric:tabular-nums;align-self:flex-start}
 #toc button[aria-current=step]{font-weight:700;color:var(--accent)}
 #photo{width:min(95vw,1100px)}
 #photo img{width:100%;max-height:60svh;object-fit:contain;display:block}

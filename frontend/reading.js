@@ -113,8 +113,10 @@
     const pic=item.media?.cover;
     if(!photoPath.test(pic?.url))return "";
     const label=photoKind(pic);
+    const caption=pic.label || pic.alt || item.title;
+    const labelled=caption.includes(label) || (label==="AI 插画" && /^AI.*插[图画]/i.test(caption));
     return '<figure><img fetchpriority="high" alt="'+esc(pic.alt||"")+'" src="'+esc(mediaURL(pic.url))+'"><figcaption>'+
-      esc(pic.label?.includes(label)?pic.label:label+" · "+(pic.label||pic.alt||item.title))+
+      esc(labelled?caption:label+" · "+caption)+
       (pic.credit?"　"+link(pic.creditUrl,pic.credit):"")+(pic.license?" · "+link(pic.licenseUrl,pic.license):"")+
       (pic.modifications?" · "+esc(pic.modifications):"")+'</figcaption></figure>';
   }
