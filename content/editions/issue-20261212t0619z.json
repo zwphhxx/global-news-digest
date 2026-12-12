@@ -1,0 +1,148 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261212t0619z",
+  "windowStart": "2026-12-12T06:02:00Z",
+  "windowEnd": "2026-12-12T06:19:00Z",
+  "publishedAt": "2026-12-12T06:19:49Z",
+  "label": "北京时间12月12日14时20分独立补报",
+  "counts": {
+    "S": 0,
+    "A": 1,
+    "B": 0,
+    "C": 0
+  },
+  "total": 1,
+  "crossWindowCount": 1,
+  "story_ids": [
+    "ukraine-zelensky-backs-holiday-ceasefire-proposals-20261211"
+  ],
+  "stories": [
+    {
+      "id": "ukraine-zelensky-backs-holiday-ceasefire-proposals-20261211",
+      "level": "A",
+      "channel": "国际政治与外交",
+      "region": "欧洲",
+      "title": "泽连斯基支持节日停火提议，称三段日期仍在磋商",
+      "summary": "乌克兰总统泽连斯基12月11日与美国总统特朗普通话后公开支持节日停火提议。他列出三段讨论中的日期，并要求双方团队尽快敲定细节。",
+      "source": "泽连斯基公开声明",
+      "url": "https://x.com/ZelenskyyUa/status/2131487206535541080",
+      "sources": [
+        {
+          "name": "《基辅独立报》，引用乌总统顾问对通话及参加人员的说明",
+          "url": "https://kyivindependent.com/zelensky-trump-hold-phone-call-following-holiday-ceasefire-announcement"
+        },
+        {
+          "name": "France 24，报道乌俄各自表态和克里姆林宫的换俘安排",
+          "url": "https://www.france24.com/en/europe/20261211-zelensky-says-proposed-holiday-ceasefires-an-opportunity-to-negotiate-a-lasting-peace"
+        },
+        {
+          "name": "半岛电视台及通讯社，报道美俄通话和拟议日期",
+          "url": "https://www.aljazeera.com/news/2026/12/11/putin-and-zelenskyy-support-proposal-for-russia-ukraine-holiday-ceasefire"
+        }
+      ],
+      "reported": "2026-12-11",
+      "reportedAt": "2026-12-11T20:32:05Z",
+      "event": "2026年12月11日，泽连斯基与特朗普通话后公布乌方立场",
+      "topic": {
+        "id": "russia-ukraine-war",
+        "label": "俄乌战争"
+      },
+      "crossWindow": true,
+      "update": "跨窗口补报。乌总统首次就这轮节日停火公开表态支持，确认年底和1月初两段时间及12月24–26日均在讨论。",
+      "status": "乌方已公开支持提议，具体执行安排仍待磋商。",
+      "background": "较早的美俄通话后，特朗普宣布俄方支持12月31日至1月2日和1月6日至8日两段暂停交战；12月24日至26日的安排仍在讨论。",
+      "why": "乌方表态为拟议的短期停火提供了继续谈判的条件。各方如何界定时间、范围及落实方式，将决定这能否成为实际暂停交战的安排。",
+      "impactScope": "拟议的三段时间合计九天，涉及俄乌交战双方。各方尚无公开的共同文件界定适用范围。",
+      "impact": "乌美已就提议交换意见。停火是否执行仍取决于各方落实细节，拟议日期与换俘安排均待后续验证。",
+      "watch": "关注各方是否在拟议的最早窗口12月24日前公布共同执行条款。",
+      "evidence": "泽连斯基本人声明确认乌方立场和三段讨论时间。《基辅独立报》也向乌总统顾问核实通话情况。法媒和半岛电视台转述俄方、美国公开说法。",
+      "contextSources": {
+        "background": [
+          "https://kyivindependent.com/zelensky-trump-hold-phone-call-following-holiday-ceasefire-announcement",
+          "https://www.aljazeera.com/news/2026/12/11/putin-and-zelenskyy-support-proposal-for-russia-ukraine-holiday-ceasefire"
+        ],
+        "why": [
+          "https://x.com/ZelenskyyUa/status/2131487206535541080",
+          "https://kyivindependent.com/zelensky-trump-hold-phone-call-following-holiday-ceasefire-announcement"
+        ],
+        "impactScope": [
+          "https://x.com/ZelenskyyUa/status/2131487206535541080"
+        ],
+        "impact": [
+          "https://x.com/ZelenskyyUa/status/2131487206535541080",
+          "https://www.france24.com/en/europe/20261211-zelensky-says-proposed-holiday-ceasefires-an-opportunity-to-negotiate-a-lasting-peace"
+        ],
+        "evidence": [
+          "https://x.com/ZelenskyyUa/status/2131487206535541080",
+          "https://kyivindependent.com/zelensky-trump-hold-phone-call-following-holiday-ceasefire-announcement",
+          "https://www.france24.com/en/europe/20261211-zelensky-says-proposed-holiday-ceasefires-an-opportunity-to-negotiate-a-lasting-peace",
+          "https://www.aljazeera.com/news/2026/12/11/putin-and-zelenskyy-support-proposal-for-russia-ukraine-holiday-ceasefire"
+        ]
+      },
+      "glossary": [
+        {
+          "term": "停火",
+          "aliases": [
+            "暂停交战"
+          ],
+          "definition": "武装冲突各方暂时停止交战的安排，可由其中一方提出，也可由第三方协调。",
+          "url": "https://zh.wikipedia.org/wiki/停火"
+        }
+      ],
+      "eventIdentity": {
+        "subject": "乌克兰总统泽连斯基",
+        "action": "在与特朗普通话后支持圣诞和新年拟议停火并列出三段讨论日期",
+        "date": "2026-12-11",
+        "sourceUrl": "https://x.com/ZelenskyyUa/status/2131487206535541080"
+      },
+      "updateId": "zelensky-holiday-ceasefires-support-20261211",
+      "sections": [
+        {
+          "title": "乌方表态后，三段日期仍待敲定",
+          "paragraphs": [
+            "泽连斯基说，他与特朗普通话超过50分钟。美国国务卿鲁比奥、美方特使威特科夫和库什纳以及乌方谈判代表乌梅罗夫参与通话。泽连斯基要求团队尽快处理当天提出的细节。",
+            "泽连斯基列出的窗口为12月24日至26日、12月31日至1月2日，以及1月6日至8日。按他公布的说法，三个窗口均在讨论。特朗普较早说明，俄方同意后两段，圣诞节前后的一段仍有待商定。"
+          ],
+          "sourceUrls": [
+            "https://x.com/ZelenskyyUa/status/2131487206535541080",
+            "https://kyivindependent.com/zelensky-trump-hold-phone-call-following-holiday-ceasefire-announcement",
+            "https://www.aljazeera.com/news/2026/12/11/putin-and-zelenskyy-support-proposal-for-russia-ukraine-holiday-ceasefire"
+          ]
+        },
+        {
+          "title": "同次通话还涉及换俘",
+          "paragraphs": [
+            "泽连斯基确认双方团队在准备一场换俘，称规模将是本轮战争以来最大，并表示希望尽快实施。特朗普公开给出的安排是每方1,702人，合计3,404人。俄总统助理乌沙科夫说，人员拟于12月15日至16日返乡。具体执行仍待确认。",
+            "《基辅独立报》报道，泽连斯基还邀请特朗普访问乌克兰。他希望短暂的节日安排能为长期谈判创造机会。各方公开表态目前仍集中在拟议日期和磋商进度，未共同公布具体执行条款。"
+          ],
+          "sourceUrls": [
+            "https://x.com/ZelenskyyUa/status/2131487206535541080",
+            "https://kyivindependent.com/zelensky-trump-hold-phone-call-following-holiday-ceasefire-announcement",
+            "https://www.france24.com/en/europe/20261211-zelensky-says-proposed-holiday-ceasefires-an-opportunity-to-negotiate-a-lasting-peace",
+            "https://www.aljazeera.com/news/2026/12/11/putin-and-zelenskyy-support-proposal-for-russia-ukraine-holiday-ceasefire"
+          ]
+        }
+      ],
+      "details": [
+        "泽连斯基说，他与特朗普通话超过50分钟。美国国务卿鲁比奥、美方特使威特科夫和库什纳以及乌方谈判代表乌梅罗夫参与通话。泽连斯基要求团队尽快处理当天提出的细节。",
+        "泽连斯基列出的窗口为12月24日至26日、12月31日至1月2日，以及1月6日至8日。按他公布的说法，三个窗口均在讨论。特朗普较早说明，俄方同意后两段，圣诞节前后的一段仍有待商定。",
+        "泽连斯基确认双方团队在准备一场换俘，称规模将是本轮战争以来最大，并表示希望尽快实施。特朗普公开给出的安排是每方1,702人，合计3,404人。俄总统助理乌沙科夫说，人员拟于12月15日至16日返乡。具体执行仍待确认。",
+        "《基辅独立报》报道，泽连斯基还邀请特朗普访问乌克兰。他希望短暂的节日安排能为长期谈判创造机会。各方公开表态目前仍集中在拟议日期和磋商进度，未共同公布具体执行条款。"
+      ]
+    }
+  ],
+  "coverage": {
+    "included": [
+      "国际政治与外交"
+    ],
+    "gaps": [
+      "12频道、11地区、72小时为部分覆盖。"
+    ]
+  },
+  "market": [],
+  "schedule": [],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 1
+  }
+}
