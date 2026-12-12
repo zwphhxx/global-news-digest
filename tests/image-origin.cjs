@@ -31,3 +31,25 @@ for (const origin of [proxy, "https://zwphhxx.github.io"]) {
     assert.equal(site.retryOriginal({target}),false);
   }
 }
+
+const primary = "https://photos.example.org";
+const thumb = "/media/thumbs/" + "a".repeat(64) + "-320.webp";
+const pending = path.replace("aaaa", "cccc");
+for (const preferBackup of [false, true]) {
+  const config = {base:primary, fallback:base, direct:true, preferBackup, proxy, reader,
+    allow:false, paths:[pending.slice(1)], exceptions:[(preferBackup ? thumb : path).slice(1)]};
+  const site = vm.createContext({URL,document:{},location:{origin:proxy}});
+  vm.runInContext(source.replace("const imageRoute = null;", "const imageRoute = "+JSON.stringify(config)+";"),site);
+  assert.equal(site.routedImage(path),base+path);
+  assert.equal(site.routedImage(thumb),primary+thumb);
+  assert.equal(site.routedImage(pending),reader+pending);
+  const target = {src:base+path, currentSrc:primary+thumb, dataset:{}, removeAttribute(k){assert.equal(k,"srcset")}};
+  assert.ok(site.retryOriginal({target,stopImmediatePropagation(){}}));
+  assert.equal(target.src,base+thumb);
+  assert.equal(site.retryOriginal({target}),false);
+  const early = {complete:true, naturalWidth:0, src:primary+thumb, dataset:{}, removeAttribute(){}};
+  site.watchImages({querySelectorAll(){return [early]}});
+  assert.equal(early.src,base+thumb);
+  assert.equal(site.retryOriginal({target:{src:base+path,dataset:{}}}),false);
+}
+console.log("R2 fallback verified for responsive images and pre-rendered covers");

@@ -43,31 +43,40 @@ def image_manifest(root):
     return files
 
 
-def configure(root, base, fetch=urlopen, lean=False):
-    files = image_manifest(root)
-    if not base and not lean:
+def verified_paths(files, base, fetch, lean):
+    if not base:
         return set()
+    try:
+        with fetch(base + "/media-index.json", timeout=10) as response:
+            remote = json.loads(response.read(8_000_000))
+        if not isinstance(remote, dict):
+            raise ValueError("Invalid image index")
+        ready = {k for k, v in files.items() if remote.get(k) == v}
+        if lean and ready:
+            # Probe both file classes before omitting any bytes from this build.
+            for group in (sorted(k for k in ready if "/thumbs/" not in k),
+                          sorted(k for k in ready if "/thumbs/" in k)):
+                for key in sorted(set(group[:1] + group[-1:])):
+                    with fetch(f"{base}/{key}", timeout=12) as response:
+                        if hashlib.sha256(response.read()).hexdigest() != files[key]:
+                            raise ValueError(f"Mismatched image: {key}")
+    except (OSError, HTTPException, ValueError) as error:
+        print(f"Image index unavailable, trying remaining sources: {error}")
+        ready = set()
+    return ready
+
+
+def configure(root, base, fetch=urlopen, lean=False, *, backup=None):
+    files = image_manifest(root)
     if base and not re.fullmatch(r"https://[a-zA-Z0-9.-]+(?:/[a-zA-Z0-9_-]+)*", base):
         raise ValueError("Expected HTTPS image site without trailing slash")
-    ready = set()
-    if base:
-        try:
-            with fetch(base + "/media-index.json", timeout=10) as response:
-                remote = json.loads(response.read(8_000_000))
-            if not isinstance(remote, dict):
-                raise ValueError("Invalid image index")
-            ready = {k for k, v in files.items() if remote.get(k) == v}
-            if lean and ready:
-                # Probe both file classes before omitting any bytes from this build.
-                for group in (sorted(k for k in ready if "/thumbs/" not in k),
-                              sorted(k for k in ready if "/thumbs/" in k)):
-                    for key in sorted(set(group[:1] + group[-1:])):
-                        with fetch(f"{base}/{key}", timeout=12) as response:
-                            if hashlib.sha256(response.read()).hexdigest() != files[key]:
-                                raise ValueError(f"Mismatched image: {key}")
-        except (OSError, HTTPException, ValueError) as error:
-            print(f"Image index unavailable, keeping all files: {error}")
-            ready = set()
+    primary = verified_paths(files, base, fetch, lean)
+    direct = bool(lean and base and base != MEDIA)
+    secondary = set()
+    if direct and backup is not None and len(primary) < len(files):
+        secondary = verified_paths(files, MEDIA, fetch, lean) - primary
+        backup.update(secondary)
+    ready = primary | secondary
     if not ready and not lean:
         return set()
     if not ready and base:
@@ -76,7 +85,11 @@ def configure(root, base, fetch=urlopen, lean=False):
     allow = len(ready) <= len(missing)
     config = dict(base=base or MEDIA, allow=allow, paths=sorted(ready if allow else missing))
     if lean:
-        config.update(proxy=PROXY, reader=READER, direct=bool(base and base != MEDIA))
+        config.update(proxy=PROXY, reader=READER, direct=direct)
+    if direct:
+        # Encode the smaller set even during a complete R2 outage.
+        config.update(fallback=MEDIA, preferBackup=len(secondary) > len(primary),
+                      exceptions=sorted(min((secondary, primary), key=len)))
     app = root / "app.js"
     source = app.read_text()
     marker = "const imageRoute = null;"
@@ -87,12 +100,12 @@ def configure(root, base, fetch=urlopen, lean=False):
     return ready
 
 
-def export_pages(root, destination, base, ready):
+def export_pages(root, destination, base, ready, *, backup=frozenset()):
     """Copy a fresh deployment, never remove local originals or frozen data."""
     from reader_media import capacity
 
     files = json.loads((root / "media-index.json").read_bytes())
-    if not ready.issubset(files):
+    if not backup.issubset(ready) or not ready.issubset(files):
         raise ValueError("Unknown media in export")
     if destination.resolve().is_relative_to(root.resolve()):
         raise ValueError("Export must be outside the build tree")
@@ -102,7 +115,7 @@ def export_pages(root, destination, base, ready):
         key = match[1]
         if key not in files:
             raise ValueError(f"Missing article image {key}")
-        origin = base if key in ready else READER
+        origin = MEDIA if key in backup else base if key in ready else READER
         return f'src="{origin}/{key}"'
 
     for path in root.rglob("*"):
@@ -117,6 +130,8 @@ def export_pages(root, destination, base, ready):
             copy2(path, target)
     info = {"origin": base, "external": len(ready), "pending": len(files) - len(ready),
             "savedBytes": sum((root / k).stat().st_size for k in ready)}
+    if base and base != MEDIA:
+        info.update(primary=len(ready) - len(backup), fallback=MEDIA, fallbackCount=len(backup))
     (destination / "media-status.json").write_text(json.dumps(info))
     print("Media export", info)
     history = os.getenv("GND_CAPACITY_HISTORY")
