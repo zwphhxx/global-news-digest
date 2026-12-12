@@ -1,0 +1,226 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261212t0124z",
+  "windowStart": "2026-12-12T01:00:00Z",
+  "windowEnd": "2026-12-12T01:24:00Z",
+  "publishedAt": "2026-12-12T01:24:09Z",
+  "label": "北京时间12月12日09时独立补报",
+  "counts": {
+    "S": 0,
+    "A": 2,
+    "B": 0,
+    "C": 0
+  },
+  "total": 2,
+  "crossWindowCount": 2,
+  "story_ids": [
+    "china-winter-storm-interagency-preparations-20261211",
+    "germany-braunschweig-navy-incitement-investigation-20261211"
+  ],
+  "stories": [
+    {
+      "id": "china-winter-storm-interagency-preparations-20261211",
+      "level": "A",
+      "channel": "环境与气候",
+      "region": "中国",
+      "title": "中国多部门和14个省份会商两轮雨雪冰冻防范",
+      "summary": "国家防灾减灾救灾委员会办公室、应急管理部会同交通运输、气象和能源部门及14个重点省份，部署防范两轮雨雪冰冻天气。气象部门预计首轮12月12日开始。",
+      "source": "中国新闻网",
+      "url": "https://www.chinanews.com.cn/gn/2026/12-11/10747118.shtml",
+      "sources": [
+        {
+          "name": "京报网，气象专家访谈与分区预报",
+          "url": "https://news.bjd.com.cn/2026/12/11/12064004.shtml"
+        },
+        {
+          "name": "中国新闻网转引中央气象台预报",
+          "url": "https://www.chinanews.com.cn/sh/2026/12-11/10746638.shtml"
+        }
+      ],
+      "topic": {
+        "id": "china-winter-storms-202612",
+        "label": "中国中东部雨雪冰冻"
+      },
+      "crossWindow": true,
+      "reported": "2026-12-11",
+      "event": "北京时间2026年12月11日会商",
+      "update": "跨窗口补报。14个重点省份和多部门已会商，部署人员密集场所排查和交通、能源等基础设施监测。",
+      "status": "防范工作已部署，降雪强度和冻雨范围仍需随预报更新。",
+      "background": "中央气象台12月11日发布的预报已经记录此前一天内蒙古、河北等地出现雨雪，广东、海南岛等地出现较强降雨。",
+      "why": "部分地区可能连续两轮受雨雪影响。冻雨可在道路和供电设施表面结冰，使交通和保供承压。",
+      "impactScope": "会商覆盖安徽、河南、湖北等14个重点省份。预报指向中国中东部，局地降雪、冻雨强度有差异。",
+      "impact": "部门已组织会商并布置隐患排查、预警和保供监测。道路通行和供电是否受影响取决于各地实际降水和结冰情况。",
+      "watch": "关注12月12日至15日首轮地方预警，以及第二轮前各地发布的应急响应、交通和保供信息。",
+      "evidence": "中新网转引应急管理部消息，确认会商及部署。京报网访谈提供气象预报细节，中央气象台预报提供既往天气实况与趋势。",
+      "contextSources": {
+        "background": [
+          "https://www.chinanews.com.cn/sh/2026/12-11/10746638.shtml"
+        ],
+        "why": [
+          "https://www.chinanews.com.cn/gn/2026/12-11/10747118.shtml",
+          "https://news.bjd.com.cn/2026/12/11/12064004.shtml"
+        ],
+        "impactScope": [
+          "https://www.chinanews.com.cn/gn/2026/12-11/10747118.shtml",
+          "https://news.bjd.com.cn/2026/12/11/12064004.shtml"
+        ],
+        "impact": [
+          "https://www.chinanews.com.cn/gn/2026/12-11/10747118.shtml",
+          "https://news.bjd.com.cn/2026/12/11/12064004.shtml"
+        ],
+        "evidence": [
+          "https://www.chinanews.com.cn/gn/2026/12-11/10747118.shtml",
+          "https://news.bjd.com.cn/2026/12/11/12064004.shtml",
+          "https://www.chinanews.com.cn/sh/2026/12-11/10746638.shtml"
+        ]
+      },
+      "glossary": [
+        {
+          "term": "冻雨",
+          "definition": "温度低于冰点的雨滴落到较冷的地面或物体表面时迅速冻结，可形成一层冰。",
+          "url": "https://zh.wikipedia.org/wiki/凍雨"
+        }
+      ],
+      "homepagePriority": 2,
+      "sections": [
+        {
+          "title": "交通、能源和人员密集场所纳入防范",
+          "paragraphs": [
+            "中新网转引应急管理部消息称，12月11日的专题会商有交通运输部、中国气象局、国家能源局和安徽、河南、湖北等14个重点省份参加。有关部门要求各地监测路网、电网、通信和供水供暖，并准备必要的抢险队伍与装备。",
+            "会商还要求各地检查医院、养老机构、学校、客运枢纽等人员密集场所，以及大跨度建筑、危旧房屋和农业大棚的积雪压塌风险。是否启动应急响应，由各地结合风险研判决定。"
+          ],
+          "sourceUrls": [
+            "https://www.chinanews.com.cn/gn/2026/12-11/10747118.shtml"
+          ]
+        },
+        {
+          "title": "两轮过程部分落区可能重叠",
+          "paragraphs": [
+            "京报网采访的气象专家预计，两轮过程分别在12月12日至15日和17日至20日出现。第一轮期间，河南南部、湖北西北部等地个别站点的累计降雪量或单日雪量可能接近或突破历史同期极值。",
+            "12月14日至15日，湖北、湖南、贵州和重庆部分地区可能出现冻雨，第二轮部分地区仍有冻雨风险。专家指出，具体强度和落区仍有不确定性，预警需随天气演变更新。"
+          ],
+          "sourceUrls": [
+            "https://news.bjd.com.cn/2026/12/11/12064004.shtml",
+            "https://www.chinanews.com.cn/sh/2026/12-11/10746638.shtml"
+          ]
+        }
+      ],
+      "details": [
+        "中新网转引应急管理部消息称，12月11日的专题会商有交通运输部、中国气象局、国家能源局和安徽、河南、湖北等14个重点省份参加。有关部门要求各地监测路网、电网、通信和供水供暖，并准备必要的抢险队伍与装备。",
+        "会商还要求各地检查医院、养老机构、学校、客运枢纽等人员密集场所，以及大跨度建筑、危旧房屋和农业大棚的积雪压塌风险。是否启动应急响应，由各地结合风险研判决定。",
+        "京报网采访的气象专家预计，两轮过程分别在12月12日至15日和17日至20日出现。第一轮期间，河南南部、湖北西北部等地个别站点的累计降雪量或单日雪量可能接近或突破历史同期极值。",
+        "12月14日至15日，湖北、湖南、贵州和重庆部分地区可能出现冻雨，第二轮部分地区仍有冻雨风险。专家指出，具体强度和落区仍有不确定性，预警需随天气演变更新。"
+      ]
+    },
+    {
+      "id": "germany-braunschweig-navy-incitement-investigation-20261211",
+      "level": "A",
+      "channel": "社会、文化与公共政策",
+      "region": "欧洲",
+      "title": "德国警方调查两名海军人员涉煽动仇恨，国防部长回应",
+      "summary": "不伦瑞克警方12月11日通报，两名德国海军人员因涉嫌在卡拉OK活动中喊出煽动仇恨的口号而被启动刑事程序。德国国防部长表示将彻查。",
+      "source": "德国不伦瑞克警方",
+      "url": "https://www.presseportal.de/blaulicht/pm/11554/6408165",
+      "sources": [
+        {
+          "name": "德国北部广播公司，警方说法及国防部长回应",
+          "url": "https://www.ndr.de/nachrichten/niedersachsen/braunschweig_harz_goettingen/volksverhetzende-parolen-bei-karaoke-ermittlungen-gegen-soldaten,bundeswehr-1324.html"
+        },
+        {
+          "name": "埃菲社，国防部门启动内部调查的说法",
+          "url": "https://efe.com/mundo/2026-12-11/detenidos-soldados-armada-alemana-canticos-extrema-derecha"
+        }
+      ],
+      "topic": {
+        "id": "germany-military-extremism-oversight",
+        "label": "德国军队极端主义监督"
+      },
+      "crossWindow": true,
+      "reported": "2026-12-11",
+      "eventAt": "2026-12-11T00:55:00+01:00",
+      "event": "当地时间2026年12月11日凌晨，警方列示00:55",
+      "update": "跨窗口补报。警方公布刑事程序和留置情况，德国国防部门表示将展开内部调查。",
+      "status": "两人涉案调查已启动，相关行为仍属指控。",
+      "background": "警方称，最初线索来自活动场所的顾客。警方随后依据目击者证词启动刑事程序。",
+      "why": "警方刑事调查之外，军方也启动内部调查，涉及军纪和人员责任。",
+      "impactScope": "警方行动涉及八名德国海军人员，其中两人涉刑事调查，另六人已获释。",
+      "impact": "警方已启动程序并留置两人，国防部门也已回应。是否起诉以及军方是否处分取决于调查结果。",
+      "watch": "关注警方或检方是否公布后续处理，以及国防部门公布的内部调查结果。",
+      "evidence": "警方通报确认程序、人数和现场处置。德国北部广播公司及埃菲社报道国防部长的公开回应，两家媒体对这一回应的报道均源于国防部门。",
+      "contextSources": {
+        "background": [
+          "https://www.presseportal.de/blaulicht/pm/11554/6408165"
+        ],
+        "why": [
+          "https://www.ndr.de/nachrichten/niedersachsen/braunschweig_harz_goettingen/volksverhetzende-parolen-bei-karaoke-ermittlungen-gegen-soldaten,bundeswehr-1324.html",
+          "https://efe.com/mundo/2026-12-11/detenidos-soldados-armada-alemana-canticos-extrema-derecha"
+        ],
+        "impactScope": [
+          "https://www.presseportal.de/blaulicht/pm/11554/6408165"
+        ],
+        "impact": [
+          "https://www.presseportal.de/blaulicht/pm/11554/6408165",
+          "https://www.ndr.de/nachrichten/niedersachsen/braunschweig_harz_goettingen/volksverhetzende-parolen-bei-karaoke-ermittlungen-gegen-soldaten,bundeswehr-1324.html",
+          "https://efe.com/mundo/2026-12-11/detenidos-soldados-armada-alemana-canticos-extrema-derecha"
+        ],
+        "evidence": [
+          "https://www.presseportal.de/blaulicht/pm/11554/6408165",
+          "https://www.ndr.de/nachrichten/niedersachsen/braunschweig_harz_goettingen/volksverhetzende-parolen-bei-karaoke-ermittlungen-gegen-soldaten,bundeswehr-1324.html",
+          "https://efe.com/mundo/2026-12-11/detenidos-soldados-armada-alemana-canticos-extrema-derecha"
+        ]
+      },
+      "glossary": [
+        {
+          "term": "煽动仇恨",
+          "aliases": [
+            "Volksverhetzung"
+          ],
+          "definition": "在德国刑法中，指对特定人群煽动仇恨或号召以暴力、任意手段对待这些人群等行为，具体适用由《德国刑法》第130条规定。",
+          "url": "https://en.wikipedia.org/wiki/Volksverhetzung"
+        }
+      ],
+      "sections": [
+        {
+          "title": "警方依据目击者证词启动程序",
+          "paragraphs": [
+            "不伦瑞克警方通报，当天凌晨有顾客向巡逻警员反映附近场所内八名海军人员的行为。警方称，其中两人涉嫌在卡拉OK活动中喊出煽动仇恨的口号。",
+            "警方增派人员，在同军警联系后将八人带到警局。据通报，警方依据目击者证词对两人启动刑事程序，并因两人在处置期间的行为将其留置，其余六人获释。"
+          ],
+          "sourceUrls": [
+            "https://www.presseportal.de/blaulicht/pm/11554/6408165"
+          ]
+        },
+        {
+          "title": "国防部门调查人员行为",
+          "paragraphs": [
+            "德国北部广播公司引述国防部长鲍里斯·皮斯托里乌斯说，他将彻查此事。如果指控得到证实，军方和民事刑事执法机关都将采取行动。埃菲社引述国防部门说法称，军方已启动内部调查。"
+          ],
+          "sourceUrls": [
+            "https://www.ndr.de/nachrichten/niedersachsen/braunschweig_harz_goettingen/volksverhetzende-parolen-bei-karaoke-ermittlungen-gegen-soldaten,bundeswehr-1324.html",
+            "https://efe.com/mundo/2026-12-11/detenidos-soldados-armada-alemana-canticos-extrema-derecha"
+          ]
+        }
+      ],
+      "details": [
+        "不伦瑞克警方通报，当天凌晨有顾客向巡逻警员反映附近场所内八名海军人员的行为。警方称，其中两人涉嫌在卡拉OK活动中喊出煽动仇恨的口号。",
+        "警方增派人员，在同军警联系后将八人带到警局。据通报，警方依据目击者证词对两人启动刑事程序，并因两人在处置期间的行为将其留置，其余六人获释。",
+        "德国北部广播公司引述国防部长鲍里斯·皮斯托里乌斯说，他将彻查此事。如果指控得到证实，军方和民事刑事执法机关都将采取行动。埃菲社引述国防部门说法称，军方已启动内部调查。"
+      ]
+    }
+  ],
+  "coverage": {
+    "included": [
+      "环境与气候",
+      "社会、文化与公共政策"
+    ],
+    "gaps": [
+      "12频道、11地区、72小时及顺延7日为部分覆盖。"
+    ]
+  },
+  "market": [],
+  "schedule": [],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 2
+  }
+}
