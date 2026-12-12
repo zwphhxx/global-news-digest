@@ -5,6 +5,13 @@ from hashlib import sha256
 import json
 import re
 
+if __package__:
+    from .image_origin import MEDIA
+    from .reader_media import LOCAL
+else:
+    from image_origin import MEDIA
+    from reader_media import LOCAL
+
 FIELDS = {
     "科技": r"芯片|半导体|人工智能|大模型|数据中心|高带宽内存|英伟达|算力|晶圆|OpenAI|Rapidus|\bAI\b",
     "商业": r"收购|增发|回购|审批|股权|上市|募资|定增|资本开支|盈利|财报|营收|并购|债券",
@@ -18,6 +25,8 @@ GROUPS = {"科技": "人工智能与软件 半导体与先进制造", "商业": 
 VALID = re.compile(r"[a-z0-9][a-z0-9-]{0,195}")
 WINDOW = 14
 LIMIT = 360
+PHOTO_LABELS = {"reference": "资料图", "reference-photo": "资料图",
+                "editorial-illustration": "AI 插画", "event-photo": "现场图"}
 
 
 def tags(title, channel="", kind="news"):
@@ -34,7 +43,22 @@ def stamp(item):
     return datetime.fromisoformat(item["windowEnd"].replace("Z", "+00:00"))
 
 
-def inventory(records, lead, catalog, examples):
+def preview(item, files):
+    """Use the article's own cover. Never infer that a derivative exists."""
+    media = item.get("media")
+    cover = media.get("cover") if isinstance(media, dict) else None
+    url = cover.get("url") if isinstance(cover, dict) else None
+    match = LOCAL.fullmatch(url) if isinstance(url, str) else None
+    if not match or (files is not None and url[1:] not in files):
+        return {}
+    photo = {"photo": url, "photoLabel": PHOTO_LABELS.get(cover.get("kind"), "配图")}
+    thumb = f"media/thumbs/{match[1]}-320.webp"
+    if files is not None and thumb in files:
+        photo["thumb"] = "/" + thumb
+    return photo
+
+
+def inventory(records, lead, catalog, examples, *, files=None):
     if not records:
         return {"schema": 1, "items": [], "notes": {}}
     latest = max(stamp(r["item"]) for r in records)
@@ -65,7 +89,8 @@ def inventory(records, lead, catalog, examples):
         used.update(hints[:3])
         rows.append({"id": key, "title": title, "time": i["windowEnd"], "kind": i["kind"],
                      "tags": tags(title, i.get("channel"), i["kind"]), "level": i.get("importance"),
-                     "terms": hints[:3], "source": token(refs[0]), "keys": sorted(identities)})
+                     "terms": hints[:3], "source": token(refs[0]), "keys": sorted(identities),
+                     **preview(i, files)})
         if i["kind"] == "voice" and r["body"].get("sourceBrief"):
             rows[-1]["brief"] = True
         if len(rows) == LIMIT:
@@ -83,13 +108,26 @@ def inventory(records, lead, catalog, examples):
             "items": rows, "notes": notes}
 
 
-def build_supply(content, output, records):
+def build_supply(content, output, records, *, origin=None, ready=None, backup=frozenset()):
     def read(path):
         return json.loads(path.read_bytes()) if path.exists() else {}
     home = read(output / "home-index.json")
     glossary = read(content / "identity/reading-catalog.json").get("glossary", [])
     examples = read(content / "identity/knowledge-notes.json").get("examples", {})
-    doc = inventory(records, home.get("leadId"), glossary, examples)
+    files = read(output / "media-index.json") if ready is not None else None
+    doc = inventory(records, home.get("leadId"), glossary, examples, files=files)
+    # Follow export_pages for these covers only. Encode the most common route once.
+    if origin and ready:
+        routes = {}
+        for row in doc["items"]:
+            for field in ("photo", "thumb"):
+                if path := row.get(field):
+                    key = path[1:]
+                    routes[path] = "backup" if key in backup else "base" if key in ready else "local"
+        if routes:
+            default = Counter(routes.values()).most_common(1)[0][0]
+            doc["media"] = {"base": origin, "backup": MEDIA, "default": default,
+                            "paths": {path: via for path, via in routes.items() if via != default}}
     (output / "reading-supply.json").write_text(json.dumps(doc, ensure_ascii=False, separators=(",", ":")))
     page = output / "read.html"
     if page.exists():

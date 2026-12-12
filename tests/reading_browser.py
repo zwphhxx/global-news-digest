@@ -3,6 +3,7 @@ from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 import json
+import re
 import shutil
 import sys
 from threading import Thread
@@ -227,14 +228,38 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Silent, directory=str(root)))
     stream.set_default_timeout(7000)
     stream.on("pageerror",lambda err: errors.append(str(err)))
     stream.route("**/*", lambda route: route.continue_() if route.request.url.startswith(base) else route.abort())
-    stream.goto(base+"read.html")
+    supply = json.loads((root / "reading-supply.json").read_bytes())
+    # The hourly lead may have no image. Use an actual illustrated article from
+    # this release and keep its photo local even when Pages offloads it to a CDN.
+    def cover_sample():
+        for row in supply["items"]:
+            item = json.loads((root / "articles" / row["id"] / "item.json").read_bytes())["item"]
+            photo = (item.get("media") or {}).get("cover")
+            if not photo or len(row["title"]) > 19 or len(item.get("summary") or "") > 78:
+                continue
+            path = photo["url"].lstrip("/")
+            if not re.fullmatch(r"media/[a-f0-9]{64}\.(?:webp|png|jpe?g)", path):
+                continue
+            for directory in (root, Path("reader-dist")):
+                if (directory / path).is_file():
+                    return row, path, directory / path
+        raise AssertionError("No recent illustrated article available for the cover check")
+
+    sample, photo_path, photo_file = cover_sample()
+    photo_match = "**/" + photo_path
+    stream.route(photo_match, lambda route: route.fulfill(path=str(photo_file)))
+    sample_url = base+"read.html?start="+sample["id"]
+    stream.goto(sample_url)
     stream.locator("#next .next").wait_for()
+    stream.wait_for_function("document.querySelector('.immersive figure img')?.naturalWidth > 0")
+
     def check_responsive():
         for width, height in [(320,568),(375,667),(390,844),(430,932),(667,375),(700,880),
                               (701,880),(768,1024),(1024,768),(1440,900),(1920,1080)]:
             stream.set_viewport_size({"width":width,"height":height})
             assert stream.evaluate("document.documentElement.scrollWidth <= innerWidth+1"), width
             assert stream.evaluate("""() => Array.from(document.querySelectorAll('nav button')).every(el => {
+                if(!el.getClientRects().length) return true;
                 const box=el.getBoundingClientRect();
                 return box.width>=43.9 && box.height>=43.9 && box.right<=innerWidth &&
                     el.scrollWidth<=el.clientWidth+1;
@@ -251,6 +276,44 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Silent, directory=str(root)))
                 }"""), width
     stream.wait_for_function("Array.from(document.images).every(img=>img.complete)")
     check_responsive()
+    # Compare the first-screen composition against the two prototype canvases.
+    # A side-by-side magazine layout also passes horizontal overflow checks.
+    hero = stream.locator(".immersive")
+    progress = hero.locator(".progress")
+    preview = hero.locator("[data-act=next]")
+    for width, height, min_photo in [(390,844,.65), (1440,900,.95)]:
+        stream.set_viewport_size({"width":width,"height":height})
+        stream.evaluate("scrollTo(0,0)")
+        image = hero.locator("figure img").bounding_box()
+        title = hero.locator("h1").bounding_box()
+        assert image["x"] <= 1 and image["width"] >= width-2, (width, image)
+        assert image["y"] <= 1 and image["height"] >= min_photo * height, (height, image)
+        assert image["y"] <= title["y"] + title["height"]/2 <= image["y"] + image["height"], (image, title)
+        color = hero.locator("h1").evaluate("el=>getComputedStyle(el).color")
+        assert min(map(int, re.findall(r"[0-9]+", color)[:3])) >= 240, color
+        assert progress.locator("button").count() == 5
+        assert progress.locator("button[aria-current=step]").count() == 1
+        for control in (progress, preview, hero.locator("[data-act=copy]")):
+            box = control.bounding_box()
+            assert box and 0 <= box["y"] < box["y"] + box["height"] <= height+1, (width, box)
+
+    # Cover and end-of-article links must follow the same next story.
+    predicted = stream.locator("#next .next").text_content().removesuffix(" →")
+    assert predicted and predicted in preview.get_attribute("aria-label")
+    bookmark = stream.locator("[data-act=bookmark]:visible")
+    bookmark.click()
+    assert bookmark.get_attribute("aria-pressed") == "true"
+    preview.click()
+    stream.wait_for_function("t=>document.querySelector('.immersive h1')?.textContent===t", arg=predicted)
+    assert progress.locator("button").nth(1).get_attribute("aria-current") == "step"
+    stream.go_back()
+    stream.wait_for_function("t=>document.querySelector('.immersive h1')?.textContent===t", arg=sample["title"])
+    assert progress.locator("button").first.get_attribute("aria-current") == "step"
+    assert bookmark.get_attribute("aria-pressed") == "true"
+    bookmark.click()
+    assert bookmark.get_attribute("aria-pressed") == "false"
+    hero.locator("[data-act=copy]").click()
+    stream.wait_for_function("scrollY > 0 && document.querySelector('#body').getBoundingClientRect().top < innerHeight")
     # A scroll alone must not advance. Only a second vertical gesture at the end does.
     stream.set_viewport_size({"width":390,"height":750})
     start_url = stream.url
@@ -288,6 +351,7 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Silent, directory=str(root)))
     stream.locator("#body").wait_for()
     stream.locator("nav [data-act=magazine]").click()
     stream.locator(".catalog .cover").wait_for()
+    assert hero.count() == 0
     stream.wait_for_function("Array.from(document.images).every(img=>img.complete)")
     check_responsive()
     stream.emulate_media(color_scheme="dark")
@@ -301,16 +365,36 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Silent, directory=str(root)))
             el.getBoundingClientRect().bottom<=innerHeight+1""")
         stream.keyboard.press("Escape")
     # A synthetic translated source brief stays in this browser context only.
-    brief_row = next(r for r in json.loads((root/"reading-supply.json").read_bytes())["items"] if r["kind"]=="voice")
+    brief_row = next(r for r in supply["items"] if r["kind"]=="voice" and r["id"] != sample["id"])
+    for key in ("photo", "thumb", "photoLabel"):
+        brief_row.pop(key, None)
+    stream.route(base+"reading-supply.json", lambda route: route.fulfill(json=supply))
     body_path = "articles/"+brief_row["id"]+"/item.json"
     fixture = json.loads((root/body_path).read_bytes())
+    fixture["item"].pop("media",None)
     fixture["body"]["sourceBrief"] = {"translated":True, "title":"LongSourceHeadline"*9}
     fixture["item"]["sourcePublishedAt"] = brief_row["time"]
     stream.route(base+body_path, lambda route:route.fulfill(json=fixture))
     stream.goto(base+"read.html?start="+brief_row["id"])
     stream.locator(".origin a").wait_for()
     assert stream.locator(".origin a").get_attribute("href") == fixture["item"]["sources"][0]["url"]
+    assert stream.locator(".immersive.plain h1").text_content() == brief_row["title"]
     check_responsive()
+    # A failed image request also leaves a readable title and working navigation.
+    stream.unroute(base+body_path)
+    stream.unroute(base+"reading-supply.json")
+    stream.unroute(photo_match)
+    stream.route("**/media/**", lambda route: route.abort())
+    stream.goto(sample_url)
+    stream.locator(".immersive.plain h1").wait_for()
+    assert hero.locator("h1").text_content() == sample["title"]
+    assert preview.is_visible()
+    stream.goto(base+"read.html?mode=magazine")
+    stream.locator(".catalog .cover").wait_for()
+    assert hero.count() == 0
+    stream.goto(base+"read.html")
+    stream.locator("#next .next").wait_for()
+    assert hero.is_visible()
     stream.close()
     assert not errors, errors
     browser.close()

@@ -224,7 +224,6 @@ def prepare(content, output, *, frontend=ROOT / "frontend", thumbnails=False, pa
     })
     promotions = read_json(content / "identity/homepage-legacy.json", {"entries": {}})
     write_indexes(output, records, promotions["entries"])
-    build_supply(content, output, records)
     if pending:
         print(f"{len(pending)} cross-column event matches need review:")
         for candidate in pending:
@@ -233,11 +232,13 @@ def prepare(content, output, *, frontend=ROOT / "frontend", thumbnails=False, pa
     recent = recent_news(archive, overlays)
     recent_path = output / "news-recent.json"
     recent_path.write_text(json.dumps(recent, ensure_ascii=False, separators=(",", ":")))
+    origin = ready = None
+    backup = set()
     if thumbnails:
         add_thumbnails(output)
         origin = os.getenv("GND_IMAGE_ORIGIN")
-        backup = set()
         ready = configure(output, origin, lean=pages is not None, backup=backup)
+    build_supply(content, output, records, origin=origin, ready=ready, backup=backup)
     for column in ("voices-reports", "company-reports"):
         write_report_front(output, column)
     page = output / "index.html"

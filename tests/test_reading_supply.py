@@ -1,12 +1,14 @@
 from datetime import datetime, timezone
 import json
 import os
+from pathlib import Path
 import sqlite3
+from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
 from backend.reading_brief import briefing, reserve
-from backend.reading_supply import inventory
+from backend.reading_supply import build_supply, inventory
 from backend.source_radar import FEEDS, collect, init, candidates, canonical
 
 NOW = datetime(2026, 12, 13, 1, tzinfo=timezone.utc)
@@ -34,6 +36,52 @@ class ReadingSupplyTest(unittest.TestCase):
         self.assertEqual(doc["digest"], ["晶圆"])
         self.assertIn("贸易", doc["items"][1]["tags"])
         self.assertNotIn("notes", b)
+
+    def test_preview_uses_only_verified_covers_and_available_thumbnails(self):
+        rows = [story(key, key, key) for key in "abcdef"]
+        files = {}
+        for row, kind in zip(rows, ("reference-photo", "editorial-illustration", "event-photo")):
+            digest = row["item"]["contentId"] * 64
+            path = f"media/{digest}.webp"
+            files[path] = digest
+            row["item"]["media"] = {"cover": {"url": "/" + path, "kind": kind}}
+        thumb = "media/thumbs/" + "a" * 64 + "-320.webp"
+        files[thumb] = "1" * 64
+        rows[3]["item"]["media"] = {"cover": {"url": "//example.org/photo.jpg"}}
+        rows[4]["item"]["media"] = {"cover": {"url": "/media/" + "e" * 64 + ".jpg"}}
+        before = json.dumps(rows)
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "media-index.json").write_text(json.dumps(files))
+            supply = root / "reading-supply.json"
+            primary, secondary, pending = list(files)[:3]
+            ready = {primary, secondary, thumb}
+            build_supply(root, root, rows, origin="https://images.example.org",
+                         ready=ready, backup={secondary})
+            doc = json.loads(supply.read_bytes())
+            a, b, c, *other = doc["items"]
+            self.assertEqual([r["photoLabel"] for r in (a, b, c)], ["资料图", "AI 插画", "现场图"])
+            self.assertEqual(a["photo"], "/" + primary)
+            self.assertEqual(a["thumb"], "/" + thumb)
+            self.assertNotIn("thumb", b)
+            self.assertTrue(all("photo" not in row and "thumb" not in row for row in other))
+            self.assertEqual(doc["media"]["default"], "base")
+            self.assertEqual(doc["media"]["paths"], {"/" + secondary: "backup", "/" + pending: "local"})
+            build_supply(root, root, rows, ready=set())
+            local = json.loads(supply.read_bytes())
+            self.assertNotIn("media", local)
+            self.assertEqual(local["items"], doc["items"])
+        self.assertEqual(json.dumps(rows), before)
+
+    def test_preview_preserves_limit_without_image_manifest(self):
+        rows = [story(str(i), str(i), str(i)) for i in range(370)]
+        path = "/media/" + "0" * 64 + ".jpeg"
+        rows[0]["item"]["media"] = {"cover": {"url": path}}
+        doc = inventory(rows, None, [], {})
+        self.assertEqual(len(doc["items"]), 360)
+        self.assertEqual(doc["items"][0]["photo"], path)
+        self.assertNotIn("thumb", doc["items"][0])
+        self.assertNotIn("media", doc)
 
     def setUp(self):
         self.db = sqlite3.connect(":memory:")
