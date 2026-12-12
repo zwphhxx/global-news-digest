@@ -47,9 +47,13 @@ jobs:
       - name: Record checkout base
         id: base
         run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - name: Stage images outside Git
+        if: github.ref == 'refs/heads/main'
+        run: echo 'GND_MEDIA_INTAKE=release' >> "$GITHUB_ENV"
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - run: python backend/media_intake.py hydrate
       - name: Install image decoder
         if: env.GND_PREVIEW != 'true'
         run: python -m pip install 'Pillow==12.2.0'
@@ -64,9 +68,12 @@ jobs:
         run: python backend/prepare_reader.py
       - name: Commit validated news and media
         id: commit
+        env:
+          GH_TOKEN: ${{ github.token }}
         if: env.GND_PREVIEW != 'true'
         run: |
-          git add -- content/editions content/media
+          python backend/media_intake.py publish
+          git add -- content/editions
           if [[ -d content/additions/photo ]]; then git add -- content/additions/photo; fi
           if git diff --cached --quiet; then exit 0; fi
           git config user.name 'github-actions[bot]'
@@ -102,11 +109,11 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/news-recovery"
           if [[ -n "$CANDIDATE_SHA" ]]; then
-            git diff --binary "$BASE_SHA" "$CANDIDATE_SHA" -- content/editions content/additions/photo content/media > "$RUNNER_TEMP/news-recovery/news.patch"
+            git diff --binary "$BASE_SHA" "$CANDIDATE_SHA" -- content/editions content/additions/photo content/media content/media-refs > "$RUNNER_TEMP/news-recovery/news.patch"
           else
             git add -N -- content/editions content/media
             if [[ -d content/additions/photo ]]; then git add -N -- content/additions/photo; fi
-            git diff --binary "$BASE_SHA" -- content/editions content/additions/photo content/media > "$RUNNER_TEMP/news-recovery/news.patch"
+            git diff --binary "$BASE_SHA" -- content/editions content/additions/photo content/media content/media-refs > "$RUNNER_TEMP/news-recovery/news.patch"
           fi
           if [[ -f "$RUNNER_TEMP/news-manifest.json" ]]; then
             cp "$RUNNER_TEMP/news-manifest.json" "$RUNNER_TEMP/news-recovery/"

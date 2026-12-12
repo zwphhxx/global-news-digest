@@ -10,6 +10,7 @@ from shutil import copyfile, copyfileobj
 import subprocess
 from tempfile import NamedTemporaryFile, TemporaryDirectory
 
+import media_intake
 from check_release import assets
 from editorial_rules import VERSION as RULES_VERSION
 from edition_validation import fingerprint, public_url, read_news_archive, timestamp, validate
@@ -180,6 +181,8 @@ class Store:
             if sha256(cache.read_bytes()).hexdigest() != digest:
                 raise ValueError(f"Corrupt queued media: {item.name}")
             included[item.name] = digest
+        if included and media_intake.enabled():
+            media_intake.publish([self.path / "media" / name for name in included])
         image_backlog = sorted(set(pending_images))
         if any(not isinstance(value, str) or not re.fullmatch(r"[a-z0-9][a-z0-9._-]{0,195}", value)
                for value in image_backlog):
@@ -319,9 +322,13 @@ def apply_packet(root, store, packet):
                        for section in row["sections"]) for row in reports):
             raise ValueError("Company cover cannot resolve its frozen story")
     changed = [path]
+    media_intake.hydrate(root / "content")
     for name, digest in packet["media"].items():
         medium = MEDIA.fullmatch(name)
         cached = store.path / "media" / name
+        if medium and not cached.exists() and media_intake.enabled():
+            cached.parent.mkdir(parents=True, exist_ok=True)
+            cached.write_bytes(media_intake.read_copy(name))
         if not medium or medium[1] != digest or sha256(cached.read_bytes()).hexdigest() != digest:
             raise ValueError(f"Corrupt queued media: {name}")
         relative = Path("content", "media", name)
@@ -330,7 +337,11 @@ def apply_packet(root, store, packet):
             raise ValueError(f"Content-addressed media conflict: {name}")
         existing.parent.mkdir(parents=True, exist_ok=True)
         copyfile(cached, existing)
-        changed.append(relative)
+        if media_intake.enabled():
+            media_intake.record(root / "content", [name])
+            changed.append(Path("content/media-refs", name + ".json"))
+        else:
+            changed.append(relative)
     for url in assets(packet["payload"]):
         if not (root / "content" / url.lstrip("/")).is_file():
             raise ValueError("A frozen package references absent media. Record missing covers separately.")
@@ -458,7 +469,8 @@ def persist_git_state(store):
     staged = git(store.path, "diff", "--cached", "--name-only", "-z").split("\0")
     if any(Path(name).parts[0] not in allowed for name in staged if name):
         raise ValueError("Dedicated state index contains unrelated staged paths")
-    entries = [name for name in ("runs", "queue", "media") if (store.path / name).exists()]
+    entries = [name for name in ("runs", "queue", "media") if (store.path / name).exists()
+               and (name != "media" or not media_intake.enabled())]
     if entries:
         git(store.path, "add", "--", *entries)
         if git(store.path, "diff", "--cached", "--name-only"):
