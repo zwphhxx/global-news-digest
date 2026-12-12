@@ -58,6 +58,42 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Silent, directory=str(root)))
     page.route("**/*", lambda route: route.continue_() if route.request.url.startswith(base) else route.abort())
     errors = []
     page.on("pageerror", lambda e: errors.append(str(e)))
+    # Exercise the actual masthead cascade, including hover, keyboard and dark mode.
+    page.goto(base)
+    brand = page.locator(".brand")
+    tails = brand.locator(".brand-tail")
+    def wait_wordmark(opened):
+        page.wait_for_function("""open => [...document.querySelectorAll('.brand-tail')].every(el =>
+            Number(getComputedStyle(el).opacity) === Number(open) &&
+            (open ? el.clientWidth > 0 && el.firstElementChild.scrollWidth <= el.clientWidth+1
+                  : el.clientWidth === 0))""", arg=opened)
+
+    for width in (320, 390, 560, 768, 1001, 1100, 1200, 1440):
+        page.set_viewport_size({"width":width, "height":820})
+        page.mouse.move(1, 200)
+        wait_wordmark(False)
+        nav = page.locator(".masthead-nav").bounding_box()
+        tools = page.locator(".masthead-tools").bounding_box()
+        brand.hover()
+        wait_wordmark(width >= 560)
+        box = brand.bounding_box()
+        assert box["x"] + box["width"] <= (nav if width > 1000 else tools)["x"], (width, box, nav, tools)
+        assert nav == page.locator(".masthead-nav").bounding_box(), width
+        assert tools == page.locator(".masthead-tools").bounding_box(), width
+        assert tails.count() == 3
+    assert tails.first.evaluate("el => getComputedStyle(el).transitionDuration") != "0s"
+    page.mouse.move(1, 200)
+    wait_wordmark(False)
+    page.emulate_media(reduced_motion="reduce")
+    page.evaluate("document.documentElement.classList.add('dark')")
+    page.locator(".skip-link").focus()
+    page.keyboard.press("Tab")
+    wait_wordmark(True)
+    assert tails.first.evaluate("el => getComputedStyle(el).transitionDuration") == "0s"
+    assert brand.locator(".brand-mark").evaluate("el => getComputedStyle(el).color === getComputedStyle(el.closest('.brand')).color")
+    page.keyboard.press("Tab")
+    wait_wordmark(False)
+    page.emulate_media(reduced_motion="no-preference")
     for path in pages:
         print("Testing", path or "home", flush=True)
         page.goto(base + path)
