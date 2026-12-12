@@ -104,6 +104,61 @@ def public_bytes(path):
         return response.read()
 
 
+def reading_aliases():
+    return json.loads((ROOT / "content/identity/reading-aliases.json").read_bytes())
+
+
+def company_id(row):
+    return "company--" + (row.get("articleId") or row["eventId"])
+
+
+def matches_copy(expected, actual):
+    # Reading aids, captions and photos are attached when building the reader.
+    derived = {"photo", "glossary", "companies", "brief", "readingLead", "shortTitle", "legacySection", "contentId"}
+    return all(actual.get(key) == value for key, value in expected.items() if key not in derived)
+
+
+def verify_company_report(report, reports):
+    report = deepcopy(report)
+    corrections = correction_rows(ROOT / "frontend")
+    correct_report("company", report, corrections)
+    redirects = reading_aliases()
+    index = json.loads(public_bytes("legacy-index.json"))["entries"]
+    visible = [row for row in report["sections"] if company_id(row) not in redirects]
+    public = next((item for item in reports if item["id"] == report["id"]), None)
+    if visible:
+        if not public or list(map(company_id, public["sections"])) != list(map(company_id, visible)):
+            return False
+        if any(public.get(k) != v for k, v in report.items() if k != "sections"):
+            return False
+    elif public:
+        return False
+    published = {company_id(row): row for item in reports for row in item["sections"]}
+    originals = {}
+    for position, row in enumerate(report["sections"], 1):
+        old = company_id(row)
+        target = redirects.get(old, old)
+        identifier = index[f"company/{report['id']}/{position}"]
+        if identifier != target:
+            return False
+        if old != target:
+            if not originals:
+                for original in read_reports(ROOT / "content/companies"):
+                    correct_report("company", original, corrections)
+                    originals.update({company_id(r): r for r in original["sections"]})
+            row = originals[target]
+            bookmark = json.loads(public_bytes(f"articles/{old}/item.json"))
+            if bookmark["item"].get("canonicalId") != target or not matches_copy(row, bookmark["body"]):
+                return False
+        if not matches_copy(row, published[target]):
+            return False
+        article = json.loads(public_bytes(f"articles/{target}/item.json"))
+        if (article["item"]["title"] != row["title"] or article["item"].get("contentId", target) != target
+                or not matches_copy(row, article["body"])):
+            return False
+    return True
+
+
 def read_public(packet):
     try:
         report = packet["payload"]
@@ -113,21 +168,8 @@ def read_public(packet):
                            for row in item["sections"] if (row.get("articleId") or row["eventId"]) == report["storyId"])
             if section.get("photo") != report["photo"]:
                 return False
-        else:
-            public_report = next(item for item in reports if item["id"] == report["id"])
-            report = deepcopy(report)
-            correct_report("company", report, correction_rows(ROOT / "frontend"))
-            # Supplements can update the reader's photo while the original copy stays frozen.
-            original = {**public_report, "sections": [
-                {key: value for key, value in row.items() if key != "photo"} for row in public_report["sections"]]}
-            if original != report:
-                return False
-            aliases = json.loads(public_bytes("legacy-index.json"))["entries"]
-            for index, row in enumerate(report["sections"], 1):
-                identifier = aliases[f"company/{report['id']}/{index}"]
-                item = json.loads(public_bytes(f"articles/{identifier}/item.json"))
-                if item["item"]["title"] != row["title"] or item["body"]["paragraphs"] != row["paragraphs"]:
-                    return False
+        elif not verify_company_report(report, reports):
+            return False
         for name, expected in packet["media"].items():
             if not public_image_matches(f"media/{name}", expected, public_bytes):
                 return False
@@ -161,7 +203,8 @@ def collect_photos(store, directory, issue, secret):
     report = next((row for row in reports if row["id"] == issue), None)
     if report is None:
         raise ValueError("Company issue does not exist")
-    missing = [row for row in report["sections"] if not row.get("photo")]
+    redirects = reading_aliases()
+    missing = [row for row in report["sections"] if not row.get("photo") and company_id(row) not in redirects]
     missing = [row for row in missing if not receipt_for(
         store, photo_run_id(issue, row.get("articleId") or row["eventId"])).get("packetHash")]
     batch = missing[:9]  # One recovery sheet per issue, persisted before publication.
@@ -219,7 +262,9 @@ def main():
         accepted = collect_due(store, directory, datetime.now(timezone.utc), args.trigger, secret)
         if not accepted:
             # Cover retries cannot block collecting or publishing a qualified new issue.
+            redirects = reading_aliases()
             backlog = next((item for item in store.image_backlog() if item["kind"] == "company"
+                            and "company--" + item["content"] not in redirects
                             and not receipt_for(store, photo_run_id(item["issue"], item["content"])).get("packetHash")), None)
             if backlog and any(report["id"] == backlog["issue"] for report in read_reports(directory)):
                 accepted = collect_photos(store, directory, backlog["issue"], secret)
