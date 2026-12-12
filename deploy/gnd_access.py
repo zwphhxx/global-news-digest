@@ -163,7 +163,7 @@ class Gate(BaseHTTPRequestHandler):
         self.send_header('Content-Type',mime+'; charset=utf-8')
         self.send_header('Content-Length',str(len(data)))
         self.end_headers()
-        if self.command!='HEAD':
+        if data and self.command!='HEAD':
             self.wfile.write(data)
 
     def host_ok(self):
