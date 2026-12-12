@@ -24,6 +24,16 @@ jobs:
         with:
           node-version: '22'
       - run: python3 -m pip install Pillow==12.2.0
+      - name: Reuse verified historical photos
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/reader-history
+          key: reader-history-v1-${{ hashFiles('content/media-history.json') }}
+      - name: Verify or restore the historical photo cache
+        run: |
+          export GND_MEDIA_DIR="$RUNNER_TEMP/reader-history"
+          python3 backend/historical_media.py
+          echo "GND_MEDIA_DIR=$GND_MEDIA_DIR" >> "$GITHUB_ENV"
       - run: python3 -m unittest discover -s tests -v
       - run: python3 backend/build.py
       - run: node --check frontend/app.js

@@ -62,7 +62,8 @@ diff -qr "$work/compact" "$work/restored"
 
 ## 2026-12-12 发稿、归档与恢复
 
-- 新图片先用 GitHub Release 暂存。文件名必须等于内容 SHA-256 加扩展名，按哈希前两位选择暂存标签。确认公网字节一致后只提交 content/media-refs 引用。图片站完成同步后优先从那里恢复。Release 副本暂不自动删除，避免丢失尚未镜像的图片。现有 Git 图片及历史保留。
+- 新图片先用 GitHub Release 暂存。文件名必须等于内容 SHA-256 加扩展名，按哈希前两位选择暂存标签。确认公网字节一致后只提交 content/media-refs 引用。图片站完成同步后优先从那里恢复。Release 副本暂不自动删除，避免丢失尚未镜像的图片。保留 Git 历史。
+- 主站源码移除了 638 张重复原图。content/media-history.json 锁定图片仓库版本和文件名。构建时先查同级 global-news-media/media 目录，也可以用 GND_MEDIA_DIR 指定本地原图目录。缺图时读取固定版本的仓库快照，再按需逐张回读。每张均按 SHA-256 验证，无法恢复时中止发布。历史原图只写入构建目录，无需重新部署 Vercel。
 - R2 使用单独的公开图片桶。设置变量 GND_R2_ENDPOINT、GND_R2_BUCKET、GND_R2_PUBLIC 和密钥 GND_R2_ACCESS_KEY、GND_R2_SECRET_KEY 后，先手动全量运行 Verify optional R2 image mirror。若任何对象同名但哈希不同，先排查副本，禁止直接切换。通过后将 GND_IMAGE_ORIGIN 改为已验证的公开域名（无尾斜杠）并重新运行 Verify。回退到 https://zwphhxx.github.io/global-news-media 即可。备份桶另行配置，不能公开。
 - 新闻归档目录 archive/index.json 只含各日的期次和条数。按北京时间分月存放 archive/YYYY-MM/DD.json，按期和每日页面只取所需日期。正文沿用 articles 下的单篇资料。旧链接、跨期专题和异常降级保留全量归档。
 - Vercel 在线首页和文章页读取源站，超时或上游异常时跳转 /standby/ 对应静态页面。可直接打开 /standby/。静态版只在 Vercel 重新构建时更新，页面标明新闻截止时间，行情、外链等外部服务不保证可用。更新时把 standby-revision.txt 改为已通过校验的主线 SHA，再部署 vercel.json、api/entry.js、standby-revision.txt 和 build-standby.sh。不要将备用版当作最新发布回执。
