@@ -16,6 +16,8 @@ def parts(value):
 def reading_edition(record, edits):
     item, body = record["item"], record["body"]
     kind = item["kind"]
+    if isinstance(body.get("update"), str):
+        record["body"] = body = {**body, "update":clean(body["update"])}
     patch = edits.get(item["contentId"], {})
     sources = [s["url"] for s in item["sources"]]
     if patch and patch["source"] not in sources:
@@ -35,7 +37,7 @@ def reading_edition(record, edits):
         item["shortTitle"] = short
 
     intro = clean(patch.get("lead", item["summary"]))
-    context = body.get("trendContext") or {}
+    context = body.get("trendContext") or body.get("readingContext") or {}
     original = clean(context.get("text"))
     if not patch and kind != "news" and len(intro) > 60:
         first = END.split(intro)[0]
@@ -65,7 +67,10 @@ def reading_edition(record, edits):
         blocks[-1]["rows"].append({"text": text, "refs": urls})
 
     lead_refs = sources[:1] if kind != "news" else []
-    if patch.get("replaceBody"):
+    if patch.get("brief"):
+        if kind != "voice" or not patch.get("lead") or not patch.get("leadRefs"):
+            raise ValueError("A short voice requires a sourced lead")
+    elif patch.get("replaceBody"):
         if not patch.get("notes") or not patch.get("leadRefs"):
             raise ValueError("Replacement requires cited notes and lead")
     elif kind == "news":

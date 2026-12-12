@@ -1,6 +1,9 @@
 import json
 from pathlib import Path
 from unittest import TestCase
+from unittest.mock import Mock
+
+from backend.voices_research import enrich_trends
 
 from backend.reading_edition import reading_edition
 from backend.photo_reuse import incompatible_cover
@@ -47,3 +50,15 @@ class ReadingEdition(TestCase):
         self.assertEqual(self.item["summary"], start)
         self.assertEqual(edition["blocks"][-1]["rows"][0]["text"], ["公开报道列出了前后两个统计口径。"])
         self.assertEqual(edition["leadRefs"], [self.url])
+
+    def test_discussion_background_must_be_cited_and_distinct(self):
+        text = "公开材料说明了调整的原因，参与讨论的人对实施时间存在不同看法。" * 3
+        for url in [self.url, "https://example.org/uncited"]:
+            section = dict(title="会议发言", kind="statement", paragraphs=["公开演讲原文。"], sources=[])
+            report = dict(windowEnd="2026-12-10T00:00:00Z", sections=[section])
+            data = {"reading":[{"index":0,"background":text,"backgroundUrls":[url]}]}
+            response = {"output":[{"type":"web_search_call","action":{"sources":[{"url":self.url}]}},
+                                  {"type":"message","role":"assistant","content":[
+                                      {"type":"output_text","text":json.dumps(data)}]}]}
+            enrich_trends(report, Mock(return_value=response), "test", "model")
+            self.assertEqual("readingContext" in section, url == self.url)

@@ -880,7 +880,7 @@ function startNews(archive, loadHistory, indexed = false) {
     return !query.get("level") || item.importance === query.get("level");
   }
   function relevance(item, words) {
-    const title = searchText(item.title);
+    const title = searchText([item.displayTitle, item.shortTitle, item.title].filter(Boolean).join(" "));
     const terms = searchText(asArray(item.searchTerms).join(" "));
     const source = searchText(asArray(item.sources).map(source => source.label).join(" "));
     const summary = searchText(item.summary);

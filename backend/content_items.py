@@ -231,7 +231,8 @@ def build_sections(kind, reports, identities, corrections):
                 title = report["headline"]
             context = body.get("trendContext") or {}
             summary = body.get("summary") or context.get("text") or next(iter(strings(body.get("paragraphs"))), "")
-            sources = [*body.get("sources", []), *context.get("sources", [])]
+            sources = [*body.get("sources", []), *context.get("sources", []),
+                       *(body.get("readingContext") or {}).get("sources", [])]
             revised = revision_rows.get(position, []) + (revision_rows.get(None, []) if position == 1 else [])
             revision = {"type": "correction", "revisedAt": max(row["revisedAt"] for row in revised),
                         "corrections": revised} if revised else None

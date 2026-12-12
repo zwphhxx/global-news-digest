@@ -24,6 +24,19 @@ NAMES = {"Andy Bruce": "安迪·布鲁斯", "Mike Stone": "迈克·斯通", "Pau
 MODEL_MIRRORS = ("https://data.argosopentech.com/argospm/v1", "https://argos-net.com/v1")
 
 
+# Exact technical titles have meanings that generic machine translation often misses.
+REVIEWED_TITLES = {
+    "aircraft translations": "飞机的平移运动",
+    "fuselage": "飞机机身",
+    "winglets": "翼尖小翼",
+    "free fall without air resistance": "忽略空气阻力时的自由落体",
+    "historical wind tunnel gallery": "历史风洞照片集",
+    "forces on a rocket": "航天科普中的受力分析",
+    "dead rising": "丧尸围城",
+    "lady gaga witcher 4": "Lady Gaga 与《巫师4》",
+}
+
+
 def prepare_models(directory):
     directory.mkdir(parents=True, exist_ok=True)
 
@@ -115,6 +128,8 @@ def chinese_translator(directory):
     def translate(text, region=""):
         if not text:
             return ""
+        if reviewed := REVIEWED_TITLES.get(text.strip().casefold()):
+            return reviewed
         if text in NAMES:
             return NAMES[text]
         source = detect(text, region)

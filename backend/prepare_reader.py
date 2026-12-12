@@ -169,6 +169,8 @@ def prepare(content, output, *, frontend=ROOT / "frontend", thumbnails=False, pa
         section["contentId"] = item["contentId"]
         if "shortTitle" in item:
             section["shortTitle"] = item["shortTitle"]
+        if section.get("paragraphs") and item["summary"] != section["paragraphs"][0]:
+            section["readingLead"] = item["summary"]
         if item["kind"] == "company" and (brief := company_brief(section, briefs)):
             section["brief"] = brief
         for field in ("companies", "glossary"):
@@ -184,7 +186,7 @@ def prepare(content, output, *, frontend=ROOT / "frontend", thumbnails=False, pa
         comparison = comparisons.get(item["contentId"])
         if comparison and any(s["url"] == comparison["source"] for s in item["sources"]):
             item["comparison"] = comparison
-        related = [{"contentId": other["contentId"], "kind": other["kind"], "title": other["title"]}
+        related = [{"contentId": other["contentId"], "kind": other["kind"], "title": other.get("displayTitle", other["title"])}
                    for other in grouped.get(item.get("eventId"), []) if other["contentId"] != item["contentId"]]
         write_json(output / item["bodyRef"], {**record, "related": related})
     write_json(output / "legacy-index.json", {

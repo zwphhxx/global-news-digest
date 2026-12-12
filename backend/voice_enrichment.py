@@ -56,7 +56,7 @@ def apply_enrichment(report, directory):
     for key, data in sidecar.get("reading", {}).items():
         if key not in keys:
             raise ValueError(f"No stable Voice section for reading context: {key}")
-        for field in ("glossary", "companies", "eventIdentity", "topicId", "topicSourceUrl"):
+        for field in ("glossary", "companies", "eventIdentity", "topicId", "topicSourceUrl", "readingContext"):
             if field in data:
                 keys[key][field] = data[field]
     terms = allowed_terms(sidecar.get("glossary", []))
@@ -80,7 +80,7 @@ def enrich_frozen(frozen, directory, enrich):
     }
     reading = {}
     for key, section in sections_by_id(candidate).items():
-        changes = {field: section[field] for field in ("glossary", "companies", "eventIdentity", "topicId", "topicSourceUrl")
+        changes = {field: section[field] for field in ("glossary", "companies", "eventIdentity", "topicId", "topicSourceUrl", "readingContext")
                    if section.get(field) and section[field] != source[key].get(field)}
         if changes:
             reading[key] = changes
