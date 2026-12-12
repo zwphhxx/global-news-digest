@@ -4,6 +4,7 @@ import hashlib
 import io
 import json
 import logging
+import lzma
 import os
 from pathlib import Path
 import re
@@ -89,6 +90,44 @@ def unpack(blob, stage, old, seed, get_media):
         media=sum(v for k,v in sizes.items() if k.startswith('media/')))))
 
 
+def download(state, release, query):
+    name='reader-sync.json'
+    if name not in release['sha256']:
+        return read(PUBLIC+'reader-sync.zip'+query,60_000_000,release['sha256']['reader-sync.zip'])
+    index=json.loads(read(PUBLIC+name+query,100000,release['sha256'][name]))
+    parts=index['parts']
+    if not 1<=len(parts)<=180 or not all(re.fullmatch('[0-9a-f]{64}',x) for x in parts):
+        raise ValueError('Invalid update index')
+    cache=state/'chunks'
+    cache.mkdir(exist_ok=True)
+    for f in cache.glob('*.bin'):
+        if f.stem not in parts:
+            f.unlink()
+
+    def block(sha):
+        path=cache/(sha+'.bin')
+        if path.is_file() and digest(path.read_bytes())==sha:
+            return path.read_bytes()
+        for attempt in range(3):
+            try:
+                data=read(PUBLIC+'reader-chunks/'+sha+'.bin',262144,sha)
+                path.write_bytes(data)
+                return data
+            except (OSError,ValueError):
+                if attempt==2:
+                    raise
+                time.sleep(2+attempt)
+    with concurrent.futures.ThreadPoolExecutor(4) as pool:
+        data=b''.join(pool.map(block,parts))
+    if digest(data)!=index['sha256']:
+        raise ValueError('Invalid combined download')
+    decoder=lzma.LZMADecompressor(memlimit=48_000_000)
+    result=decoder.decompress(data,max_length=100_000_000)
+    if not decoder.eof or decoder.unused_data:
+        raise ValueError('Invalid compressed reader')
+    return result
+
+
 def refresh(state,seed=SEED):
     active=state/'current'
     previous=active.resolve() if active.is_symlink() else seed
@@ -100,11 +139,11 @@ def refresh(state,seed=SEED):
     stamp=previous/'sync.json'
     if stamp.exists() and json.loads(stamp.read_bytes())['sequence']>=release['sequence']:
         return False
-    blob=read(PUBLIC+'reader-sync.zip'+query,60_000_000,release['sha256']['reader-sync.zip'])
+    blob=download(state,release,query)
     def fetch(key,sha):
         try:
             return read(PUBLIC+key,6_000_000,sha)
-        except OSError:
+        except (OSError,ValueError):
             return read(MEDIA+key,6_000_000,sha)
     temp=Path(tempfile.mkdtemp(prefix='staging-',dir=state))
     try:
@@ -117,7 +156,7 @@ def refresh(state,seed=SEED):
         link.symlink_to(new.name)
         link.replace(active)
         for folder in state.glob('release-*'):
-            if folder not in (new,previous) and folder.is_dir() and not folder.is_symlink():
+            if folder.resolve() not in (new.resolve(),previous) and folder.is_dir() and not folder.is_symlink():
                 shutil.rmtree(folder)
     finally:
         if temp.exists():
@@ -127,9 +166,11 @@ def refresh(state,seed=SEED):
 
 def watch(state):
     while True:
+        delay=300
         try:
             if refresh(state):
                 logging.warning('Reader updated %s',(state/'current/sync.json').read_text())
         except Exception:
             logging.exception('Keeping last verified reader')
-        time.sleep(300)
+            delay=60
+        time.sleep(delay)
