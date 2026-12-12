@@ -1246,12 +1246,16 @@ function startNews(archive, loadHistory, indexed = false) {
       const url = new URL(source);
       if (url.username || url.password) continue;
       if (!isCompany && (!/^(zh|en)\.wikipedia\.org$/u.test(url.host) || !/^\/wiki\/[^/]/u.test(url.pathname))) continue;
-      accepted.set(key, {term, definition, source, isCompany,
+      accepted.set(key, {term, definition, source, isCompany, example:entry.example, relevance:entry.relevance,
         aliases: textList(entry.aliases).map(alias => alias.trim()).filter(Boolean)});
     }
     return [...accepted.values()];
   }
 
+  function explainTerm(entry) {
+    return [["举个例子",entry.example],["放在本文看",entry.relevance]].filter(([,copy])=>typeof copy === "string" && copy)
+      .map(([name,copy])=>`<span class="term-example"><b>${name}</b>${esc(copy)}</span>`).join("");
+  }
   function termHighlighter(entries) {
     if (!entries.length) return esc;
     const terms = new Map(entries.map(({term}, index) => [term, index]));
@@ -1277,7 +1281,7 @@ function startNews(archive, loadHistory, indexed = false) {
         used.add(index);
         const entry = entries[index];
         html += esc(text.slice(position, match.index)) +
-          `<span class="article-term-wrap"><button class="article-term" type="button" aria-expanded="false" aria-controls="term-bubble-${index}" aria-describedby="term-bubble-${index}">${esc(term)}</button><span class="term-bubble" id="term-bubble-${index}" role="group" aria-label="词条释义" hidden><span class="term-bubble-copy"><strong>${esc(entry.term)}</strong><span>${esc(entry.definition)}</span><span class="term-actions"><a href="${esc(entry.source)}" target="_blank" rel="noopener noreferrer">${entry.isCompany ? "公司资料" : "维基百科"} ↗</a><button class="term-close" type="button">关闭</button></span></span></span></span>`;
+          `<span class="article-term-wrap"><button class="article-term" type="button" aria-expanded="false" aria-controls="term-bubble-${index}" aria-describedby="term-bubble-${index}">${esc(term)}</button><span class="term-bubble" id="term-bubble-${index}" role="group" aria-label="词条释义" hidden><span class="term-bubble-copy"><strong>${esc(entry.term)}</strong><span>${esc(entry.definition)}</span>${explainTerm(entry)}<span class="term-actions"><a href="${esc(entry.source)}" target="_blank" rel="noopener noreferrer">${entry.isCompany ? "公司资料" : "维基百科"} ↗</a><button class="term-close" type="button">关闭</button></span></span></span></span>`;
         position = end;
       }
       return html + esc(text.slice(position));
@@ -1286,7 +1290,7 @@ function startNews(archive, loadHistory, indexed = false) {
   function articleGlossary(entries) {
     const glossary = entries.filter(entry => !entry.isCompany);
     if (!glossary.length) return "";
-    const rows = glossary.map(({term, definition, source}) => `<div><dt>${esc(term)}</dt><dd>${esc(definition)} <a class="term-source" href="${esc(source)}" target="_blank" rel="noopener noreferrer">维基百科 ↗</a></dd></div>`);
+    const rows = glossary.map(entry => `<div><dt>${esc(entry.term)}</dt><dd>${esc(entry.definition)}${explainTerm(entry)} <a class="term-source" href="${esc(entry.source)}" target="_blank" rel="noopener noreferrer">维基百科 ↗</a></dd></div>`);
     return `<h2>名词解释</h2><dl class="article-glossary">${rows.join("")}</dl>`;
   }
   let activeTerm;

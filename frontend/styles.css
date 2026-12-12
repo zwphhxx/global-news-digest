@@ -876,3 +876,6 @@ tv-mini-chart[hidden] { display:none }
 .article .body .reading-next h3 a {color:var(--ink);text-decoration:none;overflow-wrap:anywhere}
 .article .body .reading-next h3 a:is(:hover,:focus) {color:var(--accent);text-decoration:underline;text-underline-offset:4px}
 .article .body .reading-next p {font:16px/1.7 var(--sans); color:var(--muted); margin:6px 0 0}
+.term-example {display:block;margin:.65em 0;padding-left:12px;border-left:2px solid var(--rule)}
+.term-example b {font:600 13px/1.65 var(--sans);display:block;color:var(--accent)}
+.term-actions {position:sticky;bottom:-1px;background:var(--paper)}

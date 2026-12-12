@@ -67,8 +67,13 @@ def exhibit_tables(body):
     return "".join(tables)
 
 
+def teaching_html(entry):
+    return "".join(f'<span class="term-example"><b>{name}</b>{escape(entry[field])}</span>'
+                   for name, field in (("举个例子","example"), ("放在本文看","relevance")) if entry.get(field))
+
+
 def glossary_html(body):
-    entries = "".join(f'<div><dt>{escape(entry["term"])}</dt><dd>{escape(entry["definition"])} <a class="term-source" href="{escape(entry["url"])}" target="_blank" rel="noopener noreferrer">维基百科 ↗</a></dd></div>'
+    entries = "".join(f'<div><dt>{escape(entry["term"])}</dt><dd>{escape(entry["definition"])}{teaching_html(entry)} <a class="term-source" href="{escape(entry["url"])}" target="_blank" rel="noopener noreferrer">维基百科 ↗</a></dd></div>'
                       for entry in body.get("glossary", []) if valid_entry(entry, "glossary"))
     return f'<h2>名词解释</h2><dl class="article-glossary">{entries}</dl>' if entries else ""
 
