@@ -104,6 +104,42 @@ def add_home_thumbnails(output):
     write_json(index_path, index)
 
 
+def company_brief(section, registry):
+    """Optional display metadata. Never guess a ticker from numeric search aliases."""
+    terms = section.get("searchTerms", [])
+    issuer = section.get("issuer")
+    ticker = section.get("ticker")
+    if not issuer:
+        matches = [(name, code) for name, code in registry.get("symbols", {}).items()
+                   if section["title"].startswith(name) and code in terms]
+        if len(matches) == 1:
+            issuer, ticker = matches[0]
+    brief = {}
+    if (isinstance(issuer, str) and issuer and section["title"].startswith(issuer)
+            and isinstance(ticker, str) and ticker in terms and re.fullmatch(r"[A-Z0-9.-]{1,16}", ticker)):
+        brief.update(issuer=issuer, ticker=ticker)
+    primary = {row["url"] for row in section["sources"] if row.get("role") == "primary"}
+    highlight = registry.get("highlights", {}).get(section["contentId"], {})
+    text = " ".join(section["paragraphs"])
+    if highlight.get("source") in primary and all(value in text for _, value in highlight["figures"]):
+        brief["figures"] = highlight["figures"]
+    else:
+        figures = []
+        for row in section.get("numbers") or []:
+            if not isinstance(row, dict) or row.get("sourceUrl") not in primary:
+                continue
+            period, label, display = (row.get(key) for key in ("period", "label", "display"))
+            if not all(isinstance(v, str) and v.strip() and len(v) <= 20 for v in (period, label, display)):
+                continue
+            # Keep the disclosed wording, including qualifications, currency and direction.
+            if (period + label + display in text
+                    and re.findall(r"\d+(?:\.\d+)?", display.replace(",", "")) == [str(row.get("value"))]):
+                figures.append([period + label, display])
+        if figures:
+            brief["figures"] = figures[:3]
+    return brief
+
+
 def prepare(content, output, *, frontend=ROOT / "frontend", thumbnails=False):
     baseline = content / "baseline"
     archive = read_news_archive(content)
@@ -146,6 +182,7 @@ def prepare(content, output, *, frontend=ROOT / "frontend", thumbnails=False):
     )
     records, pending = project(content, archive, overlays, voices, companies, frontend)
     # The old collection URLs use these derived files. Never edit the original reports.
+    briefs = read_json(content / "identity/company-briefs.json", {})
     report_sections = {(r["id"], section.get("legacySection", i)): section for r in [*voices["reports"], *companies]
                        for i, section in enumerate(r["sections"], 1)}
     for record in records:
@@ -156,6 +193,9 @@ def prepare(content, output, *, frontend=ROOT / "frontend", thumbnails=False):
         section = report_sections.get((locator["issueId"], locator["section"]))
         if section is None or section.get("contentId", item["contentId"]) != item["contentId"]:
             continue
+        section["contentId"] = item["contentId"]
+        if item["kind"] == "company" and (brief := company_brief(section, briefs)):
+            section["brief"] = brief
         for field in ("companies", "glossary"):
             section[field] = record["body"].get(field, [])
     (output / "company-reports.json").write_text(json.dumps(

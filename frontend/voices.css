@@ -53,3 +53,20 @@
 .voices-section .company-names { margin:.5em 0; color:var(--muted); font:14px/1.6 var(--sans) }
 
 .voice-single-link { display:inline-block; margin-block:2px 10px }
+
+.issue-date { display:none }
+.company-figures { display:flex; flex-wrap:wrap; gap:8px 16px; margin:10px 0 0; font:13px/1.5 var(--sans) }
+.company-figures dt { color:var(--muted); font-size:12px }
+.company-figures dd { margin:2px 0 0; font-weight:650; font-variant-numeric:tabular-nums }
+@media(max-width:740px) {
+  .voices-archive > .section-head { display:flex; align-items:baseline; gap:8px; padding:16px 0 12px; border:0; flex-wrap:wrap }
+  .voices-archive-count { margin:0 0 0 auto; font-size:13px }
+  .voices-archive-day h2 { display:none }
+  .issue-date { display:inline }
+  .voices-issue-meta { gap:5px; font-size:12px; font-variant-numeric:tabular-nums }
+  .voices-archive .digest-story .tagline { flex-wrap:nowrap }
+  .voices-archive .desk { flex:none }
+  .voices-archive .tagline a { overflow:hidden; white-space:nowrap; text-overflow:ellipsis }
+  .companies-list .voices-archive-summary { display:block; overflow:visible }
+  .company-figures { grid-column:1/-1; justify-content:space-between; gap:6px 9px; border-top:1px dotted var(--rule); padding-top:8px; margin:0 }
+}

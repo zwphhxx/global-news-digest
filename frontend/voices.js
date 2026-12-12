@@ -93,31 +93,53 @@ function searchReports(reports, context) {
   });
 }
 
-const voiceKinds = new Map([["statement", "公开发言"], ["trend", "地区热搜"], ["community", "社区讨论"]]);
+const voiceKinds = new Map([["statement", "公开发言"], ["trend", "地区热搜"], ["community", "社区讨论"], ["discussion", "社区讨论"]]);
 
-function archiveStory(report, index, context, eager) {
+function archiveStory(report, index, context, eager, independent) {
   const section = report.sections[index];
   const item = node("li", "", "voices-archive-story");
-  const article = node("article");
-  const copy = node("div", "", "voices-archive-copy");
+  const article = node("article", "", "digest-story");
+  const copy = node("div", "", "voices-archive-copy digest-copy");
   const headline = node("h3");
-  headline.append(reportLink(section.title, report, context, index));
+  function storyLink(text) {
+    if (!independent || !section.contentId) return reportLink(text, report, context, index);
+    const anchor = link(text, "./articles/" + encodeURIComponent(section.contentId) + "/");
+    anchor.dataset.contentId = section.contentId;
+    return anchor;
+  }
+  const title = section.kind === "trend" ? section.title.replace(/^热搜[｜|]\s*/u, "") : section.title;
+  const prefix = section.brief?.issuer && section.brief.issuer + "：";
+  const anchor = storyLink(prefix && title.startsWith(prefix) ? title.slice(prefix.length) : title);
+  anchor.setAttribute("aria-label", section.title);
+  headline.append(anchor);
   const meta = node("div", "", "tagline");
   const kind = voiceKinds.get(section.kind);
   if (kind) meta.append(node("span", kind, "desk"));
+  if (section.brief?.issuer) {
+    meta.append(node("span", section.brief.issuer + " " + section.brief.ticker, "desk"));
+  }
   if (section.sources?.[0]) meta.append(sourceLink(section.sources[0]));
   const background = section.trendContext?.sources?.[0];
   if (background && !section.summary) meta.append(sourceLink({...background, label: `背景 · ${background.label}`}));
   copy.append(meta, headline);
   const summary = section.summary || section.trendContext?.text || section.paragraphs?.[0];
   if (summary) copy.append(node("p", summary, "voices-archive-summary"));
+  if (section.brief?.figures?.length) {
+    const figures = node("dl", "", "company-figures");
+    for (const [label, value] of section.brief.figures) {
+      const pair = node("div");
+      pair.append(node("dt", label), node("dd", value));
+      figures.append(pair);
+    }
+    copy.append(figures);
+  }
   article.append(copy);
 
   const sectionPhoto = imageUrl(section.photo) ? section.photo : null;
   const photo = sectionPhoto || (index === 0 && section.title.trim() === report.headline.trim() ? report.photo : null);
   const url = imageUrl(photo);
   if (url) {
-    const anchor = reportLink("", report, context, index);
+    const anchor = storyLink("");
     anchor.className = "voices-archive-photo";
     anchor.setAttribute("aria-label", section.title);
     anchor.setAttribute("data-image-pending", "");
@@ -135,29 +157,30 @@ function archiveStory(report, index, context, eager) {
   return item;
 }
 
-function archiveItem({report, matchingSections}, context, firstReport) {
+function archiveItem({report, matchingSections}, context, firstReport, independent) {
   const item = node("li", "", "voices-archive-item");
   const meta = node("div", "", "voices-issue-meta");
   const stamp = node("time", clock.format(new Date(report.windowEnd)), "collection-time");
   stamp.dateTime = report.windowEnd;
   stamp.title = "本期截止时间（北京时间）";
-  meta.append(stamp);
+  meta.append(node("span", readableDay.format(new Date(report.windowEnd)), "issue-date"),
+    node("span", "截至"), stamp);
   if (report.recoveredAt) meta.append(node("span", "补档"));
   meta.append(reportLink("查看整期", report, context));
   const stories = node("ul", "", "voices-archive-stories");
   matchingSections.forEach((index, position) => {
-    stories.append(archiveStory(report, index, context, firstReport && position < 2));
+    stories.append(archiveStory(report, index, context, firstReport && position < 2, independent));
   });
   item.append(meta, stories);
   return item;
 }
 
-function renderArchive(app, context, reports) {
+function renderArchive(app, context, reports, independent) {
   const column = publication(context);
   const results = searchReports(reports, context);
   const pages = Math.max(1, Math.ceil(results.length / pageSize));
   const page = Math.min(pages, Math.max(1, parseInt(setting(context, "Page"), 10) || 1));
-  const view = node("div", "", "voices-archive");
+  const view = node("div", "", "voices-archive " + column.view + "-list");
   const header = node("header", "", "section-head");
   header.append(node("h1", column.name));
   if (setting(context, "Day") || normalize(setting(context, "Query"))) {
@@ -184,7 +207,7 @@ function renderArchive(app, context, reports) {
       view.append(group);
       groups.set(day, list);
     }
-    groups.get(day).append(archiveItem(item, context, position === 0));
+    groups.get(day).append(archiveItem(item, context, position === 0, independent));
   }
   if (pages > 1) {
     const nav = node("nav", "", "voices-report-nav");
@@ -320,7 +343,7 @@ export function renderVoices(app, query, data, createTextRenderer, bookmark, ind
   const reports = data.reports;
   const index = reports.findIndex(report => report.id === setting(query, "Issue"));
   if (index === -1) {
-    renderArchive(app, query, reports);
+    renderArchive(app, query, reports, independent);
     return;
   }
   const report = reports[index];
