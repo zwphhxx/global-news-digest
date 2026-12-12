@@ -96,7 +96,14 @@ def write_indexes(output: Path, records, promotions):
             selected_events.add(event)
             related = [other for other in groups[event] if other["contentId"] != item["contentId"]]
             items.append({**item, "related": related})
+    # Keep the lead and the editorial order stable. Assign secondary slots once at build time.
+    recent = sorted(items[1:], key=order_time, reverse=True)[:4]
+    timelines = [sorted(group, key=order_time, reverse=True) for group in groups.values()
+                 if len(group) > 1 and group[0].get("eventId")]
+    timelines.sort(key=lambda group: order_time(group[0]), reverse=True)
+    write_json(output / "events.json", {"schema": "EVENTS_V1", "groups": timelines})
     write_json(output / "home-index.json", {
+        "latestIds": [item["contentId"] for item in recent],
         "schema": "HOME_INDEX_V1", "asOf": ranked[0]["item"]["windowEnd"] if ranked else None,
         "items": items, "topicCounts": dict(topic_counts),
     })
