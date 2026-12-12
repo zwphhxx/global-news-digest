@@ -1,0 +1,47 @@
+name: Reading desk
+on:
+  schedule:
+    - cron: '51 * * * *'
+    - cron: '38 21 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: gnd-reading-inbox
+  cancel-in-progress: false
+jobs:
+  observe:
+    if: github.ref == 'refs/heads/main' && vars.GND_INBOX_DISABLED != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/cache/restore@v4
+        with:
+          path: .reading-state
+          key: gnd-inbox-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: gnd-inbox-v1-
+      - name: Collect public metadata and prepare a review queue
+        env:
+          GND_BRIEF_KEY: ${{ github.event.schedule == '38 21 * * *' && github.run_attempt == 1 && vars.GND_BRIEF_DISABLED != 'true' && secrets.GND_OPENAI_API_KEY || '' }}
+          DAILY: ${{ github.event.schedule == '38 21 * * *' }}
+        run: |
+          flags=()
+          if [[ "$DAILY" == true ]]; then flags+=(--daily); fi
+          python3 backend/source_radar.py --state .reading-state/inbox.sqlite --out outbox/reading "${flags[@]}"
+      - uses: actions/cache/save@v4
+        if: always() && hashFiles('.reading-state/inbox.sqlite') != ''
+        with:
+          path: .reading-state
+          key: gnd-inbox-v1-${{ github.run_id }}-${{ github.run_attempt }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: editorial-inbox-${{ github.run_id }}-${{ github.run_attempt }}
+          path: outbox/reading/inbox.json
+          retention-days: 7
+          if-no-files-found: error

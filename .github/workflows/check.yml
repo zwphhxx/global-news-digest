@@ -54,6 +54,7 @@ jobs:
           GND_IMAGE_ORIGIN: ${{ github.ref == 'refs/heads/main' && vars.GND_IMAGE_ORIGIN || '' }}
           GND_CAPACITY_HISTORY: .reader-metrics/capacity.json
       - run: node tests/reader-scale.cjs pages-dist
+      - run: node tests/reading-queue.cjs pages-dist
       - name: Check reading layouts and citation navigation in Chrome
         run: |
           python3 -m pip install playwright==1.55.0
@@ -74,6 +75,7 @@ jobs:
 
           root = Path("pages-dist")
           files = [
+              "read.html", "queue.js", "reading.js", "reading.css", "reading-supply.json",
               "index.html", "app.js", "styles.css", "voices.js", "voices.css", "assets.js",
               "capacity.json", "media-index.json", "media-status.json", "voices-reports-front.json",
               "company-reports-front.json", "report-corrections.json", "legacy-index.json",

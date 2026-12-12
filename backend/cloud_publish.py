@@ -134,6 +134,22 @@ def render_selected_covers(content, selected, secret, existing, save_row):
     render_covers(content, selected, secret, request_openai, existing, save_row)
 
 
+def report_usage(endpoint, payload, data):
+    """Aggregate-safe counters. Never log source prompts, header values or generated content."""
+    if not isinstance(data, dict):
+        return
+    usage = data.get("usage") or {}
+    if not isinstance(usage, dict):
+        return
+    meter = {k: usage[k] for k in ("input_tokens", "output_tokens", "total_tokens")
+             if type(usage.get(k)) is int}
+    rows = data.get("output")
+    searches = sum(isinstance(row, dict) and row.get("type") == "web_search_call"
+                   for row in rows) if isinstance(rows, list) else 0
+    print("GND_USAGE " + json.dumps(dict(model=payload.get("model"), endpoint=endpoint,
+          searches=searches, **meter), sort_keys=True), flush=True)
+
+
 def request_openai(endpoint, payload, secret, timeout):
     req = Request(
         "https://api.openai.com/v1/" + endpoint, method="POST",
@@ -145,7 +161,9 @@ def request_openai(endpoint, payload, secret, timeout):
     for attempt in range(attempts):
         try:
             with urlopen(req, timeout=timeout) as response:
-                return json.load(response)
+                data = json.load(response)
+                report_usage(endpoint, payload, data)
+                return data
         except HTTPError as exc:
             if attempt + 1 == attempts or exc.code not in (429, 500, 502, 503, 504):
                 details = ""

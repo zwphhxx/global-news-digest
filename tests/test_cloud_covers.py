@@ -7,7 +7,7 @@ from unittest.mock import Mock, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "backend"))
 import cloud_covers as covers
-from cloud_publish import cover_plan, render_selected_covers
+from cloud_publish import cover_plan, render_selected_covers, report_usage
 
 
 class StubImage:
@@ -18,6 +18,16 @@ class StubImage:
 
 
 class CloudCovers(unittest.TestCase):
+    def test_usage_omits_prompts_and_responses(self):
+        with patch("builtins.print") as log:
+            report_usage("responses", {"model":"mini", "input":"private-prompt"},
+                         {"usage":{"input_tokens": 20, "content":"private-output"},
+                          "output":[{"type":"web_search_call"}, {"type":"message","text":"private-text"}]})
+        line = log.call_args.args[0]
+        self.assertNotIn("private", line)
+        self.assertIn('"searches": 1', line)
+        self.assertIn('"input_tokens": 20', line)
+
     def test_cover_plan_queues_missing_cover_and_retains_valid_reference(self):
         issue = "issue-20261211t0525z"
         photo = {"url": "https://example.org/cover.webp", "credit": "Photographer",

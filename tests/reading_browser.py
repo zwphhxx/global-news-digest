@@ -222,5 +222,54 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Silent, directory=str(root)))
             assert abs(painted - caption["width"]) <= 1, (width, image, caption)
             assert photo_page.locator("figcaption").evaluate("el => el.scrollWidth <= el.clientWidth + 1")
     photo_page.close()
+    # Exercise the opt-in reading stream against the same release as the normal articles.
+    stream = browser.new_page()
+    stream.set_default_timeout(7000)
+    stream.on("pageerror",lambda err: errors.append(str(err)))
+    stream.route("**/*", lambda route: route.continue_() if route.request.url.startswith(base) else route.abort())
+    stream.goto(base+"read.html")
+    stream.locator("#next .next").wait_for()
+    for width in (320,390,768,1440):
+        stream.set_viewport_size({"width":width,"height":850})
+        assert stream.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
+    # A scroll alone must not advance. Only a second vertical gesture at the end does.
+    stream.set_viewport_size({"width":390,"height":750})
+    start_url = stream.url
+    stream.wait_for_function("Array.from(document.images).every(img=>img.complete)")
+    stream.evaluate("scrollTo(0,document.documentElement.scrollHeight)")
+    stream.wait_for_function("innerHeight+scrollY>=document.documentElement.scrollHeight-8")
+    assert stream.url == start_url
+    stream.evaluate("""() => {
+      const fire = (kind, y) => {
+        const el = document.getElementById("next");
+        const touch = new Touch({identifier:1,target:el,clientX:128,clientY:y});
+        el.dispatchEvent(new TouchEvent(kind,{bubbles:true,touches:kind==="touchstart"?[touch]:[],changedTouches:[touch]}));
+      };
+      fire('touchstart',490);
+      fire('touchend',300);
+    }""")
+    stream.wait_for_function("url => location.href !== url", arg=start_url)
+    stream.go_back()
+    stream.locator("#body").wait_for()
+    assert stream.url == start_url
+    stream.wait_for_function("scrollY>0")
+    seen = set()
+    for _ in range(4):
+        stream.locator("#next .next").wait_for()
+        assert stream.url not in seen
+        seen.add(stream.url)
+        stream.locator("#next .next").click()
+    stream.locator("#next .next").wait_for()
+    stream.get_by_role("button",name="阅读偏好").click()
+    stream.locator("#fields button").first.click()
+    assert stream.locator("#personal").is_checked()
+    stream.locator("dialog form button").click()
+    stream.locator("nav [data-act=explore]").click()
+    stream.locator(".story").first.click()
+    stream.locator("#body").wait_for()
+    stream.locator("nav [data-act=magazine]").click()
+    stream.locator(".catalog .cover").wait_for()
+    stream.close()
+    assert not errors, errors
     browser.close()
     server.shutdown()
