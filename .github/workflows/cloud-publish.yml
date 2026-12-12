@@ -111,7 +111,9 @@ jobs:
           if [[ -n "$CANDIDATE_SHA" ]]; then
             git diff --binary "$BASE_SHA" "$CANDIDATE_SHA" -- content/editions content/additions/photo content/media content/media-refs > "$RUNNER_TEMP/news-recovery/news.patch"
           else
-            git add -N -- content/editions content/media
+            git add -N -- content/editions
+            if [[ -d content/media ]]; then git add -N -- content/media; fi
+            if [[ -d content/media-refs ]]; then git add -N -- content/media-refs; fi
             if [[ -d content/additions/photo ]]; then git add -N -- content/additions/photo; fi
             git diff --binary "$BASE_SHA" -- content/editions content/additions/photo content/media content/media-refs > "$RUNNER_TEMP/news-recovery/news.patch"
           fi

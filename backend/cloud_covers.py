@@ -445,7 +445,9 @@ def save_cover(content, issue, story, result, seen):
 
 
 def render_covers(content, jobs, secret, api, existing, save_row):
+    from historical_media import inventory
     seen = {path.stem for path in (content / "media").glob("*") if path.is_file()}
+    seen.update(name.split(".")[0] for name in inventory(content)[1])
     for photo in existing:
         seen.update(photo_keys(photo))
     for folder, pattern in (("voices", "voices-*.json"), ("companies", "companies-*.json")):

@@ -14,6 +14,7 @@ from datetime import datetime, timezone
 
 from edition_validation import validate
 from check_release import assets
+from historical_media import known
 from media_intake import externalize, hydrate
 
 REPO = "git@github.com:zwphhxx/global-news-digest.git"
@@ -59,7 +60,10 @@ def publish(path):
                 if not re.fullmatch(r"/media/[a-f0-9]{64}\.(webp|jpg|jpeg|png)", url):
                     raise ValueError("Local media needs a SHA-256 filename")
                 destination = content / url.lstrip("/")
+                if known(content, destination.name):
+                    continue
                 if not destination.exists():
+                    destination.parent.mkdir(parents=True, exist_ok=True)
                     copyfile(path.parent / url.lstrip("/"), destination)
                 if sha256(destination.read_bytes()).hexdigest() != destination.stem:
                     raise ValueError(f"Media hash mismatch: {url}")

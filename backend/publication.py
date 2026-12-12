@@ -11,6 +11,7 @@ import subprocess
 from tempfile import NamedTemporaryFile, TemporaryDirectory
 
 import media_intake
+from historical_media import known
 from check_release import assets
 from editorial_rules import VERSION as RULES_VERSION
 from edition_validation import fingerprint, public_url, read_news_archive, timestamp, validate
@@ -331,6 +332,8 @@ def apply_packet(root, store, packet):
             cached.write_bytes(media_intake.read_copy(name))
         if not medium or medium[1] != digest or sha256(cached.read_bytes()).hexdigest() != digest:
             raise ValueError(f"Corrupt queued media: {name}")
+        if known(root / "content", name):
+            continue
         relative = Path("content", "media", name)
         existing = root / relative
         if existing.exists() and sha256(existing.read_bytes()).hexdigest() != digest:
@@ -343,7 +346,7 @@ def apply_packet(root, store, packet):
         else:
             changed.append(relative)
     for url in assets(packet["payload"]):
-        if not (root / "content" / url.lstrip("/")).is_file():
+        if not (root / "content" / url.lstrip("/")).is_file() and not known(root / "content", url.removeprefix("/media/")):
             raise ValueError("A frozen package references absent media. Record missing covers separately.")
     if not target.exists():
         save(target, packet["payload"])

@@ -1,5 +1,6 @@
 """Ingest one reviewed edition and restore missing covers on a hosted runner."""
 import argparse
+from historical_media import known
 from image_origin import public_image_matches
 from datetime import datetime, timedelta, timezone
 from hashlib import sha256
@@ -54,7 +55,10 @@ def photo_usable(photo, content):
     local = LOCAL_MEDIA.fullmatch(url)
     if local:
         asset = content / url.lstrip("/")
-        if not asset.is_file() or sha256(asset.read_bytes()).hexdigest() != local[1]:
+        if asset.is_file():
+            if sha256(asset.read_bytes()).hexdigest() != local[1]:
+                return False
+        elif not known(content, asset.name):
             return False
     elif not public_url(url):
         return False
