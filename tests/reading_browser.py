@@ -26,13 +26,14 @@ for slug in edits:
     record = json.loads((article / "item.json").read_text())
     assert record["item"]["displayTitle"] == edits[slug]["headline"], slug
     assert "跨窗口补报" not in (article / "index.html").read_text(), slug
-    if "timeline" in edits[slug]:
-        assert not record["item"].get("media"), slug
+    if "timeline" in edits[slug] or "visual" in edits[slug]:
+        assert '<figure class="cover"' not in (article / "index.html").read_text(), slug
 
 pages = ["", "?view=all&r=24h", "?view=voices", "?view=companies",
          "articles/news--china-winter-storm-interagency-preparations-20261211/",
          "articles/news--us-medicaid-26-states-work-requirement-grace-period-20261211/",
          "articles/voice--voices-20261212t10z-1/", "articles/company--company-event-2026-12-12-cnecc-002/"]
+pages += [f"articles/{k}/" for k,v in edits.items() if ("visual" in v or "timeline" in v) and f"articles/{k}/" not in pages]
 widths = [320, 375, 390, 430, 740, 768, 1024, 1440]
 with ThreadingHTTPServer(("127.0.0.1", 0), partial(Silent, directory=str(root))) as server, sync_playwright() as pw:
     Thread(target=server.serve_forever, daemon=True).start()
@@ -56,9 +57,22 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Silent, directory=str(root)))
                 assert page.locator(".article .body").first.bounding_box()["width"] <= min(width, 701)
                 assert page.locator(".article-citations a").count(), path
                 assert not page.locator(".body > .article-citations").count(), path
-                if "news--" in path:
+                slug = path.split("/")[1]
+                if "timeline" in edits.get(slug, {}):
                     assert page.locator(".reading-dates dt").count() == 3
-                if width in (390, 1440):
+                if "visual" in edits.get(slug, {}):
+                    spec = edits[slug]["visual"]
+                    assert not page.locator(".reading-page .cover").count()
+                    if "diagram" in spec:
+                        page.wait_for_function("document.querySelector('.desk-figure img')?.naturalWidth > 0")
+                    elif len(spec["series"]) > 1:
+                        tabs = page.locator(".compare-tabs button")
+                        tabs.last.click()
+                        assert tabs.last.get_attribute("aria-pressed") == "true"
+                        assert page.locator("[data-series]:visible").count() == 1
+                        assert page.locator("[data-series]:visible").get_attribute("data-series") == str(len(spec["series"])-1)
+                        tabs.first.click()
+                if width in (390, 1440) and (path in pages[:8] or page.locator(".article-term").count()):
                     term = page.locator(".article-term").first
                     term.click()
                     bubble = page.locator(".term-bubble:visible")
@@ -78,6 +92,7 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Silent, directory=str(root)))
             link = page.locator(".article-citations a").first
             fragment = link.get_attribute("href")
             link.click()
+            assert page.locator(fragment).is_visible()
             assert page.url.endswith(fragment) and page.locator(fragment).count() == 1, page.url
     assert not errors, errors
     print(f"{len(pages)*len(widths)} responsive checks passed")

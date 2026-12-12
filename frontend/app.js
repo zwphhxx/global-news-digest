@@ -1616,7 +1616,7 @@ function startNews(archive, loadHistory, indexed = false) {
       <button class="save-story" type="button" id="text-size" aria-label="调整正文字号">Aa</button></div>
       <header><p class="desk">${contentKinds[item.kind]}${ticker}${item.kind === "voice" && voiceType ? ` · ${voiceType}` : ""}</p>
       <h1 tabindex="-1">${headlineText(item.displayTitle || item.title)}</h1><div class="byline">${times}</div></header>
-      ${lead}${record.reading?.visual ? "" : picture(story)}
+      ${lead}${record.reading?.visual || record.reading?.timeline ? "" : picture(story)}
       <div class="body"><div class="reading-copy">${numbers}${facts}${eventChart(item)}${supportingVisuals(story)}</div>
       ${references.length ? `<section class="reading-next"><h2>接着读</h2><ul>${references.join("")}</ul></section>` : ""}
       <div class="reader-links">${track({...item,related:record.related})}${more}</div>

@@ -156,7 +156,7 @@ def main_content(record):
         text += paragraph_html(context)
     if record.get("reading"):
         text = reading_html(record["reading"], item)
-    cover = "" if record.get("reading", {}).get("visual") else cover_html(item)
+    cover = "" if any(record.get("reading", {}).get(k) for k in ("visual","timeline")) else cover_html(item)
     origins = "".join(
         f'<li id="source-{index}"><a href="{escape(row["url"])}" rel="noopener noreferrer">{escape(row["label"])}</a></li>'
         for index, row in enumerate(item["sources"], 1)

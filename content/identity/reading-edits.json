@@ -515,35 +515,96 @@
     "brief": true
   },
   "voice--voices-20261212t11z-1": {
-    "source": "https://trends.google.com/trending?geo=TW&q=%E9%9B%99%E5%AD%90%E5%BA%A7%E6%B5%81%E6%98%9F%E9%9B%A8",
-    "headline": "双子座流星雨将迎来峰值，每小时能看到150颗吗？",
-    "short": "双子座流星雨将迎来峰值，150颗怎么算？",
-    "lead": "台北市立天文馆预计，双子座流星雨将在12月14日晚10时左右达到峰值，天顶每小时出现率（ZHR）可能达到150。",
+    "source": "https://www.cna.com.tw/news/ahel/202612030304.aspx",
+    "headline": "双子座流星雨每小时150颗，抬头就能看见吗？",
+    "lead": "按每小时150颗换算，平均24秒就有一颗。但台北市立天文馆预报的这个数字有两个前提，天空足够暗，流星雨的辐射点正好在头顶。",
     "leadRefs": [
       "https://www.cna.com.tw/news/ahel/202612030304.aspx"
     ],
     "replaceBody": true,
     "notes": [
       {
-        "heading": "150颗指的是什么",
-        "text": "预报给出的是理想观测条件下的换算值。城市灯光会遮住较暗的流星，辐射点还没升到头顶时，能看到的数量也会减少。",
+        "heading": "为什么等了几分钟还一颗都没看到？",
+        "text": "天顶每小时出现率（ZHR）是换算到理想条件下的平均值。城市灯光会淹没暗弱的流星，辐射点还没升到头顶也会让数量打折。24秒只是算术平均，不能用来给下一颗流星倒计时。",
         "refs": [
           "https://www.cna.com.tw/news/ahel/202612030304.aspx"
         ]
       },
       {
-        "heading": "为什么提到月落",
-        "text": "据天文馆介绍，台北当晚的月亮约在9时落下。预计峰值出现在月落后一小时左右，届时少了月光的干扰。",
+        "heading": "在台北，月落和峰值相隔约一小时",
+        "text": "天文馆预计12月14日晚10时左右达到峰值。台北当晚的月亮约在9时落下，恰好少了一部分光线干扰。换个城市，月落时间也要跟着换。",
         "refs": [
           "https://www.cna.com.tw/news/ahel/202612030304.aspx"
         ]
+      },
+      {
+        "heading": "热搜里没写的条件",
+        "text": "台湾地区的热搜词是「雙子座流星雨」。把搜索结果里的数量和时间放在一起看，别漏掉数字前面的「天顶」和预报所指的地点。",
+        "refs": [
+          "https://trends.google.com/trending?geo=TW&q=%E9%9B%99%E5%AD%90%E5%BA%A7%E6%B5%81%E6%98%9F%E9%9B%A8",
+          "https://www.cna.com.tw/news/ahel/202612030304.aspx"
+        ]
       }
-    ]
+    ],
+    "visual": {
+      "diagram": "radiant",
+      "title": "为什么叫双子座流星雨？",
+      "caption": "沿着几颗流星的轨迹往回看，延长线似乎汇聚在双子座方向。这个位置叫辐射点。图中只演示方向，并非实测星图。",
+      "source": "https://www.cna.com.tw/news/ahel/202612030304.aspx"
+    }
   },
   "news--state-grid-electrical-undergraduate-recruitment-retest-20261212": {
-    "source": "https://www.thepaper.cn/newsDetail_forward_34685056",
-    "headline": "国家电网将重新组织电工类本科招聘考试，武汉警方已立案",
-    "short": "国家电网电工类本科招聘将重考"
+    "source": "https://www.bjnews.com.cn/detail/1797066177129365.html",
+    "headline": "国家电网招聘笔试部分题目与网传题库相似，哪些人要重考？",
+    "lead": "国家电网12月12日表示，2027年第一批招聘考试中，电工类本科专业将重新组织考试，其他9个专业按原程序继续招聘。",
+    "leadRefs": [
+      "https://www.bjnews.com.cn/detail/1797066177129365.html"
+    ],
+    "replaceBody": true,
+    "notes": [
+      {
+        "heading": "题目相似和泄题之间，还有什么待查？",
+        "text": "有考生反映题干、选项甚至部分计算数据相似。国家电网确认部分试题与网传培训机构题库相似，警方尚未公布调查结论。网传的重复题量和试题如何流转，仍待核实。",
+        "refs": [
+          "https://www.thepaper.cn/newsDetail_forward_34685056",
+          "https://www.chinanews.com.cn/sh/2026/12-12/10747494.shtml",
+          "https://www.bjnews.com.cn/detail/1797066177129365.html"
+        ]
+      },
+      {
+        "heading": "重考安排到哪里看？",
+        "text": "国家电网将通过人力资源招聘平台另行通知。截至这次通报，重考时间尚未公布。",
+        "refs": [
+          "https://www.bjnews.com.cn/detail/1797066177129365.html"
+        ]
+      }
+    ],
+    "timeline": {
+      "title": "从笔试到重考决定",
+      "rows": [
+        {
+          "label": "12月6日",
+          "text": "首批笔试在各地举行。",
+          "refs": [
+            "https://www.thepaper.cn/newsDetail_forward_34685056"
+          ]
+        },
+        {
+          "label": "12月8日",
+          "text": "武汉警方接到报案，随后立案调查。",
+          "refs": [
+            "https://www.chinanews.com.cn/sh/2026/12-12/10747494.shtml"
+          ]
+        },
+        {
+          "label": "12月12日",
+          "text": "国家电网公布重考范围。",
+          "refs": [
+            "https://www.bjnews.com.cn/detail/1797066177129365.html"
+          ]
+        }
+      ]
+    }
   },
   "company--tsmc-november-revenue-2026-12-10": {
     "source": "https://pr.tsmc.com/chinese/news/3361",
@@ -1057,5 +1118,169 @@
         }
       ]
     }
+  },
+  "news--tf1-m6-exclusive-negotiations-19-billion-20261209": {
+    "source": "https://company.rtl.com/en/media/overview/press-releases-and-news/THE-BOUYGUES-GROUP-TF1-GROUP-AND-RTL-GROUP-SIGN-A-MEMORANDUM-OF-UNDERSTANDING-TO-ENTER-INTO-EXCLUSIVE-NEGOTIATIONS-TO-CREATE-A-LEADING-FRENCH-PLAYER-IN-TV-BROADCASTING-AND-FREE-STREAMING/",
+    "headline": "四年前合并告吹，法国两家电视巨头为何重回谈判桌？",
+    "lead": "法国电视集团TF1再度谋求收购竞争对手M6。双方押注合并后每年能省下或多赚约3亿欧元，但上次让交易止步的电视广告市场竞争问题，这一次仍值得关注。",
+    "leadRefs": [
+      "https://company.rtl.com/en/media/overview/press-releases-and-news/THE-BOUYGUES-GROUP-TF1-GROUP-AND-RTL-GROUP-SIGN-A-MEMORANDUM-OF-UNDERSTANDING-TO-ENTER-INTO-EXCLUSIVE-NEGOTIATIONS-TO-CREATE-A-LEADING-FRENCH-PLAYER-IN-TV-BROADCASTING-AND-FREE-STREAMING/",
+      "https://live.euronext.com/en/financial-news/french-broadcaster-tf1-talks-acquire-rival-m6-eu19-billion-deal",
+      "https://groupe-tf1.fr/en/communiques/bouygues-group-tf1-group-and-rtl-group-sign-memorandum-understanding-enter-exclusive-negotiations"
+    ],
+    "replaceBody": true,
+    "notes": [
+      {
+        "heading": "19亿欧元，谁付给谁？",
+        "text": "19亿欧元是提案对整个M6的估值。据路透社报道，布依格和TF1拟先以现金和换股方式买下RTL持有的约49.5%股份，再向其余股东提出要约。RTL能拿到的现金不能直接按19亿欧元算。",
+        "refs": [
+          "https://live.euronext.com/en/financial-news/french-broadcaster-tf1-talks-acquire-rival-m6-eu19-billion-deal",
+          "https://company.rtl.com/en/media/overview/press-releases-and-news/THE-BOUYGUES-GROUP-TF1-GROUP-AND-RTL-GROUP-SIGN-A-MEMORANDUM-OF-UNDERSTANDING-TO-ENTER-INTO-EXCLUSIVE-NEGOTIATIONS-TO-CREATE-A-LEADING-FRENCH-PLAYER-IN-TV-BROADCASTING-AND-FREE-STREAMING/"
+        ]
+      },
+      {
+        "heading": "如果卖出M6，RTL就退出了吗？",
+        "text": "按拟议方案，交易完成后RTL预计将持有TF1约15%的股份，布依格则预计持有约45%并保有控制权。换言之，RTL将从持有一家竞争对手的股份，变成持有合并后集团的股份。",
+        "refs": [
+          "https://live.euronext.com/en/financial-news/french-broadcaster-tf1-talks-acquire-rival-m6-eu19-billion-deal"
+        ]
+      },
+      {
+        "heading": "3亿欧元能否兑现？",
+        "text": "这是交易方对年度协同收益的估算。即使获得批准，还要对照整合成本和实际节省的费用，才能知道股东最终能留下多少。",
+        "refs": [
+          "https://company.rtl.com/en/media/overview/press-releases-and-news/THE-BOUYGUES-GROUP-TF1-GROUP-AND-RTL-GROUP-SIGN-A-MEMORANDUM-OF-UNDERSTANDING-TO-ENTER-INTO-EXCLUSIVE-NEGOTIATIONS-TO-CREATE-A-LEADING-FRENCH-PLAYER-IN-TV-BROADCASTING-AND-FREE-STREAMING/",
+          "https://groupe-tf1.fr/en/communiques/bouygues-group-tf1-group-and-rtl-group-sign-memorandum-understanding-enter-exclusive-negotiations"
+        ]
+      }
+    ],
+    "short": "法国TF1拟再购M6，上次卡在电视广告市场",
+    "timeline": {
+      "title": "两次谈判，中间隔了四年",
+      "rows": [
+        {
+          "label": "2022年",
+          "text": "法国竞争监管机构对电视广告市场提出担忧，两家公司放弃合并。",
+          "refs": [
+            "https://live.euronext.com/en/financial-news/french-broadcaster-tf1-talks-acquire-rival-m6-eu19-billion-deal"
+          ]
+        },
+        {
+          "label": "2026年12月",
+          "text": "布依格、TF1和RTL签署备忘录，进入排他谈判。",
+          "refs": [
+            "https://company.rtl.com/en/media/overview/press-releases-and-news/THE-BOUYGUES-GROUP-TF1-GROUP-AND-RTL-GROUP-SIGN-A-MEMORANDUM-OF-UNDERSTANDING-TO-ENTER-INTO-EXCLUSIVE-NEGOTIATIONS-TO-CREATE-A-LEADING-FRENCH-PLAYER-IN-TV-BROADCASTING-AND-FREE-STREAMING/"
+          ]
+        },
+        {
+          "label": "2028年下半年",
+          "text": "这是公司预期的交割时间，仍取决于咨询和审批结果。",
+          "refs": [
+            "https://groupe-tf1.fr/en/communiques/bouygues-group-tf1-group-and-rtl-group-sign-memorandum-understanding-enter-exclusive-negotiations"
+          ]
+        }
+      ]
+    }
+  },
+  "news--ecopetrol-pdvsa-gas-pipeline-rehabilitation-mou-20261211": {
+    "source": "https://www.ecopetrol.com.co/wps/portal/Home/es/noticias/detalle/Ecopetrol-firma-memorando-para-evaluar-importacion-de-gas-desde-Venezuela-produccion-en-diez-campos-petroleros",
+    "headline": "停运十多年后，哥伦比亚与委内瑞拉要重启跨境天然气管道？",
+    "lead": "两国国家石油公司12月11日在加拉加斯签署备忘录，商议检修安东尼奥·里考尔特管道。它把哥伦比亚拉瓜希拉省和委内瑞拉马拉开波湖地区连在一起。",
+    "leadRefs": [
+      "https://www.ecopetrol.com.co/wps/portal/Home/es/noticias/detalle/Ecopetrol-firma-memorando-para-evaluar-importacion-de-gas-desde-Venezuela-produccion-en-diez-campos-petroleros"
+    ],
+    "replaceBody": true,
+    "notes": [
+      {
+        "heading": "恢复通气还要等多久？",
+        "text": "哥伦比亚国家石油公司初步希望在2027年第三季度每天接收约500亿英热单位的天然气，到年底再翻一倍。据哥伦比亚《时代报》报道，第三季度已经晚于能源部门此前提出的年中预期。",
+        "refs": [
+          "https://www.ecopetrol.com.co/wps/portal/Home/es/noticias/detalle/Ecopetrol-firma-memorando-para-evaluar-importacion-de-gas-desde-Venezuela-produccion-en-diez-campos-petroleros",
+          "https://www.eltiempo.com/economia/sectores/ecopetrol-firma-acuerdo-para-evaluar-importacion-de-gas-desde-venezuela-y-produccion-en-diez-campos-petroleros-3608766"
+        ]
+      },
+      {
+        "heading": "为什么双方签字后还要看第三方？",
+        "text": "双方要先评估哥伦比亚境内管段的修复、运行和维护方案，再签正式协议、取得适用许可。哥伦比亚国家石油公司特别列出了美国财政部外国资产控制办公室的相关许可。",
+        "refs": [
+          "https://www.ecopetrol.com.co/wps/portal/Home/es/noticias/detalle/Ecopetrol-firma-memorando-para-evaluar-importacion-de-gas-desde-Venezuela-produccion-en-diez-campos-petroleros"
+        ]
+      },
+      {
+        "heading": "管道之外还有十个油田",
+        "text": "双方还将组建联合团队，评估哥伦比亚方面参与委内瑞拉西部平原十个油田复产的可能性，并研究液化石油气进口。两项工作都在研究阶段。",
+        "refs": [
+          "https://www.ecopetrol.com.co/wps/portal/Home/es/noticias/detalle/Ecopetrol-firma-memorando-para-evaluar-importacion-de-gas-desde-Venezuela-produccion-en-diez-campos-petroleros"
+        ]
+      }
+    ],
+    "visual": {
+      "diagram": "colombia-venezuela",
+      "title": "管道连接哪两个邻国？",
+      "caption": "南美洲北部区位示意。图中只标明两国位置，未绘制实际管道走向。",
+      "source": "https://www.ecopetrol.com.co/wps/portal/Home/es/noticias/detalle/Ecopetrol-firma-memorando-para-evaluar-importacion-de-gas-desde-Venezuela-produccion-en-diez-campos-petroleros"
+    }
+  },
+  "voice--voices-20261211t15z-2": {
+    "source": "https://www.csrc.gov.cn/csrc/c100200/c7666836/content.shtml",
+    "headline": "热搜里的1.1亿元罚单，罚的是公司还是个人？",
+    "lead": "百度热搜说「中国证监会出重拳 开出1.1亿元罚单」。在证监会披露的晶华微涉嫌财务造假案中，这个数字对应的是对公司的拟罚金额。",
+    "leadRefs": [
+      "https://www.baidu.com/s?wd=%E4%B8%AD%E5%9B%BD%E8%AF%81%E7%9B%91%E4%BC%9A%E5%87%BA%E9%87%8D%E6%8B%B3+%E5%BC%80%E5%87%BA1.1%E4%BA%BF%E5%85%83%E7%BD%9A%E5%8D%95",
+      "https://www.csrc.gov.cn/csrc/c100200/c7666836/content.shtml"
+    ],
+    "replaceBody": true,
+    "notes": [
+      {
+        "heading": "另有4200万元，算在谁头上？",
+        "text": "证监会拟对5名责任人合计罚款4200万元，并采取3至10年市场禁入措施。个人和公司分别承担责任，把两组数字相加会高估公司本身要承担的罚款。",
+        "refs": [
+          "https://www.csrc.gov.cn/csrc/c100200/c7666836/content.shtml"
+        ]
+      },
+      {
+        "heading": "热搜标题省掉了一个字",
+        "text": "监管披露中的「拟」说明这是拟作出的处罚。要确认最终金额、责任人和禁入期限，需要再看正式决定。",
+        "refs": [
+          "https://www.baidu.com/s?wd=%E4%B8%AD%E5%9B%BD%E8%AF%81%E7%9B%91%E4%BC%9A%E5%87%BA%E9%87%8D%E6%8B%B3+%E5%BC%80%E5%87%BA1.1%E4%BA%BF%E5%85%83%E7%BD%9A%E5%8D%95",
+          "https://www.csrc.gov.cn/csrc/c100200/c7666836/content.shtml"
+        ]
+      }
+    ]
+  },
+  "voice--voices-20261211t21z-2": {
+    "source": "https://help.openai.com/en/articles/9624314-model-release-notes",
+    "headline": "搜到「Astra 6.3」之后，发布说明和系统卡各能回答什么？",
+    "lead": "「astra 6.3」和「gpt 6.3 astra」出现在搜索热榜。OpenAI同日发布GPT-6.3 Astra，称其面向编码、分析和研究等任务。",
+    "leadRefs": [
+      "https://trends.google.com/trending?geo=BR&q=astra+6.3",
+      "https://trends.google.com/trending?geo=IN&q=gpt+6.3+astra",
+      "https://help.openai.com/en/articles/9624314-model-release-notes"
+    ],
+    "replaceBody": true,
+    "notes": [
+      {
+        "heading": "想知道能怎么用，先读发布说明",
+        "text": "发布说明列出产品更新。判断自己能否用到某项功能，还要核对所用产品和具体开放范围。仅凭发布消息，无法判断每个账号的可用情况。",
+        "refs": [
+          "https://help.openai.com/en/articles/9624314-model-release-notes"
+        ]
+      },
+      {
+        "heading": "想看模型哪里会出错，再读系统卡",
+        "text": "系统卡提供评测和安全信息。读到一个测试结果时，可以对照测试任务、模型能使用的工具和评判标准，再判断结果和自己的工作有多接近。",
+        "refs": [
+          "https://deploymentsafety.openai.com/gpt-6-3-astra"
+        ]
+      },
+      {
+        "heading": "热度能告诉我们什么？",
+        "text": "两种写法都指向同一款模型。搜索趋势记录了人们在查什么，无法凭此判断使用人数或满意度。",
+        "refs": [
+          "https://trends.google.com/trending?geo=BR&q=astra+6.3",
+          "https://trends.google.com/trending?geo=IN&q=gpt+6.3+astra"
+        ]
+      }
+    ]
   }
 }
