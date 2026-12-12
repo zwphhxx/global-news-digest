@@ -29,6 +29,14 @@
       "destination": "https://zwphhxx.github.io/global-news-digest/articles/:id/index.html"
     },
     {
+      "source": "/media/:path*",
+      "destination": "https://zwphhxx.github.io/global-news-media/media/:path*"
+    },
+    {
+      "source": "/pending/media/:path*",
+      "destination": "https://zwphhxx.github.io/global-news-digest/media/:path*"
+    },
+    {
       "source": "/:path*",
       "destination": "https://zwphhxx.github.io/global-news-digest/:path*"
     }

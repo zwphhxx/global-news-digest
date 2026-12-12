@@ -1,5 +1,6 @@
 """Recover company collection windows and publish through the shared packet writer."""
 import argparse
+from image_origin import public_image_matches
 from copy import deepcopy
 from datetime import datetime, timedelta, timezone
 from hashlib import sha256
@@ -125,7 +126,7 @@ def read_public(packet):
                 if item["item"]["title"] != row["title"] or item["body"]["paragraphs"] != row["paragraphs"]:
                     return False
         for name, expected in packet["media"].items():
-            if sha256(public_bytes(f"media/{name}")).hexdigest() != expected:
+            if not public_image_matches(f"media/{name}", expected, public_bytes):
                 return False
         return True
     except (OSError, ValueError, KeyError, StopIteration):

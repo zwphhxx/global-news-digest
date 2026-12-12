@@ -11,7 +11,7 @@ MIRROR = "https://global-news-vercel.vercel.app/"
 
 
 def read(path, expected):
-    url = MIRROR + path
+    url = MIRROR + ("pending/" if path.startswith("media/") else "") + path
     with urlopen(url, timeout=12) as response:
         if response.geturl() != url:
             raise ValueError(f"Unexpected redirect for {url}")

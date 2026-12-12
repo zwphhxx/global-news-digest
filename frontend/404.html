@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>全球新闻动态</title>
+<script>
+const legacy = location.pathname.match(/^\/global-news-digest\/(media\/(?:[a-f0-9]{64}\.(?:png|webp|jpe?g)|thumbs\/[a-f0-9]{64}-(?:320|480)\.webp))$/);
+if (legacy) location.replace("https://zwphhxx.github.io/global-news-media/" + legacy[1]);
+</script>
+<body style="font:1rem system-ui;margin:10vw">
+<p>这个地址已变更。</p><a href="https://global-news-vercel.vercel.app/">返回全球新闻动态</a>
+</body></html>
