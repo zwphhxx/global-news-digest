@@ -152,10 +152,10 @@ function archiveStory(report, index, context, eager, independent) {
     anchor.append(image, node("span", mediaKind(photo), "media-caption media-kind"));
     article.append(anchor);
     const small = photo.variants?.find(v => v.width === 320 &&
-      /^\/media\/thumbs\/[a-f0-9]{64}-320\.webp$/.test(v.url));
+      (hostedImage(v.url) || /^\/media\/thumbs\/[a-f0-9]{64}-320\.webp$/.test(v.url)));
     if (small) {
       image.sizes = "(max-width:740px) 104px, 168px";
-      image.srcset = "." + small.url + " 320w" + (photo.width > 320 ? ", " + url + " " + photo.width + "w" : "");
+      image.srcset = (hostedImage(small.url) ? "" : ".") + small.url + " 320w" + (photo.width > 320 ? ", " + url + " " + photo.width + "w" : "");
     }
     image.src = url;
   }
@@ -232,8 +232,14 @@ function renderArchive(app, context, reports, independent) {
   app.replaceChildren(view);
 }
 
+function hostedImage(path) {
+  const base = document.documentElement?.dataset.imageBase;
+  return base && path?.startsWith(base) && /^[a-f0-9]{64}\.(webp|png|jpe?g)$/i.test(path.slice(base.length));
+}
+
 function imageUrl(photo) {
   if (!photo?.alt || !photo.credit || !photo.license) return "";
+  if (hostedImage(photo.url)) return photo.url;
   if (/^\/media\/[0-9a-f]{64}\.(webp|png|jpe?g)$/i.test(photo.url)) return "." + photo.url;
   try {
     const url = new URL(photo.url);
