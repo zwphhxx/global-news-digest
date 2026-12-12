@@ -155,6 +155,996 @@
         "财政年度",
         "会计年度"
       ]
+    },
+    {
+      "term": "定向增发",
+      "aliases": [
+        "定增",
+        "向特定对象发行股票"
+      ],
+      "definition": "公司向特定投资者发行新股筹集资金，认购对象和发行价格是理解方案的两个关键。",
+      "url": "https://en.wikipedia.org/wiki/Private_placement"
+    },
+    {
+      "term": "股权稀释",
+      "aliases": [
+        "持股比例摊薄",
+        "持股比例稀释"
+      ],
+      "definition": "新增股份后，若原股东持股数量不变，同样数量的股票占公司的比例就会降低。",
+      "url": "https://en.wikipedia.org/wiki/Stock_dilution"
+    },
+    {
+      "term": "股本",
+      "aliases": [],
+      "definition": "公司发行股份形成的资本。股本反映发行情况，股票在市场上的交易价格还会波动。",
+      "url": "https://en.wikipedia.org/wiki/Share_capital"
+    },
+    {
+      "term": "每股收益",
+      "aliases": [
+        "每股盈利"
+      ],
+      "definition": "把归属普通股股东的利润分摊到每股。净利润相同，股份数量增加也会改变这个指标。",
+      "url": "https://en.wikipedia.org/wiki/Earnings_per_share"
+    },
+    {
+      "term": "少数股东权益",
+      "aliases": [
+        "非控股权益"
+      ],
+      "definition": "在合并财务报表中，子公司净资产中归属于母公司以外股东的部分。",
+      "url": "https://en.wikipedia.org/wiki/Minority_interest"
+    },
+    {
+      "term": "财务报表",
+      "aliases": [],
+      "definition": "反映企业在某个时点的财务状况，以及一段时间内经营成果和现金流量的一组报表。",
+      "url": "https://en.wikipedia.org/wiki/Financial_statement"
+    },
+    {
+      "term": "毛利率",
+      "aliases": [],
+      "definition": "销售收入扣除对应销售成本后，剩余金额占收入的比例。期间费用还会影响最终利润。",
+      "url": "https://en.wikipedia.org/wiki/Gross_margin"
+    },
+    {
+      "term": "绿色债券",
+      "aliases": [
+        "绿债"
+      ],
+      "definition": "资金专门用于符合条件的环境项目的债券。分配报告说明钱投向哪里，影响报告说明项目产生了什么效果。",
+      "url": "https://en.wikipedia.org/wiki/Green_bond"
+    },
+    {
+      "term": "分拆上市",
+      "aliases": [],
+      "definition": "公司将一部分业务分出来，由独立的公司上市交易。原有股东与新公司的关系取决于分拆方案。",
+      "url": "https://en.wikipedia.org/wiki/Corporate_spin-off"
+    },
+    {
+      "term": "股票指数",
+      "aliases": [
+        "股价指数"
+      ],
+      "definition": "按一套选股和计算规则，把一组股票的价格变化合成一个数字。",
+      "url": "https://en.wikipedia.org/wiki/Stock_market_index"
+    },
+    {
+      "term": "芯片制造",
+      "aliases": [
+        "半导体制造"
+      ],
+      "definition": "通过光刻、刻蚀等步骤在晶圆上形成电子元件及连接电路的过程。",
+      "url": "https://en.wikipedia.org/wiki/Semiconductor_device_fabrication"
+    },
+    {
+      "term": "辅助生殖技术",
+      "aliases": [
+        "辅助生殖"
+      ],
+      "definition": "用医学技术帮助实现妊娠，体外受精是其中一种方式。统计时需要分清接受治疗的人数和最终出生的婴儿数。",
+      "url": "https://en.wikipedia.org/wiki/Assisted_reproductive_technology"
+    },
+    {
+      "term": "体外受精",
+      "aliases": [
+        "试管婴儿"
+      ],
+      "definition": "让卵子和精子在体外结合，再将形成的胚胎移入子宫的辅助生殖技术。",
+      "url": "https://en.wikipedia.org/wiki/In_vitro_fertilisation"
+    },
+    {
+      "term": "国家医疗保障局",
+      "aliases": [
+        "国家医保局"
+      ],
+      "definition": "中国国务院直属机构，负责基本医疗保障政策、医保基金监督管理等工作。",
+      "url": "https://en.wikipedia.org/wiki/National_Healthcare_Security_Administration"
+    },
+    {
+      "term": "医疗保险",
+      "aliases": [
+        "医保"
+      ],
+      "definition": "按约定分担医疗费用的保障机制。具体能报销哪些项目、报销多少，取决于相应制度或保险条款。",
+      "url": "https://en.wikipedia.org/wiki/Health_insurance"
+    },
+    {
+      "term": "美国医疗保险和医疗补助服务中心",
+      "aliases": [],
+      "definition": "美国卫生与公众服务部下属机构，参与管理联邦医疗保险和联邦与各州共同实施的医疗补助计划。",
+      "url": "https://en.wikipedia.org/wiki/Centers_for_Medicare_&_Medicaid_Services"
+    },
+    {
+      "term": "美国医疗补助计划",
+      "aliases": [
+        "Medicaid"
+      ],
+      "definition": "美国联邦和州政府共同出资、由各州实施的医疗保障项目，主要服务于符合条件的低收入人群。",
+      "url": "https://en.wikipedia.org/wiki/Medicaid"
+    },
+    {
+      "term": "冻雨",
+      "aliases": [],
+      "definition": "过冷的雨滴落到低温物体上迅速结冰。路面和架空电线都可能因此覆冰。",
+      "url": "https://en.wikipedia.org/wiki/Freezing_rain"
+    },
+    {
+      "term": "集中供暖",
+      "aliases": [
+        "集中供热"
+      ],
+      "definition": "由热源集中生产热量，再通过管网将热水或蒸汽送到多个建筑物供暖。",
+      "url": "https://en.wikipedia.org/wiki/District_heating"
+    },
+    {
+      "term": "热带气旋",
+      "aliases": [
+        "热带风暴"
+      ],
+      "definition": "形成于热带或副热带海洋上的旋转低压系统。不同海域对其中强度较高的系统有不同称呼。",
+      "url": "https://en.wikipedia.org/wiki/Tropical_cyclone"
+    },
+    {
+      "term": "紧急状态",
+      "aliases": [],
+      "definition": "政府为应对重大危机而宣布的一种特殊法律状态，允许采取的措施因当地法律而异。",
+      "url": "https://en.wikipedia.org/wiki/State_of_emergency"
+    },
+    {
+      "term": "应急管理",
+      "aliases": [],
+      "definition": "围绕灾害与突发事件开展的预防、准备、响应和恢复工作。",
+      "url": "https://en.wikipedia.org/wiki/Emergency_management"
+    },
+    {
+      "term": "工业园区",
+      "aliases": [],
+      "definition": "为工业活动集中规划的区域，企业往往共用道路、能源供应和污水处理等设施。",
+      "url": "https://en.wikipedia.org/wiki/Industrial_park"
+    },
+    {
+      "term": "食品安全",
+      "aliases": [],
+      "definition": "通过管理生产、储存和加工等环节，降低食品中的污染物或病原体造成危害的风险。",
+      "url": "https://en.wikipedia.org/wiki/Food_safety"
+    },
+    {
+      "term": "五年规划",
+      "aliases": [
+        "十五五",
+        "十四五"
+      ],
+      "definition": "中国以五年为周期制定的经济和社会发展规划，用来确定这一阶段的主要目标和重点任务。",
+      "url": "https://en.wikipedia.org/wiki/Five-year_plans_of_China"
+    },
+    {
+      "term": "国家发展和改革委员会",
+      "aliases": [
+        "国家发改委"
+      ],
+      "definition": "中国国务院组成部门，承担宏观经济管理、发展规划和投资管理等职责。",
+      "url": "https://en.wikipedia.org/wiki/National_Development_and_Reform_Commission"
+    },
+    {
+      "term": "国家统计局",
+      "aliases": [],
+      "definition": "中国负责组织全国性统计调查、核算和发布主要经济社会统计数据的机构。",
+      "url": "https://en.wikipedia.org/wiki/National_Bureau_of_Statistics_of_China"
+    },
+    {
+      "term": "最高人民检察院",
+      "aliases": [
+        "最高检"
+      ],
+      "definition": "中国最高检察机关，领导地方各级检察院和专门检察院的工作。",
+      "url": "https://en.wikipedia.org/wiki/Supreme_People's_Procuratorate"
+    },
+    {
+      "term": "第三产业",
+      "aliases": [
+        "服务业"
+      ],
+      "definition": "主要通过提供服务创造价值的经济部门，涵盖交通、零售、金融、教育等行业。",
+      "url": "https://en.wikipedia.org/wiki/Tertiary_sector_of_the_economy"
+    },
+    {
+      "term": "日本国会",
+      "aliases": [],
+      "definition": "日本的国家立法机关，由众议院和参议院组成。",
+      "url": "https://en.wikipedia.org/wiki/National_Diet"
+    },
+    {
+      "term": "欧盟理事会",
+      "aliases": [],
+      "definition": "欧盟各成员国派相关领域部长参加的决策机构，议题不同，出席的部长也会变化。",
+      "url": "https://en.wikipedia.org/wiki/Council_of_the_European_Union"
+    },
+    {
+      "term": "碳排放交易",
+      "aliases": [
+        "排放权交易",
+        "碳交易"
+      ],
+      "definition": "在排放总量受到限制的情况下，排放单位可以买卖排放配额。配额不足的企业需要减排或购入额度。",
+      "url": "https://en.wikipedia.org/wiki/Emissions_trading"
+    },
+    {
+      "term": "自由贸易协定",
+      "aliases": [
+        "自贸协定"
+      ],
+      "definition": "经济体之间约定降低关税等贸易壁垒的协议，具体商品适用哪些优惠取决于协议条款。",
+      "url": "https://en.wikipedia.org/wiki/Free_trade_agreement"
+    },
+    {
+      "term": "联合国安全理事会",
+      "aliases": [
+        "安理会"
+      ],
+      "definition": "联合国负责维护国际和平与安全的主要机构，由五个常任理事国和十个非常任理事国组成。",
+      "url": "https://en.wikipedia.org/wiki/United_Nations_Security_Council"
+    },
+    {
+      "term": "家庭团聚",
+      "aliases": [],
+      "definition": "移民制度中允许符合条件的亲属迁入同一国家生活的安排。可申请的亲属范围由各国规定。",
+      "url": "https://en.wikipedia.org/wiki/Family_reunification"
+    },
+    {
+      "term": "示范法",
+      "aliases": [
+        "示范州法"
+      ],
+      "definition": "供立法机构参考采纳的法律范本。各州可以修改文本，也可以选择不采用。",
+      "url": "https://en.wikipedia.org/wiki/Model_act"
+    },
+    {
+      "term": "数据泄露",
+      "aliases": [
+        "资料外泄",
+        "资料可能外泄",
+        "信息泄露",
+        "数据外泄"
+      ],
+      "definition": "本应受保护的信息被未经授权的人访问、获取或披露。事件影响要看涉及的数据类型和范围。",
+      "url": "https://en.wikipedia.org/wiki/Data_breach"
+    },
+    {
+      "term": "数据安全",
+      "aliases": [],
+      "definition": "通过控制访问权限、保护存储与传输等手段，防止数据被擅自读取、篡改或破坏。",
+      "url": "https://en.wikipedia.org/wiki/Data_security"
+    },
+    {
+      "term": "网络攻击",
+      "aliases": [
+        "网攻"
+      ],
+      "definition": "针对计算机系统或网络的行为，可能导致服务中断、数据被窃取或篡改。",
+      "url": "https://en.wikipedia.org/wiki/Cyberattack"
+    },
+    {
+      "term": "小规模采矿",
+      "aliases": [
+        "小型采矿"
+      ],
+      "definition": "依靠少量设备、以人工劳动为主的矿产开采活动，常由个人或小型团体进行。",
+      "url": "https://en.wikipedia.org/wiki/Artisanal_mining"
+    },
+    {
+      "term": "巴西国会",
+      "aliases": [],
+      "definition": "巴西的联邦立法机关，由众议院和联邦参议院组成。",
+      "url": "https://en.wikipedia.org/wiki/National_Congress_of_Brazil"
+    },
+    {
+      "term": "欧盟委员会",
+      "aliases": [
+        "欧委会"
+      ],
+      "definition": "欧盟的执行机构，承担提出立法建议、监督欧盟法律实施和管理预算等职责。",
+      "url": "https://en.wikipedia.org/wiki/European_Commission"
+    },
+    {
+      "term": "美国国会",
+      "aliases": [],
+      "definition": "美国联邦立法机关，由众议院和参议院组成。两院需要通过同一文本，才能送交总统审议。",
+      "url": "https://en.wikipedia.org/wiki/United_States_Congress"
+    },
+    {
+      "term": "世界乒乓球职业大联盟",
+      "aliases": [
+        "WTT"
+      ],
+      "definition": "国际乒联创立的赛事运营机构，组织职业乒乓球系列赛。",
+      "url": "https://en.wikipedia.org/wiki/World_Table_Tennis_(ITTF)"
+    },
+    {
+      "term": "美国职业篮球联赛",
+      "aliases": [
+        "NBA",
+        "美职篮"
+      ],
+      "definition": "由美国和加拿大球队参加的职业篮球联赛，球队通过常规赛和季后赛争夺总冠军。",
+      "url": "https://en.wikipedia.org/wiki/National_Basketball_Association"
+    },
+    {
+      "term": "费城76人",
+      "aliases": [
+        "76ers"
+      ],
+      "definition": "位于美国费城的职业篮球队，属于 NBA 东部联盟。",
+      "url": "https://en.wikipedia.org/wiki/Philadelphia_76ers"
+    },
+    {
+      "term": "欧足联欧洲联赛",
+      "aliases": [
+        "欧联杯",
+        "Europa League"
+      ],
+      "definition": "欧洲足联主办的跨国俱乐部足球赛事，参赛资格与各队在本国联赛和杯赛中的表现有关。",
+      "url": "https://en.wikipedia.org/wiki/UEFA_Europa_League"
+    },
+    {
+      "term": "台湾加权指数",
+      "aliases": [
+        "台股加权指数"
+      ],
+      "definition": "按股票市值加权计算的台湾证券市场指数，市值越大的公司，股价变化对指数的影响通常越大。",
+      "url": "https://en.wikipedia.org/wiki/Taiwan_Capitalization_Weighted_Stock_Index"
+    },
+    {
+      "term": "马航370号班机",
+      "aliases": [
+        "MH370"
+      ],
+      "definition": "2014年从吉隆坡飞往北京途中失去联系的马来西亚航空航班。",
+      "url": "https://en.wikipedia.org/wiki/Malaysia_Airlines_Flight_370"
+    },
+    {
+      "term": "丧尸围城",
+      "aliases": [
+        "Dead Rising",
+        "dead rising"
+      ],
+      "definition": "由卡普空推出的动作游戏系列，玩家通常在限定时间内探索场景、营救幸存者。",
+      "url": "https://en.wikipedia.org/wiki/Dead_Rising"
+    },
+    {
+      "term": "巫师4",
+      "aliases": [
+        "The Witcher IV",
+        "witcher 4"
+      ],
+      "definition": "由波兰游戏工作室 CD Projekt Red 开发的角色扮演游戏，故事以希里为主角。",
+      "url": "https://en.wikipedia.org/wiki/The_Witcher_IV"
+    },
+    {
+      "term": "宇宙机器人",
+      "aliases": [
+        "Astro Bot"
+      ],
+      "definition": "Team Asobi 开发的平台游戏，玩家操控机器人在不同关卡探索和营救同伴。",
+      "url": "https://en.wikipedia.org/wiki/Astro_Bot"
+    },
+    {
+      "term": "沙丘系列",
+      "aliases": [
+        "沙丘：第三部"
+      ],
+      "definition": "源于弗兰克·赫伯特科幻小说的系列作品，围绕沙漠星球厄拉科斯及其珍贵资源展开。",
+      "url": "https://en.wikipedia.org/wiki/Dune_(franchise)"
+    },
+    {
+      "term": "音乐采样",
+      "aliases": [
+        "采样纠纷"
+      ],
+      "definition": "把一段现成的录音截取出来，作为新音乐作品的一部分使用。",
+      "url": "https://en.wikipedia.org/wiki/Sampling_(music)"
+    },
+    {
+      "term": "金球奖（影视）",
+      "aliases": [
+        "金球奖提名"
+      ],
+      "definition": "表彰电影和电视作品及从业者的奖项，分设多个类别。",
+      "url": "https://en.wikipedia.org/wiki/Golden_Globe_Awards"
+    },
+    {
+      "term": "MobLand",
+      "aliases": [],
+      "definition": "英国犯罪题材剧集，围绕伦敦犯罪家族之间的冲突和负责收拾残局的中间人展开。",
+      "url": "https://en.wikipedia.org/wiki/MobLand"
+    },
+    {
+      "term": "我们这一天",
+      "aliases": [
+        "This Is Us"
+      ],
+      "definition": "美国家庭剧，通过不同年代的故事讲述皮尔逊一家两代人的经历。",
+      "url": "https://en.wikipedia.org/wiki/This_Is_Us"
+    },
+    {
+      "term": "Tomorrowland",
+      "aliases": [],
+      "definition": "发源于比利时的电子舞曲音乐节，在不同地区也有衍生活动。",
+      "url": "https://en.wikipedia.org/wiki/Tomorrowland_(festival)"
+    },
+    {
+      "term": "情景喜剧",
+      "aliases": [],
+      "definition": "围绕一组固定人物展开的喜剧类型，故事多发生在家庭、办公室等反复出现的场景里。",
+      "url": "https://en.wikipedia.org/wiki/Sitcom"
+    },
+    {
+      "term": "Twitch",
+      "aliases": [],
+      "definition": "以电子游戏直播起家的互动视频平台，观众可以通过聊天室和表情与主播交流。",
+      "url": "https://en.wikipedia.org/wiki/Twitch_(service)"
+    },
+    {
+      "term": "PlayStation Plus",
+      "aliases": [
+        "PS Plus"
+      ],
+      "definition": "索尼面向 PlayStation 用户的订阅服务，游戏目录等权益随订阅档位而异。",
+      "url": "https://en.wikipedia.org/wiki/PlayStation_Plus"
+    },
+    {
+      "term": "澳大利亚金融评论报",
+      "aliases": [],
+      "definition": "澳大利亚财经媒体，主要报道商业、金融市场和公共政策。",
+      "url": "https://en.wikipedia.org/wiki/Australian_Financial_Review"
+    },
+    {
+      "term": "西印度群岛板球队",
+      "aliases": [
+        "西印度群岛女队"
+      ],
+      "definition": "由多个加勒比地区国家和属地共同组成的板球代表队。",
+      "url": "https://en.wikipedia.org/wiki/West_Indies_cricket_team"
+    },
+    {
+      "term": "JSW MG 汽车",
+      "aliases": [
+        "JSW MG Motor India"
+      ],
+      "definition": "经营名爵品牌印度汽车业务的公司，由上汽集团和印度 JSW 集团参与投资。",
+      "url": "https://en.wikipedia.org/wiki/JSW_MG_Motor_India"
+    },
+    {
+      "term": "香料航空",
+      "aliases": [
+        "SpiceJet"
+      ],
+      "definition": "印度低成本航空公司，经营印度国内和国际航线。",
+      "url": "https://en.wikipedia.org/wiki/SpiceJet"
+    },
+    {
+      "term": "苏埃拉·布雷弗曼",
+      "aliases": [
+        "布雷弗曼",
+        "suella braverman"
+      ],
+      "definition": "英国保守党前内政大臣，曾任英格兰及威尔士总检察长。",
+      "url": "https://en.wikipedia.org/wiki/Suella_Braverman"
+    },
+    {
+      "term": "贝勒·沙伊尔曼",
+      "aliases": [
+        "Baylor Scheierman"
+      ],
+      "definition": "美国职业篮球运动员，大学阶段先后为南达科他州立大学和克雷顿大学效力。",
+      "url": "https://en.wikipedia.org/wiki/Baylor_Scheierman"
+    },
+    {
+      "term": "宫崎友花",
+      "aliases": [],
+      "definition": "日本羽毛球女子单打运动员，曾获世界青年羽毛球锦标赛女单冠军。",
+      "url": "https://en.wikipedia.org/wiki/Tomoka_Miyazaki"
+    },
+    {
+      "term": "东出昌大",
+      "aliases": [],
+      "definition": "日本演员和模特，参演过《听说桐岛要退部》等电影。",
+      "url": "https://en.wikipedia.org/wiki/Masahiro_Higashide"
+    },
+    {
+      "term": "Gotye",
+      "aliases": [],
+      "definition": "比利时出生的澳大利亚唱作人，代表作包括 Somebody That I Used to Know。",
+      "url": "https://en.wikipedia.org/wiki/Gotye"
+    },
+    {
+      "term": "萨布丽娜·卡彭特",
+      "aliases": [
+        "Sabrina Carpenter"
+      ],
+      "definition": "美国歌手、演员，早年因迪士尼频道的电视剧为观众熟悉。",
+      "url": "https://en.wikipedia.org/wiki/Sabrina_Carpenter"
+    },
+    {
+      "term": "吉安卡罗·埃斯波西托",
+      "aliases": [
+        "Giancarlo Esposito"
+      ],
+      "definition": "美国演员，曾在《绝命毒师》和《风骚律师》中饰演古斯·弗林。",
+      "url": "https://en.wikipedia.org/wiki/Giancarlo_Esposito"
+    },
+    {
+      "term": "唐·麦克莱恩",
+      "aliases": [
+        "Don McLean"
+      ],
+      "definition": "美国民谣唱作人，代表作包括 American Pie 和 Vincent。",
+      "url": "https://en.wikipedia.org/wiki/Don_McLean"
+    },
+    {
+      "term": "戈尔迪·霍恩",
+      "aliases": [
+        "Goldie Hawn"
+      ],
+      "definition": "美国演员，曾凭电影《仙人掌花》获奥斯卡最佳女配角奖。",
+      "url": "https://en.wikipedia.org/wiki/Goldie_Hawn"
+    },
+    {
+      "term": "贾斯蒂斯·胡尼",
+      "aliases": [
+        "Justis Huni"
+      ],
+      "definition": "澳大利亚重量级职业拳击手，曾参加世界业余拳击锦标赛。",
+      "url": "https://en.wikipedia.org/wiki/Justis_Huni"
+    },
+    {
+      "term": "本雅明·内塔尼亚胡",
+      "aliases": [
+        "内塔尼亚胡"
+      ],
+      "definition": "以色列政治人物，曾多次出任总理，长期领导利库德集团。",
+      "url": "https://en.wikipedia.org/wiki/Benjamin_Netanyahu"
+    },
+    {
+      "term": "奥利·沃特金斯",
+      "aliases": [
+        "Ollie Watkins"
+      ],
+      "definition": "英格兰职业足球运动员，场上主要担任前锋。",
+      "url": "https://en.wikipedia.org/wiki/Ollie_Watkins"
+    },
+    {
+      "term": "水晶宫足球俱乐部",
+      "aliases": [
+        "水晶宫"
+      ],
+      "definition": "位于英国伦敦南部的职业足球俱乐部，主场为塞尔赫斯特公园球场。",
+      "url": "https://en.wikipedia.org/wiki/Crystal_Palace_F.C."
+    },
+    {
+      "term": "维戈塞尔塔",
+      "aliases": [
+        "塞尔塔"
+      ],
+      "definition": "来自西班牙西北部加利西亚自治区维戈市的足球俱乐部。",
+      "url": "https://en.wikipedia.org/wiki/Celta_de_Vigo"
+    },
+    {
+      "term": "阿贾克斯",
+      "aliases": [],
+      "definition": "荷兰阿姆斯特丹的职业足球俱乐部，以青训体系闻名。",
+      "url": "https://en.wikipedia.org/wiki/AFC_Ajax"
+    },
+    {
+      "term": "AC米兰",
+      "aliases": [
+        "AC 米兰"
+      ],
+      "definition": "意大利米兰市的职业足球俱乐部，因传统球衣配色被称为红黑军团。",
+      "url": "https://en.wikipedia.org/wiki/AC_Milan"
+    },
+    {
+      "term": "伯恩茅斯足球俱乐部",
+      "aliases": [
+        "伯恩茅斯",
+        "鲍恩茅斯"
+      ],
+      "definition": "英格兰南部多塞特郡的职业足球俱乐部，绰号樱桃。",
+      "url": "https://en.wikipedia.org/wiki/A.F.C._Bournemouth"
+    },
+    {
+      "term": "布莱顿足球俱乐部",
+      "aliases": [
+        "布莱顿"
+      ],
+      "definition": "来自英格兰南部海滨城市布莱顿和霍夫的职业足球俱乐部，绰号海鸥。",
+      "url": "https://en.wikipedia.org/wiki/Brighton_&_Hove_Albion_F.C."
+    },
+    {
+      "term": "里昂足球俱乐部",
+      "aliases": [
+        "里昂队"
+      ],
+      "definition": "法国职业足球俱乐部，主场位于里昂都会区。",
+      "url": "https://en.wikipedia.org/wiki/Olympique_Lyonnais"
+    },
+    {
+      "term": "狮城水手",
+      "aliases": [],
+      "definition": "新加坡职业足球俱乐部，前身是内政联队。",
+      "url": "https://en.wikipedia.org/wiki/Lion_City_Sailors_FC"
+    },
+    {
+      "term": "格雷米奥",
+      "aliases": [],
+      "definition": "位于巴西南部阿雷格里港的职业足球俱乐部。",
+      "url": "https://en.wikipedia.org/wiki/Grêmio_FBPA"
+    },
+    {
+      "term": "日本猕猴",
+      "aliases": [],
+      "definition": "日本列岛原生的猕猴，部分种群生活在冬季积雪的地区，因而也被称为雪猴。",
+      "url": "https://en.wikipedia.org/wiki/Japanese_macaque"
+    },
+    {
+      "term": "北方邦",
+      "aliases": [],
+      "definition": "印度北部人口众多的邦，首府为勒克瑙，位于恒河流域。",
+      "url": "https://en.wikipedia.org/wiki/Uttar_Pradesh"
+    },
+    {
+      "term": "西姆拉",
+      "aliases": [
+        "Shimla"
+      ],
+      "definition": "印度喜马偕尔邦的山城，曾是英属印度的夏季首府。",
+      "url": "https://en.wikipedia.org/wiki/Shimla"
+    },
+    {
+      "term": "基辅",
+      "aliases": [],
+      "definition": "乌克兰首都，第聂伯河穿城而过，跨河桥梁连接两岸城区。",
+      "url": "https://en.wikipedia.org/wiki/Kyiv"
+    },
+    {
+      "term": "扎波罗热州",
+      "aliases": [],
+      "definition": "乌克兰东南部的一个州，与同名的州府城市分属不同的地理范围。",
+      "url": "https://en.wikipedia.org/wiki/Zaporizhzhia_Oblast"
+    },
+    {
+      "term": "乌维拉",
+      "aliases": [],
+      "definition": "刚果民主共和国东部南基伍省城市，位于坦噶尼喀湖北端附近，靠近布隆迪边境。",
+      "url": "https://en.wikipedia.org/wiki/Uvira"
+    },
+    {
+      "term": "塔伊兹",
+      "aliases": [],
+      "definition": "也门西南部高地城市，也是同名省份的首府。",
+      "url": "https://en.wikipedia.org/wiki/Taiz"
+    },
+    {
+      "term": "加沙城",
+      "aliases": [],
+      "definition": "加沙地带北部的城市。报道中所说的加沙地带涵盖的区域更大。",
+      "url": "https://en.wikipedia.org/wiki/Gaza_City"
+    },
+    {
+      "term": "亚齐省",
+      "aliases": [
+        "亚齐"
+      ],
+      "definition": "位于印度尼西亚苏门答腊岛北端的省份，首府为班达亚齐。",
+      "url": "https://en.wikipedia.org/wiki/Aceh"
+    },
+    {
+      "term": "北仑区",
+      "aliases": [
+        "宁波北仑"
+      ],
+      "definition": "浙江省宁波市东部的沿海市辖区，拥有重要的深水港区。",
+      "url": "https://en.wikipedia.org/wiki/Beilun_District"
+    },
+    {
+      "term": "纳里尼奥省",
+      "aliases": [],
+      "definition": "哥伦比亚西南部省份，毗邻厄瓜多尔，首府为帕斯托。",
+      "url": "https://en.wikipedia.org/wiki/Nariño_Department"
+    },
+    {
+      "term": "尼日利亚高原州",
+      "aliases": [
+        "高原州"
+      ],
+      "definition": "位于尼日利亚中部的州，州府为乔斯，得名于当地的高原地形。",
+      "url": "https://en.wikipedia.org/wiki/Plateau_State"
+    },
+    {
+      "term": "密尔沃基",
+      "aliases": [],
+      "definition": "美国威斯康星州城市，位于密歇根湖西岸。",
+      "url": "https://en.wikipedia.org/wiki/Milwaukee"
+    },
+    {
+      "term": "科罗拉多州",
+      "aliases": [],
+      "definition": "美国西部的州，落基山脉贯穿其中，州府为丹佛。",
+      "url": "https://en.wikipedia.org/wiki/Colorado"
+    },
+    {
+      "term": "开普敦",
+      "aliases": [],
+      "definition": "南非西南沿海城市，西开普省首府，也是南非议会所在地。",
+      "url": "https://en.wikipedia.org/wiki/Cape_Town"
+    },
+    {
+      "term": "斯里兰卡",
+      "aliases": [],
+      "definition": "印度以南的印度洋岛国，中央高地将岛上受季风影响的不同区域分隔开来。",
+      "url": "https://en.wikipedia.org/wiki/Sri_Lanka"
+    },
+    {
+      "term": "马尔代夫",
+      "aliases": [],
+      "definition": "由印度洋一系列珊瑚环礁组成的岛国，许多岛屿海拔很低，易受海水侵袭。",
+      "url": "https://en.wikipedia.org/wiki/Maldives"
+    },
+    {
+      "term": "巴拉圭",
+      "aliases": [],
+      "definition": "南美洲内陆国家，巴拉圭河纵贯国境，将国土分成东、西两部分。",
+      "url": "https://en.wikipedia.org/wiki/Paraguay"
+    },
+    {
+      "term": "塞尔维亚",
+      "aliases": [],
+      "definition": "巴尔干半岛上的内陆国家，首都贝尔格莱德位于萨瓦河与多瑙河汇合处。",
+      "url": "https://en.wikipedia.org/wiki/Serbia"
+    },
+    {
+      "term": "尼日利亚",
+      "aliases": [],
+      "definition": "西非联邦制国家，由36个州和联邦首都区组成，首都为阿布贾。",
+      "url": "https://en.wikipedia.org/wiki/Nigeria"
+    },
+    {
+      "term": "哥伦比亚",
+      "aliases": [],
+      "definition": "南美洲西北部国家，同时拥有太平洋和加勒比海海岸，首都为波哥大。",
+      "url": "https://en.wikipedia.org/wiki/Colombia"
+    },
+    {
+      "term": "厄瓜多尔",
+      "aliases": [],
+      "definition": "位于南美洲西北部，国土横跨赤道，包括太平洋沿岸、安第斯高地和亚马孙地区。",
+      "url": "https://en.wikipedia.org/wiki/Ecuador"
+    },
+    {
+      "term": "海地",
+      "aliases": [],
+      "definition": "加勒比海岛国，与多米尼加共和国同处伊斯帕尼奥拉岛，海地位于岛的西部。",
+      "url": "https://en.wikipedia.org/wiki/Haiti"
+    },
+    {
+      "term": "中华人民共和国司法部",
+      "aliases": [
+        "中国司法部"
+      ],
+      "definition": "中国国务院组成部门，承担行政立法、行政执法监督和公共法律服务等职责。",
+      "url": "https://en.wikipedia.org/wiki/Ministry_of_Justice_(China)"
+    },
+    {
+      "term": "卫生巾",
+      "aliases": [],
+      "definition": "用来吸收经血的外用卫生用品，常见的有一次性和可重复使用两类。",
+      "url": "https://en.wikipedia.org/wiki/Sanitary_napkin"
+    },
+    {
+      "term": "刑事诉讼程序",
+      "aliases": [
+        "刑事诉讼"
+      ],
+      "definition": "处理涉嫌犯罪案件的一套程序，包括侦查、起诉和审判等环节。",
+      "url": "https://en.wikipedia.org/wiki/Criminal_procedure"
+    },
+    {
+      "term": "费城半导体指数",
+      "aliases": [
+        "费城半导体股价指数"
+      ],
+      "definition": "衡量一组半导体行业上市公司股价表现的指数，涵盖芯片设计、制造及相关设备等业务。",
+      "url": "https://en.wikipedia.org/wiki/PHLX_Semiconductor_Sector"
+    },
+    {
+      "term": "纽约州家庭法院",
+      "aliases": [
+        "布鲁克林家庭法院"
+      ],
+      "definition": "纽约州处理家庭事务、未成年人案件等事项的专门法院，在各县设有法庭。",
+      "url": "https://en.wikipedia.org/wiki/New_York_Family_Court"
+    },
+    {
+      "term": "Infobae",
+      "aliases": [],
+      "definition": "创办于阿根廷的西班牙语数字新闻媒体，报道拉丁美洲及国际新闻。",
+      "url": "https://en.wikipedia.org/wiki/Infobae"
+    },
+    {
+      "term": "Dar-e-Nijaat",
+      "aliases": [],
+      "definition": "巴基斯坦乌尔都语电视剧，剧名意为“救赎之门”，由乌梅拉·艾哈迈德编剧。",
+      "url": "https://en.wikipedia.org/wiki/Dar-e-Nijaat"
+    },
+    {
+      "term": "ARY Digital",
+      "aliases": [],
+      "definition": "巴基斯坦电视网络，播出乌尔都语电视剧和娱乐节目。",
+      "url": "https://en.wikipedia.org/wiki/ARY_Digital"
+    },
+    {
+      "term": "南里奥格兰德州",
+      "aliases": [],
+      "definition": "巴西最南端的州，与乌拉圭和阿根廷接壤，首府为阿雷格里港。",
+      "url": "https://en.wikipedia.org/wiki/Rio_Grande_do_Sul"
+    },
+    {
+      "term": "德里",
+      "aliases": [],
+      "definition": "印度北部的国家首都辖区。新德里是其中一部分，也是印度首都。",
+      "url": "https://en.wikipedia.org/wiki/Delhi"
+    },
+    {
+      "term": "南非卫生产品监管局",
+      "aliases": [
+        "SAHPRA"
+      ],
+      "definition": "南非负责监管药品、医疗器械等卫生产品的机构，评估产品的质量、安全性和有效性。",
+      "url": "https://en.wikipedia.org/wiki/South_African_Health_Products_Regulatory_Authority"
+    },
+    {
+      "term": "JCB工程机械公司",
+      "aliases": [
+        "JCB"
+      ],
+      "definition": "英国工程机械制造商，产品包括挖掘机和装载机，也为农业等行业提供设备。",
+      "url": "https://en.wikipedia.org/wiki/JCB_(heavy_equipment_manufacturer)"
+    },
+    {
+      "term": "亨利·莫斯克拉",
+      "aliases": [],
+      "definition": "哥伦比亚职业足球运动员，主要在球场左侧担任边锋。",
+      "url": "https://en.wikipedia.org/wiki/Henry_Mosquera"
+    },
+    {
+      "term": "布拉甘蒂诺红牛",
+      "aliases": [
+        "布拉甘蒂诺"
+      ],
+      "definition": "巴西圣保罗州的一家职业足球俱乐部，主场位于布拉干萨保利斯塔。",
+      "url": "https://en.wikipedia.org/wiki/Red_Bull_Bragantino"
+    },
+    {
+      "term": "欧洲冠军联赛",
+      "aliases": [
+        "歐聯",
+        "欧冠"
+      ],
+      "definition": "欧洲足联主办的顶级俱乐部足球赛事，各国球队主要通过本国联赛成绩获得参赛资格。",
+      "url": "https://en.wikipedia.org/wiki/UEFA_Champions_League"
+    },
+    {
+      "term": "水瓶座运势",
+      "aliases": [
+        "水瓶座今日运势"
+      ],
+      "definition": "西方占星术将黄道划分为十二宫，水瓶宫是其中的第十一宫。运势是占星解读。",
+      "url": "https://en.wikipedia.org/wiki/Aquarius_(astrology)"
+    },
+    {
+      "term": "天气预报",
+      "aliases": [
+        "天氣預報"
+      ],
+      "definition": "根据观测数据和大气运动规律，预测特定地区未来一段时间的天气状况。",
+      "url": "https://en.wikipedia.org/wiki/Weather_forecasting"
+    },
+    {
+      "term": "风洞",
+      "aliases": [],
+      "definition": "让空气按设定的速度流过模型的试验设施。研究者可以在受控环境中测量模型受到的力。",
+      "url": "https://en.wikipedia.org/wiki/Wind_tunnel"
+    },
+    {
+      "term": "自由落体",
+      "aliases": [],
+      "definition": "物体只受引力作用的运动。只要空气阻力不可忽略，实际下落就会偏离这个理想模型。",
+      "url": "https://en.wikipedia.org/wiki/Free_fall"
+    },
+    {
+      "term": "平移运动",
+      "aliases": [
+        "飞机的平移"
+      ],
+      "definition": "物体上各点沿同一方向移动相同距离，运动中物体的朝向不变。",
+      "url": "https://en.wikipedia.org/wiki/Translation_(geometry)"
+    },
+    {
+      "term": "翼尖小翼",
+      "aliases": [],
+      "definition": "安装在机翼末端的结构，用于改变翼尖附近的气流，减少部分飞行阻力。",
+      "url": "https://en.wikipedia.org/wiki/Wingtip_device"
+    },
+    {
+      "term": "飞机机身",
+      "aliases": [
+        "机身"
+      ],
+      "definition": "飞机的主体结构，通常容纳驾驶舱、客舱或货舱，并与机翼和尾部结构相连。",
+      "url": "https://en.wikipedia.org/wiki/Fuselage"
+    },
+    {
+      "term": "空气动力学",
+      "aliases": [],
+      "definition": "研究空气如何流动、怎样与物体相互作用的学科。飞机和球类的运动都是典型研究对象。",
+      "url": "https://en.wikipedia.org/wiki/Aerodynamics"
+    },
+    {
+      "term": "牛顿运动定律",
+      "aliases": [
+        "牛顿第一定律"
+      ],
+      "definition": "描述物体运动和受力关系的三条基本定律。第一定律说，合外力为零时，物体会保持静止或匀速直线运动。",
+      "url": "https://en.wikipedia.org/wiki/Newton%27s_laws_of_motion"
+    },
+    {
+      "term": "升力",
+      "aliases": [],
+      "definition": "流体作用在物体上的力中，与相对来流方向垂直的分量。",
+      "url": "https://en.wikipedia.org/wiki/Lift_(force)"
+    },
+    {
+      "term": "每日天文一图",
+      "aliases": [
+        "APOD"
+      ],
+      "definition": "美国国家航空航天局与密歇根理工大学合作的天文项目，每天选取一幅图像，配以天文学家的解说。",
+      "url": "https://en.wikipedia.org/wiki/Astronomy_Picture_of_the_Day"
+    },
+    {
+      "term": "国际空间站",
+      "aliases": [],
+      "definition": "多国合作建设和运行的近地轨道空间站，可在微重力环境中长期开展科学实验。",
+      "url": "https://en.wikipedia.org/wiki/International_Space_Station"
+    },
+    {
+      "term": "公众科学",
+      "aliases": [
+        "公民科学"
+      ],
+      "definition": "由非职业科研人员参与研究的方式，工作可以包括记录观测结果、分类图像和分析数据。",
+      "url": "https://en.wikipedia.org/wiki/Citizen_science"
     }
   ],
   "companies": [

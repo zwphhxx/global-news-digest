@@ -3,6 +3,7 @@ from html import escape
 import re
 
 from content_items import strings
+from reading_context import valid_entry
 from edition_validation import public_url
 
 NAMES = {"news": "全球新闻", "voice": "全球声音", "company": "全球公司"}
@@ -31,7 +32,7 @@ def cover_html(item):
     elif cover.get("kind") in ("reference", "reference-photo"):
         label = label if label.startswith("资料图") else "资料图" + (f" · {label}" if label else "")
     caption = " · ".join(part for part in (label, cover.get("credit"), cover.get("license")) if part)
-    return (f'<figure><img src="{escape(url)}" alt="{alt}"{attrs} sizes="(max-width: 1060px) 92vw, 1000px">'
+    return (f'<figure class="cover"><a class="full-image" href="{escape(url)}" target="_blank" rel="noopener noreferrer"><img src="{escape(url)}" alt="{alt}"{attrs} sizes="(max-width: 1060px) 92vw, 1000px"></a>'
             f'<figcaption>{escape(caption)}</figcaption></figure>')
 
 
@@ -67,8 +68,8 @@ def exhibit_tables(body):
 
 
 def glossary_html(body):
-    entries = "".join(f'<div><dt>{escape(entry["term"])}</dt><dd>{escape(entry["definition"])}</dd></div>'
-                      for entry in body.get("glossary", []) if entry.get("term") and entry.get("definition"))
+    entries = "".join(f'<div><dt>{escape(entry["term"])}</dt><dd>{escape(entry["definition"])} <a class="term-source" href="{escape(entry["url"])}" target="_blank" rel="noopener noreferrer">维基百科 ↗</a></dd></div>'
+                      for entry in body.get("glossary", []) if valid_entry(entry, "glossary"))
     return f'<h2>名词解释</h2><dl class="article-glossary">{entries}</dl>' if entries else ""
 
 
@@ -87,6 +88,32 @@ def company_cards(body):
     return f'<section class="company-cards"><h2>公司资料</h2><dl class="article-glossary">{cards}</dl></section>'
 
 
+def reading_html(reading, item):
+    result = []
+    numbers = {row["url"]: index for index, row in enumerate(item["sources"], 1)}
+
+    def cite(text, row):
+        refs = "".join(f'<a href="./articles/{item["contentId"]}/#source-{numbers[url]}">[{numbers[url]}]</a>'
+                       for url in row["refs"] if url in numbers)
+        return text + (f'<sup class="article-citations">{refs}</sup>' if refs else "")
+
+    if timeline := reading.get("timeline"):
+        dates = "".join(f'<div><dt>{escape(row["label"])}</dt><dd>{cite(escape(row["text"]), row)}</dd></div>'
+                        for row in timeline["rows"])
+        result.append(f'<section class="reading-dates"><h2>{escape(timeline["title"])}</h2><dl>{dates}</dl></section>')
+    for block in reading["blocks"]:
+        heading = block["heading"]
+        text = "".join(cite(paragraph_html(row["text"]).removesuffix("</p>"), row) + "</p>"
+                       for row in block["rows"])
+        if heading == "核实说明":
+            result.append(f'<details class="evidence-note"><summary>核实说明</summary>{text}</details>')
+        elif heading:
+            result.append(f'<section class="article-section"><h2>{escape(heading)}</h2>{text}</section>')
+        else:
+            result.append(text)
+    return "".join(result)
+
+
 def main_content(record):
     item, body = record["item"], record["body"]
     sections = body.get("sections", [])
@@ -101,16 +128,18 @@ def main_content(record):
     context = (body.get("trendContext") or {}).get("text")
     if context and context != item["summary"]:
         text += paragraph_html(context)
+    if record.get("reading"):
+        text = reading_html(record["reading"], item)
     origins = "".join(
-        f'<li><a href="{escape(row["url"])}" rel="noopener noreferrer">{escape(row["label"])}</a></li>'
-        for row in item["sources"]
+        f'<li id="source-{index}"><a href="{escape(row["url"])}" rel="noopener noreferrer">{escape(row["label"])}</a></li>'
+        for index, row in enumerate(item["sources"], 1)
     )
     source_date = item.get("sourcePublishedAt")
     date = f'<time datetime="{escape(source_date)}">{escape(source_date[:10])}</time>' if source_date else ""
     return (
         f'<main id="app" class="shell" tabindex="-1" data-content-id="{item["contentId"]}">'
         f'<article class="article"><header><p class="range-caption">{NAMES[item["kind"]]} {date}</p>'
-        f'<h1>{escape(item["title"])}</h1><p class="dek">{escape(item["summary"])}</p></header>'
+        f'<h1>{escape(item.get("displayTitle", item["title"]))}</h1><p class="dek">{escape(item["summary"])}</p></header>'
         f'{cover_html(item)}<div class="body">{text}{exhibit_tables(body)}{company_cards(body)}{glossary_html(body)}</div>'
         + (f'<section aria-label="来源"><h2>来源</h2><ul class="all-links">{origins}</ul></section>' if origins else "")
         + "</article></main>"
@@ -121,7 +150,7 @@ def write_article_pages(output, template, records):
     for record in records:
         item = record["item"]
         content = main_content(record)
-        title = escape(item["title"]) + " · 全球新闻动态"
+        title = escape(item.get("displayTitle", item["title"])) + " · 全球新闻动态"
         page, count = MAIN.subn(lambda match: content, template, count=1)
         if count != 1:
             raise ValueError("The article template is missing its main element")

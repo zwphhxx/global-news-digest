@@ -8,10 +8,12 @@ import re
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 if __package__:
+    from .reading_edition import reading_edition
     from .reading_context import apply_context, accepted_identity
     from .edition_validation import LEVELS, fingerprint, public_url, timestamp
     from .photo_reuse import photo_priority
 else:
+    from reading_edition import reading_edition
     from reading_context import apply_context, accepted_identity
     from edition_validation import LEVELS, fingerprint, public_url, timestamp
     from photo_reuse import photo_priority
@@ -229,7 +231,8 @@ def build_sections(kind, reports, identities, corrections):
                 title = report["headline"]
             context = body.get("trendContext") or {}
             summary = body.get("summary") or context.get("text") or next(iter(strings(body.get("paragraphs"))), "")
-            sources = [*body.get("sources", []), *context.get("sources", [])]
+            sources = [*body.get("sources", []), *context.get("sources", []),
+                       *(body.get("readingContext") or {}).get("sources", [])]
             revised = revision_rows.get(position, []) + (revision_rows.get(None, []) if position == 1 else [])
             revision = {"type": "correction", "revisedAt": max(row["revisedAt"] for row in revised),
                         "corrections": revised} if revised else None
@@ -344,6 +347,9 @@ def project(content, archive, overlays, voices, companies, frontend=ROOT / "fron
         raise ValueError("Duplicate content or legacy identity")
     catalog = read_json(identity / "reading-catalog.json", {"glossary": [], "companies": []})
     report_terms = {report["id"]: report.get("glossary") or [] for report in voices["reports"]}
+    edits = read_json(identity / "reading-edits.json", {})
+    for record in records:
+        record["reading"] = reading_edition(record, edits)
     apply_context(records, catalog, report_terms)
     pending = assign_events(records, events)
     assign_topics(records)

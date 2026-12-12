@@ -110,7 +110,8 @@ function archiveStory(report, index, context, eager, independent) {
   const title = section.kind === "trend" ? section.title.replace(/^热搜[｜|]\s*/u, "") : section.title;
   const prefix = section.brief?.issuer && section.brief.issuer + "：";
   const anchor = storyLink(prefix && title.startsWith(prefix) ? title.slice(prefix.length) : title);
-  anchor.setAttribute("aria-label", section.title);
+  if (typeof headlineText === "function") anchor.innerHTML = headlineText(section.shortTitle || anchor.textContent);
+  anchor.setAttribute("aria-label", section.shortTitle || section.title);
   headline.append(anchor);
   const meta = node("div", "", "tagline");
   const kind = voiceKinds.get(section.kind);
@@ -124,8 +125,8 @@ function archiveStory(report, index, context, eager, independent) {
   copy.append(meta, headline);
   const company = publication(context).view === "companies";
   const contextText = section.trendContext?.text;
-  let summary = section.kind === "trend" && contextText
-    ? contextText : (section.summary || contextText || section.paragraphs?.[0]);
+  let summary = section.readingLead || (section.kind === "trend" && contextText
+    ? contextText : (section.summary || contextText || section.paragraphs?.[0]));
   // Highlight only an explicit qualification in the source wording, never infer approval.
   const status = company && summary?.match(/[^。！？]*(?:尚需|尚待|仍需|并非获批|不是获批|不代表获批|有待批准|尚未获批)[^。！？]*[。！？]?$/u)?.[0];
   if (status && status.length <= 65) summary = summary.slice(0, -status.length);
@@ -149,7 +150,7 @@ function archiveStory(report, index, context, eager, independent) {
   if (url) {
     const anchor = storyLink("");
     anchor.className = "voices-archive-photo";
-    anchor.setAttribute("aria-label", section.title);
+    anchor.setAttribute("aria-label", section.shortTitle || section.title);
     anchor.setAttribute("data-image-pending", "");
     const image = node("img", "", "thumb");
     image.alt = "";

@@ -9,6 +9,22 @@ const dateOf = value => dayFormatter.format(value);
 const timeOf = value => timeFormatter.format(value);
 const timeText = value => `${dateOf(value).slice(5).replace("-", "/")} ${timeOf(value)}`;
 const esc = value => String(value ?? "").replace(/[&<>"']/g, char => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"})[char]);
+// Keep short semantic units intact, with emergency breaks on very narrow cards.
+const headlineWords = typeof Intl.Segmenter === "function" ? new Intl.Segmenter("zh", {granularity:"word"}) : null;
+const headlineUnits = /(?:\d{1,3}(?:,\d{3})+|\d{1,8})(?:\.\d+)?(?:万亿|亿|万)?(?:个省份|个州|个月|美元|欧元|港元|亿元|元|人|例|架|宗|起|票|股|吨|家|天|年|月|日|州|省|个|%|％)|华盛顿特区|医疗补助|就业要求|定向增发|定增|暂缓执行|推迟执行|同意注册|雨雪冰冻|两轮|会商|向特定对象|人工智能/gu;
+function headlineText(value) {
+  const text = String(value ?? "");
+  const unit = word => '<span class="headline-unit">' + esc(word) + '</span>';
+  const words = part => !headlineWords || !/\p{Script=Han}/u.test(part) ? esc(part)
+    : Array.from(headlineWords.segment(part), ({segment}) =>
+        segment.length > 1 && segment.length <= 9 && /\p{Script=Han}/u.test(segment) ? unit(segment) : esc(segment)).join("");
+  let output = "", last = 0;
+  for (const match of text.matchAll(headlineUnits)) {
+    output += words(text.slice(last, match.index)) + unit(match[0]);
+    last = match.index + match[0].length;
+  }
+  return output + words(text.slice(last));
+}
 const imageRoute = null;
 const routePaths = new Set(imageRoute?.paths);
 const routeExceptions = new Set(imageRoute?.exceptions);
@@ -169,10 +185,7 @@ function startNews(archive, loadHistory, indexed = false) {
       }
     } catch {}
   }
-  // Escape each title before marking short number-and-unit pairs as indivisible.
-  const headlineText = value => esc(value).replace(/(?:\d{1,3}(?:,\d{3})+|\d{1,8})(?:\.\d+)?(?:万亿|亿|万)?(?:美元|欧元|港元|亿元|元|人|例|架|宗|起|票|股|吨|家|天|%|％)/gu,
-    part => '<span class="numeric-unit">' + part + '</span>');
-  const contentLink = item => `<a href="${esc(contentHref(item.contentId))}" data-content-id="${esc(item.contentId)}">${headlineText(item.title)}</a>`;
+  const contentLink = item => `<a href="${esc(contentHref(item.contentId))}" data-content-id="${esc(item.contentId)}" aria-label="${esc(item.displayTitle || item.shortTitle || item.title)}">${headlineText(item.shortTitle || item.title)}</a>`;
   const contentTime = item => readTimestamp(item.collectedAt) ?? readTimestamp(item.windowEnd);
   const contentDate = item => selectDay(item.sourcePublishedAt)
     || dateOfOrEmpty(readTimestamp(item.sourcePublishedAt) ?? contentTime(item));
@@ -364,11 +377,14 @@ function startNews(archive, loadHistory, indexed = false) {
     const eager = !small || (listPosition !== null && listPosition < 3);
     const priority = placement === "lead" && listPosition === 0 ? ' fetchpriority="high"' : "";
     const pending = listPosition !== null ? " data-image-pending" : "";
-    return `<figure class="${small ? "thumb-frame" : "cover"}"${pending}><img class="${small ? "thumb" : ""}" src="${esc(url)}" alt="${esc(description)}"${size}${responsive} loading="${eager ? "eager" : "lazy"}"${priority} decoding="async"><figcaption class="media-caption"><span class="media-kind">${kind}</span>${notes ? ` · ${notes}` : ""}</figcaption></figure>`;
+    const full = placement === "detail";
+    const chart = photo.kind === "data-visual" || /折线图|柱状图|趋势图|统计图/u.test(alt);
+    const original = full ? `<a class="full-image" href="${esc(url)}" aria-label="查看原图" target="_blank" rel="noopener noreferrer">` : "";
+    return `<figure class="${small ? "thumb-frame" : "cover"}"${pending}${chart ? " data-chart" : ""}>${original}<img class="${small ? "thumb" : ""}" src="${esc(url)}" alt="${esc(description)}"${size}${responsive} loading="${eager ? "eager" : "lazy"}"${priority} decoding="async">${full ? "</a>" : ""}<figcaption class="media-caption"><span class="media-kind">${kind}</span>${notes ? ` · ${notes}` : ""}</figcaption></figure>`;
   }
   const titledLink = (entry, context) => indexed
     ? contentLink({contentId: `news--${entry.story.id}`, title: entry.story.title})
-    : `<a href="${storyUrl(entry, context)}" data-open-story>${esc(entry.story.title)}</a>`;
+    : `<a href="${storyUrl(entry, context)}" data-open-story aria-label="${esc(entry.story.title)}">${headlineText(entry.story.title)}</a>`;
   const thumbnail = story => picture(story, story.photo, "thumbnail");
   function topicLink(story, label) {
     const id = topicId(story);
@@ -527,7 +543,7 @@ function startNews(archive, loadHistory, indexed = false) {
     return {
       title: item.title,
       channel: item.channel || contentKinds[item.kind],
-      source: item.sources?.[0]?.label || "",
+      source: item.sourceLabel || item.sources?.[0]?.label || "",
       reported: selectDay(item.sourcePublishedAt),
       reportedAt: item.sourcePublishedAt,
       level: item.importance,
@@ -864,7 +880,7 @@ function startNews(archive, loadHistory, indexed = false) {
     return !query.get("level") || item.importance === query.get("level");
   }
   function relevance(item, words) {
-    const title = searchText(item.title);
+    const title = searchText([item.displayTitle, item.shortTitle, item.title].filter(Boolean).join(" "));
     const terms = searchText(asArray(item.searchTerms).join(" "));
     const source = searchText(asArray(item.sources).map(source => source.label).join(" "));
     const summary = searchText(item.summary);
@@ -1112,11 +1128,15 @@ function startNews(archive, loadHistory, indexed = false) {
     }
     function links(urls) {
       const numbers = new Set(asArray(urls).map(url => indexed.get(safeUrl(url))?.index).filter(Boolean));
-      return numbers.size ? `<p class="article-citations">${[...numbers].map(index =>
-        `<a href="#source-${index}" aria-label="查看来源 ${index}">[${index}]</a>`).join("")}</p>` : "";
+      return numbers.size ? `<sup class="article-citations">${[...numbers].map(index =>
+        `<a href="#source-${index}" aria-label="查看来源 ${index}">[${index}]</a>`).join("")}</sup>` : "";
     }
     const list = [...indexed].map(([url, {index, name}]) => `<li id="source-${index}" tabindex="-1"><a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(name)}</a></li>`).join("");
     return {links, list};
+  }
+  function withCitations(html, links) {
+    if (!html || !links) return html;
+    return html.endsWith("</p>") ? html.slice(0, -4) + links + "</p>" : html + links;
   }
   const articleParagraphs = (parts, renderText = esc) => parts.map(part => `<p>${renderText(part)}</p>`).join("");
   function articleReportParagraphs(parts, renderText) {
@@ -1129,7 +1149,7 @@ function startNews(archive, loadHistory, indexed = false) {
   }
   const paragraphKey = part => part.trim().replace(/[\s。．.!！?？；;]+$/gu, "");
   function newText(value, seen) {
-    return textList(value).filter(part => {
+    return textList(value).map(text => text.replace(/^(?:跨窗口补报|跨窗补报|独立补报)[。．，： ]*/u, "")).filter(part => {
       const key = paragraphKey(part);
       if (!key || seen.has(key)) return false;
       seen.add(key);
@@ -1153,7 +1173,7 @@ function startNews(archive, loadHistory, indexed = false) {
     const section = (label, copy, sourceUrls, style = "") => {
       if (!copy) return "";
       const id = `article-section-${++sectionNumber}`;
-      return `<section class="article-section${style}"><h2 id="${id}" tabindex="-1">${esc(label)}</h2>${copy}${citations(sourceUrls)}</section>`;
+      return `<section class="article-section${style}"><h2 id="${id}" tabindex="-1">${esc(label)}</h2>${withCitations(copy, citations(sourceUrls))}</section>`;
     };
     const explainer = story.explainerImage;
     const supportingImage = explainer?.credit && explainer.license && ["concept-illustration", "data-visual", "ai-illustration"].includes(explainer.kind)
@@ -1170,7 +1190,7 @@ function startNews(archive, loadHistory, indexed = false) {
       const additional = [["本次进展", "update"], ["当前状态", "status"], ...fields, ["后续观察", "watch"]];
       const context = additional.map(([, key]) => {
         const paragraphs = newText(story[key], seen);
-        return paragraphs.length ? articleParagraphs(paragraphs, renderText) + citations(story.contextSources?.[key]) : "";
+        return paragraphs.length ? withCitations(articleParagraphs(paragraphs, renderText), citations(story.contextSources?.[key])) : "";
       }).join("");
       return facts + exhibits + supportingImage + (format === "brief" ? context : section("背景与后续", context));
     }
@@ -1191,8 +1211,11 @@ function startNews(archive, loadHistory, indexed = false) {
       if (!exhibit.title || !headers.length || !headers.every(cellValue) || !rows.length) return "";
       const id = `article-exhibit-${index + 1}`;
       const url = safeUrl(exhibit.source?.url);
+      const comparable = itemRows.length > 1 && exhibit.unit && itemRows.every(({value}) => Number.isFinite(value) && value >= 0);
+      const maximum = comparable ? Math.max(...itemRows.map(item => item.value)) : 0;
+      const bar = value => maximum > 0 ? `<meter class="reading-bar" min="0" max="${maximum}" value="${value}" aria-hidden="true"></meter>` : "";
       const body = rows.map(([rowLabel, ...values]) => `<tr><th scope="row">${renderText(rowLabel)}</th>${values.map(value =>
-        `<td>${renderText(value)}</td>`).join("")}</tr>`).join("");
+        `<td>${renderText(value)}${bar(value)}</td>`).join("")}</tr>`).join("");
       return `<h2 id="${id}">${esc(exhibit.title)}</h2><div class="article-table" role="region" aria-labelledby="${id}" tabindex="0">
         <table><thead><tr>${headers.map(value => `<th scope="col">${renderText(value)}</th>`).join("")}</tr></thead>
         <tbody>${body}</tbody></table></div>
@@ -1254,7 +1277,7 @@ function startNews(archive, loadHistory, indexed = false) {
         used.add(index);
         const entry = entries[index];
         html += esc(text.slice(position, match.index)) +
-          `<span class="article-term-wrap"><button class="article-term" type="button" aria-expanded="false" aria-controls="term-bubble-${index}" aria-describedby="term-bubble-${index}">${esc(term)}</button><span class="term-bubble" id="term-bubble-${index}" role="tooltip" hidden><span class="term-bubble-copy"><strong>${esc(entry.term)}</strong><span>${esc(entry.definition)}</span></span></span></span>`;
+          `<span class="article-term-wrap"><button class="article-term" type="button" aria-expanded="false" aria-controls="term-bubble-${index}" aria-describedby="term-bubble-${index}">${esc(term)}</button><span class="term-bubble" id="term-bubble-${index}" role="group" aria-label="词条释义" hidden><span class="term-bubble-copy"><strong>${esc(entry.term)}</strong><span>${esc(entry.definition)}</span><span class="term-actions"><a href="${esc(entry.source)}" target="_blank" rel="noopener noreferrer">${entry.isCompany ? "公司资料" : "维基百科"} ↗</a><button class="term-close" type="button">关闭</button></span></span></span></span>`;
         position = end;
       }
       return html + esc(text.slice(position));
@@ -1263,7 +1286,7 @@ function startNews(archive, loadHistory, indexed = false) {
   function articleGlossary(entries) {
     const glossary = entries.filter(entry => !entry.isCompany);
     if (!glossary.length) return "";
-    const rows = glossary.map(({term, definition}) => `<div><dt>${esc(term)}</dt><dd>${esc(definition)}</dd></div>`);
+    const rows = glossary.map(({term, definition, source}) => `<div><dt>${esc(term)}</dt><dd>${esc(definition)} <a class="term-source" href="${esc(source)}" target="_blank" rel="noopener noreferrer">维基百科 ↗</a></dd></div>`);
     return `<h2>名词解释</h2><dl class="article-glossary">${rows.join("")}</dl>`;
   }
   let activeTerm;
@@ -1275,6 +1298,11 @@ function startNews(archive, loadHistory, indexed = false) {
     activeTerm.bubble.hidden = true;
     activeTerm.button.setAttribute("aria-expanded", "false");
     activeTerm = null;
+  }
+  function dismissTerm() {
+    const button = activeTerm?.button;
+    closeTerm();
+    button?.focus({preventScroll:true});
   }
   function positionTerm() {
     if (!activeTerm) return;
@@ -1484,6 +1512,17 @@ function startNews(archive, loadHistory, indexed = false) {
       return source ? `<a href="${esc(source)}" target="_blank" rel="noopener noreferrer">依据 ${index+1}</a>` : "";
     }).join(" ")}</p>`).join("")}</details>`;
   }
+  function readingBlocks(reading, renderText, links) {
+    const timeline = reading.timeline;
+    const dates = timeline ? `<section class="reading-dates"><h2>${esc(timeline.title)}</h2><dl>${timeline.rows.map(row =>
+      `<div><dt>${esc(row.label)}</dt><dd>${renderText(row.text)}${links(row.refs)}</dd></div>`).join("")}</dl></section>` : "";
+    return dates + reading.blocks.map(({heading, rows}) => {
+      const copy = rows.map(row => withCitations(articleParagraphs(row.text, renderText), links(row.refs))).join("");
+      if (!heading) return copy;
+      if (heading === "核实说明") return `<details class="evidence-note"><summary>核实说明</summary>${copy}</details>`;
+      return `<section class="article-section"><h2>${esc(heading)}</h2>${copy}</section>`;
+    }).join("");
+  }
   function standaloneArticle(record) {
     const backState = history.state?.contentReturn;
     const fallback = kind => kind === "voice" ? "view=voices" : kind === "company" ? "view=companies" : "view=all&r=24h";
@@ -1505,8 +1544,10 @@ function startNews(archive, loadHistory, indexed = false) {
     const citations = articleSources(story);
     const seen = new Set();
     const summary = newText(item.summary, seen);
-    const lead = summary.length ? `<div class="dek">${articleParagraphs(summary, renderText)}</div>` : "";
-    const facts = item.kind === "news" ? articleContent(story, seen, citations.links, renderText, item.format)
+    const lead = summary.length ? `<div class="dek">${withCitations(articleParagraphs(summary, renderText), citations.links(record.reading?.leadRefs))}</div>` : "";
+    const facts = record.reading ? readingBlocks(record.reading, renderText, citations.links)
+      + exhibitTables(story, renderText) + (story.explainerImage?.credit && story.explainerImage.license ? picture(story,story.explainerImage) : "")
+      : item.kind === "news" ? articleContent(story, seen, citations.links, renderText, item.format)
       : articleReportParagraphs(newText(body.paragraphs, seen), renderText)
         + articleParagraphs(newText(body.trendContext?.text, seen), renderText)
         + citations.links(asArray(body.trendContext?.sources).map(source => source.url));
@@ -1526,7 +1567,7 @@ function startNews(archive, loadHistory, indexed = false) {
       data-save="${contentSaveToken(item.contentId)}" aria-pressed="${isSaved}">${isSaved ? "已收藏" : "收藏"}</button>
       <button class="save-story" type="button" id="text-size" aria-label="调整正文字号">Aa</button></div>
       <header><p class="desk">${contentKinds[item.kind]}${item.kind === "voice" && voiceType ? ` · ${voiceType}` : ""}</p>
-      <h1 tabindex="-1">${esc(item.title)}</h1><div class="byline">${times}</div></header>
+      <h1 tabindex="-1">${headlineText(item.displayTitle || item.title)}</h1><div class="byline">${times}</div></header>
       ${lead}${picture(story)}
       <div class="body">${facts}${eventChart(item)}${supportingVisuals(story)}${companyCards(terms)}${articleGlossary(terms)}
       ${citations.list ? `<h2>原文与来源</h2><ol class="all-links">${citations.list}</ol>` : ""}
@@ -1836,12 +1877,16 @@ function startNews(archive, loadHistory, indexed = false) {
       event.target.setAttribute("aria-expanded",String(event.target.getAttribute("aria-expanded")!=="true"));
       return;
     }
+    if (event.target.closest(".term-close")) {
+      dismissTerm();
+      return;
+    }
     const termButton = event.target.closest(".article-term");
     if (termButton) {
       const wrapper = termButton.parentElement;
       const sameTerm = activeTerm?.wrapper === wrapper;
       if (sameTerm && activeTerm.pinned) closeTerm();
-      else showTerm(wrapper, !sameTerm || event.detail === 0);
+      else showTerm(wrapper, true);
       return;
     }
     if (activeTerm && !activeTerm.wrapper.contains(event.target)) closeTerm();
@@ -1936,11 +1981,12 @@ function startNews(archive, loadHistory, indexed = false) {
     }
   });
   app.addEventListener("focusout", event => {
-    if (activeTerm?.pinned && event.target === activeTerm.button) closeTerm();
+    if (activeTerm?.pinned && activeTerm.wrapper.contains(event.target) && !activeTerm.wrapper.contains(event.relatedTarget)) closeTerm();
   });
   document.addEventListener("keydown", event => {
     if (event.key === "Escape" && activeTerm) {
-      closeTerm();
+      if (activeTerm.pinned) dismissTerm();
+      else closeTerm();
       event.preventDefault();
     }
   });
