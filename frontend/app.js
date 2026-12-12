@@ -9,9 +9,29 @@ const dateOf = value => dayFormatter.format(value);
 const timeOf = value => timeFormatter.format(value);
 const timeText = value => `${dateOf(value).slice(5).replace("-", "/")} ${timeOf(value)}`;
 const esc = value => String(value ?? "").replace(/[&<>"']/g, char => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"})[char]);
+const imageRoute = null;
+const routePaths = new Set(imageRoute?.paths);
+function routedImage(value) {
+  if (!imageRoute || typeof value !== "string" ||
+      !/^\/media\/(?:[a-f0-9]{64}\.(?:jpe?g|webp|png)|thumbs\/[a-f0-9]{64}-(?:320|480)\.webp)$/.test(value)) return "";
+  return routePaths.has(value.slice(1)) === imageRoute.allow ? imageRoute.base + value : "";
+}
+function retryOriginal(event) {
+  const img = event.target;
+  const failed = img.currentSrc || img.src;
+  if (!imageRoute || !failed?.startsWith(imageRoute.base + "/media/") || img.dataset.retried) return false;
+  const path = failed.slice(imageRoute.base.length);
+  if (routedImage(path) !== failed) return false;
+  img.dataset.retried = "1";
+  img.removeAttribute("srcset");
+  img.src = new URL(archiveOrigin ? path : "." + path, archiveOrigin || document.baseURI).href;
+  event.stopImmediatePropagation();
+  return true;
+}
 const safeUrl = (value, allowLocal = false) => {
   if (typeof value !== "string") return "";
   try {
+    if (allowLocal && routedImage(value)) return routedImage(value);
     const url = allowLocal && value.startsWith("/") && !value.startsWith("//") ? new URL(archiveOrigin ? value : "." + value, archiveOrigin || document.baseURI || location.origin) : new URL(value);
     if (allowLocal && value.startsWith("/") && url.origin === production) return url.href;
     return url.protocol === "https:" ? url.href : "";
@@ -27,7 +47,7 @@ function watchImages(app) {
     }
   }, true);
   app.addEventListener?.("error", event => {
-    if (event.target.tagName === "IMG") event.target.closest("figure")?.setAttribute("data-empty-image", "");
+    if (event.target.tagName === "IMG" && !retryOriginal(event)) event.target.closest("figure")?.setAttribute("data-empty-image", "");
   }, true);
 }
 

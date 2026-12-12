@@ -30,6 +30,7 @@ jobs:
       - run: node --check frontend/assets.js
       - run: node --check frontend/voices.js
       - run: node tests/reader.cjs
+      - run: node tests/image-origin.cjs
       - name: Restore recent capacity measurements
         if: github.ref == 'refs/heads/main'
         uses: actions/cache@v4
@@ -39,6 +40,7 @@ jobs:
           restore-keys: reader-size-v1-
       - run: python3 backend/prepare_reader.py --thumbnails
         env:
+          GND_IMAGE_ORIGIN: ${{ github.ref == 'refs/heads/main' && vars.GND_IMAGE_ORIGIN || '' }}
           GND_CAPACITY_HISTORY: .reader-metrics/capacity.json
       - run: node tests/reader-scale.cjs
       - name: Record key reader files for public readback
@@ -53,7 +55,7 @@ jobs:
           root = Path("reader-dist")
           files = [
               "index.html", "app.js", "styles.css", "voices.js", "voices.css", "assets.js",
-              "capacity.json", "voices-reports-front.json",
+              "capacity.json", "media-index.json", "voices-reports-front.json",
               "company-reports-front.json", "report-corrections.json", "legacy-index.json",
               "home-index.json", "search-index.json", "events.json", "news-recent.json", "tracking.json",
           ]
