@@ -1,0 +1,231 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261212t0200z",
+  "windowStart": "2026-12-12T01:24:00Z",
+  "windowEnd": "2026-12-12T02:00:00Z",
+  "publishedAt": "2026-12-12T02:00:00Z",
+  "label": "北京时间12月12日10时全球新闻动态",
+  "counts": {
+    "S": 0,
+    "A": 1,
+    "B": 2,
+    "C": 0
+  },
+  "total": 3,
+  "crossWindowCount": 3,
+  "story_ids": [
+    "brazil-minas-gerais-transmission-tower-collapse-inspection-20261210",
+    "nepal-arghakhanchi-school-bus-crash-20261209",
+    "rapidus-hbm-chiplet-packaging-demonstration-20261210"
+  ],
+  "stories": [
+    {
+      "id": "brazil-minas-gerais-transmission-tower-collapse-inspection-20261210",
+      "level": "A",
+      "channel": "社会、文化与公共政策",
+      "region": "拉美",
+      "title": "巴西在建输电塔倒塌致六人死亡，劳工检方和电力监管机构勘查",
+      "summary": "巴西米纳斯吉拉斯州一座在建输电塔12月9日倒塌，六名工人死亡。巴西联邦工程与农艺委员会次日证实，劳工检察机关和电力监管机构已对事故地点进行勘查。",
+      "source": "巴西联邦工程与农艺委员会",
+      "url": "https://www.confea.org.br/sistema-lamenta-queda-de-torre-de-transmissao-em-minas-gerais",
+      "sources": [
+        {
+          "name": "O Tempo，当地后续报道",
+          "url": "https://www.otempo.com.br/cidades/2026/12/10/video-mostra-emocao-de-trabalhadores-apos-acidente-que-matou-seis-colegas-no-norte-de-minas"
+        },
+        {
+          "name": "中新网刊载央视记者对消防和救援通报的报道",
+          "url": "https://www.chinanews.com.cn/gj/2026/12-10/10745875.shtml"
+        },
+        {
+          "name": "MegaWhat，转引企业声明及线路工程背景",
+          "url": "https://megawhat.uol.com.br/transmissao/axia-paralisa-obras-de-transmissao-apos-acidente-com-seis-mortos-em-minas-gerais"
+        }
+      ],
+      "topic": {
+        "id": "brazil-minas-gerais-transmission-tower-collapse",
+        "label": "巴西米纳斯吉拉斯州输电塔事故"
+      },
+      "crossWindow": true,
+      "reported": "2026-12-10",
+      "event": "当地时间2026年12月9日倒塌，12月10日发布勘查消息",
+      "update": "跨窗口补报。巴西工程专业机构确认劳工检方和电力监管部门已到场核查事故经过及原因。",
+      "status": "事故现场已勘查，倒塌原因待调查。",
+      "background": "倒塌结构高约50米，事发时仍在施工，线缆尚未通电。",
+      "why": "事故发生于架线作业期间。现场勘查将帮助厘清结构倒塌经过和施工安全责任。",
+      "impactScope": "事故发生在米纳斯吉拉斯州北部两市交界，确认六名工人死亡。",
+      "impact": "劳工检方和电力监管机构已勘查现场。Axia Energia 表示已下令暂停输电线路工程，项目恢复时间待明确。",
+      "watch": "关注劳工检察机关及电力监管机构后续发布的调查结论。",
+      "evidence": "工程委员会与当地媒体确认六人死亡。工程委员会确认现场勘查。有关事故起因的早期说法仍待调查。",
+      "contextSources": {
+        "background": [
+          "https://www.confea.org.br/sistema-lamenta-queda-de-torre-de-transmissao-em-minas-gerais",
+          "https://www.chinanews.com.cn/gj/2026/12-10/10745875.shtml"
+        ],
+        "why": [
+          "https://www.confea.org.br/sistema-lamenta-queda-de-torre-de-transmissao-em-minas-gerais"
+        ],
+        "impactScope": [
+          "https://www.confea.org.br/sistema-lamenta-queda-de-torre-de-transmissao-em-minas-gerais",
+          "https://www.otempo.com.br/cidades/2026/12/10/video-mostra-emocao-de-trabalhadores-apos-acidente-que-matou-seis-colegas-no-norte-de-minas",
+          "https://www.chinanews.com.cn/gj/2026/12-10/10745875.shtml"
+        ],
+        "impact": [
+          "https://www.confea.org.br/sistema-lamenta-queda-de-torre-de-transmissao-em-minas-gerais",
+          "https://megawhat.uol.com.br/transmissao/axia-paralisa-obras-de-transmissao-apos-acidente-com-seis-mortos-em-minas-gerais"
+        ],
+        "evidence": [
+          "https://www.confea.org.br/sistema-lamenta-queda-de-torre-de-transmissao-em-minas-gerais",
+          "https://www.otempo.com.br/cidades/2026/12/10/video-mostra-emocao-de-trabalhadores-apos-acidente-que-matou-seis-colegas-no-norte-de-minas",
+          "https://www.chinanews.com.cn/gj/2026/12-10/10745875.shtml"
+        ]
+      },
+      "glossary": [
+        {
+          "term": "输电塔",
+          "definition": "支撑架空电线的高架结构，常用钢制桁架或钢管建成，用于架设电网中的高压输电线路。",
+          "url": "https://en.wikipedia.org/wiki/Transmission_tower"
+        }
+      ],
+      "sections": [
+        {
+          "title": "倒塌发生在输电线路施工期间",
+          "paragraphs": [
+            "巴西联邦工程与农艺委员会12月10日说，事故发生在恩热涅鲁纳瓦鲁和博卡尤瓦两市交界的乡村。输电塔约50米高，倒塌时工人正在约30米高度安装线缆。",
+            "据当地消防和紧急医疗救援部门通报，事发地点在一处农场，线缆尚未通电。六名工人在倒塌中死亡。当地媒体报道，部分施工人员次日回到作业区域，在开工前悼念遇难同事。"
+          ],
+          "sourceUrls": [
+            "https://www.confea.org.br/sistema-lamenta-queda-de-torre-de-transmissao-em-minas-gerais",
+            "https://www.otempo.com.br/cidades/2026/12/10/video-mostra-emocao-de-trabalhadores-apos-acidente-que-matou-seis-colegas-no-norte-de-minas",
+            "https://www.chinanews.com.cn/gj/2026/12-10/10745875.shtml"
+          ]
+        },
+        {
+          "title": "劳工检方和电力监管机构勘查现场",
+          "paragraphs": [
+            "巴西联邦工程与农艺委员会确认，劳工检察机关与国家电力监管机构已勘查现场，调查事发过程和结构倒塌的可能原因。负责现场施工的联合体表示已着手向遇难者家属提供援助。"
+          ],
+          "sourceUrls": [
+            "https://www.confea.org.br/sistema-lamenta-queda-de-torre-de-transmissao-em-minas-gerais"
+          ]
+        },
+        {
+          "title": "业主下令暂停输电线路工程",
+          "paragraphs": [
+            "能源媒体 MegaWhat 引述业主 Axia Energia 声明报道，公司已经下令暂停输电线路施工。事发项目连接雅瑙巴6号变电站和儒塞利诺总统变电站。暂停命令对项目原计划投运日期的具体影响尚未公布。"
+          ],
+          "sourceUrls": [
+            "https://www.confea.org.br/sistema-lamenta-queda-de-torre-de-transmissao-em-minas-gerais",
+            "https://megawhat.uol.com.br/transmissao/axia-paralisa-obras-de-transmissao-apos-acidente-com-seis-mortos-em-minas-gerais"
+          ]
+        }
+      ],
+      "details": [
+        "巴西联邦工程与农艺委员会12月10日说，事故发生在恩热涅鲁纳瓦鲁和博卡尤瓦两市交界的乡村。输电塔约50米高，倒塌时工人正在约30米高度安装线缆。",
+        "据当地消防和紧急医疗救援部门通报，事发地点在一处农场，线缆尚未通电。六名工人在倒塌中死亡。当地媒体报道，部分施工人员次日回到作业区域，在开工前悼念遇难同事。",
+        "巴西联邦工程与农艺委员会确认，劳工检察机关与国家电力监管机构已勘查现场，调查事发过程和结构倒塌的可能原因。负责现场施工的联合体表示已着手向遇难者家属提供援助。",
+        "能源媒体 MegaWhat 引述业主 Axia Energia 声明报道，公司已经下令暂停输电线路施工。事发项目连接雅瑙巴6号变电站和儒塞利诺总统变电站。暂停命令对项目原计划投运日期的具体影响尚未公布。"
+      ]
+    },
+    {
+      "id": "nepal-arghakhanchi-school-bus-crash-20261209",
+      "level": "B",
+      "channel": "社会、文化与公共政策",
+      "region": "南亚",
+      "title": "尼泊尔阿尔加坎奇县校车坠坡，警方确认三名儿童死亡",
+      "summary": "尼泊尔蓝毗尼省阿尔加坎奇县12月9日发生校车事故，警方确认三名儿童死亡，多人受伤。",
+      "source": "Niguro",
+      "url": "https://www.niguro.com/news/arghakhanchi-picnic-bus-crash-students-killed",
+      "sources": [
+        {
+          "name": "新华社，另一路对警方通报的报道",
+          "url": "https://www.news.cn/world/20261209/1ce3406859314c25bb3ce39aa14142ca/c.html"
+        }
+      ],
+      "topic": {
+        "id": "nepal-arghakhanchi-school-bus-crash",
+        "label": "尼泊尔阿尔加坎奇县校车事故"
+      },
+      "crossWindow": true,
+      "reported": "2026-12-09",
+      "reportedAt": "2026-12-09T13:19:00+05:45",
+      "event": "2026年12月9日当地时间",
+      "update": "跨窗口补报。两家媒体引述警方均确认三名儿童死亡，伤者数字存在时点或口径差异。",
+      "evidence": "Niguro 直接引述当地警方发言人，新华社也引述警方。两条报道的受伤人数不同。",
+      "details": [
+        "一辆载有约50名学生和教师的校车当天从卡皮尔瓦斯图县出发，途中在阿尔加坎奇县发生事故。新华社援引警方说，车辆撞上山坡后从公路坠落约70米。",
+        "当地媒体 Niguro 采访警务人员时获报35人受伤，新华社报道为40多人受伤。两家均确认三名儿童死亡。最终伤者数字仍待统一通报。"
+      ]
+    },
+    {
+      "id": "rapidus-hbm-chiplet-packaging-demonstration-20261210",
+      "level": "B",
+      "channel": "半导体与先进制造",
+      "region": "日韩",
+      "title": "Rapidus在东京展示集成八组高带宽内存的芯粒封装原型",
+      "summary": "日本Rapidus在SEMICON Japan展会展示结合两片逻辑裸片与八组高带宽存储器的封装原型。",
+      "source": "DIGITIMES",
+      "url": "https://www.digitimes.com/news/a20261210VL232/rapidus-hbm-packaging-chips-production.html",
+      "sources": [
+        {
+          "name": "Die Signal，展会展示报道",
+          "url": "https://diesignal.com/articles/rapidus-shows-hbm-integrated-panel-at-semicon-japan-s-50th-edition"
+        },
+        {
+          "name": "East Asia Brief，原型构造",
+          "url": "https://eastasiabrief.com/semiconductors/rapidus-unveils-2nm-chiplet-prototype-eight-hbm-stacks-2208"
+        }
+      ],
+      "topic": {
+        "id": "rapidus-advanced-chip-manufacturing",
+        "label": "Rapidus先进芯片制造"
+      },
+      "crossWindow": true,
+      "reported": "2026-12-10",
+      "event": "2026年12月9日至11日东京SEMICON Japan展会期间",
+      "update": "跨窗口补报。继数字孪生平台消息后，展会另外展示了多芯粒封装实物。",
+      "evidence": "DIGITIMES 与 East Asia Brief 报道了两片逻辑裸片、八组存储器的原型构造，Die Signal 报道现场展示。",
+      "details": [
+        "展示件把两片计算逻辑裸片和八组高带宽存储器（HBM）装在同一封装内。据展会报道，存储器分布于计算裸片两侧，二者通过高密度中介层互连。",
+        "Rapidus在推进计划中的先进制程制造业务的同时，也在开发先进封装。此次公开的是实物原型，报道未给出量产良率、确定的交付时间或客户名单。"
+      ],
+      "glossary": [
+        {
+          "term": "高带宽存储器",
+          "aliases": [
+            "HBM"
+          ],
+          "definition": "一种把多个存储芯片堆叠起来、以宽接口传输数据的存储器。",
+          "url": "https://zh.wikipedia.org/wiki/高頻寬記憶體"
+        },
+        {
+          "term": "芯粒",
+          "definition": "承担特定功能、可与其他小芯片组合在同一封装中的微型集成电路。",
+          "url": "https://zh.wikipedia.org/wiki/小晶片"
+        }
+      ]
+    }
+  ],
+  "coverage": {
+    "included": [
+      "社会、文化与公共政策",
+      "社会、文化与公共政策",
+      "半导体与先进制造"
+    ],
+    "gaps": [
+      "12频道、11地区、72小时为部分覆盖。"
+    ]
+  },
+  "market": [],
+  "schedule": [
+    {
+      "date": "2026-12-17至18日",
+      "title": "日本银行召开货币政策会议",
+      "url": "https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm"
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 3
+  }
+}
