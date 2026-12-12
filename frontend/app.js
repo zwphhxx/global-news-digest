@@ -516,6 +516,26 @@ function startNews(archive, loadHistory, indexed = false) {
     } catch {}
     return null;
   }
+  function checkpoint(topic, nodes, enabled = true) {
+    const key = "gnd.progress.v1." + topic.id;
+    try {
+      if (!enabled) { localStorage.removeItem(key); return; }
+      const keys = nodes?.map(node => node.key);
+      if (keys?.length && keys.every(id => /^[a-f0-9]{24}$/.test(id))) {
+        localStorage.setItem(key, JSON.stringify({version:topic.version, keys}));
+      }
+    } catch { /* Browsing without storage must remain possible. */ }
+  }
+  function changesSinceRead(topic, nodes, saved) {
+    if (!unseen(topic,saved)) return null;
+    try {
+      const prior = JSON.parse(localStorage.getItem("gnd.progress.v1." + topic.id));
+      if (prior?.version !== saved.get(topic.id) || !Array.isArray(prior.keys)
+          || !nodes.every(node => /^[a-f0-9]{24}$/.test(node.key))) return null;
+      const known = new Set(prior.keys);
+      return nodes.filter(node => !known.has(node.key));
+    } catch { return null; }
+  }
   function saveFollow(topic, enabled) {
     const entries = follows();
     if (!entries) return false;
@@ -551,7 +571,7 @@ function startNews(archive, loadHistory, indexed = false) {
       && index.topics.every(row => typeof row.id === "string" && typeof row.label === "string"
         && /^tracking\/[a-f0-9]{24}\.json$/u.test(row.path) && readTimestamp(row.updated) !== null));
     const row = data.topics.find(x => x.id === query.get("topic"));
-    const detail = row && await fetchIndex(row.path, "TRACKING_TOPIC_V1", file => file.topic?.id === row.id
+    const detail = row && await fetchIndex(row.path, "TRACKING_TOPIC_V1", file => file.topic?.id === row.id && file.topic.version === row.version
       && Array.isArray(file.nodes) && file.nodes.length && file.nodes.every(node => Array.isArray(node.items)
       && node.items.length && node.items.every(validContent)) && Array.isArray(file.voices) && file.voices.every(validContent));
     if (version === renderVersion) {
@@ -598,7 +618,14 @@ function startNews(archive, loadHistory, indexed = false) {
     }
     const {topic, nodes, voices, terms} = data;
     const saved = follows();
+    const delta = changesSinceRead(topic,nodes,saved);
     const markFailed = unseen(topic,saved) && !saveFollow(topic,true);
+    if (saved?.has(topic.id) && !markFailed) checkpoint(topic,nodes);
+    const updates = delta?.length
+      ? `<section class="new-progress"><h2>上次阅读后新增 ${delta.length} 条进展</h2>
+          ${delta.map(node => `<p><time>${timeText(readTimestamp(node.items[0].windowEnd))}</time>
+            ${contentLink(node.items[0])}</p>`).join("")}</section>`
+      : unseen(topic,saved) ? '<p class="range-caption">此专题自上次阅读后有更新。</p>' : "";
     const latest = nodes[0].items[0];
     const shown = new Set([latest.title,latest.summary]);
     function fact(title,text) {
@@ -612,6 +639,7 @@ function startNews(archive, loadHistory, indexed = false) {
     app.innerHTML = `<section class="tracking-page events-page">${back}
       <header><h1>${esc(topic.label)}</h1>${followButton(topic,Boolean(saved?.has(topic.id)))}</header>
       <p class="range-caption">${trackCount(topic)} · 按收录窗口倒序 · 北京时间</p>
+      ${updates}
       ${markFailed?'<p role="alert">未能保存专题已读状态。</p>':""}
       <div class="tracking-brief"><div class="desk">最新进展</div><h2>${contentLink(latest)}</h2>${byline(latest)}
         ${latest.summary && latest.title!==latest.summary?`<p>${esc(latest.summary)}</p>`:""}
@@ -662,7 +690,9 @@ function startNews(archive, loadHistory, indexed = false) {
     });
     const range = rangeFor(query);
     const title = `${rangeNames.get(range) || "过去 24 小时"}要闻`;
+    const savedTopics = follows();
     const [lead, ...rest] = items;
+    const hasFollows = savedTopics?.size > 0;
     const latest = asArray(homeIndex.latestIds).map(id=>rest.find(x=>x.contentId===id)).filter(Boolean);
     const picks = rest.filter(item=>!latest.includes(item));
     function card(item, slot, index) {
@@ -679,7 +709,7 @@ function startNews(archive, loadHistory, indexed = false) {
       const update = progress?.change;
       const change = update && update !== item.summary && update !== item.title && update.length <= 100;
       const timeline = progress?.id && progress.count > 1
-        ? `<div class="home-progress"><a href="${topicUrl(progress.id)}">${esc(progress.count)} 条进展 →</a>${!compact && change ? `<span>${esc(update)}</span>` : ""}</div>` : "";
+        ? `<div class="home-progress"><a href="${topicUrl(progress.id)}">${unseen(progress,savedTopics) ? "有更新 · " : ""}${esc(progress.count)} 条进展 →</a>${!compact && change ? `<span>${esc(update)}</span>` : ""}</div>` : "";
       const saved = slot === "lead" && readContentSaves().items.has(item.contentId);
       return `<article class="edition-${slot}" data-home-source="${column}"${contextual ? ' data-contextual="true"' : ""}>
         ${art ? `<div class="edition-photo">${art}</div>` : ""}
@@ -690,6 +720,7 @@ function startNews(archive, loadHistory, indexed = false) {
         ${timeline}${track(item)}${relatedContent(item)}</div></article>`;
     }
     app.innerHTML = `<header class="edition-date"><h1>${esc(title)}</h1><span>${newest===null?"":dayText(dateOf(newest))+"　"+timeOf(newest)+" · 北京时间"}</span></header>
+      ${hasFollows ? `<a class="my-topics" href="${trackUrl("following")}">我的关注　${savedTopics.size} 个专题 →</a>` : ""}
       <div id="homepage-reports">${lead ? `<div class="edition-front"><div class="front-column">${card(lead,"lead",0)}
         ${frontTracking(asArray(homeIndex.tracking).filter(row=>inRange(readTimestamp(row.updated),query)))}</div>
         ${latest.length ? `<aside><div class="edition-title">最新动态<a href="?view=all&amp;r=24h">全球新闻 →</a></div>
@@ -1719,6 +1750,8 @@ function startNews(archive, loadHistory, indexed = false) {
         follow.textContent = "无法保存";
         return;
       }
+      const nodes = currentTopic?.topic.id === row.id ? currentTopic.nodes : null;
+      checkpoint(row,nodes,enable);
       if (params().get("tab")==="following") renderPage(params(),{focus:"h1"});
       else {
         follow.setAttribute("aria-pressed",String(enable));

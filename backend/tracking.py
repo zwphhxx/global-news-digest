@@ -57,7 +57,8 @@ def write_tracking(output, ranked, lead, home=None):
                       count=len(groups), articles=len(entries), updated=first["windowEnd"],
                       headline=first.get("title", label), version=fingerprint(sorted(rows[-1]["item"]["contentId"] for rows in changes))[:24], path=path)
         topics.append(header)
-        nodes = [{"items": [link(r["item"]) for r in reversed(rows)]} for rows in changes]
+        nodes = [{"key": fingerprint(progress_key(rows[-1]["item"]))[:24],
+                  "items": [link(r["item"]) for r in reversed(rows)]} for rows in changes]
         detail = {key: text for key in ("status", "watch", "background")
                   if (text := reader_text(body.get(key)))}
         comparison = next((r["item"]["comparison"] for r in changes[0] if r["item"].get("comparison")), None)

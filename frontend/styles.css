@@ -781,3 +781,9 @@ tv-mini-chart[hidden] { display:none }
   .news-feed [data-grade=C] .desk { color:inherit }
   .article .body { line-height:1.92; line-break:strict }
 }
+.my-topics { display:inline-flex; align-items:center; min-height:44px; font-size:14px; color:var(--accent); margin:-8px 0 6px }
+.new-progress { border-top:1px solid var(--rule); padding:12px 0 18px }
+.tracking-page .new-progress h2 { color:var(--accent); font:650 15px/1.5 var(--sans) }
+.new-progress p { display:grid; grid-template-columns:6.7em 1fr; gap:12px; margin:12px 0 0 }
+.new-progress time { color:var(--muted); font-size:13px; font-variant-numeric:tabular-nums }
+.new-progress a { line-height:1.55; overflow-wrap:anywhere }
