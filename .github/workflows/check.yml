@@ -62,6 +62,7 @@ jobs:
             sudo apt-get install -y fonts-noto-cjk
           fi
           python3 tests/reading_browser.py pages-dist
+      - run: python3 backend/reader_bundle.py reader-dist pages-dist/reader-sync.zip
       - name: Record key reader files for public readback
         id: digest
         run: |
@@ -106,8 +107,9 @@ jobs:
 
           # Keep the same release contract for scheduled, push and manual builds.
           files.extend(["news-data.json", "company-reports.json", "voices-reports.json", "search-news.json", "search-voice.json", "search-company.json"])
+          files.append("reader-sync.zip")
           hashes = {filename: hashlib.sha256((root / filename).read_bytes()).hexdigest() for filename in files}
-          release = {"commit": os.environ["GITHUB_SHA"], "sha256": hashes}
+          release = {"sequence": int(os.environ["GITHUB_RUN_NUMBER"]), "commit": os.environ["GITHUB_SHA"], "sha256": hashes}
           (root / "reader-release.json").write_text(json.dumps(release, sort_keys=True) + "\n", encoding="utf-8")
           PYTHON
           echo "sha=$(sha256sum pages-dist/reader-release.json | cut -d ' ' -f1)" >> "$GITHUB_OUTPUT"

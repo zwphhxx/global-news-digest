@@ -951,3 +951,5 @@ tv-mini-chart[hidden] { display:none }
 .article .follow-update summary {font:600 14px/1.6 var(--sans);padding:6px 0}
 .article .follow-update p {margin:.4em 0;font:16px/1.75 var(--sans)}
 .article .follow-update a {display:inline-block;padding:6px 0}
+
+.front-secondary { margin:0; padding:15px 0; border-top:1px solid var(--rule); font:700 clamp(18px,2vw,22px)/1.5 var(--serif); overflow-wrap:anywhere }

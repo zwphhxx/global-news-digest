@@ -6,6 +6,7 @@ from pathlib import Path
 from content_items import KIND, strings, write_json
 from edition_validation import timestamp
 from tracking import write_tracking
+from front_page import score, sort_key
 from search_partitions import write_parts
 
 IMPORTANT = {"S": 0, "A": 1, "B": 3, "C": 4, None: 2}
@@ -41,7 +42,7 @@ def home_eligible(record, newest, promotions):
     grade = home_grade(record, promotions)
     if item["kind"] != "news":
         return bool(item["sources"]) and (grade in ("A", "S") or explicit)
-    if grade in ("S", "A") and (grade == "S" or age <= timedelta(hours=3)):
+    if grade in ("S", "A"):
         return True
     return grade in ("A", "B") and explicit
 
@@ -91,22 +92,44 @@ def write_indexes(output: Path, records, promotions):
     if ranked:
         newest = order_time(ranked[0]["item"])
         selected_events = set()
-        for record in sorted(ranked, key=lambda record: home_priority(record, promotions)):
+        for record in sorted(ranked, key=lambda r: home_grade(r, promotions) != "S"):
             item = record["item"]
             event = item.get("eventId") or item["contentId"]
             if event in selected_events or not home_eligible(record, newest, promotions):
                 continue
+            if record["body"].get("materialUpdate") is False:
+                continue
             selected_events.add(event)
             related = [other for other in groups[event] if other["contentId"] != item["contentId"]]
-            items.append({**item, "related": related})
-    # Keep the lead and the editorial order stable. Assign secondary slots once at build time.
-    recent = sorted(items[1:], key=order_time, reverse=True)[:4]
+            hours = (newest - order_time(item)).total_seconds() / 3600
+            rank = score(record, home_grade(record, promotions), hours)
+            items.append({**item, "frontRank": rank, "related": related})
+        items.sort(key=sort_key)
+    lead = next((i for i in items if i["frontRank"]["lead"]), None)
+    secondary = [i for i in items if i is not lead]
+    secondary.sort(key=lambda i: (-i["frontRank"]["score"], -order_time(i).timestamp(), i["contentId"]))
+    highlights = [i for i in secondary if i["frontRank"]["lead"]][:3]
+    recent = sorted((i for i in secondary if i not in highlights or len(secondary)<=3),
+                    key=order_time, reverse=True)[:4]
+    # The complete set stays searchable. Limit homepage image and scrolling costs.
+    keep = {i["contentId"] for i in highlights + recent}
+    counts = Counter()
+    items = [lead] if lead else []
+    for i in secondary:
+        kind = i["kind"]
+        if i["contentId"] not in keep and i["frontRank"]["grade"] != "S":
+            if counts[kind] >= (10 if kind == "news" else 4):
+                continue
+            counts[kind] += 1
+        items.append(i)
     timelines = [sorted(group, key=order_time, reverse=True) for group in groups.values()
                  if len(group) > 1 and group[0].get("eventId")]
     timelines.sort(key=lambda group: order_time(group[0]), reverse=True)
     write_json(output / "events.json", {"schema": "EVENTS_V1", "groups": timelines})
     tracking = write_tracking(output, ranked, items[0].get("topicId") if items else None, items)
     write_json(output / "home-index.json", {
+        "leadId": lead["contentId"] if lead else None,
+        "secondaryIds": [i["contentId"] for i in highlights if i not in recent],
         "latestIds": [item["contentId"] for item in recent],
         "schema": "HOME_INDEX_V1", "asOf": ranked[0]["item"]["windowEnd"] if ranked else None,
         "items": items, "topicCounts": {i["topicId"]: topic_counts[i["topicId"]] for i in items if i.get("topicId")},
