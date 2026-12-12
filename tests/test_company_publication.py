@@ -82,7 +82,9 @@ class CompanyRecovery(unittest.TestCase):
     def test_readback_requires_archive_and_matching_independent_article(self):
         section = {key: value for key, value in self.section.items() if key != "photo"}
         report = make_report(self.start, self.end, [section])
-        archive = {**report, "sections": [{**section, "photo": {"url": "/media/added.jpg"}}]}
+        section["eventId"] = "one"
+        archive = {**report, "sections": [{**section, "contentId": "company--one",
+                                             "readingLead": "补充导语", "glossary": [], "photo": {"url": "/media/added.jpg"}}]}
         data = {
             "company-reports.json": {"reports": [archive]},
             "legacy-index.json": {"entries": {f"company/{report['id']}/1": "company--one"}},
@@ -92,4 +94,26 @@ class CompanyRecovery(unittest.TestCase):
         with patch("company_publication.public_bytes", side_effect=lambda key: json.dumps(data[key]).encode()):
             self.assertTrue(read_public(packet))
             data["articles/company--one/item.json"]["item"]["title"] = "stale"
+            self.assertFalse(read_public(packet))
+
+
+    def test_retired_company_requires_canonical_copy_and_bookmark(self):
+        original = dict(self.section, eventId="retired")
+        canonical = dict(self.section, eventId="canonical", title="核对过的主稿")
+        report = make_report(self.start, self.end, [original])
+        data = {
+            "company-reports.json": {"reports": [{"id": "previous", "sections": [canonical]}]},
+            "legacy-index.json": {"entries": {f"company/{report['id']}/1": "company--canonical"}},
+            "articles/company--retired/item.json": {"item": {"canonicalId": "company--canonical"}, "body": canonical},
+            "articles/company--canonical/item.json": {"item": {"title": canonical["title"]}, "body": dict(canonical)},
+        }
+        packet = {"kind": "company", "payload": report, "media": {}}
+        with patch("company_publication.public_bytes", side_effect=lambda key: json.dumps(data[key]).encode()), patch(
+                "company_publication.reading_aliases", return_value={"company--retired": "company--canonical"}), patch(
+                "company_publication.read_reports", return_value=[{"id": "previous", "sections": [canonical]}]):
+            self.assertTrue(read_public(packet))
+            data["articles/company--canonical/item.json"]["body"]["sources"] = []
+            self.assertFalse(read_public(packet))
+            data["articles/company--canonical/item.json"]["body"] = canonical
+            data["articles/company--retired/item.json"]["item"]["canonicalId"] = "other"
             self.assertFalse(read_public(packet))
