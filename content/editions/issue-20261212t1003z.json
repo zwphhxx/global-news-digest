@@ -1,0 +1,307 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261212t1003z",
+  "windowStart": "2026-12-12T09:24:00Z",
+  "windowEnd": "2026-12-12T10:03:00Z",
+  "publishedAt": "2026-12-12T10:03:24Z",
+  "label": "北京时间12月12日18时全球新闻动态",
+  "counts": {
+    "S": 0,
+    "A": 2,
+    "B": 1,
+    "C": 0
+  },
+  "total": 3,
+  "crossWindowCount": 3,
+  "story_ids": [
+    "california-ai-emergency-shutdown-agency-preparations-order-20261211",
+    "fda-kindosys-first-primary-pdcd-treatment-approval-20261211",
+    "thailand-cambodia-border-reopening-conditions-anutin-20261212"
+  ],
+  "stories": [
+    {
+      "id": "california-ai-emergency-shutdown-agency-preparations-order-20261211",
+      "level": "A",
+      "channel": "人工智能与软件",
+      "region": "北美",
+      "title": "加州州长下令拟定先进 AI 模型紧急停用指引",
+      "summary": "加州州长纽森要求州机构为拟议的先进 AI 监管立法开展准备，拟定紧急停用指引、研究开发者应披露的自动化研发指标，并推动州机构更新加密标准。",
+      "source": "加州州长办公室",
+      "url": "https://www.gov.ca.gov/2026/12/11/governor-newsom-issues-executive-order-advancing-an-emergency-shutoff-caps-on-rsi-and-stronger-encryption-to-inform-pending-legislation/",
+      "sources": [
+        {
+          "name": "CBS Sacramento，核对各机构任务和立法边界",
+          "url": "https://www.cbsnews.com/sacramento/news/california-ai-emergency-shutdown-safeguards-newsom-order/"
+        },
+        {
+          "name": "加州州长办公室，11月所公布的建议",
+          "url": "https://www.gov.ca.gov/2026/11/18/governor-newsoms-nation-leading-ai-safety-framework-is-getting-even-stronger-as-california-releases-next-steps-on-mandatory-safety-standards-and-oversight/"
+        }
+      ],
+      "topic": {
+        "id": "california-frontier-ai-safety-regulation",
+        "label": "加州先进人工智能监管"
+      },
+      "reported": "2026-12-11",
+      "event": "2026年12月11日，加州州长办公室公布行政令",
+      "update": "跨窗口补报。州政府开始分派监管准备任务，涉及应急程序与州系统加密指引。",
+      "crossWindow": true,
+      "status": "行政令已要求州机构开展准备，面向开发者的新增强制权限仍须立法。",
+      "background": "9月的行政令召集专家研究强制安全标准和应急权限，州长办公室于11月公布了报告及政策建议。",
+      "why": "州政府可提前明确负责机构和所需数据。开发者的法定义务则取决于州议会通过的具体条款。",
+      "impactScope": "直接涉及加州应急、政府运营和技术主管机构。拟议中的开发者义务面向先进模型，具体范围由立法决定。",
+      "impact": "主管机构可着手编制指引。紧急停用权限及开发者报告要求目前仍属于拟议事项。",
+      "watch": "州技术部门须在72小时内要求州机构更新加密做法，后续监管权限以州议会通过的文本为准。",
+      "evidence": "州长办公室确认行政令和准备工作，CBS另行报道部门分工。州长办公室的11月说明支持政策背景。",
+      "contextSources": {
+        "background": [
+          "https://www.cbsnews.com/sacramento/news/california-ai-emergency-shutdown-safeguards-newsom-order/",
+          "https://www.gov.ca.gov/2026/11/18/governor-newsoms-nation-leading-ai-safety-framework-is-getting-even-stronger-as-california-releases-next-steps-on-mandatory-safety-standards-and-oversight/"
+        ],
+        "why": [
+          "https://www.gov.ca.gov/2026/12/11/governor-newsom-issues-executive-order-advancing-an-emergency-shutoff-caps-on-rsi-and-stronger-encryption-to-inform-pending-legislation/",
+          "https://www.cbsnews.com/sacramento/news/california-ai-emergency-shutdown-safeguards-newsom-order/"
+        ],
+        "impactScope": [
+          "https://www.gov.ca.gov/2026/12/11/governor-newsom-issues-executive-order-advancing-an-emergency-shutoff-caps-on-rsi-and-stronger-encryption-to-inform-pending-legislation/",
+          "https://www.cbsnews.com/sacramento/news/california-ai-emergency-shutdown-safeguards-newsom-order/"
+        ],
+        "impact": [
+          "https://www.gov.ca.gov/2026/12/11/governor-newsom-issues-executive-order-advancing-an-emergency-shutoff-caps-on-rsi-and-stronger-encryption-to-inform-pending-legislation/",
+          "https://www.cbsnews.com/sacramento/news/california-ai-emergency-shutdown-safeguards-newsom-order/"
+        ],
+        "evidence": [
+          "https://www.gov.ca.gov/2026/12/11/governor-newsom-issues-executive-order-advancing-an-emergency-shutoff-caps-on-rsi-and-stronger-encryption-to-inform-pending-legislation/",
+          "https://www.cbsnews.com/sacramento/news/california-ai-emergency-shutdown-safeguards-newsom-order/",
+          "https://www.gov.ca.gov/2026/11/18/governor-newsoms-nation-leading-ai-safety-framework-is-getting-even-stronger-as-california-releases-next-steps-on-mandatory-safety-standards-and-oversight/"
+        ]
+      },
+      "glossary": [
+        {
+          "term": "递归自我改进",
+          "definition": "指人工智能系统反复参与设计更有能力的后续系统，从而逐步提升能力的设想。",
+          "url": "https://en.wikipedia.org/wiki/Recursive_self-improvement",
+          "aliases": [
+            "RSI"
+          ]
+        }
+      ],
+      "eventIdentity": {
+        "subject": "加利福尼亚州州长办公室",
+        "action": "公布先进AI紧急停用、研发披露和州机构加密标准的行政令",
+        "date": "2026-12-11",
+        "sourceUrl": "https://www.gov.ca.gov/2026/12/11/governor-newsom-issues-executive-order-advancing-an-emergency-shutoff-caps-on-rsi-and-stronger-encryption-to-inform-pending-legislation/"
+      },
+      "updateId": "california-ai-agency-preparations-dec11-2026",
+      "sections": [
+        {
+          "title": "应急和披露工作如何分工",
+          "paragraphs": [
+            "州应急服务办公室将起草在紧急情况下停用先进模型的指引。州政府运营机构将提出开发者可能需要报告的指标，重点是如何使用 AI 自动化研究与开发。州长办公室将这项工作与递归自我改进（RSI）的监管建议相联系。",
+            "州技术部门另有一项明确期限。CBS 报道，行政令要求该部门在72小时内向州机构发出指示，改用可应对新威胁的加密措施。该指令面向州政府系统。"
+          ],
+          "sourceUrls": [
+            "https://www.gov.ca.gov/2026/12/11/governor-newsom-issues-executive-order-advancing-an-emergency-shutoff-caps-on-rsi-and-stronger-encryption-to-inform-pending-legislation/",
+            "https://www.cbsnews.com/sacramento/news/california-ai-emergency-shutdown-safeguards-newsom-order/"
+          ]
+        },
+        {
+          "title": "开发者义务取决于立法",
+          "paragraphs": [
+            "州长办公室去年推动加州通过 SB 53，要求符合范围的先进 AI 开发者披露安全计划并报告特定严重事件。9月启动的专家审查于11月提出进一步建议。此次行政令推动州机构准备落实工作，紧急停用权限和对开发者的限制仍由立法程序决定。"
+          ],
+          "sourceUrls": [
+            "https://www.gov.ca.gov/2026/12/11/governor-newsom-issues-executive-order-advancing-an-emergency-shutoff-caps-on-rsi-and-stronger-encryption-to-inform-pending-legislation/",
+            "https://www.cbsnews.com/sacramento/news/california-ai-emergency-shutdown-safeguards-newsom-order/",
+            "https://www.gov.ca.gov/2026/11/18/governor-newsoms-nation-leading-ai-safety-framework-is-getting-even-stronger-as-california-releases-next-steps-on-mandatory-safety-standards-and-oversight/"
+          ]
+        }
+      ],
+      "details": [
+        "州应急服务办公室将起草在紧急情况下停用先进模型的指引。州政府运营机构将提出开发者可能需要报告的指标，重点是如何使用 AI 自动化研究与开发。州长办公室将这项工作与递归自我改进（RSI）的监管建议相联系。",
+        "州技术部门另有一项明确期限。CBS 报道，行政令要求该部门在72小时内向州机构发出指示，改用可应对新威胁的加密措施。该指令面向州政府系统。",
+        "州长办公室去年推动加州通过 SB 53，要求符合范围的先进 AI 开发者披露安全计划并报告特定严重事件。9月启动的专家审查于11月提出进一步建议。此次行政令推动州机构准备落实工作，紧急停用权限和对开发者的限制仍由立法程序决定。"
+      ]
+    },
+    {
+      "id": "fda-kindosys-first-primary-pdcd-treatment-approval-20261211",
+      "level": "A",
+      "channel": "医学与生命科学",
+      "region": "北美",
+      "title": "美国 FDA 批准 Kindosys，用于原发性丙酮酸脱氢酶复合体缺乏症",
+      "summary": "美国食品药品监督管理局批准 Kindosys 治疗原发性丙酮酸脱氢酶复合体缺乏症。这是美国首次为该罕见遗传病批准专门疗法。",
+      "source": "美国食品药品监督管理局",
+      "url": "https://www.fda.gov/news-events/press-announcements/fda-approves-first-treatment-primary-pyruvate-dehydrogenase-complex-deficiency",
+      "sources": [
+        {
+          "name": "Clinical Observer，报道审批结论和证据口径",
+          "url": "https://www.clinicalobserver.com/policy/fda-approves-kindosys-as-first-treatment-for-primary-pdcd"
+        },
+        {
+          "name": "美国线粒体疾病基金会，说明申报过程",
+          "url": "https://umdf.org/pdcd_approval/"
+        },
+        {
+          "name": "ClinicalTrials.gov，试验登记",
+          "url": "https://clinicaltrials.gov/study/NCT02616484"
+        }
+      ],
+      "topic": {
+        "id": "primary-pdcd-treatment",
+        "label": "原发性丙酮酸脱氢酶复合体缺乏症治疗"
+      },
+      "reported": "2026-12-11",
+      "event": "2026年12月11日，FDA宣布批准Kindosys",
+      "update": "跨窗口补报。申报完成后获批用于指定罕见病，FDA同时公开审评证据构成。",
+      "crossWindow": true,
+      "status": "美国监管批准已经公布。",
+      "background": "美国线粒体疾病基金会称，申请于2024年首次提交，2025年收到完整回复函后，开发方补交数据并于2026年重新申报。",
+      "why": "该病影响细胞能量代谢，常在婴幼儿期出现。批准为符合适应证的患者增加了经美国监管审评的治疗选择。",
+      "impactScope": "美国获批适应证为原发性丙酮酸脱氢酶复合体缺乏症。",
+      "impact": "美国首次批准该适应证的疗法。匹配分析给出的是研究人群的相对风险估计，个人结局仍有差异。",
+      "evidence": "FDA公告为审批及风险结果的出处。对照试验登记和患者基金会说明分别补充试验规模及申报时间线。",
+      "contextSources": {
+        "background": [
+          "https://umdf.org/pdcd_approval/"
+        ],
+        "why": [
+          "https://www.fda.gov/news-events/press-announcements/fda-approves-first-treatment-primary-pyruvate-dehydrogenase-complex-deficiency"
+        ],
+        "impactScope": [
+          "https://www.fda.gov/news-events/press-announcements/fda-approves-first-treatment-primary-pyruvate-dehydrogenase-complex-deficiency"
+        ],
+        "impact": [
+          "https://www.fda.gov/news-events/press-announcements/fda-approves-first-treatment-primary-pyruvate-dehydrogenase-complex-deficiency",
+          "https://www.clinicalobserver.com/policy/fda-approves-kindosys-as-first-treatment-for-primary-pdcd"
+        ],
+        "evidence": [
+          "https://www.fda.gov/news-events/press-announcements/fda-approves-first-treatment-primary-pyruvate-dehydrogenase-complex-deficiency",
+          "https://www.clinicalobserver.com/policy/fda-approves-kindosys-as-first-treatment-for-primary-pdcd",
+          "https://umdf.org/pdcd_approval/",
+          "https://clinicaltrials.gov/study/NCT02616484"
+        ]
+      },
+      "glossary": [
+        {
+          "term": "丙酮酸脱氢酶复合体缺乏症",
+          "definition": "一类影响线粒体能量代谢的罕见遗传病，可出现神经系统和代谢症状。",
+          "url": "https://en.wikipedia.org/wiki/Pyruvate_dehydrogenase_deficiency",
+          "aliases": [
+            "PDCD",
+            "原发性丙酮酸脱氢酶复合体缺乏症"
+          ]
+        }
+      ],
+      "eventIdentity": {
+        "subject": "美国食品药品监督管理局",
+        "action": "批准Kindosys用于治疗原发性丙酮酸脱氢酶复合体缺乏症",
+        "date": "2026-12-11",
+        "sourceUrl": "https://www.fda.gov/news-events/press-announcements/fda-approves-first-treatment-primary-pyruvate-dehydrogenase-complex-deficiency"
+      },
+      "updateId": "fda-kindosys-pdcd-approval-dec11-2026",
+      "sections": [
+        {
+          "title": "审评用了哪些数据",
+          "paragraphs": [
+            "FDA称，其审评结合了随机安慰剂对照试验、回顾性自然病程资料，以及扩大可及计划中使用该药的患者数据。登记资料显示，对照试验为三期研究，实际入组34人。",
+            "FDA公布的匹配生存分析显示，与未治疗的匹配患者相比，接受治疗者在3.5年内的死亡相对风险约低83%。这一数字来自匹配分析，单独的随机试验属于另一项证据。"
+          ],
+          "sourceUrls": [
+            "https://www.fda.gov/news-events/press-announcements/fda-approves-first-treatment-primary-pyruvate-dehydrogenase-complex-deficiency",
+            "https://www.clinicalobserver.com/policy/fda-approves-kindosys-as-first-treatment-for-primary-pdcd",
+            "https://clinicaltrials.gov/study/NCT02616484"
+          ]
+        },
+        {
+          "title": "批准适用范围和收到的安全信号",
+          "paragraphs": [
+            "审批针对原发性丙酮酸脱氢酶复合体缺乏症（PDCD）。FDA列出的常见不良反应包括呼吸道感染、震颤、腹泻和皮疹，并报告了需关注的严重周围神经病变等安全信号。"
+          ],
+          "sourceUrls": [
+            "https://www.fda.gov/news-events/press-announcements/fda-approves-first-treatment-primary-pyruvate-dehydrogenase-complex-deficiency"
+          ]
+        }
+      ],
+      "details": [
+        "FDA称，其审评结合了随机安慰剂对照试验、回顾性自然病程资料，以及扩大可及计划中使用该药的患者数据。登记资料显示，对照试验为三期研究，实际入组34人。",
+        "FDA公布的匹配生存分析显示，与未治疗的匹配患者相比，接受治疗者在3.5年内的死亡相对风险约低83%。这一数字来自匹配分析，单独的随机试验属于另一项证据。",
+        "审批针对原发性丙酮酸脱氢酶复合体缺乏症（PDCD）。FDA列出的常见不良反应包括呼吸道感染、震颤、腹泻和皮疹，并报告了需关注的严重周围神经病变等安全信号。"
+      ]
+    },
+    {
+      "id": "thailand-cambodia-border-reopening-conditions-anutin-20261212",
+      "level": "B",
+      "channel": "国际政治与外交",
+      "region": "东南亚",
+      "title": "泰国总理称泰柬口岸将继续关闭，等待边界谈判进展",
+      "summary": "泰国总理阿努廷12月12日说，泰方将继续与柬埔寨双边磋商，陆地划界和海上利益问题取得进展前，泰方维持现有口岸关闭安排。",
+      "source": "泰国政府公共关系部",
+      "url": "https://prd.go.th/main/article/09ab2aa8-e7f0-4c59-87a1-3d60783f136e",
+      "sources": [
+        {
+          "name": "The Nation，报道口岸重开条件和谈判范围",
+          "url": "https://www.nationthailand.com/news/politics/40074551"
+        },
+        {
+          "name": "泰国公共电视台，报道河内会谈与泰方表述",
+          "url": "https://www.thaipbs.or.th/news/content/574119"
+        }
+      ],
+      "topic": {
+        "id": "thailand-cambodia-border-talks",
+        "label": "泰柬边界谈判"
+      },
+      "reported": "2026-12-12",
+      "event": "2026年12月12日，阿努廷在节目中回应边界磋商",
+      "update": "跨窗口补报。泰国总理公开说明继续关闭的条件及双边谈判安排。",
+      "crossWindow": true,
+      "eventAt": "2026-12-12T09:05:00+07:00",
+      "details": [
+        "阿努廷在当地时间上午播出的节目中说，泰柬讨论将优先涉及陆地划界和海上利益。他称此前在河内与柬埔寨首相洪玛奈会谈，讨论了并行开展自愿性双边磋商。",
+        "泰国政府公共关系部确认口岸关闭立场。泰国公共电视台与 The Nation 均依据该节目报道。柬方对河内会谈的表述仍待其正式文件确认。"
+      ],
+      "evidence": "泰方原文及当地媒体核对了泰方说法，对柬方立场按阿努廷说法归因。",
+      "eventIdentity": {
+        "subject": "泰国总理阿努廷",
+        "action": "说明泰柬陆地划界和海上磋商取得进展前维持现有口岸关闭安排",
+        "date": "2026-12-12",
+        "sourceUrl": "https://prd.go.th/main/article/09ab2aa8-e7f0-4c59-87a1-3d60783f136e"
+      },
+      "updateId": "thailand-cambodia-anutin-border-conditions-dec12"
+    }
+  ],
+  "coverage": {
+    "included": [
+      "人工智能与软件",
+      "医学与生命科学",
+      "国际政治与外交"
+    ],
+    "gaps": [
+      "12频道、11地区、72小时为部分覆盖。"
+    ]
+  },
+  "market": [
+    {
+      "title": "美东12月11日收盘：标普500涨0.28%至7,066.17点，纳斯达克综合指数涨1.09%，道指跌0.31%。",
+      "url": "https://live.euronext.com/en/financial-news/us-stocks-end-mostly-higher-and-bonds-gain-oil-drops"
+    }
+  ],
+  "schedule": [
+    {
+      "title": "北京时间12月14日07:50，日本央行发布短观调查；日本央行12月17至18日召开货币政策会议。",
+      "url": "https://www.boj.or.jp/en/about/calendar"
+    },
+    {
+      "title": "北京时间12月15日21:30，美国劳工统计局发布11月生产者价格指数。",
+      "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm"
+    },
+    {
+      "title": "12月16至17日，欧洲央行理事会召开货币政策会议，17日举行记者会。",
+      "url": "https://www.ecb.europa.eu/events/calendar/mgcgc/html/index.en.html"
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 3
+  }
+}
