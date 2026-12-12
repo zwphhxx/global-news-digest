@@ -114,3 +114,32 @@ def apply_context(records, catalog, report_terms):
     for start in range(0, len(review), 12):
         print(f"Reading context review ({len(review)}):", *review[start:start + 12])
     print("Reading context", POLICY["version"], sorted(totals.items()))
+
+
+@lru_cache(maxsize=1)
+def topic_catalog():
+    """A bounded list of existing newsroom IDs for the hourly section prompts."""
+    root = Path(__file__).resolve().parents[1] / "content"
+    catalog = {}
+    for path in sorted((root / "editions").glob("*.json"), reverse=True):
+        for story in json.loads(path.read_bytes())["stories"]:
+            topic = story.get("topic")
+            if isinstance(topic, dict) and topic.get("id") and topic.get("label"):
+                catalog.setdefault(topic["id"], topic["label"])
+        if len(catalog) >= 120:
+            break
+    return catalog
+
+
+def capture_topic(section, row, sources):
+    topic, url = row.get("topicId"), row.get("topicSourceUrl")
+    if not isinstance(topic, str) or topic not in topic_catalog() or url not in sources or not public_url(url):
+        return
+    parsed = urlsplit(url)
+    if not parsed.path.strip("/") or parsed.hostname in ("top.baidu.com", "trends.google.com", "www.baidu.com"):
+        return
+    if section.get("kind") == "trend":
+        context = section.get("trendContext") or {}
+        if context.get("association") != "explicit" or url not in [s["url"] for s in context.get("sources", [])]:
+            return
+    section.update(topicId=topic, topicSourceUrl=url)

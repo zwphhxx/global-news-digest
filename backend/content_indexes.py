@@ -5,6 +5,7 @@ from pathlib import Path
 
 from content_items import KIND, strings, write_json
 from edition_validation import timestamp
+from tracking import write_tracking
 
 IMPORTANT = {"S": 0, "A": 1, "B": 3, "C": 4, None: 2}
 
@@ -106,4 +107,5 @@ def write_indexes(output: Path, records, promotions):
         "latestIds": [item["contentId"] for item in recent],
         "schema": "HOME_INDEX_V1", "asOf": ranked[0]["item"]["windowEnd"] if ranked else None,
         "items": items, "topicCounts": dict(topic_counts),
+        "tracking": write_tracking(output, ranked, items[0].get("topicId") if items else None),
     })

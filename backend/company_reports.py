@@ -7,11 +7,11 @@ import re
 from urllib.parse import urlsplit
 
 if __package__:
-    from .reading_context import INSTRUCTIONS as CONTEXT_INSTRUCTIONS, accepted_identity, valid_entry
+    from .reading_context import INSTRUCTIONS as CONTEXT_INSTRUCTIONS, accepted_identity, valid_entry, capture_topic, topic_catalog
     from .voices_topics import link_key
     from .editorial_rules import RULES, VERSION, editorial_importance, evidence_key, publication_review, valid_day
 else:
-    from reading_context import INSTRUCTIONS as CONTEXT_INSTRUCTIONS, accepted_identity, valid_entry
+    from reading_context import INSTRUCTIONS as CONTEXT_INSTRUCTIONS, accepted_identity, valid_entry, capture_topic, topic_catalog
     from voices_topics import link_key
     from editorial_rules import RULES, VERSION, editorial_importance, evidence_key, publication_review, valid_day
 
@@ -184,6 +184,7 @@ def make_sections(events, cited, history, end, *, exact_time=False):
                          "sources": sources, "relatedNews": [],
                          "companies": reading_entries(item.get("companies"), cited),
                          "glossary": reading_entries(item.get("glossary"), cited, wikipedia=True)}
+        capture_topic(section, item, [row["url"] for row in sources])
         if identity := accepted_identity(item.get("eventIdentity"),
                                          [row["url"] for row in sources if row["role"] == "primary"]):
             section["eventIdentity"] = identity
@@ -262,7 +263,7 @@ def search_window(history, start, end, secret, *, strict=False):
         "include": ["web_search_call.action.sources"], "instructions": INSTRUCTIONS + CONTEXT_INSTRUCTIONS + (" 本次仅核对指定窗口内的披露。每条必须从一手出处核实并返回 publishedAt（带时区的 ISO 8601 时间）和 publicationTimeSource（列入 primary 的可核时间出处）。只有日期、时区不明或不能确认处于窗口内的事件不要入选。" if strict else ""),
         "input": json.dumps({"windowStart": start.isoformat(), "windowEnd": end.isoformat(),
                              "rules": {"version": VERSION, **RULES["companies"], "importance": RULES["importance"], "statistics": RULES["statistics"]},
-                             "recentTitles": [s["title"] for r in history[:12] for s in r["sections"]]}, ensure_ascii=False),
+                             "topicCatalog": topic_catalog(), "recentTitles": [s["title"] for r in history[:12] for s in r["sections"]]}, ensure_ascii=False),
     }
     events, cited = result_data(request_openai("responses", payload, secret, 130))
     candidates = len(events)

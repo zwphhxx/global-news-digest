@@ -126,3 +126,7 @@ GitHub Actions 的 “Update Global Voices” 每小时第 17 分钟采编，第
 ### 逐篇释义和事件核对
 
 整点新稿与 20 分独立补报、全球声音和全球公司遵循 [reading-context-v1](editorial-rules.md#名词解释与事件追踪reading-context-v1)。重试复用冻结原稿。声音在现有检索步骤中同时处理发言、讨论和热搜，公司在原有采集步骤中核对参与方。无新增工作流。任务执行后分别检查交接字段、构建待核项、单篇 item.json 和 events.json。没有足够证据时不强制产生关联。
+
+### 统一追踪（tracking-v1）
+
+整点与 20 分补报沿用已有 topic.id 和中文 label。结合正式站 tracking.json 与近期原稿核对专题，update 写有来源的具体变化，status 写已知状态，watch 只写有依据的后续节点。原稿恢复不重采。公司和声音通过已有采编请求使用最近专题目录，按 [统一追踪契约](tracking.md) 保存直接证据。构建按事件及增量计数，公开回读抽查专题列表与分片。关注及已读记录留在读者浏览器。
