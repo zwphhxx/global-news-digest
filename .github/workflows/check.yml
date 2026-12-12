@@ -23,14 +23,23 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - run: python3 -m pip install Pillow==12.2.0
       - run: python3 -m unittest discover -s tests -v
       - run: python3 backend/build.py
       - run: node --check frontend/app.js
       - run: node --check frontend/assets.js
       - run: node --check frontend/voices.js
       - run: node tests/reader.cjs
-      - run: python3 -m pip install Pillow==12.2.0
+      - name: Restore recent capacity measurements
+        if: github.ref == 'refs/heads/main'
+        uses: actions/cache@v4
+        with:
+          path: .reader-metrics
+          key: reader-size-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: reader-size-v1-
       - run: python3 backend/prepare_reader.py --thumbnails
+        env:
+          GND_CAPACITY_HISTORY: .reader-metrics/capacity.json
       - name: Record key reader files for public readback
         id: digest
         run: |
@@ -43,16 +52,18 @@ jobs:
           root = Path("reader-dist")
           files = [
               "index.html", "app.js", "styles.css", "voices.js", "voices.css", "assets.js",
-              "news-data.json", "voices-reports.json",
+              "capacity.json", "voices-reports.json",
               "company-reports.json", "report-corrections.json", "legacy-index.json",
               "home-index.json", "search-index.json", "events.json", "news-recent.json", "tracking.json",
           ]
           topics = json.loads((root / "tracking.json").read_bytes())["topics"]
           if topics:
               files.append(topics[0]["path"])
+          parts = json.loads((root / "search-index.json").read_bytes())["parts"]
           for kind in ("news", "voice", "company"):
               shard = f"search-{kind}.json"
-              files.append(shard)
+              latest = next((p for p in parts if p["kind"] == kind), None)
+              files.append(latest["path"] if latest else shard)
               items = json.loads((root / shard).read_bytes())["items"]
               if items:
                   first = items[0]
@@ -67,6 +78,8 @@ jobs:
                   files.extend(thumbnails)
                   break
 
+          if os.environ["GITHUB_EVENT_NAME"] == "workflow_dispatch":
+              files.extend(["news-data.json", "search-news.json", "search-voice.json", "search-company.json"])
           hashes = {filename: hashlib.sha256((root / filename).read_bytes()).hexdigest() for filename in files}
           release = {"commit": os.environ["GITHUB_SHA"], "sha256": hashes}
           (root / "reader-release.json").write_text(json.dumps(release, sort_keys=True) + "\n", encoding="utf-8")

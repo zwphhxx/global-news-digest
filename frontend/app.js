@@ -812,17 +812,49 @@ function startNews(archive, loadHistory, indexed = false) {
     return [...searchGroups.values()];
   }
   let searchState;
-  async function loadUnifiedSearch(query) {
+  async function loadUnifiedSearch(query, version = renderVersion) {
     const kind = kindForArea[searchArea(query)];
     const wanted = kind ? [kind] : Object.keys(contentKinds);
     const manifest = await fetchIndex("search-index.json", "SEARCH_INDEX_V1", data => data.indexes
       && Object.keys(contentKinds).every(kind => data.indexes[kind] === `search-${kind}.json`));
-    const shards = await Promise.allSettled(wanted.map(kind => fetchIndex(manifest.indexes[kind], "CONTENT_ITEMS_V1",
-      data => Array.isArray(data.items) && data.items.every(item => validContent(item) && item.kind === kind))));
-    const unavailable = wanted.filter((_, index) => shards[index].status === "rejected");
-    const items = shards.flatMap(result => result.status === "fulfilled" ? result.value.items : []);
-    if (wanted.length === unavailable.length) throw new Error("Search shards unavailable");
-    return {items, unavailable};
+    const from = selectDay(query.get("from")), to = selectDay(query.get("to"));
+    const partitioned = Array.isArray(manifest.parts) && manifest.parts.every(part =>
+      contentKind(part.kind) && /^search\/\d{4}-\d{2}\/(news|voice|company)-\d+\.json$/.test(part.path) &&
+      part.path.includes("/" + part.kind + "-") && selectDay(part.first) && selectDay(part.last)
+      && Number.isInteger(part.count) && part.count > 0);
+    const jobs = partitioned ? manifest.parts.filter(part => wanted.includes(part.kind)
+      && (!from || part.last >= from) && (!to || part.first <= to))
+      : wanted.map(kind => ({kind, path:manifest.indexes[kind]}));
+    const items = [], unavailable = new Set();
+    const matches = searchText(query.get("q")).split(/\s+/u).filter(Boolean);
+    let loaded = 0;
+    for (let i=0; i<jobs.length; i+=3) {
+      if (version !== renderVersion) break;
+      const batch = jobs.slice(i,i+3);
+      const shards = await Promise.allSettled(batch.map(({path,kind,count}) =>
+        fetchIndex(path, "CONTENT_ITEMS_V1", data => Array.isArray(data.items)
+          && (!count || data.items.length === count) &&
+          data.items.every(item => validContent(item) && item.kind === kind))));
+      if (version !== renderVersion) break;
+      shards.forEach((result, offset) => {
+        if (result.status === "rejected") unavailable.add(batch[offset].kind);
+        else {
+          loaded++;
+          items.push(...result.value.items);
+        }
+      });
+      const panel = app.querySelector("#live-results") || app.querySelector(".empty[role=status]");
+      if (panel && i+3 < jobs.length) {
+        const preview = items.filter(item => filteredContent(item,query) && relevance(item,matches)>=0).slice(0,4);
+        panel.innerHTML = "已检索 " + (i+3) + " / " + jobs.length + " 组，正在读取更早的报道…" +
+          preview.map(item => '<span class="search-preview">'+contentLink(item)+'</span>').join("");
+      }
+    }
+    if (!loaded && jobs.length && version === renderVersion) throw new Error("Search shards unavailable");
+    // Limit retained historical shards in long-running tabs.
+    const cached = [...indexRequests.keys()].filter(key => key.startsWith("search/"));
+    for (const key of cached.slice(0,-12)) indexRequests.delete(key);
+    return {items, unavailable:[...unavailable]};
   }
   function renderUnifiedSearch(query, resultsOnly = false) {
     const active = searchHasCriteria(query) || Boolean(searchArea(query));
@@ -838,7 +870,7 @@ function startNews(archive, loadHistory, indexed = false) {
       return href(next);
     };
     const warning = active && searchState.unavailable.length ? `<p class="empty" role="status">${searchState.unavailable.map(kind =>
-      contentKinds[kind]).join("、")}暂时无法搜索。当前显示已读取的栏目。 <button type="button" data-retry-content>重试</button></p>` : "";
+      contentKinds[kind]).join("、")}部分内容暂时无法搜索，以下结果来自已读取的报道。 <button type="button" data-retry-content>重试</button></p>` : "";
     const items = results.slice((page - 1) * pageSize, page * pageSize).map(item =>
       `<li class="news-row"><div class="tagline"><span class="desk">${contentKinds[item.kind]}</span>${contentDate(item)
         ? `<time datetime="${contentDate(item)}">${dayText(contentDate(item))}</time>` : ""}</div>

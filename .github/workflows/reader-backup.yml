@@ -1,0 +1,49 @@
+name: Archive verified reader
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '40 19 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: reader-snapshot
+  cancel-in-progress: false
+jobs:
+  snapshot:
+    if: github.ref == 'refs/heads/main' && vars.GND_READER_BUCKET != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install Pillow==12.2.0 boto3==1.43.116
+      - run: python3 backend/prepare_reader.py --thumbnails
+      - uses: actions/cache@v4
+        with:
+          path: .reader-backup
+          key: reader-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: reader-v1-
+      - name: Save changed objects and verify the complete restore before recording its ID
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.GND_READER_ACCESS_KEY }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.GND_READER_SECRET_KEY }}
+          AWS_DEFAULT_REGION: ${{ vars.GND_READER_REGION || 'auto' }}
+          ENDPOINT: ${{ vars.GND_READER_ENDPOINT }}
+          BUCKET: ${{ vars.GND_READER_BUCKET }}
+        run: |
+          set -euo pipefail
+          mkdir -p .reader-backup
+          args=(--bucket "$BUCKET")
+          if [[ -n "$ENDPOINT" ]]; then args+=(--endpoint "$ENDPOINT"); fi
+          prev=()
+          if [[ -f .reader-backup/version ]]; then prev+=(--previous "$(cat .reader-backup/version)"); fi
+          python3 backend/reader_store.py "${args[@]}" --publish reader-dist "${prev[@]}" > "$RUNNER_TEMP/release.json"
+          version=$(jq -er .version "$RUNNER_TEMP/release.json")
+          python3 backend/reader_store.py "${args[@]}" --restore "$version" --out "$RUNNER_TEMP/restored"
+          diff -qr reader-dist "$RUNNER_TEMP/restored"
+          echo "$version" > .reader-backup/version
+          cat "$RUNNER_TEMP/release.json" >> "$GITHUB_STEP_SUMMARY"

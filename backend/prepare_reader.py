@@ -44,10 +44,13 @@ def recent_news(archive, overlays):
             topic_id = topic.get("id") if isinstance(topic, dict) else topic
             if topic_id and story.get("id"):
                 topics.setdefault(topic_id, set()).add(story["id"])
+    visible = {story["topic"].get("id") if isinstance(story.get("topic"), dict) else story.get("topic")
+               for edition in recent for story in edition["stories"]}
     return {
         **archive,
+        "suppressedCovers": {key: value for key, value in archive.get("suppressedCovers", {}).items() if key in issue_ids},
         "editions": recent,
-        "topicCounts": {topic: len(stories) for topic, stories in topics.items()},
+        "topicCounts": {topic: len(stories) for topic, stories in topics.items() if topic in visible},
         "photoAdditions": {**overlays["photo"], "photos": [
             row for row in overlays["photo"]["photos"] if row["editionId"] in issue_ids
         ]},
