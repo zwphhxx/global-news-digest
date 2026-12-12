@@ -1,0 +1,147 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261212t0403z",
+  "windowStart": "2026-12-12T03:24:00Z",
+  "windowEnd": "2026-12-12T04:03:00Z",
+  "publishedAt": "2026-12-12T04:03:28Z",
+  "label": "北京时间12月12日12时全球新闻动态",
+  "counts": {
+    "S": 0,
+    "A": 1,
+    "B": 0,
+    "C": 0
+  },
+  "total": 1,
+  "crossWindowCount": 1,
+  "story_ids": [
+    "openai-july-2026-inference-energy-water-report-20261209"
+  ],
+  "stories": [
+    {
+      "id": "openai-july-2026-inference-energy-water-report-20261209",
+      "level": "A",
+      "channel": "人工智能与软件",
+      "region": "全球",
+      "title": "OpenAI公布两项服务的用电与用水估算，单次请求均值显著高于中位数",
+      "summary": "OpenAI技术报告估计，2026年7月样本中，ChatGPT和Codex单次请求用电中位数为0.33瓦时，平均为2.9瓦时。报告另列数据中心现场用水和发电间接用水。",
+      "source": "OpenAI",
+      "url": "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf",
+      "sources": [
+        {
+          "name": "Quartz，独立报道公司估算、样本边界及外部审阅范围",
+          "url": "https://qz.com/openai-chatgpt-water-electricity-study-121126"
+        }
+      ],
+      "topic": {
+        "id": "ai-inference-resource-use",
+        "label": "人工智能推理资源消耗"
+      },
+      "reported": "2026-12-09",
+      "event": "2026年12月9日发布，指标样本为2026年7月",
+      "crossWindow": true,
+      "update": "跨窗口补报。公司公开按实际使用样本估算的单次请求资源消耗，并区分现场和发电用水。",
+      "status": "公司报告已公开，底层结果未经独立复算。",
+      "background": "报告采样覆盖7月的文本、图像和音频请求，分析按运行日志将请求映射至处理推理的服务器。",
+      "why": "同一服务的典型请求与平均值差异明显，用中位数直接推算大量请求的总消耗会忽略高耗能任务。",
+      "impactScope": "估算针对ChatGPT和Codex的用户界面请求。间接发电用水数据来自美国站点。",
+      "impact": "报告提供单次请求比较口径。平台总体耗用仍需按请求规模、任务结构与数据中心配置另行评估。",
+      "evidence": "公司技术报告为一手来源。Quartz核对其样本与口径。报告称外部审阅者可审阅方法，无法访问底层记录和代码。",
+      "contextSources": {
+        "background": [
+          "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf"
+        ],
+        "why": [
+          "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf",
+          "https://qz.com/openai-chatgpt-water-electricity-study-121126"
+        ],
+        "impactScope": [
+          "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf"
+        ],
+        "impact": [
+          "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf",
+          "https://qz.com/openai-chatgpt-water-electricity-study-121126"
+        ],
+        "evidence": [
+          "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf",
+          "https://qz.com/openai-chatgpt-water-electricity-study-121126"
+        ]
+      },
+      "glossary": [
+        {
+          "term": "中位数",
+          "aliases": [
+            "中位用量"
+          ],
+          "definition": "把样本数值排序后位于中间的数，反映分布的中心位置。",
+          "url": "https://zh.wikipedia.org/wiki/中位數"
+        },
+        {
+          "term": "瓦时",
+          "aliases": [
+            "Wh"
+          ],
+          "definition": "能量单位，1瓦时相当于1瓦功率持续1小时消耗的能量。",
+          "url": "https://zh.wikipedia.org/wiki/瓦时"
+        }
+      ],
+      "companies": [
+        {
+          "term": "OpenAI",
+          "aliases": [],
+          "definition": "一家人工智能研究和应用部署公司，也是ChatGPT和Codex的服务提供方。",
+          "url": "https://openai.com/about"
+        }
+      ],
+      "eventIdentity": {
+        "subject": "OpenAI",
+        "action": "发布基于2026年7月ChatGPT和Codex请求样本的推理能源与用水估算技术报告",
+        "date": "2026-12-09",
+        "sourceUrl": "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf"
+      },
+      "sections": [
+        {
+          "title": "七月样本覆盖文本、图像与音频",
+          "paragraphs": [
+            "报告从2026年7月的用户请求中抽取0.1%，将这些请求匹配至处理推理任务的服务器，并结合显卡耗电记录和三家云服务商的数据中心资料进行估算。三家服务商覆盖OpenAI超过四分之一的推理算力。",
+            "用电估算还计入处理器、内存、网络、冷却和电力损耗等开销。报告估计，单次请求用电的第90百分位为2.7瓦时，平均为2.9瓦时。公司认为，一小部分计算量很高的长任务拉高了均值。"
+          ],
+          "sourceUrls": [
+            "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf",
+            "https://qz.com/openai-chatgpt-water-electricity-study-121126"
+          ]
+        },
+        {
+          "title": "发电用水与现场用水分别统计",
+          "paragraphs": [
+            "报告估计，单次请求在数据中心现场用水的中位数为0.002毫升。在美国站点，发电环节的间接用水中位数另计，为0.91毫升。公司使用站点记录或水效数据估算现场用水。",
+            "估算主要观察用户界面请求，排除了API流量。报告另讨论预训练耗电如何分摊，并未提供完整生命周期总量。外部审阅集中于方法，审阅者没有拿到底层记录和代码来独立验证结果。"
+          ],
+          "sourceUrls": [
+            "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf",
+            "https://qz.com/openai-chatgpt-water-electricity-study-121126"
+          ]
+        }
+      ],
+      "details": [
+        "报告从2026年7月的用户请求中抽取0.1%，将这些请求匹配至处理推理任务的服务器，并结合显卡耗电记录和三家云服务商的数据中心资料进行估算。三家服务商覆盖OpenAI超过四分之一的推理算力。",
+        "用电估算还计入处理器、内存、网络、冷却和电力损耗等开销。报告估计，单次请求用电的第90百分位为2.7瓦时，平均为2.9瓦时。公司认为，一小部分计算量很高的长任务拉高了均值。",
+        "报告估计，单次请求在数据中心现场用水的中位数为0.002毫升。在美国站点，发电环节的间接用水中位数另计，为0.91毫升。公司使用站点记录或水效数据估算现场用水。",
+        "估算主要观察用户界面请求，排除了API流量。报告另讨论预训练耗电如何分摊，并未提供完整生命周期总量。外部审阅集中于方法，审阅者没有拿到底层记录和代码来独立验证结果。"
+      ]
+    }
+  ],
+  "coverage": {
+    "included": [
+      "人工智能与软件"
+    ],
+    "gaps": [
+      "12频道、11地区、72小时为部分覆盖。"
+    ]
+  },
+  "market": [],
+  "schedule": [],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 1
+  }
+}
