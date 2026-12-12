@@ -1,10 +1,12 @@
 """Build GitHub Pages from the preserved archive and individual edition files."""
 import argparse
 import json
+import os
 import re
+from pathlib import Path
 from datetime import timedelta
 from hashlib import sha256
-from io import BytesIO
+from reader_media import add_thumbnails, capacity
 from shutil import copytree, ignore_patterns
 
 from article_pages import write_article_pages
@@ -54,54 +56,6 @@ def recent_news(archive, overlays):
             for row in overlays["editorial"]["stories"] if row["editionId"] in issue_ids and row.get("why")
         ]},
     }
-
-
-def add_home_thumbnails(output):
-    from PIL import Image, ImageOps
-
-    index_path = output / "home-index.json"
-    index = json.loads(index_path.read_bytes())
-    thumbnails = output / "media/thumbs"
-    thumbnails.mkdir(exist_ok=True)
-    generated = {}
-    for item in index["items"]:
-        cover = (item.get("media") or {}).get("cover") or {}
-        url = cover.get("url", "")
-        match = re.fullmatch(r"/media/([0-9a-f]{64})\.(?:jpg|jpeg|png|webp)", url)
-        if not match:
-            continue
-        if url not in generated:
-            variants = []
-            try:
-                with Image.open(output / url.lstrip("/")) as original:
-                    image = ImageOps.exif_transpose(original)
-                    image = image.convert("RGBA" if "A" in image.getbands() or "transparency" in image.info else "RGB")
-                    size = image.size
-                    original_bytes = (output / url.lstrip("/")).stat().st_size
-                    for width in (320, 480):
-                        if width >= image.width:
-                            continue
-                        thumb = image.copy()
-                        thumb.thumbnail((width, image.height), Image.Resampling.LANCZOS)
-                        with BytesIO() as encoded:
-                            thumb.save(encoded, format="WEBP", quality=78)
-                            data = encoded.getvalue()
-                        if len(data) >= original_bytes:
-                            continue
-                        filename = f"{match[1]}-{width}.webp"
-                        (thumbnails / filename).write_bytes(data)
-                        variants.append({"url": f"/media/thumbs/{filename}", "width": thumb.width, "height": thumb.height})
-            except OSError as error:
-                print(f"Home thumbnails unavailable for {url}: {error}")
-                generated[url] = {}
-            else:
-                generated[url] = {"width": size[0], "height": size[1], "variants": variants} if variants else {}
-        if generated[url]:
-            metadata = generated[url]
-            variants = {variant["width"]: variant for variant in cover.get("variants", [])}
-            variants.update({variant["width"]: variant for variant in metadata["variants"]})
-            cover.update(metadata, variants=list(variants.values()))
-    write_json(index_path, index)
 
 
 def company_brief(section, registry):
@@ -218,8 +172,6 @@ def prepare(content, output, *, frontend=ROOT / "frontend", thumbnails=False):
     })
     promotions = read_json(content / "identity/homepage-legacy.json", {"entries": {}})
     write_indexes(output, records, promotions["entries"])
-    if thumbnails:
-        add_home_thumbnails(output)
     if pending:
         print(f"{len(pending)} cross-column event matches need review:")
         for candidate in pending:
@@ -227,6 +179,8 @@ def prepare(content, output, *, frontend=ROOT / "frontend", thumbnails=False):
     recent = recent_news(archive, overlays)
     recent_path = output / "news-recent.json"
     recent_path.write_text(json.dumps(recent, ensure_ascii=False, separators=(",", ":")))
+    if thumbnails:
+        add_thumbnails(output)
     page = output / "index.html"
     html = page.read_text()
     for filename in ("styles.css", "app.js", "assets.js", "voices.css", "voices.js", "favicon.ico", recent_path.name):
@@ -235,6 +189,9 @@ def prepare(content, output, *, frontend=ROOT / "frontend", thumbnails=False):
     html = html.replace('data-recent-src=', 'data-content-indexes data-recent-src=')
     page.write_text(html)
     write_article_pages(output, html, records)
+    if thumbnails:
+        history = os.getenv("GND_CAPACITY_HISTORY")
+        capacity(output, Path(history) if history else None)
 
 
 if __name__ == "__main__":

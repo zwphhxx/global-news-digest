@@ -151,6 +151,12 @@ function archiveStory(report, index, context, eager, independent) {
     image.addEventListener("error", () => anchor.remove(), {once: true});
     anchor.append(image, node("span", mediaKind(photo), "media-caption media-kind"));
     article.append(anchor);
+    const small = photo.variants?.find(v => v.width === 320 &&
+      /^\/media\/thumbs\/[a-f0-9]{64}-320\.webp$/.test(v.url));
+    if (small) {
+      image.sizes = "(max-width:740px) 104px, 168px";
+      image.srcset = "." + small.url + " 320w" + (photo.width > 320 ? ", " + url + " " + photo.width + "w" : "");
+    }
     image.src = url;
   }
   item.append(article);

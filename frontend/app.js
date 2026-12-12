@@ -1431,6 +1431,12 @@ function startNews(archive, loadHistory, indexed = false) {
       });
       const request = Promise.all([getJson(`./${column.archive}.json`), reportCorrections]).then(([data, corrections]) => {
         if (!Array.isArray(data.reports)) throw new Error("Incomplete column archive");
+        for (const report of data.reports) {
+          for (const {photo} of [report, ...asArray(report.sections)]) {
+            const small = photo && data.thumbnails?.[photo.url];
+            if (small && Array.isArray(small.variants)) photo.variants = small.variants;
+          }
+        }
         return reviseReports(data, corrections, column.prefix);
       }).catch(error => {
         reportData.delete(column.archive);
