@@ -98,7 +98,7 @@ def window_start(data, previous):
     return max(earliest, utc(previous["windowEnd"]))
 
 
-def new_items(data, previous=None, *, include_recent=False):
+def new_items(data, previous=None, *, include_recent=False, expand=False):
     start = window_start(data, previous)
     end = utc(data["checkedAt"])
     already_reported = set(previous["observedIds"]) if previous else set()
@@ -111,7 +111,7 @@ def new_items(data, previous=None, *, include_recent=False):
             newly_discovered = item.get("day") and published >= end - timedelta(hours=24)
             if include_recent:
                 lookback = {DISCUSSION: 6, **dict.fromkeys(STATEMENT_KINDS, 12)}.get(item["kind"])
-                if lookback and end - timedelta(hours=lookback) < published <= end:
+                if lookback and end - timedelta(hours=lookback * (2 if expand else 1)) < published <= end:
                     items[item["id"]] = item
                     continue
             if item["id"] not in already_reported and published <= end and (published > start or newly_discovered):
@@ -339,7 +339,7 @@ def add_reading_aids(report, media, editions):
                     break
 
 
-def make_report(data, previous, items, editions, media=None, recent_titles=()):
+def make_report(data, previous, items, editions, media=None, recent_titles=(), *, shortlist=False):
     end = utc(data["checkedAt"])
     archive = list(news_topics(editions, end))
     readable = [item for item in items if usable_chinese(item.get("titleZh", ""))]
@@ -381,7 +381,7 @@ def make_report(data, previous, items, editions, media=None, recent_titles=()):
     covered_titles = set()
     covered_desks = set()
     community = next((section for _, _, is_community, section in candidates if is_community), None)
-    verified_limit = MAX_SECTIONS - bool(searches) - bool(community)
+    verified_limit = 8 if shortlist else MAX_SECTIONS - bool(searches) - bool(community)
     for _, desk, community_only, section in candidates:
         if community_only or desk in covered_desks or section["title"] in covered_titles:
             continue
@@ -396,7 +396,8 @@ def make_report(data, previous, items, editions, media=None, recent_titles=()):
 
     highlighted_regions = set()
     trend_count = sum(section["kind"] == "trend" for section in selected)
-    while searches and len(selected) < MAX_SECTIONS and trend_count < MAX_SEARCH_TOPICS:
+    while searches and len(selected) < (20 if shortlist else MAX_SECTIONS) and (
+            shortlist or trend_count < MAX_SEARCH_TOPICS):
         best = max(searches, key=lambda entry: (
             entry[0] not in RECREATION_DESKS, entry[4] and "中国大陆" not in highlighted_regions,
             len(entry[1]) > 1, len(entry[1] - highlighted_regions), entry[0] not in covered_desks,
@@ -420,7 +421,7 @@ def make_report(data, previous, items, editions, media=None, recent_titles=()):
         "observedIds": list(dict.fromkeys([*(previous["observedIds"][-150:] if previous else []),
                                           *(item["id"] for item in items)])),
         "coverage": {
-            "selectionVersion": SELECTION_VERSION,
+            "selectionVersion": 4 if shortlist else SELECTION_VERSION,
             "statements": sum(counts[kind] for kind in STATEMENT_KINDS),
             "trends": counts[TREND], "discussions": counts[DISCUSSION],
             "sourcesRead": availability["ok"], "sourcesTotal": len(data["sources"]),

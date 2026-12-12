@@ -103,7 +103,7 @@ def company_brief(section, registry):
 def write_report_front(output, archive):
     """Keep the old archive URL for issue links, search, saved reports and publishers."""
     data = json.loads((output / (archive + ".json")).read_bytes())
-    rows = data["reports"]
+    rows = [row for row in data["reports"] if row["sections"]]
     recent = rows[:12]
     images = {photo.get("url") for photo in covers(recent)}
     doc = {**data, "reports": recent,

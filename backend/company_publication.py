@@ -67,7 +67,10 @@ def collect_one(store, directory, windows, trigger, secret):
         persist_git_state(store)
         print(f"Company window {start.isoformat()} to {end.isoformat()} ({trigger}, attempt {attempts + 1})", flush=True)
         try:
-            candidates, sections = search_window(history, start, end, secret, strict=trigger in {"backfill", "recover"})
+            recent = [receipt_for(store, window_id(end - timedelta(hours=i))) for i in (1, 2)]
+            expand = all(row and (row.get("selected") or 0) < 5 for row in recent)
+            candidates, sections = search_window(history, start, end, secret,
+                                                 strict=trigger in {"backfill", "recover"}, expand=expand)
         except Exception:
             collection_record(store, run_id, start, end, trigger, attempts + 1, failure="source-search")
             persist_git_state(store)

@@ -31,9 +31,13 @@ ROOT = Path(__file__).resolve().parents[1]
 MAX_BYTES = 2_000_000
 REGIONS = {
     "US": "美国", "GB": "英国", "JP": "日本", "IN": "印度", "BR": "巴西", "HK": "香港", "TW": "台湾",
+    "DE": "德国", "FR": "法国", "KR": "韩国", "MX": "墨西哥", "CA": "加拿大",
     "SG": "新加坡", "ZA": "南非", "AU": "澳大利亚",
 }
 OFFICIAL = {
+    "un-sg": ("联合国秘书长", "https://www.un.org/sg/en/rss.xml", "world"),
+    "google": ("Google 官方博客", "https://blog.google/rss/", "technology"),
+    "openai": ("OpenAI", "https://openai.com/news/rss.xml", "technology"),
     "fed": ("美联储", "https://www.federalreserve.gov/feeds/speeches.xml", "economy"),
     "fed-policy": ("美联储货币政策", "https://www.federalreserve.gov/feeds/press_monetary.xml", "economy"),
     "ecb": ("欧洲央行", "https://www.ecb.europa.eu/rss/press.html", "economy"),
@@ -369,7 +373,7 @@ def mainland_official(name, index_url, path_pattern, body_marker):
 
 
 def hacker_news():
-    ids = json.loads(fetch(HN_URL + "topstories.json"))[:18]
+    ids = json.loads(fetch(HN_URL + "topstories.json"))[:30]
 
     def item(identifier):
         return json.loads(fetch(HN_URL + f"item/{int(identifier)}.json"))
@@ -524,6 +528,50 @@ def keep_explained_topics(report):
             report["summary"] = f"本期还关注{topics}。"
 
 
+def verify_shortlist(report, media, editions, *, target=8):
+    """Only commit independently qualified sections. Keep batch-local model indices."""
+    candidates = report["sections"]
+    accepted, titles, evidence = [], set(), set()
+    examined = 0
+    for offset in range(0, len(candidates), 4):
+        batch = {**report, "sections": candidates[offset:offset+4]}
+        original = batch["sections"][0]["title"]
+        if len(candidates) > 1:
+            batch["headline"] = original
+        examined += len(batch["sections"])
+        attach_trend_context(batch, media, editions)
+        if len(batch["sections"]) == 1 and batch["sections"][0].get("trendContext"):
+            batch["sections"][0]["title"] = batch["headline"]
+        keep_explained_topics(batch)
+        for row in batch["sections"]:
+            keys = set(row.get("evidenceKeys", []))
+            if row["title"] in titles or keys & evidence:
+                continue
+            titles.add(row["title"])
+            evidence.update(keys)
+            accepted.append(row)
+            if len(accepted) >= target:
+                break
+        if len(accepted) >= target:
+            break
+    report["sections"] = accepted
+    if not accepted:
+        report.update(headline="本时段暂无可收录的话题", summary="本时段暂无可刊发内容。")
+    else:
+        first = accepted[0]
+        if len(candidates) > 1 or first.get("trendContext"):
+            report["headline"] = first["title"]
+        report["summary"] = (first.get("trendContext") or {}).get("text") or first["paragraphs"][0]
+        if len(accepted) > 1:
+            report["summary"] = "本期还关注" + "、".join(f"「{row['title']}」" for row in accepted[1:]) + "。"
+    report.pop("glossary", None)
+    add_reading_aids(report, media, editions)
+    regions = sorted({obs["region"] for row in accepted for obs in row.get("searchObservations", [])})
+    report["coverage"].update(shortlisted=len(candidates), examined=examined, accepted=len(accepted),
+                              searchRegions=regions)
+    print(f"Voices shortlist {len(candidates)}, reviewed {examined}, accepted {len(accepted)}, regions {regions}")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=ROOT / "frontend/voices-data.json")
@@ -588,14 +636,16 @@ def main():
         if not recovered:
             end = datetime.fromisoformat(data["checkedAt"])
         snapshot = {**(replay if recovered else data), "checkedAt": end.isoformat(timespec="seconds")}
-        selected = [item for item in new_items(snapshot, cursor, include_recent=not recovered)
+        prior = [archive.get(hour_id(end - timedelta(hours=i))) for i in (1, 2)]
+        expand = not recovered and all(row and len(row["sections"]) < 5 for row in prior)
+        selected = [item for item in new_items(snapshot, cursor, include_recent=not recovered, expand=expand)
                     if lead_key(item) not in published_evidence
                     and (not recovered or not (item.get("day") or item.get("observedOnly")))]
         research(selected, translator, fetch)
         recent_titles = [section["title"] for prior in archive.values()
                          if start - timedelta(hours=12) <= datetime.fromisoformat(prior["windowEnd"]) <= end
                          for section in prior["sections"]]
-        report = make_report(snapshot, cursor, selected, editions, media, recent_titles)
+        report = make_report(snapshot, cursor, selected, editions, media, recent_titles, shortlist=not recovered)
         if recovered:
             keep_explained_topics(report)
         if recovered:
@@ -605,6 +655,9 @@ def main():
                 report["headline"] = "本时段暂无可核实的补发内容"
                 report["summary"] = "本期为事后补档。已回查有时间记录的公开来源，未能恢复足够的选题材料。"
         else:
+            report["coverage"]["expandedLookback"] = expand
+            verify_shortlist(report, media, editions)
+            freeze_voice_identities(report)
             frozen.append(report)
         archive[report["id"]] = report
         published_evidence.update(key for section in report["sections"] for key in section.get("evidenceKeys", []))
@@ -616,9 +669,6 @@ def main():
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     # Keep automatic image generation bounded while replaying a long gap.
     for report in frozen:
-        attach_trend_context(report, media, editions)
-        keep_explained_topics(report)
-        freeze_voice_identities(report)
         try:
             fill_topic_photos(report, arguments.content)
         except (OSError, RuntimeError, ValueError) as error:

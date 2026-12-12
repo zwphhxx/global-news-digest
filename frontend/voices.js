@@ -369,7 +369,7 @@ export function renderVoices(app, query, data, createTextRenderer, bookmark, ind
   const reports = data.reports;
   const index = reports.findIndex(report => report.id === setting(query, "Issue"));
   if (index === -1) {
-    renderArchive(app, query, reports, independent, data.totals);
+    renderArchive(app, query, reports.filter(report => report.sections.length), independent, data.totals);
     return;
   }
   const report = reports[index];

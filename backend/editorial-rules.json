@@ -36,7 +36,7 @@
     "excludeRoutineTrends": ["星座运势", "赛事常规比分"]
   },
   "companies": {
-    "maximum": 5,
+    "maximum": 10,
     "sectors": ["产业制造", "消费", "能源与公用事业", "金融", "医药", "科技", "交通物流"],
     "sources": [
       {"id": "cn-mainland", "region": "中国内地", "label": "巨潮资讯和沪深北交易所", "url": "https://www.cninfo.com.cn/"},
