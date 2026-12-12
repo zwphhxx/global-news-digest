@@ -1,0 +1,780 @@
+{
+  "schema": "GLOBAL_VOICE_REPORT_V1",
+  "id": "voices-20261212t18z",
+  "editorialRulesVersion": "gnd-editorial-v1",
+  "windowStart": "2026-12-12T17:05:31+00:00",
+  "windowEnd": "2026-12-12T18:06:33+00:00",
+  "observedIds": [
+    "trend:JP:香港国際競走",
+    "trend:IN:manika batra",
+    "trend:IN:south africa national cricket team vs bangladesh national cricket team match scorecard",
+    "trend:IN:movie roles",
+    "trend:IN:दक्षिण अफ्रीका बनाम बांगलादेश",
+    "trend:IN:ramayana movie ott",
+    "trend:IN:eyüpspor vs galatasaray",
+    "trend:IN:कल का मौसम",
+    "trend:IN:psg vs paris fc",
+    "trend:IN:magistrate",
+    "trend:IN:al-nassr vs al-shabab",
+    "trend:BR:al-nassr - al-shabab",
+    "trend:BR:vfb stuttgart",
+    "trend:BR:angelina jolie",
+    "trend:BR:psg - paris fc",
+    "trend:BR:policia militar do ceara",
+    "trend:BR:blackburn derby 12/12/2026",
+    "trend:BR:metacritic gta 6",
+    "trend:BR:sheffield united x burnley",
+    "trend:BR:cristiano ronaldo",
+    "trend:BR:liverpool",
+    "trend:SG:psg vs paris fc",
+    "trend:SG:south africa vs bangladesh",
+    "trend:SG:al-nassr vs al-shabab",
+    "trend:SG:singapore airport",
+    "trend:SG:singapore traffic",
+    "trend:ZA:sa vs ban",
+    "trend:ZA:sundowns game today",
+    "trend:ZA:matias fernandez-pardo",
+    "trend:ZA:cardiff city vs southampton",
+    "trend:ZA:orlando pirates coach",
+    "trend:ZA:eyüpspor vs galatasaray",
+    "trend:ZA:soccer score",
+    "trend:ZA:al-nassr vs al-shabab",
+    "trend:ZA:bulls",
+    "trend:AU:al-nassr vs al-shabab",
+    "trend:AU:psg vs paris fc",
+    "trend:AU:west ham vs bristol city",
+    "trend:AU:sa vs ban",
+    "https://news.ycombinator.com/item?id=50865757",
+    "https://news.ycombinator.com/item?id=50866224",
+    "https://openai.com/index/introducing-gpt-6-3-astra",
+    "https://www.federalreserve.gov/newsevents/speech/cook20261211a.htm",
+    "trend:baidu:央视曝光康养水骗局",
+    "trend:baidu:国补还在 但变了",
+    "trend:baidu:294万炒股钱 被骗子买成了车厘子",
+    "trend:baidu:侵华日军亲笔写下：南京只剩一座死城",
+    "trend:baidu:风靡全球的千元“丑鞋”遇到麻烦",
+    "trend:baidu:塞尔维亚爆炸逾千人死伤",
+    "trend:US:málaga - barcelona",
+    "trend:US:cheers actor tim cunningham passes",
+    "trend:US:rob nelson",
+    "trend:US:villanova basketball",
+    "trend:US:borussia dortmund vs fc augsburg standings",
+    "trend:US:detroit clutch",
+    "trend:US:lecce vs sassuolo",
+    "trend:US:palmeiras vs mamelodi sundowns",
+    "trend:US:boston college basketball",
+    "trend:US:prairie view vs sc state",
+    "trend:GB:1. fc köln vs rb leipzig standings",
+    "trend:GB:leinster vs sale",
+    "trend:GB:lecce vs sassuolo",
+    "trend:GB:palmeiras vs mamelodi sundowns",
+    "trend:GB:southend united",
+    "trend:GB:mk dons",
+    "trend:GB:shrewsbury town fc",
+    "trend:GB:málaga vs barcelona",
+    "trend:GB:borussia dortmund vs fc augsburg standings",
+    "trend:GB:motor lublin – widzew łódź",
+    "trend:JP:マンc 対 チェルシー",
+    "trend:JP:al-nassr vs al-shabab",
+    "trend:JP:south africa vs bangladesh",
+    "trend:JP:ふつうの軽音部 アニメ",
+    "trend:JP:米津 玄 師 薬屋 の ひとりごと",
+    "trend:IN:mustafizur rahman",
+    "trend:IN:al-ettifaq vs al-hazem f.c. standings",
+    "trend:IN:quentin ndjantou",
+    "trend:IN:1. fc köln vs rb leipzig standings",
+    "trend:IN:borussia dortmund vs fc augsburg standings",
+    "trend:IN:সাহেব ভট্টাচার্য",
+    "trend:IN:chris hemsworth",
+    "trend:IN:pmgc 2026",
+    "trend:IN:दक्षिण आफ्रिका वि बांगलादेश",
+    "trend:IN:aakriti shah case",
+    "trend:BR:final do mundial de clubes 2026",
+    "trend:BR:portal 12 12 o que fazer",
+    "trend:BR:classificações de vfb stuttgart x union berlin",
+    "trend:BR:adolescência",
+    "trend:BR:jogo do psg",
+    "trend:BR:airbus a330",
+    "trend:BR:paris",
+    "trend:BR:psg",
+    "trend:BR:málaga x barcelona",
+    "trend:BR:classificações de borussia x fc augsburg",
+    "trend:HK:曼城對切爾西",
+    "trend:HK:利物浦",
+    "trend:TW:巴黎聖日耳曼 對 巴黎",
+    "trend:TW:台64",
+    "trend:TW:hebe 演唱會",
+    "trend:DE:rundfunkbeitrag",
+    "trend:DE:مالقا ضد برشلونة",
+    "trend:DE:darts-wm 2027 sport1",
+    "trend:DE:skispringen heute",
+    "trend:DE:mönchengladbach – eintracht frankfurt",
+    "trend:DE:man city – chelsea",
+    "trend:DE:málaga – barcelona",
+    "trend:DE:dietmar hamann",
+    "trend:DE:aschaffenburg",
+    "trend:DE:annemarie eilfeld",
+    "trend:FR:bitcoin",
+    "trend:FR:classement vfb stuttgart – union berlin",
+    "trend:FR:crèche",
+    "trend:FR:west ham – bristol city",
+    "trend:FR:manchester city – chelsea",
+    "trend:FR:málaga – barcelone",
+    "trend:FR:classement borussia dortmund – fc augsbourg",
+    "trend:FR:saracens – la rochelle",
+    "trend:FR:classement fc cologne – rb leipzig",
+    "trend:FR:clément noël",
+    "trend:MX:paris vs",
+    "trend:MX:manchester city - chelsea",
+    "trend:MX:málaga - barcelona",
+    "trend:MX:psg vs",
+    "trend:MX:agustín marchesín",
+    "trend:MX:lecce - sassuolo",
+    "trend:MX:posiciones de cagliari calcio contra venezia football club",
+    "trend:MX:ciclogénesis",
+    "trend:MX:al-nassr vs al-shabab",
+    "trend:MX:dortmund vs. augsburgo",
+    "trend:CA:málaga vs barcelona",
+    "trend:CA:man city vs chelsea",
+    "trend:CA:galatasaray",
+    "trend:CA:west ham vs bristol city",
+    "trend:CA:tva sports",
+    "trend:SG:man city vs chelsea",
+    "trend:ZA:trey nyoni",
+    "trend:ZA:málaga vs barcelona",
+    "trend:ZA:borussia dortmund vs fc augsburg standings",
+    "trend:ZA:1. fc köln vs rb leipzig standings",
+    "trend:ZA:sipho chaine",
+    "trend:ZA:kaizer chiefs coach",
+    "trend:ZA:mashaba zille dispute name badges",
+    "trend:ZA:sharks",
+    "trend:AU:man city vs chelsea",
+    "trend:AU:psg",
+    "https://news.ycombinator.com/item?id=50863065",
+    "https://news.ycombinator.com/item?id=50866006",
+    "https://news.ycombinator.com/item?id=50862859",
+    "https://news.ycombinator.com/item?id=50864368",
+    "https://news.ycombinator.com/item?id=50864702",
+    "trend:baidu:顺丰真正的问题是什么",
+    "trend:baidu:00后“最快女教师”：没考虑辞职",
+    "trend:baidu:王楚钦与孙颖莎冠军自拍",
+    "trend:baidu:塞尔维亚爆炸波及中企 20余人受伤",
+    "trend:baidu:铁路畅行积分不会12月31日统一清零",
+    "trend:baidu:马斯克出庭与前女友争儿子抚养权",
+    "trend:baidu:甲亢哥贵州挑战625米高空蹦极",
+    "trend:US:aaron rodgers car",
+    "trend:US:oklahoma st vs oklahoma",
+    "trend:US:palmeiras",
+    "trend:US:morgan rogers",
+    "trend:US:cristiano ronaldo",
+    "trend:US:coronavirus",
+    "trend:US:emmanuel emegha",
+    "trend:US:quentin ndjantou",
+    "trend:US:cortland football",
+    "trend:US:texas a&m vs nebraska",
+    "trend:GB:fulham f.c. vs brentford f.c.",
+    "trend:GB:mcfc",
+    "trend:GB:joao pedro",
+    "trend:GB:dune 1",
+    "trend:GB:palmeiras",
+    "trend:GB:cristiano ronaldo",
+    "trend:GB:emegha",
+    "trend:GB:marti pellow scrooge musical cancelled",
+    "trend:GB:january 2027 xbox game pass",
+    "trend:GB:cole palmer",
+    "trend:JP:赤楚衛二",
+    "trend:JP:sa vs ban",
+    "trend:JP:進撃の巨人",
+    "trend:JP:ボルシアmg 対 フランクフルト",
+    "trend:JP:psg vs paris fc",
+    "trend:IN:fermín lópez",
+    "trend:IN:cole palmer",
+    "trend:IN:villarreal cf vs rayo vallecano",
+    "trend:IN:emiliano martínez",
+    "trend:IN:emmanuel emegha",
+    "trend:IN:bigg boss malayalam season 8",
+    "trend:IN:nayanthara",
+    "trend:IN:roadies",
+    "trend:BR:samú costa",
+    "trend:BR:fermín lópez",
+    "trend:BR:elizabeth holmes",
+    "trend:BR:charlie sheen",
+    "trend:BR:emanuel emegha",
+    "trend:BR:escalações de málaga club de fútbol x barcelona",
+    "trend:BR:aramco",
+    "trend:BR:sassuolo",
+    "trend:BR:olise",
+    "trend:BR:manchester city",
+    "trend:HK:艾納斯",
+    "trend:HK:al nassr",
+    "trend:HK:man city vs chelsea",
+    "trend:TW:man city vs chelsea",
+    "trend:TW:法甲",
+    "trend:DE:манчестер сити – челси",
+    "trend:DE:abfahrt damen heute",
+    "trend:DE:iraker",
+    "trend:DE:olivia jones",
+    "trend:DE:florian wirtz",
+    "trend:DE:al leong",
+    "trend:DE:muse ki bei whatsapp entfernen",
+    "trend:DE:michael schulte",
+    "trend:DE:jürgen klopp haus auf sylt",
+    "trend:DE:tor des monats",
+    "trend:FR:fléchettes",
+    "trend:FR:villarreal – rayo vallecano de madrid",
+    "trend:FR:les feux de l'amour",
+    "trend:FR:miss cote d azur 2027",
+    "trend:FR:stade malherbe caen",
+    "trend:FR:esther abrami",
+    "trend:FR:مالقا ضد برشلونة",
+    "trend:FR:andy burnham",
+    "trend:FR:entraîneur de football",
+    "trend:FR:feu d'artifice ce soir",
+    "trend:MX:auditoría superior de la federación",
+    "trend:MX:city",
+    "trend:MX:alfonso diaz rivera",
+    "trend:MX:mönchengladbach - frankfurt",
+    "trend:MX:mamelodi sundowns",
+    "trend:MX:helmut marko",
+    "trend:MX:palmeiras vs",
+    "trend:MX:quentin ndjantou",
+    "trend:MX:bivol vs smith",
+    "trend:MX:petróleo",
+    "trend:CA:costco cheese recalled",
+    "trend:CA:fc barcelone",
+    "trend:CA:cristiano ronaldo",
+    "trend:CA:palmeiras",
+    "trend:CA:charles johnson",
+    "trend:CA:devils vs bruins",
+    "trend:CA:singer",
+    "trend:CA:canadiens – blue jackets",
+    "trend:CA:palmeiras vs mamelodi sundowns",
+    "trend:CA:bivol vs smith",
+    "trend:ZA:mönchengladbach vs eintracht frankfurt",
+    "trend:ZA:twitch",
+    "trend:ZA:dewald brevis",
+    "trend:ZA:ollie watkins",
+    "trend:ZA:icc",
+    "trend:ZA:psg vs paris",
+    "trend:AU:football scores",
+    "trend:AU:bundesliga",
+    "trend:AU:epl scores",
+    "https://news.ycombinator.com/item?id=50867196",
+    "https://news.ycombinator.com/item?id=50864336",
+    "https://news.ycombinator.com/item?id=50864434",
+    "https://news.ycombinator.com/item?id=50866496",
+    "https://news.ycombinator.com/item?id=50865651",
+    "https://news.ycombinator.com/item?id=50867211"
+  ],
+  "coverage": {
+    "selectionVersion": 4,
+    "statements": 2,
+    "trends": 104,
+    "discussions": 11,
+    "sourcesRead": 38,
+    "sourcesTotal": 38,
+    "unavailable": [],
+    "sourceChecks": {
+      "un-sg": {
+        "status": "observed",
+        "observedAt": "2026-12-12T18:06:33+00:00",
+        "candidates": 0
+      },
+      "google": {
+        "status": "observed",
+        "observedAt": "2026-12-12T18:06:33+00:00",
+        "candidates": 4
+      },
+      "openai": {
+        "status": "observed",
+        "observedAt": "2026-12-12T18:06:33+00:00",
+        "candidates": 2
+      },
+      "fed": {
+        "status": "observed",
+        "observedAt": "2026-12-12T18:06:33+00:00",
+        "candidates": 1
+      },
+      "fed-policy": {
+        "status": "observed",
+        "observedAt": "2026-12-12T18:06:33+00:00",
+        "candidates": 0
+      },
+      "ecb": {
+        "status": "observed",
+        "observedAt": "2026-12-12T18:06:33+00:00",
+        "candidates": 0
+      },
+      "boj": {
+        "status": "observed",
+        "observedAt": "2026-12-12T18:06:33+00:00",
+        "candidates": 0
+      },
+      "statcan": {
+        "status": "observed",
+        "observedAt": "2026-12-12T18:06:33+00:00",
+        "candidates": 0
+      },
+      "un-geneva": {
+        "status": "observed",
+        "observedAt": "2026-12-12T18:06:33+00:00",
+        "candidates": 0
+      },
+      "eu": {
+        "status": "observed",
+        "observedAt": "2026-12-12T18:06:33+00:00",
+        "candidates": 8
+      },
+      "rbnz": {
+        "status": "observed",
+        "observedAt": "2026-12-12T18:06:33+00:00",
+        "candidates": 0
+      },
+      "unevoc": {
+        "status": "observed",
+        "observedAt": "2026-12-12T18:06:33+00:00",
+        "candidates": 0
+      },
+      "noaa": {
+        "status": "observed",
+        "observedAt": "2026-12-12T18:06:33+00:00",
+        "candidates": 0
+      },
+      "nasa": {
+        "status": "observed",
+        "observedAt": "2026-12-12T18:06:33+00:00",
+        "candidates": 10
+      },
+      "mfa": {
+        "status": "observed",
+        "observedAt": "2026-12-12T18:06:33+00:00",
+        "candidates": 0
+      },
+      "nbs": {
+        "status": "observed",
+        "observedAt": "2026-12-12T18:06:33+00:00",
+        "candidates": 0
+      },
+      "sse": {
+        "status": "observed",
+        "observedAt": "2026-12-12T18:06:33+00:00",
+        "candidates": 0
+      },
+      "trends-baidu": {
+        "status": "observed",
+        "observedAt": "2026-12-12T18:06:33+00:00",
+        "candidates": 19
+      },
+      "who": {
+        "status": "observed",
+        "observedAt": "2026-12-12T18:06:33+00:00",
+        "candidates": 0
+      },
+      "bsky-bruceandy.bsky.social": {
+        "status": "observed",
+        "observedAt": "2026-12-12T18:06:33+00:00",
+        "candidates": 1
+      },
+      "bsky-michaelstone.bsky.social": {
+        "status": "observed",
+        "observedAt": "2026-12-12T18:06:33+00:00",
+        "candidates": 0
+      },
+      "bsky-pkrugman.bsky.social": {
+        "status": "observed",
+        "observedAt": "2026-12-12T18:06:33+00:00",
+        "candidates": 0
+      },
+      "trends-US": {
+        "status": "observed",
+        "observedAt": "2026-12-12T18:06:33+00:00",
+        "candidates": 10
+      },
+      "trends-GB": {
+        "status": "observed",
+        "observedAt": "2026-12-12T18:06:33+00:00",
+        "candidates": 10
+      },
+      "trends-JP": {
+        "status": "observed",
+        "observedAt": "2026-12-12T18:06:33+00:00",
+        "candidates": 10
+      },
+      "trends-IN": {
+        "status": "observed",
+        "observedAt": "2026-12-12T18:06:33+00:00",
+        "candidates": 10
+      },
+      "trends-BR": {
+        "status": "observed",
+        "observedAt": "2026-12-12T18:06:33+00:00",
+        "candidates": 10
+      },
+      "trends-HK": {
+        "status": "observed",
+        "observedAt": "2026-12-12T18:06:33+00:00",
+        "candidates": 10
+      },
+      "trends-TW": {
+        "status": "observed",
+        "observedAt": "2026-12-12T18:06:33+00:00",
+        "candidates": 10
+      },
+      "trends-DE": {
+        "status": "observed",
+        "observedAt": "2026-12-12T18:06:33+00:00",
+        "candidates": 10
+      },
+      "trends-FR": {
+        "status": "observed",
+        "observedAt": "2026-12-12T18:06:33+00:00",
+        "candidates": 10
+      },
+      "trends-KR": {
+        "status": "observed",
+        "observedAt": "2026-12-12T18:06:33+00:00",
+        "candidates": 10
+      },
+      "trends-MX": {
+        "status": "observed",
+        "observedAt": "2026-12-12T18:06:33+00:00",
+        "candidates": 10
+      },
+      "trends-CA": {
+        "status": "observed",
+        "observedAt": "2026-12-12T18:06:33+00:00",
+        "candidates": 10
+      },
+      "trends-SG": {
+        "status": "observed",
+        "observedAt": "2026-12-12T18:06:33+00:00",
+        "candidates": 10
+      },
+      "trends-ZA": {
+        "status": "observed",
+        "observedAt": "2026-12-12T18:06:33+00:00",
+        "candidates": 10
+      },
+      "trends-AU": {
+        "status": "observed",
+        "observedAt": "2026-12-12T18:06:33+00:00",
+        "candidates": 10
+      },
+      "hn": {
+        "status": "observed",
+        "observedAt": "2026-12-12T18:06:33+00:00",
+        "candidates": 21
+      }
+    },
+    "followUps": 7,
+    "excludedNewsTopics": 1,
+    "mainlandSources": {
+      "国家统计局": {
+        "status": "ok",
+        "items": 0
+      },
+      "上海证券交易所": {
+        "status": "ok",
+        "items": 0
+      },
+      "百度热搜 · 中国大陆": {
+        "status": "ok",
+        "items": 19
+      }
+    },
+    "expandedLookback": true,
+    "shortlisted": 20,
+    "examined": 20,
+    "accepted": 5,
+    "searchRegions": [
+      "加拿大",
+      "台湾",
+      "巴西"
+    ]
+  },
+  "photo": null,
+  "sections": [
+    {
+      "kind": "trend",
+      "title": "热搜｜法甲焦点转向巴黎德比",
+      "paragraphs": [
+        "热榜搜索词包括「法甲」。"
+      ],
+      "sources": [
+        {
+          "label": "台湾搜索热榜",
+          "url": "https://trends.google.com/trending?geo=TW&q=%E6%B3%95%E7%94%B2"
+        },
+        {
+          "label": "相关报道 · bbs.hupu.com",
+          "url": "https://bbs.hupu.com/644584073.html"
+        },
+        {
+          "label": "相关报道 · news.7m.com.cn",
+          "url": "https://news.7m.com.cn/news/20261212/749692.shtml"
+        }
+      ],
+      "relatedNews": [],
+      "searchObservations": [
+        {
+          "platform": "Google Trends",
+          "region": "台湾",
+          "url": "https://trends.google.com/trending?geo=TW&q=%E6%B3%95%E7%94%B2",
+          "query": "法甲",
+          "rankTimestamp": "2026-12-12T17:20:00+00:00"
+        }
+      ],
+      "evidenceKeys": [
+        "0fd22d0458c1b2def48d"
+      ],
+      "trendContext": {
+        "text": "12月12日，巴黎圣日耳曼官方赛程写明法甲第14轮主场对巴黎FC；赛前预览提到两队状态与积分都引人关注。台湾热搜只说明“法甲”被检索上榜，具体触发点更可能是这场当天开踢的巴黎德比。",
+        "sources": [
+          {
+            "label": "psg.fr",
+            "url": "https://www.psg.fr/en/content/ligue-1-matchday-14-schedule-2026-2027"
+          },
+          {
+            "label": "psg.fr",
+            "url": "https://www.psg.fr/en/content/paris-saint-germain-paris-fc-the-preview-ligue-1-20262027"
+          }
+        ],
+        "association": "possible"
+      },
+      "importance": "B",
+      "contentId": "voice--voices-20261212t18z-1",
+      "legacySection": 1
+    },
+    {
+      "kind": "trend",
+      "title": "热搜｜沙特阿美球场启用引发关注",
+      "paragraphs": [
+        "热榜搜索词包括「aramco」。"
+      ],
+      "sources": [
+        {
+          "label": "巴西搜索热榜",
+          "url": "https://trends.google.com/trending?geo=BR&q=aramco"
+        },
+        {
+          "label": "相关报道 · sports.sbt.com.br",
+          "url": "https://sports.sbt.com.br/noticia/futebol/arabia-saudita-inaugura-estadio-para-copa-de-2034-2"
+        },
+        {
+          "label": "相关报道 · maquinadoesporte.com.br",
+          "url": "https://maquinadoesporte.com.br/copa-mundo-2034/com-recursos-da-petrolifera-arabia-saudita-conclui-aramco-stadium-para-a-copa-do-mundo-de-2034/"
+        }
+      ],
+      "relatedNews": [],
+      "searchObservations": [
+        {
+          "platform": "Google Trends",
+          "region": "巴西",
+          "url": "https://trends.google.com/trending?geo=BR&q=aramco",
+          "query": "aramco",
+          "rankTimestamp": "2026-12-12T17:50:00+00:00"
+        }
+      ],
+      "evidenceKeys": [
+        "b300135bc9e5830b1fc2"
+      ],
+      "trendContext": {
+        "text": "巴西热搜里的“aramco”对应沙特阿美（Saudi Aramco）。12月9日至11日，沙特官方通报该公司完成阿美球场建设并移交运营，球场随后开始分阶段迎客，首场正式比赛已举行；它将承办2027年亚足联亚洲杯和2034年世界杯比赛。值得注意的是，这次关注点是场馆启用，不是世界杯主办权本身。",
+        "sources": [
+          {
+            "label": "spa.gov.sa",
+            "url": "https://www.spa.gov.sa/en/N2747363"
+          },
+          {
+            "label": "aramcostadium.com",
+            "url": "https://www.aramcostadium.com/en"
+          }
+        ],
+        "association": "explicit"
+      },
+      "importance": "A",
+      "homepagePriority": 2,
+      "eventIdentity": {
+        "subject": "Saudi Aramco",
+        "action": "完成阿美球场建设并于2026-12-09移交运营，球场启用后将用于2027年亚足联亚洲杯和2034年世界杯",
+        "date": "2026-12-09",
+        "sourceUrl": "https://www.spa.gov.sa/en/N2747363"
+      },
+      "contentId": "voice--voices-20261212t18z-2",
+      "legacySection": 2
+    },
+    {
+      "kind": "trend",
+      "title": "热搜｜埃梅加转会切尔西后再成焦点",
+      "paragraphs": [
+        "热榜搜索词包括「emanuel emegha」。"
+      ],
+      "sources": [
+        {
+          "label": "巴西搜索热榜",
+          "url": "https://trends.google.com/trending?geo=BR&q=emanuel+emegha"
+        },
+        {
+          "label": "相关报道 · goal.com",
+          "url": "https://www.goal.com/en-ca/news/romelu-lukaku-emmanuel-emegha-transfer-question-chelsea-striker-competition/blt28c1b7b58d5a8f0b"
+        },
+        {
+          "label": "相关报道 · mirror.co.uk",
+          "url": "https://www.mirror.co.uk/sport/football/news/chelsea-emmanuel-emegha-penalty-miss-37964060"
+        }
+      ],
+      "relatedNews": [],
+      "searchObservations": [
+        {
+          "platform": "Google Trends",
+          "region": "巴西",
+          "url": "https://trends.google.com/trending?geo=BR&q=emanuel+emegha",
+          "query": "emanuel emegha",
+          "rankTimestamp": "2026-12-12T17:50:00+00:00"
+        }
+      ],
+      "evidenceKeys": [
+        "895e6877049f5c6d7220"
+      ],
+      "trendContext": {
+        "text": "巴西热搜中的Emanuel Emegha指的是荷兰前锋伊曼纽尔·埃梅加。切尔西官网确认他已与俱乐部达成加盟协议，并在2026年正式加入；12月初他又在联赛中为切尔西进球，随后媒体继续围绕他的出场顺位和未来位置讨论。Emegha是其姓氏拼写常被误写的球员名。",
+        "sources": [
+          {
+            "label": "chelseafc.com",
+            "url": "https://www.chelseafc.com/en/news/article/chelsea-agree-deal-to-sign-emanuel-emegha"
+          },
+          {
+            "label": "goal.com",
+            "url": "https://www.goal.com/en/news/romelu-lukaku-emmanuel-emegha-transfer-question-chelsea-striker-competition/blt28c1b7b58d5a8f0b"
+          }
+        ],
+        "association": "explicit"
+      },
+      "importance": "B",
+      "glossary": [
+        {
+          "term": "Emanuel Emegha",
+          "definition": "荷兰职业足球前锋，常见于法甲和英超相关报道。",
+          "url": "https://en.wikipedia.org/wiki/Emmanuel_Emegha",
+          "aliases": [
+            "Emmanuel Emegha",
+            "伊曼纽尔·埃梅加"
+          ]
+        }
+      ],
+      "eventIdentity": {
+        "subject": "Emmanuel Emegha",
+        "action": "与切尔西达成加盟协议并于2026年正式加入",
+        "date": "2026-09-12",
+        "sourceUrl": "https://www.chelseafc.com/en/news/article/chelsea-agree-deal-to-sign-emanuel-emegha"
+      },
+      "contentId": "voice--voices-20261212t18z-3",
+      "legacySection": 3
+    },
+    {
+      "kind": "trend",
+      "title": "热搜｜奥利塞伤情引发拜仁轮换担忧",
+      "paragraphs": [
+        "热榜搜索词包括「olise」。"
+      ],
+      "sources": [
+        {
+          "label": "巴西搜索热榜",
+          "url": "https://trends.google.com/trending?geo=BR&q=olise"
+        },
+        {
+          "label": "相关报道 · goal.com",
+          "url": "https://www.goal.com/br/not%C3%ADcias/muita-muita-dor-tecnico-do-bayern-vincent-kompany-faz-alerta-sobre-michael-olise/blt791712a870fd6ef8"
+        },
+        {
+          "label": "相关报道 · tufutbolero.com",
+          "url": "https://www.tufutbolero.com/pt/noticias/gnabry-pode-voltar-antes-do-natal-com-o-bayern-de-munique-bd1d7a"
+        }
+      ],
+      "relatedNews": [],
+      "searchObservations": [
+        {
+          "platform": "Google Trends",
+          "region": "巴西",
+          "url": "https://trends.google.com/trending?geo=BR&q=olise",
+          "query": "olise",
+          "rankTimestamp": "2026-12-12T17:50:00+00:00"
+        }
+      ],
+      "evidenceKeys": [
+        "91dbfde18ca4ff86c5f7"
+      ],
+      "trendContext": {
+        "text": "拜仁边锋迈克尔·奥利塞（Michael Olise）在12月12日被多家媒体报道仍有脚部疼痛，主帅科姆帕尼公开称他“很可能”缺席12月13日对霍芬海姆的德甲比赛。触发讨论的是他在欧冠后连场出战的负荷，若缺阵会影响拜仁右路进攻配置；这属于基于赛前伤情更新的可核实进展。",
+        "sources": [
+          {
+            "label": "goal.com",
+            "url": "https://www.goal.com/en/news/a-great-great-deal-of-pain-bayern-coach-vincent-kompany-raises-alarm-over-michael-olise/blt791712a870fd6ef8"
+          },
+          {
+            "label": "bild.de",
+            "url": "https://www.bild.de/sport/fussball/fc-bayern-kompany-laesst-rueckkehr-von-superstar-olise-offen-er-hat-mit-vielen-schmerzen-gespielt-6b1d1428c7eb3296e00eb999"
+          }
+        ],
+        "association": "possible"
+      },
+      "importance": "B",
+      "contentId": "voice--voices-20261212t18z-4",
+      "legacySection": 4
+    },
+    {
+      "kind": "trend",
+      "title": "热搜｜加拿大科斯特科奶酪再发召回提醒",
+      "paragraphs": [
+        "热榜搜索词包括「costco cheese recalled」。"
+      ],
+      "sources": [
+        {
+          "label": "加拿大搜索热榜",
+          "url": "https://trends.google.com/trending?geo=CA&q=costco+cheese+recalled"
+        },
+        {
+          "label": "相关报道 · ctvnews.ca",
+          "url": "https://www.ctvnews.ca/health/article/cheese-sold-at-costco-canada-recalled-due-to-potential-contamination/"
+        },
+        {
+          "label": "相关报道 · insauga.com",
+          "url": "https://www.insauga.com/costco-recall-cheese-sold-in-canada-may-be-contaminated/"
+        }
+      ],
+      "relatedNews": [],
+      "searchObservations": [
+        {
+          "platform": "Google Trends",
+          "region": "加拿大",
+          "url": "https://trends.google.com/trending?geo=CA&q=costco+cheese+recalled",
+          "query": "costco cheese recalled",
+          "rankTimestamp": "2026-12-12T17:50:00+00:00"
+        }
+      ],
+      "evidenceKeys": [
+        "d88d59db7eafc1daf431"
+      ],
+      "trendContext": {
+        "text": "加拿大食品检验局12月5日更新了Le Fromage au Village等品牌奶酪召回，原因是可能受李斯特菌污染；12月10日又补充了产品信息。此次与Costco相关的搜索，多半指向加拿大境内销售链条上的奶酪回收提醒，而不是Costco自身发起的新产品事件；消费者应按官方召回页核对批次与日期。",
+        "sources": [
+          {
+            "label": "recalls-rappels.canada.ca",
+            "url": "https://recalls-rappels.canada.ca/en/alert-recall/fromage-au-village-brand-freshfun-fantastic-brand-and-fromagerie-taiga-brand-cheese-0"
+          },
+          {
+            "label": "inspection.canada.ca",
+            "url": "https://inspection.canada.ca/en/food-safety-consumers/know-about-food-recalls"
+          }
+        ],
+        "association": "possible"
+      },
+      "importance": "B",
+      "contentId": "voice--voices-20261212t18z-5",
+      "legacySection": 5
+    }
+  ],
+  "headline": "热搜｜法甲焦点转向巴黎德比",
+  "summary": "本期还关注「热搜｜沙特阿美球场启用引发关注」、「热搜｜埃梅加转会切尔西后再成焦点」、「热搜｜奥利塞伤情引发拜仁轮换担忧」、「热搜｜加拿大科斯特科奶酪再发召回提醒」。",
+  "glossary": []
+}
