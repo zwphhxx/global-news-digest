@@ -76,7 +76,7 @@ def configure(root, base, fetch=urlopen, lean=False):
     allow = len(ready) <= len(missing)
     config = dict(base=base or MEDIA, allow=allow, paths=sorted(ready if allow else missing))
     if lean:
-        config.update(proxy=PROXY, reader=READER)
+        config.update(proxy=PROXY, reader=READER, direct=bool(base and base != MEDIA))
     app = root / "app.js"
     source = app.read_text()
     marker = "const imageRoute = null;"
