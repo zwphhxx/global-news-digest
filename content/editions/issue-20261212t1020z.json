@@ -1,0 +1,193 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261212t1020z",
+  "windowStart": "2026-12-12T10:03:00Z",
+  "windowEnd": "2026-12-12T10:20:00Z",
+  "publishedAt": "2026-12-12T10:20:01Z",
+  "label": "北京时间12月12日18时独立补报",
+  "counts": {
+    "S": 0,
+    "A": 1,
+    "B": 1,
+    "C": 0
+  },
+  "total": 2,
+  "crossWindowCount": 2,
+  "story_ids": [
+    "yemen-saada-detention-strike-health-authorities-41-dead-20261212",
+    "china-csrc-jinghua-micro-proposed-penalty-20261211"
+  ],
+  "stories": [
+    {
+      "id": "yemen-saada-detention-strike-health-authorities-41-dead-20261212",
+      "level": "A",
+      "channel": "战争与国际安全",
+      "region": "中东",
+      "title": "胡塞方面称也门萨达拘押设施遇袭死亡人数升至41人",
+      "summary": "据埃菲社和美联社报道，胡塞方面卫生部门12月12日说，也门北部萨达一处拘押设施前一天遇空袭，初步统计升至41人死亡、27人受伤。",
+      "source": "埃菲社",
+      "url": "https://efe.com/mundo/2026-12-12/ataque-centro-detencion-yemen-victimas/",
+      "sources": [
+        {
+          "name": "美联社，另行报道袭击和当地最新统计",
+          "url": "https://apnews.com/article/mideast-december-12-2026-605b5a05d0d54e8ab7e312193ff87972"
+        },
+        {
+          "name": "也门当地媒体 Al-Thawrah，转引当地安全部门数字",
+          "url": "https://althawrah.ye/archives/1276680"
+        }
+      ],
+      "topic": {
+        "id": "yemen-conflict-civilian-harm",
+        "label": "也门冲突与平民伤亡"
+      },
+      "reported": "2026-12-12",
+      "event": "2026年12月11日拘押设施遇袭；12日公布新统计",
+      "update": "跨窗口补报。胡塞方面公布了截止12日的初步伤亡数字。",
+      "crossWindow": true,
+      "status": "伤亡仍是初步统计，袭击责任尚无独立确认。",
+      "background": "埃菲社报道，2022年萨达另一处拘押设施遭袭曾造成至少87名被拘押人员死亡。两次袭击是不同事件。",
+      "why": "被拘押人员人数和救援进度影响伤亡统计的范围，事件责任有待独立调查。",
+      "impactScope": "现有统计集中在萨达市由胡塞方面安全与情报机构管理的拘押设施。",
+      "impact": "当地方面通报41人死亡、27人受伤。设施当时的确切人数以及死伤者身份仍待核实。",
+      "evidence": "两家通讯社分别报道，数字均源自胡塞一方。当地媒体另转述省级安全消息。埃菲社发稿时未见沙特领导的联军认领此次袭击。",
+      "contextSources": {
+        "background": [
+          "https://efe.com/mundo/2026-12-12/ataque-centro-detencion-yemen-victimas/"
+        ],
+        "why": [
+          "https://efe.com/mundo/2026-12-12/ataque-centro-detencion-yemen-victimas/",
+          "https://apnews.com/article/mideast-december-12-2026-605b5a05d0d54e8ab7e312193ff87972"
+        ],
+        "impactScope": [
+          "https://efe.com/mundo/2026-12-12/ataque-centro-detencion-yemen-victimas/",
+          "https://apnews.com/article/mideast-december-12-2026-605b5a05d0d54e8ab7e312193ff87972"
+        ],
+        "impact": [
+          "https://efe.com/mundo/2026-12-12/ataque-centro-detencion-yemen-victimas/",
+          "https://apnews.com/article/mideast-december-12-2026-605b5a05d0d54e8ab7e312193ff87972",
+          "https://althawrah.ye/archives/1276680"
+        ],
+        "evidence": [
+          "https://efe.com/mundo/2026-12-12/ataque-centro-detencion-yemen-victimas/",
+          "https://apnews.com/article/mideast-december-12-2026-605b5a05d0d54e8ab7e312193ff87972",
+          "https://althawrah.ye/archives/1276680"
+        ]
+      },
+      "updateId": "yemen-saada-detention-strike-initial-revised-toll-dec12",
+      "sections": [
+        {
+          "title": "初步统计与设施情况",
+          "paragraphs": [
+            "埃菲社和美联社报道，空袭发生于12月11日，地点是也门西北部萨达市一处由胡塞方面安全与情报机构管理的拘押设施。埃菲社引述胡塞方面卫生部门说，死亡人数已升至41人，另有27人受伤。",
+            "胡塞方面控制的萨巴通讯社称，遇袭时设施内关押约80至90人。两家国际通讯社刊发时，尚无独立来源确认在押总人数或死伤者名单。"
+          ],
+          "sourceUrls": [
+            "https://efe.com/mundo/2026-12-12/ataque-centro-detencion-yemen-victimas/",
+            "https://apnews.com/article/mideast-december-12-2026-605b5a05d0d54e8ab7e312193ff87972",
+            "https://althawrah.ye/archives/1276680"
+          ]
+        },
+        {
+          "title": "袭击责任仍待核实",
+          "paragraphs": [
+            "胡塞方面把袭击归咎于沙特领导的联军。埃菲社报道称，发稿时联军未认领此次袭击。此前也门冲突中曾有拘押设施遇袭，包括2022年发生在萨达的另一起事件。"
+          ],
+          "sourceUrls": [
+            "https://efe.com/mundo/2026-12-12/ataque-centro-detencion-yemen-victimas/",
+            "https://apnews.com/article/mideast-december-12-2026-605b5a05d0d54e8ab7e312193ff87972"
+          ]
+        }
+      ],
+      "glossary": [
+        {
+          "term": "胡塞武装",
+          "definition": "也门反政府武装组织，自2014年内战以来实际控制也门北部部分地区。",
+          "url": "https://zh.wikipedia.org/wiki/胡塞运动",
+          "aliases": [
+            "胡塞方面"
+          ]
+        }
+      ],
+      "details": [
+        "埃菲社和美联社报道，空袭发生于12月11日，地点是也门西北部萨达市一处由胡塞方面安全与情报机构管理的拘押设施。埃菲社引述胡塞方面卫生部门说，死亡人数已升至41人，另有27人受伤。",
+        "胡塞方面控制的萨巴通讯社称，遇袭时设施内关押约80至90人。两家国际通讯社刊发时，尚无独立来源确认在押总人数或死伤者名单。",
+        "胡塞方面把袭击归咎于沙特领导的联军。埃菲社报道称，发稿时联军未认领此次袭击。此前也门冲突中曾有拘押设施遇袭，包括2022年发生在萨达的另一起事件。"
+      ]
+    },
+    {
+      "id": "china-csrc-jinghua-micro-proposed-penalty-20261211",
+      "level": "B",
+      "channel": "商业与企业",
+      "region": "中国",
+      "title": "证监会对晶华微发出事先告知，拟罚公司1.1亿元",
+      "summary": "中国证监会12月11日通报，晶华微因2022年披露文件涉嫌虚增收入和利润，收到行政处罚事先告知。监管部门拟罚公司1.1亿元，案件可能触及重大违法强制退市情形。",
+      "source": "中国证监会",
+      "url": "https://www.csrc.gov.cn/csrc/c100028/c7676746/content.shtml",
+      "sources": [
+        {
+          "name": "财联社，核对公司披露、停牌和拟赔付安排",
+          "url": "https://www.cls.cn/detail/2560419"
+        },
+        {
+          "name": "中国证券报，报道监管通报",
+          "url": "https://www.cs.com.cn/xwzx/01/2026/12/12/detail_2026121210058621.html"
+        }
+      ],
+      "topic": {
+        "id": "china-jinghua-micro-disclosure-case",
+        "label": "晶华微信息披露案"
+      },
+      "reported": "2026-12-11",
+      "event": "2026年12月11日，中国证监会公布行政处罚事先告知情况",
+      "update": "跨窗口补报。监管披露拟处罚金额、可能适用的退市程序及中介拟赔付安排。",
+      "crossWindow": true,
+      "status": "行政处罚处于事先告知阶段，中介机构执业情况仍在核查。",
+      "details": [
+        "在上交所科创板上市的晶华微已被冻结募集资金相关账户。证监会另拟对5名责任人员合计罚款4,200万元，并采取3至10年证券市场禁入措施。",
+        "据财联社报道，股票拟于12月14日停牌一天，15日复牌起实施退市风险警示。相关中介拟在触及重大违法强制退市情形时设立先行赔付基金，适格范围和金额仍待方案。"
+      ],
+      "evidence": "证监会原文确认程序和拟处罚口径。财联社核对上市公司与证券公司公告所载交易安排和赔付条件。",
+      "companies": [
+        {
+          "term": "杭州晶华微电子股份有限公司",
+          "definition": "在上交所科创板上市的集成电路设计企业。",
+          "url": "https://www.sse.com.cn/assortment/stock/list/info/company/index.shtml?COMPANY_CODE=688130",
+          "aliases": [
+            "晶华微"
+          ]
+        }
+      ],
+      "eventIdentity": {
+        "subject": "中国证券监督管理委员会",
+        "action": "公布晶华微2022年信息披露案行政处罚事先告知情况",
+        "date": "2026-12-11",
+        "sourceUrl": "https://www.csrc.gov.cn/csrc/c100028/c7676746/content.shtml"
+      },
+      "updateId": "csrc-jinghua-micro-proposed-penalty-dec11-2026",
+      "glossary": [
+        {
+          "term": "科创板",
+          "definition": "上海证券交易所面向科技创新企业设立的板块，实行注册制。",
+          "url": "https://zh.wikipedia.org/wiki/科创板",
+          "aliases": [
+            "上交所科创板"
+          ]
+        }
+      ]
+    }
+  ],
+  "coverage": {
+    "included": [
+      "战争与国际安全",
+      "商业与企业"
+    ],
+    "gaps": [
+      "12频道、11地区、72小时为部分覆盖。"
+    ]
+  },
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 2
+  }
+}
