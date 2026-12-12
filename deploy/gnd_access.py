@@ -22,6 +22,7 @@ import time
 import gnd_sync
 
 mimetypes.add_type('image/webp', '.webp')
+mimetypes.add_type('image/x-icon', '.ico')
 STATE=Path('/var/lib/gnd-reader')
 PORT=18764
 LIFE=90*86400
@@ -63,10 +64,63 @@ def reader_server(host):
 
 LOGIN="""<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>阅读邀请 · Global News Digest</title>
-<style>body{margin:0;background:#fcfbf8;color:#201f1d;font:16px/1.7 system-ui}main{max-width:430px;margin:14vh auto;padding:24px}
-b{font:700 27px Georgia}i{font-style:normal;background:#893c2d;color:white;padding:2px 6px;margin-right:3px}
-h1{border-top:1px solid;padding-top:26px;font-size:28px}p{color:#68635e}button,input{box-sizing:border-box;font:inherit;width:100%;padding:11px;border:1px solid #ccc}button{margin-top:16px;color:white;background:#893c2d;cursor:pointer;border:none}</style>
-<main><b><i>G</i>ND</b><h1>阅读邀请</h1><p>仅限受邀读者。每个邀请码可使用一次，24 小时内有效。</p>
+<link rel="icon" href="/favicon.ico?v=gnd" sizes="16x16 32x32 48x48" type="image/x-icon">
+<style>
+body {margin:0;background:#fcfbf8;color:#201f1d;font:16px/1.7 system-ui}
+main {max-width:430px;margin:14vh auto;padding:24px}
+.brand {
+    display:flex;
+    align-items:center;
+    height:1.24em;
+    font:700 clamp(22px,8.2vw,36px)/1 Georgia,"Times New Roman",serif;
+    letter-spacing:-.045em;
+    white-space:nowrap;
+}
+.mark {
+    display:grid;
+    place-items:center;
+    height:1.18em;
+    padding-inline:.18em;
+    margin-right:.13em;
+    color:white;
+    background:#893c2d;
+}
+.tail {display:grid;grid-template-columns:0fr;opacity:0}
+.tail span {min-width:0;overflow:hidden;padding-block:.1em}
+@media (prefers-reduced-motion:no-preference) {
+    .tail,.mark {
+        animation-duration:1.85s;
+        animation-timing-function:cubic-bezier(.65,0,.22,1);
+    }
+    .tail:not(:last-child) {animation-name:fold,close-words}
+    .tail {animation-name:fold}
+    .mark {animation-name:seal}
+}
+@keyframes close-words {
+    0%,43% {margin-right:.23em}
+    91%,100% {margin-right:0}
+}
+@keyframes fold {
+    0%,43% {grid-template-columns:1fr;opacity:1}
+    78% {opacity:0}
+    91%,100% {grid-template-columns:0fr;opacity:0}
+}
+@keyframes seal {
+    0%,67% {padding-inline:0;margin-right:0;background:transparent;color:#201f1d}
+    100% {padding-inline:.18em;margin-right:.13em;background:#893c2d;color:white}
+}
+h1 {border-top:1px solid;padding-top:26px;font-size:28px}
+p {color:#68635e}
+button,input {box-sizing:border-box;font:inherit;width:100%;padding:11px;border:1px solid #ccc}
+button {margin-top:16px;color:white;background:#893c2d;cursor:pointer;border:none}
+</style>
+<main>
+<div class="brand" role="img" aria-label="Global News Digest">
+    <span class="mark">G</span><span class="tail"><span>lobal</span></span>
+    <span>N</span><span class="tail"><span>ews</span></span>
+    <span>D</span><span class="tail"><span>igest</span></span>
+</div>
+<h1>阅读邀请</h1><p>仅限受邀读者。每个邀请码可使用一次，24 小时内有效。</p>
 <form method="post" action="/_join"><input required name="code" aria-label="邀请码" placeholder="请输入邀请码" autocomplete="off" maxlength="60"><button>接受邀请并阅读</button></form><p role="status">MESSAGE</p></main>
 <script src="/_activation.js"></script></html>"""
 JS="""const field=document.querySelector('input');if(location.hash.length>1){field.value=location.hash.slice(1);history.replaceState(null,'','/');field.type='password'}"""
@@ -297,7 +351,7 @@ class Gate(BaseHTTPRequestHandler):
             return self.send(200, Path(__file__).with_name('friends.html').read_text(encoding='utf-8'))
         if path=='/_activation.js':
             return self.send(200,JS,'text/javascript')
-        if path=='/_invite' or not self.server.members.allowed(self.token()):
+        if path=='/_invite' or (path!='/favicon.ico' and not self.server.members.allowed(self.token())):
             if path in ('/','/index.html','/_invite') or path.endswith('/'):
                 return self.send(200,LOGIN.replace('MESSAGE',''))
             return self.send(401)
@@ -309,6 +363,8 @@ class Gate(BaseHTTPRequestHandler):
             path+='index.html'
         root=(self.server.state/'current').resolve()
         file=(root/path.lstrip('/')).resolve()
+        if path=='/favicon.ico' and file != root/'favicon.ico':
+            return self.send(404)
         if root not in file.parents or not file.is_file() or file.name=='sync.json':
             return self.send(404)
         with file.open('rb') as stream:
