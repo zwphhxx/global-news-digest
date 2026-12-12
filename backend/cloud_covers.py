@@ -401,7 +401,7 @@ def draw_panels(api, secret, stories):
     if not 1 <= count <= 9:
         raise ValueError("Invalid illustration count")
     panels = panel_subjects(api, secret, stories)
-    size = "2048x1408" if count > 4 else {1: "1536x1024", 2: "1280x1728", 3: "2048x1408", 4: "2048x1408"}[count]
+    size = "2048x1408" if count > 4 else {1: "1536x1024", 2: "1024x1408", 3: "1536x1024", 4: "1536x1024"}[count]
     layout = (f"A strict 3x3 contact sheet with nine equal landscape panels. Place the {count} assignments "
               "in row-major order from top left. Boundaries exactly at one third and two thirds of each axis. "
               "Keep unassigned trailing cells blank. Each scene stays in the central 85% of its cell."
@@ -491,6 +491,10 @@ def render_covers(content, jobs, secret, api, existing, save_row):
             print(f"Cover prepared: {issue}/{story['id']} ({row['photo']['kind']})")
         return bool(row)
 
+    unique = {}
+    for job in jobs:
+        unique.setdefault((job[1],job[2]["id"]), job)
+    jobs = list(unique.values())
     with ThreadPoolExecutor(max_workers=4) as pool:
         used = frozenset(seen)
         tasks = [(issue, story, pool.submit(lookup_photo, api, secret, story, used)) for _, issue, story in jobs]
@@ -502,7 +506,10 @@ def render_covers(content, jobs, secret, api, existing, save_row):
                 continue
             if not found and not story.get("sourcePhotoOnly"):
                 generated_jobs.append((issue, story))
-        groups = [generated_jobs[i:i + 9] for i in range(0, len(generated_jobs), 9)]
+        # The original photo search is independent of the generation budget.
+        groups = [generated_jobs[i:i+9] for i in range(0, min(len(generated_jobs),18), 9)]
+        print(f"Illustration queue: {len(generated_jobs)} articles, {len(groups)} sheets, "
+              f"{max(0,len(generated_jobs)-18)} deferred")
         tasks = [(group, pool.submit(draw_panels, api, secret, [story for _, story in group])) for group in groups]
         for group, future in tasks:
             try:

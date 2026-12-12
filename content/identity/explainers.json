@@ -1,0 +1,294 @@
+{
+  "news--gambia-election-national-result-20261206": {
+    "primer": {
+      "text": "冈比亚国土沿冈比亚河延伸，两侧大多被塞内加尔包围。19世纪末，英国和法国围绕河道划界。今天地图上的狭长轮廓，保留了当年沿河划分控制范围的痕迹。",
+      "wiki": "https://en.wikipedia.org/wiki/The_Gambia",
+      "refs": []
+    },
+    "answer": {
+      "question": "少数票也能赢，关键在哪一轮？",
+      "text": "设想一个只有100张有效票的选区。甲拿39票、乙拿35票、丙拿26票。甲在三人中排第一，但仍有61票投给了别人。如果规则要求过半，首轮就无法选出胜者。冈比亚采用相对多数制，这个例子中的甲可以直接胜出。",
+      "refs": [
+        "https://apanews.net/barrow-leads-full-gambia-vote-tally-ahead-of-official-declaration/",
+        "https://apnews.com/article/bb0f65c7554772af2c37189d6b6f079f"
+      ]
+    }
+  },
+  "news--india-bangladesh-ganges-water-treaty-lapse-20261212": {
+    "primer": {
+      "text": "恒河从印度流入孟加拉国。两国面对的难题是，同一股水，上游要取用，下游也要用。枯水期水量变少，分配规则就尤其重要。",
+      "refs": [
+        "https://www.thehindu.com/news/national/what-next-after-lapse-of-ganga-water-treaty-explained/article71805238.ece",
+        "https://gis.nacse.org/tfdd/tfdddocs/568ENG.pdf"
+      ]
+    },
+    "answer": {
+      "question": "既然有旧约，为什么还会出现空档？",
+      "text": "条约把两件事分开处理。有效期内，双方按约定分水，遇到异常低流量要协商。30年期限走完后，延续这套规则本身也需要双方同意。即使水文条件和去年相同，今年仍多了一道决定。",
+      "refs": [
+        "https://www.thehindu.com/news/national/what-next-after-lapse-of-ganga-water-treaty-explained/article71805238.ece",
+        "https://gis.nacse.org/tfdd/tfdddocs/568ENG.pdf"
+      ]
+    },
+    "diagram": {
+      "title": "旧约管的是哪三件事",
+      "steps": [
+        [
+          "平时",
+          "按十天为单位分配水量"
+        ],
+        [
+          "流量过低",
+          "触发紧急磋商条款"
+        ],
+        [
+          "期限届满",
+          "续约需要双方同意"
+        ]
+      ],
+      "kind": "compare",
+      "refs": [
+        "https://www.thehindu.com/news/national/what-next-after-lapse-of-ganga-water-treaty-explained/article71805238.ece",
+        "https://gis.nacse.org/tfdd/tfdddocs/568ENG.pdf"
+      ]
+    }
+  },
+  "company--li-new-energy-qitai-capital-increase-2026-12-11": {
+    "primer": {
+      "text": "这笔交易里，奇台能投是收钱的公司。新股东把钱投给它，原股东持股比例会被摊薄。立新能源能否继续把它纳入合并报表，还要看增资后的决策安排。",
+      "refs": [
+        "https://static.cninfo.com.cn/finalpage/2026-12-11/1225718550.PDF"
+      ]
+    },
+    "answer": {
+      "question": "为什么持股最多的一方未必控制公司？",
+      "text": "把股东名册和表决安排放在一起看。只比较单一股东，49%排第一。如果另外两家按一致行动协议共同表决，合计就超过一半。再核对董事会席位，才能看清公司的判断依据。协议只影响约定事项中的行动安排，不会把北疆公司的股权变成立新能源的财产。",
+      "refs": [
+        "https://static.cninfo.com.cn/finalpage/2026-12-11/1225718550.PDF"
+      ]
+    },
+    "diagram": {
+      "title": "同一笔交易的三种口径",
+      "steps": [
+        [
+          "直接持股",
+          "立新能源拟持有34%"
+        ],
+        [
+          "一致行动",
+          "34%和17%合计51%"
+        ],
+        [
+          "董事会",
+          "拟占5席中的3席"
+        ]
+      ],
+      "kind": "compare",
+      "refs": [
+        "https://static.cninfo.com.cn/finalpage/2026-12-11/1225718550.PDF"
+      ]
+    }
+  },
+  "company--infineon-cumi-india-sic-wafer-partnership-2026-12-10": {
+    "primer": {
+      "text": "晶圆可以理解为制造芯片的底片。这里说的200毫米是圆片的直径。CUMI计划建厂生产碳化硅衬底，英飞凌既参与工艺支持，也计划采购。",
+      "refs": [
+        "https://www.infineon.com/press-release/2026/infpr202612-040",
+        "https://assets.stockscans.in/docs/ef38ambxe77dc7fzdgq4tod4/Carborundum_Universal_Ltd_2026_12_10_Announcement.pdf"
+      ]
+    },
+    "answer": {
+      "question": "为什么工厂还没建好，客户就先来了？",
+      "text": "一家厂能做出晶圆，和客户愿意持续采购，是两道不同的关。让未来客户提前参与工艺开发，可以在建厂时就围绕客户要求设计生产流程。公告明确了合作分工，实际订单和产量仍需日后核验。",
+      "refs": [
+        "https://www.infineon.com/press-release/2026/infpr202612-040",
+        "https://assets.stockscans.in/docs/ef38ambxe77dc7fzdgq4tod4/Carborundum_Universal_Ltd_2026_12_10_Announcement.pdf"
+      ]
+    },
+    "diagram": {
+      "title": "从投资计划到实际供货",
+      "steps": [
+        [
+          "申请支持",
+          "CUMI向印度方面提出申请"
+        ],
+        [
+          "工艺开发",
+          "英飞凌提供技术支持"
+        ],
+        [
+          "未来采购",
+          "英飞凌计划成为主要客户之一"
+        ]
+      ],
+      "kind": "flow",
+      "refs": [
+        "https://www.infineon.com/press-release/2026/infpr202612-040",
+        "https://assets.stockscans.in/docs/ef38ambxe77dc7fzdgq4tod4/Carborundum_Universal_Ltd_2026_12_10_Announcement.pdf"
+      ]
+    }
+  },
+  "company--tsmc-november-revenue-2026-12-10": {
+    "primer": {
+      "text": "台积电每月先公布合并营收，读者可以在季度财报前看到最新销售规模。判断增长是否在加快，第一步是弄清拿哪个月作比较。",
+      "refs": [
+        "https://pr.tsmc.com/chinese/news/3361"
+      ]
+    },
+    "answer": {
+      "question": "同比上升、环比下降，两个数字能对上吗？",
+      "text": "换一种算法，把今年11月的营收设为100。按同比增长63.5%倒推，去年11月约为61.2。按环比下降4.3%倒推，今年10月约为104.5。把三个数排在一起就清楚了，今年11月超过去年同期，却低于刚过去的10月。",
+      "refs": [
+        "https://pr.tsmc.com/chinese/news/3361"
+      ]
+    }
+  },
+  "company--company-event-2026-12-11-688798": {
+    "primer": {
+      "text": "可转债持有人可以在约定条件下把债券换成股票。转股价决定相同面值能换几股。下修，就是把这个换算价格往下调。",
+      "refs": [
+        "https://static.cninfo.com.cn/finalpage/2026-12-11/1225719190.PDF"
+      ]
+    },
+    "answer": {
+      "question": "下修对持有人和老股东分别意味着什么？",
+      "text": "举个假设，100元面值按每股10元可以换10股，若调整到8元，理论上能换12.5股。对债券持有人，换股数量增加。对原股东，如果转股发生，新增股份可能更多。这个算例忽略零股处理，采用的价格并非艾为转债的实际条款。",
+      "refs": [
+        "https://static.cninfo.com.cn/finalpage/2026-12-11/1225719190.PDF"
+      ]
+    }
+  },
+  "company--company-event-2026-12-12-605128": {
+    "primer": {
+      "text": "这份公告讲的是几家股东共同设立新公司。营业执照确认公司已经登记，股东约定要出多少钱、实际付了多少、工厂能否开始生产，则要分开核对。",
+      "refs": [
+        "https://www.sse.com.cn/assortment/stock/list/info/company/index.shtml?COMPANY_CODE=605128&tabActive=1",
+        "https://static.cninfo.com.cn/finalpage/2026-12-12/1225719939.PDF#page=1"
+      ]
+    },
+    "answer": {
+      "question": "注册资本2,000万元，母公司需要出多少？",
+      "text": "用注册资本乘以认缴比例，2,000万元乘60%等于1,200万元。余下800万元由其他三方认缴。若要核对上海沿浦的现金支出，还要看实缴安排，不能按新公司的全部注册资本估计。",
+      "refs": [
+        "https://www.sse.com.cn/assortment/stock/list/info/company/index.shtml?COMPANY_CODE=605128&tabActive=1",
+        "https://static.cninfo.com.cn/finalpage/2026-12-12/1225719939.PDF#page=1"
+      ]
+    }
+  },
+  "news--tf1-m6-exclusive-negotiations-19-billion-20261209": {
+    "primer": {
+      "text": "法国电视集团TF1和M6既争夺观众，也争夺广告预算。交易牵涉两层股东关系，布依格控制TF1，RTL则持有M6接近一半的股份。",
+      "refs": [
+        "https://company.rtl.com/en/media/overview/press-releases-and-news/THE-BOUYGUES-GROUP-TF1-GROUP-AND-RTL-GROUP-SIGN-A-MEMORANDUM-OF-UNDERSTANDING-TO-ENTER-INTO-EXCLUSIVE-NEGOTIATIONS-TO-CREATE-A-LEADING-FRENCH-PLAYER-IN-TV-BROADCASTING-AND-FREE-STREAMING/",
+        "https://live.euronext.com/en/financial-news/french-broadcaster-tf1-talks-acquire-rival-m6-eu19-billion-deal"
+      ]
+    },
+    "answer": {
+      "question": "广告商为什么会在意两家电视台由谁控制？",
+      "text": "设想一家广告主准备购买晚间广告时段。如果两家电视集团分别报价，广告主可以拿一家的条件去和另一家谈。若由同一集团统一报价，能否转投其他渠道就变得重要。这解释了上一次合并受到竞争审查的原因，不能据此预判本轮结果。",
+      "refs": [
+        "https://company.rtl.com/en/media/overview/press-releases-and-news/THE-BOUYGUES-GROUP-TF1-GROUP-AND-RTL-GROUP-SIGN-A-MEMORANDUM-OF-UNDERSTANDING-TO-ENTER-INTO-EXCLUSIVE-NEGOTIATIONS-TO-CREATE-A-LEADING-FRENCH-PLAYER-IN-TV-BROADCASTING-AND-FREE-STREAMING/",
+        "https://live.euronext.com/en/financial-news/french-broadcaster-tf1-talks-acquire-rival-m6-eu19-billion-deal"
+      ]
+    }
+  },
+  "voice--voices-20261212t11z-1": {
+    "primer": {
+      "text": "流星雨预报有两种信息。一种告诉你什么时候最活跃，另一种把不同地点、不同天空条件下的观测折算到同一标准，便于比较。",
+      "refs": [
+        "https://www.cna.com.tw/news/ahel/202612030304.aspx"
+      ]
+    },
+    "answer": {
+      "question": "为什么不直接预报你能看到几颗？",
+      "text": "试想两个人同一时刻仰望天空。一个人在市中心，只看见很亮的流星。另一个人远离灯光，还能辨认较暗的轨迹。两人看到的数量不同，流星雨本身的活跃程度却相同。天文馆给出的标准化数字，就是为了把这些观测差异分开。",
+      "refs": [
+        "https://www.cna.com.tw/news/ahel/202612030304.aspx"
+      ]
+    }
+  },
+  "voice--voices-20261211t15z-2": {
+    "primer": {
+      "text": "读监管消息，先找动词和主语。动词告诉你走到哪一步，主语告诉你哪一笔罚款由谁承担。热搜把注意力集中到最大的数字上，容易漏掉这两层信息。",
+      "refs": [
+        "https://www.csrc.gov.cn/csrc/c100200/c7666836/content.shtml"
+      ]
+    },
+    "answer": {
+      "question": "为什么不能把两笔罚款都记在公司头上？",
+      "text": "同一案件里，公司和相关人员可以分别成为处罚对象。假如把1.1亿元和4,200万元合成1.52亿元，得到的是两个类别的拟罚款合计。用这个数描述公司面临的罚款，会把其他责任人的部分也算进去。",
+      "refs": [
+        "https://www.csrc.gov.cn/csrc/c100200/c7666836/content.shtml"
+      ]
+    }
+  },
+  "news--tokyo-uhc-forum-ten-health-compacts-20261212": {
+    "primer": {
+      "text": "十国在东京公布的计划，分别触及谁能参保、公共预算出多少钱、家庭看病时要掏多少钱。三者都和医疗保障有关，计算时用的分母却不相同。",
+      "refs": [
+        "https://www.worldbank.org/en/news/press-release/2026/12/12/ten-countries-announce-new-compacts-to-strengthen-health-systems",
+        "https://www.thecitizen.co.tz/tanzania/news/national/tanzania-presents-five-year-health-plan-at-international-forum-in-japan-11247826"
+      ]
+    },
+    "answer": {
+      "question": "参保人数增加，家庭负担就会同步下降吗？",
+      "text": "举个假设，原来一笔100元的医疗费用由家庭支付30元，后来总费用涨到200元，家庭支付40元。家庭自付占比从30%降到20%，实际却多付了10元。看各国改革成效时，除了比例，还要看家庭实际负担。这个算例只说明统计口径。",
+      "refs": [
+        "https://www.worldbank.org/en/news/press-release/2026/12/12/ten-countries-announce-new-compacts-to-strengthen-health-systems",
+        "https://www.thecitizen.co.tz/tanzania/news/national/tanzania-presents-five-year-health-plan-at-international-forum-in-japan-11247826"
+      ]
+    },
+    "diagram": {
+      "title": "读懂三种改革目标",
+      "steps": [
+        [
+          "医保覆盖率",
+          "有多少人被纳入保障"
+        ],
+        [
+          "卫生预算比重",
+          "公共预算中有多少投向卫生"
+        ],
+        [
+          "家庭自付占比",
+          "医疗总支出中家庭直接承担多少"
+        ]
+      ],
+      "kind": "compare",
+      "refs": [
+        "https://www.worldbank.org/en/news/press-release/2026/12/12/ten-countries-announce-new-compacts-to-strengthen-health-systems",
+        "https://www.thecitizen.co.tz/tanzania/news/national/tanzania-presents-five-year-health-plan-at-international-forum-in-japan-11247826"
+      ]
+    }
+  },
+  "news--transnet-container-operations-70-percent-20261208": {
+    "primer": {
+      "text": "港口对外开放后，集装箱还要完成装卸、登记和转运。船能靠岸和货物能按原来的速度运走，是两项不同的进度。",
+      "refs": [
+        "https://www.reuters.com/world/africa/south-africas-transnet-says-force-majeure-remains-place-container-terminals-2026-12-08/"
+      ]
+    },
+    "answer": {
+      "question": "吞吐能力恢复，等待时间为何还可能增加？",
+      "text": "假设平时一天能处理100箱，现在只能处理70箱。如果每天仍有90箱抵达，每天就再积压20箱。即使后来恢复到每天100箱，也只能每天消化10箱积压。这只是解释排队的算例，实际还要看各码头到港货量。",
+      "refs": [
+        "https://www.reuters.com/world/africa/south-africas-transnet-says-force-majeure-remains-place-container-terminals-2026-12-08/"
+      ]
+    }
+  },
+  "news--paraguay-grid-138000-outages-20261210": {
+    "primer": {
+      "text": "供电网络可以想象成一棵树。主干线路把电送到较大的区域，分支线路再把电送到各个街区。修复一条主干线可以让许多用户同时复电。",
+      "refs": [
+        "https://www.abc.com.py/nacionales/2026/12/10/casi-140000-hogares-y-comercios-siguen-sin-luz-pese-al-75-de-reposicion-que-anuncia-la-ande/"
+      ]
+    },
+    "answer": {
+      "question": "为什么最后一批用户可能等得更久？",
+      "text": "假设一处故障隔断了上千户的供电，修好一个点就可能让这一大片恢复。到了抢修后段，如果故障分散在多条街道，每到一处只能恢复少数用户。用最初几小时的复电速度推算最后一个街区的恢复时间，可能过于乐观。",
+      "refs": [
+        "https://www.abc.com.py/nacionales/2026/12/10/casi-140000-hogares-y-comercios-siguen-sin-luz-pese-al-75-de-reposicion-que-anuncia-la-ande/"
+      ]
+    }
+  }
+}

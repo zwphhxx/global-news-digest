@@ -8,11 +8,13 @@ import re
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 if __package__:
+    from .explain import enrich
     from .reading_edition import reading_edition
     from .reading_context import apply_context, accepted_identity
     from .edition_validation import LEVELS, fingerprint, public_url, timestamp
     from .photo_reuse import photo_priority
 else:
+    from explain import enrich
     from reading_edition import reading_edition
     from reading_context import apply_context, accepted_identity
     from edition_validation import LEVELS, fingerprint, public_url, timestamp
@@ -352,6 +354,9 @@ def project(content, archive, overlays, voices, companies, frontend=ROOT / "fron
     for record in records:
         record["reading"] = reading_edition(record, edits)
     apply_context(records, catalog, report_terms)
+    explanations = read_json(identity / "explainers.json", {})
+    for record in records:
+        enrich(record, explanations)
     pending = assign_events(records, events)
     assign_topics(records)
     return records, pending

@@ -44,6 +44,10 @@ pages = ["", "?view=all&r=24h", "?view=voices", "?view=companies",
 pages += [f"articles/{k}/" for k,v in edits.items() if ("visual" in v or "timeline" in v) and f"articles/{k}/" not in pages]
 pages += ["?view=events&tab=series","articles/news--gambia-election-national-result-20261206/",
           "articles/news--sri-lanka-severe-weather-88138-affected-20261212/"]
+pages += ["articles/news--india-bangladesh-ganges-water-treaty-lapse-20261212/",
+          "articles/news--tokyo-uhc-forum-ten-health-compacts-20261212/",
+          "articles/company--infineon-cumi-india-sic-wafer-partnership-2026-12-10/",
+          "articles/voice--voices-20261212t12z-1/"]
 widths = [320, 375, 390, 430, 740, 768, 1024, 1440]
 with ThreadingHTTPServer(("127.0.0.1", 0), partial(Silent, directory=str(root))) as server, sync_playwright() as pw:
     Thread(target=server.serve_forever, daemon=True).start()
@@ -72,6 +76,10 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Silent, directory=str(root)))
                 assert page.locator(".article-citations a").count(), path
                 assert not page.locator(".body > .article-citations").count(), path
                 slug = path.split("/")[1]
+                if path in pages[-4:-1]:
+                    assert page.locator(".primer").is_visible()
+                    assert page.locator(".explanation").is_visible()
+                    assert page.locator(".mechanism li").count() >= 2
                 if "timeline" in edits.get(slug, {}):
                     assert page.locator(".reading-dates dt").count() == 3
                 if "visual" in edits.get(slug, {}):
@@ -133,6 +141,9 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Silent, directory=str(root)))
     page.goto(base+"articles/"+first["contentId"]+"/")
     page.wait_for_function("document.querySelector('.desk-figure img')?.naturalWidth > 0")
     assert page.locator(".series-strip summary b").inner_text() == f"1 / {sample['count']}"
+    page.locator(".follow-update summary").click()
+    assert page.locator(".follow-update p").is_visible()
+    assert page.locator(".follow-update a").get_attribute("data-content-id") == sample["steps"][-1]["contentId"]
     page.locator(".series-strip summary").click()
     assert page.locator(".series-strip li").count() == len(sample["steps"])
     page.locator(".series-end h3 a").click()

@@ -696,13 +696,17 @@ function startNews(archive, loadHistory, indexed = false) {
     seriesMarks.set(series.id,snapshot);
     try {localStorage.setItem("gnd.series.v1",JSON.stringify([...seriesMarks].slice(-150)));} catch {}
     const caption = newCount || (next ? "已有后续" : "最新进展");
+    const follow = series.followUp;
+    const supplement = follow && follow.contentId === latest.contentId && readTimestamp(follow.asOf) !== null
+      ? `<details class="follow-update" data-entry="follow"><summary>后续核验　${timeText(readTimestamp(follow.asOf))} 收录</summary>
+         <p>${esc(follow.text)}</p><a data-content-id="${latest.contentId}" href="${contentHref(latest.contentId)}">阅读更新与来源 →</a></details>` : "";
     const strip = `<details class="series-strip" data-entry="series">
       <summary><span>${esc(series.label)}</span><b>${series.start+current+1} / ${series.count}</b></summary>
       <ol start="${series.start+1}">${steps.map((i,n)=>`<li${current===n?' aria-current="step"':""}>
         <small>${timeText(readTimestamp(i.windowEnd))}　${current===n?"正在读":readIds.has(i.contentId)?"已读":""}</small>
         ${current===n?esc(i.title):contentLink(i)}</li>`).join("")}</ol>
       <a class="series-action" href="${trackUrl("series")}">浏览连续报道 →</a></details>
-      <div class="series-brief"><strong>${caption}</strong>${next ? contentLink(latest) : esc(step.check || step.title)}</div>`;
+      <div class="series-brief"><strong>${caption}</strong>${next ? contentLink(latest) : esc(step.check || step.title)}${supplement}</div>`;
     const end = `<nav class="series-end" aria-label="连续阅读">
       ${next && step.check ? `<p>${esc(step.check)}</p>`:""}
       ${resume ? `<span>${next?"接着读下一篇":"补读前情"}</span><h3>${contentLink(resume)}</h3>` : ""}
@@ -1278,6 +1282,12 @@ function startNews(archive, loadHistory, indexed = false) {
       if (!exhibit.title || !headers.length || !headers.every(cellValue) || !rows.length) return "";
       const id = `article-exhibit-${index + 1}`;
       const url = safeUrl(exhibit.source?.url);
+      if (url && headers.length === 2 && rows.length >= 2 && rows.length <= 5 &&
+          /^(环节|步骤|角色)$/.test(headers[0]) && rows.every(([k,v])=>String(k).length<=16 && String(v).length<=60)) {
+        return mechanism({title:exhibit.title,steps:rows,kind:headers[0]==="角色"?"compare":"flow"},
+          ` <a class="primer-source" href="${esc(url)}" target="_blank" rel="noopener noreferrer">来源 ↗</a>`)
+          + (exhibit.note ? `<p class="exhibit-note">${esc(exhibit.note)}</p>` : "");
+      }
       if (url && headers.length === 2 && rows.length >= 2 && rows.length <= 10 &&
           /^(时间|日期|时点|阶段|时间节点)$/.test(headers[0])) {
         return `<section class="reading-dates"><h2 id="${id}">${esc(exhibit.title)}</h2><dl>${rows.map(([when,what])=>
@@ -1613,11 +1623,34 @@ function startNews(archive, loadHistory, indexed = false) {
     const map = v.diagram && v.diagram !== "radiant" ? '　<a href="https://www.naturalearthdata.com/" rel="noopener" target="_blank">底图 Natural Earth</a>' : "";
     return `<figure class="desk-figure"><h2>${esc(v.title)}</h2>${body}<figcaption>${esc(v.caption)}${links([v.source])}${map}</figcaption></figure>`;
   }
+  function firstEncounter(primer, links) {
+    if (!primer) return "";
+    const wiki = safeUrl(primer.wiki);
+    const source = wiki ? `<a class="primer-source" href="${esc(wiki)}" target="_blank" rel="noopener noreferrer">维基百科 ↗</a>` : links(primer.refs);
+    return `<aside class="primer" aria-label="第一次了解"><strong>第一次了解</strong>
+      <p>${primer.term ? `<b>${esc(primer.term)}</b>　` : ""}${esc(primer.text)}${source}</p></aside>`;
+  }
+
+  function mechanism(diagram, source) {
+    if (!diagram) return "";
+    const flow = diagram.kind === "flow";
+    return `<figure class="mechanism"><figcaption>${esc(diagram.title)}${source}</figcaption>
+      <ol class="${flow?"steps-flow":"steps-compare"}">${diagram.steps.map(([key,value]) =>
+        `<li><strong>${esc(key)}</strong><span>${esc(value)}</span></li>`).join("")}</ol></figure>`;
+  }
+
+  function explainReading(reading, renderText, links) {
+    const answer = reading.answer;
+    if (!answer) return "";
+    return `<section class="article-section explanation"><h2>${esc(answer.question)}</h2>
+      ${withCitations(articleParagraphs([answer.text], renderText),links(answer.refs))}
+      ${reading.diagram ? mechanism(reading.diagram,links(reading.diagram.refs)):""}</section>`;
+  }
   function readingBlocks(reading, renderText, links) {
     const timeline = reading.timeline;
     const dates = timeline ? `<section class="reading-dates"><h2>${esc(timeline.title)}</h2><dl>${timeline.rows.map(row =>
       `<div><dt>${esc(row.label)}</dt><dd>${renderText(row.text)}${links(row.refs)}</dd></div>`).join("")}</dl></section>` : "";
-    return deskFigure(reading.visual,links) + dates + reading.blocks.map(({heading, rows}) => {
+    return explainReading(reading,renderText,links) + deskFigure(reading.visual,links) + dates + reading.blocks.map(({heading, rows}) => {
       const copy = rows.map(row => withCitations(articleParagraphs(row.text, renderText), links(row.refs))).join("");
       if (!heading) return copy;
       if (heading === "核实说明") return `<details class="evidence-note"><summary>核实说明</summary>${copy}</details>`;
@@ -1692,7 +1725,7 @@ function startNews(archive, loadHistory, indexed = false) {
       <button class="save-story" type="button" id="text-size" aria-label="调整正文字号">Aa</button></div>
       <header><p class="desk">${contentKinds[item.kind]}${ticker}${item.kind === "voice" && voiceType ? ` · ${voiceType}` : ""}</p>
       <h1 tabindex="-1">${headlineText(item.displayTitle || item.title)}</h1><div class="byline">${times}</div></header>
-      ${lead}${sequence.strip || ""}${record.reading?.visual || record.reading?.timeline ? "" : picture(story)}
+      ${lead}${firstEncounter(record.reading?.primer,citations.links)}${sequence.strip || ""}${record.reading?.visual || record.reading?.timeline ? "" : picture(story)}
       <div class="body"><div class="reading-copy">${numbers}${facts}${eventChart(item)}${supportingVisuals(story)}</div>
       ${sequence.end || ""}
       ${references.length ? `<section class="reading-next"><h2>接着读</h2><ul>${references.join("")}</ul></section>` : ""}

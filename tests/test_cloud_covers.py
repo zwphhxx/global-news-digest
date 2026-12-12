@@ -36,7 +36,7 @@ class CloudCovers(unittest.TestCase):
         self.assertEqual([(job[1], job[2]["id"]) for job in candidates], [(issue, "without-cover")])
         self.assertIn(photo, existing)
 
-    def test_cover_retry_keeps_completed_and_source_only_jobs_out_of_second_pass(self):
+    def test_failed_crops_wait_for_next_batch(self):
         issue = "issue-20261211t0525z"
         jobs = [(0, issue, {"id": name, "sourcePhotoOnly": name == "source-only"})
                 for name in ("first", "source-only", "retry-1", "retry-2", "retry-3", "retry-4", "retry-5")]
@@ -48,11 +48,24 @@ class CloudCovers(unittest.TestCase):
 
         with patch("cloud_publish.render_covers", side_effect=render) as render_batch:
             render_selected_covers(Path("."), jobs, "unused", [], saved.append)
-        first, second = render_batch.call_args_list
-        self.assertEqual(first.args[1], jobs)
-        self.assertEqual([job[2]["id"] for job in second.args[1]],
-                         ["retry-1", "retry-2", "retry-3", "retry-4"])
-        self.assertEqual(second.args[4], [saved[0]["photo"]])
+        render_batch.assert_called_once()
+        self.assertEqual(render_batch.call_args.args[1], jobs)
+        self.assertEqual([r["storyId"] for r in saved], ["first"])
+
+    def test_no_blind_generation_retry(self):
+        from cloud_publish import request_openai
+        with patch("cloud_publish.urlopen", side_effect=TimeoutError) as send:
+            with self.assertRaises(ValueError):
+                request_openai("images/generations", {}, "unused", 1)
+            send.assert_called_once()
+
+    def test_generation_is_pooled_and_bounded(self):
+        for count, sizes in [(4,[4]), (9,[9]), (10,[9,1]), (12,[9,3]), (21,[9,9])]:
+            jobs = [(0,"issue",dict(id=str(i))) for i in range(count)]
+            with TemporaryDirectory() as root, patch.object(covers,"lookup_photo",return_value=None), patch.object(
+                    covers,"draw_panels",side_effect=lambda api,secret,batch: [None]*len(batch)) as draw:
+                covers.render_covers(Path(root), jobs+jobs[:1], "unused", None, [], Mock())
+                self.assertEqual(sorted(len(c.args[2]) for c in draw.call_args_list),sorted(sizes))
 
     def test_panel_crops_skip_grid_seams_and_keep_article_order(self):
         boxes = list(covers.panel_crops(StubImage(), 4))
