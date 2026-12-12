@@ -182,6 +182,16 @@ class Gate(BaseHTTPRequestHandler):
             return ''
 
     def do_POST(self):
+        # Drain a small, bounded form before a rejection or redirect. The client
+        # may still be sending the body in a separate write on the Unix socket.
+        lengths=self.headers.get_all('Content-Length',[])
+        if ('Transfer-Encoding' in self.headers or len(lengths)!=1
+                or not re.fullmatch('[0-9]{1,3}',lengths[0])):
+            return self.send(400)
+        length=int(lengths[0])
+        payload=self.rfile.read(length)
+        if len(payload)!=length:
+            return self.send(400)
         scheme='https://' if self.server.proxy_host else 'http://'
         if not self.host_ok() or self.headers.get_all('Origin',[])!=[scheme+self.headers['Host']]:
             return self.send(403)
@@ -191,10 +201,7 @@ class Gate(BaseHTTPRequestHandler):
             return self.send(303,cookie='')
         if self.path!='/_join' or self.headers.get_content_type()!='application/x-www-form-urlencoded':
             return self.send(400)
-        length=self.headers.get('Content-Length','')
-        if not re.fullmatch('[0-9]{1,3}',length):
-            return self.send(400)
-        code=parse_qs(self.rfile.read(int(length)).decode('utf-8','replace')).get('code',[''])[0].strip()
+        code=parse_qs(payload.decode('utf-8','replace')).get('code',[''])[0].strip()
         token=self.server.members.redeem(code)
         if token:
             return self.send(303,cookie=token)
