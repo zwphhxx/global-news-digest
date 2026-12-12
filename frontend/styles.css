@@ -879,3 +879,15 @@ tv-mini-chart[hidden] { display:none }
 .term-example {display:block;margin:.65em 0;padding-left:12px;border-left:2px solid var(--rule)}
 .term-example b {font:600 13px/1.65 var(--sans);display:block;color:var(--accent)}
 .term-actions {position:sticky;bottom:-1px;background:var(--paper)}
+.article .body .desk-figure {border-block:1px solid var(--rule); margin:1.4em 0; padding:18px 0; font-family:var(--sans)}
+.article .body .desk-figure h2 {font:650 17px/1.5 var(--sans);margin:0 0 12px}
+.article .desk-figure .full-image img {width:100%;display:block;height:auto}
+.desk-figure figcaption {font:14px/1.65 var(--sans);color:var(--muted);margin-top:12px}
+.compare-tabs {display:flex;gap:22px}
+.compare-tabs button {background:none;color:var(--muted);border:0;border-bottom:2px solid transparent;padding:0 2px;font:600 15px var(--sans);min-height:44px;cursor:pointer}
+.compare-tabs button[aria-pressed=true]{border-color:currentColor;color:var(--accent)}
+.desk-figure [data-series] strong {display:block;color:var(--accent);font:700 clamp(24px,4vw,33px)/1.25 var(--serif);margin:14px 0; font-variant-numeric:tabular-nums}
+.compare-row {display:grid;align-items:center;grid-template-columns:minmax(0,6em) minmax(0,1fr) minmax(3.5em,auto);font:14px/1.6 var(--sans);font-variant-numeric:tabular-nums;gap:9px;margin:10px 0}
+.compare-row i {background:var(--accent);height:13px}
+.compare-row:first-of-type i {background:var(--muted)}
+.compare-row b {text-align:right}

@@ -1,6 +1,11 @@
 """Turn frozen evidence into a reading order shared by static HTML and the reader."""
 import re
 
+if __package__:
+    from .reading_visuals import make_visual
+else:
+    from reading_visuals import make_visual
+
 WORKFLOW = re.compile(r"^(?:(?:跨窗口补报|跨窗补报|独立补报|跨窗口补发|补报说明)[。．，：:、\s]*)+")
 END = re.compile(r"(?<=[。！？])")
 
@@ -124,6 +129,8 @@ def reading_edition(record, edits):
     if not set(lead_refs).issubset(sources):
         raise ValueError("Unlisted lead source")
     result = {"blocks": blocks, "leadRefs": lead_refs}
+    if visual := make_visual(patch.get("visual"), sources):
+        result["visual"] = visual
     if timeline := patch.get("timeline"):
         if not clean(timeline["title"]) or len(timeline["rows"]) < 2:
             raise ValueError("Missing timeline heading or dates")

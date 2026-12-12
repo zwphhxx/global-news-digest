@@ -1516,11 +1516,33 @@ function startNews(archive, loadHistory, indexed = false) {
       return source ? `<a href="${esc(source)}" target="_blank" rel="noopener noreferrer">依据 ${index+1}</a>` : "";
     }).join(" ")}</p>`).join("")}</details>`;
   }
+  function deskFigure(v, links) {
+    if (!v) return "";
+    let body = "";
+    if (["radiant","colombia-venezuela"].includes(v.diagram)) {
+      const url = "./diagrams/" + v.diagram + ".svg";
+      body = `<a href="${url}" class="full-image" target="_blank" rel="noopener"><img src="${url}" alt="${esc(v.title)}" width="620" height="${v.diagram==="radiant" ? 230 : 370}"></a>`;
+    } else {
+      const series = asArray(v.series);
+      const tabs = series.map((s,i)=>`<button type="button" data-compare="${i}" aria-pressed="${i===0}">${esc(s.label)}</button>`).join("");
+      const panels = series.map((s,i)=>{
+        const high = Math.max(...s.bars.map(row=>row[1]));
+        const bars = s.bars.map(([label,num]) => {
+          const width = Math.min(100,Math.max(0,100*Number(num)/high));
+          return `<div class="compare-row"><span>${esc(label)}</span><i aria-hidden="true" style="width:${width}%"></i><b>${esc(num)}${esc(s.unit||"")}</b></div>`;
+        }).join("");
+        return `<div data-series="${i}"${i ? " hidden" : ""}><strong>${esc(s.headline || s.label)}</strong>${bars}</div>`;
+      }).join("");
+      body = (series.length>1 ? `<div role="group" aria-label="切换比较基准" class="compare-tabs">${tabs}</div>` : "") + `<div aria-live="polite">${panels}</div>`;
+    }
+    const map = v.diagram === "colombia-venezuela" ? '　<a href="https://www.naturalearthdata.com/" rel="noopener" target="_blank">底图 Natural Earth</a>' : "";
+    return `<figure class="desk-figure"><h2>${esc(v.title)}</h2>${body}<figcaption>${esc(v.caption)}${links([v.source])}${map}</figcaption></figure>`;
+  }
   function readingBlocks(reading, renderText, links) {
     const timeline = reading.timeline;
     const dates = timeline ? `<section class="reading-dates"><h2>${esc(timeline.title)}</h2><dl>${timeline.rows.map(row =>
       `<div><dt>${esc(row.label)}</dt><dd>${renderText(row.text)}${links(row.refs)}</dd></div>`).join("")}</dl></section>` : "";
-    return dates + reading.blocks.map(({heading, rows}) => {
+    return deskFigure(reading.visual,links) + dates + reading.blocks.map(({heading, rows}) => {
       const copy = rows.map(row => withCitations(articleParagraphs(row.text, renderText), links(row.refs))).join("");
       if (!heading) return copy;
       if (heading === "核实说明") return `<details class="evidence-note"><summary>核实说明</summary>${copy}</details>`;
@@ -1918,6 +1940,14 @@ function startNews(archive, loadHistory, indexed = false) {
     }
     if (event.target.id === "search-filter") {
       event.target.setAttribute("aria-expanded",String(event.target.getAttribute("aria-expanded")!=="true"));
+      return;
+    }
+    const tab = event.target.closest("[data-compare]");
+    if (tab) {
+      const figure = tab.closest(".desk-figure");
+      for (const btn of figure.querySelectorAll("[data-compare]")) btn.setAttribute("aria-pressed", String(btn === tab));
+      for (const panel of figure.querySelectorAll("[data-series]")) panel.hidden = panel.dataset.series !== tab.dataset.compare;
+      scheduleProgress();
       return;
     }
     if (event.target.closest(".term-close")) {

@@ -102,6 +102,15 @@ def reading_html(reading, item):
                        for url in row["refs"] if url in numbers)
         return text + (f'<sup class="article-citations">{refs}</sup>' if refs else "")
 
+    if visual := reading.get("visual"):
+        if "diagram" in visual:
+            chart = f'<img src="./diagrams/{escape(visual["diagram"])}.svg" alt="{escape(visual["title"])}">'
+        else:
+            chart = "".join(f'<h3>{escape(s["label"])}</h3><dl>' + "".join(
+                f'<div><dt>{escape(label)}</dt><dd>{value}{escape(s.get("unit",""))}</dd></div>'
+                for label,value in s["bars"]) + '</dl>' for s in visual["series"])
+        result.append(f'<figure class="desk-figure"><h2>{escape(visual["title"])}</h2>{chart}'
+                      f'<figcaption>{cite(escape(visual["caption"]), {"refs":[visual["source"]]})}</figcaption></figure>')
     if timeline := reading.get("timeline"):
         dates = "".join(f'<div><dt>{escape(row["label"])}</dt><dd>{cite(escape(row["text"]), row)}</dd></div>'
                         for row in timeline["rows"])
