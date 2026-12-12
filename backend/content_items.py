@@ -8,9 +8,11 @@ import re
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 if __package__:
+    from .reading_context import apply_context, accepted_identity
     from .edition_validation import LEVELS, fingerprint, public_url, timestamp
     from .photo_reuse import photo_priority
 else:
+    from reading_context import apply_context, accepted_identity
     from edition_validation import LEVELS, fingerprint, public_url, timestamp
     from photo_reuse import photo_priority
 
@@ -76,7 +78,7 @@ def add_editorial(body, addition):
     for field in ("details", "background", "why", "impactScope", "impact", "watch"):
         if strings(addition.get(field)):
             body[field] = list(dict.fromkeys([*strings(body.get(field)), *strings(addition[field])]))
-    for field, key in (("sources", "url"), ("exhibits", "title"), ("glossary", "term")):
+    for field, key in (("sources", "url"), ("exhibits", "title"), ("glossary", "term"), ("companies", "term")):
         if isinstance(addition.get(field), list):
             body[field] = list({row[key]: row for row in [*(body.get(field) or []), *addition[field]] if row.get(key)}.values())
     for key, links in addition.get("contextSources", {}).items():
@@ -228,8 +230,6 @@ def build_sections(kind, reports, identities, corrections):
             context = body.get("trendContext") or {}
             summary = body.get("summary") or context.get("text") or next(iter(strings(body.get("paragraphs"))), "")
             sources = [*body.get("sources", []), *context.get("sources", [])]
-            if not body.get("glossary") and report.get("glossary"):
-                body["glossary"] = report["glossary"]
             revised = revision_rows.get(position, []) + (revision_rows.get(None, []) if position == 1 else [])
             revision = {"type": "correction", "revisedAt": max(row["revisedAt"] for row in revised),
                         "corrections": revised} if revised else None
@@ -249,14 +249,10 @@ def build_sections(kind, reports, identities, corrections):
 
 
 def verified_event_key(record):
-    event = record["body"].get("eventIdentity")
-    if not isinstance(event, dict):
+    event = accepted_identity(record["body"].get("eventIdentity"))
+    if not event:
         return None
-    subject, action, when = (event.get(key) for key in ("subject", "action", "date"))
-    if not all(isinstance(value, str) and value.strip() for value in (subject, action, when)):
-        return None
-    if not documented_time(when):
-        return None
+    subject, action, when = (event[key] for key in ("subject", "action", "date"))
     item = record["item"]
     key = source_key(event.get("sourceUrl"))
     if urlsplit(key).path in ("", "/") or key not in {source_key(source["url"]) for source in item["sources"]}:
@@ -268,11 +264,15 @@ def assign_events(records, reviewed):
     """An editorial match includes the shared source, actor, action, and day."""
     by_id = {record["item"]["contentId"]: record for record in records}
     reviewed_ids = set()
+    reviewed_keys = defaultdict(set)
     for definition in reviewed:
         required = ("eventId", "subject", "action", "date", "sourceUrl", "contentIds")
         if any(not definition.get(field) for field in required):
             raise ValueError("Incomplete reviewed event identity")
         key = source_key(definition["sourceUrl"])
+        signature = (definition["subject"].casefold().strip(), definition["action"].casefold().strip(),
+                     definition["date"], key)
+        reviewed_keys[signature].add(definition["eventId"])
         for identifier in definition["contentIds"]:
             if identifier not in by_id:
                 continue
@@ -287,12 +287,22 @@ def assign_events(records, reviewed):
         if key := verified_event_key(record):
             verified[key].append(record["item"])
     for key, items in verified.items():
-        events = {item.get("eventId") for item in items} & reviewed_ids
-        if len(items) > 1 and len(events) <= 1:
+        events = ({item.get("eventId") for item in items} & reviewed_ids) | reviewed_keys[key]
+        if len(events) == 1 or (len(items) > 1 and not events):
             identifier = next(iter(events)) if events else "event-" + fingerprint(key)[:24]
             for item in items:
                 item["eventId"] = identifier
 
+    # A reused raw ID alone is not evidence of a common event.
+    raw = defaultdict(list)
+    for record in records:
+        item = record["item"]
+        if str(item.get("eventId", "")).startswith(("news:", "voice:", "company:")):
+            raw[item["eventId"]].append(item)
+    for items in raw.values():
+        if len(items) > 1:
+            for item in items:
+                item.pop("eventId")
     # Surface possible matches for editorial review. Generic topic/title similarity never merges items.
     candidates = defaultdict(list)
     for record in records:
@@ -332,5 +342,8 @@ def project(content, archive, overlays, voices, companies, frontend=ROOT / "fron
     keys = {legacy_key(record["item"]) for record in records}
     if len(ids) != len(records) or len(keys) != len(records):
         raise ValueError("Duplicate content or legacy identity")
+    catalog = read_json(identity / "reading-catalog.json", {"glossary": [], "companies": []})
+    report_terms = {report["id"]: report.get("glossary") or [] for report in voices["reports"]}
+    apply_context(records, catalog, report_terms)
     pending = assign_events(records, events)
     return records, pending

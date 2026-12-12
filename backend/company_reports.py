@@ -7,9 +7,11 @@ import re
 from urllib.parse import urlsplit
 
 if __package__:
+    from .reading_context import INSTRUCTIONS as CONTEXT_INSTRUCTIONS, accepted_identity, valid_entry
     from .voices_topics import link_key
     from .editorial_rules import RULES, VERSION, editorial_importance, evidence_key, publication_review, valid_day
 else:
+    from reading_context import INSTRUCTIONS as CONTEXT_INSTRUCTIONS, accepted_identity, valid_entry
     from voices_topics import link_key
     from editorial_rules import RULES, VERSION, editorial_importance, evidence_key, publication_review, valid_day
 
@@ -92,14 +94,14 @@ def result_data(response):
 
 def reading_entries(entries, cited, wikipedia=False):
     result = []
-    for row in entries[:6] if isinstance(entries, list) else ():
+    for row in entries if isinstance(entries, list) else ():
         if not isinstance(row, dict):
             continue
         term, definition, url = (row.get(key) for key in ("term", "definition", "url"))
         if not isinstance(term, str) or not 2 <= len(term) <= 50 or not isinstance(definition, str) or not 10 <= len(definition) <= 220:
             continue
         key = safe_document(url)
-        if not key or key not in cited:
+        if not key or key not in cited or not valid_entry(row, "glossary" if wikipedia else "companies"):
             continue
         parts = urlsplit(url)
         if wikipedia and (parts.hostname not in RULES["terms"]["hosts"] or not parts.path.startswith("/wiki/")):
@@ -182,6 +184,9 @@ def make_sections(events, cited, history, end, *, exact_time=False):
                          "sources": sources, "relatedNews": [],
                          "companies": reading_entries(item.get("companies"), cited),
                          "glossary": reading_entries(item.get("glossary"), cited, wikipedia=True)}
+        if identity := accepted_identity(item.get("eventIdentity"),
+                                         [row["url"] for row in sources if row["role"] == "primary"]):
+            section["eventIdentity"] = identity
         if grade := editorial_importance(item.get("importance")):
             section["importance"] = grade
             if grade in ("S", RULES["homepageImpactMinimum"]):
@@ -254,7 +259,7 @@ def search_window(history, start, end, secret, *, strict=False):
         "store": False, "reasoning": {"effort": "low"},
         "tools": [{"type": "web_search", "search_context_size": "medium"}],
         "tool_choice": "required", "max_tool_calls": 8, "max_output_tokens": 5400,
-        "include": ["web_search_call.action.sources"], "instructions": INSTRUCTIONS + (" 本次仅核对指定窗口内的披露。每条必须从一手出处核实并返回 publishedAt（带时区的 ISO 8601 时间）和 publicationTimeSource（列入 primary 的可核时间出处）。只有日期、时区不明或不能确认处于窗口内的事件不要入选。" if strict else ""),
+        "include": ["web_search_call.action.sources"], "instructions": INSTRUCTIONS + CONTEXT_INSTRUCTIONS + (" 本次仅核对指定窗口内的披露。每条必须从一手出处核实并返回 publishedAt（带时区的 ISO 8601 时间）和 publicationTimeSource（列入 primary 的可核时间出处）。只有日期、时区不明或不能确认处于窗口内的事件不要入选。" if strict else ""),
         "input": json.dumps({"windowStart": start.isoformat(), "windowEnd": end.isoformat(),
                              "rules": {"version": VERSION, **RULES["companies"], "importance": RULES["importance"], "statistics": RULES["statistics"]},
                              "recentTitles": [s["title"] for r in history[:12] for s in r["sections"]]}, ensure_ascii=False),
