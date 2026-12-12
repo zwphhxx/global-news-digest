@@ -25,8 +25,9 @@ def link(item):
             if k in item} | {"source": item["sources"][0].get("label", "") if item.get("sources") else ""}
 
 
-def write_tracking(output, ranked, lead):
+def write_tracking(output, ranked, lead, home=None):
     by_topic = defaultdict(list)
+    slots = {item["contentId"]: item for item in (home or [])}
     for record in ranked:
         if topic := record["item"].get("topicId"):
             by_topic[topic].append(record)
@@ -56,15 +57,23 @@ def write_tracking(output, ranked, lead):
                       count=len(groups), articles=len(entries), updated=first["windowEnd"],
                       headline=first.get("title", label), version=fingerprint(sorted(rows[-1]["item"]["contentId"] for rows in changes))[:24], path=path)
         topics.append(header)
-        nodes = [{"items": [link(r["item"]) for r in reversed(rows)]} for rows in changes]
+        nodes = [{"key": fingerprint(progress_key(rows[-1]["item"]))[:24],
+                  "items": [link(r["item"]) for r in reversed(rows)]} for rows in changes]
         detail = {key: text for key in ("status", "watch", "background")
                   if (text := reader_text(body.get(key)))}
         comparison = next((r["item"]["comparison"] for r in changes[0] if r["item"].get("comparison")), None)
         write_json(output / path, dict(schema="TRACKING_TOPIC_V1", topic=header, nodes=nodes,
                                        voices=voices, terms=list(terms.values()), comparison=comparison, **detail))
-        if (len(entries) > 1 and first.get("importance") in ("S", "A", "B")
+        # A topic can span unrelated events. Match the current progress by its
+        # exact content IDs, including other perspectives on that same event.
+        linked = next((slots[row["item"]["contentId"]] for row in changes[0]
+                       if row["item"]["contentId"] in slots), None)
+        update = reader_text(body.get("update"))
+        if linked is not None and len(groups) > 1:
+            linked["progress"] = {"id":topic, "count":len(groups), "change":update,
+                                  "version":header["version"]}
+        if (not linked and len(groups) > 1 and first.get("importance") in ("S", "A", "B")
                 and topic != lead and newest - timestamp(header["updated"]) <= timedelta(days=1)):
-            update = reader_text(body.get("update"))
             featured.append((first["importance"], {**header, "change": update or header["headline"]}))
     topics.sort(key=lambda row: timestamp(row["updated"]), reverse=True)
     write_json(output / "tracking.json", {"schema": "TRACKING_V1", "topics": topics})

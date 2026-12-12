@@ -122,8 +122,16 @@ function archiveStory(report, index, context, eager, independent) {
   const background = section.trendContext?.sources?.[0];
   if (background && !section.summary) meta.append(sourceLink({...background, label: `背景 · ${background.label}`}));
   copy.append(meta, headline);
-  const summary = section.summary || section.trendContext?.text || section.paragraphs?.[0];
-  if (summary) copy.append(node("p", summary, "voices-archive-summary"));
+  const company = publication(context).view === "companies";
+  const contextText = section.trendContext?.text;
+  let summary = section.kind === "trend" && contextText
+    ? contextText : (section.summary || contextText || section.paragraphs?.[0]);
+  // Highlight only an explicit qualification in the source wording, never infer approval.
+  const status = company && summary?.match(/[^。！？]*(?:尚需|尚待|仍需|并非获批|不是获批|不代表获批|有待批准|尚未获批)[^。！？]*[。！？]?$/u)?.[0];
+  if (status && status.length <= 65) summary = summary.slice(0, -status.length);
+  if (summary && summary !== title && (!company || section.importance !== "C" || status))
+    copy.append(node("p", summary, "voices-archive-summary"));
+  if (status && status.length <= 65) copy.append(node("p", status, "company-stage"));
   if (section.brief?.figures?.length) {
     const figures = node("dl", "", "company-figures");
     for (const [label, value] of section.brief.figures) {
@@ -151,6 +159,12 @@ function archiveStory(report, index, context, eager, independent) {
     image.addEventListener("error", () => anchor.remove(), {once: true});
     anchor.append(image, node("span", mediaKind(photo), "media-caption media-kind"));
     article.append(anchor);
+    const small = photo.variants?.find(v => v.width === 320 &&
+      (hostedImage(v.url) || /^\/media\/thumbs\/[a-f0-9]{64}-320\.webp$/.test(v.url)));
+    if (small) {
+      image.sizes = "(max-width:740px) 104px, 168px";
+      image.srcset = (hostedImage(small.url) ? "" : ".") + small.url + " 320w" + (photo.width > 320 ? ", " + url + " " + photo.width + "w" : "");
+    }
     image.src = url;
   }
   item.append(article);
@@ -175,10 +189,11 @@ function archiveItem({report, matchingSections}, context, firstReport, independe
   return item;
 }
 
-function renderArchive(app, context, reports, independent) {
+function renderArchive(app, context, reports, independent, totals) {
   const column = publication(context);
   const results = searchReports(reports, context);
-  const pages = Math.max(1, Math.ceil(results.length / pageSize));
+  const total = totals?.reports ?? results.length;
+  const pages = Math.max(1, Math.ceil(total / pageSize));
   const page = Math.min(pages, Math.max(1, parseInt(setting(context, "Page"), 10) || 1));
   const view = node("div", "", "voices-archive " + column.view + "-list");
   const header = node("header", "", "section-head");
@@ -190,7 +205,7 @@ function renderArchive(app, context, reports, independent) {
   }
   if (results.length) {
     const count = results.reduce((total, item) => total + item.matchingSections.length, 0);
-    header.append(node("p", `${count} 条 · ${results.length} 期`, "voices-archive-count range-caption"));
+    header.append(node("p", `${totals?.stories ?? count} 条 · ${total} 期`, "voices-archive-count range-caption"));
   }
   view.append(header);
   if (!results.length) {
@@ -226,8 +241,14 @@ function renderArchive(app, context, reports, independent) {
   app.replaceChildren(view);
 }
 
+function hostedImage(path) {
+  const base = document.documentElement?.dataset.imageBase;
+  return base && path?.startsWith(base) && /^[a-f0-9]{64}\.(webp|png|jpe?g)$/i.test(path.slice(base.length));
+}
+
 function imageUrl(photo) {
   if (!photo?.alt || !photo.credit || !photo.license) return "";
+  if (hostedImage(photo.url)) return photo.url;
   if (/^\/media\/[0-9a-f]{64}\.(webp|png|jpe?g)$/i.test(photo.url)) return "." + photo.url;
   try {
     const url = new URL(photo.url);
@@ -343,7 +364,7 @@ export function renderVoices(app, query, data, createTextRenderer, bookmark, ind
   const reports = data.reports;
   const index = reports.findIndex(report => report.id === setting(query, "Issue"));
   if (index === -1) {
-    renderArchive(app, query, reports, independent);
+    renderArchive(app, query, reports, independent, data.totals);
     return;
   }
   const report = reports[index];

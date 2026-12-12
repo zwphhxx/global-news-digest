@@ -70,3 +70,13 @@
   .companies-list .voices-archive-summary { display:block; overflow:visible }
   .company-figures { grid-column:1/-1; justify-content:space-between; gap:6px 9px; border-top:1px dotted var(--rule); padding-top:8px; margin:0 }
 }
+
+.company-stage { margin:6px 0 0; grid-column:1/-1; font:600 14px/1.65 var(--sans); color:var(--ink) }
+.company-stage::before { content:""; display:inline-block; width:12px; height:2px; background:var(--accent); margin:0 7px 4px 0 }
+.companies-list .company-figures dd { font:650 18px/1.35 var(--sans); font-variant-numeric:tabular-nums }
+.voices-list .voices-archive-summary { text-wrap:pretty; line-height:1.72 }
+@media(max-width:740px) {
+  .company-stage { margin:0 }
+  .voices-list .voices-archive-story .voices-archive-summary { -webkit-line-clamp:3 }
+  .voices-list .voices-archive-copy h3 { line-height:1.48 }
+}

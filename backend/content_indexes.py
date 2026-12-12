@@ -6,6 +6,7 @@ from pathlib import Path
 from content_items import KIND, strings, write_json
 from edition_validation import timestamp
 from tracking import write_tracking
+from search_partitions import write_parts
 
 IMPORTANT = {"S": 0, "A": 1, "B": 3, "C": 4, None: 2}
 
@@ -83,7 +84,8 @@ def write_indexes(output: Path, records, promotions):
     files = {kind: f"search-{kind}.json" for kind in KIND}
     for kind, entries in data.items():
         write_json(output / files[kind], {"schema": "CONTENT_ITEMS_V1", "items": entries})
-    write_json(output / "search-index.json", {"schema": "SEARCH_INDEX_V1", "indexes": files})
+    write_json(output / "search-index.json", {"schema": "SEARCH_INDEX_V1", "indexes": files,
+                                            "parts": write_parts(output, data)})
 
     items = []
     if ranked:
@@ -103,9 +105,10 @@ def write_indexes(output: Path, records, promotions):
                  if len(group) > 1 and group[0].get("eventId")]
     timelines.sort(key=lambda group: order_time(group[0]), reverse=True)
     write_json(output / "events.json", {"schema": "EVENTS_V1", "groups": timelines})
+    tracking = write_tracking(output, ranked, items[0].get("topicId") if items else None, items)
     write_json(output / "home-index.json", {
         "latestIds": [item["contentId"] for item in recent],
         "schema": "HOME_INDEX_V1", "asOf": ranked[0]["item"]["windowEnd"] if ranked else None,
-        "items": items, "topicCounts": dict(topic_counts),
-        "tracking": write_tracking(output, ranked, items[0].get("topicId") if items else None),
+        "items": items, "topicCounts": {i["topicId"]: topic_counts[i["topicId"]] for i in items if i.get("topicId")},
+        "tracking": tracking,
     })

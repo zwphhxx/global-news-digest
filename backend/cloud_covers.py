@@ -417,7 +417,7 @@ def draw_panels(api, secret, stories):
             continue
         out = BytesIO()
         tile.thumbnail((1200, 800))
-        tile.save(out, format="WEBP", quality=84)
+        tile.save(out, format="WEBP", quality=78)
         result.append(({
             "kind": "editorial-illustration", "alt": caption, "label": f"AI 主题插画 · {caption}",
             "credit": GENERATED, "license": "本站原创编辑插画", "width": tile.width, "height": tile.height,
@@ -426,7 +426,11 @@ def draw_panels(api, secret, stories):
 
 
 def save_cover(content, issue, story, result, seen):
-    photo, data, suffix = result
+    from photo_reuse import incompatible_cover
+    from reader_media import optimize_cover
+    if incompatible_cover(story, result[0]):
+        return None
+    photo, data, suffix = optimize_cover(*result)
     digest = sha256(data).hexdigest()
     keys = photo_keys(photo) | {digest}
     if keys & seen:

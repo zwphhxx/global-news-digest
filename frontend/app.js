@@ -121,7 +121,10 @@ function startNews(archive, loadHistory, indexed = false) {
       }
     } catch {}
   }
-  const contentLink = item => `<a href="${esc(contentHref(item.contentId))}" data-content-id="${esc(item.contentId)}">${esc(item.title)}</a>`;
+  // Escape each title before marking short number-and-unit pairs as indivisible.
+  const headlineText = value => esc(value).replace(/(?:\d{1,3}(?:,\d{3})+|\d{1,8})(?:\.\d+)?(?:万亿|亿|万)?(?:美元|欧元|港元|亿元|元|人|例|架|宗|起|票|股|吨|家|天|%|％)/gu,
+    part => '<span class="numeric-unit">' + part + '</span>');
+  const contentLink = item => `<a href="${esc(contentHref(item.contentId))}" data-content-id="${esc(item.contentId)}">${headlineText(item.title)}</a>`;
   const contentTime = item => readTimestamp(item.collectedAt) ?? readTimestamp(item.windowEnd);
   const contentDate = item => selectDay(item.sourcePublishedAt)
     || dateOfOrEmpty(readTimestamp(item.sourcePublishedAt) ?? contentTime(item));
@@ -351,10 +354,13 @@ function startNews(archive, loadHistory, indexed = false) {
   }
   function row(entry, query, index) {
     const {story} = entry;
+    const brief = indexed && story.level === "C";
+    const summary = indexed && story.level === "B"
+      ? String(story.summary || "").match(/^[^。！？]*[。！？]?/u)?.[0] : story.summary;
     return `<li class="news-row" data-grade="${esc(story.level)}"><article class="digest-story">
       <div class="digest-copy">${storyMeta(entry)}<h2>${titledLink(entry, query)}</h2>
-        <p class="summary">${esc(story.summary)}</p></div>
-      ${picture(story, story.photo, "thumbnail", index)}</article></li>`;
+        ${brief || !summary ? "" : `<p class="summary">${esc(summary)}</p>`}</div>
+      ${brief ? "" : picture(story, story.photo, "thumbnail", index)}</article></li>`;
   }
   function options(label, field, values, query) {
     const selected = query.get(field);
@@ -510,6 +516,26 @@ function startNews(archive, loadHistory, indexed = false) {
     } catch {}
     return null;
   }
+  function checkpoint(topic, nodes, enabled = true) {
+    const key = "gnd.progress.v1." + topic.id;
+    try {
+      if (!enabled) { localStorage.removeItem(key); return; }
+      const keys = nodes?.map(node => node.key);
+      if (keys?.length && keys.every(id => /^[a-f0-9]{24}$/.test(id))) {
+        localStorage.setItem(key, JSON.stringify({version:topic.version, keys}));
+      }
+    } catch { /* Browsing without storage must remain possible. */ }
+  }
+  function changesSinceRead(topic, nodes, saved) {
+    if (!unseen(topic,saved)) return null;
+    try {
+      const prior = JSON.parse(localStorage.getItem("gnd.progress.v1." + topic.id));
+      if (prior?.version !== saved.get(topic.id) || !Array.isArray(prior.keys)
+          || !nodes.every(node => /^[a-f0-9]{24}$/.test(node.key))) return null;
+      const known = new Set(prior.keys);
+      return nodes.filter(node => !known.has(node.key));
+    } catch { return null; }
+  }
   function saveFollow(topic, enabled) {
     const entries = follows();
     if (!entries) return false;
@@ -545,7 +571,7 @@ function startNews(archive, loadHistory, indexed = false) {
       && index.topics.every(row => typeof row.id === "string" && typeof row.label === "string"
         && /^tracking\/[a-f0-9]{24}\.json$/u.test(row.path) && readTimestamp(row.updated) !== null));
     const row = data.topics.find(x => x.id === query.get("topic"));
-    const detail = row && await fetchIndex(row.path, "TRACKING_TOPIC_V1", file => file.topic?.id === row.id
+    const detail = row && await fetchIndex(row.path, "TRACKING_TOPIC_V1", file => file.topic?.id === row.id && file.topic.version === row.version
       && Array.isArray(file.nodes) && file.nodes.length && file.nodes.every(node => Array.isArray(node.items)
       && node.items.length && node.items.every(validContent)) && Array.isArray(file.voices) && file.voices.every(validContent));
     if (version === renderVersion) {
@@ -592,7 +618,14 @@ function startNews(archive, loadHistory, indexed = false) {
     }
     const {topic, nodes, voices, terms} = data;
     const saved = follows();
+    const delta = changesSinceRead(topic,nodes,saved);
     const markFailed = unseen(topic,saved) && !saveFollow(topic,true);
+    if (saved?.has(topic.id) && !markFailed) checkpoint(topic,nodes);
+    const updates = delta?.length
+      ? `<section class="new-progress"><h2>上次阅读后新增 ${delta.length} 条进展</h2>
+          ${delta.map(node => `<p><time>${timeText(readTimestamp(node.items[0].windowEnd))}</time>
+            ${contentLink(node.items[0])}</p>`).join("")}</section>`
+      : unseen(topic,saved) ? '<p class="range-caption">此专题自上次阅读后有更新。</p>' : "";
     const latest = nodes[0].items[0];
     const shown = new Set([latest.title,latest.summary]);
     function fact(title,text) {
@@ -606,6 +639,7 @@ function startNews(archive, loadHistory, indexed = false) {
     app.innerHTML = `<section class="tracking-page events-page">${back}
       <header><h1>${esc(topic.label)}</h1>${followButton(topic,Boolean(saved?.has(topic.id)))}</header>
       <p class="range-caption">${trackCount(topic)} · 按收录窗口倒序 · 北京时间</p>
+      ${updates}
       ${markFailed?'<p role="alert">未能保存专题已读状态。</p>':""}
       <div class="tracking-brief"><div class="desk">最新进展</div><h2>${contentLink(latest)}</h2>${byline(latest)}
         ${latest.summary && latest.title!==latest.summary?`<p>${esc(latest.summary)}</p>`:""}
@@ -656,7 +690,9 @@ function startNews(archive, loadHistory, indexed = false) {
     });
     const range = rangeFor(query);
     const title = `${rangeNames.get(range) || "过去 24 小时"}要闻`;
+    const savedTopics = follows();
     const [lead, ...rest] = items;
+    const hasFollows = savedTopics?.size > 0;
     const latest = asArray(homeIndex.latestIds).map(id=>rest.find(x=>x.contentId===id)).filter(Boolean);
     const picks = rest.filter(item=>!latest.includes(item));
     function card(item, slot, index) {
@@ -664,20 +700,27 @@ function startNews(archive, loadHistory, indexed = false) {
       const desk = contentKinds[item.kind];
       const column = {news:"news",voice:"voices",company:"companies"}[item.kind];
       const compact = slot === "recent";
+      const contextual = slot === "lead" && story.photo?.kind !== "event-photo";
       const art = picture(story, story.photo, compact ? "thumbnail" : slot, index);
       const time = contentTime(item);
       const meta = compact ? `<div class="tagline"><span class="desk">${dateOf(time) === today ? timeOf(time) : timeText(time)}</span>${desk}</div>`
         : storyMeta({story:{...story,channel:desk},edition:{publishedAt:item.collectedAt}});
+      const progress = item.progress;
+      const update = progress?.change;
+      const change = update && update !== item.summary && update !== item.title && update.length <= 100;
+      const timeline = progress?.id && progress.count > 1
+        ? `<div class="home-progress"><a href="${topicUrl(progress.id)}">${unseen(progress,savedTopics) ? "有更新 · " : ""}${esc(progress.count)} 条进展 →</a>${!compact && change ? `<span>${esc(update)}</span>` : ""}</div>` : "";
       const saved = slot === "lead" && readContentSaves().items.has(item.contentId);
-      return `<article class="edition-${slot}" data-home-source="${column}">
+      return `<article class="edition-${slot}" data-home-source="${column}"${contextual ? ' data-contextual="true"' : ""}>
         ${art ? `<div class="edition-photo">${art}</div>` : ""}
         <div>${meta}<h2>${contentLink(item)}</h2>
         ${!compact && item.summary ? `<p class="home-summary">${esc(item.summary)}</p>` : ""}
         ${slot === "lead" ? `<div class="lead-actions"><a href="${esc(contentHref(item.contentId))}" data-content-id="${esc(item.contentId)}">阅读全文 →</a>
           <button class="save-story" data-save="${contentSaveToken(item.contentId)}" aria-pressed="${saved}">${saved?"已收藏":"收藏"}</button></div>` : ""}
-        ${track(item)}${relatedContent(item)}</div></article>`;
+        ${timeline}${track(item)}${relatedContent(item)}</div></article>`;
     }
     app.innerHTML = `<header class="edition-date"><h1>${esc(title)}</h1><span>${newest===null?"":dayText(dateOf(newest))+"　"+timeOf(newest)+" · 北京时间"}</span></header>
+      ${hasFollows ? `<a class="my-topics" href="${trackUrl("following")}">我的关注　${savedTopics.size} 个专题 →</a>` : ""}
       <div id="homepage-reports">${lead ? `<div class="edition-front"><div class="front-column">${card(lead,"lead",0)}
         ${frontTracking(asArray(homeIndex.tracking).filter(row=>inRange(readTimestamp(row.updated),query)))}</div>
         ${latest.length ? `<aside><div class="edition-title">最新动态<a href="?view=all&amp;r=24h">全球新闻 →</a></div>
@@ -812,17 +855,49 @@ function startNews(archive, loadHistory, indexed = false) {
     return [...searchGroups.values()];
   }
   let searchState;
-  async function loadUnifiedSearch(query) {
+  async function loadUnifiedSearch(query, version = renderVersion) {
     const kind = kindForArea[searchArea(query)];
     const wanted = kind ? [kind] : Object.keys(contentKinds);
     const manifest = await fetchIndex("search-index.json", "SEARCH_INDEX_V1", data => data.indexes
       && Object.keys(contentKinds).every(kind => data.indexes[kind] === `search-${kind}.json`));
-    const shards = await Promise.allSettled(wanted.map(kind => fetchIndex(manifest.indexes[kind], "CONTENT_ITEMS_V1",
-      data => Array.isArray(data.items) && data.items.every(item => validContent(item) && item.kind === kind))));
-    const unavailable = wanted.filter((_, index) => shards[index].status === "rejected");
-    const items = shards.flatMap(result => result.status === "fulfilled" ? result.value.items : []);
-    if (wanted.length === unavailable.length) throw new Error("Search shards unavailable");
-    return {items, unavailable};
+    const from = selectDay(query.get("from")), to = selectDay(query.get("to"));
+    const partitioned = Array.isArray(manifest.parts) && manifest.parts.every(part =>
+      contentKind(part.kind) && /^search\/\d{4}-\d{2}\/(news|voice|company)-\d+\.json$/.test(part.path) &&
+      part.path.includes("/" + part.kind + "-") && selectDay(part.first) && selectDay(part.last)
+      && Number.isInteger(part.count) && part.count > 0);
+    const jobs = partitioned ? manifest.parts.filter(part => wanted.includes(part.kind)
+      && (!from || part.last >= from) && (!to || part.first <= to))
+      : wanted.map(kind => ({kind, path:manifest.indexes[kind]}));
+    const items = [], unavailable = new Set();
+    const matches = searchText(query.get("q")).split(/\s+/u).filter(Boolean);
+    let loaded = 0;
+    for (let i=0; i<jobs.length; i+=3) {
+      if (version !== renderVersion) break;
+      const batch = jobs.slice(i,i+3);
+      const shards = await Promise.allSettled(batch.map(({path,kind,count}) =>
+        fetchIndex(path, "CONTENT_ITEMS_V1", data => Array.isArray(data.items)
+          && (!count || data.items.length === count) &&
+          data.items.every(item => validContent(item) && item.kind === kind))));
+      if (version !== renderVersion) break;
+      shards.forEach((result, offset) => {
+        if (result.status === "rejected") unavailable.add(batch[offset].kind);
+        else {
+          loaded++;
+          items.push(...result.value.items);
+        }
+      });
+      const panel = app.querySelector("#live-results") || app.querySelector(".empty[role=status]");
+      if (panel && i+3 < jobs.length) {
+        const preview = items.filter(item => filteredContent(item,query) && relevance(item,matches)>=0).slice(0,4);
+        panel.innerHTML = "已检索 " + (i+3) + " / " + jobs.length + " 组，正在读取更早的报道…" +
+          preview.map(item => '<span class="search-preview">'+contentLink(item)+'</span>').join("");
+      }
+    }
+    if (!loaded && jobs.length && version === renderVersion) throw new Error("Search shards unavailable");
+    // Limit retained historical shards in long-running tabs.
+    const cached = [...indexRequests.keys()].filter(key => key.startsWith("search/"));
+    for (const key of cached.slice(0,-12)) indexRequests.delete(key);
+    return {items, unavailable:[...unavailable]};
   }
   function renderUnifiedSearch(query, resultsOnly = false) {
     const active = searchHasCriteria(query) || Boolean(searchArea(query));
@@ -838,7 +913,7 @@ function startNews(archive, loadHistory, indexed = false) {
       return href(next);
     };
     const warning = active && searchState.unavailable.length ? `<p class="empty" role="status">${searchState.unavailable.map(kind =>
-      contentKinds[kind]).join("、")}暂时无法搜索。当前显示已读取的栏目。 <button type="button" data-retry-content>重试</button></p>` : "";
+      contentKinds[kind]).join("、")}部分内容暂时无法搜索，以下结果来自已读取的报道。 <button type="button" data-retry-content>重试</button></p>` : "";
     const items = results.slice((page - 1) * pageSize, page * pageSize).map(item =>
       `<li class="news-row"><div class="tagline"><span class="desk">${contentKinds[item.kind]}</span>${contentDate(item)
         ? `<time datetime="${contentDate(item)}">${dayText(contentDate(item))}</time>` : ""}</div>
@@ -1423,22 +1498,35 @@ function startNews(archive, loadHistory, indexed = false) {
   let archiveRequest, recentRequest;
   const reportRequests = new Map(), reportPages = new Map(), reportData = new Map();
   let reportCorrections;
-  function loadReportData(column) {
-    if (!reportData.has(column.archive)) {
+  function reportKey(column, query) {
+    const front = indexed && !["Issue","Day","Query","Page"].some(s => query.has(column.prefix + s));
+    return column.archive + (front ? "-front" : "");
+  }
+  function loadReportData(column, key = column.archive) {
+    if (!reportData.has(key)) {
       reportCorrections ||= getJson("./report-corrections.json").catch(() => {
         reportCorrections = null;
         return null;
       });
-      const request = Promise.all([getJson(`./${column.archive}.json`), reportCorrections]).then(([data, corrections]) => {
+      const request = Promise.all([getJson(`./${key}.json`).catch(error => {
+        if (key === column.archive) throw error;
+        return getJson(`./${column.archive}.json`);
+      }), reportCorrections]).then(([data, corrections]) => {
         if (!Array.isArray(data.reports)) throw new Error("Incomplete column archive");
+        for (const report of data.reports) {
+          for (const {photo} of [report, ...asArray(report.sections)]) {
+            const small = photo && data.thumbnails?.[photo.url];
+            if (small && Array.isArray(small.variants)) photo.variants = small.variants;
+          }
+        }
         return reviseReports(data, corrections, column.prefix);
       }).catch(error => {
-        reportData.delete(column.archive);
+        reportData.delete(key);
         throw error;
       });
-      reportData.set(column.archive, request);
+      reportData.set(key, request);
     }
-    return reportData.get(column.archive);
+    return reportData.get(key);
   }
   let renderVersion = 0;
   let renderedRoute;
@@ -1519,26 +1607,27 @@ function startNews(archive, loadHistory, indexed = false) {
       return;
     }
     if (column && !query.has("story")) {
-      if (reportPages.has(column.archive)) {
+      const requestKey = reportKey(column,query);
+      if (reportPages.has(requestKey)) {
         renderPage(query, options);
         return;
       }
       app.innerHTML = `<p class="empty" role="status">正在读取${column.title}…</p>`;
       const moduleUrl = document.querySelector("script[data-voices-src]").dataset.voicesSrc;
-      if (!reportRequests.has(column.archive)) {
-        const request = Promise.all([import(moduleUrl), loadReportData(column)]).then(([module, data]) => {
-          reportPages.set(column.archive, query => module.renderVoices(app, query, data, report => termHighlighter(glossaryEntries(report)),
+      if (!reportRequests.has(requestKey)) {
+        const request = Promise.all([import(moduleUrl), loadReportData(column,requestKey)]).then(([module, data]) => {
+          reportPages.set(requestKey, query => module.renderVoices(app, query, data, report => termHighlighter(glossaryEntries(report)),
             (view, issue) => {
               const key = savedReportKey(view, issue);
               return {key, saved: savedArticles().has(key)};
             }, indexed));
         }).catch(error => {
-          reportRequests.delete(column.archive);
+          reportRequests.delete(requestKey);
           throw error;
         });
-        reportRequests.set(column.archive, request);
+        reportRequests.set(requestKey, request);
       }
-      reportRequests.get(column.archive).then(() => {
+      reportRequests.get(requestKey).then(() => {
         if (version === renderVersion) renderPage(query, options);
       }).catch(() => {
         if (version !== renderVersion) return;
@@ -1619,7 +1708,7 @@ function startNews(archive, loadHistory, indexed = false) {
     }
     if (indexed && (query.get("content") || legacyTarget(query, location.hash))) standaloneArticle(activeArticle);
     else if (query.get("story")) renderDetail(query);
-    else if (column) reportPages.get(column.archive)(query);
+    else if (column) reportPages.get(reportKey(column,query))(query);
     else if (eventsView && showEvents(query)) renderEvents(query);
     else if (eventsView) renderTracking(query);
     else if (savedView) renderSaved();
@@ -1669,6 +1758,8 @@ function startNews(archive, loadHistory, indexed = false) {
         follow.textContent = "无法保存";
         return;
       }
+      const nodes = currentTopic?.topic.id === row.id ? currentTopic.nodes : null;
+      checkpoint(row,nodes,enable);
       if (params().get("tab")==="following") renderPage(params(),{focus:"h1"});
       else {
         follow.setAttribute("aria-pressed",String(enable));
