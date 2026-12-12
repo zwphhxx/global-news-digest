@@ -70,3 +70,30 @@ class PrivateReader(unittest.TestCase):
                 sync.refresh(self.state,seed)
             self.assertFalse((self.state/'escape').exists())
             self.assertEqual(before,(self.state/'current').resolve())
+
+    def test_archive_is_local_retryable_and_reuses_verified_chunks(self):
+        sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'backend'))
+        from reader_bundle import build
+        src=self.state/'src'
+        src.mkdir()
+        (src/'app.js').write_text('const imageRoute = {"base":"external"};')
+        (src/'index.html').write_text('home')
+        dst=self.state/'reader-sync.json'
+        build(src,dst)
+        release={'sha256':{'reader-sync.json':sync.digest(dst.read_bytes())}}
+        attempts=[]
+        def get(url,limit,sha):
+            key=url.removeprefix(sync.PUBLIC)
+            if key.endswith('.bin'):
+                attempts.append(key)
+                if len(attempts)==1:
+                    raise OSError('network interrupted')
+            data=(self.state/key).read_bytes()
+            self.assertEqual(sync.digest(data),sha)
+            return data
+        with patch('gnd_sync.read',side_effect=get),patch('gnd_sync.time.sleep'):
+            blob=sync.download(self.state,release,'')
+            self.assertEqual(sync.download(self.state,release,''),blob)
+            self.assertEqual(len(attempts),2)
+        with ZipFile(io.BytesIO(blob)) as z:
+            self.assertEqual(z.read('app.js'),b'const imageRoute = null;')
