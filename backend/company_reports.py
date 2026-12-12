@@ -287,6 +287,8 @@ def search_window(history, start, end, secret, *, strict=False):
         "逐一比对历史披露，沿用同一事件的 eventId。换标题、重发同一公告不得再发，新增必须有可指向原文的具体变化。"
         "核对公告首页证券代码、公司与议案对象。董事会决议必须提取实质议案、回避表决及待审事项，无法查实跳过。"
         "财报区分同比环比、利润和现金流；并购区分估值和支付、控制权、审批；融资区分额度和到账。"
+        "重大事项先核对上一份披露的承诺或条件，再给本次兑现程度和仍缺的条件。区分公告金额、实际支付与对利润或现金流的影响。"
+        "有可比数据时用一笔可复算的对照讲清规模，明确分子分母、币种、期间和来源。写出读者可在下一份具体文件核查的问题，不写万能展望。"
         "第二段起可给 paragraphHeadings 字符串数组，索引对齐 paragraphs，第一项留空，小标题含具体主体、差异或数字。"
         + (" 本次仅核对指定窗口内的披露。每条必须从一手出处核实并返回 publishedAt（带时区的 ISO 8601 时间）和 publicationTimeSource（列入 primary 的可核时间出处）。只有日期、时区不明或不能确认处于窗口内的事件不要入选。" if strict else ""),
         "input": json.dumps({"windowStart": start.isoformat(), "windowEnd": end.isoformat(),

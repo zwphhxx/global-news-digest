@@ -39,7 +39,7 @@ def cover_html(item):
 def exhibit_tables(body):
     tables = []
     for position, exhibit in enumerate(body.get("exhibits") or [], start=1):
-        if exhibit.get("kind") != "table" or not exhibit.get("title"):
+        if not exhibit.get("title"):
             continue
         headers = exhibit.get("headers")
         rows = exhibit.get("rows")
@@ -109,8 +109,9 @@ def reading_html(reading, item):
             chart = "".join(f'<h3>{escape(s["label"])}</h3><dl>' + "".join(
                 f'<div><dt>{escape(label)}</dt><dd>{value}{escape(s.get("unit",""))}</dd></div>'
                 for label,value in s["bars"]) + '</dl>' for s in visual["series"])
+        credit = '　<a href="https://www.naturalearthdata.com/">底图 Natural Earth</a>' if visual.get("diagram") and visual["diagram"] != "radiant" else ""
         result.append(f'<figure class="desk-figure"><h2>{escape(visual["title"])}</h2>{chart}'
-                      f'<figcaption>{cite(escape(visual["caption"]), {"refs":[visual["source"]]})}</figcaption></figure>')
+                      f'<figcaption>{cite(escape(visual["caption"]), {"refs":[visual["source"]]})}{credit}</figcaption></figure>')
     if timeline := reading.get("timeline"):
         dates = "".join(f'<div><dt>{escape(row["label"])}</dt><dd>{cite(escape(row["text"]), row)}</dd></div>'
                         for row in timeline["rows"])
@@ -140,6 +141,21 @@ def next_html(record):
     return f'<section class="reading-next"><h2>接着读</h2><ul>{links}</ul></section>'
 
 
+def sequence_html(record):
+    series = record.get("series")
+    if not series:
+        return ""
+    links = []
+    for step in series["steps"]:
+        label = escape(step["title"])
+        if step["contentId"] == record["item"]["contentId"]:
+            links.append(f'<li aria-current="step">{label}</li>')
+        else:
+            links.append(f'<li><a href="./articles/{escape(step["contentId"])}/">{label}</a></li>')
+    return (f'<nav class="series-end" aria-label="连续阅读"><h2>{escape(series["label"])}</h2>'
+            f'<ol start="{series["start"]+1}">{"".join(links)}</ol></nav>')
+
+
 def main_content(record):
     item, body = record["item"], record["body"]
     sections = body.get("sections", [])
@@ -167,7 +183,7 @@ def main_content(record):
         f'<main id="app" class="shell" tabindex="-1" data-content-id="{item["contentId"]}">'
         f'<article class="article"><header><p class="range-caption">{NAMES[item["kind"]]} {date}</p>'
         f'<h1>{escape(item.get("displayTitle", item["title"]))}</h1><p class="dek">{escape(item["summary"])}</p></header>'
-        f'{cover}<div class="body">{text}{exhibit_tables(body)}{next_html(record)}{company_cards(body)}{glossary_html(body)}</div>'
+        f'{cover}<div class="body">{text}{exhibit_tables(body)}{sequence_html(record)}{next_html(record)}{company_cards(body)}{glossary_html(body)}</div>'
         + (f'<section aria-label="来源"><h2>来源</h2><ul class="all-links">{origins}</ul></section>' if origins else "")
         + "</article></main>"
     )

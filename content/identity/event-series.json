@@ -1,0 +1,337 @@
+{
+  "gambia-election-2026": {
+    "label": "冈比亚总统选举",
+    "match": [
+      "巴罗",
+      "冈比亚总统",
+      "冈比亚选举"
+    ],
+    "nodes": [
+      {
+        "id": "news--gambia-presidential-voting-20261205",
+        "delta": "巴罗寻求第三任期，选民开始投票",
+        "source": "https://www.aljazeera.com/news/2026/12/5/gambia-votes-for-new-president-as-incumbent-barrow-leads-in-polls"
+      },
+      {
+        "id": "news--gambia-election-counting-update-20261205",
+        "delta": "投票结束，计票启动",
+        "source": "https://citizen.digital/article/gambians-await-vote-results-as-incumbent-barrow-seeks-third-presidential-term-n395138"
+      },
+      {
+        "id": "news--gambia-election-eight-constituencies-20261206",
+        "delta": "首批8个选区公布结果，巴罗暂时领先",
+        "source": "https://3news.com/news/world/gambia-presidential-election-barrow-results"
+      },
+      {
+        "id": "news--gambia-election-21-constituencies-20261206",
+        "delta": "计票扩大至21个选区，巴罗仍居首位",
+        "source": "https://aps.sn/presidentielle-gambienne-adama-barrow-en-tete-dans-21-circonscriptions/"
+      },
+      {
+        "id": "news--gambia-election-national-result-20261206",
+        "delta": "53个选区全部公布，巴罗以约39.3%得票率胜出",
+        "source": "https://apanews.net/barrow-leads-full-gambia-vote-tally-ahead-of-official-declaration/",
+        "check": "部分选区显示的领先延续到全国计票结束。巴罗最终比达博多37,552票。"
+      }
+    ],
+    "through": "2026-12-12T11:21:00+00:00"
+  },
+  "paraguay-december-storm-2026": {
+    "label": "巴拉圭风暴与供电恢复",
+    "match": [
+      "风暴",
+      "暴风雨",
+      "复电",
+      "断电"
+    ],
+    "nodes": [
+      {
+        "id": "news--paraguay-storm-emergency-20261209",
+        "delta": "首都和5个行政区进入紧急状态",
+        "source": "https://www.reuters.com/business/environment/deadly-storm-rocks-paraguay-massive-blackouts-capital-2026-12-09/"
+      },
+      {
+        "id": "news--paraguay-december-storm-power-death-update-20261210",
+        "delta": "10日上午仍约有29万个用电账户受影响",
+        "source": "https://www.abc.com.py/internacionales/2026/12/10/unos-290000-clientes-estan-sin-electricidad-en-paraguay-tras-temporal-que-deja-12-muertos/"
+      },
+      {
+        "id": "news--paraguay-grid-138000-outages-20261210",
+        "delta": "当晚还有13.8万个账户断电，复电比例约75%",
+        "source": "https://www.abc.com.py/nacionales/2026/12/10/casi-140000-hogares-y-comercios-siguen-sin-luz-pese-al-75-de-reposicion-que-anuncia-la-ande/",
+        "check": "电力部门此前希望当天恢复九成供电。截至当地20时，还差约15个百分点。"
+      },
+      {
+        "id": "news--paraguay-storm-emergency-expanded-concepcion-san-pedro-20261210",
+        "delta": "紧急状态扩至首都和7个省",
+        "source": "https://www.ultimahora.com/ejecutivo-amplia-declaracion-de-emergencia-por-temporal-e-incluye-a-concepcion-y-san-pedro"
+      },
+      {
+        "id": "news--paraguay-december-storm-police-13-linked-deaths-20261211",
+        "delta": "警方列出13例相关死亡，区分直接与可能间接原因",
+        "source": "https://www.abc.com.py/policiales/2026/12/11/temporal-policia-sube-a-13-los-fallecidos-vinculados/",
+        "check": "其中8例直接归因于风暴，另5例仍列为可能间接相关。不能将13例全部算作直接死亡。"
+      }
+    ],
+    "through": "2026-12-12T11:21:00+00:00"
+  },
+  "sri-lanka-cyclone-kaani": {
+    "label": "斯里兰卡持续强降雨",
+    "match": [
+      "洪水",
+      "强降雨",
+      "恶劣天气",
+      "卡尼"
+    ],
+    "nodes": [
+      {
+        "id": "news--sri-lanka-kaani-flood-impact-20261209",
+        "delta": "14个地区受影响，2,412人在安置中心避险",
+        "source": "https://www.dailymirror.lk/breaking-news/Cyclone-Kaani-affects-over-23-000-people-in-14-districts/108-356801"
+      },
+      {
+        "id": "news--sri-lanka-severe-weather-41159-affected-20261210",
+        "delta": "统计范围扩大至22个地区，累计影响41,159人",
+        "source": "https://dailynews.lk/2026/12/11/breaking-news/1056419/over-41000-people-affected-by-adverse-weather-in-22-districts/"
+      },
+      {
+        "id": "news--sri-lanka-severe-weather-88138-affected-20261212",
+        "delta": "23个地区累计影响88,138人，东部洪水导致道路中断",
+        "source": "https://hirunews.lk/en/506690/88138-people-in-23-districts-affected-by-adverse-weather-9244-in-shelters",
+        "check": "两次通报相差46,979人。数字覆盖的地区和统计时段都扩大了，不能把差额当作一天新增。"
+      }
+    ],
+    "through": "2026-12-12T11:21:00+00:00"
+  },
+  "maldives-cyclone-kaani": {
+    "label": "气旋卡尼穿越马尔代夫",
+    "match": [
+      "卡尼",
+      "Kaani"
+    ],
+    "nodes": [
+      {
+        "id": "news--maldives-kaani-national-disaster-20261210",
+        "delta": "总统宣布全国进入灾害状态",
+        "source": "https://presidency.gov.mv/Press/Article/37854"
+      },
+      {
+        "id": "news--maldives-kaani-landfall-evacuation-5754-20261211",
+        "delta": "气旋从拉穆环礁附近穿过，5,754人转移",
+        "source": "https://maldivestoday.com/environment/cyclone-kaani-crosses-maldives-kadhdhoo-shelters"
+      },
+      {
+        "id": "news--maldives-kaani-green-alert-recovery-20261212",
+        "delta": "卡尼减弱远离，全国气象警报调回绿色",
+        "source": "https://cap.meteorology.gov.mv/rss/alerts/3523",
+        "check": "气旋如预报穿过群岛。气象警报已经调低，岛屿受损情况仍在评估。"
+      }
+    ],
+    "through": "2026-12-12T11:21:00+00:00"
+  },
+  "serbia-baric-industrial-explosion-202612": {
+    "label": "塞尔维亚巴里奇工厂爆炸",
+    "match": [
+      "巴里奇"
+    ],
+    "nodes": [
+      {
+        "id": "news--serbia-baric-factory-explosion-evacuation-20261212",
+        "delta": "当地要求全镇撤离，急诊中心首批接收约300人",
+        "source": "https://obrenovac.rs/proglasena-vanredna-situacija-u-obrenovcu-u-toku-evakuacija-gradjana-iz-barica/"
+      },
+      {
+        "id": "news--serbia-baric-explosion-citywide-patients-over-600-20261212",
+        "delta": "贝尔格莱德多家机构累计为逾600人提供诊疗",
+        "source": "https://rts.rs/vesti/hronika/6105223/vise-od-600-pacijenata-zbrinuto-nakon-tragedije-u-baricu-svi-raspolozivi-zdravstveni-kapaciteti-angazovani.html"
+      },
+      {
+        "id": "news--serbia-baric-explosion-official-confirms-firefighter-death-20261212",
+        "delta": "应急部门确认有人遇难，逐户排查开始",
+        "source": "https://www.b92.net/info/hronika/292878/ima-mrtvih-u-eksploziji-u-baricu/vest",
+        "check": "此前的医院数字是接诊人数。应急部门首次确认死亡，尚未公布遇难总数。"
+      }
+    ],
+    "through": "2026-12-12T11:21:00+00:00"
+  },
+  "south-korea-chief-justice-impeachment": {
+    "label": "韩国大法院院长弹劾案",
+    "match": [
+      "曹喜大",
+      "代院长",
+      "院长弹劾"
+    ],
+    "nodes": [
+      {
+        "id": "news--south-korea-chief-justice-impeachment-vote-scheduled-20261210",
+        "delta": "国会确定弹劾动议表决日",
+        "source": "https://en.yna.co.kr/view/AEN20261210005051315"
+      },
+      {
+        "id": "news--south-korea-national-assembly-passes-chief-justice-impeachment-20261210",
+        "delta": "169票赞成，曹喜大职权暂停",
+        "source": "https://www.reuters.com/world/asia-pacific/south-korea-parliament-votes-impeach-supreme-court-chief-justice-2026-12-10/",
+        "check": "国会表决已有结果。是否免职，仍待宪法法院裁决。"
+      },
+      {
+        "id": "news--south-korea-acting-chief-justice-calls-emergency-meeting-20261211",
+        "delta": "代院长召集紧急会议，研究合议庭运作",
+        "source": "https://www.yna.co.kr/view/AKR20261211126500004"
+      }
+    ],
+    "through": "2026-12-12T11:21:00+00:00"
+  },
+  "reko-diq-project": {
+    "label": "巴基斯坦雷科迪克矿区事件",
+    "match": [
+      "Reko",
+      "Diq",
+      "雷科迪克",
+      "铜金矿"
+    ],
+    "nodes": [
+      {
+        "id": "news--pakistan-reko-diq-security-incident-20261205",
+        "delta": "矿企确认项目遇袭",
+        "source": "https://www.barrick.com/English/news/news-details/2026/barrick-confirms-security-incident-at-reko-diq-project-in-pakistan/default.aspx"
+      },
+      {
+        "id": "news--reko-diq-hostage-rescue-update-20261205",
+        "delta": "地方政府称950人获得安全保障，救援仍在继续",
+        "source": "https://www.dawn.com/news/2049174/at-least-5-people-including-security-personnel-martyred-in-terrorist-attack-on-reko-diq-mining-camp-govt"
+      },
+      {
+        "id": "news--reko-diq-rescue-conclusion-20261205",
+        "delta": "政府宣布救援结束，逾千名员工疏散",
+        "source": "https://www.radio.gov.pk/05-12-2026/reko-diq-rescue-operation-successfully-concluded"
+      },
+      {
+        "id": "news--reko-diq-barrick-operations-suspension-20261205",
+        "delta": "矿业公司宣布全面暂停运营",
+        "source": "https://www.barrick.com/English/news/news-details/2026/barrick-confirms-fatalities-following-attack-at-reko-diq/default.aspx",
+        "check": "人员疏散已经结束，矿区没有随即复工。公司尚未披露恢复运营的日期。"
+      },
+      {
+        "id": "news--reko-diq-unsc-condemnation-20261207",
+        "delta": "联合国安理会发表声明，呼吁合作追责",
+        "source": "https://www.radio.gov.pk/08-12-2026/unsc-strongly-condemns-terrorist-attack-on-reko-diq-project"
+      }
+    ],
+    "through": "2026-12-12T11:21:00+00:00"
+  },
+  "public-sector-cyber-resilience": {
+    "label": "南非港口作业恢复",
+    "match": [
+      "Transnet",
+      "南非港口",
+      "南非码头"
+    ],
+    "nodes": [
+      {
+        "id": "news--transnet-port-cyber-force-majeure-20261206",
+        "delta": "五座集装箱码头受影响，运营商宣布不可抗力",
+        "source": "https://www.sabcnews.com/sabcnews/transnet-contains-cyber-threat-but-port-operations-remain-disrupted/"
+      },
+      {
+        "id": "news--transnet-port-restoration-forecast-20261207",
+        "delta": "运营商预计7日结束前恢复受影响码头运营",
+        "source": "https://www.reuters.com/world/africa/south-africas-transnet-expects-full-port-terminal-operations-resume-after-2026-12-07/"
+      },
+      {
+        "id": "news--transnet-container-operations-70-percent-20261208",
+        "delta": "8日公布的整体作业能力约为七成",
+        "source": "https://www.reuters.com/world/africa/south-africas-transnet-says-force-majeure-remains-place-container-terminals-2026-12-08/",
+        "check": "恢复运营和恢复全部运力是两件事。公开数字能说明作业能力尚未恢复到原有水平，不能据此推算复开的码头数量。"
+      }
+    ],
+    "through": "2026-12-12T11:21:00+00:00"
+  },
+  "india-bangladesh-water-sharing": {
+    "label": "印孟恒河分水条约",
+    "match": [
+      "恒河",
+      "分水"
+    ],
+    "nodes": [
+      {
+        "id": "news--india-bangladesh-ganges-treaty-renewal-20261208",
+        "delta": "旧约即将到期，孟方保留国际调解选项",
+        "source": "https://www.reuters.com/world/india/india-bangladesh-face-fresh-diplomatic-challenge-water-treaty-set-expire-2026-12-08/"
+      },
+      {
+        "id": "news--india-bangladesh-ganges-water-treaty-lapse-20261212",
+        "delta": "30年条约届满，两国未公布接续协议",
+        "source": "https://www.thehindu.com/news/national/what-next-after-lapse-of-ganga-water-treaty-explained/article71805238.ece",
+        "check": "此前谈判能否赶在到期前完成已有答案。接下来的问题是枯水期如何分水。"
+      }
+    ],
+    "through": "2026-12-12T11:21:00+00:00"
+  },
+  "saxony-anhalt-state-election-2026": {
+    "label": "德国萨克森-安哈尔特州州长选举",
+    "match": [
+      "西格蒙德",
+      "州长"
+    ],
+    "nodes": [
+      {
+        "id": "news--saxony-anhalt-spd-greens-cdu-candidate-20261207",
+        "delta": "社民党和绿党转而支持基民盟候选人",
+        "source": "https://www.tagesschau.de/eilmeldung/sachsen-anhalt-ministerpraesident-wahl-102.html"
+      },
+      {
+        "id": "news--saxony-anhalt-first-premier-ballot-fails-20261208",
+        "delta": "首轮无人过半，西格蒙德差一票",
+        "source": "https://www.reuters.com/world/germanys-far-right-afd-party-bids-win-power-saxony-anhalt-2026-12-08/"
+      },
+      {
+        "id": "news--saxony-anhalt-second-premier-ballot-siegmund-20261208",
+        "delta": "第二轮西格蒙德获44票，当选州长",
+        "source": "https://www.theguardian.com/world/live/2026/dec/08/saxony-anhalt-germany-afd-far-right-state-government-premier-sweden-zelenskyy-ukraine-finland-europe-latest-news-updates",
+        "check": "过半门槛仍是42票。他比首轮多得3票，选票无法说明谁改变了投票选择。"
+      }
+    ],
+    "through": "2026-12-12T11:21:00+00:00"
+  },
+  "brazil-fiscal-policy": {
+    "label": "巴西财政约束修宪",
+    "match": [
+      "修宪",
+      "宪法修正案",
+      "债务率"
+    ],
+    "nodes": [
+      {
+        "id": "news--brazil-fiscal-balance-constitutional-amendment-20261207",
+        "delta": "政府提议把支出增长上限与债务率挂钩",
+        "source": "https://www.gov.br/secom/pt-br/acompanhe-a-secom/noticias/2026/12/nova-etapa-de-plano-fiscal-equilibra-contas-e-amplia-investimentos-sem-cortar-direitos"
+      },
+      {
+        "id": "news--brazil-fiscal-constitutional-amendment-143-promulgated-20261211",
+        "delta": "国会公布第143号宪法修正案",
+        "source": "https://www12.senado.leg.br/noticias/materias/2026/12/11/congresso-promulga-emenda-do-ajuste-que-pode-poupar-r-1-trilhao-em-10-anos",
+        "check": "规则已从提案变为正式修正案。2027年预算是否收紧，还要比较2025年和2026年的债务率。"
+      }
+    ],
+    "through": "2026-12-12T11:21:00+00:00"
+  },
+  "colombia-internal-security": {
+    "label": "哥伦比亚帕斯托袭击案",
+    "match": [
+      "帕斯托"
+    ],
+    "nodes": [
+      {
+        "id": "news--colombia-pasto-president-attack-civilian-deaths-20261209",
+        "delta": "总统要求调查帕斯托袭击，两名平民遇难",
+        "source": "https://www.presidencia.gov.co/prensa/Paginas/Presidente-Abelardo-De-La-Espriella-denuncia-atentado-con-dron-durante-su-llegada-a-Pasto-una-mujer-murio-20261209.aspx"
+      },
+      {
+        "id": "news--colombia-pasto-president-attack-four-arrests-20261210",
+        "delta": "警方确认拘捕四名嫌疑人",
+        "source": "https://elpais.com/america-colombia/2026-12-10/la-policia-captura-a-cuatro-hombres-por-el-atentado-contra-abelardo-de-la-espriella-en-pasto.html"
+      }
+    ],
+    "through": "2026-12-12T11:21:00+00:00"
+  }
+}

@@ -42,6 +42,8 @@ pages = ["", "?view=all&r=24h", "?view=voices", "?view=companies",
          "articles/news--us-medicaid-26-states-work-requirement-grace-period-20261211/",
          "articles/voice--voices-20261212t10z-1/", "articles/company--company-event-2026-12-12-cnecc-002/"]
 pages += [f"articles/{k}/" for k,v in edits.items() if ("visual" in v or "timeline" in v) and f"articles/{k}/" not in pages]
+pages += ["?view=events&tab=series","articles/news--gambia-election-national-result-20261206/",
+          "articles/news--sri-lanka-severe-weather-88138-affected-20261212/"]
 widths = [320, 375, 390, 430, 740, 768, 1024, 1440]
 with ThreadingHTTPServer(("127.0.0.1", 0), partial(Silent, directory=str(root))) as server, sync_playwright() as pw:
     Thread(target=server.serve_forever, daemon=True).start()
@@ -60,7 +62,11 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Silent, directory=str(root)))
         for width in widths:
             page.set_viewport_size({"width":width,"height":820})
             overflow = page.evaluate("document.documentElement.scrollWidth - innerWidth")
-            assert overflow <= 1, (path, width, overflow)
+            if overflow > 1:
+                elements = page.evaluate("""Array.from(document.querySelectorAll('#app *'))
+                    .filter(n => n.getBoundingClientRect().right > innerWidth+1).slice(0,6)
+                    .map(n => [n.tagName,n.className, n.textContent.slice(0,30)])""")
+                raise AssertionError((path, width, overflow, elements))
             if article:
                 assert page.locator(".article .body").first.bounding_box()["width"] <= min(width, 701)
                 assert page.locator(".article-citations a").count(), path
@@ -115,6 +121,32 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Silent, directory=str(root)))
     page.locator("a[aria-label='返回上一篇']").click()
     page.wait_for_function("(y) => location.pathname.endsWith('/company--tsmc-november-revenue-2026-12-10/') && document.querySelector('details[data-entry=sources][open]') && Math.abs(scrollY-y) <= 2", arg=before)
     assert page.locator(".reading-next").first.is_visible()
+    listing = json.loads((root/"tracking.json").read_text())["series"]
+    for row in listing:
+        assert len(set(i["contentId"] for i in row["steps"])) == len(row["steps"])
+        for entry in row["steps"]:
+            data = json.loads((root/"articles"/entry["contentId"]/"item.json").read_text())
+            assert data["series"]["id"] == row["id"]
+    sample = next(s for s in listing if s["id"] == "gambia-election-2026")
+    first,second = sample["steps"][:2]
+    page.evaluate("localStorage.removeItem('gnd.read.v1');localStorage.removeItem('gnd.series.v1')")
+    page.goto(base+"articles/"+first["contentId"]+"/")
+    page.wait_for_function("document.querySelector('.desk-figure img')?.naturalWidth > 0")
+    assert page.locator(".series-strip summary b").inner_text() == f"1 / {sample['count']}"
+    page.locator(".series-strip summary").click()
+    assert page.locator(".series-strip li").count() == len(sample["steps"])
+    page.locator(".series-end h3 a").click()
+    page.wait_for_function("id => location.pathname.includes(id) && document.querySelector('.series-strip summary b')?.textContent.startsWith('2 /')",arg=second["contentId"])
+    assert "上次读后新增" not in page.locator(".series-brief").inner_text()
+    page.goto(base+"?view=events&tab=series")
+    row=page.locator(".series-row").filter(has_text=sample["label"])
+    assert row.locator(".series-action").get_attribute("data-content-id") == sample["steps"][2]["contentId"]
+    page.evaluate("([key,ids]) => localStorage.setItem('gnd.series.v1',JSON.stringify([[key,ids]]))",
+                  [sample["id"], [second["windowEnd"],first["contentId"],second["contentId"]]])
+    page.reload()
+    assert "上次读后新增" in row.locator(".tagline").inner_text()
+    row.locator(".series-action").click()
+    page.wait_for_function("id=>location.pathname.includes(id) && document.querySelector('.series-brief')?.textContent.includes('上次读后新增')",arg=sample["steps"][2]["contentId"])
     assert not errors, errors
     print(f"{len(pages)*len(widths)} responsive checks passed")
     browser.close()

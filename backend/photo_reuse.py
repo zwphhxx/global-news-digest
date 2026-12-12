@@ -39,7 +39,7 @@ def photo_priority(photo):
     if not photo or not all(photo.get(key) for key in ("url", "credit", "license")):
         return 0
     kind, label = photo.get("kind"), photo.get("label", "")
-    if kind == "editorial-illustration" and photo.get("alt") and re.match(r"AI\s*主题插画", label):
+    if kind == "editorial-illustration" and photo.get("alt") and re.match(r"AI\s*(?:主题插画|原理示意)", label):
         return 0.5
     if re.search("数据图|海温图|图表|图解|截图|要点图|要点卡|摘要卡|信息图|文字卡|示意图", label):
         return 0
