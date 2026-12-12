@@ -274,7 +274,7 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Silent, directory=str(root)))
                     const painted=Math.min(b.width,b.height*el.naturalWidth/el.naturalHeight);
                     return Math.abs(c.width-painted)<2 && Math.abs(c.left-b.left-(b.width-painted)/2)<2;
                 }"""), width
-    stream.wait_for_function("Array.from(document.images).every(img=>img.complete)")
+    stream.wait_for_function("Array.from(document.images).every(img=>img.loading==="lazy" || img.complete)")
     check_responsive()
     # Compare the first-screen composition against the two prototype canvases.
     # A side-by-side magazine layout also passes horizontal overflow checks.
@@ -301,7 +301,11 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Silent, directory=str(root)))
     predicted = stream.locator("#next .next").text_content().removesuffix(" →")
     assert predicted and predicted in preview.get_attribute("aria-label")
     bookmark = stream.locator("[data-act=bookmark]:visible")
+    hero.locator("[data-act=photo]").click()
+    assert stream.locator("#photo figcaption").is_visible()
+    stream.keyboard.press("Escape")
     bookmark.click()
+    assert sample["id"] in stream.evaluate("JSON.parse(localStorage.getItem('global-news-content-saved-v2')).items")
     assert bookmark.get_attribute("aria-pressed") == "true"
     preview.click()
     stream.wait_for_function("t=>document.querySelector('.immersive h1')?.textContent===t", arg=predicted)
@@ -317,7 +321,7 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Silent, directory=str(root)))
     # A scroll alone must not advance. Only a second vertical gesture at the end does.
     stream.set_viewport_size({"width":390,"height":750})
     start_url = stream.url
-    stream.wait_for_function("Array.from(document.images).every(img=>img.complete)")
+    stream.wait_for_function("Array.from(document.images).every(img=>img.loading==="lazy" || img.complete)")
     stream.evaluate("scrollTo(0,document.documentElement.scrollHeight)")
     stream.wait_for_function("innerHeight+scrollY>=document.documentElement.scrollHeight-8")
     assert stream.url == start_url
@@ -342,7 +346,9 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Silent, directory=str(root)))
         seen.add(stream.url)
         stream.locator("#next .next").click()
     stream.locator("#next .next").wait_for()
-    stream.get_by_role("button",name="阅读偏好").click()
+    # The phone cover uses its sequence number to open the contents and preferences.
+    stream.locator("#position").click()
+    assert stream.locator("#toc button[aria-current=step]").count() == 1
     stream.locator("#fields button").first.click()
     assert stream.locator("#personal").is_checked()
     stream.locator("dialog form button").click()
@@ -352,7 +358,7 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Silent, directory=str(root)))
     stream.locator("nav [data-act=magazine]").click()
     stream.locator(".catalog .cover").wait_for()
     assert hero.count() == 0
-    stream.wait_for_function("Array.from(document.images).every(img=>img.complete)")
+    stream.wait_for_function("Array.from(document.images).every(img=>img.loading==="lazy" || img.complete)")
     check_responsive()
     stream.emulate_media(color_scheme="dark")
     stream.locator("nav [data-act=explore]").click()
