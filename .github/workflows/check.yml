@@ -81,8 +81,8 @@ jobs:
                   files.extend(thumbnails)
                   break
 
-          if os.environ["GITHUB_EVENT_NAME"] == "workflow_dispatch":
-              files.extend(["news-data.json", "company-reports.json", "voices-reports.json", "search-news.json", "search-voice.json", "search-company.json"])
+          # Keep the same release contract for scheduled, push and manual builds.
+          files.extend(["news-data.json", "company-reports.json", "voices-reports.json", "search-news.json", "search-voice.json", "search-company.json"])
           hashes = {filename: hashlib.sha256((root / filename).read_bytes()).hexdigest() for filename in files}
           release = {"commit": os.environ["GITHUB_SHA"], "sha256": hashes}
           (root / "reader-release.json").write_text(json.dumps(release, sort_keys=True) + "\n", encoding="utf-8")
@@ -128,7 +128,7 @@ jobs:
               return hashlib.sha256(data).hexdigest()
 
           def download(filename, attempt):
-              with urlopen(f"{base}/{filename}?revision={commit}&check={attempt}", timeout=15) as response:
+              with urlopen(f"{base}/{filename}?revision={commit}&run={os.environ['GITHUB_RUN_ID']}-{os.environ['GITHUB_RUN_ATTEMPT']}&check={attempt}", timeout=15) as response:
                   return response.read()
 
           for attempt in range(1, 13):
