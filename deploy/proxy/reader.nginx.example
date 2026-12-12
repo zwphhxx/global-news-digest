@@ -1,10 +1,12 @@
 # Include only inside http {} after replacing the example hostname and TLS paths.
 limit_req_zone $binary_remote_addr zone=gnd_join:1m rate=5r/m;
+limit_req_zone $binary_remote_addr zone=gnd_admin:1m rate=2r/s;
 upstream gnd_reader {
     server unix:/run/gnd-proxy/reader.sock;
 }
 server {
     listen 443 ssl;
+    listen [::]:443 ssl;
     server_name news.example.org;
     ssl_certificate /etc/nginx/certs/news.example.org/fullchain.pem;
     ssl_certificate_key /etc/nginx/certs/news.example.org/privkey.pem;
@@ -20,6 +22,10 @@ server {
     proxy_set_header Connection close;
     proxy_read_timeout 15s;
     limit_req_status 429;
+    location = /_admin {
+        limit_req zone=gnd_admin burst=20 nodelay;
+        proxy_pass http://gnd_reader;
+    }
     location = /_join {
         limit_req zone=gnd_join burst=10 nodelay;
         proxy_pass http://gnd_reader;

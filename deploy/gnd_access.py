@@ -1,4 +1,4 @@
-"""Loopback or socket-activated HTTPS proxy. Administration stays on the host."""
+"""Private reader. Only the host can issue a one-time owner login code."""
 from contextlib import closing, contextmanager
 from http import cookies
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -21,10 +21,11 @@ import time
 
 import gnd_sync
 
+mimetypes.add_type('image/webp', '.webp')
 STATE=Path('/var/lib/gnd-reader')
 PORT=18764
 LIFE=90*86400
-PROXY_SOCKET='/run/gnd-proxy/reader.sock'
+PROXY_SOCKET=os.environ.get('GND_SOCKET_PATH','/run/gnd-proxy/reader.sock')
 
 
 def proxy_host(host):
@@ -81,6 +82,9 @@ class Members:
             CREATE TABLE IF NOT EXISTS people(name TEXT PRIMARY KEY, active INTEGER);
             CREATE TABLE IF NOT EXISTS grants(token TEXT PRIMARY KEY, name TEXT, kind TEXT, expires INTEGER);
             CREATE INDEX IF NOT EXISTS byname ON grants(name);
+            CREATE TABLE IF NOT EXISTS owner_access(
+                token TEXT PRIMARY KEY, kind TEXT NOT NULL, expires INTEGER NOT NULL
+            );
             """)
 
     @contextmanager
@@ -94,6 +98,7 @@ class Members:
         code=secrets.token_urlsafe(32)
         now=int(time.time())
         with self.connect() as db:
+            db.execute('BEGIN IMMEDIATE')
             db.execute('DELETE FROM grants WHERE expires<=?',(now,))
             db.execute('INSERT OR IGNORE INTO people VALUES (?,1)',(name,))
             if not db.execute('SELECT active FROM people WHERE name=?',(name,)).fetchone()[0]:
@@ -103,6 +108,29 @@ class Members:
                 raise ValueError('Device limit reached')
             db.execute("INSERT INTO grants VALUES (?,?,'invite',?)",(hashcode(code),name,now+86400))
         return code
+
+    def owner_code(self):
+        code = secrets.token_urlsafe(24)
+        with self.connect() as db:
+            db.execute("DELETE FROM owner_access WHERE kind='code' OR expires<=?", (time.time(),))
+            db.execute("INSERT INTO owner_access VALUES (?, 'code', ?)",
+                       (hashcode(code), int(time.time()) + 600))
+        return code
+
+    def owner_login(self, code):
+        session = secrets.token_urlsafe(32)
+        now = int(time.time())
+        with self.connect() as db:
+            result = db.execute("""UPDATE owner_access SET token=?, kind='session', expires=?
+                WHERE kind='code' AND token=? AND expires>?""",
+                (hashcode(session), now + 7*86400, hashcode(code), now))
+            if result.rowcount:
+                return session
+
+    def is_owner(self, session):
+        with self.connect() as db:
+            return bool(db.execute("""SELECT 1 FROM owner_access WHERE token=?
+                AND kind='session' AND expires>?""", (hashcode(session), time.time())).fetchone())
 
     def redeem(self,code):
         now=int(time.time())
@@ -149,7 +177,8 @@ class Gate(BaseHTTPRequestHandler):
         self.send_header('X-Robots-Tag','noindex, nofollow, noarchive')
         self.send_header('Cache-Control','private, no-store')
         self.send_header('X-Content-Type-Options','nosniff')
-        self.send_header('Referrer-Policy','no-referrer')
+        # Form submissions need a non-null Origin for the same-origin check.
+        self.send_header('Referrer-Policy','same-origin')
         self.send_header('Content-Security-Policy',"frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'")
         super().end_headers()
 
@@ -173,13 +202,61 @@ class Gate(BaseHTTPRequestHandler):
             return hosts==[self.server.proxy_host] and protocols==['https']
         return not protocols and hosts in ([f'127.0.0.1:{PORT}'],[f'localhost:{PORT}'])
 
-    def token(self):
+    def token(self, name=None):
         jar=cookies.SimpleCookie()
         try:
             jar.load(self.headers.get('Cookie',''))
-            return jar[self.cookie_name].value
+            return jar[name or self.cookie_name].value
         except (KeyError,cookies.CookieError):
             return ''
+
+    def owner_action(self, payload):
+        if not self.server.proxy_host or self.headers.get_content_type() != 'application/x-www-form-urlencoded':
+            return self.send(403)
+        fields = parse_qs(payload.decode('utf-8', 'replace'))
+        action = fields.get('action', [''])[0]
+        members = self.server.members
+        session = self.token('__Host-gnd-owner')
+
+        def reply(data, status=200, cookie=None):
+            body = json.dumps(data, ensure_ascii=False).encode()
+            self.send_response(status)
+            if cookie is not None:
+                age = 7*86400 if cookie else 0
+                self.send_header('Set-Cookie', f'__Host-gnd-owner={cookie}; Path=/; Secure; '
+                                 f'HttpOnly; SameSite=Strict; Max-Age={age}')
+            self.send_header('Content-Type', 'application/json; charset=utf-8')
+            self.send_header('Content-Length', str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+
+        if action == 'login':
+            code = fields.get('code', [''])[0].strip()
+            token = members.owner_login(code)
+            if not token:
+                return reply({'error':'登录码无效或已过期'}, 401)
+            return reply({'people': members.report()}, cookie=token)
+        if not members.is_owner(session):
+            return reply({'error':'请重新登录'}, 401)
+        if action == 'logout':
+            with members.connect() as db:
+                db.execute('DELETE FROM owner_access WHERE token=?', (hashcode(session),))
+            return reply({}, cookie='')
+        name = fields.get('name', [''])[0].strip()
+        result = {}
+        if action == 'invite':
+            try:
+                result['url'] = invite_url(self.server.proxy_host, members.issue(name))
+            except ValueError as error:
+                messages = {'Device limit reached':'已达三台设备，请先在旧设备退出',
+                            'Revoked reader':'此昵称已撤销，请使用新昵称'}
+                return reply({'error':messages.get(str(error), '昵称限 1–40 个汉字、字母、数字或 . _ -')}, 400)
+        elif action == 'revoke' and name:
+            members.revoke(name)
+        elif action != 'list':
+            return reply({'error':'请求无效'}, 400)
+        result['people'] = members.report()
+        return reply(result)
 
     def do_POST(self):
         # Drain a small, bounded form before a rejection or redirect. The client
@@ -195,6 +272,8 @@ class Gate(BaseHTTPRequestHandler):
         scheme='https://' if self.server.proxy_host else 'http://'
         if not self.host_ok() or self.headers.get_all('Origin',[])!=[scheme+self.headers['Host']]:
             return self.send(403)
+        if self.path=='/_admin':
+            return self.owner_action(payload)
         if self.path=='/_logout':
             with self.server.members.connect() as db:
                 db.execute("DELETE FROM grants WHERE token=? AND kind='session'",(hashcode(self.token()),))
@@ -214,6 +293,8 @@ class Gate(BaseHTTPRequestHandler):
         if not self.host_ok():
             return self.send(403)
         path=unquote(urlsplit(self.path).path)
+        if path=='/_admin' and self.server.proxy_host:
+            return self.send(200, Path(__file__).with_name('friends.html').read_text(encoding='utf-8'))
         if path=='/_activation.js':
             return self.send(200,JS,'text/javascript')
         if path=='/_invite' or not self.server.members.allowed(self.token()):
@@ -253,7 +334,9 @@ def admin(members,host):
                         continue
                     conn.settimeout(3)
                     action,name=json.loads(conn.recv(1024))
-                    if action=='invite':
+                    if action=='owner-code' and host:
+                        result=members.owner_code()
+                    elif action=='invite':
                         result=invite_url(host,members.issue(name))
                     elif action=='revoke':
                         members.revoke(name)
@@ -263,7 +346,7 @@ def admin(members,host):
                     elif action=='status':
                         result=json.loads((STATE/'current/sync.json').read_bytes())
                     elif action=='test':
-                        result=smoke(members,host)
+                        result=smoke(members,host,os.getenv('GND_TEST_SOCKET', PROXY_SOCKET))
                     else:
                         result='Unknown command'
                     conn.sendall(json.dumps(result,ensure_ascii=False).encode())

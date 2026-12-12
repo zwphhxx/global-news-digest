@@ -37,6 +37,23 @@ class PrivateReader(unittest.TestCase):
             old=m.issue('another')
         self.assertIsNone(m.redeem(old))
 
+    def test_owner_is_separate_single_use_and_expires(self):
+        members = self.members
+        invite = members.issue('reader')
+        code = members.owner_code()
+        self.assertIsNone(members.owner_login(invite))
+        self.assertIsNone(members.redeem(code))
+        self.assertFalse(members.is_owner(members.redeem(invite)))
+        token = members.owner_login(code)
+        self.assertIsNone(members.owner_login(code))
+        self.assertTrue(members.is_owner(token))
+        self.assertFalse(members.allowed(token))
+        with patch('gnd_access.time.time', return_value=1):
+            expired = members.owner_code()
+        self.assertIsNone(members.owner_login(expired))
+        with patch('gnd_access.time.time', return_value=10**10):
+            self.assertFalse(members.is_owner(token))
+
     def test_verified_incremental_update_keeps_previous_on_corruption(self):
         seed=self.state/'seed'
         seed.mkdir()
@@ -142,6 +159,8 @@ class PrivateReader(unittest.TestCase):
                 headers['X-Forwarded-Proto']=proto
             client.request('POST',path,'code='+code,headers)
             r=client.getresponse()
+            # A no-referrer form emits Origin: null and fails on real browsers.
+            self.assertEqual(r.getheader('Referrer-Policy'), 'same-origin')
             r.read()
             client.close()
             return r.status,r.getheader('Set-Cookie')
