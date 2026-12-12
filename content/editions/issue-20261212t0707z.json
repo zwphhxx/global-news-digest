@@ -1,0 +1,497 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261212t0707z",
+  "windowStart": "2026-12-12T06:19:00Z",
+  "windowEnd": "2026-12-12T07:07:00Z",
+  "publishedAt": "2026-12-12T07:07:31Z",
+  "label": "北京时间12月12日15时全球新闻动态",
+  "counts": {
+    "S": 0,
+    "A": 4,
+    "B": 1,
+    "C": 0
+  },
+  "total": 5,
+  "crossWindowCount": 5,
+  "story_ids": [
+    "us-senate-funding-final-passage-82-14-20261211",
+    "india-bangladesh-ganges-water-treaty-lapse-20261212",
+    "us-federal-court-stays-hud-mixed-status-housing-rule-20261211",
+    "china-cma-snow-ice-emergency-level-three-20261212",
+    "maldives-kaani-green-alert-recovery-20261212"
+  ],
+  "stories": [
+    {
+      "id": "us-senate-funding-final-passage-82-14-20261211",
+      "level": "A",
+      "channel": "宏观经济",
+      "region": "北美",
+      "title": "美国参议院82票对14票通过临时拨款案",
+      "summary": "美国参议院12月11日以82票赞成、14票反对通过众议院修订后的临时拨款案。法案拟将多数联邦机构的资金延至2027年3月19日。",
+      "source": "美国参议院期刊记者席",
+      "url": "https://www.periodicalpress.senate.gov/friday-december-11-2026/",
+      "sources": [
+        {
+          "name": "美联社，核对通过、预算期限与总统表态",
+          "url": "https://apnews.com/article/shutdown-senate-house-spending-trump-government-f9c60caef79b0dda325e992fea08aa74"
+        },
+        {
+          "name": "阿纳多卢通讯社，核对两院表决及资金期限",
+          "url": "https://www.aa.com.tr/en/americas/us-senate-passes-government-funding-bill-sends-it-to-trump-for-signature/4156442"
+        }
+      ],
+      "topic": {
+        "id": "us-federal-budget-2026",
+        "label": "美国联邦拨款与预算"
+      },
+      "reported": "2026-12-11",
+      "event": "2026年12月11日，美国参议院完成最终表决",
+      "update": "跨窗口补报。参议院在先前85票对14票的程序性投票后完成最终表决，同意众议院修订文本。",
+      "crossWindow": true,
+      "status": "国会已通过文本，总统签署状态待核。",
+      "background": "众议院12月9日以344票对74票通过修订文本，参院领导层随后放弃推动范围更广的拨款包。",
+      "why": "若签署生效，法案将把多数机构的拨款截止日延后，国会可利用这段时间继续谈判全年预算。",
+      "impactScope": "涉及多数联邦机构的临时资金，以及法案标题所列的国会、军事建设和退伍军人事务拨款。",
+      "impact": "两院已通过相同版本。本次核实的文件和报道尚不能独立确定总统已签署，也无法据此核定各机构在原时限后的实际运行情况。",
+      "watch": "留意白宫签署公告与国会法案状态更新。",
+      "evidence": "参议院记录确认最终票数；美联社和阿纳多卢通讯社分别报道送交总统及拨款期限。",
+      "contextSources": {
+        "background": [
+          "https://apnews.com/article/shutdown-senate-house-spending-trump-government-f9c60caef79b0dda325e992fea08aa74",
+          "https://www.aa.com.tr/en/americas/us-senate-passes-government-funding-bill-sends-it-to-trump-for-signature/4156442"
+        ],
+        "why": [
+          "https://apnews.com/article/shutdown-senate-house-spending-trump-government-f9c60caef79b0dda325e992fea08aa74",
+          "https://www.aa.com.tr/en/americas/us-senate-passes-government-funding-bill-sends-it-to-trump-for-signature/4156442"
+        ],
+        "impactScope": [
+          "https://www.periodicalpress.senate.gov/friday-december-11-2026/",
+          "https://www.aa.com.tr/en/americas/us-senate-passes-government-funding-bill-sends-it-to-trump-for-signature/4156442"
+        ],
+        "impact": [
+          "https://www.periodicalpress.senate.gov/friday-december-11-2026/",
+          "https://apnews.com/article/shutdown-senate-house-spending-trump-government-f9c60caef79b0dda325e992fea08aa74",
+          "https://www.aa.com.tr/en/americas/us-senate-passes-government-funding-bill-sends-it-to-trump-for-signature/4156442"
+        ],
+        "evidence": [
+          "https://www.periodicalpress.senate.gov/friday-december-11-2026/",
+          "https://apnews.com/article/shutdown-senate-house-spending-trump-government-f9c60caef79b0dda325e992fea08aa74",
+          "https://www.aa.com.tr/en/americas/us-senate-passes-government-funding-bill-sends-it-to-trump-for-signature/4156442"
+        ]
+      },
+      "glossary": [
+        {
+          "term": "临时拨款案",
+          "definition": "美国国会在正式拨款尚未完成时，用于为政府机构提供一定期限资金的立法措施。",
+          "url": "https://en.wikipedia.org/wiki/Continuing_resolution",
+          "aliases": []
+        }
+      ],
+      "eventIdentity": {
+        "subject": "美国参议院",
+        "action": "以82票对14票同意H.R.1520众议院修订文本",
+        "date": "2026-12-11",
+        "sourceUrl": "https://www.periodicalpress.senate.gov/friday-december-11-2026/"
+      },
+      "updateId": "senate-final-82-14-hr1520-20261211",
+      "sections": [
+        {
+          "title": "两次表决的结果",
+          "paragraphs": [
+            "参议院期刊记者席记录显示，参院先以85票对14票结束辩论，随后以70票对25票通过一项豁免预算规则的动议。最终赞成众议院修订文本的票数为82票，反对为14票。",
+            "众院此前以344票对74票通过修订文本。美联社报道，参院原先在争取一个范围更广的预算方案，最终转向了覆盖范围较窄的众院版本。"
+          ],
+          "sourceUrls": [
+            "https://www.periodicalpress.senate.gov/friday-december-11-2026/",
+            "https://apnews.com/article/shutdown-senate-house-spending-trump-government-f9c60caef79b0dda325e992fea08aa74",
+            "https://www.aa.com.tr/en/americas/us-senate-passes-government-funding-bill-sends-it-to-trump-for-signature/4156442"
+          ]
+        },
+        {
+          "title": "拨款拟延至3月19日",
+          "paragraphs": [
+            "法案拟把大多数联邦机构的临时拨款延至2027年3月19日。众院和参院通过相同文本后，下一项可以核验的法律步骤是总统签署。",
+            "特朗普公开表示希望国会确保政府继续运转。美联社报道他已表示会签署。现有记录可确认国会批准，实际签署及各机构运行状态仍需官方回执。"
+          ],
+          "sourceUrls": [
+            "https://www.periodicalpress.senate.gov/friday-december-11-2026/",
+            "https://apnews.com/article/shutdown-senate-house-spending-trump-government-f9c60caef79b0dda325e992fea08aa74",
+            "https://www.aa.com.tr/en/americas/us-senate-passes-government-funding-bill-sends-it-to-trump-for-signature/4156442"
+          ]
+        }
+      ],
+      "details": [
+        "参议院期刊记者席记录显示，参院先以85票对14票结束辩论，随后以70票对25票通过一项豁免预算规则的动议。最终赞成众议院修订文本的票数为82票，反对为14票。",
+        "众院此前以344票对74票通过修订文本。美联社报道，参院原先在争取一个范围更广的预算方案，最终转向了覆盖范围较窄的众院版本。",
+        "法案拟把大多数联邦机构的临时拨款延至2027年3月19日。众院和参院通过相同文本后，下一项可以核验的法律步骤是总统签署。",
+        "特朗普公开表示希望国会确保政府继续运转。美联社报道他已表示会签署。现有记录可确认国会批准，实际签署及各机构运行状态仍需官方回执。"
+      ]
+    },
+    {
+      "id": "india-bangladesh-ganges-water-treaty-lapse-20261212",
+      "level": "A",
+      "channel": "国际政治与外交",
+      "region": "南亚",
+      "title": "印孟30年恒河分水条约届满，双方尚未达成续约",
+      "summary": "印度和孟加拉国1996年签订的恒河分水条约届满。当地媒体分别报道，双方尚未签署续约或替代协议，下一枯水季的分配机制仍待明确。",
+      "source": "印度教徒报",
+      "url": "https://www.thehindu.com/news/national/what-next-after-lapse-of-ganga-water-treaty-explained/article71805238.ece",
+      "sources": [
+        {
+          "name": "bdnews24，采访孟加拉国水资源主管官员",
+          "url": "https://bdnews24.com/bangladesh/omm89snjp5"
+        },
+        {
+          "name": "1996年双边条约原文，分配规则与有效期",
+          "url": "https://gis.nacse.org/tfdd/tfdddocs/568ENG.pdf"
+        },
+        {
+          "name": "印度斯坦时报，到期与印方需求",
+          "url": "https://www.hindustantimes.com/india-news/ganga-water-treaty-expires-as-no-consensus-between-india-bangladesh-101797036923421.html"
+        }
+      ],
+      "topic": {
+        "id": "india-bangladesh-water-sharing",
+        "label": "印度与孟加拉国跨境水资源"
+      },
+      "reported": "2026-12-12",
+      "event": "2026年12月12日，1996年恒河分水条约届满",
+      "update": "跨窗口补报。此前条约尚在有效期，本次确认到期且两国尚未公布接续协议。",
+      "crossWindow": true,
+      "status": "条约届满，接续分配方案尚未公布。",
+      "background": "原条约基于1949至1988年的法拉卡流量资料制定参考分配表，按十天为一期制定枯水季分配安排。",
+      "why": "没有接续文本时，下一枯水季的分配比例以及何时启动紧急协商，都需要两国重新明确。",
+      "impactScope": "涉及印度西孟加拉邦法拉卡枢纽，以及下游依赖恒河水供给的孟加拉国地区。",
+      "impact": "到期直接改变的是原来的分水制度。当地报道的农业、渔业和供水风险取决于今后实际流量与双方安排。",
+      "watch": "关注双方是否在1月1日枯水季原分配周期开始前公开临时安排。",
+      "evidence": "条约文本确认适用期与机制；印度媒体和孟加拉国媒体分别报道届满与续约停滞，确切到期时分未填。",
+      "contextSources": {
+        "background": [
+          "https://gis.nacse.org/tfdd/tfdddocs/568ENG.pdf"
+        ],
+        "why": [
+          "https://www.thehindu.com/news/national/what-next-after-lapse-of-ganga-water-treaty-explained/article71805238.ece",
+          "https://gis.nacse.org/tfdd/tfdddocs/568ENG.pdf"
+        ],
+        "impactScope": [
+          "https://bdnews24.com/bangladesh/omm89snjp5",
+          "https://gis.nacse.org/tfdd/tfdddocs/568ENG.pdf"
+        ],
+        "impact": [
+          "https://www.thehindu.com/news/national/what-next-after-lapse-of-ganga-water-treaty-explained/article71805238.ece",
+          "https://bdnews24.com/bangladesh/omm89snjp5"
+        ],
+        "evidence": [
+          "https://www.thehindu.com/news/national/what-next-after-lapse-of-ganga-water-treaty-explained/article71805238.ece",
+          "https://bdnews24.com/bangladesh/omm89snjp5",
+          "https://gis.nacse.org/tfdd/tfdddocs/568ENG.pdf",
+          "https://www.hindustantimes.com/india-news/ganga-water-treaty-expires-as-no-consensus-between-india-bangladesh-101797036923421.html"
+        ]
+      },
+      "glossary": [
+        {
+          "term": "恒河",
+          "definition": "发源于喜马拉雅山南麓、流经印度北部和孟加拉国的河流，在孟加拉国境内部分河段称帕德玛河。",
+          "url": "https://zh.wikipedia.org/wiki/恒河",
+          "aliases": [
+            "帕德玛河"
+          ]
+        }
+      ],
+      "updateId": "ganges-water-treaty-expired-no-successor-20261212",
+      "sections": [
+        {
+          "title": "30年分水安排届满",
+          "paragraphs": [
+            "两国1996年12月12日在新德里签约。条约第十二条规定签署后生效，期限30年，经双方同意可续约。印度媒体报道，条约届满时没有续约或替代文本。",
+            "条约覆盖每年1月1日至5月31日，把法拉卡水量按十天为期分配。条约规定任何一个十天期的流量低于每秒5万立方英尺时，两国立即磋商紧急调整。"
+          ],
+          "sourceUrls": [
+            "https://www.thehindu.com/news/national/what-next-after-lapse-of-ganga-water-treaty-explained/article71805238.ece",
+            "https://gis.nacse.org/tfdd/tfdddocs/568ENG.pdf",
+            "https://www.hindustantimes.com/india-news/ganga-water-treaty-expires-as-no-consensus-between-india-bangladesh-101797036923421.html"
+          ]
+        },
+        {
+          "title": "下游关切集中在下一枯水季",
+          "paragraphs": [
+            "孟加拉国媒体 bdnews24 报道，孟方争取在新协议中加入最低供水保证。印方则要求谈判考虑流域各州的人口变化、基础设施和电力需求。",
+            "恒河水仍会流入孟加拉国。实际流量和下游用水影响取决于枯水期水情、取水及两国接续安排。此前按十日分配的机制能否继续运作，取决于双方公布的后续方案。"
+          ],
+          "sourceUrls": [
+            "https://www.thehindu.com/news/national/what-next-after-lapse-of-ganga-water-treaty-explained/article71805238.ece",
+            "https://bdnews24.com/bangladesh/omm89snjp5",
+            "https://gis.nacse.org/tfdd/tfdddocs/568ENG.pdf"
+          ]
+        }
+      ],
+      "details": [
+        "两国1996年12月12日在新德里签约。条约第十二条规定签署后生效，期限30年，经双方同意可续约。印度媒体报道，条约届满时没有续约或替代文本。",
+        "条约覆盖每年1月1日至5月31日，把法拉卡水量按十天为期分配。条约规定任何一个十天期的流量低于每秒5万立方英尺时，两国立即磋商紧急调整。",
+        "孟加拉国媒体 bdnews24 报道，孟方争取在新协议中加入最低供水保证。印方则要求谈判考虑流域各州的人口变化、基础设施和电力需求。",
+        "恒河水仍会流入孟加拉国。实际流量和下游用水影响取决于枯水期水情、取水及两国接续安排。此前按十日分配的机制能否继续运作，取决于双方公布的后续方案。"
+      ]
+    },
+    {
+      "id": "us-federal-court-stays-hud-mixed-status-housing-rule-20261211",
+      "level": "A",
+      "channel": "社会、文化与公共政策",
+      "region": "北美",
+      "title": "美国联邦法官暂停限制混合移民身份家庭住房补助的新规",
+      "summary": "美国马萨诸塞州联邦地区法院12月11日暂缓实施原定12月14日生效的住房补助新规。诉讼期间，部分成员具备资格的家庭仍可按现行安排获得按比例补助。",
+      "source": "美联社",
+      "url": "https://apnews.com/article/trump-administration-housing-lawsuit-mixed-status-649de21f693534fa7839eb653e5d8b6f",
+      "sources": [
+        {
+          "name": "旧金山市检察长办公室，确认暂缓及地方另案",
+          "url": "https://www.sf.gov/news-federal-court-blocks-huds-attempt-to-evict-mixed-status-families"
+        },
+        {
+          "name": "全国住房法律项目，原告律师说明全国效力及规则",
+          "url": "https://www.nhlp.org/federal-court-blocks-hud-rule-that-threatened-to-force-tens-of-thousands-of-mixed-status-families-from-their-homes/"
+        }
+      ],
+      "topic": {
+        "id": "us-hud-mixed-status-housing-assistance",
+        "label": "美国混合移民身份家庭住房补助"
+      },
+      "reported": "2026-12-12",
+      "event": "2026年12月11日，联邦地区法院作出暂缓实施裁定",
+      "update": "跨窗口补报。法院应租户等原告请求暂停新规实施，措施原定12月14日生效。",
+      "crossWindow": true,
+      "status": "全国范围暂缓实施，案件继续审理。",
+      "background": "长期适用的制度允许符合资格成员按比例取得补助，无资格成员对应的租金部分不获联邦补贴。",
+      "why": "暂缓令保留混合移民身份家庭按合格成员人数计算补助的方式，也避免新规在诉讼初期即改变家庭居住安排。",
+      "impactScope": "适用于联邦资助住房中的混合移民身份家庭。原告律师引述主管部门估计，原规则可能影响约2万户。",
+      "impact": "原定生效安排已暂缓。有关政策是否合法仍由后续程序处理。",
+      "evidence": "美联社核实法官裁定，旧金山市政府及原告律师另公开确认。人数为原告律师引述的部门估计。",
+      "contextSources": {
+        "background": [
+          "https://www.sf.gov/news-federal-court-blocks-huds-attempt-to-evict-mixed-status-families",
+          "https://www.nhlp.org/federal-court-blocks-hud-rule-that-threatened-to-force-tens-of-thousands-of-mixed-status-families-from-their-homes/"
+        ],
+        "why": [
+          "https://apnews.com/article/trump-administration-housing-lawsuit-mixed-status-649de21f693534fa7839eb653e5d8b6f",
+          "https://www.sf.gov/news-federal-court-blocks-huds-attempt-to-evict-mixed-status-families"
+        ],
+        "impactScope": [
+          "https://www.nhlp.org/federal-court-blocks-hud-rule-that-threatened-to-force-tens-of-thousands-of-mixed-status-families-from-their-homes/"
+        ],
+        "impact": [
+          "https://apnews.com/article/trump-administration-housing-lawsuit-mixed-status-649de21f693534fa7839eb653e5d8b6f",
+          "https://www.sf.gov/news-federal-court-blocks-huds-attempt-to-evict-mixed-status-families"
+        ],
+        "evidence": [
+          "https://apnews.com/article/trump-administration-housing-lawsuit-mixed-status-649de21f693534fa7839eb653e5d8b6f",
+          "https://www.sf.gov/news-federal-court-blocks-huds-attempt-to-evict-mixed-status-families",
+          "https://www.nhlp.org/federal-court-blocks-hud-rule-that-threatened-to-force-tens-of-thousands-of-mixed-status-families-from-their-homes/"
+        ]
+      },
+      "glossary": [
+        {
+          "term": "美国住房及城市发展部",
+          "definition": "美国联邦行政部门之一，负责联邦住房政策、住房补助和城市发展等事务。",
+          "url": "https://zh.wikipedia.org/wiki/美國住房及城市發展部",
+          "aliases": [
+            "HUD"
+          ]
+        }
+      ],
+      "updateId": "hud-mixed-status-rule-nationwide-stay-20261211",
+      "sections": [
+        {
+          "title": "法院在生效日前暂停规则",
+          "paragraphs": [
+            "马萨诸塞州联邦地区法院法官布赖恩·墨菲同意租户团体等原告的请求，暂缓实施美国住房及城市发展部（HUD）的最终规则。按原告律师的说明，裁定在全国范围适用，规则原定12月14日生效。",
+            "旧金山市政府另牵头地方政府与住房管理机构提起诉讼，挑战同一规则。此次裁定来自马萨诸塞州租户及租户团体提起的案件。"
+          ],
+          "sourceUrls": [
+            "https://apnews.com/article/trump-administration-housing-lawsuit-mixed-status-649de21f693534fa7839eb653e5d8b6f",
+            "https://www.sf.gov/news-federal-court-blocks-huds-attempt-to-evict-mixed-status-families",
+            "https://www.nhlp.org/federal-court-blocks-hud-rule-that-threatened-to-force-tens-of-thousands-of-mixed-status-families-from-their-homes/"
+          ]
+        },
+        {
+          "title": "混合身份家庭仍按合格成员领取补助",
+          "paragraphs": [
+            "现行制度下，家庭可共同居住，补助按合格成员计算。新规原要求所有家庭成员都证明具有美国公民身份或符合条件的移民身份，才可继续获得相关补助。",
+            "原告律师援引美国住房及城市发展部估计称，约2万户、近8万人可能因原规则失去补助。该数字反映规则实施的潜在影响，暂缓后未观察到相应规模的补助取消。"
+          ],
+          "sourceUrls": [
+            "https://www.sf.gov/news-federal-court-blocks-huds-attempt-to-evict-mixed-status-families",
+            "https://www.nhlp.org/federal-court-blocks-hud-rule-that-threatened-to-force-tens-of-thousands-of-mixed-status-families-from-their-homes/"
+          ]
+        }
+      ],
+      "details": [
+        "马萨诸塞州联邦地区法院法官布赖恩·墨菲同意租户团体等原告的请求，暂缓实施美国住房及城市发展部（HUD）的最终规则。按原告律师的说明，裁定在全国范围适用，规则原定12月14日生效。",
+        "旧金山市政府另牵头地方政府与住房管理机构提起诉讼，挑战同一规则。此次裁定来自马萨诸塞州租户及租户团体提起的案件。",
+        "现行制度下，家庭可共同居住，补助按合格成员计算。新规原要求所有家庭成员都证明具有美国公民身份或符合条件的移民身份，才可继续获得相关补助。",
+        "原告律师援引美国住房及城市发展部估计称，约2万户、近8万人可能因原规则失去补助。该数字反映规则实施的潜在影响，暂缓后未观察到相应规模的补助取消。"
+      ]
+    },
+    {
+      "id": "china-cma-snow-ice-emergency-level-three-20261212",
+      "level": "A",
+      "channel": "环境与气候",
+      "region": "中国",
+      "title": "中国气象局启动暴雪低温冰冻三级应急响应",
+      "summary": "中国气象局12月12日10时40分签发应急命令，多家直属单位进入三级响应。预报显示，12日至15日部分地区有大到暴雪，17日至20日中东部还有一轮降温和雨雪。",
+      "source": "中国气象局",
+      "url": "https://www.cma.gov.cn/2011xwzx/2011xqxxw/2011xqxyw/202612/t20261212_8189557.html",
+      "sources": [
+        {
+          "name": "央视网，确认报道响应启动",
+          "url": "https://news.cctv.cn/2026/12/12/ARTIa659csjXoA8N9KMyYUDZ261212.shtml"
+        }
+      ],
+      "topic": {
+        "id": "china-winter-storms-202612",
+        "label": "中国中东部雨雪冰冻"
+      },
+      "reported": "2026-12-12",
+      "event": "北京时间2026年12月12日10:40，中国气象局签发响应命令",
+      "update": "跨窗口补报。继多部门防范会商后，气象主管部门正式启动三级应急响应。",
+      "crossWindow": true,
+      "eventAt": "2026-12-12T10:40:00+08:00",
+      "status": "国家层面已启动响应，省级气象局按各地研判启动相应级别。",
+      "background": "气象局预报两轮降温、雨雪过程连续出现，第二轮预计17日至20日影响中东部大部地区。",
+      "why": "冻雨形成的覆冰与积雪可在不同地区叠加，连续过程延长气象监测和服务保障时段。",
+      "impactScope": "气象局点名陕西、河南、湖北等11个省级气象局按研判采取措施。河南中南部和湖北西部局地预报大暴雪。",
+      "impact": "国家气象系统多个直属单位已进入三级响应。地方降雪、冻雨及后续影响以持续监测和当地通报为准。",
+      "watch": "关注12日至15日降雪与覆冰实况，以及17日至20日第二轮过程的分区预警。",
+      "evidence": "气象局原文确认响应时间、范围及预报。央视网也报道启动响应，天气影响仍属预报。",
+      "contextSources": {
+        "background": [
+          "https://www.cma.gov.cn/2011xwzx/2011xqxxw/2011xqxyw/202612/t20261212_8189557.html"
+        ],
+        "why": [
+          "https://www.cma.gov.cn/2011xwzx/2011xqxxw/2011xqxyw/202612/t20261212_8189557.html"
+        ],
+        "impactScope": [
+          "https://www.cma.gov.cn/2011xwzx/2011xqxxw/2011xqxyw/202612/t20261212_8189557.html"
+        ],
+        "impact": [
+          "https://www.cma.gov.cn/2011xwzx/2011xqxxw/2011xqxyw/202612/t20261212_8189557.html"
+        ],
+        "evidence": [
+          "https://www.cma.gov.cn/2011xwzx/2011xqxxw/2011xqxyw/202612/t20261212_8189557.html",
+          "https://news.cctv.cn/2026/12/12/ARTIa659csjXoA8N9KMyYUDZ261212.shtml"
+        ]
+      },
+      "glossary": [
+        {
+          "term": "冻雨",
+          "definition": "在气温低于冰点的地面或物体上迅速冻结的液态降水，容易造成路面和物体表面覆冰。",
+          "url": "https://zh.wikipedia.org/wiki/凍雨",
+          "aliases": []
+        }
+      ],
+      "eventIdentity": {
+        "subject": "中国气象局",
+        "action": "签发暴雪低温冰冻相关三级应急响应命令",
+        "date": "2026-12-12",
+        "sourceUrl": "https://www.cma.gov.cn/2011xwzx/2011xqxxw/2011xqxyw/202612/t20261212_8189557.html"
+      },
+      "updateId": "cma-level-three-snow-cold-ice-response-20261212",
+      "sections": [
+        {
+          "title": "国家气象系统进入三级响应",
+          "paragraphs": [
+            "气象局领导于12日10时40分签发命令。进入三级响应的单位包括气象局办公室、综合观测司、预报预测司，以及国家气象中心、国家气候中心和国家卫星气象中心等。",
+            "命令要求各单位遵循应急响应流程、及时报告重要情况，并列出陕西、河南、湖北、湖南、贵州、重庆、山西、江苏、安徽、山东、西藏共11个可能受影响的省级气象局，由各地研判并启动相应响应。"
+          ],
+          "sourceUrls": [
+            "https://www.cma.gov.cn/2011xwzx/2011xqxxw/2011xqxyw/202612/t20261212_8189557.html",
+            "https://news.cctv.cn/2026/12/12/ARTIa659csjXoA8N9KMyYUDZ261212.shtml"
+          ]
+        },
+        {
+          "title": "两轮雨雪过程的范围不同",
+          "paragraphs": [
+            "气象局预计12日至15日，北方与长江流域部分地区有大到暴雪，其中河南中南部和湖北西部等地局部可达大暴雪。湖北、湖南、重庆和贵州部分地区可能出现冻雨或冰粒。",
+            "17日至20日，气象部门预计中东部大部地区将再遇大范围雨雪与降温。两轮过程间隔较短，具体降雪范围与覆冰情况仍须看各地实况和分区预警。"
+          ],
+          "sourceUrls": [
+            "https://www.cma.gov.cn/2011xwzx/2011xqxxw/2011xqxyw/202612/t20261212_8189557.html"
+          ]
+        }
+      ],
+      "details": [
+        "气象局领导于12日10时40分签发命令。进入三级响应的单位包括气象局办公室、综合观测司、预报预测司，以及国家气象中心、国家气候中心和国家卫星气象中心等。",
+        "命令要求各单位遵循应急响应流程、及时报告重要情况，并列出陕西、河南、湖北、湖南、贵州、重庆、山西、江苏、安徽、山东、西藏共11个可能受影响的省级气象局，由各地研判并启动相应响应。",
+        "气象局预计12日至15日，北方与长江流域部分地区有大到暴雪，其中河南中南部和湖北西部等地局部可达大暴雪。湖北、湖南、重庆和贵州部分地区可能出现冻雨或冰粒。",
+        "17日至20日，气象部门预计中东部大部地区将再遇大范围雨雪与降温。两轮过程间隔较短，具体降雪范围与覆冰情况仍须看各地实况和分区预警。"
+      ]
+    },
+    {
+      "id": "maldives-kaani-green-alert-recovery-20261212",
+      "level": "B",
+      "channel": "环境与气候",
+      "region": "南亚",
+      "title": "气旋卡尼减弱远离，马尔代夫气象部门调回全国绿色警报",
+      "summary": "卡尼减弱为深低压。马尔代夫气象部门自当地时间12月12日4时起将全国气象警报调回绿色，受影响岛屿转向灾损评估和恢复。",
+      "source": "马尔代夫气象局",
+      "url": "https://cap.meteorology.gov.mv/rss/alerts/3523",
+      "sources": [
+        {
+          "name": "One Online，报道警报调整和上一轮红色警报",
+          "url": "https://www.oneonline.mv/en/129636"
+        },
+        {
+          "name": "MMTV，报道地方恢复和机场运行",
+          "url": "https://en.mmtv.mv/14219"
+        }
+      ],
+      "topic": {
+        "id": "maldives-cyclone-kaani",
+        "label": "马尔代夫气旋卡尼"
+      },
+      "reported": "2026-12-12",
+      "event": "当地时间12月12日04:00，绿色警报生效",
+      "update": "跨窗口补报。在已报道的登陆和转移之后，气象警报降回正常级别。",
+      "crossWindow": true,
+      "eventAt": "2026-12-12T04:00:00+05:00",
+      "evidence": "官方警报确认级别和时间。MMTV报道救助进入恢复阶段，机场运行引自旅游和民航部。",
+      "details": [
+        "官方气象警报称，卡尼已减弱为深低压，中心在拉穆环礁卡杜以西偏北约273公里。气象部门预计它将继续远离并减弱，自当地时间12日4时起把全国气象警报调回绿色。",
+        "这一更新接续此前的登陆和人员转移。当地媒体报道，有关部门正在同岛屿委员会评估灾损和组织救助。旅游和民航部门称，维拉纳国际机场继续运行。"
+      ],
+      "glossary": [
+        {
+          "term": "热带低气压",
+          "definition": "有组织的低强度热带气旋。不同气象机构按风速和所在海域设置具体等级。",
+          "url": "https://zh.wikipedia.org/wiki/熱帶低氣壓",
+          "aliases": [
+            "深低压"
+          ]
+        }
+      ],
+      "eventIdentity": {
+        "subject": "马尔代夫气象局",
+        "action": "气旋卡尼减弱后将全国气象警报调回绿色",
+        "date": "2026-12-12",
+        "sourceUrl": "https://cap.meteorology.gov.mv/rss/alerts/3523"
+      },
+      "updateId": "kaani-all-maldives-green-alert-20261212"
+    }
+  ],
+  "coverage": {
+    "included": [
+      "宏观经济",
+      "国际政治与外交",
+      "社会、文化与公共政策",
+      "环境与气候",
+      "环境与气候"
+    ],
+    "gaps": [
+      "12频道、11地区、72小时为部分覆盖。"
+    ]
+  },
+  "market": [],
+  "schedule": [],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 5
+  }
+}
