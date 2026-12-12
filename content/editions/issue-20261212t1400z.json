@@ -1,0 +1,291 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261212t1400z",
+  "windowStart": "2026-12-12T13:23:00Z",
+  "windowEnd": "2026-12-12T14:00:00Z",
+  "publishedAt": "2026-12-12T14:00:20Z",
+  "label": "北京时间12月12日22时全球新闻动态",
+  "counts": {
+    "S": 0,
+    "A": 2,
+    "B": 0,
+    "C": 0
+  },
+  "total": 2,
+  "crossWindowCount": 2,
+  "story_ids": [
+    "cambodia-hun-manet-unclos-parallel-talks-20261212",
+    "ny-fed-december-reserve-management-bill-purchases-20261211"
+  ],
+  "stories": [
+    {
+      "id": "cambodia-hun-manet-unclos-parallel-talks-20261212",
+      "level": "A",
+      "channel": "国际政治与外交",
+      "region": "东南亚",
+      "title": "洪玛奈称柬泰可直接谈，海上强制调解须继续",
+      "summary": "柬埔寨首相洪玛奈12月12日声明，柬方愿探索与泰国直接讨论海上争议，条件是《联合国海洋法公约》下现行强制调解程序继续进行，陆地边界原有协议也继续执行。",
+      "source": "柬埔寨国家通讯社",
+      "url": "https://www.akp.gov.kh/post/detail/389464",
+      "sources": [
+        {
+          "name": "《金边邮报》，报道柬方对河内会谈的说明及所列条件",
+          "url": "https://phnompenhpost.com/national/manet-talks-with-thailand-possible-if-unclos-mechanism-continues/"
+        },
+        {
+          "name": "泰国《民族报》，报道泰方此前口岸和谈判表述",
+          "url": "https://www.nationthailand.com/news/politics/40074551"
+        },
+        {
+          "name": "柬埔寨新闻部，柬文声明发布页",
+          "url": "https://www.information.gov.kh/articles/208474"
+        }
+      ],
+      "topic": {
+        "id": "thailand-cambodia-border-talks",
+        "label": "泰柬边界谈判"
+      },
+      "reported": "2026-12-12",
+      "event": "2026年12月12日，洪玛奈发布声明",
+      "update": "柬方明确直接讨论须与海上强制调解并行，并说明河内会谈未讨论重开口岸。",
+      "crossWindow": true,
+      "status": "柬方愿探索直接磋商，两国尚未共同公布新的海上程序或重开口岸时间。",
+      "background": "两国总理11月28日在河内非正式会面。泰方此前公开称，口岸在划界和海上利益问题取得进展前继续关闭。",
+      "why": "海上调解、陆地边界勘测和口岸开放适用不同的安排。直接谈判是否能开始，取决于双方能否就其与现有程序如何衔接达成一致。",
+      "impactScope": "柬方声明涉及海上重叠主张及继续履行两国现有陆地边界协议。",
+      "impact": "柬方已公开列明谈判条件。声明没有改变沿线口岸现有安排。",
+      "evidence": "柬埔寨国家通讯社与新闻部发布了柬方说法。《金边邮报》和泰国《民族报》分别提供两国公开表述，尚无共同文本确认解决办法。",
+      "contextSources": {
+        "background": [
+          "https://www.akp.gov.kh/post/detail/389464",
+          "https://phnompenhpost.com/national/manet-talks-with-thailand-possible-if-unclos-mechanism-continues/",
+          "https://www.nationthailand.com/news/politics/40074551"
+        ],
+        "why": [
+          "https://www.akp.gov.kh/post/detail/389464",
+          "https://phnompenhpost.com/national/manet-talks-with-thailand-possible-if-unclos-mechanism-continues/",
+          "https://www.nationthailand.com/news/politics/40074551"
+        ],
+        "impactScope": [
+          "https://www.akp.gov.kh/post/detail/389464",
+          "https://phnompenhpost.com/national/manet-talks-with-thailand-possible-if-unclos-mechanism-continues/"
+        ],
+        "impact": [
+          "https://www.akp.gov.kh/post/detail/389464",
+          "https://phnompenhpost.com/national/manet-talks-with-thailand-possible-if-unclos-mechanism-continues/",
+          "https://www.nationthailand.com/news/politics/40074551"
+        ],
+        "evidence": [
+          "https://www.akp.gov.kh/post/detail/389464",
+          "https://phnompenhpost.com/national/manet-talks-with-thailand-possible-if-unclos-mechanism-continues/",
+          "https://www.nationthailand.com/news/politics/40074551",
+          "https://www.information.gov.kh/articles/208474"
+        ]
+      },
+      "glossary": [
+        {
+          "term": "联合国海洋法公约",
+          "definition": "1982年通过的多边公约，规定海域权利、大陆架及相关争端解决机制。",
+          "url": "https://zh.wikipedia.org/wiki/联合国海洋法公约",
+          "aliases": [
+            "UNCLOS",
+            "海洋法公约"
+          ]
+        }
+      ],
+      "eventIdentity": {
+        "subject": "柬埔寨首相洪玛奈",
+        "action": "就柬泰海上争议直接磋商须与强制调解并行发布声明",
+        "date": "2026-12-12",
+        "sourceUrl": "https://www.akp.gov.kh/post/detail/389464"
+      },
+      "updateId": "hun-manet-unclos-parallel-dec12",
+      "sections": [
+        {
+          "title": "第一次了解",
+          "paragraphs": [
+            "柬泰领导人11月28日在河内非正式会面，两国面临陆地划界和海上重叠主张。此前泰国总理表示，相关议题出现进展前边境口岸继续关闭。此次柬方说明了在现有程序下开展直接谈判的条件。"
+          ],
+          "sourceUrls": [
+            "https://www.akp.gov.kh/post/detail/389464",
+            "https://phnompenhpost.com/national/manet-talks-with-thailand-possible-if-unclos-mechanism-continues/",
+            "https://www.nationthailand.com/news/politics/40074551"
+          ]
+        },
+        {
+          "title": "海上调解能否与直接会谈并行",
+          "paragraphs": [
+            "洪玛奈说，柬方同意探索海上议题的直接磋商，前提是《联合国海洋法公约》（UNCLOS）下正在进行的强制调解不被暂停或终止，柬方会继续参与直至程序结束。泰方此前公开的说法更强调自愿的双边讨论，两国尚未公布共同的程序表述。",
+            "柬方声明还列出陆地安排，要求继续落实2025年10月26日《吉隆坡联合宣言》和同年12月27日联合声明，并由柬泰联合边界委员会继续勘测和划界。"
+          ],
+          "sourceUrls": [
+            "https://www.akp.gov.kh/post/detail/389464",
+            "https://phnompenhpost.com/national/manet-talks-with-thailand-possible-if-unclos-mechanism-continues/",
+            "https://www.nationthailand.com/news/politics/40074551"
+          ]
+        },
+        {
+          "title": "口岸安排有没有变化",
+          "paragraphs": [
+            "洪玛奈说，两位总理在河内没有讨论重开边境口岸。泰方此前提出的是重开所需的条件，尚未给出时间表。现有报道可核实两国各自立场，陆地委员会后续安排仍以双方发布的文件为准。"
+          ],
+          "sourceUrls": [
+            "https://www.akp.gov.kh/post/detail/389464",
+            "https://phnompenhpost.com/national/manet-talks-with-thailand-possible-if-unclos-mechanism-continues/",
+            "https://www.nationthailand.com/news/politics/40074551"
+          ]
+        }
+      ],
+      "details": [
+        "柬泰领导人11月28日在河内非正式会面，两国面临陆地划界和海上重叠主张。此前泰国总理表示，相关议题出现进展前边境口岸继续关闭。此次柬方说明了在现有程序下开展直接谈判的条件。",
+        "洪玛奈说，柬方同意探索海上议题的直接磋商，前提是《联合国海洋法公约》（UNCLOS）下正在进行的强制调解不被暂停或终止，柬方会继续参与直至程序结束。泰方此前公开的说法更强调自愿的双边讨论，两国尚未公布共同的程序表述。",
+        "柬方声明还列出陆地安排，要求继续落实2025年10月26日《吉隆坡联合宣言》和同年12月27日联合声明，并由柬泰联合边界委员会继续勘测和划界。",
+        "洪玛奈说，两位总理在河内没有讨论重开边境口岸。泰方此前提出的是重开所需的条件，尚未给出时间表。现有报道可核实两国各自立场，陆地委员会后续安排仍以双方发布的文件为准。"
+      ]
+    },
+    {
+      "id": "ny-fed-december-reserve-management-bill-purchases-20261211",
+      "level": "A",
+      "channel": "宏观经济",
+      "region": "北美",
+      "title": "纽约联储重启准备金管理购债，首期约100亿美元",
+      "summary": "纽约联储交易台拟在12月14日至次年1月14日期间额外购买约100亿美元短期国债，以维持充足的银行准备金。同一期间另计划约124亿美元的本金再投资。",
+      "source": "纽约联储",
+      "url": "https://www.newyorkfed.org/medialibrary/media/markets/treasury-securities-schedule/current-schedule.csv",
+      "sources": [
+        {
+          "name": "路透社，报道重启安排和年末流动性背景",
+          "url": "https://www.investing.com/news/economy-news/ny-fed-to-restart-reserve-management-purchases-5082624"
+        },
+        {
+          "name": "纽约联储，说明国债交易授权与操作机制",
+          "url": "https://www.newyorkfed.org/markets/domestic-market-operations/monetary-policy-implementation/treasury-securities/treasury-securities-operational-details"
+        },
+        {
+          "name": "美联储，12月9日议息决定",
+          "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"
+        }
+      ],
+      "topic": {
+        "id": "us-fed-policy",
+        "label": "美联储利率路径"
+      },
+      "reported": "2026-12-11",
+      "event": "2026年12月11日公布交易日程",
+      "update": "纽约联储明确新一轮准备金管理购债的期间、规模及首场交易日期。",
+      "crossWindow": true,
+      "status": "交易日程已公布，实际成交结果仍待每场操作结束。",
+      "background": "美联储12月9日将联邦基金利率目标区间上调25个基点至4%–4.25%，并表示将继续维持充足的银行准备金。",
+      "why": "新增短债购买把资金注入银行体系，支持短期利率运行。到期本金再投资主要抵消原有资产到期下降。",
+      "impactScope": "该计划作用于纽约联储交易台的二级市场国债操作及银行体系的准备金状况。",
+      "impact": "首期两类购买金额按计划相加约224亿美元。新增准备金管理购债部分约100亿美元，最终金额以成交记录为准。",
+      "watch": "交易台日程列出的首场操作为美东时间12月15日9:00–9:20，操作上限42亿美元。",
+      "evidence": "金额及日程来自纽约联储交易表。路透社独立报道并说明操作背景。",
+      "contextSources": {
+        "background": [
+          "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+          "https://www.investing.com/news/economy-news/ny-fed-to-restart-reserve-management-purchases-5082624"
+        ],
+        "why": [
+          "https://www.investing.com/news/economy-news/ny-fed-to-restart-reserve-management-purchases-5082624",
+          "https://www.newyorkfed.org/markets/domestic-market-operations/monetary-policy-implementation/treasury-securities/treasury-securities-operational-details"
+        ],
+        "impactScope": [
+          "https://www.newyorkfed.org/markets/domestic-market-operations/monetary-policy-implementation/treasury-securities/treasury-securities-operational-details"
+        ],
+        "impact": [
+          "https://www.newyorkfed.org/medialibrary/media/markets/treasury-securities-schedule/current-schedule.csv",
+          "https://www.investing.com/news/economy-news/ny-fed-to-restart-reserve-management-purchases-5082624",
+          "https://www.newyorkfed.org/markets/domestic-market-operations/monetary-policy-implementation/treasury-securities/treasury-securities-operational-details"
+        ],
+        "evidence": [
+          "https://www.newyorkfed.org/medialibrary/media/markets/treasury-securities-schedule/current-schedule.csv",
+          "https://www.investing.com/news/economy-news/ny-fed-to-restart-reserve-management-purchases-5082624",
+          "https://www.newyorkfed.org/markets/domestic-market-operations/monetary-policy-implementation/treasury-securities/treasury-securities-operational-details",
+          "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"
+        ]
+      },
+      "eventIdentity": {
+        "subject": "纽约联邦储备银行交易台",
+        "action": "公布2026年12月14日至2027年1月14日约100亿美元准备金管理购债日程",
+        "date": "2026-12-11",
+        "sourceUrl": "https://www.newyorkfed.org/medialibrary/media/markets/treasury-securities-schedule/current-schedule.csv"
+      },
+      "updateId": "nyfed-rmp-dec14-jan14-period-announced",
+      "sections": [
+        {
+          "title": "第一次了解",
+          "paragraphs": [
+            "美联储以联邦基金利率目标区间传递货币政策立场。纽约联储负责在国债二级市场执行相关指令。12月议息会议已决定加息，本次公布的是管理银行准备金的交易日程。"
+          ],
+          "sourceUrls": [
+            "https://www.investing.com/news/economy-news/ny-fed-to-restart-reserve-management-purchases-5082624",
+            "https://www.newyorkfed.org/markets/domestic-market-operations/monetary-policy-implementation/treasury-securities/treasury-securities-operational-details",
+            "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"
+          ]
+        },
+        {
+          "title": "为什么会这样",
+          "paragraphs": [
+            "交易台根据准备金供需及货币市场情况安排购买，准备金不足会使短期市场利率更难维持在目标附近。路透社报道，年末资金需求上升曾促使联储补充流动性。与此同时，约124亿美元本金再投资用于补偿到期证券对持仓的影响。",
+            "按交易表，新增购买约100亿美元与再投资约124亿美元合计约224亿美元。这里的224亿美元是两类计划交易金额之和，只有前一项属于新增的准备金管理购买。"
+          ],
+          "sourceUrls": [
+            "https://www.newyorkfed.org/medialibrary/media/markets/treasury-securities-schedule/current-schedule.csv",
+            "https://www.investing.com/news/economy-news/ny-fed-to-restart-reserve-management-purchases-5082624",
+            "https://www.newyorkfed.org/markets/domestic-market-operations/monetary-policy-implementation/treasury-securities/treasury-securities-operational-details"
+          ]
+        },
+        {
+          "title": "首场交易如何核实",
+          "paragraphs": [
+            "首场操作安排在美东时间12月15日9:00至9:20，拟购买剩余期限约1至4个月的美国国库券，上限42亿美元，预计16日结算。交易台还列出了后续日期，成交数据由纽约联储公布。"
+          ],
+          "sourceUrls": [
+            "https://www.newyorkfed.org/medialibrary/media/markets/treasury-securities-schedule/current-schedule.csv",
+            "https://www.newyorkfed.org/markets/domestic-market-operations/monetary-policy-implementation/treasury-securities/treasury-securities-operational-details"
+          ]
+        }
+      ],
+      "details": [
+        "美联储以联邦基金利率目标区间传递货币政策立场。纽约联储负责在国债二级市场执行相关指令。12月议息会议已决定加息，本次公布的是管理银行准备金的交易日程。",
+        "交易台根据准备金供需及货币市场情况安排购买，准备金不足会使短期市场利率更难维持在目标附近。路透社报道，年末资金需求上升曾促使联储补充流动性。与此同时，约124亿美元本金再投资用于补偿到期证券对持仓的影响。",
+        "按交易表，新增购买约100亿美元与再投资约124亿美元合计约224亿美元。这里的224亿美元是两类计划交易金额之和，只有前一项属于新增的准备金管理购买。",
+        "首场操作安排在美东时间12月15日9:00至9:20，拟购买剩余期限约1至4个月的美国国库券，上限42亿美元，预计16日结算。交易台还列出了后续日期，成交数据由纽约联储公布。"
+      ]
+    }
+  ],
+  "coverage": {
+    "included": [
+      "国际政治与外交",
+      "宏观经济"
+    ],
+    "gaps": [
+      "12频道、11地区、72小时为部分覆盖。"
+    ]
+  },
+  "market": [
+    {
+      "title": "美东12月11日收盘：标普500涨0.28%至7,066.17点，纳斯达克综合指数涨1.09%，道指跌0.31%。",
+      "url": "https://live.euronext.com/en/financial-news/us-stocks-end-mostly-higher-and-bonds-gain-oil-drops"
+    }
+  ],
+  "schedule": [
+    {
+      "title": "北京时间12月14日07:50，日本央行发布短观调查；日本央行12月17至18日召开货币政策会议。",
+      "url": "https://www.boj.or.jp/en/about/calendar"
+    },
+    {
+      "title": "北京时间12月15日21:30，美国劳工统计局发布11月生产者价格指数。",
+      "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm"
+    },
+    {
+      "title": "12月16至17日，欧洲央行理事会召开货币政策会议，17日举行记者会。",
+      "url": "https://www.ecb.europa.eu/events/calendar/mgcgc/html/index.en.html"
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 2
+  }
+}
