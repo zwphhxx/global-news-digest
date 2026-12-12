@@ -542,7 +542,7 @@
       filters(filter,true)+'</div>'+body+(saved?'<a class="all-saved" href="./?view=saved">查看全部收藏 →</a>':knowledge())+'</section>';
   }
   function magazine(){
-    const resume=memory.resume && items.get(memory.resume.id);
+    const resume=directory.showResume && items.get(memory.resume?.id);
     return '<section class="catalog"><div class="topline"><h1>本期选读 <span>THE EDITION</span></h1><small>'+
       esc(date(inventory.asOf))+' 更新</small></div><div id="feature"></div>'+
       (resume?button("resume","上次读到　"+resume.title,"label"):"")+filters(directory.filter,false)+
@@ -574,7 +574,7 @@
   function saveDirectory(push=false){
     if(mode==="now"||!directory)return;
     const {rows,filter,count}=directory;
-    const state={mode,filter,count,order:rows.map(r=>r.id),y:Math.round(scrollY)};
+    const state={mode,filter,count,showResume:directory.showResume,order:rows.map(r=>r.id),y:Math.round(scrollY)};
     const url="./read.html?mode="+mode+(filter?"&topic="+encodeURIComponent(filter):"");
     history[push?"pushState":"replaceState"](state,"",url);
   }
@@ -602,7 +602,10 @@
       const prior=new Set(before.map(r=>r.id));
       rows=before.concat(rows.filter(r=>!prior.has(r.id)));
     }
-    directory={rows,filter,count:restore?.count||0};
+    // On a first visit, inserting a new resume row on Back moves every headline.
+    // Keep the existing layout until the next explicit visit to this issue.
+    const showResume=restore?.showResume??items.has(memory.resume?.id);
+    directory={rows,filter,showResume,count:restore?.count||0};
     document.title=(explore?"探索":"本期选读")+" · GND";
     stream.innerHTML=explore?discovery():magazine();
     if(explore)drawAlternatives();

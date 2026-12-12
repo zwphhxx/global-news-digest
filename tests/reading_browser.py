@@ -466,14 +466,20 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Silent, directory=str(root)))
     assert alternatives.count() >= 2
 
     # The asynchronous magazine cover must not displace the restored list.
-    for missing in (False, True):
+    for missing, first_visit in ((False, False), (True, False), (True, True)):
         if missing:
             stream.route("**/media/**", lambda route: route.abort())
-        stream.locator("nav [data-act=magazine]").click()
+        if first_visit:
+            stream.evaluate("localStorage.removeItem('gnd.stream.v1')")
+            stream.goto(base+"read.html?mode=magazine")
+        else:
+            stream.locator("nav [data-act=magazine]").click()
         stream.locator(".catalog .cover").wait_for()
         stream.wait_for_function("Array.from(document.images).every(img=>img.loading==='lazy' || img.complete)")
         stories = stream.locator(".catalog .grid .story")
         edition_ids = card_ids(stories)
+        assert stream.locator("[data-act=resume]").count() == int(not first_visit)
+        top = stories.last.evaluate("el=>el.getBoundingClientRect().top+scrollY")
         _, before = open_card(stories.last)
         assert before > 0
         stream.go_back()
@@ -482,7 +488,9 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Silent, directory=str(root)))
         stream.wait_for_function("n=>document.querySelectorAll('.catalog .grid .story').length===n", arg=len(edition_ids))
         stream.evaluate("new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done(true))))")
         after = stream.evaluate("scrollY")
-        assert abs(after - before) <= 2, (missing, before, after)
+        assert abs(after - before) <= 2, (missing, first_visit, before, after)
+        restored = stories.last.evaluate("el=>el.getBoundingClientRect().top")
+        assert abs(restored - (top - before)) <= 2, (missing, first_visit, top, before, restored)
         assert card_ids(stories) == edition_ids
         if missing:
             stream.unroute("**/media/**")
