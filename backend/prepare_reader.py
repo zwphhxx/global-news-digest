@@ -11,6 +11,7 @@ from shutil import copytree, ignore_patterns
 
 from media_intake import hydrate
 from image_origin import configure, export_pages
+from archive_days import FIELDS, write_calendar
 from article_pages import write_article_pages
 from edition_validation import ROOT, read_news_archive, timestamp
 from check_release import verify_media
@@ -22,10 +23,6 @@ from voices_report import prepare_reports
 
 
 def recent_news(archive, overlays):
-    feed_fields = {
-        "id", "title", "source", "url", "reported", "summary", "update", "why", "photo",
-        "channel", "category", "region", "level", "topic", "homepagePriority",
-    }
     editions = archive["editions"]
     times = {e["id"]: timestamp(e.get("publishedAt") or e["windowEnd"]) for e in editions}
     cutoff = max(times.values()) - timedelta(days=2)
@@ -34,7 +31,7 @@ def recent_news(archive, overlays):
             "id": e["id"],
             "publishedAt": e.get("publishedAt"),
             "windowEnd": e["windowEnd"],
-            "stories": [{k: story[k] for k in story if k in feed_fields} for story in e["stories"]],
+            "stories": [{k: story[k] for k in story if k in FIELDS} for story in e["stories"]],
         }
         for e in editions if times[e["id"]] >= cutoff
     ]
@@ -195,6 +192,7 @@ def prepare(content, output, *, frontend=ROOT / "frontend", thumbnails=False, pa
         print(f"{len(pending)} cross-column event matches need review:")
         for candidate in pending:
             print(json.dumps(candidate, ensure_ascii=False))
+    write_calendar(output, archive, overlays)
     recent = recent_news(archive, overlays)
     recent_path = output / "news-recent.json"
     recent_path.write_text(json.dumps(recent, ensure_ascii=False, separators=(",", ":")))
