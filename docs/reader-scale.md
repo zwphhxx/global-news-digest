@@ -59,3 +59,11 @@ diff -qr "$work/compact" "$work/restored"
 - 新图先随主站发布，图片站同步后，下次主站构建才能排除该图。文章预渲染时按清单选择地址。冻结 JSON 的 /media/ 为逻辑路径，新闻与公司发布者按内容哈希校验主站或图片站。缩略图哈希来自清单。
 - Vercel 的 /media/ 转发到图片站，/pending/media/ 转发到主站。若更换 Vercel 部署，应同步根目录 vercel.json。GitHub Pages 旧图直链通过 404.html 在浏览器跳转，外部嵌图及不执行脚本的客户端应改用图片站。两站仍依赖 GitHub。
 - 回退时移除 GND_IMAGE_ORIGIN 并在主线重新运行 Verify。确认 media-status.json 的 external 为零，检查主站旧图可用，再视需要恢复原 Vercel 路由。勿先删除图片站。历史图片下架需同时处理两仓及其缓存。日常发稿不清理 Git 历史。
+
+## 2026-12-12 发稿、归档与恢复
+
+- 新图片先用 GitHub Release 暂存。文件名必须等于内容 SHA-256 加扩展名，按哈希前两位选择暂存标签。确认公网字节一致后只提交 content/media-refs 引用。图片站完成同步后优先从那里恢复。Release 副本暂不自动删除，避免丢失尚未镜像的图片。现有 Git 图片及历史保留。
+- R2 使用单独的公开图片桶。设置变量 GND_R2_ENDPOINT、GND_R2_BUCKET、GND_R2_PUBLIC 和密钥 GND_R2_ACCESS_KEY、GND_R2_SECRET_KEY 后，先手动全量运行 Verify optional R2 image mirror。若任何对象同名但哈希不同，先排查副本，禁止直接切换。通过后将 GND_IMAGE_ORIGIN 改为已验证的公开域名（无尾斜杠）并重新运行 Verify。回退到 https://zwphhxx.github.io/global-news-media 即可。备份桶另行配置，不能公开。
+- 新闻归档目录 archive/index.json 只含各日的期次和条数。按北京时间分月存放 archive/YYYY-MM/DD.json，按期和每日页面只取所需日期。正文沿用 articles 下的单篇资料。旧链接、跨期专题和异常降级保留全量归档。
+- Vercel 在线首页和文章页读取源站，超时或上游异常时跳转 /standby/ 对应静态页面。可直接打开 /standby/。静态版只在 Vercel 重新构建时更新，页面标明新闻截止时间，行情、外链等外部服务不保证可用。更新时把 standby-revision.txt 改为已通过校验的主线 SHA，再部署 vercel.json、api/entry.js、standby-revision.txt 和 build-standby.sh。不要将备用版当作最新发布回执。
+- 每天北京时间 04:11 调度 Reader recovery drill，在临时目录重建全站、逐文件恢复及验证阅读流程。七天内可下载源码版本和校验清单。任务不公开上传恢复 ZIP。需要独立长期对象备份时配置私有 GND_READER_BUCKET 等参数。可在干净检出上运行 python3 backend/prepare_reader.py --thumbnails 后运行 python3 backend/recovery.py pack reader-dist reader.zip 源码SHA，再用 python3 backend/recovery.py recover reader.zip 新目录 ZIP校验值 恢复。使用与工作流相同版本的 Pillow。先查验，后切换，避免覆盖现有服务。

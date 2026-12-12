@@ -106,7 +106,7 @@ function startNews(archive, loadHistory, indexed = false) {
       topicEntries.get(id).push(entry);
     }
     for (const [id, entries] of topicEntries) topicEntries.set(id, unique(entries));
-    const latest = allEntries[0]?.time;
+    const latest = data.calendarLatest ?? allEntries[0]?.time;
     currentTime = data.demo && latest != null ? latest : Math.max(Date.now(), latest ?? 0);
     today = dateOf(currentTime);
     yesterday = dateOf(currentTime - dayMs);
@@ -1000,6 +1000,9 @@ function startNews(archive, loadHistory, indexed = false) {
       </section>`;
   }
   function archiveDays() {
+    if (archive.calendar) return archive.calendar.map(row => [row.day, row.editions.map(edition => ({
+      edition, time:readTime(edition.publishedAt) ?? readTime(edition.windowEnd)
+    })), row.count]);
     const dated = new Map();
     for (const edition of editions) {
       const time = readTime(edition.publishedAt) ?? readTime(edition.windowEnd);
@@ -1073,8 +1076,8 @@ function startNews(archive, loadHistory, indexed = false) {
   }
   function renderArchive() {
     app.innerHTML = `<header class="section-head"><h1>按期归档</h1></header>`
-      + `<section class="archive-days" aria-label="归档日期">${archiveDays().map(([day, items]) => {
-        const uniqueCount = new Set(items.flatMap(({edition}) => asArray(edition.stories).map(story => story.id))).size;
+      + `<section class="archive-days" aria-label="归档日期">${archiveDays().map(([day, items, total]) => {
+        const uniqueCount = total ?? new Set(items.flatMap(({edition}) => asArray(edition.stories).map(story => story.id))).size;
         return `<div class="day-summary"><a href="${rangeUrl("date", day)}">${dayText(day)}</a><span class="count">${items.length} 期 / ${uniqueCount} 条 · <a class="daily-archive-link" href="${href(dailyQuery(day))}">重大事件</a></span></div>
           <details><summary>查看原期次</summary><ul>${items.sort((a, b) => b.time - a.time).map(({edition, time}) => `<li><a href="${editionUrl(edition.id)}">${timeOf(time)} · ${esc(edition.label || edition.id)}</a></li>`).join("")}</ul></details>`;
       }).join("")}</section>`;
@@ -1670,29 +1673,43 @@ function startNews(archive, loadHistory, indexed = false) {
       });
       return;
     }
-    if (indexed && !newsReady && !needsHistory(query)) {
-      recentRequest ||= loadRecentArchive().then(data => {
+    if (indexed && loadHistory && calendarRoute(query)) {
+      const request = loadCalendarRoute(query).catch(() => loadHistory()).then(data => {
+        if (version !== renderVersion) return;
         indexArchive(data);
-        newsReady = true;
-      }).catch(error => {
+        // A day slice must never stand in for the current feed after navigation.
+        newsReady = !data.calendar;
+        if (newsReady) loadHistory = null;
+        recentRequest = null;
+      });
+      awaitRoute(request, "正在读取归档…", "新闻归档暂时无法读取。");
+      return;
+    }
+    if (indexed && !newsReady && !needsHistory(query)) {
+      recentRequest ||= loadRecentArchive().catch(error => {
         recentRequest = null;
         throw error;
       });
-      awaitRoute(recentRequest, "正在读取最新新闻…", "最新新闻暂时无法读取。");
+      awaitRoute(recentRequest.then(data => {
+        if (version === renderVersion) {
+          indexArchive(data);
+          newsReady = true;
+        }
+      }), "正在读取最新新闻…", "最新新闻暂时无法读取。");
       return;
     }
     if (loadHistory && needsHistory(query)) {
       app.innerHTML = '<p class="empty" role="status">正在读取新闻归档…</p>';
       if (focus || restore) app.focus?.({preventScroll: true});
-      archiveRequest ||= loadHistory().then(data => {
-        indexArchive(data);
-        newsReady = true;
-        loadHistory = null;
-      }).catch(error => {
+      archiveRequest ||= loadHistory().catch(error => {
         archiveRequest = null;
         throw error;
       });
-      archiveRequest.then(() => {
+      archiveRequest.then(data => {
+        if (indexed && version !== renderVersion) return;
+        indexArchive(data);
+        newsReady = true;
+        loadHistory = null;
         if (version === renderVersion) render(options);
       }).catch(() => {
         if (version !== renderVersion) return;
@@ -2121,6 +2138,26 @@ function mergeArchive(archive, additions, editorial, corrections) {
   }
   return archive;
 }
+function calendarRoute(query) {
+  return !query.has("story") && !query.has("topic") && !query.has("search") &&
+    (["daily","archive"].includes(query.get("view")) || query.has("archive") ||
+     query.has("edition") || query.has("issue") || query.get("r") === "date");
+}
+async function loadCalendarRoute(query) {
+  const {schema,days} = await getJson("./archive/index.json");
+  if (schema !== "GND_CALENDAR_V1" || !days?.length || !days.every(row =>
+      /^\d{4}-\d{2}-\d{2}$/.test(row.day) && Array.isArray(row.editions))) throw Error("Invalid calendar");
+  const latest = Math.max(...days[0].editions.map(e => readTime(e.publishedAt) ?? readTime(e.windowEnd)));
+  const meta = {calendar:days, calendarLatest:latest};
+  if (query.get("view")==="archive" || query.has("archive")) return {...meta, editions:[]};
+  const id = query.get("edition") || query.get("issue");
+  const day = id ? days.find(d => d.editions.some(e => e.id===id))?.day : query.get("day") || days[0].day;
+  if (!days.some(row => row.day===day)) throw Error("Unknown day");
+  const slice = await getJson("./archive/" + day.slice(0,7) + "/" + day.slice(8) + ".json");
+  if (slice.day!==day || (id && !slice.editions.some(e=>e.id===id))) throw Error("Incomplete day");
+  return Object.assign(mergeArchive(slice,slice.photoAdditions,slice.editorialAdditions,[]),meta);
+}
+
 async function loadArchive() {
   const [archive, additions, editorial, corrections] = await Promise.all([
     getJson("./news-data.json"),

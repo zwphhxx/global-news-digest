@@ -23,6 +23,20 @@ const harness = source.slice(0,source.lastIndexOf("if (document.querySelector?.(
 vm.runInContext(harness,ctx);
 const api = vm.runInContext('startNews({editions:[]},null,true)',ctx);
 (async()=>{
+  const days = json("archive/index.json").days;
+  const collected = days.flatMap(day=>day.editions.map(e=>e.id));
+  assert.deepEqual(collected.sort(),json("news-data.json").editions.map(e=>e.id).sort());
+  const calendar = await vm.runInContext('loadCalendarRoute(new URLSearchParams("view=archive"))',ctx);
+  assert.equal(calendar.calendar.length, days.length);
+  assert.deepEqual(requests, ["archive/index.json"]);
+  const day = days.at(-1);
+  ctx.issue = day.editions[0].id;
+  const edition = await vm.runInContext('loadCalendarRoute(new URLSearchParams({edition:issue}))',ctx);
+  assert.equal(edition.day, day.day);
+  assert.ok(edition.editions.some(e=>e.id===ctx.issue));
+  assert.equal(requests.length, 3);
+  assert.ok(!requests.includes("news-data.json"));
+  requests.length=0;
   api.startHome(home);
   assert.ok(app.innerHTML.includes("homepage-reports"));
   const parts = json("search-index.json").parts;

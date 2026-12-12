@@ -14,6 +14,7 @@ from datetime import datetime, timezone
 
 from edition_validation import validate
 from check_release import assets
+from media_intake import externalize, hydrate
 
 REPO = "git@github.com:zwphhxx/global-news-digest.git"
 SITE = "https://zwphhxx.github.io/global-news-digest"
@@ -53,6 +54,7 @@ def publish(path):
             history = json.loads((content / "baseline/news-data.json").read_text())["editions"]
             history.extend(json.loads(item.read_text()) for item in target.parent.glob("*.json"))
             validate(edition, history, now=datetime.now(timezone.utc))
+            hydrate(content)
             for url in set(assets(edition)):
                 if not re.fullmatch(r"/media/[a-f0-9]{64}\.(webp|jpg|jpeg|png)", url):
                     raise ValueError("Local media needs a SHA-256 filename")
@@ -62,7 +64,8 @@ def publish(path):
                 if sha256(destination.read_bytes()).hexdigest() != destination.stem:
                     raise ValueError(f"Media hash mismatch: {url}")
             target.write_text(json.dumps(edition, ensure_ascii=False, indent=2) + "\n")
-            git(root, "add", "content/media", str(target.relative_to(root)))
+            externalize(root)
+            git(root, "add", str(target.relative_to(root)))
             git(root, "-c", "user.name=GND Publisher", "-c", "user.email=zwphhxx@users.noreply.github.com",
                 "commit", "-m", "Publish " + edition["id"])
             git(root, "push", "origin", "HEAD:main")

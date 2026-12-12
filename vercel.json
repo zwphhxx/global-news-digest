@@ -2,7 +2,7 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
   "installCommand": "",
-  "buildCommand": "mkdir -p public && printf 'Not found' > public/404.html",
+  "buildCommand": "bash build-standby.sh",
   "outputDirectory": "public",
   "headers": [
     {
@@ -22,11 +22,11 @@
   "rewrites": [
     {
       "source": "/",
-      "destination": "https://zwphhxx.github.io/global-news-digest/index.html"
+      "destination": "/api/entry"
     },
     {
       "source": "/articles/:id/",
-      "destination": "https://zwphhxx.github.io/global-news-digest/articles/:id/index.html"
+      "destination": "/api/entry?__article=:id"
     },
     {
       "source": "/media/:path*",
@@ -37,8 +37,8 @@
       "destination": "https://zwphhxx.github.io/global-news-digest/media/:path*"
     },
     {
-      "source": "/:path*",
-      "destination": "https://zwphhxx.github.io/global-news-digest/:path*"
+      "source": "/:path((?!standby(?:/|$)|api/).*)",
+      "destination": "https://zwphhxx.github.io/global-news-digest/:path"
     }
   ]
 }

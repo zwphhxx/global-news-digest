@@ -31,6 +31,7 @@ jobs:
       - run: node --check frontend/voices.js
       - run: node tests/reader.cjs
       - run: node tests/image-origin.cjs
+      - run: node tests/standby.cjs
       - name: Restore recent capacity measurements
         if: github.ref == 'refs/heads/main'
         uses: actions/cache@v4
@@ -59,6 +60,10 @@ jobs:
               "company-reports-front.json", "report-corrections.json", "legacy-index.json",
               "home-index.json", "search-index.json", "events.json", "news-recent.json", "tracking.json",
           ]
+          files.append("archive/index.json")
+          days = json.loads((root / "archive/index.json").read_bytes())["days"]
+          for day in {days[0]["day"], days[-1]["day"]}:
+              files.append(f"archive/{day[:7]}/{day[8:]}.json")
           topics = json.loads((root / "tracking.json").read_bytes())["topics"]
           if topics:
               files.append(topics[0]["path"])
