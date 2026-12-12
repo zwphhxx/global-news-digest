@@ -1,0 +1,173 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261212t1521z",
+  "windowStart": "2026-12-12T15:00:00Z",
+  "windowEnd": "2026-12-12T15:21:00Z",
+  "publishedAt": "2026-12-12T15:21:47Z",
+  "label": "北京时间12月12日23时独立补报",
+  "counts": {
+    "S": 0,
+    "A": 1,
+    "B": 0,
+    "C": 0
+  },
+  "total": 1,
+  "crossWindowCount": 1,
+  "story_ids": [
+    "china-mofcom-gm-connected-vehicle-bill-meeting-confirmed-20261212"
+  ],
+  "stories": [
+    {
+      "id": "china-mofcom-gm-connected-vehicle-bill-meeting-confirmed-20261212",
+      "level": "A",
+      "channel": "商业与企业",
+      "region": "中国",
+      "title": "商务部确认就联网汽车法案约谈通用等美企",
+      "summary": "中国商务部确认，近日已约谈通用汽车等美国车企，了解美国联网汽车安全法案的具体情况。美国国会记录显示，法案已通过众议院，参议院完成一读。",
+      "source": "中国商务部",
+      "url": "https://www.mofcom.gov.cn/xwfb/xwfyrth/art/2026/art_3bd929dea1f341e5825d6766d155bbbc.html",
+      "sources": [
+        {
+          "name": "路透社经CNBC刊载",
+          "url": "https://www.cnbc.com/2026/12/12/china-summons-us-automakers-over-connected-vehicle-security-bill.html"
+        },
+        {
+          "name": "美国国会法案行动记录",
+          "url": "https://www.congress.gov/bill/119th-congress/house-bill/8730/all-actions"
+        },
+        {
+          "name": "美国众议院审议记录及通过文本",
+          "url": "https://www.govinfo.gov/content/pkg/CREC-2026-12-09/html/CREC-2026-12-09-pt1-PgH6670.htm"
+        }
+      ],
+      "topic": {
+        "id": "us-connected-vehicle-security",
+        "label": "美国联网汽车进口与安全监管"
+      },
+      "reported": "2026-12-12",
+      "event": "近期，具体日期未公布",
+      "update": "商务部首次公开确认近期约谈，并点名通用汽车。该部称约谈涉及美国国会正在审议的联网汽车安全法案。",
+      "crossWindow": true,
+      "reportedAt": "2026-12-12T18:25:00+08:00",
+      "sections": [
+        {
+          "title": "第一次了解",
+          "paragraphs": [
+            "美国众议院12月9日通过《2026年联网汽车安全法案》修订文本，拟将部分车辆及相关软件硬件限制写入法律。参议院12月10日收到法案并完成一读。中国商务部12月12日发表答问，确认在立法推进期间已约谈通用汽车等美国车企。"
+          ],
+          "sourceUrls": [
+            "https://www.mofcom.gov.cn/xwfb/xwfyrth/art/2026/art_3bd929dea1f341e5825d6766d155bbbc.html",
+            "https://www.congress.gov/bill/119th-congress/house-bill/8730/all-actions",
+            "https://www.govinfo.gov/content/pkg/CREC-2026-12-09/html/CREC-2026-12-09-pt1-PgH6670.htm"
+          ]
+        },
+        {
+          "title": "约谈公开了什么",
+          "paragraphs": [
+            "商务部说，会面是为了了解法案的具体情况，并敦促相关企业维护中美汽车产业链合作。答问没有列出通用汽车之外的其他受约谈企业，也没有公布会面具体日期。商务部表示会关注法案后续进展，必要时采取措施维护中国企业权益，公告未列出具体措施。",
+            "路透社向通用汽车请求置评，报道发布时未立即获得回应。现有公开材料没有显示通用汽车对法案作出新的表态或就供应链作出新的承诺。"
+          ],
+          "sourceUrls": [
+            "https://www.mofcom.gov.cn/xwfb/xwfyrth/art/2026/art_3bd929dea1f341e5825d6766d155bbbc.html",
+            "https://www.cnbc.com/2026/12/12/china-summons-us-automakers-over-connected-vehicle-security-bill.html"
+          ]
+        },
+        {
+          "title": "拟议限制按车辆、软件和硬件分设时间",
+          "paragraphs": [
+            "众议院通过的文本将中国、朝鲜、俄罗斯和伊朗列为涵盖国家。文本拟自2027年1月1日起对部分整车交易设限，部分受涵盖的软件限制从2027车型年起适用，部分车联网系统硬件限制拟自2030年1月1日起适用。车型年是法案给软件设定的口径，整车与硬件条款另用日历日期。",
+            "文本为部分较早车型保留硬件例外，包括用于修理或保修的特定硬件。这意味着评估供应链影响时，需要分别核对整车设计和生产地、软件来源，以及硬件所对应的车型年和用途。法案在参议院仍处于审议程序，条款和日期将以正式立法结果为准。"
+          ],
+          "sourceUrls": [
+            "https://www.congress.gov/bill/119th-congress/house-bill/8730/all-actions",
+            "https://www.govinfo.gov/content/pkg/CREC-2026-12-09/html/CREC-2026-12-09-pt1-PgH6670.htm"
+          ]
+        }
+      ],
+      "background": "众议院12月9日通过修订文本。参议院12月10日完成一读并列入立法日程。",
+      "why": "拟议规则分别按车辆来源、软件来源和硬件用途适用。即使整车在其他地方生产，相关软件和硬件也可能仍须逐项审查。",
+      "impactScope": "约谈公开点名通用汽车。若法案按众院文本实施，适用范围还涉及符合文本条件的美国市场整车交易及相关软件、硬件供应商。",
+      "impact": "商务部已向部分美国车企了解法案情况。对企业采购、维修和市场准入的实际影响取决于最终法案及后续实施。",
+      "status": "商务部已确认约谈。美国参议院已一读，公开记录尚无参议院通过。",
+      "watch": "美国国会行动记录中的参议院下一步审议。",
+      "evidence": "约谈及中方立场来自商务部原文。路透社记录了对通用汽车的置评查询。法案内容和程序分别由众院审议记录及国会行动记录核对。",
+      "contextSources": {
+        "background": [
+          "https://www.congress.gov/bill/119th-congress/house-bill/8730/all-actions",
+          "https://www.govinfo.gov/content/pkg/CREC-2026-12-09/html/CREC-2026-12-09-pt1-PgH6670.htm"
+        ],
+        "why": [
+          "https://www.govinfo.gov/content/pkg/CREC-2026-12-09/html/CREC-2026-12-09-pt1-PgH6670.htm"
+        ],
+        "impactScope": [
+          "https://www.mofcom.gov.cn/xwfb/xwfyrth/art/2026/art_3bd929dea1f341e5825d6766d155bbbc.html",
+          "https://www.govinfo.gov/content/pkg/CREC-2026-12-09/html/CREC-2026-12-09-pt1-PgH6670.htm"
+        ],
+        "impact": [
+          "https://www.mofcom.gov.cn/xwfb/xwfyrth/art/2026/art_3bd929dea1f341e5825d6766d155bbbc.html",
+          "https://www.congress.gov/bill/119th-congress/house-bill/8730/all-actions",
+          "https://www.govinfo.gov/content/pkg/CREC-2026-12-09/html/CREC-2026-12-09-pt1-PgH6670.htm"
+        ],
+        "evidence": [
+          "https://www.mofcom.gov.cn/xwfb/xwfyrth/art/2026/art_3bd929dea1f341e5825d6766d155bbbc.html",
+          "https://www.cnbc.com/2026/12/12/china-summons-us-automakers-over-connected-vehicle-security-bill.html",
+          "https://www.congress.gov/bill/119th-congress/house-bill/8730/all-actions",
+          "https://www.govinfo.gov/content/pkg/CREC-2026-12-09/html/CREC-2026-12-09-pt1-PgH6670.htm"
+        ]
+      },
+      "glossary": [
+        {
+          "term": "车联网",
+          "definition": "车辆与其他车辆、道路设施、通信网络或设备交换信息的技术总称。",
+          "url": "https://zh.wikipedia.org/wiki/%E8%BB%8A%E8%81%AF%E7%B6%B2",
+          "aliases": [
+            "联网汽车",
+            "网联汽车"
+          ]
+        }
+      ],
+      "companies": [
+        {
+          "term": "通用汽车",
+          "definition": "美国汽车制造商，经营别克、凯迪拉克、雪佛兰和GMC等品牌。",
+          "url": "https://www.gm.com/company",
+          "aliases": [
+            "GM",
+            "General Motors"
+          ]
+        }
+      ],
+      "eventIdentity": {
+        "subject": "中国商务部",
+        "action": "公开确认就美国联网汽车安全法案约谈通用汽车等美国车企",
+        "date": "2026-12-12",
+        "sourceUrl": "https://www.mofcom.gov.cn/xwfb/xwfyrth/art/2026/art_3bd929dea1f341e5825d6766d155bbbc.html"
+      },
+      "frontPage": {
+        "scope": "sector",
+        "reason": "商务部已就拟影响汽车与相关软硬件供应链的法案约谈美国车企。",
+        "material": true,
+        "systemic": false
+      },
+      "details": [
+        "美国众议院12月9日通过《2026年联网汽车安全法案》修订文本，拟将部分车辆及相关软件硬件限制写入法律。参议院12月10日收到法案并完成一读。中国商务部12月12日发表答问，确认在立法推进期间已约谈通用汽车等美国车企。",
+        "商务部说，会面是为了了解法案的具体情况，并敦促相关企业维护中美汽车产业链合作。答问没有列出通用汽车之外的其他受约谈企业，也没有公布会面具体日期。商务部表示会关注法案后续进展，必要时采取措施维护中国企业权益，公告未列出具体措施。",
+        "路透社向通用汽车请求置评，报道发布时未立即获得回应。现有公开材料没有显示通用汽车对法案作出新的表态或就供应链作出新的承诺。",
+        "众议院通过的文本将中国、朝鲜、俄罗斯和伊朗列为涵盖国家。文本拟自2027年1月1日起对部分整车交易设限，部分受涵盖的软件限制从2027车型年起适用，部分车联网系统硬件限制拟自2030年1月1日起适用。车型年是法案给软件设定的口径，整车与硬件条款另用日历日期。",
+        "文本为部分较早车型保留硬件例外，包括用于修理或保修的特定硬件。这意味着评估供应链影响时，需要分别核对整车设计和生产地、软件来源，以及硬件所对应的车型年和用途。法案在参议院仍处于审议程序，条款和日期将以正式立法结果为准。"
+      ]
+    }
+  ],
+  "coverage": {
+    "included": [
+      "商业与企业"
+    ],
+    "gaps": [
+      "12频道、11地区、72小时为部分覆盖。"
+    ]
+  },
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 1
+  }
+}
