@@ -5,9 +5,15 @@ from datetime import date
 from difflib import SequenceMatcher
 
 SLOT = ("了解前因", "换个角度", "深入了解")
-NOISE = {"人工智能", "美联储", "欧盟", "美国", "中国", "医保", "医疗保险", "子公司", "董事会",
-         "财年", "股东大会", "企业估值", "证券交易所", "国家统计局", "紧急状态", "应急管理", "证券",
-         "停牌", "射频消融", "自由贸易协定", "安理会", "数据安全", "体育", "联合国"}
+# A shared country or news source is not an editorial relationship.
+# New glossary entries are opt-in here, never automatic recommendation signals.
+SUBJECTS = {
+    "采购经理指数", "数据泄露", "数据中心", "国内生产总值", "马航370号班机",
+    "出口管制", "政策利率", "每日天文一图", "临时保护身份", "转股价格",
+    "中央经济工作会议", "比特币", "密码学", "牛顿运动定律", "双子座流星雨",
+    "法厄同小行星", "资本公积", "资产支持证券", "宪法修正案",
+    "OpenAI", "Anthropic", "英伟达", "Adobe", "Grok", "Rapidus", "香料航空",
+}
 
 
 def key(text):
@@ -29,7 +35,7 @@ def signals(r):
     for field in ("companies", "glossary"):
         for entry in body.get(field, []):
             term = entry["term"]
-            if term in NOISE or len(term) < 3:
+            if field == "glossary" and term not in SUBJECTS:
                 continue
             if any(name in title(item) for name in [term, *entry.get("aliases", [])] if len(name) >= 2):
                 yield field, entry["url"], term

@@ -35,6 +35,13 @@ class ReadingDepth(TestCase):
         self.assertEqual([r["contentId"] for r in rows[0]["nextReads"]], ["d"])
         self.assertEqual(rows[0]["nextReads"][0]["reason"], "看需求")
 
+    def test_shared_country_is_not_a_story(self):
+        records = [dict(item=dict(kind="news", contentId=str(i), title=title, sources=[],
+                                  windowEnd="2026-12-01"), body=dict(glossary=[dict(term="哥伦比亚", url="wiki")]))
+                   for i, title in enumerate(("哥伦比亚天然气管道", "哥伦比亚警方通报"))]
+        attach_paths(records, {})
+        self.assertFalse(any("nextReads" in r for r in records))
+
     def test_retired_urls(self):
         base = Path("content/identity")
         aliases = json.loads((base / "reading-aliases.json").read_text())

@@ -29,6 +29,14 @@ for slug in edits:
     if "timeline" in edits[slug] or "visual" in edits[slug]:
         assert '<figure class="cover"' not in (article / "index.html").read_text(), slug
 
+aliases = json.loads(Path("content/identity/reading-aliases.json").read_text())
+for old, target in aliases.items():
+    old_json = json.loads((root / "articles" / old / "item.json").read_text())
+    canonical = json.loads((root / "articles" / target / "item.json").read_text())
+    assert old_json["item"]["canonicalId"] == target
+    assert old_json["item"]["sources"] == canonical["item"]["sources"]
+    assert old_json["reading"] == canonical["reading"]
+
 pages = ["", "?view=all&r=24h", "?view=voices", "?view=companies",
          "articles/news--china-winter-storm-interagency-preparations-20261211/",
          "articles/news--us-medicaid-26-states-work-requirement-grace-period-20261211/",
@@ -94,6 +102,19 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Silent, directory=str(root)))
             link.click()
             assert page.locator(fragment).is_visible()
             assert page.url.endswith(fragment) and page.locator(fragment).count() == 1, page.url
+    # Visit a source first. A stale citation hash must not displace a saved reading position.
+    page.set_viewport_size({"width":390,"height":720})
+    original = "articles/company--tsmc-november-revenue-2026-12-10/"
+    page.goto(base + original)
+    page.locator(".reading-page .article-citations a").first.click()
+    link = page.locator(".reading-next a[data-content-id]").first
+    link.evaluate("a => a.scrollIntoView({block:'center'})")
+    before = page.evaluate("scrollY")
+    assert before > 0
+    link.click()
+    page.locator("a[aria-label='返回上一篇']").click()
+    page.wait_for_function("(y) => location.pathname.endsWith('/company--tsmc-november-revenue-2026-12-10/') && document.querySelector('details[data-entry=sources][open]') && Math.abs(scrollY-y) <= 2", arg=before)
+    assert page.locator(".reading-next").first.is_visible()
     assert not errors, errors
     print(f"{len(pages)*len(widths)} responsive checks passed")
     browser.close()

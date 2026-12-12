@@ -1913,13 +1913,13 @@ function startNews(archive, loadHistory, indexed = false) {
     if (heading) heading.tabIndex = -1;
     document.title = (heading?.textContent || "新闻流") + " · 全球新闻动态";
     const readingReport = column && query.has(column.prefix + "Issue") && !query.has("story");
+    const position = restore && history.state?.readingPosition;
+    if (position && restorePosition(position)) return;
     const fragment = (readingReport || query.has("content") || (restore && query.has("story"))) && articleFragment(location.hash);
     if (fragment) {
       focusFragment(fragment);
       return;
     }
-    const position = restore && history.state?.readingPosition;
-    if (position && restorePosition(position)) return;
     if (scroll && !position) window.scrollTo(0, 0);
     if (focus) (app.querySelector(focus) || heading)?.focus({preventScroll: true});
   }
