@@ -50,9 +50,12 @@ diff -qr "$work/compact" "$work/restored"
 3. 检查容量告警。主线缓存保留最近七天的日样本，总量到 300 MB 或按增长估算不足 30 天时发出工作流警告。核心文件及分片进行两端回读，手动触发 Verify 时额外校验完整历史文件。
 4. 先发布兼容版。新入口切换前保留原站，确认原媒体地址和发布回执都正常。若备用域名出错，立即切回已验证的站点。代码回退使用独立反向提交，勿回滚同期新增的新闻。
 
-## 正式图片站与回退（2026-12-12）
+## 正式图片站与瘦身发布（2026-12-12）
 
-- 图片仓库为 zwphhxx/global-news-media。Actions 每小时第 23、53 分钟按已发布的 media-index.json 校验并增量保存图片。GitHub 调度可能延迟。手动运行 Mirror published media 并勾选 check_all 可逐张回读。
-- 主站变量 GND_IMAGE_ORIGIN 使用 https://zwphhxx.github.io/global-news-media（末尾不加斜杠）。仅在 main 构建时读取远端清单。已匹配的动态新闻、声音和公司图片使用独立站，未匹配文件在下次主站构建前继续使用主站。图片失败时重试原地址一次。静态文章的预渲染图片、原始记录及发布校验继续用主站。
-- 删除变量后重新运行主站 Verify 可整站回退。若主站重建与上次发布为相同提交，检查线上 app.js 的 imageRoute 和公开清单，避免误读缓存。各类构建统一包含历史文件哈希。
-- 两站均依赖 GitHub。原图仍在主站，分流暂不缩小主站部署包。下架图片时同时清理图片仓库。长期缩减部署体积还需迁移旧地址和发布者校验。
+以下是正式站当前使用的流程。上文的兼容包仍用于完整备份和恢复。
+
+- 图片仓库 zwphhxx/global-news-media 每小时第 23、53 分钟读取主站的 media-index.json，校验每张图片并增量保存。实际运行时间受 GitHub 调度影响。手动运行 Mirror published media 并勾选 check_all 可逐张回读。
+- 主站变量 GND_IMAGE_ORIGIN 为 https://zwphhxx.github.io/global-news-media 。主线用 backend/prepare_reader.py --pages pages-dist 构建。reader-dist 仍包含全部本地媒体。pages-dist 仅保留未匹配的媒体。清单和样本读取失败时保留全部图片。media-status.json 记录迁移数量、等待同步数量和排除的字节数。capacity.json 统计实际发布内容，不含两份统计及校验文件自身。
+- 新图先随主站发布，图片站同步后，下次主站构建才能排除该图。文章预渲染时按清单选择地址。冻结 JSON 的 /media/ 为逻辑路径，新闻与公司发布者按内容哈希校验主站或图片站。缩略图哈希来自清单。
+- Vercel 的 /media/ 转发到图片站，/pending/media/ 转发到主站。若更换 Vercel 部署，应同步根目录 vercel.json。GitHub Pages 旧图直链通过 404.html 在浏览器跳转，外部嵌图及不执行脚本的客户端应改用图片站。两站仍依赖 GitHub。
+- 回退时移除 GND_IMAGE_ORIGIN 并在主线重新运行 Verify。确认 media-status.json 的 external 为零，检查主站旧图可用，再视需要恢复原 Vercel 路由。勿先删除图片站。历史图片下架需同时处理两仓及其缓存。日常发稿不清理 Git 历史。

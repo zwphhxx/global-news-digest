@@ -1,5 +1,6 @@
 """Ingest one reviewed edition and restore missing covers on a hosted runner."""
 import argparse
+from image_origin import public_image_matches
 from datetime import datetime, timedelta, timezone
 from hashlib import sha256
 import json
@@ -187,7 +188,7 @@ def pending_public(manifest, verify_bytes):
         if verify_bytes and key(row) in checked:
             url = row["photo"]["url"]
             stamp = LOCAL_MEDIA.fullmatch(url)
-            if not stamp or sha256(fetch(url.lstrip("/"))).hexdigest() != stamp[1]:
+            if not stamp or not public_image_matches(url.lstrip("/"), stamp[1], fetch):
                 return True
     return False
 

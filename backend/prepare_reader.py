@@ -9,7 +9,7 @@ from hashlib import sha256
 from reader_media import add_thumbnails, capacity, covers
 from shutil import copytree, ignore_patterns
 
-from image_origin import configure
+from image_origin import configure, export_pages
 from article_pages import write_article_pages
 from edition_validation import ROOT, read_news_archive, timestamp
 from check_release import verify_media
@@ -110,7 +110,8 @@ def write_report_front(output, archive):
     write_json(output / (archive + "-front.json"), doc)
 
 
-def prepare(content, output, *, frontend=ROOT / "frontend", thumbnails=False):
+def prepare(content, output, *, frontend=ROOT / "frontend", thumbnails=False, pages=None):
+    thumbnails = thumbnails or pages is not None
     baseline = content / "baseline"
     archive = read_news_archive(content)
     issues = {edition["id"]: edition for edition in archive["editions"]}
@@ -197,7 +198,8 @@ def prepare(content, output, *, frontend=ROOT / "frontend", thumbnails=False):
     recent_path.write_text(json.dumps(recent, ensure_ascii=False, separators=(",", ":")))
     if thumbnails:
         add_thumbnails(output)
-        configure(output, os.getenv("GND_IMAGE_ORIGIN"))
+        origin = os.getenv("GND_IMAGE_ORIGIN")
+        ready = configure(output, origin, lean=pages is not None)
     for column in ("voices-reports", "company-reports"):
         write_report_front(output, column)
     page = output / "index.html"
@@ -208,7 +210,9 @@ def prepare(content, output, *, frontend=ROOT / "frontend", thumbnails=False):
     html = html.replace('data-recent-src=', 'data-content-indexes data-recent-src=')
     page.write_text(html)
     write_article_pages(output, html, records)
-    if thumbnails:
+    if pages is not None:
+        export_pages(output, pages, origin, ready)
+    elif thumbnails:
         history = os.getenv("GND_CAPACITY_HISTORY")
         capacity(output, Path(history) if history else None)
 
@@ -216,4 +220,6 @@ def prepare(content, output, *, frontend=ROOT / "frontend", thumbnails=False):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--thumbnails", action="store_true", help="Build responsive home covers (requires Pillow)")
-    prepare(ROOT / "content", ROOT / "reader-dist", thumbnails=parser.parse_args().thumbnails)
+    parser.add_argument("--pages", type=Path, help="Export a lean release into a new directory")
+    args = parser.parse_args()
+    prepare(ROOT / "content", ROOT / "reader-dist", thumbnails=args.thumbnails, pages=args.pages)

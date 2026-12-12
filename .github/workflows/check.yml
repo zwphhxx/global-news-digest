@@ -38,11 +38,11 @@ jobs:
           path: .reader-metrics
           key: reader-size-v1-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: reader-size-v1-
-      - run: python3 backend/prepare_reader.py --thumbnails
+      - run: python3 backend/prepare_reader.py --thumbnails --pages pages-dist
         env:
           GND_IMAGE_ORIGIN: ${{ github.ref == 'refs/heads/main' && vars.GND_IMAGE_ORIGIN || '' }}
           GND_CAPACITY_HISTORY: .reader-metrics/capacity.json
-      - run: node tests/reader-scale.cjs
+      - run: node tests/reader-scale.cjs pages-dist
       - name: Record key reader files for public readback
         id: digest
         run: |
@@ -52,10 +52,10 @@ jobs:
           import os
           from pathlib import Path
 
-          root = Path("reader-dist")
+          root = Path("pages-dist")
           files = [
               "index.html", "app.js", "styles.css", "voices.js", "voices.css", "assets.js",
-              "capacity.json", "media-index.json", "voices-reports-front.json",
+              "capacity.json", "media-index.json", "media-status.json", "voices-reports-front.json",
               "company-reports-front.json", "report-corrections.json", "legacy-index.json",
               "home-index.json", "search-index.json", "events.json", "news-recent.json", "tracking.json",
           ]
@@ -78,7 +78,7 @@ jobs:
               thumbnails = [v["url"].lstrip("/") for v in cover.get("variants", [])
                             if v["url"].startswith("/media/thumbs/")]
               if thumbnails:
-                  files.extend(thumbnails)
+                  files.extend(key for key in thumbnails if (root / key).is_file())
                   break
 
           # Keep the same release contract for scheduled, push and manual builds.
@@ -87,11 +87,11 @@ jobs:
           release = {"commit": os.environ["GITHUB_SHA"], "sha256": hashes}
           (root / "reader-release.json").write_text(json.dumps(release, sort_keys=True) + "\n", encoding="utf-8")
           PYTHON
-          echo "sha=$(sha256sum reader-dist/reader-release.json | cut -d ' ' -f1)" >> "$GITHUB_OUTPUT"
+          echo "sha=$(sha256sum pages-dist/reader-release.json | cut -d ' ' -f1)" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-pages-artifact@v3
         if: github.ref == 'refs/heads/main'
         with:
-          path: reader-dist
+          path: pages-dist
   deploy:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: verify

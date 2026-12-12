@@ -16,3 +16,18 @@ assert.equal(img.src,"https://example.org/site"+path);
 assert.ok(stopped);
 assert.equal(ctx.retryOriginal(event),false);
 console.log("Verified image routing and one-shot local fallback");
+const proxy = "https://global-news-vercel.vercel.app", reader = "https://zwphhxx.github.io/global-news-digest";
+for (const origin of [proxy, "https://zwphhxx.github.io"]) {
+  const site = vm.createContext({URL,document:{baseURI:origin+"/"},location:{origin}});
+  const config = {...cfg,proxy,reader};
+  vm.runInContext(source.replace("const imageRoute = null;", "const imageRoute = "+JSON.stringify(config)+";"),site);
+  const fresh = path.replace("aaaa","bbbb");
+  assert.equal(site.routedImage(path),(origin===proxy?proxy:base)+path);
+  assert.equal(site.routedImage(fresh),(origin===proxy?proxy+"/pending":reader)+fresh);
+  for (const key of [path,fresh]) {
+    const target={src:site.routedImage(key),dataset:{},removeAttribute(){}};
+    assert.ok(site.retryOriginal({target,stopImmediatePropagation(){}}));
+    assert.equal(target.src,(origin===proxy && key===path?base:proxy)+key);
+    assert.equal(site.retryOriginal({target}),false);
+  }
+}
