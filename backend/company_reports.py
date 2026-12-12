@@ -161,6 +161,15 @@ def milestone(row):
 def repeated_event(item, prior):
     """Different IDs, mirrors and rewrites do not establish a new milestone."""
     title, earlier = item["title"], prior["title"]
+    fact = (item.get("materialUpdate") or {}).get("fact", "")
+    previous = (prior.get("materialUpdate") or {}).get("fact", "")
+    if fact and item.get("eventId") and item["eventId"] == prior.get("eventId"):
+        # make_sections already checked the cited update and its unique key.
+        # A later disclosure can add a distinct fact under an unchanged headline.
+        existing = [previous, *prior.get("paragraphs", [])]
+        return any(compact(fact) in compact(value) or
+                   SequenceMatcher(None, compact(fact), compact(value)).ratio() >= .88
+                   for value in existing if value)
     if compact(title) == compact(earlier) and item.get("published") == prior.get("published"):
         return True
     issuer = issuer_key(item)
@@ -170,8 +179,6 @@ def repeated_event(item, prior):
     left, right = milestone(item), milestone(prior)
     if left and right and left != right:
         return False
-    fact = (item.get("materialUpdate") or {}).get("fact", "")
-    previous = (prior.get("materialUpdate") or {}).get("fact", "")
     if fact and previous and SequenceMatcher(None, compact(fact), compact(previous)).ratio() >= .88:
         return True
     if item.get("published") != prior.get("published"):
@@ -402,7 +409,7 @@ def search_window(history, start, end, secret, *, strict=False, expand=False):
         buckets.append(qualify(market, result))
 
     def select(groups):
-        # Re-run the same evidence checks across markets for dual-listed issuers.
+        # Avoid duplicate disclosures and dual listings across market searches.
         while any(groups) and len(sections) < RULES["companies"]["maximum"]:
             for group in groups:
                 if not group:
