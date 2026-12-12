@@ -65,7 +65,7 @@ def photo_usable(photo, content):
     label = photo.get("label", "")
     kind = photo.get("kind")
     if kind == "editorial-illustration":
-        return bool(photo.get("alt") and re.match(r"AI\s*主题插画", label))
+        return bool(photo.get("alt") and re.match(r"AI\s*(?:主题插画|原理示意)", label))
     if re.search("数据图|海温图|图表|图解|截图|要点图|要点卡|摘要卡|信息图|文字卡|示意图", label):
         return False
     return kind in {"event-photo", "reference-photo", "reference"} or (

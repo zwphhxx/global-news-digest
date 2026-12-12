@@ -4,6 +4,7 @@ from datetime import timedelta
 import re
 
 from content_items import write_json
+from continuity import directory
 from edition_validation import fingerprint, timestamp
 
 
@@ -76,6 +77,6 @@ def write_tracking(output, ranked, lead, home=None):
                 and topic != lead and newest - timestamp(header["updated"]) <= timedelta(days=1)):
             featured.append((first["importance"], {**header, "change": update or header["headline"]}))
     topics.sort(key=lambda row: timestamp(row["updated"]), reverse=True)
-    write_json(output / "tracking.json", {"schema": "TRACKING_V1", "topics": topics})
+    write_json(output / "tracking.json", {"schema": "TRACKING_V1", "topics": topics, "series":directory(ranked)})
     featured.sort(key=lambda pair: (("S", "A", "B").index(pair[0]), -timestamp(pair[1]["updated"]).timestamp()))
     return [row for _, row in featured[:3]]

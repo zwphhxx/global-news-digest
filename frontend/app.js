@@ -345,8 +345,8 @@ function startNews(archive, loadHistory, indexed = false) {
     const source = safeUrl(photo.creditUrl);
     const licenseLink = safeUrl(photo.licenseUrl);
     const ref = (url, name) => url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(name)}</a>` : esc(name);
-    const illustration = photo.kind === "editorial-illustration" ? "AI 主题插画" : "";
-    const kind = illustration ? "AI 插画"
+    const illustration = photo.kind === "editorial-illustration" ? (caption.startsWith("AI 原理示意") ? "AI 原理示意" : "AI 主题插画") : "";
+    const kind = illustration === "AI 原理示意" ? illustration : illustration ? "AI 插画"
       : photo.kind === "ai-illustration" || photo.kind === "concept-illustration" ? "AI 示意图"
       : photo.kind === "data-visual" ? "数据图" : photo === story.sourceScreenshot ? "来源截图"
       : photoPriority(photo) === 2 ? "现场照片" : "资料图";
@@ -644,16 +644,83 @@ function startNews(archive, loadHistory, indexed = false) {
     }
   }
 
+  // Remember what existed separately from which articles were actually opened.
+  const seriesMarks = new Map();
+  try {
+    for (const row of JSON.parse(localStorage.getItem("gnd.series.v1") || "[]")) {
+      if (Array.isArray(row) && typeof row[0] === "string" && Array.isArray(row[1])) seriesMarks.set(row[0],row[1]);
+    }
+  } catch {}
+  function seriesProgress(series) {
+    const steps = asArray(series?.steps).filter(i => validContent(i) && readTimestamp(i.windowEnd) !== null);
+    const seen = steps.map(i => readIds.has(i.contentId));
+    const last = seen.lastIndexOf(true);
+    const unread = steps.filter((i,n) => !seen[n]);
+    const later = last < 0 ? [] : steps.slice(last+1);
+    const prior = seriesMarks.get(series?.id);
+    const added = prior ? unread.filter(i => !prior.includes(i.contentId)
+      && readTimestamp(i.windowEnd) >= readTimestamp(prior[0])) : [];
+    return {steps, last, unread, later, added};
+  }
+
+  function directoryRows(series) {
+    return series.map(s => {
+      const {steps,last,unread,later,added} = seriesProgress(s);
+      if (steps.length < 2) return "";
+      const newest = steps.at(-1);
+      const target = later[0] || unread[0] || newest;
+      const action = later.length ? "接上次读到的地方" : last<0 ? s.count>steps.length?"从近期进展读起":"从头读起"
+        : unread.length ? "补读前情" : "重读最新进展";
+      const status = added.length ? "上次读后新增 "+added.length+" 篇" : last<0 ? "" : later.length ? "还有 "+later.length+" 篇后续"
+        : unread.length ? unread.length+" 篇前情未读" : s.count===steps.length ? "已读完" : "近期已读完";
+      return `<article class="tracking-row series-row">
+        <div class="tagline">${timeText(readTimestamp(newest.windowEnd))} · ${s.count} 篇 ${status?`<em>${status}</em>`:""}</div>
+        <h2>${esc(s.label)}</h2>
+        <p>${contentLink(newest)}</p>
+        ${target===newest && last<0 ? "" : `<a class="series-action" data-content-id="${target.contentId}" href="${contentHref(target.contentId)}">${action} →</a>`}
+      </article>`;
+    }).join("");
+  }
+
+  function seriesReading(series, id) {
+    const {steps,added} = seriesProgress(series);
+    const current = steps.findIndex(i => i.contentId === id);
+    if (current<0) return {};
+    const step = steps[current], latest = series.latest;
+    const next = steps[current+1], previous = steps[current-1];
+    const earlier = steps.slice(0,current).find(i => !readIds.has(i.contentId));
+    const resume = next || earlier;
+    const newCount = added.length ? `上次读后新增 ${added.length} 篇` : "";
+    const snapshot = [latest.windowEnd,...steps.map(i=>i.contentId),latest.contentId];
+    seriesMarks.delete(series.id);
+    seriesMarks.set(series.id,snapshot);
+    try {localStorage.setItem("gnd.series.v1",JSON.stringify([...seriesMarks].slice(-150)));} catch {}
+    const caption = newCount || (next ? "已有后续" : "最新进展");
+    const strip = `<details class="series-strip" data-entry="series">
+      <summary><span>${esc(series.label)}</span><b>${series.start+current} / ${series.count}</b></summary>
+      <ol start="${series.start+1}">${steps.map((i,n)=>`<li${current===n?' aria-current="step"':""}>
+        <small>${timeText(readTimestamp(i.windowEnd))}　${current===n?"正在读":readIds.has(i.contentId)?"已读":""}</small>
+        ${current===n?esc(i.title):contentLink(i)}</li>`).join("")}</ol>
+      <a class="series-action" href="${trackUrl("series")}">浏览连续报道 →</a></details>
+      <div class="series-brief"><strong>${caption}</strong>${next ? contentLink(latest) : esc(step.check || step.title)}</div>`;
+    const end = `<nav class="series-end" aria-label="连续阅读">
+      ${next && step.check ? `<p>${esc(step.check)}</p>`:""}
+      ${resume ? `<span>${next?"接着读下一篇":"补读前情"}</span><h3>${contentLink(resume)}</h3>` : ""}
+      <div>${previous && previous !== resume ? `<a data-content-id="${previous.contentId}" href="${contentHref(previous.contentId)}">← 上一篇</a>`:""}
+      <a href="${trackUrl("series")}">全部连续报道 →</a></div></nav>`;
+    return {strip,end};
+  }
+
   function renderTracking(query) {
     if (query.has("topic")) return renderTimeline(currentTopic);
     const saved = follows();
     const all = trackingIndex.topics;
     const unread = all.filter(row => unseen(row,saved)).length;
-    const tabs = {latest:"最新进展", all:"全部专题", following:"我的关注"};
+    const tabs = {latest:"最新进展", series:"连续报道", all:"全部专题", following:"我的关注"};
     const tab = Object.hasOwn(tabs,query.get("tab")) ? query.get("tab") : "latest";
     const channel = tab === "all" && query.get("channel") || "";
     const channels = [...new Set(all.map(row => row.channel))].sort((a,b) => a.localeCompare(b,"zh"));
-    const entries = all.filter(row => tab === "following" ? saved?.has(row.id)
+    const entries = tab === "series" ? asArray(trackingIndex.series) : all.filter(row => tab === "following" ? saved?.has(row.id)
       : tab === "all" ? !channel || row.channel === channel : row.articles > 1);
     if (tab === "following") entries.sort((a,b) => Number(unseen(b,saved)) - Number(unseen(a,saved)));
     const pages = Math.ceil(entries.length/18);
@@ -665,7 +732,7 @@ function startNews(archive, loadHistory, indexed = false) {
         `<a href="${trackUrl(key)}"${key===tab?' aria-current="page"':""}>${label}${key==="following" && unread ? `<em>${unread}</em>`:""}</a>`).join("")}</nav>
       ${tab==="all" ? `<div class="tracking-filter"><select aria-label="按频道浏览专题" id="tracking-channel"><option value="">全部频道</option>
         ${channels.map(name=>`<option${name===channel?" selected":""}>${esc(name)}</option>`).join("")}</select>${entries.length} 个专题</div>`:""}
-      ${entries.slice((page-1)*18,page*18).map(row=>`<article class="tracking-row">
+      ${tab==="series" ? directoryRows(entries.slice((page-1)*18,page*18)) || '<p class="empty">暂无连续报道。</p>' : entries.slice((page-1)*18,page*18).map(row=>`<article class="tracking-row">
         <div><div class="tagline"><span class="desk">${esc(row.channel)}</span>${timeText(readTimestamp(row.updated))} · ${trackCount(row)}
         ${unseen(row,saved)?"<em>有更新</em>":""}</div>
         <h2><a href="${topicUrl(row.id)}">${esc(row.label)}</a></h2></div>${followButton(row,Boolean(saved?.has(row.id)))}
@@ -1211,9 +1278,17 @@ function startNews(archive, loadHistory, indexed = false) {
       if (!exhibit.title || !headers.length || !headers.every(cellValue) || !rows.length) return "";
       const id = `article-exhibit-${index + 1}`;
       const url = safeUrl(exhibit.source?.url);
-      const comparable = itemRows.length > 1 && exhibit.unit && itemRows.every(({value}) => Number.isFinite(value) && value >= 0);
+      if (url && headers.length === 2 && rows.length >= 2 && rows.length <= 10 &&
+          /^(时间|日期|时点|阶段|时间节点)$/.test(headers[0])) {
+        return `<section class="reading-dates"><h2 id="${id}">${esc(exhibit.title)}</h2><dl>${rows.map(([when,what])=>
+          `<div><dt>${renderText(String(when))}</dt><dd>${renderText(String(what))}</dd></div>`).join("")}</dl>
+          <p class="exhibit-note">${esc(exhibit.note || "")} <a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(exhibit.source.name || "资料来源")}</a></p></section>`;
+      }
+      const numeric = url && itemRows.length > 1 && exhibit.unit && itemRows.every(({value}) => Number.isFinite(value));
+      const comparable = numeric && itemRows.every(({value}) => value >= 0);
+      const span = numeric && !comparable ? Math.max(...itemRows.map(i=>Math.abs(i.value))) : 0;
       const maximum = comparable ? Math.max(...itemRows.map(item => item.value)) : 0;
-      const bar = value => maximum > 0 ? `<meter class="reading-bar" min="0" max="${maximum}" value="${value}" aria-hidden="true"></meter>` : "";
+      const bar = value => span > 0 ? `<span aria-hidden="true" class="signed-chart"><i style="width:${50*Math.abs(value)/span}%;${value < 0?"right":"left"}:50%"></i></span>` : maximum > 0 ? `<meter class="reading-bar" min="0" max="${maximum}" value="${value}" aria-hidden="true"></meter>` : "";
       const body = rows.map(([rowLabel, ...values]) => `<tr><th scope="row">${renderText(rowLabel)}</th>${values.map(value =>
         `<td>${renderText(value)}${bar(value)}</td>`).join("")}</tr>`).join("");
       return `<h2 id="${id}">${esc(exhibit.title)}</h2><div class="article-table" role="region" aria-labelledby="${id}" tabindex="0">
@@ -1519,7 +1594,7 @@ function startNews(archive, loadHistory, indexed = false) {
   function deskFigure(v, links) {
     if (!v) return "";
     let body = "";
-    if (["radiant","colombia-venezuela"].includes(v.diagram)) {
+    if (["radiant","colombia-venezuela"].includes(v.diagram) || /^atlas-[a-z-]+$/.test(v.diagram)) {
       const url = "./diagrams/" + v.diagram + ".svg";
       body = `<a href="${url}" class="full-image" target="_blank" rel="noopener"><img src="${url}" alt="${esc(v.title)}" width="620" height="${v.diagram==="radiant" ? 230 : 370}"></a>`;
     } else {
@@ -1535,7 +1610,7 @@ function startNews(archive, loadHistory, indexed = false) {
       }).join("");
       body = (series.length>1 ? `<div role="group" aria-label="切换比较基准" class="compare-tabs">${tabs}</div>` : "") + `<div aria-live="polite">${panels}</div>`;
     }
-    const map = v.diagram === "colombia-venezuela" ? '　<a href="https://www.naturalearthdata.com/" rel="noopener" target="_blank">底图 Natural Earth</a>' : "";
+    const map = v.diagram && v.diagram !== "radiant" ? '　<a href="https://www.naturalearthdata.com/" rel="noopener" target="_blank">底图 Natural Earth</a>' : "";
     return `<figure class="desk-figure"><h2>${esc(v.title)}</h2>${body}<figcaption>${esc(v.caption)}${links([v.source])}${map}</figcaption></figure>`;
   }
   function readingBlocks(reading, renderText, links) {
@@ -1561,6 +1636,7 @@ function startNews(archive, loadHistory, indexed = false) {
       return;
     }
     const {item, body} = record;
+    const sequence = seriesReading(record.series, item.canonicalId || item.contentId);
     if (item.canonicalId) readIds.add(item.canonicalId);
     readIds.delete(item.contentId);
     readIds.add(item.contentId);
@@ -1616,8 +1692,9 @@ function startNews(archive, loadHistory, indexed = false) {
       <button class="save-story" type="button" id="text-size" aria-label="调整正文字号">Aa</button></div>
       <header><p class="desk">${contentKinds[item.kind]}${ticker}${item.kind === "voice" && voiceType ? ` · ${voiceType}` : ""}</p>
       <h1 tabindex="-1">${headlineText(item.displayTitle || item.title)}</h1><div class="byline">${times}</div></header>
-      ${lead}${record.reading?.visual || record.reading?.timeline ? "" : picture(story)}
+      ${lead}${sequence.strip || ""}${record.reading?.visual || record.reading?.timeline ? "" : picture(story)}
       <div class="body"><div class="reading-copy">${numbers}${facts}${eventChart(item)}${supportingVisuals(story)}</div>
+      ${sequence.end || ""}
       ${references.length ? `<section class="reading-next"><h2>接着读</h2><ul>${references.join("")}</ul></section>` : ""}
       <div class="reader-links">${track({...item,related:record.related})}${more}</div>
       ${glossary ? `<details class="reading-notes" data-entry="terms"><summary>名词与资料　${terms.length}</summary>${glossary}</details>` : ""}

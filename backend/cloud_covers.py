@@ -252,7 +252,8 @@ def review_covers(api, secret, proposals, generated):
         "prohibited_detail": {"type": "boolean"}, "description": {"type": "string"},
     })}})
     condition = (
-        "Reject neighboring panels, borders, generic covers, any readable letters, numerals, abbreviations, "
+        "Reject swapped or off-topic panels, any plausible but unverified mechanism, "
+        "neighboring panels, borders, generic covers, any readable letters, numerals, abbreviations, "
         "arrows indicating specific values, people, flags, logos, maps or invented scenes. "
         "Set prohibited_detail true for any of those features even if the rest of the image is relevant."
         if generated else
@@ -347,8 +348,10 @@ def lookup_photo(api, secret, story, used=frozenset()):
 
 
 def panel_crops(image, count):
-    columns = 2 if count >= 3 else 1
-    rows = 2 if count >= 2 else 1
+    if not 1 <= count <= 9:
+        raise ValueError("Expected one to nine assigned panels")
+    columns = 3 if count > 4 else 2 if count >= 3 else 1
+    rows = 3 if count > 4 else 2 if count >= 2 else 1
     width, height = image.size
     for index in range(count):
         col, row = index % columns, index // columns
@@ -358,7 +361,8 @@ def panel_crops(image, count):
             # Skip the seam while keeping the artwork within its assigned panel.
             trim = max(4, min(x1 - x0, y1 - y0) // 50)
             x0, x1, y0, y1 = x0 + trim, x1 - trim, y0 + trim, y1 - trim
-        if x1 - x0 < 720 or y1 - y0 < 480:
+        min_width, min_height = (640, 420) if columns == 3 else (720, 480)
+        if x1 - x0 < min_width or y1 - y0 < min_height:
             raise ValueError("Generated panel is too small")
         yield image.crop((x0, y0, x1, y1))
 
@@ -366,32 +370,42 @@ def panel_crops(image, count):
 def panel_subjects(api, secret, stories):
     """Give the image model only physical objects, with no statistics to render."""
     schema = caption_schema({"panels": {"type": "array", "items": caption_schema({
-        "position": {"type": "integer"}, "objects": {"type": "array", "items": {"type": "string"}},
+        "position": {"type": "integer"}, "style": {"type":"string", "enum":["object","explainer"]}, "objects": {"type": "array", "items": {"type": "string"}},
     })}})
     result = response_json(api, secret,
-                           "For every story, list two specific inanimate physical objects to illustrate. Return "
+                           "For every story, list two specific inanimate physical objects to illustrate. "
+                           "Choose explainer for a verifiable physical process, infrastructure, manufacturing or science "
+                           "when a simple cutaway or side-by-side drawing of those objects aids understanding. "
+                           "Otherwise choose object. Never invent an internal structure or depict an actual incident. Return "
                            "the objects as separate short Chinese noun phrases, with no events, names, logos, text, arrows, "
                            "acronyms, dates or numbers. Shopping basket and steel rolls are examples of objects.",
                            [message([{"position": i, "news": context(s)} for i, s in enumerate(stories, 1)])],
                            schema)
-    plans = {row["position"]: row["objects"] for row in result["panels"]}
+    plans = {row["position"]: row for row in result["panels"]}
     if sorted(plans) != list(range(1, len(stories) + 1)) or len(plans) != len(result["panels"]):
         raise ValueError("Illustration panel plan does not match story count")
     panels = []
-    for position, objects in sorted(plans.items()):
+    for position, plan in sorted(plans.items()):
+        objects = plan["objects"]
         shapes = [re.sub(r"[^\u3400-\u9fff ]", "", item).strip() for item in objects]
         checked = [item for item in shapes if 2 <= len(item) <= 22 and safe_illustration_caption(item)]
         if not checked:
             raise ValueError("Illustration panel has no permissible object")
-        panels.append({"panel": position, "objects": checked[:2]})
+        panels.append({"panel": position, "objects": checked[:2], "style": plan.get("style","object")})
     return panels
 
 
 def draw_panels(api, secret, stories):
     model = os.getenv("GND_IMAGE_MODEL") or "gpt-image-2.6-flare"
     count = len(stories)
-    size = {1: "1536x1024", 2: "1280x1728", 3: "2048x1408", 4: "2048x1408"}[count]
-    layout = {
+    if not 1 <= count <= 9:
+        raise ValueError("Invalid illustration count")
+    panels = panel_subjects(api, secret, stories)
+    size = "2048x1408" if count > 4 else {1: "1536x1024", 2: "1280x1728", 3: "2048x1408", 4: "2048x1408"}[count]
+    layout = (f"A strict 3x3 contact sheet with nine equal landscape panels. Place the {count} assignments "
+              "in row-major order from top left. Boundaries exactly at one third and two thirds of each axis. "
+              "Keep unassigned trailing cells blank. Each scene stays in the central 85% of its cell."
+              ) if count > 4 else {
         1: "One landscape panel filling the canvas.",
         2: "Two equal landscape panels stacked top and bottom. Seam exactly at 50% height.",
         3: "A strict 2x2 grid, left-to-right top-to-bottom. Fourth panel empty.",
@@ -400,26 +414,30 @@ def draw_panels(api, secret, stories):
     response = api("images/generations", {
         "model": model, "size": size, "quality": "medium", "output_format": "webp",
         "prompt": (layout + " Each panel is a separate non-photorealistic editorial cover for the story in "
-                   "that position. Choose one relevant inanimate object or physical mechanism. Keep the artwork within "
+                   "that position. Use warm paper, sage, sand and blue-grey. For explainer, use a clear "
+                   "educational flat diagram of how the two supplied objects relate in space. For object, "
+                   "use a quiet still life. Keep the artwork within "
                    "the panel. No humans, podiums, flags, borders, lettering, maps, logos or graphic violence. "
                    "For political or regulatory stories use an inanimate subject, never a speech or signing scene. "
                    "Draw only the listed objects in each panel. Draw no letters, numbers, arrows or symbols. " +
-                   json.dumps(panel_subjects(api, secret, stories), ensure_ascii=False)),
+                   json.dumps(panels, ensure_ascii=False)),
     }, secret, 115)
     raw = b64decode(response["data"][0]["b64_json"], validate=True)
     image, _ = as_image(raw)
-    proposals = [(story, "", tile) for story, tile in zip(stories, panel_crops(image, count))]
+    proposals = [(story, json.dumps(plan,ensure_ascii=False), tile)
+                 for story, plan, tile in zip(stories, panels, panel_crops(image, count), strict=True)]
     captions = review_covers(api, secret, proposals, generated=True)
     result = []
-    for caption, (_, _, tile) in zip(captions, proposals):
+    for plan, caption, (_, _, tile) in zip(panels, captions, proposals, strict=True):
         if not caption:
             result.append(None)
             continue
         out = BytesIO()
         tile.thumbnail((1200, 800))
         tile.save(out, format="WEBP", quality=78)
+        label = "原理示意" if plan["style"] == "explainer" else "主题插画"
         result.append(({
-            "kind": "editorial-illustration", "alt": caption, "label": f"AI 主题插画 · {caption}",
+            "kind": "editorial-illustration", "alt": caption, "label": f"AI {label} · {caption}",
             "credit": GENERATED, "license": "本站原创编辑插画", "width": tile.width, "height": tile.height,
         }, out.getvalue(), "webp"))
     return result
@@ -484,11 +502,13 @@ def render_covers(content, jobs, secret, api, existing, save_row):
                 continue
             if not found and not story.get("sourcePhotoOnly"):
                 generated_jobs.append((issue, story))
-        groups = [generated_jobs[i:i + 4] for i in range(0, len(generated_jobs), 4)]
+        groups = [generated_jobs[i:i + 9] for i in range(0, len(generated_jobs), 9)]
         tasks = [(group, pool.submit(draw_panels, api, secret, [story for _, story in group])) for group in groups]
         for group, future in tasks:
             try:
                 covers = future.result()
+                if len(covers) != len(group):
+                    raise ValueError("Panel count does not match assignments")
                 print(f"Generated one image for {len(group)} cover panels")
                 for (issue, story), cover in zip(group, covers):
                     record(issue, story, cover)
