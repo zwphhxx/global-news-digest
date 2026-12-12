@@ -252,6 +252,7 @@ def review_covers(api, secret, proposals, generated):
         "prohibited_detail": {"type": "boolean"}, "description": {"type": "string"},
     })}})
     condition = (
+        "Reject server aisles, chips and racks unless listed in that panel's objects. "
         "Reject swapped or off-topic panels, any plausible but unverified mechanism, "
         "neighboring panels, borders, generic covers, any readable letters, numerals, abbreviations, "
         "arrows indicating specific values, people, flags, logos, maps or invented scenes. "
@@ -367,13 +368,33 @@ def panel_crops(image, count):
         yield image.crop((x0, y0, x1, y1))
 
 
+SERVER_SCENE = re.compile(r"机房|服务器|机柜|数据中心|芯片|处理器|电路板|server rack|data cent(?:er|re)", re.I)
+
+
+def ai_subject(story):
+    title = story.get("title", "")
+    if not re.search(r"AI|人工智能|大模型|GPT|Gemini|Claude|智能体|多模态", title, re.I):
+        return None
+    if re.search(r"用电|能耗|耗电|用水|耗水|水耗", title):
+        return ["无字电表", "水滴"], "turquoise and white, close-up, split composition"
+    if re.search(r"音频|语音|视频|多模态", title):
+        return ["麦克风", "电影胶片"], "coral and plum, diagonal collage"
+    if re.search(r"监管|法规|法案|指引|停用|行政令|立法", title):
+        return ["空白文件夹", "应急停止按钮" if re.search("停用|停止|关停", title) else "法槌"], "ochre and brick red, overhead still life"
+    if re.search(r"算力|硬件|晶圆|半导体|GPU|训练集群", title, re.I) or SERVER_SCENE.search(title):
+        return None
+    return [], "use an event-specific subject and palette, no computing infrastructure"
+
+
 def panel_subjects(api, secret, stories):
     """Give the image model only physical objects, with no statistics to render."""
     schema = caption_schema({"panels": {"type": "array", "items": caption_schema({
         "position": {"type": "integer"}, "style": {"type":"string", "enum":["object","explainer"]}, "objects": {"type": "array", "items": {"type": "string"}},
     })}})
     result = response_json(api, secret,
-                           "For every story, list two specific inanimate physical objects to illustrate. "
+                           "Choose two different inanimate objects for the specific change reported, not the industry. "
+                           "Do not default to server aisles, computer chips or circuit boards for AI software. "
+                           "Vary the subject and viewpoint between panels. "
                            "Choose explainer for a verifiable physical process, infrastructure, manufacturing or science "
                            "when a simple cutaway or side-by-side drawing of those objects aids understanding. "
                            "Otherwise choose object. Never invent an internal structure or depict an actual incident. Return "
@@ -389,9 +410,12 @@ def panel_subjects(api, secret, stories):
         objects = plan["objects"]
         shapes = [re.sub(r"[^\u3400-\u9fff ]", "", item).strip() for item in objects]
         checked = [item for item in shapes if 2 <= len(item) <= 22 and safe_illustration_caption(item)]
-        if not checked:
-            raise ValueError("Illustration panel has no permissible object")
-        panels.append({"panel": position, "objects": checked[:2], "style": plan.get("style","object")})
+        direction = ai_subject(stories[position-1])
+        if direction:
+            checked = direction[0] or [item for item in checked if not SERVER_SCENE.search(item)]
+        panels.append({"panel": position, "objects": checked[:2],
+                       "style": "object" if direction else plan.get("style", "object"),
+                       **({"artDirection": direction[1]} if direction else {})})
     return panels
 
 
@@ -401,6 +425,8 @@ def draw_panels(api, secret, stories):
     if not 1 <= count <= 9:
         raise ValueError("Invalid illustration count")
     panels = panel_subjects(api, secret, stories)
+    if not any(panel["objects"] for panel in panels):
+        return [None] * count
     size = "2048x1408" if count > 4 else {1: "1536x1024", 2: "1024x1408", 3: "1536x1024", 4: "1536x1024"}[count]
     layout = (f"A strict 3x3 contact sheet with nine equal landscape panels. Place the {count} assignments "
               "in row-major order from top left. Boundaries exactly at one third and two thirds of each axis. "
@@ -414,7 +440,8 @@ def draw_panels(api, secret, stories):
     response = api("images/generations", {
         "model": model, "size": size, "quality": "medium", "output_format": "webp",
         "prompt": (layout + " Each panel is a separate non-photorealistic editorial cover for the story in "
-                   "that position. Use warm paper, sage, sand and blue-grey. For explainer, use a clear "
+                   "that position. Follow its individual artDirection and vary the dominant hue and framing. "
+                   "Leave panels without objects blank. No server rooms unless specifically listed. For explainer, use a clear "
                    "educational flat diagram of how the two supplied objects relate in space. For object, "
                    "use a quiet still life. Keep the artwork within "
                    "the panel. No humans, podiums, flags, borders, lettering, maps, logos or graphic violence. "
@@ -429,7 +456,7 @@ def draw_panels(api, secret, stories):
     captions = review_covers(api, secret, proposals, generated=True)
     result = []
     for plan, caption, (_, _, tile) in zip(panels, captions, proposals, strict=True):
-        if not caption:
+        if not caption or not plan["objects"] or (plan.get("artDirection") and SERVER_SCENE.search(caption)):
             result.append(None)
             continue
         out = BytesIO()

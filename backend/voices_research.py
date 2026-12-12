@@ -20,6 +20,7 @@ else:
     from editorial_rules import RULES, VERSION, background_link, editorial_importance, trend_evidence, text_issues
 
 OFFICIAL_HOSTS = {
+    "www.un.org": "联合国", "blog.google": "Google 官方博客", "openai.com": "OpenAI",
     "www.ecb.europa.eu": "欧洲央行", "www.federalreserve.gov": "美联储",
     "www.boj.or.jp": "日本央行", "www.fmprc.gov.cn": "中国外交部", "www.gov.cn": "中国政府网",
     "www.nasa.gov": "NASA", "science.nasa.gov": "NASA Science",
@@ -33,7 +34,7 @@ OFFICIAL_HOSTS = {
 }
 ORIGINAL_ORGANIZATIONS = {
     "blog.cloudflare.com": "Cloudflare", "deepmind.google": "Google DeepMind",
-    "openai.com": "OpenAI", "www.anthropic.com": "Anthropic", "clickhouse.com": "ClickHouse",
+    "www.anthropic.com": "Anthropic", "clickhouse.com": "ClickHouse",
 }
 READABLE_HOSTS = {**OFFICIAL_HOSTS, **ORIGINAL_ORGANIZATIONS}
 HN_DATA = "https://hacker-news.firebaseio.com/v0/"
@@ -181,7 +182,7 @@ def research(items, translate, fetch):
         by_desk.setdefault(editorial_desk([item]), []).append(item)
     statements = [rows[index] for index in range(2) for rows in by_desk.values() if index < len(rows)][:12]
     discussions = sorted((item for item in items if item["kind"] == DISCUSSION and item.get("comments", 0) >= 4),
-                         key=lambda item: (item["comments"], item["time"]), reverse=True)[:4]
+                         key=lambda item: (item["comments"], item["time"]), reverse=True)[:8]
 
     def read(item):
         results = []
@@ -289,6 +290,8 @@ def enrich_trends(report, request, secret, model):
             continue
         title = re.sub(r"\s+", " ", title).strip().removeprefix("热搜｜")
         text = re.sub(r"cite[^]+", "", text).strip()
+        text = re.sub(r"\[([^\]\n]{1,80})\]\((https://[^\s)]+)\)",
+                      lambda m: m[1] if link_key(m[2]) in cited_keys else m[0], text)
         if not usable_chinese(text) or not 25 <= len(text) <= 500 or "https://" in text:
             print(f"Voices web search: topic {row['index']} omitted because its paragraph did not meet length or language checks")
             continue
