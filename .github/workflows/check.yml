@@ -45,7 +45,7 @@ jobs:
               "index.html", "app.js", "styles.css", "voices.js", "voices.css", "assets.js",
               "news-data.json", "voices-reports.json",
               "company-reports.json", "report-corrections.json", "legacy-index.json",
-              "home-index.json", "search-index.json",
+              "home-index.json", "search-index.json", "events.json", "news-recent.json",
           ]
           for kind in ("news", "voice", "company"):
               shard = f"search-{kind}.json"
@@ -130,3 +130,20 @@ jobs:
                   print(f"Verified {len(release['sha256'])} reader files at {commit}")
                   break
           PYTHON
+  mirror:
+    name: Check Vercel reader
+    needs: [verify, deploy]
+    if: github.repository == 'zwphhxx/global-news-digest' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: backend/verify_mirror.py
+          sparse-checkout-cone-mode: false
+      - name: Compare public Vercel URLs with the Pages artifact
+        env:
+          EXPECTED_SHA: ${{ needs.verify.outputs.reader_release_sha }}
+        run: python3 backend/verify_mirror.py
