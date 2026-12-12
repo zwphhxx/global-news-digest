@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>好友管理 · Global News Digest</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#24231f;background:#fcfbf8;font:16px/1.6 system-ui,sans-serif}
+main{width:min(100% - 36px,680px);margin:6vh auto}
+header,form,article,.row{display:flex;align-items:center;gap:12px}
+header,article{justify-content:space-between}
+header{border-bottom:2px solid;padding-bottom:16px}
+b{font:700 24px Georgia}i{font-style:normal;background:#893c2d;color:white;padding:4px 7px;margin-right:2px}
+h1{font-size:28px;margin:28px 0 16px}
+h2{font-size:18px;margin:30px 0 8px}
+p,small{color:#67645e;font-size:14px}
+button,input{font:inherit;border:1px solid #c7c4bf;border-radius:5px;padding:10px 12px;background:white;color:inherit}
+input{flex:1;min-width:0;width:100%}
+button{cursor:pointer;white-space:nowrap}
+button:disabled{opacity:.6}
+button[type=submit],#copy{background:#893c2d;color:white;border-color:#893c2d}
+article{border-top:1px solid #dad7d1;padding:18px 0}
+article button,header button{padding:8px 12px;font-size:14px}
+article div{min-width:0;overflow-wrap:anywhere}
+small{display:block}
+#notice{color:#893c2d}
+#result{border-left:3px solid #893c2d;padding:4px 12px;margin:20px 0;background:#f3eee8}
+#result p{margin:8px 0}
+[hidden]{display:none!important}
+@media(max-width:510px){article{align-items:flex-start;flex-direction:column;gap:8px}b{font-size:20px}.row,form{gap:8px}}
+</style>
+<main>
+<header><b><i>G</i>ND</b><button id="exit" hidden>退出管理</button></header>
+<h1>好友管理</h1>
+<section id="auth" hidden>
+<form id="login"><input required type="password" name="code" aria-label="管理员登录码" placeholder="管理员登录码" autocomplete="one-time-code"><button type="submit">登录</button></form>
+<p>请使用站主在服务器生成的一次性登录码，10 分钟内有效。</p>
+</section>
+<section id="panel" hidden>
+<form id="invite"><input required name="name" maxlength="40" placeholder="好友昵称" aria-label="好友昵称"><button type="submit">生成邀请</button></form>
+<p>每个链接可用一次，24 小时有效。每人最多登录 3 台设备。</p>
+<div id="result" hidden>
+<strong id="who"></strong>
+<div class="row"><input id="url" readonly aria-label="邀请链接"><button id="copy">复制链接</button></div>
+<p>请单独发送给好友。链接只在这里显示一次。</p>
+</div>
+<div class="row"><h2 style="flex:1;margin:16px 0">受邀好友</h2><button id="refresh">刷新</button></div>
+<div id="list"></div>
+</section>
+<p role="status" id="notice"></p>
+</main>
+<script>
+const get = id => document.getElementById(id);
+let busy = false;
+
+function render(people) {
+  const list = get('list');
+  list.replaceChildren();
+  if (!people.length) list.textContent = '还没有邀请好友';
+  for (const [name, active, devices, pending] of people) {
+    const row = document.createElement('article');
+    const details = document.createElement('div');
+    const label = document.createElement('strong');
+    label.textContent = name;
+    const status = document.createElement('small');
+    const state = !active ? '已撤销' : pending ? '待激活' : devices ? '已激活' : '暂无有效邀请';
+    status.textContent = state + ' · 已登录 ' + devices + '/3 台设备';
+    details.append(label, status);
+    row.append(details);
+    if (active) {
+      const actions = document.createElement('div');
+      actions.className = 'row';
+      const renew = document.createElement('button');
+      renew.disabled = devices >= 3;
+      renew.textContent = pending ? '重新邀请' : '新增邀请';
+      renew.onclick = () => {
+        if (!pending || confirm('重新邀请会使之前未使用的链接失效，继续吗？')) request('invite', {name});
+      };
+      const revoke = document.createElement('button');
+      revoke.textContent = '撤销';
+      revoke.onclick = () => {
+        if (confirm('撤销「' + name + '」的全部访问权限？此昵称将永久停用。')) request('revoke', {name});
+      };
+      actions.append(renew, revoke);
+      row.append(actions);
+    }
+    list.append(row);
+  }
+}
+
+async function request(action, fields = {}) {
+  if (busy) return;
+  busy = true;
+  get('notice').textContent = '';
+  get('url').value = '';
+  get('result').hidden = true;
+  try {
+    const response = await fetch('/_admin', {method:'POST', body:new URLSearchParams({action, ...fields})});
+    if (response.status === 429) throw Error('操作频繁，请稍后再试');
+    if (!response.headers.get('content-type')?.includes('application/json')) throw Error('服务暂不可用，请刷新重试');
+    const data = await response.json();
+    if (response.status === 401 || action === 'logout') {
+      get('list').replaceChildren();
+      get('panel').hidden = get('exit').hidden = true;
+      get('auth').hidden = false;
+      get('login').reset();
+      if (action !== 'list' && data.error) get('notice').textContent = data.error;
+      return;
+    }
+    if (!response.ok) throw Error(data.error || '操作失败，请刷新重试');
+    get('auth').hidden = true;
+    get('login').reset();
+    get('panel').hidden = get('exit').hidden = false;
+    render(data.people);
+    if (data.url) {
+      get('who').textContent = fields.name + ' 的专属邀请';
+      get('url').value = data.url;
+      get('result').hidden = false;
+      get('invite').reset();
+      get('result').scrollIntoView({block:'nearest'});
+    }
+    if (action === 'revoke') get('notice').textContent = '已撤销 ' + fields.name + ' 的访问权限';
+  } catch (error) {
+    get('notice').textContent = error.message;
+  } finally { busy = false; }
+}
+
+get('login').onsubmit = event => {
+  event.preventDefault();
+  request('login', {code:event.target.elements.code.value});
+};
+get('invite').onsubmit = event => {
+  event.preventDefault();
+  const name = event.target.elements.name.value.trim();
+  const existing = [...get('list').querySelectorAll('strong')].some(item => item.textContent === name);
+  if (!existing || confirm('该昵称已存在，继续会替换其未使用的邀请。')) request('invite', {name});
+};
+get('copy').onclick = async () => {
+  try {
+    await navigator.clipboard.writeText(get('url').value);
+    get('notice').textContent = '邀请链接已复制';
+  } catch {
+    get('url').select();
+    get('notice').textContent = '请复制已选中的链接';
+  }
+};
+get('exit').onclick = () => request('logout');
+get('refresh').onclick = () => request('list');
+window.addEventListener('pageshow', () => request('list'));
+</script>
+</html>

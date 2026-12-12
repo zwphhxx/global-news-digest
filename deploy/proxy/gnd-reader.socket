@@ -1,0 +1,12 @@
+[Unit]
+Description=Private reader socket for the HTTPS reverse proxy
+
+[Socket]
+ListenStream=/run/gnd-proxy/reader.sock
+SocketGroup=gnd-web
+SocketMode=0660
+DirectoryMode=0755
+RemoveOnStop=true
+
+[Install]
+WantedBy=sockets.target
