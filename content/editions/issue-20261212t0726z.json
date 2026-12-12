@@ -1,0 +1,246 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261212t0726z",
+  "windowStart": "2026-12-12T07:23:00Z",
+  "windowEnd": "2026-12-12T07:26:00Z",
+  "publishedAt": "2026-12-12T07:26:53Z",
+  "label": "北京时间12月12日15时20分补报增刊",
+  "counts": {
+    "S": 0,
+    "A": 2,
+    "B": 0,
+    "C": 0
+  },
+  "total": 2,
+  "crossWindowCount": 2,
+  "story_ids": [
+    "serbia-baric-factory-explosion-evacuation-20261212",
+    "myanmar-malaysia-1450-returnees-arrive-yangon-20261212"
+  ],
+  "stories": [
+    {
+      "id": "serbia-baric-factory-explosion-evacuation-20261212",
+      "level": "A",
+      "channel": "社会、文化与公共政策",
+      "region": "欧洲",
+      "title": "塞尔维亚巴里奇工厂爆炸，当局下令疏散全镇",
+      "summary": "塞尔维亚贝尔格莱德近郊巴里奇12月12日凌晨发生工厂爆炸。奥布雷诺瓦茨市镇宣布紧急状态并要求全镇居民撤离。贝尔格莱德急诊中心称首批接收约300名患者。",
+      "source": "奥布雷诺瓦茨市镇",
+      "url": "https://obrenovac.rs/proglasena-vanredna-situacija-u-obrenovcu-u-toku-evakuacija-gradjana-iz-barica/",
+      "sources": [
+        {
+          "name": "塞尔维亚国家电视台，直接采访急诊中心",
+          "url": "https://www.rts.rs/lat/vesti/hronika/6105180/razorne-eksplozije-u-fabrici-namenske-industrije-u-baricu-kod-obrenovca---veliki-broj-povredjenih-evakuacija-mestana.html"
+        },
+        {
+          "name": "BBC，报道疏散及政府应急表态",
+          "url": "https://www.bbc.com/news/live/cv5y1kekj08jt"
+        },
+        {
+          "name": "N1，现场采访道路、警员和住宅受损",
+          "url": "https://n1info.rs/english/news/explosions-at-defense-industry-plant-in-outlying-belgrade-municipality/"
+        }
+      ],
+      "topic": {
+        "id": "serbia-baric-industrial-explosion-202612",
+        "label": "塞尔维亚巴里奇工厂爆炸"
+      },
+      "reported": "2026-12-12",
+      "event": "塞尔维亚当地时间2026年12月12日凌晨巴里奇发生工厂爆炸",
+      "update": "跨窗口补报。地方政府宣布紧急状态并安排巴里奇全镇撤离，急诊机构公布初步接诊规模。",
+      "crossWindow": true,
+      "status": "疏散、消防处置和接诊进行中。",
+      "background": "巴里奇属于贝尔格莱德市郊奥布雷诺瓦茨市镇，本次接收点设在邻近学校，市内多家医院参与接诊。",
+      "why": "整镇疏散需要同时调配交通、临时住宿和医院接诊能力，官方通报因此涵盖学校、运输和空气监测。",
+      "impactScope": "疏散令覆盖巴里奇全镇；受损住宅、临时接收学校和贝尔格莱德医疗系统均受到影响。",
+      "impact": "居民疏散和接诊已展开，约300为一处机构首批接诊口径，完整受伤和死亡统计仍待核实。",
+      "watch": "关注地方政府公布的疏散人数、空气质量结果和卫生部门统一伤亡统计。",
+      "evidence": "市镇原文确认紧急状态及疏散。塞尔维亚国家电视台直接采访急诊中心医生，BBC据其采访报道接诊数字，N1有独立现场观察。",
+      "contextSources": {
+        "background": [
+          "https://obrenovac.rs/proglasena-vanredna-situacija-u-obrenovcu-u-toku-evakuacija-gradjana-iz-barica/",
+          "https://www.rts.rs/lat/vesti/hronika/6105180/razorne-eksplozije-u-fabrici-namenske-industrije-u-baricu-kod-obrenovca---veliki-broj-povredjenih-evakuacija-mestana.html"
+        ],
+        "why": [
+          "https://obrenovac.rs/proglasena-vanredna-situacija-u-obrenovcu-u-toku-evakuacija-gradjana-iz-barica/",
+          "https://www.rts.rs/lat/vesti/hronika/6105180/razorne-eksplozije-u-fabrici-namenske-industrije-u-baricu-kod-obrenovca---veliki-broj-povredjenih-evakuacija-mestana.html"
+        ],
+        "impactScope": [
+          "https://obrenovac.rs/proglasena-vanredna-situacija-u-obrenovcu-u-toku-evakuacija-gradjana-iz-barica/",
+          "https://n1info.rs/english/news/explosions-at-defense-industry-plant-in-outlying-belgrade-municipality/",
+          "https://www.rts.rs/lat/vesti/hronika/6105180/razorne-eksplozije-u-fabrici-namenske-industrije-u-baricu-kod-obrenovca---veliki-broj-povredjenih-evakuacija-mestana.html"
+        ],
+        "impact": [
+          "https://obrenovac.rs/proglasena-vanredna-situacija-u-obrenovcu-u-toku-evakuacija-gradjana-iz-barica/",
+          "https://www.bbc.com/news/live/cv5y1kekj08jt",
+          "https://www.rts.rs/lat/vesti/hronika/6105180/razorne-eksplozije-u-fabrici-namenske-industrije-u-baricu-kod-obrenovca---veliki-broj-povredjenih-evakuacija-mestana.html"
+        ],
+        "evidence": [
+          "https://obrenovac.rs/proglasena-vanredna-situacija-u-obrenovcu-u-toku-evakuacija-gradjana-iz-barica/",
+          "https://www.bbc.com/news/live/cv5y1kekj08jt",
+          "https://n1info.rs/english/news/explosions-at-defense-industry-plant-in-outlying-belgrade-municipality/",
+          "https://www.rts.rs/lat/vesti/hronika/6105180/razorne-eksplozije-u-fabrici-namenske-industrije-u-baricu-kod-obrenovca---veliki-broj-povredjenih-evakuacija-mestana.html"
+        ]
+      },
+      "eventIdentity": {
+        "subject": "奥布雷诺瓦茨市镇",
+        "action": "在巴里奇工厂爆炸后宣布紧急状态并组织全镇居民疏散",
+        "date": "2026-12-12",
+        "sourceUrl": "https://obrenovac.rs/proglasena-vanredna-situacija-u-obrenovcu-u-toku-evakuacija-gradjana-iz-barica/"
+      },
+      "updateId": "baric-plant-blast-town-evacuation-20261212",
+      "sections": [
+        {
+          "title": "市镇宣布紧急状态，三所学校接收居民",
+          "paragraphs": [
+            "奥布雷诺瓦茨市镇12日宣布，当地危机处置机构在爆炸后召开紧急会议，决定疏散巴里奇全镇居民。市镇组织车辆转移居民，由三所学校参与接收和临时安置。",
+            "N1记者在现场附近看到警员向居民转达撤离要求，并报道部分住宅窗户、车辆和墙体受损。市镇称空气中有燃烧残留，公共卫生部门已展开空气质量监测。"
+          ],
+          "sourceUrls": [
+            "https://obrenovac.rs/proglasena-vanredna-situacija-u-obrenovcu-u-toku-evakuacija-gradjana-iz-barica/",
+            "https://n1info.rs/english/news/explosions-at-defense-industry-plant-in-outlying-belgrade-municipality/"
+          ]
+        },
+        {
+          "title": "首批约300名患者，伤亡总数待核",
+          "paragraphs": [
+            "贝尔格莱德急诊中心医生向塞尔维亚国家电视台表示，第一波接诊约300人，医务人员按紧急程度分诊。当地多家医院已开放接收伤者。",
+            "地方官员称受伤人员较多，现场伤亡和住宅受损情况仍在核查。首批接诊数字涵盖不同程度的病情，主管部门尚未公布完整统计。"
+          ],
+          "sourceUrls": [
+            "https://obrenovac.rs/proglasena-vanredna-situacija-u-obrenovcu-u-toku-evakuacija-gradjana-iz-barica/",
+            "https://www.bbc.com/news/live/cv5y1kekj08jt",
+            "https://www.rts.rs/lat/vesti/hronika/6105180/razorne-eksplozije-u-fabrici-namenske-industrije-u-baricu-kod-obrenovca---veliki-broj-povredjenih-evakuacija-mestana.html"
+          ]
+        }
+      ],
+      "details": [
+        "奥布雷诺瓦茨市镇12日宣布，当地危机处置机构在爆炸后召开紧急会议，决定疏散巴里奇全镇居民。市镇组织车辆转移居民，由三所学校参与接收和临时安置。",
+        "N1记者在现场附近看到警员向居民转达撤离要求，并报道部分住宅窗户、车辆和墙体受损。市镇称空气中有燃烧残留，公共卫生部门已展开空气质量监测。",
+        "贝尔格莱德急诊中心医生向塞尔维亚国家电视台表示，第一波接诊约300人，医务人员按紧急程度分诊。当地多家医院已开放接收伤者。",
+        "地方官员称受伤人员较多，现场伤亡和住宅受损情况仍在核查。首批接诊数字涵盖不同程度的病情，主管部门尚未公布完整统计。"
+      ]
+    },
+    {
+      "id": "myanmar-malaysia-1450-returnees-arrive-yangon-20261212",
+      "level": "A",
+      "channel": "社会、文化与公共政策",
+      "region": "东南亚",
+      "title": "1,450名从马来西亚遣返的缅甸人抵达仰光",
+      "summary": "马来西亚本周送返的1,450名缅甸公民于12月12日经海路抵达仰光附近。马方称返乡者同意此次安排，联合国难民署和人权组织则对他们回国后的安全提出警告。",
+      "source": "美联社",
+      "url": "https://apnews.com/article/myamar-malaysia-repatriation-yangon-74398300eedadac698a1d4ffcc6c82ff",
+      "sources": [
+        {
+          "name": "法新社经马来西亚广播电视台刊发，独立报道抵达与马方表述",
+          "url": "https://berita.rtm.gov.my/global/senarai-berita-global/senarai-artikel/1450-warga-myanmar-tiba-di-tanah-air-selepas-lima-hari-pelayaran-dari-malaysia/"
+        },
+        {
+          "name": "缅甸新闻部转缅甸外交部公告，确认出发及人数",
+          "url": "https://www.moi.gov.mm/moi:eng/news/22944"
+        },
+        {
+          "name": "半岛电视台与美联社，报道抵达、转运与难民机构关切",
+          "url": "https://www.aljazeera.com/news/2026/12/12/deported-from-malaysia-1450-myanmar-nationals-arrive-in-yangon"
+        }
+      ],
+      "topic": {
+        "id": "malaysia-myanmar-maritime-repatriation",
+        "label": "马来西亚与缅甸海路遣返"
+      },
+      "reported": "2026-12-12",
+      "event": "2026年12月12日，返乡人员海路抵达仰光港区",
+      "update": "跨窗口补报。两国此前公布出发安排，本次确认人员已抵达并进入接收程序。",
+      "crossWindow": true,
+      "status": "返乡人员已抵达，后续接收和分流情况仍在核查。",
+      "background": "缅甸外交部此前称，2026年10月曾接回1,476名在马来西亚的缅甸人。",
+      "why": "抵达核实了跨境转运已完成。回到原居地与是否能够获得安全保障属于后续，需要分别观察。",
+      "impactScope": "本次转运涉及1,450人，其中包括未成年人。",
+      "impact": "返乡人员已抵达仰光附近，部分人在登记后转往原居地。难民机构提出的风险属于预警。",
+      "evidence": "缅甸外交部确认启程和人数，美联社及法新社分别报道抵达，马方自愿性说法与难民机构的风险判断均归因。",
+      "contextSources": {
+        "background": [
+          "https://www.moi.gov.mm/moi:eng/news/22944"
+        ],
+        "why": [
+          "https://apnews.com/article/myamar-malaysia-repatriation-yangon-74398300eedadac698a1d4ffcc6c82ff",
+          "https://www.aljazeera.com/news/2026/12/12/deported-from-malaysia-1450-myanmar-nationals-arrive-in-yangon"
+        ],
+        "impactScope": [
+          "https://apnews.com/article/myamar-malaysia-repatriation-yangon-74398300eedadac698a1d4ffcc6c82ff",
+          "https://berita.rtm.gov.my/global/senarai-berita-global/senarai-artikel/1450-warga-myanmar-tiba-di-tanah-air-selepas-lima-hari-pelayaran-dari-malaysia/",
+          "https://www.moi.gov.mm/moi:eng/news/22944"
+        ],
+        "impact": [
+          "https://apnews.com/article/myamar-malaysia-repatriation-yangon-74398300eedadac698a1d4ffcc6c82ff",
+          "https://www.aljazeera.com/news/2026/12/12/deported-from-malaysia-1450-myanmar-nationals-arrive-in-yangon"
+        ],
+        "evidence": [
+          "https://apnews.com/article/myamar-malaysia-repatriation-yangon-74398300eedadac698a1d4ffcc6c82ff",
+          "https://berita.rtm.gov.my/global/senarai-berita-global/senarai-artikel/1450-warga-myanmar-tiba-di-tanah-air-selepas-lima-hari-pelayaran-dari-malaysia/",
+          "https://www.moi.gov.mm/moi:eng/news/22944",
+          "https://www.aljazeera.com/news/2026/12/12/deported-from-malaysia-1450-myanmar-nationals-arrive-in-yangon"
+        ]
+      },
+      "glossary": [
+        {
+          "term": "联合国难民署",
+          "definition": "联合国难民事务高级专员公署，负责协调对难民和其他受保护群体的保护及援助。",
+          "url": "https://zh.wikipedia.org/wiki/聯合國難民署",
+          "aliases": [
+            "UNHCR"
+          ]
+        }
+      ],
+      "updateId": "malaysia-myanmar-1450-arrival-yangon-20261212",
+      "sections": [
+        {
+          "title": "五天海路结束，人员进入接收程序",
+          "paragraphs": [
+            "缅甸外交部此前公告称，载有1,450人的船只于12月7日晚从马来西亚卢穆特出发。美联社和法新社报道，返乡人员12日清晨抵达仰光南部港区。不同报道给出的靠港时刻略有出入。",
+            "部分亲属在港区等待。当地负责转运的人员表示，道路条件允许的返乡者将被送往原居地。缅西若开邦部分地区仍有战事，交通情况较复杂。"
+          ],
+          "sourceUrls": [
+            "https://apnews.com/article/myamar-malaysia-repatriation-yangon-74398300eedadac698a1d4ffcc6c82ff",
+            "https://berita.rtm.gov.my/global/senarai-berita-global/senarai-artikel/1450-warga-myanmar-tiba-di-tanah-air-selepas-lima-hari-pelayaran-dari-malaysia/",
+            "https://www.moi.gov.mm/moi:eng/news/22944",
+            "https://www.aljazeera.com/news/2026/12/12/deported-from-malaysia-1450-myanmar-nationals-arrive-in-yangon"
+          ]
+        },
+        {
+          "title": "马方称属自愿安排，难民机构警告风险",
+          "paragraphs": [
+            "马来西亚方面称，此次返乡人员均同意离境，队伍中没有已登记的难民或寻求庇护者。该说法来自马方，公开报道未逐一独立核实个人情况。",
+            "美联社报道，联合国难民署和人权组织认为缅甸的持续冲突可能使返乡者面临迫害或被强征入伍的风险。目前可以确认的是海路转运完成，返乡者的后续安全状况仍有待观察。"
+          ],
+          "sourceUrls": [
+            "https://apnews.com/article/myamar-malaysia-repatriation-yangon-74398300eedadac698a1d4ffcc6c82ff",
+            "https://berita.rtm.gov.my/global/senarai-berita-global/senarai-artikel/1450-warga-myanmar-tiba-di-tanah-air-selepas-lima-hari-pelayaran-dari-malaysia/",
+            "https://www.aljazeera.com/news/2026/12/12/deported-from-malaysia-1450-myanmar-nationals-arrive-in-yangon"
+          ]
+        }
+      ],
+      "details": [
+        "缅甸外交部此前公告称，载有1,450人的船只于12月7日晚从马来西亚卢穆特出发。美联社和法新社报道，返乡人员12日清晨抵达仰光南部港区。不同报道给出的靠港时刻略有出入。",
+        "部分亲属在港区等待。当地负责转运的人员表示，道路条件允许的返乡者将被送往原居地。缅西若开邦部分地区仍有战事，交通情况较复杂。",
+        "马来西亚方面称，此次返乡人员均同意离境，队伍中没有已登记的难民或寻求庇护者。该说法来自马方，公开报道未逐一独立核实个人情况。",
+        "美联社报道，联合国难民署和人权组织认为缅甸的持续冲突可能使返乡者面临迫害或被强征入伍的风险。目前可以确认的是海路转运完成，返乡者的后续安全状况仍有待观察。"
+      ]
+    }
+  ],
+  "coverage": {
+    "included": [
+      "社会、文化与公共政策",
+      "社会、文化与公共政策"
+    ],
+    "gaps": [
+      "12频道、11地区、72小时为部分覆盖。"
+    ]
+  },
+  "market": [],
+  "schedule": [],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 2
+  }
+}
