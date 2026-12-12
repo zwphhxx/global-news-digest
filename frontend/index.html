@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="light dark">
 <link rel="icon" href="./favicon.ico" sizes="16x16 32x32 48x48" type="image/x-icon">
 <meta name="description" content="全球新闻动态，每日重大事件、过去24小时新闻、按日归档和专题追踪。">
 <meta name="news-ui" content="daily-flow-live-v1">
@@ -22,6 +22,7 @@
     <span class="brand-word" aria-hidden="true">D<span class="brand-tail"><span>igest</span></span></span>
   </a>
   <nav class="masthead-tools" aria-label="阅读工具">
+    <button id="theme" aria-label="切换深色模式" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/></svg></button>
     <a id="nav-saved" href="?view=saved">收藏</a>
     <a id="nav-search" href="?search=1"><span class="search-icon" aria-hidden="true"></span>搜索</a>
   </nav>
@@ -30,6 +31,7 @@
     <a id="nav-feed" href="?view=all&amp;r=24h">全球新闻</a>
     <a id="nav-voices" href="?view=voices">全球声音</a>
     <a id="nav-companies" href="?view=companies">全球公司</a>
+    <a id="nav-events" href="?view=events">事件追踪</a>
     <a id="nav-assets" href="./?view=assets" aria-label="重要资产价格"><span class="masthead-label-wide">重要资产价格</span><span class="masthead-label-short" aria-hidden="true">行情</span></a>
   </nav>
 </div></header>

@@ -10,7 +10,7 @@ from shutil import copytree, ignore_patterns
 from article_pages import write_article_pages
 from edition_validation import ROOT, read_news_archive, timestamp
 from check_release import verify_media
-from content_indexes import write_indexes
+from content_indexes import groups_for, write_indexes
 from content_items import correct_report, correction_rows, legacy_key, project, read_json, write_json
 from company_reports import ARCHIVE_SCHEMA as COMPANY_SCHEMA, read_reports as read_company_reports
 from photo_reuse import prioritize_covers
@@ -149,8 +149,16 @@ def prepare(content, output, *, frontend=ROOT / "frontend", thumbnails=False):
     voices_path.write_text(json.dumps(voices, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     (output / "news-data.json").write_text(json.dumps(archive, ensure_ascii=False, separators=(",", ":")))
     records, pending = project(content, archive, overlays, voices, companies, frontend)
+    grouped = groups_for(records, {})
+    comparisons = read_json(content / "identity/comparisons.json", {})
     for record in records:
-        write_json(output / record["item"]["bodyRef"], record)
+        item = record["item"]
+        comparison = comparisons.get(item["contentId"])
+        if comparison and any(s["url"] == comparison["source"] for s in item["sources"]):
+            item["comparison"] = comparison
+        related = [{"contentId": other["contentId"], "kind": other["kind"], "title": other["title"]}
+                   for other in grouped.get(item.get("eventId"), []) if other["contentId"] != item["contentId"]]
+        write_json(output / item["bodyRef"], {**record, "related": related})
     write_json(output / "legacy-index.json", {
         "schema": "LEGACY_CONTENT_INDEX_V1",
         "entries": {legacy_key(record["item"]): record["item"]["contentId"] for record in records},

@@ -32,3 +32,18 @@ class HomeEligibility(unittest.TestCase):
             searchable = json.loads((output / "search-voice.json").read_text())["items"]
         self.assertEqual([item["contentId"] for item in home], ["voice--important"])
         self.assertEqual({item["contentId"] for item in searchable}, {"voice--routine", "voice--important"})
+
+    def test_latest_and_tracking_preserve_distinct_events_and_all_perspectives(self):
+        def make(key, event, hour, grade="A"):
+            return {"item": dict(contentId=key, kind="news", eventId=event, topicId="issuer",
+                                 importance=grade, sources=[{"label":"source"}],
+                                 windowEnd=f"2026-12-11T{hour:02d}:00:00Z"), "body":{}}
+
+        with TemporaryDirectory() as directory:
+            output = Path(directory)
+            write_indexes(output, [make("lead", "sale", 8, "S"), make("other", "sale", 9),
+                                   make("results", "quarterly", 10)], {})
+            home = json.loads((output / "home-index.json").read_text())
+            groups = json.loads((output / "events.json").read_text())["groups"]
+        self.assertEqual(home["latestIds"], ["results"])
+        self.assertEqual([[x["contentId"] for x in group] for group in groups], [["other", "lead"]])
