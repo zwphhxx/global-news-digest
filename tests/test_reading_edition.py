@@ -21,7 +21,7 @@ class ReadingEdition(TestCase):
 
     def test_clean_and_deduplicate_without_touching_source(self):
         edition = reading_edition(self.record, {})
-        self.assertEqual(edition["blocks"], [{"heading":"这次有何变化",
+        self.assertEqual(edition["blocks"], [{"heading":"",
                                               "rows":[{"text":["另一项决定。"],"refs":[self.url]}]}])
         self.assertTrue(self.body["update"].startswith("跨窗口补报"))
 
@@ -54,7 +54,7 @@ class ReadingEdition(TestCase):
                           sources=[dict(url=self.url)], association="possible"))
         edition = reading_edition(self.record, {})
         self.assertEqual(self.item["summary"], start)
-        self.assertEqual(edition["blocks"][-1]["rows"][0]["text"], ["公开报道列出了前后两个统计口径。"])
+        self.assertEqual(edition["blocks"][0]["rows"][0]["text"], ["公开报道列出了前后两个统计口径。"])
         self.assertEqual(edition["leadRefs"], [self.url])
 
     def test_discussion_background_must_be_cited_and_distinct(self):

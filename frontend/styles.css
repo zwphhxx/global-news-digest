@@ -851,3 +851,18 @@ tv-mini-chart[hidden] { display:none }
 @media(max-width:560px) {
   .reading-dates dl > div {grid-template-columns:1fr; gap:3px; padding:12px 0}
 }
+
+/* A single reading column, with the references kept within reach. */
+.read-progress {position:fixed; z-index:65; inset:0 0 auto; height:2px; transform-origin:left; transform:scaleX(0); background:var(--accent); pointer-events:none}
+.reading-page .body {font-size:var(--reading-size,18px)}
+.reading-page .dek p {margin:0}
+.reading-page .reading-copy {margin-bottom:1.5em}
+.reading-page .body .reading-notes {border-top:1px solid var(--rule); margin:0; font:15px/1.75 var(--sans)}
+.reading-page .body .reading-notes summary {display:flex; align-items:center; justify-content:space-between; width:100%; padding:12px 0; min-height:48px; color:var(--ink); font-weight:600; list-style:none}
+.reading-notes summary:after {content:"＋"; color:var(--accent)}
+.reading-notes[open] summary:after {content:"−"}
+.reading-notes .byline {display:flex; flex-wrap:wrap; gap:6px 12px; padding-bottom:14px}
+.reader-links {display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 18px; margin:.5em 0}
+.reader-links:empty {display:none}
+.reading-page .body .all-links a {overflow-wrap:anywhere}
+@media(min-width:900px) {.reading-page > header h1 {font-size:42px}}

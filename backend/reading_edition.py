@@ -27,7 +27,7 @@ def reading_edition(record, edits):
     if isinstance(body.get("update"), str):
         update = clean(body["update"])
         # The update field doubles as an editor's intake reason. Keep the original in the frozen issue.
-        if re.search(r"补报|跨窗口|本窗口|未入库|生产归档", update):
+        if re.search(r"补报|跨窗口|本窗口|未入库|生产归档|补发上期|补发此前|补发上一|前一窗口", update):
             update = ""
         record["body"] = body = {**body, "update": update}
     patch = edits.get(item["contentId"], {})
@@ -89,8 +89,10 @@ def reading_edition(record, edits):
         for section in body.get("sections", []):
             add(clean(section.get("title")), section.get("paragraphs"), section.get("sourceUrls") or [])
         add("", body.get("details"), sources[:1])
-        groups = [("这次有何变化", ("update", "status")), ("此前发生了什么", ("background",)),
-                  ("影响落在哪里", ("why", "impactScope", "impact")), ("接下来关注什么", ("watch",))]
+        # Keep authored questions. Avoid repeating intake summaries after a full narrative.
+        has_story = bool(body.get("sections") or body.get("details"))
+        groups = [("", ("status",) if has_story else ("update", "status")),
+                  ("", ("background",)), ("", ("why", "impactScope", "impact")), ("", ("watch",))]
         for heading, fields in groups:
             for key in fields:
                 add("" if item["format"] == "brief" else heading, body.get(key),
@@ -102,15 +104,16 @@ def reading_edition(record, edits):
         if kind == "company":
             lead_refs = sources[:1]
             for i, p in enumerate(paragraphs):
-                add("" if not i else "还有哪些细节" if i < len(paragraphs)-1 else "后续看什么", p, sources[:1])
+                heads = body.get("paragraphHeadings") or []
+                add(clean(heads[i]) if i and i < len(heads) else "", p, sources[:1])
         elif item["format"] == "trend":
             urls = [r["url"] for r in context.get("sources", []) if r.get("url") in sources]
             lead_refs = urls if original and intro in original else []
-            add("热搜原话" if original else "", paragraphs, sources[:1])
-            add("相关背景" if context.get("association") != "explicit" else "为什么受到关注", original, urls)
+            add("", original, urls)
+            add("上榜原词" if original else "", paragraphs, sources[:1])
         else:
             add("", paragraphs, sources[:1])
-            add("相关背景", original, [s.get("url") for s in context.get("sources", [])])
+            add("", original, [s.get("url") for s in context.get("sources", [])])
     if not patch and kind != "news" and full_intro.startswith(intro) and full_intro != intro:
         add("", full_intro, lead_refs)
     for row in patch.get("notes", []):
