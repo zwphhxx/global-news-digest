@@ -1,0 +1,436 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261212t0803z",
+  "windowStart": "2026-12-12T07:26:00Z",
+  "windowEnd": "2026-12-12T08:03:00Z",
+  "publishedAt": "2026-12-12T08:03:22Z",
+  "label": "北京时间12月12日16时全球新闻动态",
+  "counts": {
+    "S": 0,
+    "A": 3,
+    "B": 3,
+    "C": 0
+  },
+  "total": 6,
+  "crossWindowCount": 6,
+  "story_ids": [
+    "serbia-baric-explosion-citywide-patients-over-600-20261212",
+    "peru-dengue-193-confirmed-deaths-through-dec10-20261212",
+    "eu-environment-ministers-no-ets-reform-deal-20261212",
+    "indonesia-malaysia-418-vulnerable-nationals-returned-20261212",
+    "harbin-food-safety-joint-investigation-site-sealed-20261212",
+    "saudi-coalition-riyadh-two-interception-announcements-20261212"
+  ],
+  "stories": [
+    {
+      "id": "serbia-baric-explosion-citywide-patients-over-600-20261212",
+      "level": "A",
+      "channel": "社会、文化与公共政策",
+      "region": "欧洲",
+      "title": "塞尔维亚卫生部门称巴里奇爆炸后逾600人在贝尔格莱德接受救治",
+      "summary": "塞尔维亚卫生部门12月12日称，贝尔格莱德多家医疗机构已为巴里奇爆炸后的逾600人提供诊疗。全市医疗机构启动应急运行，伤情仍在评估。",
+      "source": "塞尔维亚国家电视台转卫生部门通报",
+      "url": "https://rts.rs/vesti/hronika/6105223/vise-od-600-pacijenata-zbrinuto-nakon-tragedije-u-baricu-svi-raspolozivi-zdravstveni-kapaciteti-angazovani.html",
+      "sources": [
+        {
+          "name": "N1，另刊卫生部门统计及医疗机构分项",
+          "url": "https://n1info.rs/vesti/ministarstvo-zbrinuto-vise-od-600-ljudi-u-beogradskim-zdravstvenim-ustanovama/"
+        },
+        {
+          "name": "BBC，记录此前急诊中心首批数字和医生采访",
+          "url": "https://www.bbc.com/news/live/cv5y1kekj08jt"
+        }
+      ],
+      "topic": {
+        "id": "serbia-baric-industrial-explosion-202612",
+        "label": "塞尔维亚巴里奇工厂爆炸"
+      },
+      "reported": "2026-12-12",
+      "event": "2026年12月12日塞尔维亚卫生部门更新跨院接诊规模",
+      "update": "跨窗口补报。卫生部门公布覆盖多家机构的逾600人诊疗统计，前一期约300人是单家急诊中心首批口径。",
+      "crossWindow": true,
+      "status": "贝尔格莱德医疗机构应急接诊，伤情评估仍在进行。",
+      "background": "事故发生后，奥布雷诺瓦茨市镇下令疏散巴里奇全镇，贝尔格莱德急诊中心较早报告首批约300人。",
+      "why": "分院接诊数据显示事故应对已经扩展到首都多家医疗机构，可据此判断医疗系统面临的调配压力。",
+      "impactScope": "贝尔格莱德急诊中心、泽蒙和贝扎尼伊斯卡科萨等多家机构接诊；患者人数为初步跨院统计。",
+      "impact": "城市医疗机构进入应急工作模式，部分患者留院，整体重症及死亡统计仍待更新。",
+      "watch": "关注卫生部门后续统一公布的接诊、留院和重症统计。",
+      "evidence": "逾600人与各院分项均源于塞尔维亚卫生部门通报，RTS与N1分别刊载；BBC的单院首批数字来自医生采访。",
+      "contextSources": {
+        "background": [
+          "https://www.bbc.com/news/live/cv5y1kekj08jt"
+        ],
+        "why": [
+          "https://rts.rs/vesti/hronika/6105223/vise-od-600-pacijenata-zbrinuto-nakon-tragedije-u-baricu-svi-raspolozivi-zdravstveni-kapaciteti-angazovani.html",
+          "https://n1info.rs/vesti/ministarstvo-zbrinuto-vise-od-600-ljudi-u-beogradskim-zdravstvenim-ustanovama/"
+        ],
+        "impactScope": [
+          "https://rts.rs/vesti/hronika/6105223/vise-od-600-pacijenata-zbrinuto-nakon-tragedije-u-baricu-svi-raspolozivi-zdravstveni-kapaciteti-angazovani.html",
+          "https://n1info.rs/vesti/ministarstvo-zbrinuto-vise-od-600-ljudi-u-beogradskim-zdravstvenim-ustanovama/"
+        ],
+        "impact": [
+          "https://rts.rs/vesti/hronika/6105223/vise-od-600-pacijenata-zbrinuto-nakon-tragedije-u-baricu-svi-raspolozivi-zdravstveni-kapaciteti-angazovani.html",
+          "https://www.bbc.com/news/live/cv5y1kekj08jt"
+        ],
+        "evidence": [
+          "https://rts.rs/vesti/hronika/6105223/vise-od-600-pacijenata-zbrinuto-nakon-tragedije-u-baricu-svi-raspolozivi-zdravstveni-kapaciteti-angazovani.html",
+          "https://n1info.rs/vesti/ministarstvo-zbrinuto-vise-od-600-ljudi-u-beogradskim-zdravstvenim-ustanovama/",
+          "https://www.bbc.com/news/live/cv5y1kekj08jt"
+        ]
+      },
+      "updateId": "baric-citywide-medical-treatment-over-600-20261212",
+      "sections": [
+        {
+          "title": "接诊统计扩展到多家医院",
+          "paragraphs": [
+            "卫生部门称，事故发生后贝尔格莱德多家医院进入应急运行，调配全部可用人员、场所和技术资源。塞尔维亚大学临床中心的急诊中心已接收逾300人，卫生部门公布的逾600人则是多家机构合计。",
+            "按通报，泽蒙临床医院中心已检查121人，贝扎尼伊斯卡科萨临床医院中心检查80人，其中6人留院。其他参与接诊的机构还包括兹韦兹达拉临床医院中心和儿童专科医院。"
+          ],
+          "sourceUrls": [
+            "https://rts.rs/vesti/hronika/6105223/vise-od-600-pacijenata-zbrinuto-nakon-tragedije-u-baricu-svi-raspolozivi-zdravstveni-kapaciteti-angazovani.html",
+            "https://n1info.rs/vesti/ministarstvo-zbrinuto-vise-od-600-ljudi-u-beogradskim-zdravstvenim-ustanovama/"
+          ]
+        },
+        {
+          "title": "伤情分类仍在进行",
+          "paragraphs": [
+            "急诊中心医生较早表示，首批患者中有部分进入重症监护，危及生命的伤情人数仍在诊断。卫生部门的后续报告扩大了统计覆盖范围，暂未给出全市最终重症和死亡数字。"
+          ],
+          "sourceUrls": [
+            "https://rts.rs/vesti/hronika/6105223/vise-od-600-pacijenata-zbrinuto-nakon-tragedije-u-baricu-svi-raspolozivi-zdravstveni-kapaciteti-angazovani.html",
+            "https://www.bbc.com/news/live/cv5y1kekj08jt"
+          ]
+        }
+      ],
+      "details": [
+        "卫生部门称，事故发生后贝尔格莱德多家医院进入应急运行，调配全部可用人员、场所和技术资源。塞尔维亚大学临床中心的急诊中心已接收逾300人，卫生部门公布的逾600人则是多家机构合计。",
+        "按通报，泽蒙临床医院中心已检查121人，贝扎尼伊斯卡科萨临床医院中心检查80人，其中6人留院。其他参与接诊的机构还包括兹韦兹达拉临床医院中心和儿童专科医院。",
+        "急诊中心医生较早表示，首批患者中有部分进入重症监护，危及生命的伤情人数仍在诊断。卫生部门的后续报告扩大了统计覆盖范围，暂未给出全市最终重症和死亡数字。"
+      ]
+    },
+    {
+      "id": "peru-dengue-193-confirmed-deaths-through-dec10-20261212",
+      "level": "A",
+      "channel": "医学与生命科学",
+      "region": "拉美",
+      "title": "秘鲁年内确认193例登革热死亡，卫生机构加强监测",
+      "summary": "秘鲁卫生部门数据经法新社报道，截至12月10日，当年报告154,415例登革热病例，确认193例死亡。秘鲁媒体称另有死亡病例尚在调查。",
+      "source": "法新社",
+      "url": "https://www.afp.com/en/peru-dengue-deaths-surge-amid-el-nino-fueled-heat-and-rain",
+      "sources": [
+        {
+          "name": "秘鲁RPP，报道确认死亡与调查中病例的差别",
+          "url": "https://rpp.pe/peru/actualidad/dengue-noviembre-fue-el-mes-mas-letal-en-lo-que-va-del-2026-con-92-fallecidos-en-cuatro-semanas-noticia-1722131"
+        },
+        {
+          "name": "泛美卫生组织，发布区域比较和公共卫生建议",
+          "url": "https://www.paho.org/en/news/9-12-2026-paho-warns-dengue-risk-persists-despite-decline-cases-urges-preparedness-potential"
+        },
+        {
+          "name": "秘鲁疾控中心，介绍风险预警工作",
+          "url": "https://www.dge.gob.pe/portalnuevo/informacion-publica/prensa/cdc-peru-y-cdc-de-estados-unidos-fortalecen-el-uso-de-modelos-predictivos-y-alertas-tempranas-frente-al-dengue-en-el-contexto-de-el-nino/"
+        }
+      ],
+      "topic": {
+        "id": "peru-dengue-2026",
+        "label": "秘鲁登革热疫情"
+      },
+      "reported": "2026-12-12",
+      "event": "截至2026年12月10日，秘鲁登革热累计统计",
+      "update": "跨窗口补报。补录秘鲁最新经媒体核实的病例与确认死亡统计，并区分待调查死亡。",
+      "crossWindow": true,
+      "status": "疫情持续监测，部分死亡归因仍在调查。",
+      "background": "泛美卫生组织12月9日说，美洲报告疑似病例总体同比减少52%，但安第斯次区域报告病例同期增加40%。",
+      "why": "区域总量下降掩盖部分国家的上升趋势。分别跟踪确认死亡、待调查死亡和病例时间，有助识别当地医疗负担。",
+      "impactScope": "统计覆盖秘鲁全国当年报告病例；周度数字和全国累计数字使用各来源列出的截止点。",
+      "impact": "秘鲁疾控中心已与美国疾控中心讨论把预测和预警转为具体卫生行动，工具效果尚未公布。",
+      "watch": "关注秘鲁卫生部门下一次公布病例与死亡归因的统计更新。",
+      "evidence": "全国数字来自法新社对秘鲁卫生部门数据的报道，RPP独立核对193例确认口径，区域数据直接来自泛美卫生组织。",
+      "contextSources": {
+        "background": [
+          "https://www.paho.org/en/news/9-12-2026-paho-warns-dengue-risk-persists-despite-decline-cases-urges-preparedness-potential"
+        ],
+        "why": [
+          "https://rpp.pe/peru/actualidad/dengue-noviembre-fue-el-mes-mas-letal-en-lo-que-va-del-2026-con-92-fallecidos-en-cuatro-semanas-noticia-1722131",
+          "https://www.paho.org/en/news/9-12-2026-paho-warns-dengue-risk-persists-despite-decline-cases-urges-preparedness-potential"
+        ],
+        "impactScope": [
+          "https://www.afp.com/en/peru-dengue-deaths-surge-amid-el-nino-fueled-heat-and-rain",
+          "https://rpp.pe/peru/actualidad/dengue-noviembre-fue-el-mes-mas-letal-en-lo-que-va-del-2026-con-92-fallecidos-en-cuatro-semanas-noticia-1722131"
+        ],
+        "impact": [
+          "https://www.dge.gob.pe/portalnuevo/informacion-publica/prensa/cdc-peru-y-cdc-de-estados-unidos-fortalecen-el-uso-de-modelos-predictivos-y-alertas-tempranas-frente-al-dengue-en-el-contexto-de-el-nino/"
+        ],
+        "evidence": [
+          "https://www.afp.com/en/peru-dengue-deaths-surge-amid-el-nino-fueled-heat-and-rain",
+          "https://rpp.pe/peru/actualidad/dengue-noviembre-fue-el-mes-mas-letal-en-lo-que-va-del-2026-con-92-fallecidos-en-cuatro-semanas-noticia-1722131",
+          "https://www.paho.org/en/news/9-12-2026-paho-warns-dengue-risk-persists-despite-decline-cases-urges-preparedness-potential"
+        ]
+      },
+      "glossary": [
+        {
+          "term": "登革热",
+          "definition": "由蚊虫传播的病毒性疾病，可出现发热及疼痛，少数病例会发展为重症。",
+          "url": "https://zh.wikipedia.org/wiki/登革熱",
+          "aliases": []
+        },
+        {
+          "term": "厄尔尼诺",
+          "definition": "热带太平洋中东部海温异常偏暖的一种气候现象，可改变不同地区的降水和气温。",
+          "url": "https://zh.wikipedia.org/wiki/聖嬰現象",
+          "aliases": []
+        }
+      ],
+      "updateId": "peru-dengue-confirmed-deaths-dec10-20261212",
+      "sections": [
+        {
+          "title": "确认死亡与待调查病例分列",
+          "paragraphs": [
+            "法新社引述秘鲁卫生部门数据说，截至12月10日，当年已报告154,415例病例和193例死亡。报道列出的上年数据为39,211例病例、56例死亡。",
+            "秘鲁RPP报道，11月前四周记录92例死亡。该媒体另列43例死亡仍待调查，归因需等卫生部门确认，未计入193例确认死亡。"
+          ],
+          "sourceUrls": [
+            "https://www.afp.com/en/peru-dengue-deaths-surge-amid-el-nino-fueled-heat-and-rain",
+            "https://rpp.pe/peru/actualidad/dengue-noviembre-fue-el-mes-mas-letal-en-lo-que-va-del-2026-con-92-fallecidos-en-cuatro-semanas-noticia-1722131"
+          ]
+        },
+        {
+          "title": "安第斯地区与美洲总体趋势不同",
+          "paragraphs": [
+            "泛美卫生组织12月9日通报，美洲当年累计报告超过210万疑似病例，较上年同期下降52%。同期安第斯次区域增长40%，该机构点名秘鲁和厄瓜多尔出现明显上升。",
+            "秘鲁疾控中心公布与美国疾控中心的工作交流，讨论如何把气候与病例预测用于预警。卫生部门在媒体采访中指出，高温和降雨增加了疾病防控压力。"
+          ],
+          "sourceUrls": [
+            "https://www.afp.com/en/peru-dengue-deaths-surge-amid-el-nino-fueled-heat-and-rain",
+            "https://www.paho.org/en/news/9-12-2026-paho-warns-dengue-risk-persists-despite-decline-cases-urges-preparedness-potential",
+            "https://www.dge.gob.pe/portalnuevo/informacion-publica/prensa/cdc-peru-y-cdc-de-estados-unidos-fortalecen-el-uso-de-modelos-predictivos-y-alertas-tempranas-frente-al-dengue-en-el-contexto-de-el-nino/"
+          ]
+        }
+      ],
+      "details": [
+        "法新社引述秘鲁卫生部门数据说，截至12月10日，当年已报告154,415例病例和193例死亡。报道列出的上年数据为39,211例病例、56例死亡。",
+        "秘鲁RPP报道，11月前四周记录92例死亡。该媒体另列43例死亡仍待调查，归因需等卫生部门确认，未计入193例确认死亡。",
+        "泛美卫生组织12月9日通报，美洲当年累计报告超过210万疑似病例，较上年同期下降52%。同期安第斯次区域增长40%，该机构点名秘鲁和厄瓜多尔出现明显上升。",
+        "秘鲁疾控中心公布与美国疾控中心的工作交流，讨论如何把气候与病例预测用于预警。卫生部门在媒体采访中指出，高温和降雨增加了疾病防控压力。"
+      ]
+    },
+    {
+      "id": "eu-environment-ministers-no-ets-reform-deal-20261212",
+      "level": "A",
+      "channel": "环境与气候",
+      "region": "欧洲",
+      "title": "欧盟环境部长未能就碳排放交易体系改革达成协议",
+      "summary": "爱尔兰环境部长确认，欧盟环境部长会议未能就碳市场改革达成一致。各国争议涉及工业免费配额退出速度及碳市场收入安排。",
+      "source": "欧洲新闻台",
+      "url": "https://www.euronews.com/2026/12/12/eu-fails-to-clinch-carbon-market-deal-as-italy-digs-in",
+      "sources": [
+        {
+          "name": "路透社经Devdiscourse刊载，引用轮值主席国部长确认结果",
+          "url": "https://www.devdiscourse.com/article/international/4020312-eu-ministers-fail-to-reach-deal-on-revision-of-carbon-market"
+        },
+        {
+          "name": "欧洲通讯社，报道会中各国立场和修订议题",
+          "url": "https://agenceurope.eu/en/bulletin/article/14002/3/eu-environment-ministers-struggle-to-agree-on-revision-of-emissions-trading-system"
+        }
+      ],
+      "topic": {
+        "id": "eu-emissions-trading-system-reform",
+        "label": "欧盟碳排放交易体系改革"
+      },
+      "reported": "2026-12-12",
+      "event": "欧盟环境部长12月11日开会，轮值主席国部长随后确认未达成一致",
+      "update": "跨窗口补报。欧盟环境部长会议结束时未能就修订达成共识。",
+      "crossWindow": true,
+      "status": "本轮部长磋商结束，未形成共同立场。",
+      "background": "欧盟现行制度通过可交易排放配额给工业、发电等部门的温室气体排放定价。",
+      "why": "免费配额的退出速度直接影响欧洲能源密集行业何时承担更多排放成本，各国对预算收入和竞争力的权衡不同。",
+      "impactScope": "当前谈判涉及工业、发电、航空和航运的排放交易制度，建筑和道路交通另有扩展制度的讨论。",
+      "impact": "会议未确定新的共同规则。企业是否需要更快承担排放成本，取决于之后达成的修订内容。",
+      "watch": "观察轮值主席国是否提交新的妥协文本或安排下一轮部长磋商。",
+      "evidence": "路透社直接引用爱尔兰环境部长确认结果；欧洲新闻台和欧洲通讯社分别采访或记录成员国争议。",
+      "contextSources": {
+        "background": [
+          "https://www.euronews.com/2026/12/12/eu-fails-to-clinch-carbon-market-deal-as-italy-digs-in"
+        ],
+        "why": [
+          "https://www.euronews.com/2026/12/12/eu-fails-to-clinch-carbon-market-deal-as-italy-digs-in",
+          "https://agenceurope.eu/en/bulletin/article/14002/3/eu-environment-ministers-struggle-to-agree-on-revision-of-emissions-trading-system"
+        ],
+        "impactScope": [
+          "https://www.euronews.com/2026/12/12/eu-fails-to-clinch-carbon-market-deal-as-italy-digs-in",
+          "https://agenceurope.eu/en/bulletin/article/14002/3/eu-environment-ministers-struggle-to-agree-on-revision-of-emissions-trading-system"
+        ],
+        "impact": [
+          "https://www.euronews.com/2026/12/12/eu-fails-to-clinch-carbon-market-deal-as-italy-digs-in",
+          "https://www.devdiscourse.com/article/international/4020312-eu-ministers-fail-to-reach-deal-on-revision-of-carbon-market"
+        ],
+        "evidence": [
+          "https://www.euronews.com/2026/12/12/eu-fails-to-clinch-carbon-market-deal-as-italy-digs-in",
+          "https://www.devdiscourse.com/article/international/4020312-eu-ministers-fail-to-reach-deal-on-revision-of-carbon-market",
+          "https://agenceurope.eu/en/bulletin/article/14002/3/eu-environment-ministers-struggle-to-agree-on-revision-of-emissions-trading-system"
+        ]
+      },
+      "glossary": [
+        {
+          "term": "欧盟排放交易体系",
+          "definition": "欧盟给纳入范围的温室气体排放设置上限，并允许企业交易配额的市场制度。",
+          "url": "https://zh.wikipedia.org/wiki/歐盟排放交易體系",
+          "aliases": [
+            "ETS"
+          ]
+        }
+      ],
+      "updateId": "eu-environment-council-no-agreement-ets-20261212",
+      "sections": [
+        {
+          "title": "为何未达成共同立场",
+          "paragraphs": [
+            "爱尔兰环境部长达拉赫·奥布赖恩说，部长会议未能就排放交易体系修订达成一致。欧洲新闻台引述外交官报道，轮值主席国多次尝试提出妥协方案，仍未能弥合分歧。",
+            "欧洲新闻台报道，意大利反对妥协文本，并将企业能源成本、就业和竞争力列为主要顾虑。多国还争论向能源密集行业发放的免费配额应以多快速度退出。"
+          ],
+          "sourceUrls": [
+            "https://www.euronews.com/2026/12/12/eu-fails-to-clinch-carbon-market-deal-as-italy-digs-in",
+            "https://www.devdiscourse.com/article/international/4020312-eu-ministers-fail-to-reach-deal-on-revision-of-carbon-market"
+          ]
+        },
+        {
+          "title": "现有配额制度和待决范围",
+          "paragraphs": [
+            "欧盟现行排放交易覆盖工业、发电、航空和航运等领域。免费配额退出越快，受覆盖企业需要购买的配额通常越多，能源和工业成本如何分担成为争议。",
+            "欧洲通讯社报道，波兰等国在会议上还提出推迟建筑与道路交通扩展制度。该议题与既有碳市场的工业配额并行讨论，会议结束时未形成新的共同规则。"
+          ],
+          "sourceUrls": [
+            "https://www.euronews.com/2026/12/12/eu-fails-to-clinch-carbon-market-deal-as-italy-digs-in",
+            "https://agenceurope.eu/en/bulletin/article/14002/3/eu-environment-ministers-struggle-to-agree-on-revision-of-emissions-trading-system"
+          ]
+        }
+      ],
+      "details": [
+        "爱尔兰环境部长达拉赫·奥布赖恩说，部长会议未能就排放交易体系修订达成一致。欧洲新闻台引述外交官报道，轮值主席国多次尝试提出妥协方案，仍未能弥合分歧。",
+        "欧洲新闻台报道，意大利反对妥协文本，并将企业能源成本、就业和竞争力列为主要顾虑。多国还争论向能源密集行业发放的免费配额应以多快速度退出。",
+        "欧盟现行排放交易覆盖工业、发电、航空和航运等领域。免费配额退出越快，受覆盖企业需要购买的配额通常越多，能源和工业成本如何分担成为争议。",
+        "欧洲通讯社报道，波兰等国在会议上还提出推迟建筑与道路交通扩展制度。该议题与既有碳市场的工业配额并行讨论，会议结束时未形成新的共同规则。"
+      ]
+    },
+    {
+      "id": "indonesia-malaysia-418-vulnerable-nationals-returned-20261212",
+      "level": "B",
+      "channel": "社会、文化与公共政策",
+      "region": "东南亚",
+      "title": "印尼外交部公布两批接回418名在马来西亚的脆弱处境公民",
+      "summary": "印尼外交部称，12月3日和10日从马来西亚分两批接回418名印尼公民和移工，涉及原籍19个省份。",
+      "source": "印尼安塔拉通讯社",
+      "url": "https://www.antaranews.com/berita/5917047/kemlu-ri-pulangkan-418-wni-pmi-kelompok-rentan-dari-malaysia",
+      "sources": [
+        {
+          "name": "马来西亚国家新闻社经FMT刊发，确认部长部门数据",
+          "url": "https://www.freemalaysiatoday.com/category/world/2026/12/12/indonesia-repatriates-418-vulnerable-citizens-migrant-workers-from-malaysia"
+        }
+      ],
+      "topic": {
+        "id": "indonesia-malaysia-migrant-worker-returns",
+        "label": "印尼与马来西亚移工返乡"
+      },
+      "reported": "2026-12-12",
+      "event": "2026年12月12日印尼外交部公布两批返乡数据",
+      "update": "跨窗口补报。印尼外交部公布两批行动合计人数、接收安排和原籍范围。",
+      "crossWindow": true,
+      "reportedAt": "2026-12-12T14:35:00+07:00",
+      "details": [
+        "首批于12月3日接回311人，第二批于12月10日接回107人。印尼外交部说，人员包括高龄者、带子女的家庭、无人陪同未成年人和在移民拘留设施停留较长时间的人员。",
+        "两批人员从吉隆坡出发，抵达印尼三座国际机场。包括万丹、东爪哇、北苏门答腊和亚齐在内的地方机构参与后续接收和返乡协调。"
+      ],
+      "evidence": "安塔拉通讯社和马来西亚国家新闻社分别刊发报道。总人数和日期共同依据印尼外交部公告。",
+      "updateId": "indonesia-publishes-two-batch-418-returns-20261212"
+    },
+    {
+      "id": "harbin-food-safety-joint-investigation-site-sealed-20261212",
+      "level": "B",
+      "channel": "社会、文化与公共政策",
+      "region": "中国",
+      "title": "哈尔滨就涉嫌违规屠宰销售猪肉成立联合调查组",
+      "summary": "哈尔滨市联合调查组12月12日通报，已控制相关责任人、查封有关现场。调查起于媒体对企业涉嫌宰销濒死猪肉的报道。",
+      "source": "中国新闻网",
+      "url": "https://www.chinanews.com.cn/sh/2026/12-12/10747353.shtml",
+      "sources": [
+        {
+          "name": "澎湃号刊载此前现场调查与回应",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34680375"
+        }
+      ],
+      "topic": {
+        "id": "harbin-pork-slaughter-safety-investigation",
+        "label": "哈尔滨猪肉屠宰销售调查"
+      },
+      "reported": "2026-12-12",
+      "event": "2026年12月12日哈尔滨市联合调查组公布处置",
+      "update": "跨窗口补报。调查组通报查封和人员控制，案件继续调查。",
+      "crossWindow": true,
+      "details": [
+        "联合调查组称，12月11日媒体报道有关企业涉嫌违规宰销濒死猪肉后，市级部门召开专题会议并连夜取证。12日通报确认控制相关责任人并查封现场。",
+        "此前现场调查提供了需要核查的收购与屠宰线索。涉事产品的数量、流向及相关人员法律责任仍待调查结论。"
+      ],
+      "evidence": "中国新闻网转引联合调查组通报；澎湃号刊载的现场调查是事件线索，涉诉事实仍待主管部门确认。",
+      "updateId": "harbin-joint-food-safety-investigation-seals-site-20261212"
+    },
+    {
+      "id": "saudi-coalition-riyadh-two-interception-announcements-20261212",
+      "level": "B",
+      "channel": "战争与国际安全",
+      "region": "中东",
+      "title": "沙特主导联军通报利雅得方向再有来袭目标被拦截",
+      "summary": "沙特主导联军于当地时间12月12日先后通报，在利雅得方向拦截来袭目标，沙特西部亦有拦截活动。",
+      "source": "沙特通讯社",
+      "url": "https://www.spa.gov.sa/en/N2749332",
+      "sources": [
+        {
+          "name": "沙特通讯社，联军后续通报",
+          "url": "https://www.spa.gov.sa/en/N2749434"
+        },
+        {
+          "name": "BBC阿拉伯语，核对两次通报与当地时间",
+          "url": "https://www.bbc.com/arabic/articles/cmlyw5gjq1glo"
+        }
+      ],
+      "topic": {
+        "id": "gulf-oil-shipping",
+        "label": "海湾安全与航运"
+      },
+      "reported": "2026-12-12",
+      "event": "当地时间2026年12月12日，联军接连发布两次拦截通报",
+      "update": "跨窗口补报。两次新通报涉及独立于此前利雅得建筑受损事件的拦截。",
+      "crossWindow": true,
+      "details": [
+        "联军发言人于利雅得附近午夜后发布第一份通报，随后发布第二份通报，涉及利雅得地区和该国西部。沙特通讯社分别刊发了两个消息。",
+        "联军把来袭归因于也门胡塞武装。BBC阿拉伯语分别核对了这两条通报。与也门境内战事有关的伤亡说法仍有待独立核实。"
+      ],
+      "evidence": "沙特通讯社载联军说法，BBC阿拉伯语追溯同一发布链条。拦截和归因均明确来自联军。",
+      "eventIdentity": {
+        "subject": "沙特主导联军",
+        "action": "接连通报在利雅得方向和沙特西部实施拦截",
+        "date": "2026-12-12",
+        "sourceUrl": "https://www.spa.gov.sa/en/N2749332"
+      },
+      "updateId": "saudi-coalition-new-riyadh-interceptions-20261212"
+    }
+  ],
+  "coverage": {
+    "included": [
+      "社会、文化与公共政策",
+      "医学与生命科学",
+      "环境与气候",
+      "社会、文化与公共政策",
+      "社会、文化与公共政策",
+      "战争与国际安全"
+    ],
+    "gaps": [
+      "12频道、11地区、72小时为部分覆盖。"
+    ]
+  },
+  "market": [],
+  "schedule": [],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 6
+  }
+}
