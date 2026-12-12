@@ -1,0 +1,216 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261212t1700z",
+  "windowStart": "2026-12-12T16:17:00Z",
+  "windowEnd": "2026-12-12T17:00:00Z",
+  "publishedAt": "2026-12-12T17:03:37Z",
+  "label": "北京时间12月13日01时版",
+  "counts": {
+    "S": 0,
+    "A": 1,
+    "B": 1,
+    "C": 0
+  },
+  "total": 2,
+  "crossWindowCount": 2,
+  "story_ids": [
+    "us-senate-passes-hr1520-funding-sent-president-20261211",
+    "roman-operational-l2-orbit-insertion-confirmed-20261211"
+  ],
+  "stories": [
+    {
+      "id": "us-senate-passes-hr1520-funding-sent-president-20261211",
+      "level": "A",
+      "channel": "宏观经济",
+      "region": "北美",
+      "title": "美国参议院通过临时拨款案并送交总统",
+      "summary": "美国参议院以82票赞成、14票反对通过临时拨款案。法案将为12项年度拨款中的10项延续资金至2027年3月19日，并为其余两项提供全年拨款。国会记录显示法案已送交总统。",
+      "source": "美国国会",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/1520/all-actions",
+      "sources": [
+        {
+          "name": "美国国会研究处拨款进度表",
+          "url": "https://www.congress.gov/crs-appropriations-status-table/2027"
+        },
+        {
+          "name": "Roll Call国会报道",
+          "url": "https://rollcall.com/2026/12/11/funding-extension-clears-senate-avoiding-risk-of-shutdown/"
+        }
+      ],
+      "topic": {
+        "id": "us-federal-budget-2026",
+        "label": "美国联邦预算与停摆风险"
+      },
+      "reported": "2026-12-11",
+      "event": "2026-12-11",
+      "update": "参议院通过与众议院相同的拨款文本，国会已送交总统，立法程序从参议院审议推进至总统处理。",
+      "crossWindow": true,
+      "sections": [
+        {
+          "title": "第一次了解",
+          "paragraphs": [
+            "美国国会此前通过的临时拨款为相关部门提供资金至12月11日。国会要让尚未获得全年拨款的部门继续运作，可以通过另一项临时拨款案。众议院12月9日以344票赞成、74票反对通过H.R. 1520的修订文本。参议院12月11日同意众议院修订文本，随后国会记录显示已送交总统。"
+          ],
+          "sourceUrls": [
+            "https://www.congress.gov/bill/119th-congress/house-bill/1520/all-actions",
+            "https://www.congress.gov/crs-appropriations-status-table/2027"
+          ]
+        },
+        {
+          "title": "哪些部门获得全年拨款",
+          "paragraphs": [
+            "国会研究处的拨款进度表显示，法案A部分把2027财年12项年度拨款中的10项延续至2027年3月19日。B、C部分则分别为立法部门和军事建设及退伍军人事务提供全年拨款。3月19日是前一组拨款的期限。",
+            "这一区分关系到下一轮拨款谈判。获得全年拨款的项目已有文本所定的财年资金安排，其余10项如届时仍缺全年拨款，则需在临时资金期限前再处理。总统签署状态须以正式记录为准。"
+          ],
+          "sourceUrls": [
+            "https://www.congress.gov/bill/119th-congress/house-bill/1520/all-actions",
+            "https://www.congress.gov/crs-appropriations-status-table/2027"
+          ]
+        },
+        {
+          "title": "参议院表决如何推进",
+          "paragraphs": [
+            "参议院先以85票对14票终止辩论，再以70票对25票豁免适用的预算程序限制，最后以82票对14票同意众议院修订文本。三次表决分别决定能否继续审议、能否跨过预算程序障碍，以及是否同意法案。",
+            "据《Roll Call》，为在拨款到期前完成审议，参议员最后数小时协商加快程序。法案没有纳入限制对伊朗战争拨款的修正要求，也未纳入政府所寻求的额外国防部资金。"
+          ],
+          "sourceUrls": [
+            "https://www.congress.gov/bill/119th-congress/house-bill/1520/all-actions",
+            "https://rollcall.com/2026/12/11/funding-extension-clears-senate-avoiding-risk-of-shutdown/"
+          ]
+        }
+      ],
+      "background": "国会研究处列明，前一项已生效的临时拨款法H.R. 6500提供经费至12月11日。",
+      "why": "同一文本通过两院，下一法律节点为总统处理。临时延期使十项拨款的下一次到期日集中在3月19日。",
+      "impactScope": "美国联邦12项年度拨款中的10项延续至3月，立法部门及军事建设和退伍军人事务两项为全年拨款。",
+      "impact": "两院通过同一文本并已送交总统。实际生效状态须由正式签署记录确认。",
+      "status": "国会议案记录显示已送交总统。",
+      "watch": "国会行动记录或白宫公布签署，以及剩余年度拨款项目在3月19日前的进展。",
+      "evidence": "票数及递送状态以国会行动记录为准，拨款范围由国会研究处进度表核对，协商过程来自Roll Call国会报道。",
+      "contextSources": {
+        "background": [
+          "https://www.congress.gov/crs-appropriations-status-table/2027"
+        ],
+        "why": [
+          "https://www.congress.gov/bill/119th-congress/house-bill/1520/all-actions",
+          "https://www.congress.gov/crs-appropriations-status-table/2027"
+        ],
+        "impactScope": [
+          "https://www.congress.gov/crs-appropriations-status-table/2027"
+        ],
+        "impact": [
+          "https://www.congress.gov/bill/119th-congress/house-bill/1520/all-actions",
+          "https://www.congress.gov/crs-appropriations-status-table/2027"
+        ],
+        "evidence": [
+          "https://www.congress.gov/bill/119th-congress/house-bill/1520/all-actions",
+          "https://www.congress.gov/crs-appropriations-status-table/2027",
+          "https://rollcall.com/2026/12/11/funding-extension-clears-senate-avoiding-risk-of-shutdown/"
+        ]
+      },
+      "glossary": [
+        {
+          "term": "临时拨款案",
+          "definition": "美国国会在常规拨款未完成时，用于在限定期限内为政府活动提供资金的立法安排。",
+          "url": "https://en.wikipedia.org/wiki/Continuing_resolution",
+          "aliases": [
+            "Continuing resolution",
+            "CR"
+          ]
+        }
+      ],
+      "eventIdentity": {
+        "subject": "美国参议院",
+        "action": "以82票对14票同意2027财年临时拨款H.R. 1520众议院修订文本并推进递送总统",
+        "date": "2026-12-11",
+        "sourceUrl": "https://www.congress.gov/bill/119th-congress/house-bill/1520/all-actions"
+      },
+      "frontPage": {
+        "scope": "national",
+        "reason": "两院通过的文本涉及美国联邦12项年度拨款以及相关部门持续运转。",
+        "material": true,
+        "systemic": true
+      },
+      "details": [
+        "美国国会此前通过的临时拨款为相关部门提供资金至12月11日。国会要让尚未获得全年拨款的部门继续运作，可以通过另一项临时拨款案。众议院12月9日以344票赞成、74票反对通过H.R. 1520的修订文本。参议院12月11日同意众议院修订文本，随后国会记录显示已送交总统。",
+        "国会研究处的拨款进度表显示，法案A部分把2027财年12项年度拨款中的10项延续至2027年3月19日。B、C部分则分别为立法部门和军事建设及退伍军人事务提供全年拨款。3月19日是前一组拨款的期限。",
+        "这一区分关系到下一轮拨款谈判。获得全年拨款的项目已有文本所定的财年资金安排，其余10项如届时仍缺全年拨款，则需在临时资金期限前再处理。总统签署状态须以正式记录为准。",
+        "参议院先以85票对14票终止辩论，再以70票对25票豁免适用的预算程序限制，最后以82票对14票同意众议院修订文本。三次表决分别决定能否继续审议、能否跨过预算程序障碍，以及是否同意法案。",
+        "据《Roll Call》，为在拨款到期前完成审议，参议员最后数小时协商加快程序。法案没有纳入限制对伊朗战争拨款的修正要求，也未纳入政府所寻求的额外国防部资金。"
+      ]
+    },
+    {
+      "id": "roman-operational-l2-orbit-insertion-confirmed-20261211",
+      "level": "B",
+      "channel": "科学与前沿技术",
+      "region": "北美",
+      "title": "NASA确认罗曼望远镜进入日地L2运行轨道",
+      "summary": "NASA确认罗曼空间望远镜在12月8日完成入轨，进入日地第二拉格朗日点附近的运行轨道。天文台继续校准，NASA计划最迟于2027年1月1日开始全面科学运行。",
+      "source": "NASA",
+      "url": "https://science.nasa.gov/blogs/roman/2026/12/11/nasas-roman-completes-orbital-insertion-burn-arrives-at-l2/",
+      "sources": [
+        {
+          "name": "Space&Sky科学报道",
+          "url": "https://spaceandsky.com/roman-space-telescope-orbital-insertion-burn-l2/"
+        }
+      ],
+      "topic": {
+        "id": "roman-space-telescope",
+        "label": "Roman空间望远镜"
+      },
+      "reported": "2026-12-11",
+      "event": "2026-12-08",
+      "update": "NASA公布运行轨道已建立，明确入轨时间和全面观测计划。",
+      "crossWindow": true,
+      "reportedAt": "2026-12-11T13:19:00-05:00",
+      "eventAt": "2026-12-08T09:00:00-05:00",
+      "details": [
+        "NASA于12月11日确认，望远镜12月8日美东时间9时完成约6秒的入轨调整，速度变化约每秒13厘米。罗曼沿日地L2点附近的准晕轨道运行。地球对视野的遮挡较少，热环境也更适合稳定的红外观测。",
+        "NASA在12月7日公开的首批图像摄于校准期。进入运行轨道后，团队仍在做科学运行前的检查。NASA给出的主要任务期为五年，并表示现有燃料在设备状态良好、任务获准延长的情况下，可能支持二十年以上的科学运行。"
+      ],
+      "background": "12月7日公布了七幅校准期图像。",
+      "why": "运行轨道提供稳定的观测环境，便于反复巡视大片天区。",
+      "impact": "已完成入轨，继续完成仪器检查和校准。",
+      "status": "位于日地L2附近运行轨道。",
+      "watch": "NASA计划最迟2027年1月1日开始全面科学运行。",
+      "evidence": "入轨时间、用时及科学运行计划来自NASA；Space&Sky的稿件对同一公告及观测背景作了报道。",
+      "glossary": [
+        {
+          "term": "日地第二拉格朗日点",
+          "definition": "日地系统中位于地球背太阳一侧的一个力学平衡点。望远镜可绕其附近运行，并进行小幅轨道维护。",
+          "url": "https://zh.wikipedia.org/wiki/%E6%8B%89%E6%A0%BC%E6%9C%97%E6%97%A5%E7%82%B9",
+          "aliases": [
+            "L2"
+          ]
+        },
+        {
+          "term": "罗曼空间望远镜",
+          "definition": "NASA的广视场红外空间望远镜，用于巡测天区并研究暗能量、系外行星等。",
+          "url": "https://en.wikipedia.org/wiki/Nancy_Grace_Roman_Space_Telescope",
+          "aliases": [
+            "Roman空间望远镜",
+            "罗曼望远镜"
+          ]
+        }
+      ],
+      "eventIdentity": {
+        "subject": "NASA",
+        "action": "确认罗曼空间望远镜12月8日进入日地L2附近运行轨道",
+        "date": "2026-12-08",
+        "sourceUrl": "https://science.nasa.gov/blogs/roman/2026/12/11/nasas-roman-completes-orbital-insertion-burn-arrives-at-l2/"
+      }
+    }
+  ],
+  "coverage": {
+    "included": [
+      "宏观经济",
+      "科学与前沿技术"
+    ],
+    "gaps": [
+      "12频道、11地区、72小时为部分覆盖。"
+    ]
+  },
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 2
+  }
+}
