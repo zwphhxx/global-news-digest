@@ -3,7 +3,7 @@ from hashlib import sha256
 import json
 from pathlib import Path
 import sys
-from zipfile import ZIP_DEFLATED, ZipFile
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 from reader_store import safe_path
 from tempfile import TemporaryDirectory
 
@@ -26,8 +26,9 @@ def pack(root, output, commit):
             if name == "app.js" and b"const imageRoute = null;" not in data:
                 raise ValueError("Backup must use local images")
             files[name] = sha256(data).hexdigest()
-            archive.writestr(name, data)
-        archive.writestr("snapshot.json", json.dumps({"commit": commit, "files": files}, sort_keys=True))
+            archive.writestr(ZipInfo(name), data, compress_type=ZIP_DEFLATED, compresslevel=5)
+        archive.writestr(ZipInfo("snapshot.json"), json.dumps({"commit": commit, "files": files}, sort_keys=True),
+                         compress_type=ZIP_DEFLATED, compresslevel=5)
     return sha256(output.read_bytes()).hexdigest()
 
 

@@ -75,8 +75,6 @@ def record(content, names):
 
 
 def publish(files):
-    if os.environ.get("GND_MEDIA_INTAKE") != "release":
-        raise ValueError("No image intake configured")
     names = []
     for file in files:
         if file.is_symlink() or not file.is_file():
