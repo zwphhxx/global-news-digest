@@ -212,7 +212,9 @@
     const segment=s=>words?Array.from(words.segment(s),({segment:w})=>
       w.length>1&&w.length<9?unit(w):esc(w)).join(""):esc(s);
     return String(text||"").split(/(\d[\d,.]*(?:万亿|亿|万)?(?:美元|欧元|港元|亿元|元|个月|年|月|日|家|人|%|％)|准备金|购债|人工智能|半导体|首期|重启)/gu)
-      .map((s,i)=>i%2?unit(s):segment(s)).join("");
+      .map((s,i)=>i%2?unit(s):segment(s)).join("")
+      // A closing mark cannot start a new line after an inline-block word.
+      .replace(/<\/span>([，。！？、：；）】》”’…]+)/gu,"$1</span>");
   }
   function standfirst(text){
     const lead=String(text||"").trim();
@@ -389,7 +391,7 @@
     return immersive(data,row,citation?"查看原文出处":blocks?"开始阅读":context||notes?"了解背景":"查看来源")+
       '<article id="body" tabindex="-1"'+(context?' class="with-context"':'')+'>'+
       '<div class="topline"><small>'+tag(row)+'</small>'+button("now","返回封面 ↑")+'</div>'+
-      '<div class="story-copy"><h2 class="article-title">'+typeset(row.title)+'</h2>'+
+      '<div class="story-copy"><h2 class="article-title">'+esc(row.title)+'</h2>'+
       '<p class="intro">'+esc(item.summary)+'</p>'+citation+blocks+'</div>'+
       (context?'<aside class="reading-context" aria-label="延伸阅读">'+context+'</aside>':'')+
       '<div class="article-tail">'+(notes?'<div class="notes">随文读懂'+notes+'</div>':'')+
