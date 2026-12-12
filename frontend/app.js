@@ -15,6 +15,7 @@ function routedImage(value) {
   if (!imageRoute || typeof value !== "string" ||
       !/^\/media\/(?:[a-f0-9]{64}\.(?:jpe?g|webp|png)|thumbs\/[a-f0-9]{64}-(?:320|480)\.webp)$/.test(value)) return "";
   const ready = routePaths.has(value.slice(1)) === imageRoute.allow;
+  if (ready && imageRoute.direct) return imageRoute.base + value;
   if (!imageRoute.proxy) return ready ? imageRoute.base + value : "";
   if (location.origin === imageRoute.proxy) return imageRoute.proxy + (ready ? "" : "/pending") + value;
   return (ready ? imageRoute.base : imageRoute.reader) + value;

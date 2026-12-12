@@ -1,0 +1,56 @@
+name: Verify optional R2 image mirror
+on:
+  workflow_dispatch:
+    inputs:
+      full:
+        type: boolean
+        default: true
+  workflow_run:
+    workflows: [Verify]
+    types: [completed]
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: r2-image-mirror
+  cancel-in-progress: false
+jobs:
+  copy:
+    if: >-
+      github.ref == 'refs/heads/main' && vars.GND_R2_BUCKET != '' &&
+      (github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.event != 'pull_request' &&
+       github.event.workflow_run.head_repository.full_name == github.repository))
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: zwphhxx/global-news-media
+          ref: main
+          path: mirror
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: code
+          persist-credentials: false
+          sparse-checkout: backend
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install boto3==1.43.116
+      - name: Verify originals before updating the public bucket index
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.GND_R2_ACCESS_KEY }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.GND_R2_SECRET_KEY }}
+          AWS_DEFAULT_REGION: auto
+          ENDPOINT: ${{ vars.GND_R2_ENDPOINT }}
+          BUCKET: ${{ vars.GND_R2_BUCKET }}
+          PUBLIC: ${{ vars.GND_R2_PUBLIC }}
+          FULL: ${{ inputs.full }}
+        run: |
+          args=()
+          if [[ "$FULL" == true ]]; then args+=(--full); fi
+          python3 code/backend/media_bucket.py --root mirror --endpoint "$ENDPOINT" --bucket "$BUCKET" --public "$PUBLIC" "${args[@]}"

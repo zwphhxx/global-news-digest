@@ -1,0 +1,46 @@
+name: Reader recovery drill
+on:
+  schedule:
+    - cron: '11 20 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: reader-recovery
+  cancel-in-progress: false
+jobs:
+  snapshot:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python3 -m pip install Pillow==12.2.0
+      - name: Rebuild and verify a cold restore
+        run: |
+          set -euo pipefail
+          python3 backend/prepare_reader.py --thumbnails
+          sha=$(python3 backend/recovery.py pack reader-dist reader.zip "$GITHUB_SHA")
+          python3 backend/recovery.py recover reader.zip restored "$sha"
+          diff -qr reader-dist restored
+          node tests/reader-scale.cjs restored
+          echo "$sha  reader.zip" >reader.sha256
+          cat reader.sha256 >> "$GITHUB_STEP_SUMMARY"
+          echo "$GITHUB_SHA" > source.txt
+          cp restored/media-index.json media-index.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: recovery-inventory
+          path: |
+            source.txt
+            reader.sha256
+            media-index.json
+          retention-days: 7
