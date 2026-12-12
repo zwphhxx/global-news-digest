@@ -10,11 +10,26 @@ from build import ROOT, build
 from cloud_publish import ingest
 from content_items import assign_events, freeze_voice_identities, make_record, voice_identity
 from edition_validation import read_news_archive, timestamp, validate_archived
-from prepare_reader import prepare
+from prepare_reader import company_brief, prepare
 from stage_edition import stage
 
 
 class FrozenContract(unittest.TestCase):
+    def test_company_brief_requires_issuer_and_unchanged_primary_evidence(self):
+        section = {"title": "甲公司披露营收", "contentId": "company--revenue", "searchTerms": ["123267", "000001"],
+                   "paragraphs": ["11月营收约3亿元"], "sources": [{"role": "primary", "url": "https://issuer.test/report"}]}
+        figures = [["11月营收", "约3亿元"]]
+        data = {"symbols": {"甲公司": "000001"},
+                "highlights": {"company--revenue": {"figures": figures, "source": "https://issuer.test/report"}}}
+        self.assertEqual(company_brief(section, data), {"issuer": "甲公司", "ticker": "000001", "figures": figures})
+        self.assertEqual(company_brief(dict(section, searchTerms=["123267"], sources=[]), data), {})
+        self.assertNotIn("figures", company_brief(dict(section, paragraphs=["11月营收2亿元"]), data))
+        self.assertNotIn("ticker", company_brief(dict(section, title="乙公司收购甲公司"), data))
+        number = {"period": "11月", "label": "营收", "value": "3", "unit": "亿元", "currency": "CNY",
+                  "display": "约3亿元", "sourceUrl": "https://issuer.test/report"}
+        self.assertEqual(company_brief(dict(section, numbers=[number]), {}), {"figures": figures})
+        self.assertEqual(company_brief(dict(section, numbers=[dict(number, display="3亿元")]), {}), {})
+
     def test_submission_paths_reject_missing_end_even_if_payload_declares_legacy(self):
         examples = ROOT / "examples/editions"
         edition = json.loads(next(examples.glob("*.json")).read_text())

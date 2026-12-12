@@ -242,6 +242,23 @@ function startNews(archive, loadHistory, indexed = false) {
     const date = compact ? timeText(time) : `${dateOf(time)} ${timeOf(time)}（北京时间）`;
     return `<time class="collection-time" datetime="${new Date(time).toISOString()}"${compact ? ' title="本站收录时间（北京时间）"' : ""}>${compact ? "收录" : "本站收录"} ${date}</time>`;
   }
+  function refreshTimes() {
+    const now = Date.now();
+    for (const stamp of app.querySelectorAll(".digest-story time.collection-time")) {
+      const at = readTimestamp(stamp.dateTime);
+      if (at === null) continue;
+      const minutes = Math.floor((now-at)/60000);
+      const absolute = `${dateOf(at)} ${timeOf(at)}（北京时间）`;
+      stamp.title = "本站收录 " + absolute;
+      stamp.setAttribute("aria-label",stamp.title);
+      stamp.textContent = minutes < 0 || minutes >= 1440 ? "收录 " + timeText(at)
+        : minutes === 0 ? "刚刚收录" : minutes < 60 ? minutes+"分钟前收录" : Math.floor(minutes/60)+"小时前收录";
+    }
+  }
+  if (indexed) {
+    window.setInterval(() => { if (!document.hidden) refreshTimes(); },60000);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) refreshTimes(); });
+  }
   function sourceTime(story) {
     const time = readTimestamp(story.reportedAt) ?? readTimestamp(story.reported);
     if (time !== null) return `<time datetime="${new Date(time).toISOString()}">原文 ${dateOf(time)} ${timeOf(time)}（北京时间）</time>`;
@@ -279,13 +296,17 @@ function startNews(archive, loadHistory, indexed = false) {
       if (file && Number.isInteger(variant.width) && variant.width > 0) candidates.set(variant.width, file);
     }
     const srcset = [...candidates].sort(([a], [b]) => a - b).map(([width, file]) => `${file} ${width}w`).join(", ");
-    const sizes = placement === "pick" ? "(max-width: 740px) 94vw, (max-width: 1000px) 44vw, 375px" : small ? "(max-width: 700px) clamp(92px, 29vw, 168px), clamp(110px, 16vw, 190px)" : placement === "lead"
+    const sizes = placement === "thumbnail" && listPosition !== null
+      ? (story.level === "S" ? "(max-width: 740px) calc(100vw - 32px)" : "(max-width: 740px) clamp(88px, 27vw, 104px)") + ", clamp(110px, 16vw, 190px)"
+      : placement === "pick" ? "(max-width: 740px) 94vw, (max-width: 1000px) 44vw, 375px" : small ? "(max-width: 700px) clamp(92px, 29vw, 168px), clamp(110px, 16vw, 190px)" : placement === "lead"
       ? "(max-width: 740px) 94vw, (max-width: 1244px) 58vw, 740px" : "(max-width: 920px) 92vw, 850px";
     const responsive = srcset ? ` srcset="${esc(srcset)}" sizes="${sizes}"` : "";
     const alt = mediaCaption(photo.alt) || caption;
     const description = placement !== "detail" && illustration && alt ? `${illustration}：${alt}` : alt || kind;
+    const detailCaption = caption.split(/\s*·\s*/u);
+    if ([kind, illustration].includes(detailCaption[0])) detailCaption.shift();
     const notes = placement === "detail" ? [
-      caption && ![kind, illustration].includes(caption) && esc(illustration ? caption.replace(/^AI\s*主题插画\s*·?\s*/u, "") : caption),
+      esc(detailCaption.join(" · ")),
       photo.credit && ref(source, photo.credit),
       photo.license && ref(licenseLink, photo.license)
     ].filter(Boolean).join(" · ") : "";
@@ -330,7 +351,10 @@ function startNews(archive, loadHistory, indexed = false) {
   }
   function row(entry, query, index) {
     const {story} = entry;
-    return `<li class="news-row"><article><div>${storyMeta(entry)}<h2>${titledLink(entry, query)}</h2><p class="summary">${esc(story.summary)}</p></div>${picture(story, story.photo, "thumbnail", index)}</article></li>`;
+    return `<li class="news-row" data-grade="${esc(story.level)}"><article class="digest-story">
+      <div class="digest-copy">${storyMeta(entry)}<h2>${titledLink(entry, query)}</h2>
+        <p class="summary">${esc(story.summary)}</p></div>
+      ${picture(story, story.photo, "thumbnail", index)}</article></li>`;
   }
   function options(label, field, values, query) {
     const selected = query.get(field);
@@ -411,7 +435,7 @@ function startNews(archive, loadHistory, indexed = false) {
     </form>`;
   }
   let filtersExpanded = false;
-  const filterLabel = open => open ? "收起筛选" : "筛选新闻";
+  const filterLabel = open => open ? "收起" : "筛选";
   // The unindexed demonstration archive keeps its original news-only feature selection.
   function selectHomeStories(items) {
     const selected = [];
@@ -853,10 +877,14 @@ function startNews(archive, loadHistory, indexed = false) {
     }
     const heading = edition ? entries[0]?.edition.label || "简报" : "全球新闻";
     const caption = edition ? `${entriesShown.length} 条 · 按本站收录时间倒序` : rangeCaption(query, entriesShown);
-    app.innerHTML = `<header class="section-head list-header">${edition ? '<a class="back" href="?view=archive">返回按期归档</a>' : ""}
+    const range = rangeFor(query);
+    const brief = [rangeNames.get(range) || dayText(selectDay(query.get("day")) || today),
+      ...filterFields.map(key=>query.get(key)), query.get("unread")==="1" && "未读", `${entriesShown.length} 条`].filter(Boolean).join(" · ");
+    app.innerHTML = `<header class="section-head list-header news-heading">${edition ? '<a class="back" href="?view=archive">返回按期归档</a>' : ""}
       <div class="list-title-row"><h1>${esc(heading)}</h1>
-        <button class="filter-toggle" type="button" aria-controls="edition-filters" aria-expanded="${showFilters}">${filterLabel(showFilters)}</button>
-      </div><p class="range-caption">${esc(caption)}</p>
+        <button class="filter-toggle" type="button" aria-controls="edition-filters" aria-expanded="${showFilters}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M3 7h4m5 0h9M3 17h9m5 0h4"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/></svg><span>${filterLabel(showFilters)}</span></button>
+      </div>${general ? `<p class="range-caption compact-range">${esc(brief)}</p>` : ""}
+      <p class="range-caption${general ? " exact-range" : ""}">${esc(caption)}</p>
       <div class="edition-filters" id="edition-filters"${showFilters ? "" : " hidden"}>${general ? rangeBar(query) : ""}${filters(entries, query)}${general ? dateJump(query) : ""}${indexed ? `<label class="unread"><input type="checkbox" id="unread" ${query.get("unread")==="1"?"checked":""}> 只看未读</label>` : ""}</div></header>
       <section class="feed news-feed" aria-label="新闻列表">
       ${entriesShown.length ? `<ul class="news-list">${entriesShown.map((entry, index) => row(entry, query, index)).join("")}</ul>` : '<p class="empty">当前范围没有匹配的新闻。</p>'}
@@ -1336,7 +1364,7 @@ function startNews(archive, loadHistory, indexed = false) {
     const back = new URLSearchParams(backState || fallback(record?.item.kind));
     const backLabel = back.get("view") === "events" ? "追踪" : isSearch(back) ? "搜索结果" : back.get("view") === "saved" ? "收藏"
       : reportColumn(back)?.title || (isDaily(back) ? "每日重大事件" : back.has("topic") ? "专题" : "新闻");
-    const backLink = `<a class="back" href="${href(back)}"${history.state?.reader ? " data-back-feed" : ""}>返回${backLabel}</a>`;
+    const backLink = `<a class="back" aria-label="返回${backLabel}" href="${href(back)}"${history.state?.reader ? " data-back-feed" : ""}>返回<span>${backLabel}</span></a>`;
     if (!record) {
       app.innerHTML = `<section class="section-head"><h1>未找到这条内容</h1>${backLink}</section>`;
       return;
@@ -1367,10 +1395,12 @@ function startNews(archive, loadHistory, indexed = false) {
     const references = asArray(record.related).map(other=>`<li>${contentKinds[other.kind]}　${contentLink(other)}</li>`).concat(asArray(body.relatedNews).filter(row => row?.edition && row.story).map(row =>
       `<li><a href="${href(new URLSearchParams({issue:row.edition, story:row.story}))}" data-open-story>相关全球新闻报道</a></li>`));
     const more = item.topicId ? `<a class="reading-link" href="${topicUrl(item.topicId)}">专题 · ${esc(item.topicLabel || "查看进展")}</a>` : "";
-    app.innerHTML = `<article class="article">${backLink}<header><p class="desk">${contentKinds[item.kind]}${item.kind === "voice" && voiceType ? ` · ${voiceType}` : ""}</p>
-      <h1 tabindex="-1">${esc(item.title)}</h1><div class="byline">${times}<button class="save-story" type="button"
+    app.innerHTML = `<article class="article">
+      <div class="article-bar">${backLink}<button class="save-story" type="button"
       data-save="${contentSaveToken(item.contentId)}" aria-pressed="${isSaved}">${isSaved ? "已收藏" : "收藏"}</button>
-      <button class="save-story" type="button" id="text-size" aria-label="调整正文字号">Aa</button></div></header>
+      <button class="save-story" type="button" id="text-size" aria-label="调整正文字号">Aa</button></div>
+      <header><p class="desk">${contentKinds[item.kind]}${item.kind === "voice" && voiceType ? ` · ${voiceType}` : ""}</p>
+      <h1 tabindex="-1">${esc(item.title)}</h1><div class="byline">${times}</div></header>
       ${lead}${picture(story)}
       <div class="body">${facts}${eventChart(item)}${supportingVisuals(story)}${companyCards(terms)}${articleGlossary(terms)}
       ${citations.list ? `<h2>原文与来源</h2><ol class="all-links">${citations.list}</ol>` : ""}
@@ -1601,6 +1631,7 @@ function startNews(archive, loadHistory, indexed = false) {
     } else if (indexed && homeRoute(query)) renderIndexedHome(query);
     else renderFeed(query);
     if (indexed) {
+      refreshTimes();
       for (const a of app.querySelectorAll("a[data-content-id]")) {
         if (readIds.has(a.dataset.contentId)) a.classList.add("was-read");
       }
@@ -1768,7 +1799,7 @@ function startNews(archive, loadHistory, indexed = false) {
     filtersExpanded = panel.hidden;
     panel.hidden = !filtersExpanded;
     toggle.setAttribute("aria-expanded", String(filtersExpanded));
-    toggle.textContent = filterLabel(filtersExpanded);
+    toggle.querySelector('span').textContent = filterLabel(filtersExpanded);
   });
   function updateDatePlaceholder(input) {
     if (input.matches(".search-date-control input")) {
@@ -2041,9 +2072,10 @@ function readingPreferences() {
   });
   let y=0;
   window.addEventListener("scroll",()=>{
-    if (Math.abs(scrollY-y)<12) return;
-    header.classList.toggle("hide-head",scrollY>160 && scrollY>y);
-    y=scrollY;
+    const next = Math.max(0,Math.min(scrollY,document.documentElement.scrollHeight-innerHeight));
+    if (next > 0 && Math.abs(next-y)<12) return;
+    header.classList.toggle("hide-head",next>120 && next>y);
+    y=next;
   },{passive:true});
 }
 if (document.querySelector?.(".masthead") && document.getElementById("theme")) readingPreferences();
