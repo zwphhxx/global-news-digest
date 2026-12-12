@@ -83,6 +83,7 @@ def visible(value):
 
 def apply_context(records, catalog, report_terms):
     # Only reviewed catalog entries are reusable globally. An article's own definitions stay local.
+    notes = catalog.get("notes", {})
     totals = Counter()
     review = []
     for record in records:
@@ -106,6 +107,14 @@ def apply_context(records, catalog, report_terms):
                     continue
                 rows.append({**row, "aliases": names[1:]})
                 taken.update(names)
+            for entry in rows:
+                if field == "glossary":
+                    for dest, collection in (("example", notes.get("examples", {})),
+                                             ("relevance", notes.get("context", {}).get(item["contentId"], {}))):
+                        if value := collection.get(entry["term"]):
+                            entry[dest] = value
+                        else:
+                            entry.pop(dest, None)
             if rows or field in body:
                 body[field] = rows
             if rows:

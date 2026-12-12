@@ -67,8 +67,13 @@ def exhibit_tables(body):
     return "".join(tables)
 
 
+def teaching_html(entry):
+    return "".join(f'<span class="term-example"><b>{name}</b>{escape(entry[field])}</span>'
+                   for name, field in (("举个例子","example"), ("放在本文看","relevance")) if entry.get(field))
+
+
 def glossary_html(body):
-    entries = "".join(f'<div><dt>{escape(entry["term"])}</dt><dd>{escape(entry["definition"])} <a class="term-source" href="{escape(entry["url"])}" target="_blank" rel="noopener noreferrer">维基百科 ↗</a></dd></div>'
+    entries = "".join(f'<div><dt>{escape(entry["term"])}</dt><dd>{escape(entry["definition"])}{teaching_html(entry)} <a class="term-source" href="{escape(entry["url"])}" target="_blank" rel="noopener noreferrer">维基百科 ↗</a></dd></div>'
                       for entry in body.get("glossary", []) if valid_entry(entry, "glossary"))
     return f'<h2>名词解释</h2><dl class="article-glossary">{entries}</dl>' if entries else ""
 
@@ -97,6 +102,15 @@ def reading_html(reading, item):
                        for url in row["refs"] if url in numbers)
         return text + (f'<sup class="article-citations">{refs}</sup>' if refs else "")
 
+    if visual := reading.get("visual"):
+        if "diagram" in visual:
+            chart = f'<img src="./diagrams/{escape(visual["diagram"])}.svg" alt="{escape(visual["title"])}">'
+        else:
+            chart = "".join(f'<h3>{escape(s["label"])}</h3><dl>' + "".join(
+                f'<div><dt>{escape(label)}</dt><dd>{value}{escape(s.get("unit",""))}</dd></div>'
+                for label,value in s["bars"]) + '</dl>' for s in visual["series"])
+        result.append(f'<figure class="desk-figure"><h2>{escape(visual["title"])}</h2>{chart}'
+                      f'<figcaption>{cite(escape(visual["caption"]), {"refs":[visual["source"]]})}</figcaption></figure>')
     if timeline := reading.get("timeline"):
         dates = "".join(f'<div><dt>{escape(row["label"])}</dt><dd>{cite(escape(row["text"]), row)}</dd></div>'
                         for row in timeline["rows"])
@@ -112,6 +126,18 @@ def reading_html(reading, item):
         else:
             result.append(text)
     return "".join(result)
+
+
+def next_html(record):
+    choices = record.get("nextReads", [])[:3]
+    if not choices:
+        return ""
+    links = "".join(
+        f'<li><span>{escape(other["label"])}　/　{NAMES[other["kind"]]}</span>'
+        f'<h3><a href="./articles/{escape(other["contentId"])}/">{escape(other["title"])}</a></h3>'
+        f'<p>{escape(other["reason"])}</p></li>' for other in choices
+    )
+    return f'<section class="reading-next"><h2>接着读</h2><ul>{links}</ul></section>'
 
 
 def main_content(record):
@@ -130,6 +156,7 @@ def main_content(record):
         text += paragraph_html(context)
     if record.get("reading"):
         text = reading_html(record["reading"], item)
+    cover = "" if any(record.get("reading", {}).get(k) for k in ("visual","timeline")) else cover_html(item)
     origins = "".join(
         f'<li id="source-{index}"><a href="{escape(row["url"])}" rel="noopener noreferrer">{escape(row["label"])}</a></li>'
         for index, row in enumerate(item["sources"], 1)
@@ -140,7 +167,7 @@ def main_content(record):
         f'<main id="app" class="shell" tabindex="-1" data-content-id="{item["contentId"]}">'
         f'<article class="article"><header><p class="range-caption">{NAMES[item["kind"]]} {date}</p>'
         f'<h1>{escape(item.get("displayTitle", item["title"]))}</h1><p class="dek">{escape(item["summary"])}</p></header>'
-        f'{cover_html(item)}<div class="body">{text}{exhibit_tables(body)}{company_cards(body)}{glossary_html(body)}</div>'
+        f'{cover}<div class="body">{text}{exhibit_tables(body)}{next_html(record)}{company_cards(body)}{glossary_html(body)}</div>'
         + (f'<section aria-label="来源"><h2>来源</h2><ul class="all-links">{origins}</ul></section>' if origins else "")
         + "</article></main>"
     )

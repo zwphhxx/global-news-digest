@@ -14,6 +14,7 @@ from media_intake import hydrate
 from image_origin import configure, export_pages
 from archive_days import FIELDS, write_calendar
 from article_pages import write_article_pages
+from reading_paths import attach_paths
 from edition_validation import ROOT, read_news_archive, timestamp
 from check_release import verify_media
 from content_indexes import groups_for, write_indexes
@@ -154,6 +155,13 @@ def prepare(content, output, *, frontend=ROOT / "frontend", thumbnails=False, pa
         archive["editions"], overlays["photo"]["photos"], [*voices["reports"], *companies], timestamp
     )
     records, pending = project(content, archive, overlays, voices, companies, frontend)
+    # Retire duplicate entries from discovery, but serve corrected content at bookmarked URLs.
+    aliases = read_json(content / "identity/reading-aliases.json", {})
+    by_id = {r["item"]["contentId"]:r for r in records}
+    retired = [r["item"] for r in records if r["item"]["contentId"] in aliases]
+    records = [r for r in records if r["item"]["contentId"] not in aliases]
+    if any(aliases[i["contentId"]] not in by_id or aliases[i["contentId"]] in aliases for i in retired):
+        raise ValueError("Unresolved reading alias")
     # The old collection URLs use these derived files. Never edit the original reports.
     briefs = read_json(content / "identity/company-briefs.json", {})
     report_sections = {(r["id"], section.get("legacySection", i)): section for r in [*voices["reports"], *companies]
@@ -173,12 +181,20 @@ def prepare(content, output, *, frontend=ROOT / "frontend", thumbnails=False, pa
             section["readingLead"] = item["summary"]
         if item["kind"] == "company" and (brief := company_brief(section, briefs)):
             section["brief"] = brief
+            record["reading"]["companyBrief"] = brief
         for field in ("companies", "glossary"):
             section[field] = record["body"].get(field, [])
+    hidden = {(i["legacyLocator"]["issueId"], i["legacyLocator"]["section"]) for i in retired}
+    for report in companies:
+        if any(issue == report["id"] for issue, _ in hidden):
+            report["sections"] = [dict(section, legacySection=idx) for idx, section in enumerate(report["sections"], 1)
+                                  if (report["id"], idx) not in hidden]
+    companies = [r for r in companies if r["sections"]]
     (output / "company-reports.json").write_text(json.dumps(
         {"schema": COMPANY_SCHEMA, "reports": companies}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     voices_path.write_text(json.dumps(voices, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     (output / "news-data.json").write_text(json.dumps(archive, ensure_ascii=False, separators=(",", ":")))
+    attach_paths(records, read_json(content / "identity/reading-paths.json", {}))
     grouped = groups_for(records, {})
     comparisons = read_json(content / "identity/comparisons.json", {})
     for record in records:
@@ -189,9 +205,17 @@ def prepare(content, output, *, frontend=ROOT / "frontend", thumbnails=False, pa
         related = [{"contentId": other["contentId"], "kind": other["kind"], "title": other.get("displayTitle", other["title"])}
                    for other in grouped.get(item.get("eventId"), []) if other["contentId"] != item["contentId"]]
         write_json(output / item["bodyRef"], {**record, "related": related})
+    redirected = []
+    for old in retired:
+        canonical = by_id[aliases[old["contentId"]]]
+        article = {**canonical, "item": {**canonical["item"], **{k:old[k] for k in ("contentId","bodyRef","legacyLocator")},
+                                         "canonicalId":canonical["item"]["contentId"]}}
+        write_json(output / old["bodyRef"], article)
+        redirected.append(article)
     write_json(output / "legacy-index.json", {
         "schema": "LEGACY_CONTENT_INDEX_V1",
-        "entries": {legacy_key(record["item"]): record["item"]["contentId"] for record in records},
+        "entries": {**{legacy_key(record["item"]): record["item"]["contentId"] for record in records},
+                    **{legacy_key(i): aliases[i["contentId"]] for i in retired}},
     })
     promotions = read_json(content / "identity/homepage-legacy.json", {"entries": {}})
     write_indexes(output, records, promotions["entries"])
@@ -217,7 +241,7 @@ def prepare(content, output, *, frontend=ROOT / "frontend", thumbnails=False, pa
         html = html.replace(f'"./{filename}"', f'"./{filename}?v={version}"')
     html = html.replace('data-recent-src=', 'data-content-indexes data-recent-src=')
     page.write_text(html)
-    write_article_pages(output, html, records)
+    write_article_pages(output, html, records + redirected)
     if pages is not None:
         export_pages(output, pages, origin, ready, backup=backup)
     elif thumbnails:

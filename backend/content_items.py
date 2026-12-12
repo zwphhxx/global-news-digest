@@ -346,6 +346,7 @@ def project(content, archive, overlays, voices, companies, frontend=ROOT / "fron
     if len(ids) != len(records) or len(keys) != len(records):
         raise ValueError("Duplicate content or legacy identity")
     catalog = read_json(identity / "reading-catalog.json", {"glossary": [], "companies": []})
+    catalog["notes"] = read_json(identity / "knowledge-notes.json", {})
     report_terms = {report["id"]: report.get("glossary") or [] for report in voices["reports"]}
     edits = read_json(identity / "reading-edits.json", {})
     for record in records:

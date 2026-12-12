@@ -181,28 +181,35 @@
   },
   "company--company-event-2026-12-12-cnecc-002": {
     "source": "https://static.cninfo.com.cn/finalpage/2026-12-12/1225721752.PDF#page=1",
-    "headline": "中国核建定增获中国证监会同意注册",
-    "lead": "中国核建12月12日公告，公司已收到中国证监会同意其向特定对象发行股票的注册批复。",
+    "headline": "中国核建定增获同意注册，12个月从哪天算？",
+    "lead": "中国核建披露，证监会同意其向特定对象发行股票的注册申请。批复有效期为12个月，起点是同意注册之日。",
     "leadRefs": [
       "https://static.cninfo.com.cn/finalpage/2026-12-12/1225721752.PDF#page=1"
     ],
+    "replaceBody": true,
     "notes": [
       {
-        "heading": "离资金到账还有多远",
-        "text": "这次公告确认的是注册进展。实际能募集多少资金，还要看后续发行价格、获配股数和认购缴款情况。",
+        "heading": "拿到批复，钱到哪里了？",
+        "text": "批复要求公司按照报送上交所的申报文件和发行方案实施发行。要确认实际募集金额，仍需核对发行价格、获配股数及认购缴款情况。",
         "refs": [
           "https://static.cninfo.com.cn/finalpage/2026-12-12/1225721752.PDF#page=1"
         ]
       },
       {
-        "heading": "老股东关心什么",
-        "text": "如果公司增发新股，而原股东持股数量不变，其持股比例就会下降。要判断股权稀释幅度，可以对照发行结果中的新增股数和发行前总股本。",
+        "heading": "原股东的持股比例会怎样？",
+        "text": "如果公司发行新股，原股东持股数量保持不变，其持股比例就会下降。股权稀释的实际幅度取决于最终新增股数和发行前总股本。",
+        "refs": [
+          "https://static.cninfo.com.cn/finalpage/2026-12-12/1225721752.PDF#page=1"
+        ]
+      },
+      {
+        "heading": "发行前发生重大事项怎么办？",
+        "text": "证监许可〔2026〕3580号批复要求，自同意注册之日起至发行结束前如有重大事项，公司应及时报告。",
         "refs": [
           "https://static.cninfo.com.cn/finalpage/2026-12-12/1225721752.PDF#page=1"
         ]
       }
-    ],
-    "replaceBody": true
+    ]
   },
   "voice--voices-20261211t02z-2": {
     "source": "https://trends.google.com/trending?geo=AU&q=dead+rising",
@@ -508,34 +515,772 @@
     "brief": true
   },
   "voice--voices-20261212t11z-1": {
-    "source": "https://trends.google.com/trending?geo=TW&q=%E9%9B%99%E5%AD%90%E5%BA%A7%E6%B5%81%E6%98%9F%E9%9B%A8",
-    "headline": "双子座流星雨将迎来峰值，每小时能看到150颗吗？",
-    "short": "双子座流星雨将迎来峰值，150颗怎么算？",
-    "lead": "台北市立天文馆预计，双子座流星雨将在12月14日晚10时左右达到峰值，天顶每小时出现率（ZHR）可能达到150。",
+    "source": "https://www.cna.com.tw/news/ahel/202612030304.aspx",
+    "headline": "双子座流星雨每小时150颗，抬头就能看见吗？",
+    "lead": "按每小时150颗换算，平均24秒就有一颗。但台北市立天文馆预报的这个数字有两个前提，天空足够暗，流星雨的辐射点正好在头顶。",
     "leadRefs": [
       "https://www.cna.com.tw/news/ahel/202612030304.aspx"
     ],
     "replaceBody": true,
     "notes": [
       {
-        "heading": "150颗指的是什么",
-        "text": "预报给出的是理想观测条件下的换算值。城市灯光会遮住较暗的流星，辐射点还没升到头顶时，能看到的数量也会减少。",
+        "heading": "为什么等了几分钟还一颗都没看到？",
+        "text": "天顶每小时出现率（ZHR）是换算到理想条件下的平均值。城市灯光会淹没暗弱的流星，辐射点还没升到头顶也会让数量打折。24秒只是算术平均，不能用来给下一颗流星倒计时。",
         "refs": [
           "https://www.cna.com.tw/news/ahel/202612030304.aspx"
         ]
       },
       {
-        "heading": "为什么提到月落",
-        "text": "据天文馆介绍，台北当晚的月亮约在9时落下。预计峰值出现在月落后一小时左右，届时少了月光的干扰。",
+        "heading": "在台北，月落和峰值相隔约一小时",
+        "text": "天文馆预计12月14日晚10时左右达到峰值。台北当晚的月亮约在9时落下，恰好少了一部分光线干扰。换个城市，月落时间也要跟着换。",
         "refs": [
           "https://www.cna.com.tw/news/ahel/202612030304.aspx"
+        ]
+      },
+      {
+        "heading": "热搜里没写的条件",
+        "text": "台湾地区的热搜词是「雙子座流星雨」。把搜索结果里的数量和时间放在一起看，别漏掉数字前面的「天顶」和预报所指的地点。",
+        "refs": [
+          "https://trends.google.com/trending?geo=TW&q=%E9%9B%99%E5%AD%90%E5%BA%A7%E6%B5%81%E6%98%9F%E9%9B%A8",
+          "https://www.cna.com.tw/news/ahel/202612030304.aspx"
+        ]
+      }
+    ],
+    "visual": {
+      "diagram": "radiant",
+      "title": "为什么叫双子座流星雨？",
+      "caption": "沿着几颗流星的轨迹往回看，延长线似乎汇聚在双子座方向。这个位置叫辐射点。图中只演示方向，并非实测星图。",
+      "source": "https://www.cna.com.tw/news/ahel/202612030304.aspx"
+    }
+  },
+  "news--state-grid-electrical-undergraduate-recruitment-retest-20261212": {
+    "source": "https://www.bjnews.com.cn/detail/1797066177129365.html",
+    "headline": "国家电网招聘笔试部分题目与网传题库相似，哪些人要重考？",
+    "lead": "国家电网12月12日表示，2027年第一批招聘考试中，电工类本科专业将重新组织考试，其他9个专业按原程序继续招聘。",
+    "leadRefs": [
+      "https://www.bjnews.com.cn/detail/1797066177129365.html"
+    ],
+    "replaceBody": true,
+    "notes": [
+      {
+        "heading": "题目相似和泄题之间，还有什么待查？",
+        "text": "有考生反映题干、选项甚至部分计算数据相似。国家电网确认部分试题与网传培训机构题库相似，警方尚未公布调查结论。网传的重复题量和试题如何流转，仍待核实。",
+        "refs": [
+          "https://www.thepaper.cn/newsDetail_forward_34685056",
+          "https://www.chinanews.com.cn/sh/2026/12-12/10747494.shtml",
+          "https://www.bjnews.com.cn/detail/1797066177129365.html"
+        ]
+      },
+      {
+        "heading": "重考安排到哪里看？",
+        "text": "国家电网将通过人力资源招聘平台另行通知。截至这次通报，重考时间尚未公布。",
+        "refs": [
+          "https://www.bjnews.com.cn/detail/1797066177129365.html"
+        ]
+      }
+    ],
+    "timeline": {
+      "title": "从笔试到重考决定",
+      "rows": [
+        {
+          "label": "12月6日",
+          "text": "首批笔试在各地举行。",
+          "refs": [
+            "https://www.thepaper.cn/newsDetail_forward_34685056"
+          ]
+        },
+        {
+          "label": "12月8日",
+          "text": "武汉警方接到报案，随后立案调查。",
+          "refs": [
+            "https://www.chinanews.com.cn/sh/2026/12-12/10747494.shtml"
+          ]
+        },
+        {
+          "label": "12月12日",
+          "text": "国家电网公布重考范围。",
+          "refs": [
+            "https://www.bjnews.com.cn/detail/1797066177129365.html"
+          ]
+        }
+      ]
+    }
+  },
+  "company--tsmc-november-revenue-2026-12-10": {
+    "source": "https://pr.tsmc.com/chinese/news/3361",
+    "headline": "台积电11月营收同比增长六成，为什么环比却在下降？",
+    "lead": "台积电11月合并营收约5,619.07亿新台币。和去年11月比增长63.5%，和今年10月比下降4.3%。同一个数，换了比较的月份，方向也跟着变了。",
+    "leadRefs": [
+      "https://pr.tsmc.com/chinese/news/3361"
+    ],
+    "replaceBody": true,
+    "notes": [
+      {
+        "heading": "把视野拉长到11个月",
+        "text": "前11个月累计营收同比增长45.3%。11月单月增速比累计增速高18.2个百分点。单看环比下降，容易漏掉这条信息。",
+        "refs": [
+          "https://pr.tsmc.com/chinese/news/3361"
+        ]
+      },
+      {
+        "heading": "增长来自哪里，月报还答不了",
+        "text": "相同的收入增长，可能来自出货量增加，也可能与产品组合或价格变化有关。这份月报没有给出足够的分项数据，也没有披露利润率。",
+        "refs": [
+          "https://pr.tsmc.com/chinese/news/3361"
+        ]
+      },
+      {
+        "heading": "下一份季报，先看两组数据",
+        "text": "先对照各业务平台收入的变化，判断增量集中在哪里。再看毛利率，了解销售规模扩大时，单位收入留下的毛利有何变化。",
+        "refs": [
+          "https://pr.tsmc.com/chinese/news/3361"
+        ]
+      }
+    ],
+    "short": "台积电11月营收同比增63.5%，环比降4.3%",
+    "visual": {
+      "title": "同一笔营收，换个基准看",
+      "caption": "以所选基准月营收为100，按披露的增减幅度换算。条形从零起算。",
+      "source": "https://pr.tsmc.com/chinese/news/3361",
+      "series": [
+        {
+          "label": "同比",
+          "headline": "+63.5%",
+          "unit": "",
+          "bars": [
+            [
+              "去年11月",
+              100
+            ],
+            [
+              "今年11月",
+              163.5
+            ]
+          ]
+        },
+        {
+          "label": "环比",
+          "headline": "−4.3%",
+          "unit": "",
+          "bars": [
+            [
+              "今年10月",
+              100
+            ],
+            [
+              "今年11月",
+              95.7
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "company--li-new-energy-qitai-capital-increase-2026-12-11": {
+    "source": "https://static.cninfo.com.cn/finalpage/2026-12-11/1225718550.PDF",
+    "headline": "立新能源持股拟从66%降至34%，为何仍能控制奇台能投？",
+    "lead": "三家股东拟向奇台能投增资14.35亿元，交投集团将以49%持股成为第一大股东。立新能源披露，按拟议安排，奇台能投仍将纳入其合并财务报表。方案尚待股东会审议。",
+    "leadRefs": [
+      "https://static.cninfo.com.cn/finalpage/2026-12-11/1225718550.PDF"
+    ],
+    "replaceBody": true,
+    "notes": [
+      {
+        "heading": "持股34%，如何合计到51%？",
+        "text": "北疆公司已和立新能源签署一致行动协议。按增资方案，北疆公司持有17%，与立新能源的34%合计为51%。这解释了双方共同行使权利时的份额。",
+        "refs": [
+          "https://static.cninfo.com.cn/finalpage/2026-12-11/1225718550.PDF"
+        ]
+      },
+      {
+        "heading": "董事会的五个席位",
+        "text": "拟修订的公司章程约定，立新能源可委派其中三名董事。直接持股、共同行使表决权和董事席位，是理解公司合并范围判断的三条线索。",
+        "refs": [
+          "https://static.cninfo.com.cn/finalpage/2026-12-11/1225718550.PDF"
+        ]
+      },
+      {
+        "heading": "14.35亿元增资，注册资本为何只增加8,500万元？",
+        "text": "三方拟出资合计143,500万元。其中8,500万元增加注册资本，其余135,000万元计入资本公积。交易完成后注册资本将由1,500万元增至1亿元。",
+        "refs": [
+          "https://static.cninfo.com.cn/finalpage/2026-12-11/1225718550.PDF"
+        ]
+      }
+    ],
+    "short": "持股拟降至34%，立新能源为何仍能控制奇台能投？",
+    "visual": {
+      "title": "奇台能投的股东将如何变化",
+      "caption": "按增资方案列示各方直接持股比例。增资后数据有待方案实施。",
+      "source": "https://static.cninfo.com.cn/finalpage/2026-12-11/1225718550.PDF",
+      "series": [
+        {
+          "label": "增资前",
+          "headline": "立新能源持股66%",
+          "unit": "%",
+          "bars": [
+            [
+              "立新能源",
+              66
+            ],
+            [
+              "北疆公司",
+              34
+            ],
+            [
+              "交投集团",
+              0
+            ]
+          ]
+        },
+        {
+          "label": "拟增资后",
+          "headline": "交投集团拟持股49%",
+          "unit": "%",
+          "bars": [
+            [
+              "立新能源",
+              34
+            ],
+            [
+              "北疆公司",
+              17
+            ],
+            [
+              "交投集团",
+              49
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "company--company-event-2026-12-11-600153": {
+    "source": "https://static.cninfo.com.cn/finalpage/2026-12-12/1225722469.PDF",
+    "headline": "建发股份董事会审议11项议案，为何一项只有3票同意？",
+    "lead": "建发股份拟将10项议案提交12月29日临时股东会。董事会审议2027年度日常关联交易额度时，6位关联董事回避，另外3位董事全部投了同意票。",
+    "leadRefs": [
+      "https://static.cninfo.com.cn/finalpage/2026-12-12/1225722469.PDF"
+    ],
+    "replaceBody": true,
+    "notes": [
+      {
+        "heading": "同一场会议，两项关联交易的票数不同",
+        "text": "第四项议案涉及日常关联交易额度，表决结果为3票同意、0票反对、0票弃权。第五项涉及与金融机构发生关联交易的额度，结果为9票同意。只比较同意票数，会忽略参与表决的人数。",
+        "refs": [
+          "https://static.cninfo.com.cn/finalpage/2026-12-12/1225722469.PDF"
+        ]
+      },
+      {
+        "heading": "十项议案还要过股东会",
+        "text": "待审事项包括担保和财务资助额度、衍生品交易、现金管理以及应收账款融资等。董事会通过了申请方案，实际担保额、实际融资额仍需结合执行情况判断。",
+        "refs": [
+          "https://static.cninfo.com.cn/finalpage/2026-12-12/1225722469.PDF"
+        ]
+      },
+      {
+        "heading": "要查额度，应该看哪份公告？",
+        "text": "临2026-039号是会议决议。具体看日常关联交易预计可查临2026-043号，金融机构关联交易预计见临2026-044号，股东会安排见临2026-050号。",
+        "refs": [
+          "https://static.cninfo.com.cn/finalpage/2026-12-12/1225722469.PDF"
+        ]
+      }
+    ],
+    "short": "建发股份董事会一项议案仅3票同意，另6人为何回避？"
+  },
+  "company--company-event-2026-12-12-605128": {
+    "source": "https://static.cninfo.com.cn/finalpage/2026-12-12/1225719939.PDF#page=1",
+    "headline": "上海沿浦控股子公司取得营业执照，2,000万元由谁出资？",
+    "lead": "酷链半导体设备（黄山）有限公司12月11日完成工商注册。上海沿浦拟以自有资金出资1,200万元，占注册资本的60%。",
+    "leadRefs": [
+      "https://static.cninfo.com.cn/finalpage/2026-12-12/1225719939.PDF#page=1"
+    ],
+    "replaceBody": true,
+    "notes": [
+      {
+        "heading": "另外40%由谁认缴？",
+        "text": "按公告披露的设立方案，内蒙古郡瑞科技拟出资400万元，济华智启和杨红卫各拟出资200万元。四方合计2,000万元。",
+        "refs": [
+          "https://static.cninfo.com.cn/finalpage/2026-12-12/1225719939.PDF#page=1"
+        ]
+      },
+      {
+        "heading": "拿到执照后，还要看哪几个节点？",
+        "text": "本次披露确认的是登记和领照。股东实际缴付了多少、设备何时投入使用、何时形成销售收入，都需要另外的经营和财务数据。",
+        "refs": [
+          "https://static.cninfo.com.cn/finalpage/2026-12-12/1225719939.PDF#page=1"
+        ]
+      }
+    ],
+    "visual": {
+      "title": "酷链半导体拟出资结构",
+      "caption": "按拟出资额占注册资本的比例计算，不能据此推断实缴进度。",
+      "source": "https://static.cninfo.com.cn/finalpage/2026-12-12/1225719939.PDF#page=1",
+      "series": [
+        {
+          "label": "拟出资",
+          "headline": "上海沿浦拟出资1,200万元",
+          "unit": "%",
+          "bars": [
+            [
+              "上海沿浦",
+              60
+            ],
+            [
+              "郡瑞科技",
+              20
+            ],
+            [
+              "济华智启",
+              10
+            ],
+            [
+              "杨红卫",
+              10
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "company--company-event-2026-12-12-688003": {
+    "source": "https://static.cninfo.com.cn/finalpage/2026-12-12/1225719940.PDF#page=1",
+    "headline": "天准科技将董事会秘书与财务总监分由两人担任",
+    "lead": "天准科技董事会12月11日决定，聘任杨芬为董事会秘书，张霞虹为财务总监。此前这两个职务均由杨聪兼任。",
+    "leadRefs": [
+      "https://static.cninfo.com.cn/finalpage/2026-12-12/1225719940.PDF#page=1"
+    ],
+    "replaceBody": true,
+    "notes": [
+      {
+        "heading": "杨聪辞去的是哪两个职务？",
+        "text": "公告称，为落实上市公司董事会秘书监管规则的相关要求，杨聪辞去董事会秘书和财务总监职务，仍担任副董事长、副总经理。",
+        "refs": [
+          "https://static.cninfo.com.cn/finalpage/2026-12-12/1225719940.PDF#page=1"
+        ]
+      },
+      {
+        "heading": "两个岗位如何衔接？",
+        "text": "公告披露，杨芬此前负责公司内部合规管理和市场宣传。新任董事会秘书和财务总监的任期均从董事会通过之日起至第四届董事会任期届满时止。",
+        "refs": [
+          "https://static.cninfo.com.cn/finalpage/2026-12-12/1225719940.PDF#page=1"
         ]
       }
     ]
   },
-  "news--state-grid-electrical-undergraduate-recruitment-retest-20261212": {
-    "source": "https://www.thepaper.cn/newsDetail_forward_34685056",
-    "headline": "国家电网将重新组织电工类本科招聘考试，武汉警方已立案",
-    "short": "国家电网电工类本科招聘将重考"
+  "company--company-event-2026-12-12-2": {
+    "source": "https://static.cninfo.com.cn/finalpage/2026-12-12/1225722929.PDF",
+    "headline": "申请获受理三年多后，海康威视拟终止分拆海康机器人上市",
+    "lead": "海康威视董事会同意终止海康机器人分拆上市并撤回申请文件。12月12日的公告明确，这项议案仍须提交股东会审议。",
+    "leadRefs": [
+      "https://static.cninfo.com.cn/finalpage/2026-12-12/1225722929.PDF"
+    ],
+    "replaceBody": true,
+    "notes": [
+      {
+        "heading": "公司为何改变决定？",
+        "text": "海康威视在公告中提到市场环境变化等因素。公告没有把决定归结为某一项业务指标，也不能据此推断交易所已否决上市申请。",
+        "refs": [
+          "https://static.cninfo.com.cn/finalpage/2026-12-12/1225722929.PDF"
+        ]
+      },
+      {
+        "heading": "分拆和经营是两件事",
+        "text": "拟终止的是让子公司独立上市的安排。下一步可核对股东会表决结果及申请撤回进展。若想判断机器人业务走势，还需另看业务收入和订单等信息。",
+        "refs": [
+          "https://static.cninfo.com.cn/finalpage/2026-12-12/1225722929.PDF"
+        ]
+      }
+    ],
+    "timeline": {
+      "title": "分拆上市走到了哪一步",
+      "rows": [
+        {
+          "label": "2022年12月",
+          "text": "股东大会通过分拆上市相关议案。",
+          "refs": [
+            "https://static.cninfo.com.cn/finalpage/2026-12-12/1225722929.PDF"
+          ]
+        },
+        {
+          "label": "2023年3月",
+          "text": "海康机器人收到深交所受理通知。",
+          "refs": [
+            "https://static.cninfo.com.cn/finalpage/2026-12-12/1225722929.PDF"
+          ]
+        },
+        {
+          "label": "2026年12月",
+          "text": "董事会同意终止分拆，待股东会审议。",
+          "refs": [
+            "https://static.cninfo.com.cn/finalpage/2026-12-12/1225722929.PDF"
+          ]
+        }
+      ]
+    }
+  },
+  "company--company-event-2026-12-11-688198": {
+    "source": "https://static.cninfo.com.cn/finalpage/2026-12-12/1225723042.PDF",
+    "headline": "佰仁医疗射频消融系统注册申请获受理，离上市还有多远？",
+    "lead": "佰仁医疗披露，国家药监局已受理境内医疗器械注册申请。公告列明项目为“射频消融系统-消融仪”，受理号为CQZ2602114。",
+    "leadRefs": [
+      "https://static.cninfo.com.cn/finalpage/2026-12-12/1225723042.PDF"
+    ],
+    "replaceBody": true,
+    "notes": [
+      {
+        "heading": "一套系统与一项申请",
+        "text": "公司介绍的系统包含消融仪、消融钳和消融笔三个部分。读这份公告时，需要把对整套产品的介绍与受理通知书上的具体项目分开。",
+        "refs": [
+          "https://static.cninfo.com.cn/finalpage/2026-12-12/1225723042.PDF"
+        ]
+      },
+      {
+        "heading": "还缺哪份文件？",
+        "text": "受理通知书说明申请已进入审评程序。能否取得医疗器械注册证、何时获批以及何时形成收入，目前都无法由受理号判断。",
+        "refs": [
+          "https://static.cninfo.com.cn/finalpage/2026-12-12/1225723042.PDF"
+        ]
+      }
+    ]
+  },
+  "company--adobe-fy2026-earnings-2026-12-09": {
+    "source": "https://www.adobe.com/cc-shared/assets/investor-relations/pdfs/90216202/ay5t34tarergf.pdf",
+    "headline": "Adobe新财年多出一周，比较收入增速要留意哪些变化？",
+    "lead": "Adobe第四财季营收68.7亿美元，同比增长11%。2026财年营收266.4亿美元，增长12%，全年经营现金流104.5亿美元。",
+    "leadRefs": [
+      "https://www.adobe.com/cc-shared/assets/investor-relations/pdfs/90216202/ay5t34tarergf.pdf"
+    ],
+    "replaceBody": true,
+    "notes": [
+      {
+        "heading": "多出的一周值多少钱？",
+        "text": "公司预计，下一财年多出的一周将贡献约5.2亿美元营收。对照下一年的同比增速时，要单独考虑这段额外的销售时间。这个数字仍是公司预测。",
+        "refs": [
+          "https://www.adobe.com/cc-shared/assets/investor-relations/pdfs/90216202/ay5t34tarergf.pdf"
+        ]
+      },
+      {
+        "heading": "订阅收入的分类也要变",
+        "text": "从2027财年起，公司将按创意、生产力和客户体验三类披露订阅收入。判断哪项业务增长更快，要先确认公司有没有按新分类重列上年数据。",
+        "refs": [
+          "https://www.adobe.com/cc-shared/assets/investor-relations/pdfs/90216202/ay5t34tarergf.pdf"
+        ]
+      }
+    ]
+  },
+  "company--infineon-cumi-india-sic-wafer-partnership-2026-12-10": {
+    "source": "https://www.infineon.com/press-release/2026/infpr202612-040",
+    "headline": "英飞凌与印度CUMI合作建碳化硅供应链，谁出资、谁买货？",
+    "lead": "印度厂商CUMI计划投资约1.41亿美元，建设200毫米碳化硅衬底晶圆设施。英飞凌将提供工艺支持，也会成为主要客户之一。",
+    "leadRefs": [
+      "https://www.infineon.com/press-release/2026/infpr202612-040"
+    ],
+    "replaceBody": true,
+    "notes": [
+      {
+        "heading": "一家公司，两个角色",
+        "text": "英飞凌在工厂建成前就参与工艺支持，投产后又有机会从这里采购衬底。对它来说，项目落地意味着多一个供应来源。对CUMI来说，关键问题是这条产线能赢得多少订单。",
+        "refs": [
+          "https://www.infineon.com/press-release/2026/infpr202612-040"
+        ]
+      },
+      {
+        "heading": "投资计划还差哪一步？",
+        "text": "CUMI已向印度方面申请项目批准和财政支持。判断计划何时变成产能，先看审批结果，再看工厂投产和实际供货进度。",
+        "refs": [
+          "https://www.infineon.com/press-release/2026/infpr202612-040"
+        ]
+      }
+    ]
+  },
+  "company--grandblue-yuefeng-acquisition-review-meeting-2026-12-11": {
+    "source": "https://static.cninfo.com.cn/finalpage/2026-12-11/1225719673.PDF",
+    "headline": "瀚蓝环境拟全资控股粤丰环保，为何还要买基金份额？",
+    "lead": "瀚蓝环境拟以现金购买粤丰环保7.22%股权，同时收购相关基金的全部财产份额。上交所并购重组委拟于12月17日审议这笔交易。",
+    "leadRefs": [
+      "https://static.cninfo.com.cn/finalpage/2026-12-11/1225719673.PDF"
+    ],
+    "replaceBody": true,
+    "notes": [
+      {
+        "heading": "两条持股路径要合起来看",
+        "text": "单看7.22%容易低估交易范围。收购基金份额涉及间接持股，现金购买则涉及直接持股。要核对全资控股目标能否实现，需要把基金持有的权益也算进去。",
+        "refs": [
+          "https://static.cninfo.com.cn/finalpage/2026-12-11/1225719673.PDF"
+        ]
+      },
+      {
+        "heading": "12亿元指的是哪笔钱？",
+        "text": "这是拟募集的配套资金上限。要了解收购总价，还要看各项交易对价。即使通过审议，后续还需取得证监会同意注册。",
+        "refs": [
+          "https://static.cninfo.com.cn/finalpage/2026-12-11/1225719673.PDF"
+        ]
+      }
+    ]
+  },
+  "company--kema-plans-acquisition-shenyang-jingrun-2026-12-11": {
+    "source": "https://static.cninfo.com.cn/finalpage/2026-12-11/1225719328.PDF",
+    "headline": "珂玛科技筹划收购沈阳晶润，股份、可转债和现金怎么搭配？",
+    "lead": "珂玛科技计划用三种方式支付收购价款，目标是取得沈阳晶润的控制权。公司股票和珂玛转债自12月11日开市起停牌。",
+    "leadRefs": [
+      "https://static.cninfo.com.cn/finalpage/2026-12-11/1225719328.PDF"
+    ],
+    "replaceBody": true,
+    "notes": [
+      {
+        "heading": "同一个收购价，三种不同影响",
+        "text": "现金部分决定当期要筹多少资金，新增股份会改变现有股东的持股比例，可转债则把一部分股权变化留到未来转股时。要算清各自的影响，需等预案披露交易价格和支付比例。",
+        "refs": [
+          "https://static.cninfo.com.cn/finalpage/2026-12-11/1225719328.PDF"
+        ]
+      },
+      {
+        "heading": "停牌有两个时间点",
+        "text": "公司预计12月24日前披露相关信息。若无法按期披露交易预案，公司将终止筹划，股票和可转债最迟于12月25日开市复牌。",
+        "refs": [
+          "https://static.cninfo.com.cn/finalpage/2026-12-11/1225719328.PDF"
+        ]
+      }
+    ]
+  },
+  "company--company-event-2026-12-11-002020": {
+    "source": "https://www.cninfo.com.cn/new/commonUrl?url=disclosure%2Flist%2Fnotice",
+    "headline": "京新药业回购股份用于注销，为什么先通知债权人？",
+    "lead": "京新药业拟将回购的股份注销并减少注册资本。在回购安排获批后，公司就减资事项发出债权人通知。",
+    "leadRefs": [
+      "https://www.cninfo.com.cn/new/commonUrl?url=disclosure%2Flist%2Fnotice"
+    ],
+    "replaceBody": true,
+    "notes": [
+      {
+        "heading": "回购和注销之间还有一步",
+        "text": "回购是公司买回股份。等到注销完成，这部分股份才会从总股本中扣除。这份通知涉及减资程序，无法据此认定总股本已经变了。",
+        "refs": [
+          "https://www.cninfo.com.cn/new/commonUrl?url=disclosure%2Flist%2Fnotice"
+        ]
+      },
+      {
+        "heading": "如何核对股本变化？",
+        "text": "先看注销完成公告中的实际注销股数，再对照注销前后的总股本，最后核对注册资本变更登记。只看回购计划里的金额，算不出最终注销比例。",
+        "refs": [
+          "https://www.cninfo.com.cn/new/commonUrl?url=disclosure%2Flist%2Fnotice"
+        ]
+      }
+    ]
+  },
+  "company--company-event-2026-12-11-688798": {
+    "source": "https://static.cninfo.com.cn/finalpage/2026-12-11/1225719190.PDF",
+    "headline": "艾为电子半年内不提议下修，明年6月11日会降转股价吗？",
+    "lead": "艾为电子决定本次不下修艾为转债转股价。2027年6月11日是下修条件重新起算的日期，届时转股价格不会因为期限届满自动下调。",
+    "leadRefs": [
+      "https://static.cninfo.com.cn/finalpage/2026-12-11/1225719190.PDF"
+    ],
+    "replaceBody": true,
+    "notes": [
+      {
+        "heading": "转股价格影响什么？",
+        "text": "同样面值的可转债，转股价格越低，能换到的股票就越多。转股价格保持不变，这一换算比例就不会因本次决定而增加。",
+        "refs": [
+          "https://static.cninfo.com.cn/finalpage/2026-12-11/1225719190.PDF"
+        ]
+      },
+      {
+        "heading": "触发之后还要再审议",
+        "text": "即便在承诺期满后重新触发条件，是否提出下修方案仍需由董事会另行审议。",
+        "refs": [
+          "https://static.cninfo.com.cn/finalpage/2026-12-11/1225719190.PDF"
+        ]
+      }
+    ],
+    "timeline": {
+      "title": "三个日期，三种含义",
+      "rows": [
+        {
+          "label": "2026年12月10日",
+          "text": "董事会决定本次不下修。",
+          "refs": [
+            "https://static.cninfo.com.cn/finalpage/2026-12-11/1225719190.PDF"
+          ]
+        },
+        {
+          "label": "12月11日起",
+          "text": "至2027年6月10日，即使再次触发条件也不提议下修。",
+          "refs": [
+            "https://static.cninfo.com.cn/finalpage/2026-12-11/1225719190.PDF"
+          ]
+        },
+        {
+          "label": "2027年6月11日",
+          "text": "重新计算触发条件。",
+          "refs": [
+            "https://static.cninfo.com.cn/finalpage/2026-12-11/1225719190.PDF"
+          ]
+        }
+      ]
+    }
+  },
+  "news--tf1-m6-exclusive-negotiations-19-billion-20261209": {
+    "source": "https://company.rtl.com/en/media/overview/press-releases-and-news/THE-BOUYGUES-GROUP-TF1-GROUP-AND-RTL-GROUP-SIGN-A-MEMORANDUM-OF-UNDERSTANDING-TO-ENTER-INTO-EXCLUSIVE-NEGOTIATIONS-TO-CREATE-A-LEADING-FRENCH-PLAYER-IN-TV-BROADCASTING-AND-FREE-STREAMING/",
+    "headline": "四年前合并告吹，法国两家电视巨头为何重回谈判桌？",
+    "lead": "法国电视集团TF1再度谋求收购竞争对手M6。双方押注合并后每年能省下或多赚约3亿欧元，但上次让交易止步的电视广告市场竞争问题，这一次仍值得关注。",
+    "leadRefs": [
+      "https://company.rtl.com/en/media/overview/press-releases-and-news/THE-BOUYGUES-GROUP-TF1-GROUP-AND-RTL-GROUP-SIGN-A-MEMORANDUM-OF-UNDERSTANDING-TO-ENTER-INTO-EXCLUSIVE-NEGOTIATIONS-TO-CREATE-A-LEADING-FRENCH-PLAYER-IN-TV-BROADCASTING-AND-FREE-STREAMING/",
+      "https://live.euronext.com/en/financial-news/french-broadcaster-tf1-talks-acquire-rival-m6-eu19-billion-deal",
+      "https://groupe-tf1.fr/en/communiques/bouygues-group-tf1-group-and-rtl-group-sign-memorandum-understanding-enter-exclusive-negotiations"
+    ],
+    "replaceBody": true,
+    "notes": [
+      {
+        "heading": "19亿欧元，谁付给谁？",
+        "text": "19亿欧元是提案对整个M6的估值。据路透社报道，布依格和TF1拟先以现金和换股方式买下RTL持有的约49.5%股份，再向其余股东提出要约。RTL能拿到的现金不能直接按19亿欧元算。",
+        "refs": [
+          "https://live.euronext.com/en/financial-news/french-broadcaster-tf1-talks-acquire-rival-m6-eu19-billion-deal",
+          "https://company.rtl.com/en/media/overview/press-releases-and-news/THE-BOUYGUES-GROUP-TF1-GROUP-AND-RTL-GROUP-SIGN-A-MEMORANDUM-OF-UNDERSTANDING-TO-ENTER-INTO-EXCLUSIVE-NEGOTIATIONS-TO-CREATE-A-LEADING-FRENCH-PLAYER-IN-TV-BROADCASTING-AND-FREE-STREAMING/"
+        ]
+      },
+      {
+        "heading": "如果卖出M6，RTL就退出了吗？",
+        "text": "按拟议方案，交易完成后RTL预计将持有TF1约15%的股份，布依格则预计持有约45%并保有控制权。换言之，RTL将从持有一家竞争对手的股份，变成持有合并后集团的股份。",
+        "refs": [
+          "https://live.euronext.com/en/financial-news/french-broadcaster-tf1-talks-acquire-rival-m6-eu19-billion-deal"
+        ]
+      },
+      {
+        "heading": "3亿欧元能否兑现？",
+        "text": "这是交易方对年度协同收益的估算。即使获得批准，还要对照整合成本和实际节省的费用，才能知道股东最终能留下多少。",
+        "refs": [
+          "https://company.rtl.com/en/media/overview/press-releases-and-news/THE-BOUYGUES-GROUP-TF1-GROUP-AND-RTL-GROUP-SIGN-A-MEMORANDUM-OF-UNDERSTANDING-TO-ENTER-INTO-EXCLUSIVE-NEGOTIATIONS-TO-CREATE-A-LEADING-FRENCH-PLAYER-IN-TV-BROADCASTING-AND-FREE-STREAMING/",
+          "https://groupe-tf1.fr/en/communiques/bouygues-group-tf1-group-and-rtl-group-sign-memorandum-understanding-enter-exclusive-negotiations"
+        ]
+      }
+    ],
+    "short": "法国TF1拟再购M6，上次卡在电视广告市场",
+    "timeline": {
+      "title": "两次谈判，中间隔了四年",
+      "rows": [
+        {
+          "label": "2022年",
+          "text": "法国竞争监管机构对电视广告市场提出担忧，两家公司放弃合并。",
+          "refs": [
+            "https://live.euronext.com/en/financial-news/french-broadcaster-tf1-talks-acquire-rival-m6-eu19-billion-deal"
+          ]
+        },
+        {
+          "label": "2026年12月",
+          "text": "布依格、TF1和RTL签署备忘录，进入排他谈判。",
+          "refs": [
+            "https://company.rtl.com/en/media/overview/press-releases-and-news/THE-BOUYGUES-GROUP-TF1-GROUP-AND-RTL-GROUP-SIGN-A-MEMORANDUM-OF-UNDERSTANDING-TO-ENTER-INTO-EXCLUSIVE-NEGOTIATIONS-TO-CREATE-A-LEADING-FRENCH-PLAYER-IN-TV-BROADCASTING-AND-FREE-STREAMING/"
+          ]
+        },
+        {
+          "label": "2028年下半年",
+          "text": "这是公司预期的交割时间，仍取决于咨询和审批结果。",
+          "refs": [
+            "https://groupe-tf1.fr/en/communiques/bouygues-group-tf1-group-and-rtl-group-sign-memorandum-understanding-enter-exclusive-negotiations"
+          ]
+        }
+      ]
+    }
+  },
+  "news--ecopetrol-pdvsa-gas-pipeline-rehabilitation-mou-20261211": {
+    "source": "https://www.ecopetrol.com.co/wps/portal/Home/es/noticias/detalle/Ecopetrol-firma-memorando-para-evaluar-importacion-de-gas-desde-Venezuela-produccion-en-diez-campos-petroleros",
+    "headline": "停运十多年后，哥伦比亚与委内瑞拉要重启跨境天然气管道？",
+    "lead": "两国国家石油公司12月11日在加拉加斯签署备忘录，商议检修安东尼奥·里考尔特管道。它把哥伦比亚拉瓜希拉省和委内瑞拉马拉开波湖地区连在一起。",
+    "leadRefs": [
+      "https://www.ecopetrol.com.co/wps/portal/Home/es/noticias/detalle/Ecopetrol-firma-memorando-para-evaluar-importacion-de-gas-desde-Venezuela-produccion-en-diez-campos-petroleros"
+    ],
+    "replaceBody": true,
+    "notes": [
+      {
+        "heading": "恢复通气还要等多久？",
+        "text": "哥伦比亚国家石油公司初步希望在2027年第三季度每天接收约500亿英热单位的天然气，到年底再翻一倍。据哥伦比亚《时代报》报道，第三季度已经晚于能源部门此前提出的年中预期。",
+        "refs": [
+          "https://www.ecopetrol.com.co/wps/portal/Home/es/noticias/detalle/Ecopetrol-firma-memorando-para-evaluar-importacion-de-gas-desde-Venezuela-produccion-en-diez-campos-petroleros",
+          "https://www.eltiempo.com/economia/sectores/ecopetrol-firma-acuerdo-para-evaluar-importacion-de-gas-desde-venezuela-y-produccion-en-diez-campos-petroleros-3608766"
+        ]
+      },
+      {
+        "heading": "为什么双方签字后还要看第三方？",
+        "text": "双方要先评估哥伦比亚境内管段的修复、运行和维护方案，再签正式协议、取得适用许可。哥伦比亚国家石油公司特别列出了美国财政部外国资产控制办公室的相关许可。",
+        "refs": [
+          "https://www.ecopetrol.com.co/wps/portal/Home/es/noticias/detalle/Ecopetrol-firma-memorando-para-evaluar-importacion-de-gas-desde-Venezuela-produccion-en-diez-campos-petroleros"
+        ]
+      },
+      {
+        "heading": "管道之外还有十个油田",
+        "text": "双方还将组建联合团队，评估哥伦比亚方面参与委内瑞拉西部平原十个油田复产的可能性，并研究液化石油气进口。两项工作都在研究阶段。",
+        "refs": [
+          "https://www.ecopetrol.com.co/wps/portal/Home/es/noticias/detalle/Ecopetrol-firma-memorando-para-evaluar-importacion-de-gas-desde-Venezuela-produccion-en-diez-campos-petroleros"
+        ]
+      }
+    ],
+    "visual": {
+      "diagram": "colombia-venezuela",
+      "title": "管道连接哪两个邻国？",
+      "caption": "南美洲北部区位示意。图中只标明两国位置，未绘制实际管道走向。",
+      "source": "https://www.ecopetrol.com.co/wps/portal/Home/es/noticias/detalle/Ecopetrol-firma-memorando-para-evaluar-importacion-de-gas-desde-Venezuela-produccion-en-diez-campos-petroleros"
+    }
+  },
+  "voice--voices-20261211t15z-2": {
+    "source": "https://www.csrc.gov.cn/csrc/c100200/c7666836/content.shtml",
+    "headline": "热搜里的1.1亿元罚单，罚的是公司还是个人？",
+    "lead": "百度热搜说「中国证监会出重拳 开出1.1亿元罚单」。在证监会披露的晶华微涉嫌财务造假案中，这个数字对应的是对公司的拟罚金额。",
+    "leadRefs": [
+      "https://www.baidu.com/s?wd=%E4%B8%AD%E5%9B%BD%E8%AF%81%E7%9B%91%E4%BC%9A%E5%87%BA%E9%87%8D%E6%8B%B3+%E5%BC%80%E5%87%BA1.1%E4%BA%BF%E5%85%83%E7%BD%9A%E5%8D%95",
+      "https://www.csrc.gov.cn/csrc/c100200/c7666836/content.shtml"
+    ],
+    "replaceBody": true,
+    "notes": [
+      {
+        "heading": "另有4200万元，算在谁头上？",
+        "text": "证监会拟对5名责任人合计罚款4200万元，并采取3至10年市场禁入措施。个人和公司分别承担责任，把两组数字相加会高估公司本身要承担的罚款。",
+        "refs": [
+          "https://www.csrc.gov.cn/csrc/c100200/c7666836/content.shtml"
+        ]
+      },
+      {
+        "heading": "热搜标题省掉了一个字",
+        "text": "监管披露中的「拟」说明这是拟作出的处罚。要确认最终金额、责任人和禁入期限，需要再看正式决定。",
+        "refs": [
+          "https://www.baidu.com/s?wd=%E4%B8%AD%E5%9B%BD%E8%AF%81%E7%9B%91%E4%BC%9A%E5%87%BA%E9%87%8D%E6%8B%B3+%E5%BC%80%E5%87%BA1.1%E4%BA%BF%E5%85%83%E7%BD%9A%E5%8D%95",
+          "https://www.csrc.gov.cn/csrc/c100200/c7666836/content.shtml"
+        ]
+      }
+    ]
+  },
+  "voice--voices-20261211t21z-2": {
+    "source": "https://help.openai.com/en/articles/9624314-model-release-notes",
+    "headline": "搜到「Astra 6.3」之后，发布说明和系统卡各能回答什么？",
+    "lead": "「astra 6.3」和「gpt 6.3 astra」出现在搜索热榜。OpenAI同日发布GPT-6.3 Astra，称其面向编码、分析和研究等任务。",
+    "leadRefs": [
+      "https://trends.google.com/trending?geo=BR&q=astra+6.3",
+      "https://trends.google.com/trending?geo=IN&q=gpt+6.3+astra",
+      "https://help.openai.com/en/articles/9624314-model-release-notes"
+    ],
+    "replaceBody": true,
+    "notes": [
+      {
+        "heading": "想知道能怎么用，先读发布说明",
+        "text": "发布说明列出产品更新。判断自己能否用到某项功能，还要核对所用产品和具体开放范围。仅凭发布消息，无法判断每个账号的可用情况。",
+        "refs": [
+          "https://help.openai.com/en/articles/9624314-model-release-notes"
+        ]
+      },
+      {
+        "heading": "想看模型哪里会出错，再读系统卡",
+        "text": "系统卡提供评测和安全信息。读到一个测试结果时，可以对照测试任务、模型能使用的工具和评判标准，再判断结果和自己的工作有多接近。",
+        "refs": [
+          "https://deploymentsafety.openai.com/gpt-6-3-astra"
+        ]
+      },
+      {
+        "heading": "热度能告诉我们什么？",
+        "text": "两种写法都指向同一款模型。搜索趋势记录了人们在查什么，无法凭此判断使用人数或满意度。",
+        "refs": [
+          "https://trends.google.com/trending?geo=BR&q=astra+6.3",
+          "https://trends.google.com/trending?geo=IN&q=gpt+6.3+astra"
+        ]
+      }
+    ]
   }
 }

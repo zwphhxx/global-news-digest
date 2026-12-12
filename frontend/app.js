@@ -1246,12 +1246,16 @@ function startNews(archive, loadHistory, indexed = false) {
       const url = new URL(source);
       if (url.username || url.password) continue;
       if (!isCompany && (!/^(zh|en)\.wikipedia\.org$/u.test(url.host) || !/^\/wiki\/[^/]/u.test(url.pathname))) continue;
-      accepted.set(key, {term, definition, source, isCompany,
+      accepted.set(key, {term, definition, source, isCompany, example:entry.example, relevance:entry.relevance,
         aliases: textList(entry.aliases).map(alias => alias.trim()).filter(Boolean)});
     }
     return [...accepted.values()];
   }
 
+  function explainTerm(entry) {
+    return [["举个例子",entry.example],["放在本文看",entry.relevance]].filter(([,copy])=>typeof copy === "string" && copy)
+      .map(([name,copy])=>`<span class="term-example"><b>${name}</b>${esc(copy)}</span>`).join("");
+  }
   function termHighlighter(entries) {
     if (!entries.length) return esc;
     const terms = new Map(entries.map(({term}, index) => [term, index]));
@@ -1277,7 +1281,7 @@ function startNews(archive, loadHistory, indexed = false) {
         used.add(index);
         const entry = entries[index];
         html += esc(text.slice(position, match.index)) +
-          `<span class="article-term-wrap"><button class="article-term" type="button" aria-expanded="false" aria-controls="term-bubble-${index}" aria-describedby="term-bubble-${index}">${esc(term)}</button><span class="term-bubble" id="term-bubble-${index}" role="group" aria-label="词条释义" hidden><span class="term-bubble-copy"><strong>${esc(entry.term)}</strong><span>${esc(entry.definition)}</span><span class="term-actions"><a href="${esc(entry.source)}" target="_blank" rel="noopener noreferrer">${entry.isCompany ? "公司资料" : "维基百科"} ↗</a><button class="term-close" type="button">关闭</button></span></span></span></span>`;
+          `<span class="article-term-wrap"><button class="article-term" type="button" aria-expanded="false" aria-controls="term-bubble-${index}" aria-describedby="term-bubble-${index}">${esc(term)}</button><span class="term-bubble" id="term-bubble-${index}" role="group" aria-label="词条释义" hidden><span class="term-bubble-copy"><strong>${esc(entry.term)}</strong><span>${esc(entry.definition)}</span>${explainTerm(entry)}<span class="term-actions"><a href="${esc(entry.source)}" target="_blank" rel="noopener noreferrer">${entry.isCompany ? "公司资料" : "维基百科"} ↗</a><button class="term-close" type="button">关闭</button></span></span></span></span>`;
         position = end;
       }
       return html + esc(text.slice(position));
@@ -1286,7 +1290,7 @@ function startNews(archive, loadHistory, indexed = false) {
   function articleGlossary(entries) {
     const glossary = entries.filter(entry => !entry.isCompany);
     if (!glossary.length) return "";
-    const rows = glossary.map(({term, definition, source}) => `<div><dt>${esc(term)}</dt><dd>${esc(definition)} <a class="term-source" href="${esc(source)}" target="_blank" rel="noopener noreferrer">维基百科 ↗</a></dd></div>`);
+    const rows = glossary.map(entry => `<div><dt>${esc(entry.term)}</dt><dd>${esc(entry.definition)}${explainTerm(entry)} <a class="term-source" href="${esc(entry.source)}" target="_blank" rel="noopener noreferrer">维基百科 ↗</a></dd></div>`);
     return `<h2>名词解释</h2><dl class="article-glossary">${rows.join("")}</dl>`;
   }
   let activeTerm;
@@ -1512,11 +1516,33 @@ function startNews(archive, loadHistory, indexed = false) {
       return source ? `<a href="${esc(source)}" target="_blank" rel="noopener noreferrer">依据 ${index+1}</a>` : "";
     }).join(" ")}</p>`).join("")}</details>`;
   }
+  function deskFigure(v, links) {
+    if (!v) return "";
+    let body = "";
+    if (["radiant","colombia-venezuela"].includes(v.diagram)) {
+      const url = "./diagrams/" + v.diagram + ".svg";
+      body = `<a href="${url}" class="full-image" target="_blank" rel="noopener"><img src="${url}" alt="${esc(v.title)}" width="620" height="${v.diagram==="radiant" ? 230 : 370}"></a>`;
+    } else {
+      const series = asArray(v.series);
+      const tabs = series.map((s,i)=>`<button type="button" data-compare="${i}" aria-pressed="${i===0}">${esc(s.label)}</button>`).join("");
+      const panels = series.map((s,i)=>{
+        const high = Math.max(...s.bars.map(row=>row[1]));
+        const bars = s.bars.map(([label,num]) => {
+          const width = Math.min(100,Math.max(0,100*Number(num)/high));
+          return `<div class="compare-row"><span>${esc(label)}</span><i aria-hidden="true" style="width:${width}%"></i><b>${esc(num)}${esc(s.unit||"")}</b></div>`;
+        }).join("");
+        return `<div data-series="${i}"${i ? " hidden" : ""}><strong>${esc(s.headline || s.label)}</strong>${bars}</div>`;
+      }).join("");
+      body = (series.length>1 ? `<div role="group" aria-label="切换比较基准" class="compare-tabs">${tabs}</div>` : "") + `<div aria-live="polite">${panels}</div>`;
+    }
+    const map = v.diagram === "colombia-venezuela" ? '　<a href="https://www.naturalearthdata.com/" rel="noopener" target="_blank">底图 Natural Earth</a>' : "";
+    return `<figure class="desk-figure"><h2>${esc(v.title)}</h2>${body}<figcaption>${esc(v.caption)}${links([v.source])}${map}</figcaption></figure>`;
+  }
   function readingBlocks(reading, renderText, links) {
     const timeline = reading.timeline;
     const dates = timeline ? `<section class="reading-dates"><h2>${esc(timeline.title)}</h2><dl>${timeline.rows.map(row =>
       `<div><dt>${esc(row.label)}</dt><dd>${renderText(row.text)}${links(row.refs)}</dd></div>`).join("")}</dl></section>` : "";
-    return dates + reading.blocks.map(({heading, rows}) => {
+    return deskFigure(reading.visual,links) + dates + reading.blocks.map(({heading, rows}) => {
       const copy = rows.map(row => withCitations(articleParagraphs(row.text, renderText), links(row.refs))).join("");
       if (!heading) return copy;
       if (heading === "核实说明") return `<details class="evidence-note"><summary>核实说明</summary>${copy}</details>`;
@@ -1527,7 +1553,7 @@ function startNews(archive, loadHistory, indexed = false) {
     const backState = history.state?.contentReturn;
     const fallback = kind => kind === "voice" ? "view=voices" : kind === "company" ? "view=companies" : "view=all&r=24h";
     const back = new URLSearchParams(backState || fallback(record?.item.kind));
-    const backLabel = back.get("view") === "events" ? "追踪" : isSearch(back) ? "搜索结果" : back.get("view") === "saved" ? "收藏"
+    const backLabel = history.state?.previousArticle ? "上一篇" : back.get("view") === "events" ? "追踪" : isSearch(back) ? "搜索结果" : back.get("view") === "saved" ? "收藏"
       : reportColumn(back)?.title || (isDaily(back) ? "每日重大事件" : back.has("topic") ? "专题" : "新闻");
     const backLink = `<a class="back" aria-label="返回${backLabel}" href="${href(back)}"${history.state?.reader ? " data-back-feed" : ""}>返回<span>${backLabel}</span></a>`;
     if (!record) {
@@ -1535,6 +1561,7 @@ function startNews(archive, loadHistory, indexed = false) {
       return;
     }
     const {item, body} = record;
+    if (item.canonicalId) readIds.add(item.canonicalId);
     readIds.delete(item.contentId);
     readIds.add(item.contentId);
     try { localStorage.setItem("gnd.read.v1", JSON.stringify([...readIds].slice(-1500))); } catch {}
@@ -1551,29 +1578,69 @@ function startNews(archive, loadHistory, indexed = false) {
       : articleReportParagraphs(newText(body.paragraphs, seen), renderText)
         + articleParagraphs(newText(body.trendContext?.text, seen), renderText)
         + citations.links(asArray(body.trendContext?.sources).map(source => source.url));
-    const times = [knownDate("事件时间", item.eventAt), knownDate("原文发布", item.sourcePublishedAt),
-      knownDate("本站收录", item.collectedAt), knownDate("本站发布", item.sitePublishedAt),
-      knownDate("修订", item.revision?.revisedAt)].join("");
+    const brief = record.reading?.companyBrief;
+    const ticker = brief?.ticker ? `　${esc(brief.issuer)}　${esc(brief.ticker)}` : "";
+    const numbers = !record.reading?.visual && brief?.figures?.length
+      ? `<dl class="filing-metrics">${brief.figures.map(([key,value])=>`<div><dt>${esc(key)}</dt><dd>${esc(value)}</dd></div>`).join("")}</dl>` : "";
+    const dates = [knownDate("原文发布", item.sourcePublishedAt), knownDate("事件时间", item.eventAt),
+      knownDate("本站发布", item.sitePublishedAt), knownDate("本站收录", item.collectedAt),
+      knownDate("收录时段",item.windowEnd)].filter(Boolean);
+    const times = (dates[0] || "") + knownDate("修订", item.revision?.revisedAt);
+    const metadata = dates.length > 1 ? `<div class="byline">${dates.slice(1).join("")}</div>` : "";
     const locator = item.legacyLocator;
     const saved = item.kind === "news" ? importSavedNews((issue, story) =>
       issue === locator.issueId && story === locator.storyId ? item.contentId : null) : readContentSaves();
     const isSaved = saved.items.has(item.contentId);
     const voiceType = {statement:"公开发言", trend:"地区热搜", discussion:"社区讨论"}[item.format];
-    const references = asArray(record.related).map(other=>`<li>${contentKinds[other.kind]}　${contentLink(other)}</li>`).concat(asArray(body.relatedNews).filter(row => row?.edition && row.story).map(row =>
-      `<li><a href="${href(new URLSearchParams({issue:row.edition, story:row.story}))}" data-open-story>相关全球新闻报道</a></li>`));
+    const paths = asArray(record.nextReads).filter(r => validContent(r) && r.contentId !== item.contentId);
+    const ranked = paths.sort((a,b) => Number(readIds.has(a.contentId))-Number(readIds.has(b.contentId)));
+    const selected = [], labels = new Set();
+    for (const fresh of [true,false]) {
+      const pool = ranked.filter(r => readIds.has(r.contentId) !== fresh);
+      for (const r of pool) if (!labels.has(r.label)) { selected.push(r); labels.add(r.label); }
+      for (const r of pool) if (!selected.includes(r)) selected.push(r);
+    }
+    const references = selected.slice(0,3).map(r => `<li><span>${esc(r.label)}　/　${contentKinds[r.kind]}${readIds.has(r.contentId) ? "　已读" : ""}</span>
+      <h3>${contentLink(r)}</h3><p>${esc(r.reason)}</p></li>`);
+    if (!references.length) {
+      for (const row of asArray(body.relatedNews).filter(r => r?.edition && r.story).slice(0,3)) {
+        references.push(`<li><a href="${href(new URLSearchParams({issue:row.edition, story:row.story}))}" data-open-story>${esc(row.title || "相关全球新闻报道")}</a></li>`);
+      }
+    }
     const more = item.topicId ? `<a class="reading-link" href="${topicUrl(item.topicId)}">专题 · ${esc(item.topicLabel || "查看进展")}</a>` : "";
-    app.innerHTML = `<article class="article">
+    const glossary = companyCards(terms) + articleGlossary(terms);
+    app.innerHTML = `<article class="article reading-page">
+      <div class="read-progress" aria-hidden="true"></div>
       <div class="article-bar">${backLink}<button class="save-story" type="button"
       data-save="${contentSaveToken(item.contentId)}" aria-pressed="${isSaved}">${isSaved ? "已收藏" : "收藏"}</button>
       <button class="save-story" type="button" id="text-size" aria-label="调整正文字号">Aa</button></div>
-      <header><p class="desk">${contentKinds[item.kind]}${item.kind === "voice" && voiceType ? ` · ${voiceType}` : ""}</p>
+      <header><p class="desk">${contentKinds[item.kind]}${ticker}${item.kind === "voice" && voiceType ? ` · ${voiceType}` : ""}</p>
       <h1 tabindex="-1">${headlineText(item.displayTitle || item.title)}</h1><div class="byline">${times}</div></header>
-      ${lead}${picture(story)}
-      <div class="body">${facts}${eventChart(item)}${supportingVisuals(story)}${companyCards(terms)}${articleGlossary(terms)}
-      ${citations.list ? `<h2>原文与来源</h2><ol class="all-links">${citations.list}</ol>` : ""}
-      ${track({...item,related:record.related})}${references.length ? `<h2>继续阅读</h2><ul class="content-related">${references.join("")}</ul>` : ""}${revisedDetails(item.revision)}${more}</div></article>`;
+      ${lead}${record.reading?.visual || record.reading?.timeline ? "" : picture(story)}
+      <div class="body"><div class="reading-copy">${numbers}${facts}${eventChart(item)}${supportingVisuals(story)}</div>
+      ${references.length ? `<section class="reading-next"><h2>接着读</h2><ul>${references.join("")}</ul></section>` : ""}
+      <div class="reader-links">${track({...item,related:record.related})}${more}</div>
+      ${glossary ? `<details class="reading-notes" data-entry="terms"><summary>名词与资料　${terms.length}</summary>${glossary}</details>` : ""}
+      ${citations.list ? `<details class="reading-notes" data-entry="sources"><summary>报道依据与原文　${item.sources.length}</summary><ol class="all-links">${citations.list}</ol>${metadata}</details>` : ""}
+      ${revisedDetails(item.revision)}</div></article>`;
+    scheduleProgress();
   }
 
+  let progressFrame;
+  function scheduleProgress() {
+    if (progressFrame || typeof requestAnimationFrame !== "function") return;
+    progressFrame = requestAnimationFrame(() => {
+      progressFrame = null;
+      const bar = app.querySelector(".read-progress");
+      if (!bar) return;
+      const end = app.querySelector(".reading-copy").getBoundingClientRect().bottom + scrollY - innerHeight;
+      bar.style.transform = "scaleX(" + (end <= 0 ? 1 : Math.min(1, Math.max(0, scrollY / end))) + ")";
+    });
+  }
+  window.addEventListener("scroll", scheduleProgress, {passive:true});
+  window.addEventListener("resize", scheduleProgress);
+  app.addEventListener("toggle", scheduleProgress, true);
+  app.addEventListener("load", scheduleProgress, true);
   function retainPosition(anchor) {
     const expanded = [...document.querySelectorAll("details[data-entry][open]")].map(item => item.dataset.entry);
     history.replaceState({...history.state, readingPosition: {y: scrollY, expanded, target: anchor?.getAttribute("href")}}, "");
@@ -1624,6 +1691,8 @@ function startNews(archive, loadHistory, indexed = false) {
   let renderedRoute;
   const articleFragment = hash => /^#(?:source|article-section)-\d+$/u.test(hash || "") && document.getElementById(hash.slice(1));
   function focusFragment(target) {
+    const container = target.closest?.("details");
+    if (container) container.open = true;
     target.scrollIntoView();
     target.focus({preventScroll: true});
   }
@@ -1844,13 +1913,13 @@ function startNews(archive, loadHistory, indexed = false) {
     if (heading) heading.tabIndex = -1;
     document.title = (heading?.textContent || "新闻流") + " · 全球新闻动态";
     const readingReport = column && query.has(column.prefix + "Issue") && !query.has("story");
+    const position = restore && history.state?.readingPosition;
+    if (position && restorePosition(position)) return;
     const fragment = (readingReport || query.has("content") || (restore && query.has("story"))) && articleFragment(location.hash);
     if (fragment) {
       focusFragment(fragment);
       return;
     }
-    const position = restore && history.state?.readingPosition;
-    if (position && restorePosition(position)) return;
     if (scroll && !position) window.scrollTo(0, 0);
     if (focus) (app.querySelector(focus) || heading)?.focus({preventScroll: true});
   }
@@ -1875,6 +1944,14 @@ function startNews(archive, loadHistory, indexed = false) {
     }
     if (event.target.id === "search-filter") {
       event.target.setAttribute("aria-expanded",String(event.target.getAttribute("aria-expanded")!=="true"));
+      return;
+    }
+    const tab = event.target.closest("[data-compare]");
+    if (tab) {
+      const figure = tab.closest(".desk-figure");
+      for (const btn of figure.querySelectorAll("[data-compare]")) btn.setAttribute("aria-pressed", String(btn === tab));
+      for (const panel of figure.querySelectorAll("[data-series]")) panel.hidden = panel.dataset.series !== tab.dataset.compare;
+      scheduleProgress();
       return;
     }
     if (event.target.closest(".term-close")) {
@@ -1943,11 +2020,10 @@ function startNews(archive, loadHistory, indexed = false) {
     }
     if (indexed && validContentId(anchor.dataset?.contentId)) {
       event.preventDefault();
-      if (!fromDetail) retainPosition(anchor);
+      retainPosition(anchor);
       const returnTo = fromDetail ? history.state?.contentReturn : feedQuery(query).toString();
-      const state = {reader:fromDetail ? history.state?.reader : true, contentReturn:returnTo};
-      if (fromDetail && state.reader) history.replaceState(state, "", siteDestination(url));
-      else history.pushState(state, "", siteDestination(url));
+      const state = {reader:true, contentReturn:returnTo, previousArticle:fromDetail};
+      history.pushState(state, "", siteDestination(url));
       render({focus:"h1", scroll:true});
       return;
     }
