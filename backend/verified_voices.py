@@ -135,6 +135,26 @@ def extract(page, lead, now):
     return title, original, published.astimezone(timezone.utc).isoformat(timespec="seconds")
 
 
+# Reject ambiguous machine translations instead of substituting a guessed meaning.
+TECHNICAL_TERMS = (
+    (r"\blatency\b", r"延迟|时延"),
+    (r"\b(?:ai |voice |managed )?agents?\b|\bagentic\b", r"智能体|智能代理"),
+    (r"\bdevice fleet\b", r"设备组|设备群|设备集"),
+    (r"\bpreview\b", r"预览|试用"),
+    (r"\bopen[- ]source\b", r"开源|开放源"),
+    (r"\b(?:machine learning|deep learning)\b", r"机器学习|深度学习"),
+    (r"\bquantum\b", r"量子"),
+    (r"\bsemiconductors?\b", r"半导体"),
+    (r"\bartificial intelligence\b", r"人工智能|\bAI\b"),
+    (r"\b(?:not|never|without)\b", r"不|无|未|没|无需|免"),
+)
+
+
+def aligned(before, after):
+    return all(not re.search(word, before, re.I) or re.search(expected, after, re.I)
+               for word, expected in TECHNICAL_TERMS)
+
+
 def compose(lead, verified, now, translate):
     title, original, published = verified
     feed, url = lead["feed"], lead["url"]
@@ -152,7 +172,7 @@ def compose(lead, verified, now, translate):
         raise ValueError("translation")
     for before, after in ((title, headline), (original, summary)):
         if (not after or not usable_chinese(after) or not clean_copy(after)
-                or number_tokens(before) != number_tokens(after)):
+                or number_tokens(before) != number_tokens(after) or (not zh and not aligned(before, after))):
             raise ValueError("translation")
     if (not 6 <= len(headline) <= 80 or not 20 <= len(summary) <= 200 or
             not summary.endswith(("。", ".")) or comparable_text(headline) == comparable_text(summary)):
@@ -163,7 +183,7 @@ def compose(lead, verified, now, translate):
     section = topic_section([item], headline)
     if not section or text_issues(headline, section["paragraphs"]):
         raise ValueError("editorial")
-    section["paragraphs"] = [f"据{source}报道，{summary}" if zh else f"{source}发布的原文提到，{summary}（机器翻译）"]
+    section["paragraphs"] = [f"据{source}报道，{summary}" if zh else f"{source}（机器翻译）提到，{summary}"]
     section.update(sourcePublishedAt=published, importance="C",
                    sourceBrief=dict(feed=feed, title=title, translated=not zh, checkedAt=now.isoformat(),
                                     fingerprint=sha256((title+"\n"+original).encode()).hexdigest()))

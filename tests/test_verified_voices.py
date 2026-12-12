@@ -9,7 +9,7 @@ from unittest.mock import Mock, patch
 from backend.collect_voices import fill_topic_photos
 from backend.content_items import freeze_voice_identities
 from backend.source_radar import init, prioritize
-from backend.verified_voices import article_url, shortlist, supplement
+from backend.verified_voices import aligned, article_url, shortlist, supplement
 from backend.voices_report import make_report
 
 NOW = datetime(2026, 12, 13, 4, tzinfo=timezone.utc)
@@ -91,6 +91,12 @@ class VerifiedVoices(unittest.TestCase):
         self.assertEqual(self.db.execute("SELECT url FROM desk_priority").fetchall(), [(ORIGIN,)])
         result = self.apply(lambda url:page())
         self.assertNotIn("不得进入稿件", str(result))
+
+    def test_technical_terms_and_negations(self):
+        self.assertFalse(aligned("low-latency voice agents", "低纬度语音特工"))
+        self.assertTrue(aligned("low-latency voice agents", "低延迟语音智能体"))
+        self.assertFalse(aligned("not open source", "开源"))
+        self.assertTrue(aligned("not open source", "没有开源"))
 
     def test_translation_numeric_mismatch_and_publisher_limit(self):
         english = "New telescope observes 12 planets"
