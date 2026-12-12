@@ -145,8 +145,10 @@ def compose(lead, verified, now, translate):
                             r"vaccine|treatment|diagnosis|first[- ]ever|world.s first)\b", title+" "+original, re.I):
         raise ValueError("review")
     headline, summary = (title, original) if zh else (translate(title), translate(original))
+    if not headline or not summary:
+        raise ValueError("translation")
     if not zh and (not terms(headline) & terms(summary) or
-                   re.search(r"特工|被命名为|审查中|贝德罗克|设备车队|代理AI|制作代理|\bat\b", headline+summary)):
+                   re.search(r"特工|被命名为|审查中|贝德罗克|设备车队|代理AI|制作代理|推进领导|交叉点上|\bat\b", headline+summary)):
         raise ValueError("translation")
     for before, after in ((title, headline), (original, summary)):
         if (not after or not usable_chinese(after) or not clean_copy(after)
@@ -161,7 +163,7 @@ def compose(lead, verified, now, translate):
     section = topic_section([item], headline)
     if not section or text_issues(headline, section["paragraphs"]):
         raise ValueError("editorial")
-    section["paragraphs"] = [f"据{source}报道，{summary}" if zh else f"{source}发布的原文提到，{summary}"]
+    section["paragraphs"] = [f"据{source}报道，{summary}" if zh else f"{source}发布的原文提到，{summary}（机器翻译）"]
     section.update(sourcePublishedAt=published, importance="C",
                    sourceBrief=dict(feed=feed, title=title, translated=not zh, checkedAt=now.isoformat(),
                                     fingerprint=sha256((title+"\n"+original).encode()).hexdigest()))
@@ -202,6 +204,8 @@ def supplement(report, archive, editions, media, path, translate, fetch=download
         return report
     news = list(news_topics(editions, now))
     seen = set().union(*(urls for urls, _ in news))
+    seen.update(link_key(article_url("un-cn", "https://"+key)) for key in tuple(seen)
+                if key.startswith("news.un.org/feed/view/zh/story/"))
     titles = []
     for issue in [*archive.values(), report]:
         for row in issue["sections"]:
@@ -235,7 +239,7 @@ def supplement(report, archive, editions, media, path, translate, fetch=download
                 continue
             try:
                 item, row = compose(lead, verified, now, translate)
-            except ValueError:
+            except (ValueError, RuntimeError, TypeError):
                 rejected["copy"] += 1
                 continue
             key = terms(row["title"])

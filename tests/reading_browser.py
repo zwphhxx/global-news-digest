@@ -300,6 +300,17 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Silent, directory=str(root)))
         assert stream.locator("dialog").evaluate("""el=>el.scrollWidth<=el.clientWidth+1 &&
             el.getBoundingClientRect().bottom<=innerHeight+1""")
         stream.keyboard.press("Escape")
+    # A synthetic translated source brief stays in this browser context only.
+    brief_row = next(r for r in json.loads((root/"reading-supply.json").read_bytes())["items"] if r["kind"]=="voice")
+    body_path = "articles/"+brief_row["id"]+"/item.json"
+    fixture = json.loads((root/body_path).read_bytes())
+    fixture["body"]["sourceBrief"] = {"translated":True, "title":"LongSourceHeadline"*9}
+    fixture["item"]["sourcePublishedAt"] = brief_row["time"]
+    stream.route(base+body_path, lambda route:route.fulfill(json=fixture))
+    stream.goto(base+"read.html?start="+brief_row["id"])
+    stream.locator(".origin a").wait_for()
+    assert stream.locator(".origin a").get_attribute("href") == fixture["item"]["sources"][0]["url"]
+    check_responsive()
     stream.close()
     assert not errors, errors
     browser.close()
