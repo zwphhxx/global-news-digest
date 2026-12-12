@@ -1,0 +1,194 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261212t0422z",
+  "windowStart": "2026-12-12T04:03:00Z",
+  "windowEnd": "2026-12-12T04:22:00Z",
+  "publishedAt": "2026-12-12T04:22:33Z",
+  "label": "北京时间12月12日12时独立补报",
+  "counts": {
+    "S": 0,
+    "A": 1,
+    "B": 1,
+    "C": 0
+  },
+  "total": 2,
+  "crossWindowCount": 2,
+  "story_ids": [
+    "zaporizhzhia-municipal-bus-strike-20261211",
+    "zaporizhzhia-oleksandrivskyi-minibus-strike-20261211"
+  ],
+  "stories": [
+    {
+      "id": "zaporizhzhia-municipal-bus-strike-20261211",
+      "level": "A",
+      "channel": "战争与国际安全",
+      "region": "欧洲",
+      "title": "乌克兰扎波罗热市政巴士遇袭，州政府通报20人死亡",
+      "summary": "乌克兰扎波罗热州政府通报，12月11日发生的一起市政巴士袭击造成20人死亡、11人受伤。同日较早发生的小巴袭击有单独的伤亡统计。",
+      "source": "扎波罗热州政府",
+      "url": "https://t.me/s/zoda_gov_ua/69852",
+      "sources": [
+        {
+          "name": "Hromadske，当地报道核对市政巴士伤亡及事发顺序",
+          "url": "https://hromadske.ua/en/war/275875-russian-strike-on-municipal-bus-kills-20-in-zaporizhzhia"
+        },
+        {
+          "name": "法新社经《海峡时报》刊载，两起袭击及小巴现场采访",
+          "url": "https://www.straitstimes.com/world/europe/20-killed-in-russian-strike-on-a-bus-in-southeastern-ukraine"
+        },
+        {
+          "name": "扎波罗热州政府，同日较早小巴袭击通报",
+          "url": "https://t.me/s/zoda_gov_ua/69845"
+        }
+      ],
+      "topic": {
+        "id": "russia-ukraine-war",
+        "label": "俄乌战争"
+      },
+      "reported": "2026-12-11",
+      "event": "乌克兰当地时间2026年12月11日",
+      "crossWindow": true,
+      "update": "跨窗口补报。州政府对同日第二起公共交通袭击公布20人死亡、11人受伤的数字。",
+      "status": "州方已公布伤亡，最终数字及责任调查仍待后续通报。",
+      "background": "州政府当天稍早通报，扎波罗热市亚历山德里夫斯基区另有一辆客运小巴遇袭。",
+      "why": "同一天的两起袭击均波及公共交通，乌方分别报告了各自伤亡。",
+      "impactScope": "本条统计对应扎波罗热市的市政巴士遇袭，受伤者中包括一名儿童。",
+      "impact": "州政府已确认20人死亡、11人受伤。后续数字如有变化，以救援和州政府通报为准。",
+      "watch": "关注州政府对这两起袭击分别发布的伤亡更新和调查结果。",
+      "evidence": "州政府频道原文给出20死11伤。Hromadske与法新社向读者呈现州方通报，法新社还到较早的小巴现场采访。乌方对责任和意图的表述已作归因。",
+      "contextSources": {
+        "background": [
+          "https://t.me/s/zoda_gov_ua/69845",
+          "https://hromadske.ua/en/war/275875-russian-strike-on-municipal-bus-kills-20-in-zaporizhzhia"
+        ],
+        "why": [
+          "https://hromadske.ua/en/war/275875-russian-strike-on-municipal-bus-kills-20-in-zaporizhzhia",
+          "https://www.straitstimes.com/world/europe/20-killed-in-russian-strike-on-a-bus-in-southeastern-ukraine"
+        ],
+        "impactScope": [
+          "https://t.me/s/zoda_gov_ua/69852",
+          "https://hromadske.ua/en/war/275875-russian-strike-on-municipal-bus-kills-20-in-zaporizhzhia"
+        ],
+        "impact": [
+          "https://t.me/s/zoda_gov_ua/69852"
+        ],
+        "evidence": [
+          "https://t.me/s/zoda_gov_ua/69852",
+          "https://hromadske.ua/en/war/275875-russian-strike-on-municipal-bus-kills-20-in-zaporizhzhia",
+          "https://www.straitstimes.com/world/europe/20-killed-in-russian-strike-on-a-bus-in-southeastern-ukraine",
+          "https://t.me/s/zoda_gov_ua/69845"
+        ]
+      },
+      "glossary": [
+        {
+          "term": "扎波罗热",
+          "aliases": [
+            "扎波羅熱"
+          ],
+          "definition": "乌克兰一座位于第聂伯河畔的城市，为扎波罗热州首府。",
+          "url": "https://zh.wikipedia.org/wiki/扎波羅熱"
+        }
+      ],
+      "eventIdentity": {
+        "subject": "乌克兰扎波罗热市市政巴士",
+        "action": "12月11日第二起公共交通袭击中遇袭，州政府通报20人死亡11人受伤",
+        "date": "2026-12-11",
+        "sourceUrl": "https://t.me/s/zoda_gov_ua/69852"
+      },
+      "homepagePriority": 2,
+      "sections": [
+        {
+          "title": "州政府确认市政巴士伤亡",
+          "paragraphs": [
+            "扎波罗热州政府公布，这起袭击造成20人死亡及11人受伤，其中有一名儿童。乌克兰媒体Hromadske报道，这是扎波罗热市当天第二起公共交通遇袭。",
+            "乌克兰总统泽连斯基回应称，事发车辆是一辆普通市政巴士，伤者正在接受救治。他指称俄方蓄意袭击，乌方正在核实事件信息。"
+          ],
+          "sourceUrls": [
+            "https://t.me/s/zoda_gov_ua/69852",
+            "https://hromadske.ua/en/war/275875-russian-strike-on-municipal-bus-kills-20-in-zaporizhzhia"
+          ]
+        },
+        {
+          "title": "较早的小巴袭击有单独通报",
+          "paragraphs": [
+            "州政府同日还就亚历山德里夫斯基区的客运小巴遇袭发布了单独伤亡数字，称五人死亡、七人受伤。法新社记者查看了较早遇袭的小巴现场。该起事件的数字与市政巴士遇袭分开记录。"
+          ],
+          "sourceUrls": [
+            "https://t.me/s/zoda_gov_ua/69845",
+            "https://hromadske.ua/en/war/275875-russian-strike-on-municipal-bus-kills-20-in-zaporizhzhia",
+            "https://www.straitstimes.com/world/europe/20-killed-in-russian-strike-on-a-bus-in-southeastern-ukraine"
+          ]
+        }
+      ],
+      "details": [
+        "扎波罗热州政府公布，这起袭击造成20人死亡及11人受伤，其中有一名儿童。乌克兰媒体Hromadske报道，这是扎波罗热市当天第二起公共交通遇袭。",
+        "乌克兰总统泽连斯基回应称，事发车辆是一辆普通市政巴士，伤者正在接受救治。他指称俄方蓄意袭击，乌方正在核实事件信息。",
+        "州政府同日还就亚历山德里夫斯基区的客运小巴遇袭发布了单独伤亡数字，称五人死亡、七人受伤。法新社记者查看了较早遇袭的小巴现场。该起事件的数字与市政巴士遇袭分开记录。"
+      ]
+    },
+    {
+      "id": "zaporizhzhia-oleksandrivskyi-minibus-strike-20261211",
+      "level": "B",
+      "channel": "战争与国际安全",
+      "region": "欧洲",
+      "title": "扎波罗热市亚历山德里夫斯基区小巴遇袭，州政府通报五人死亡",
+      "summary": "乌克兰扎波罗热州政府说，12月11日较早在亚历山德里夫斯基区发生的客运小巴袭击造成五人死亡、七人受伤。",
+      "source": "扎波罗热州政府",
+      "url": "https://t.me/s/zoda_gov_ua/69845",
+      "sources": [
+        {
+          "name": "Hromadske，事发区和伤亡",
+          "url": "https://hromadske.ua/en/war/275863-russian-strike-on-passenger-minibus-kills-five-in-zaporizhzhia"
+        },
+        {
+          "name": "法新社经《海峡时报》刊载，现场采访",
+          "url": "https://www.straitstimes.com/world/europe/20-killed-in-russian-strike-on-a-bus-in-southeastern-ukraine"
+        }
+      ],
+      "topic": {
+        "id": "russia-ukraine-war",
+        "label": "俄乌战争"
+      },
+      "reported": "2026-12-11",
+      "event": "乌克兰当地时间2026年12月11日白天",
+      "crossWindow": true,
+      "update": "跨窗口补报。州政府公布了较早发生的客运小巴遇袭伤亡。",
+      "evidence": "伤亡总数由州政府通报，法新社记者到小巴现场。当天较晚的市政巴士遇袭另有独立记录。",
+      "details": [
+        "扎波罗热州政府通报，市内亚历山德里夫斯基区一辆客运小巴在白天遇袭，医护到场救治伤者。Hromadske援引州政府报道，五人死亡、七人受伤。",
+        "法新社记者查看了小巴遇袭地点。上述数字对应这辆小巴。同日稍晚遇袭的市政巴士有单独的州政府通报。"
+      ],
+      "glossary": [
+        {
+          "term": "扎波罗热",
+          "aliases": [
+            "扎波羅熱"
+          ],
+          "definition": "乌克兰一座位于第聂伯河畔的城市，为扎波罗热州首府。",
+          "url": "https://zh.wikipedia.org/wiki/扎波羅熱"
+        }
+      ],
+      "eventIdentity": {
+        "subject": "乌克兰扎波罗热市亚历山德里夫斯基区客运小巴",
+        "action": "12月11日较早一起公共交通袭击中遇袭，州政府通报五人死亡七人受伤",
+        "date": "2026-12-11",
+        "sourceUrl": "https://t.me/s/zoda_gov_ua/69845"
+      }
+    }
+  ],
+  "coverage": {
+    "included": [
+      "战争与国际安全",
+      "战争与国际安全"
+    ],
+    "gaps": [
+      "12频道、11地区、72小时为部分覆盖。"
+    ]
+  },
+  "market": [],
+  "schedule": [],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 2
+  }
+}
