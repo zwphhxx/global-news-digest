@@ -826,10 +826,12 @@ function startNews(archive, loadHistory, indexed = false) {
     const range = rangeFor(query);
     const title = `${rangeNames.get(range) || "过去 24 小时"}要闻`;
     const savedTopics = follows();
-    const [lead, ...rest] = items;
+    const lead = items.find(item => item.frontRank?.lead) || (homeIndex.leadId === undefined ? items[0] : null);
+    const rest = items.filter(item => item !== lead);
     const hasFollows = savedTopics?.size > 0;
     const latest = asArray(homeIndex.latestIds).map(id=>rest.find(x=>x.contentId===id)).filter(Boolean);
-    const picks = rest.filter(item=>!latest.includes(item));
+    const secondary = rest.filter(item=>asArray(homeIndex.secondaryIds).includes(item.contentId));
+    const picks = rest.filter(item=>!latest.includes(item) && !secondary.includes(item));
     function card(item, slot, index) {
       const story = contentStory(item);
       const desk = contentKinds[item.kind];
@@ -856,12 +858,16 @@ function startNews(archive, loadHistory, indexed = false) {
     }
     app.innerHTML = `<header class="edition-date"><h1>${esc(title)}</h1><span>${newest===null?"":dayText(dateOf(newest))+"　"+timeOf(newest)+" · 北京时间"}</span></header>
       ${hasFollows ? `<a class="my-topics" href="${trackUrl("following")}">我的关注　${savedTopics.size} 个专题 →</a>` : ""}
-      <div id="homepage-reports">${lead ? `<div class="edition-front"><div class="front-column">${card(lead,"lead",0)}
+      <div id="homepage-reports">${items.length ? `<div class="edition-front"><div class="front-column">${lead ? card(lead,"lead",0) : ""}
+        ${secondary.map(item=>`<h2 class="front-secondary">${contentLink(item)}</h2>`).join("")}
         ${frontTracking(asArray(homeIndex.tracking).filter(row=>inRange(readTimestamp(row.updated),query)))}</div>
         ${latest.length ? `<aside><div class="edition-title">最新动态<a href="?view=all&amp;r=24h">全球新闻 →</a></div>
         ${latest.map((item,i)=>card(item,"recent",i+1)).join("")}</aside>` : ""}</div>
-        ${picks.length ? `<div class="edition-title">编辑精选</div>
-        <div class="edition-grid">${picks.map((item,i)=>card(item,"pick",i+5)).join("")}</div>` : ""}`
+        ${["news","voice","company"].map(kind=>{
+          const group = picks.filter(item=>item.kind===kind);
+          return group.length ? `<div class="edition-title">${contentKinds[kind]}</div>
+          <div class="edition-grid">${group.map((item,i)=>card(item,"pick",i+5)).join("")}</div>` : "";
+        }).join("")}`
         : '<p class="empty">当前时段没有可展示的要闻。</p>'}</div>
       <p class="all-news-link"><a class="reading-link" href="${rangeUrl(range, query.get("day"), true)}">查看全部新闻</a></p>`;
   }

@@ -47,3 +47,27 @@ class HomeEligibility(unittest.TestCase):
             groups = json.loads((output / "events.json").read_text())["groups"]
         self.assertEqual(home["latestIds"], ["results"])
         self.assertEqual([[x["contentId"] for x in group] for group in groups], [["other", "lead"]])
+
+    def test_cross_desk_impact_and_fallback(self):
+        def make(key, kind, title, hours=10, grade="A"):
+            return dict(item=dict(contentId=key, kind=kind, importance=grade, title=title,
+                sources=[{"label":host,"url":"https://"+host+"/x"} for host in ["example.org","wire.test"]],
+                windowEnd=f"2026-12-12T{hours:02d}:00:00Z"),body={"homepagePriority":2})
+        def home(*records):
+            with TemporaryDirectory() as d:
+                write_indexes(Path(d), list(records), {})
+                return json.loads((Path(d)/"home-index.json").read_text())
+        filing = make("filing","company","定增获同意注册",12)
+        trend = make("trend","voice","明星节目热搜",11)
+        policy = make("policy","news","央行重启准备金操作",9)
+        policy["body"].clear()
+        self.assertIsNone(home(filing,trend)["leadId"])
+        self.assertEqual(home(filing,trend,policy)["leadId"],"policy")
+        self.assertEqual(home(policy,make("s","news","重大危机",8,"S"))["leadId"],"s")
+        self.assertEqual(home(make("bank","company","银行体系发生系统性危机"))["leadId"],"bank")
+        before = home(policy)["items"][0]["frontRank"]
+        policy["body"]["photo"]={"kind":"event-photo"}
+        self.assertEqual(home(policy)["items"][0]["frontRank"],before)
+        self.assertLessEqual(before["score"],100)
+        policy["body"]["frontPage"]={"reason":"无新事实","material":False}
+        self.assertIsNone(home(policy)["leadId"])

@@ -1,0 +1,22 @@
+[Unit]
+Description=Private GND reader and verified Pages sync
+After=network-online.target
+
+[Service]
+DynamicUser=yes
+StateDirectory=gnd-reader
+StateDirectoryMode=0700
+UMask=0077
+WorkingDirectory=/srv/gnd-reader/app
+ExecStart=/usr/bin/python3 -B /srv/gnd-reader/app/gnd_access.py
+Restart=on-failure
+RestartSec=10
+MemoryMax=192M
+CPUQuota=50%
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=strict
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=multi-user.target
