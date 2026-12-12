@@ -102,6 +102,17 @@ def reading_html(reading, item):
                        for url in row["refs"] if url in numbers)
         return text + (f'<sup class="article-citations">{refs}</sup>' if refs else "")
 
+    if primer := reading.get("primer"):
+        term = f'<b>{escape(primer["term"])}</b>　' if primer.get("term") else ""
+        wiki = f'<a class="primer-source" href="{escape(primer["wiki"])}">维基百科 ↗</a>' if primer.get("wiki") else ""
+        result.append(f'<aside class="primer"><strong>第一次了解</strong><p>{term}{cite(escape(primer["text"]),primer)}{wiki}</p></aside>')
+    if answer := reading.get("answer"):
+        result.append(f'<section class="article-section explanation"><h2>{escape(answer["question"])}</h2>'
+                      f'<p>{cite(escape(answer["text"]),answer)}</p></section>')
+    if diagram := reading.get("diagram"):
+        steps = "".join(f'<li><strong>{escape(k)}</strong><span>{escape(v)}</span></li>' for k,v in diagram["steps"])
+        result.append(f'<figure class="mechanism"><figcaption>{cite(escape(diagram["title"]),diagram)}</figcaption>'
+                      f'<ol class="steps-{diagram["kind"]}">{steps}</ol></figure>')
     if visual := reading.get("visual"):
         if "diagram" in visual:
             chart = f'<img src="./diagrams/{escape(visual["diagram"])}.svg" alt="{escape(visual["title"])}">'
@@ -152,7 +163,11 @@ def sequence_html(record):
             links.append(f'<li aria-current="step">{label}</li>')
         else:
             links.append(f'<li><a href="./articles/{escape(step["contentId"])}/">{label}</a></li>')
-    return (f'<nav class="series-end" aria-label="连续阅读"><h2>{escape(series["label"])}</h2>'
+    extra = ""
+    if follow := series.get("followUp"):
+        extra = (f'<details class="follow-update"><summary>后续核验　{escape(follow["asOf"][:10])} UTC</summary>'
+                 f'<p>{escape(follow["text"])}</p><a href="./articles/{escape(follow["contentId"])}/">阅读更新与来源 →</a></details>')
+    return (extra + f'<nav class="series-end" aria-label="连续阅读"><h2>{escape(series["label"])}</h2>'
             f'<ol start="{series["start"]+1}">{"".join(links)}</ol></nav>')
 
 

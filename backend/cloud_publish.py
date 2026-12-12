@@ -130,19 +130,8 @@ def select_cover_jobs(candidates, limit, target, now):
 
 
 def render_selected_covers(content, selected, secret, existing, save_row):
-    completed = {}
-
-    def record(row):
-        save_row(row)
-        completed[key(row)] = row["photo"]
-
-    render_covers(content, selected, secret, request_openai, existing, record)
-    pending = [job for job in selected
-               if not job[2].get("sourcePhotoOnly") and (job[1], job[2]["id"]) not in completed]
-    if pending:
-        retry = pending[:4]
-        print(f"Retrying {len(retry)} unfinished covers")
-        render_covers(content, retry, secret, request_openai, [*existing, *completed.values()], record)
+    # Failed panels stay unbound. Let the scheduled recovery pool them with other missing covers.
+    render_covers(content, selected, secret, request_openai, existing, save_row)
 
 
 def request_openai(endpoint, payload, secret, timeout):
@@ -151,12 +140,14 @@ def request_openai(endpoint, payload, secret, timeout):
         headers={"Authorization": "Bearer " + secret, "Content-Type": "application/json"},
         data=json.dumps(payload).encode(),
     )
-    for attempt in range(2):
+    # A timed-out, non-idempotent generation may already have been billed.
+    attempts = 1 if endpoint == "images/generations" else 2
+    for attempt in range(attempts):
         try:
             with urlopen(req, timeout=timeout) as response:
                 return json.load(response)
         except HTTPError as exc:
-            if attempt or exc.code not in (429, 500, 502, 503, 504):
+            if attempt + 1 == attempts or exc.code not in (429, 500, 502, 503, 504):
                 details = ""
                 if endpoint == "responses" and exc.code == 400:
                     try:
@@ -166,7 +157,7 @@ def request_openai(endpoint, payload, secret, timeout):
                         pass
                 raise ValueError(f"{endpoint} failed with HTTP {exc.code}{details}") from None
         except (URLError, TimeoutError):
-            if attempt:
+            if attempt + 1 == attempts:
                 raise ValueError(f"{endpoint} timed out or was unreachable") from None
         time.sleep(8)
 

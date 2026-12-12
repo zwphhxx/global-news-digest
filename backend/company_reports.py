@@ -289,7 +289,7 @@ def search_window(history, start, end, secret, *, strict=False):
         "财报区分同比环比、利润和现金流；并购区分估值和支付、控制权、审批；融资区分额度和到账。"
         "重大事项先核对上一份披露的承诺或条件，再给本次兑现程度和仍缺的条件。区分公告金额、实际支付与对利润或现金流的影响。"
         "有可比数据时用一笔可复算的对照讲清规模，明确分子分母、币种、期间和来源。写出读者可在下一份具体文件核查的问题，不写万能展望。"
-        "第二段起可给 paragraphHeadings 字符串数组，索引对齐 paragraphs，第一项留空，小标题含具体主体、差异或数字。"
+        "先检索原始披露，再按读者不熟悉的术语、前次承诺和商业动因二次搜索追问。重大稿第二段用一段说明公司靠什么赚钱或交易机制，第三段结合证据解释原因，分别用小标题「第一次了解」「为什么会这样」。每段只写第一份公告能证实的事实，其他来源作独立核对。材料不够就省略。第二段起可给 paragraphHeadings 字符串数组，索引对齐 paragraphs，第一项留空，小标题含具体主体、差异或数字。"
         + (" 本次仅核对指定窗口内的披露。每条必须从一手出处核实并返回 publishedAt（带时区的 ISO 8601 时间）和 publicationTimeSource（列入 primary 的可核时间出处）。只有日期、时区不明或不能确认处于窗口内的事件不要入选。" if strict else ""),
         "input": json.dumps({"windowStart": start.isoformat(), "windowEnd": end.isoformat(),
                              "rules": {"version": VERSION, **RULES["companies"], "importance": RULES["importance"], "statistics": RULES["statistics"]},

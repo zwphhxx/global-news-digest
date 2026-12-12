@@ -161,7 +161,8 @@ def collect_photos(store, directory, issue, secret):
     missing = [row for row in report["sections"] if not row.get("photo")]
     missing = [row for row in missing if not receipt_for(
         store, photo_run_id(issue, row.get("articleId") or row["eventId"])).get("packetHash")]
-    if not missing:
+    batch = missing[:9]  # One recovery sheet per issue, persisted before publication.
+    if not batch:
         return False
     with TemporaryDirectory() as temp:
         media = Path(temp) / "media"
@@ -169,8 +170,8 @@ def collect_photos(store, directory, issue, secret):
         for name in ("baseline", "editions", "voices", "companies", "additions"):
             if (directory.parent / name).exists():
                 (staging / name).symlink_to(directory.parent / name, target_is_directory=True)
-        fill_company_photos({**report, "sections": missing[:2]}, staging, secret)
-        for row in missing[:2]:
+        fill_company_photos({**report, "sections": batch}, staging, secret)
+        for row in batch:
             if not row.get("photo"):
                 continue
             story = row.get("articleId") or row["eventId"]
@@ -184,7 +185,7 @@ def collect_photos(store, directory, issue, secret):
                     (Path(selected) / Path(found).name).write_bytes((media / Path(found).name).read_bytes())
                 store.freeze(run_id, "company-photo", packet, Path(selected), [])
         persist_git_state(store)
-    return any(row.get("photo") for row in missing[:2])
+    return any(row.get("photo") for row in batch)
 
 
 def photo_run_id(issue, story):

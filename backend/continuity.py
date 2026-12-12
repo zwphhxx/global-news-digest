@@ -72,6 +72,13 @@ def compile_series(records, rules):
             start = max(0,min(index-5,len(rows)-12))
             r["series"] = dict(id=topic, label=rule["label"], count=len(rows), start=start,
                                steps=steps[start:start+12], latest=steps[-1])
+            # Old articles retain their original text. Date the supplement by the later publication.
+            if index < len(rows)-1 and instant(rows[-1]) > instant(i):
+                latest = rows[-1]
+                text = steps[-1].get("check") or latest["summary"]
+                if text and text != i["summary"]:
+                    r["series"]["followUp"] = dict(text=text, asOf=latest["windowEnd"],
+                                                   contentId=latest["contentId"])
             if "nextReads" in r:
                 r["nextReads"] = [c for c in r["nextReads"] if c["contentId"] not in ids]
 

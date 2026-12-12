@@ -7,7 +7,7 @@ import unittest
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "backend"))
-from company_publication import collect_due, collect_one, due_windows, read_public, window_id
+from company_publication import collect_due, collect_one, collect_photos, due_windows, read_public, window_id
 from company_reports import ROOT, filing_document, make_report, within_window
 from edition_validation import timestamp
 from publication import Store
@@ -17,6 +17,23 @@ class CompanyRecovery(unittest.TestCase):
     start = timestamp("2026-12-11T05:00:00Z")
     end = timestamp("2026-12-11T06:00:00Z")
     section = json.loads((ROOT / "content/companies/companies-20261211t03z.json").read_bytes())["sections"][0]
+
+    def test_company_recovery_fills_one_sheet_and_freezes_each_success(self):
+        rows = [{"eventId": f"case-{n}"} for n in range(11)]
+        report = dict(id="companies-20261211t03z", sections=rows, windowStart=self.start.isoformat(), windowEnd=self.end.isoformat())
+
+        def fill(data, staging, secret):
+            self.assertEqual(data["sections"], rows[:9])
+            for row in data["sections"][::2]:
+                row["photo"] = {"url": "https://example.org/" + row["eventId"]}
+
+        with TemporaryDirectory() as temp, patch("company_publication.read_reports", return_value=[report]), patch(
+                "company_publication.persist_git_state"), patch("company_publication.fill_company_photos", side_effect=fill) as render:
+            store = Store(Path(temp) / "state")
+            self.assertTrue(collect_photos(store, Path(temp) / "companies", "companies-20261211t03z", "test"))
+            render.assert_called_once()
+            self.assertEqual({p["payload"]["storyId"] for p in store.pending()},
+                             {row["eventId"] for row in rows[:9:2]})
 
     def test_only_due_windows_are_considered_after_grace(self):
         now = timestamp("2026-12-11T06:20:00Z")
