@@ -1,0 +1,248 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261212t0100z",
+  "windowStart": "2026-12-12T00:04:00Z",
+  "windowEnd": "2026-12-12T01:00:00Z",
+  "publishedAt": "2026-12-12T01:00:00Z",
+  "label": "北京时间12月12日09时全球新闻动态",
+  "counts": {
+    "S": 0,
+    "A": 2,
+    "B": 0,
+    "C": 0
+  },
+  "total": 2,
+  "crossWindowCount": 2,
+  "story_ids": [
+    "us-house-passes-farm-food-national-security-act-20261211",
+    "ema-chmp-tachymist-positive-opinion-20261210"
+  ],
+  "stories": [
+    {
+      "id": "us-house-passes-farm-food-national-security-act-20261211",
+      "level": "A",
+      "channel": "社会、文化与公共政策",
+      "region": "北美",
+      "title": "美国众议院通过五年农业法案，拟推迟部分食品援助成本转由各州承担",
+      "summary": "美国众议院通过五年农业法案，拟扩大农场灾害援助，并把部分州开始承担食品援助福利成本的时间推迟两年。法案仍待参议院审议。",
+      "source": "美国众议院农业委员会",
+      "url": "https://agriculture.house.gov/news/documentsingle.aspx?DocumentID=8304",
+      "sources": [
+        {
+          "name": "Fox News，报道表决及议程",
+          "url": "https://www.foxnews.com/live-news/senate-house-votes-avoid-government-shutdown-midnight-deadline-12-11-26"
+        },
+        {
+          "name": "CBS News，报道众议院通过及参议院后续",
+          "url": "https://www.cbsnews.com/news/government-shutdown-senate-house/"
+        },
+        {
+          "name": "美国众议院规则委员会，法案文本",
+          "url": "https://rules.house.gov/bill/119/hr-11270"
+        },
+        {
+          "name": "美联社，表决前对政策内容的报道",
+          "url": "https://abcnews.com/US/wireStory/house-tees-farm-bill-vote-rare-buy-parties-138838923"
+        }
+      ],
+      "topic": {
+        "id": "us-farm-bill",
+        "label": "美国农业法案"
+      },
+      "crossWindow": true,
+      "reported": "2026-12-11",
+      "event": "2026年12月11日美国东部时间上午",
+      "update": "跨窗口补报。H.R. 11270 在众议院通过，食品援助成本分摊延期条款随众院版本进入下一阶段。",
+      "status": "众议院已经通过，参议院尚待处理。",
+      "background": "现行食品援助福利由联邦政府出资，各州承担审核和发放等职责。付款差错率同时计入少付和多付。",
+      "why": "延期若获立法，将为受影响州多留两年调整预算和改善审核。",
+      "impactScope": "法案涉及美国种植户、畜牧业经营者以及差错率达到成本分摊门槛的州。",
+      "impact": "众议院完成本院表决。成本分摊的实际启动时间以及灾害援助条款仍取决于国会后续立法。",
+      "watch": "关注参议院如何处理众院文本及两院最终文本。",
+      "evidence": "美国众议院农业委员会公布票数，Fox News 和 CBS News 分别报道众院通过。法案编号和文本来自众院规则委员会。美联社解释州分摊机制。",
+      "contextSources": {
+        "background": [
+          "https://abcnews.com/US/wireStory/house-tees-farm-bill-vote-rare-buy-parties-138838923"
+        ],
+        "why": [
+          "https://abcnews.com/US/wireStory/house-tees-farm-bill-vote-rare-buy-parties-138838923"
+        ],
+        "impactScope": [
+          "https://abcnews.com/US/wireStory/house-tees-farm-bill-vote-rare-buy-parties-138838923",
+          "https://rules.house.gov/bill/119/hr-11270"
+        ],
+        "impact": [
+          "https://www.foxnews.com/live-news/senate-house-votes-avoid-government-shutdown-midnight-deadline-12-11-26",
+          "https://abcnews.com/US/wireStory/house-tees-farm-bill-vote-rare-buy-parties-138838923"
+        ],
+        "evidence": [
+          "https://agriculture.house.gov/news/documentsingle.aspx?DocumentID=8304",
+          "https://www.foxnews.com/live-news/senate-house-votes-avoid-government-shutdown-midnight-deadline-12-11-26",
+          "https://www.cbsnews.com/news/government-shutdown-senate-house/",
+          "https://rules.house.gov/bill/119/hr-11270",
+          "https://abcnews.com/US/wireStory/house-tees-farm-bill-vote-rare-buy-parties-138838923"
+        ]
+      },
+      "glossary": [
+        {
+          "term": "补充营养援助计划",
+          "aliases": [
+            "SNAP"
+          ],
+          "definition": "美国联邦食品援助项目，为符合收入等资格条件的个人和家庭提供购买食品的福利。",
+          "url": "https://en.wikipedia.org/wiki/Supplemental_Nutrition_Assistance_Program"
+        }
+      ],
+      "homepagePriority": 2,
+      "sections": [
+        {
+          "title": "众议院单独表决农业法案",
+          "paragraphs": [
+            "美国众议院农业委员会公布，H.R. 11270 以376票赞成、43票反对获通过。该法案经两院农业委员会领导成员协商形成。Fox News 报道，众议院当地时间周五上午通过这一单列法案。CBS News 引述共和党参议员约翰·霍文说，参议院可能下周处理该法案。",
+            "众院版本拟扩大针对种植户和畜牧业经营者的灾害援助，并延续对土地和自然资源保护项目的更多投入。美国上一部大型农业法案于2018年通过。"
+          ],
+          "sourceUrls": [
+            "https://agriculture.house.gov/news/documentsingle.aspx?DocumentID=8304",
+            "https://www.foxnews.com/live-news/senate-house-votes-avoid-government-shutdown-midnight-deadline-12-11-26",
+            "https://www.cbsnews.com/news/government-shutdown-senate-house/",
+            "https://rules.house.gov/bill/119/hr-11270",
+            "https://abcnews.com/US/wireStory/house-tees-farm-bill-vote-rare-buy-parties-138838923"
+          ]
+        },
+        {
+          "title": "食品援助成本分摊拟延后两年",
+          "paragraphs": [
+            "美联社报道，此前立法拟按补充营养援助计划（SNAP）的付款差错率，将部分福利支出转由州政府承担。差错率低于6%的州可豁免，其他州拟承担5%至15%的福利成本。",
+            "众院版本将分摊要求推迟两年。这项妥协在表决前为法案争取到更多民主党议员支持。众院文本仍需要参议院处理，受影响州的分摊安排尚未改变。"
+          ],
+          "sourceUrls": [
+            "https://abcnews.com/US/wireStory/house-tees-farm-bill-vote-rare-buy-parties-138838923",
+            "https://www.foxnews.com/live-news/senate-house-votes-avoid-government-shutdown-midnight-deadline-12-11-26",
+            "https://www.cbsnews.com/news/government-shutdown-senate-house/"
+          ]
+        }
+      ],
+      "details": [
+        "美国众议院农业委员会公布，H.R. 11270 以376票赞成、43票反对获通过。该法案经两院农业委员会领导成员协商形成。Fox News 报道，众议院当地时间周五上午通过这一单列法案。CBS News 引述共和党参议员约翰·霍文说，参议院可能下周处理该法案。",
+        "众院版本拟扩大针对种植户和畜牧业经营者的灾害援助，并延续对土地和自然资源保护项目的更多投入。美国上一部大型农业法案于2018年通过。",
+        "美联社报道，此前立法拟按补充营养援助计划（SNAP）的付款差错率，将部分福利支出转由州政府承担。差错率低于6%的州可豁免，其他州拟承担5%至15%的福利成本。",
+        "众院版本将分摊要求推迟两年。这项妥协在表决前为法案争取到更多民主党议员支持。众院文本仍需要参议院处理，受影响州的分摊安排尚未改变。"
+      ]
+    },
+    {
+      "id": "ema-chmp-tachymist-positive-opinion-20261210",
+      "level": "A",
+      "channel": "医学与生命科学",
+      "region": "欧洲",
+      "title": "欧洲药管局委员会建议批准心律失常鼻喷剂 Tachymist",
+      "summary": "欧洲药品管理局人用药品委员会建议为 etripamil 鼻喷剂发放上市许可，供成人阵发性室上性心动过速发作时恢复窦性心律。欧盟委员会将作出最终决定。",
+      "source": "欧洲药品管理局",
+      "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/tachymist",
+      "sources": [
+        {
+          "name": "Milestone Pharmaceuticals，申请时间、试验数据及美国许可背景",
+          "url": "https://www.globenewswire.com/news-release/2026/12/11/3419873/0/en/milestone-pharmaceuticals-receives-positive-chmp-opinion-for-etripamil-nasal-spray-for-the-treatment-of-psvt-in-europe.html"
+        }
+      ],
+      "topic": {
+        "id": "etripamil-regulatory-review",
+        "label": "Etripamil 药品审评"
+      },
+      "crossWindow": true,
+      "reported": "2026-12-11",
+      "event": "委员会于2026年12月10日通过意见，申请方于次日公布",
+      "update": "跨窗口补报。监管委员会通过肯定意见，明确成人发作期治疗的拟议适应证。",
+      "status": "人用药品委员会已建议许可，欧盟委员会决定待定。",
+      "background": "欧方于2026年1月受理上市申请。同一成分于2025年12月获美国食品药品管理局批准。",
+      "why": "鼻喷剂若获许可，可为符合条件的成人在院外提供发作期治疗选项。",
+      "impactScope": "拟议适应证覆盖需要终止阵发性室上性心动过速发作的成人。",
+      "impact": "肯定意见已公布。各地实际可获得性仍取决于最终许可及后续供应。",
+      "watch": "关注欧盟委员会的上市许可决定与正式产品特性摘要。",
+      "evidence": "欧洲药品管理局确认建议适应证和随机双盲研究结论。试验百分比、美国许可时间及欧盟决定时间预期来自申请方。",
+      "contextSources": {
+        "background": [
+          "https://www.globenewswire.com/news-release/2026/12/11/3419873/0/en/milestone-pharmaceuticals-receives-positive-chmp-opinion-for-etripamil-nasal-spray-for-the-treatment-of-psvt-in-europe.html"
+        ],
+        "why": [
+          "https://www.ema.europa.eu/en/medicines/human/EPAR/tachymist",
+          "https://www.globenewswire.com/news-release/2026/12/11/3419873/0/en/milestone-pharmaceuticals-receives-positive-chmp-opinion-for-etripamil-nasal-spray-for-the-treatment-of-psvt-in-europe.html"
+        ],
+        "impactScope": [
+          "https://www.ema.europa.eu/en/medicines/human/EPAR/tachymist"
+        ],
+        "impact": [
+          "https://www.ema.europa.eu/en/medicines/human/EPAR/tachymist"
+        ],
+        "evidence": [
+          "https://www.ema.europa.eu/en/medicines/human/EPAR/tachymist",
+          "https://www.globenewswire.com/news-release/2026/12/11/3419873/0/en/milestone-pharmaceuticals-receives-positive-chmp-opinion-for-etripamil-nasal-spray-for-the-treatment-of-psvt-in-europe.html"
+        ]
+      },
+      "glossary": [
+        {
+          "term": "阵发性室上性心动过速",
+          "aliases": [
+            "PSVT"
+          ],
+          "definition": "一种发作通常突然开始和终止的室上性快速心律失常，可伴有心悸、头晕或气短。",
+          "url": "https://en.wikipedia.org/wiki/Paroxysmal_supraventricular_tachycardia"
+        },
+        {
+          "term": "窦性心律",
+          "definition": "由心脏窦房结发出的电信号主导的心律。",
+          "url": "https://en.wikipedia.org/wiki/Sinus_rhythm"
+        }
+      ],
+      "sections": [
+        {
+          "title": "拟议适应证针对成人发作期治疗",
+          "paragraphs": [
+            "欧洲药品管理局公布，人用药品委员会于12月10日通过肯定意见。委员会建议把 Tachymist 用于终止成人阵发性室上性心动过速（PSVT）发作并恢复窦性心律。监管摘要同时注明，应由有心律失常管理经验的医生启动治疗。",
+            "药品成分 etripamil 属钙通道阻滞剂。欧洲药品管理局解释，该成分可减慢房室结电传导，从而中断某些维持心动过速的异常电活动。"
+          ],
+          "sourceUrls": [
+            "https://www.ema.europa.eu/en/medicines/human/EPAR/tachymist"
+          ]
+        },
+        {
+          "title": "试验比较半小时内恢复心律的比例",
+          "paragraphs": [
+            "申请方12月11日说，三期 RAPID 试验中，使用 etripamil 的受试者约有64%在30分钟内恢复窦性心律，安慰剂组约为31%。药管局摘要列出的常见不良反应包括鼻部不适、鼻塞、流涕、咽喉刺激和鼻出血。",
+            "欧盟委员会作出最终决定后，药管局将公布正式产品说明。申请方预计决定在2027年第一季度公布，监管摘要未列具体日期。"
+          ],
+          "sourceUrls": [
+            "https://www.ema.europa.eu/en/medicines/human/EPAR/tachymist",
+            "https://www.globenewswire.com/news-release/2026/12/11/3419873/0/en/milestone-pharmaceuticals-receives-positive-chmp-opinion-for-etripamil-nasal-spray-for-the-treatment-of-psvt-in-europe.html"
+          ]
+        }
+      ],
+      "details": [
+        "欧洲药品管理局公布，人用药品委员会于12月10日通过肯定意见。委员会建议把 Tachymist 用于终止成人阵发性室上性心动过速（PSVT）发作并恢复窦性心律。监管摘要同时注明，应由有心律失常管理经验的医生启动治疗。",
+        "药品成分 etripamil 属钙通道阻滞剂。欧洲药品管理局解释，该成分可减慢房室结电传导，从而中断某些维持心动过速的异常电活动。",
+        "申请方12月11日说，三期 RAPID 试验中，使用 etripamil 的受试者约有64%在30分钟内恢复窦性心律，安慰剂组约为31%。药管局摘要列出的常见不良反应包括鼻部不适、鼻塞、流涕、咽喉刺激和鼻出血。",
+        "欧盟委员会作出最终决定后，药管局将公布正式产品说明。申请方预计决定在2027年第一季度公布，监管摘要未列具体日期。"
+      ]
+    }
+  ],
+  "coverage": {
+    "included": [
+      "社会、文化与公共政策",
+      "医学与生命科学"
+    ],
+    "gaps": [
+      "12频道、11地区、72小时及顺延7日为部分覆盖。"
+    ]
+  },
+  "market": [],
+  "schedule": [
+    {
+      "date": "2026-12-17至18日",
+      "title": "日本银行召开货币政策会议",
+      "url": "https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm"
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 2
+  }
+}
