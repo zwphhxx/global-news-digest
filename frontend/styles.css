@@ -310,9 +310,11 @@ figure img,.thumb { border-radius:0 }
 .daily-item { display:flow-root }
 .daily-item .thumb-frame { float:right; margin:4px 0 12px 18px }
 .article figure img { width:auto; height:auto; max-width:100%; max-height:min(62vh, 520px); margin-inline:auto; object-fit:contain }
+/* Let the height-limited image size the figure, even with a long credit. */
+.article .cover { width:fit-content; max-width:100%; margin-inline:auto }
+.article .cover > figcaption { contain:inline-size; overflow-wrap:anywhere }
 .article .cover img { max-height:min(74vh, 650px) }
-.article > .cover img { width:100%; max-height:min(82vh, 760px) }
-.article .cover img:not([width]) { width:100%; aspect-ratio:3 / 2 }
+.article > .cover img { max-height:min(82vh, 760px) }
 .article .dek { font:20px/1.7 var(--serif) }
 .article .body a,.byline a,.daily-related a { color:var(--accent) }
 .article-term {
