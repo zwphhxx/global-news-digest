@@ -1,0 +1,7 @@
+[Unit]
+Requires=gnd-reader.socket
+After=gnd-reader.socket
+
+[Service]
+Environment=GND_PROXY_HOST=news.example.org
+SupplementaryGroups=gnd-web

@@ -1,4 +1,5 @@
-"""Loopback-only invitation server. Administration stays on the host."""
+"""Loopback or socket-activated HTTPS proxy. Administration stays on the host."""
+from contextlib import closing, contextmanager
 from http import cookies
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -12,6 +13,7 @@ import secrets
 import shutil
 import socket
 import sqlite3
+from socketserver import ThreadingUnixStreamServer
 import struct
 import sys
 import threading
@@ -22,7 +24,42 @@ import gnd_sync
 STATE=Path('/var/lib/gnd-reader')
 PORT=18764
 LIFE=90*86400
-COOKIE='gnd_local'
+PROXY_SOCKET='/run/gnd-proxy/reader.sock'
+
+
+def proxy_host(host):
+    if host and (len(host)>253 or not re.fullmatch(
+            r'(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}',host)):
+        raise ValueError('Expected a lowercase hostname without scheme, port or path')
+    return host
+
+
+def invite_url(host,code):
+    origin='https://'+host if host else f'http://127.0.0.1:{PORT}'
+    return origin+'/_invite#'+code
+
+
+class ProxyReader(ThreadingUnixStreamServer):
+    daemon_threads=True
+
+    def __init__(self,listener):
+        super().__init__(listener.getsockname(),Gate,bind_and_activate=False)
+        self.socket.close()
+        self.socket=listener
+
+
+def reader_server(host):
+    if not host and not os.getenv('LISTEN_FDS'):
+        return ThreadingHTTPServer(('127.0.0.1',PORT),Gate)
+    if not host or os.getenv('LISTEN_FDS')!='1' or os.getenv('LISTEN_PID')!=str(os.getpid()):
+        raise RuntimeError('Proxy mode requires one systemd socket and GND_PROXY_HOST')
+    listener=socket.socket(fileno=3)
+    if (listener.family!=socket.AF_UNIX or listener.getsockname()!=PROXY_SOCKET
+            or not listener.getsockopt(socket.SOL_SOCKET,socket.SO_ACCEPTCONN)):
+        raise RuntimeError('Unexpected proxy socket')
+    return ProxyReader(listener)
+
+
 LOGIN="""<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>阅读邀请 · Global News Digest</title>
 <style>body{margin:0;background:#fcfbf8;color:#201f1d;font:16px/1.7 system-ui}main{max-width:430px;margin:14vh auto;padding:24px}
@@ -46,8 +83,10 @@ class Members:
             CREATE INDEX IF NOT EXISTS byname ON grants(name);
             """)
 
+    @contextmanager
     def connect(self):
-        return sqlite3.connect(self.db,timeout=5)
+        with closing(sqlite3.connect(self.db,timeout=5)) as db, db:
+            yield db
 
     def issue(self,name):
         if not re.fullmatch(r'[\w.-]{1,40}',name):
@@ -97,10 +136,17 @@ class Members:
 
 
 class Gate(BaseHTTPRequestHandler):
+    timeout=12
+
+    @property
+    def cookie_name(self):
+        return '__Host-gnd' if self.server.proxy_host else 'gnd_local'
+
     def log_message(self,*args):
         pass
 
     def end_headers(self):
+        self.send_header('X-Robots-Tag','noindex, nofollow, noarchive')
         self.send_header('Cache-Control','private, no-store')
         self.send_header('X-Content-Type-Options','nosniff')
         self.send_header('Referrer-Policy','no-referrer')
@@ -111,7 +157,8 @@ class Gate(BaseHTTPRequestHandler):
         data=body.encode()
         self.send_response(status)
         if cookie is not None:
-            self.send_header('Set-Cookie',f'{COOKIE}={cookie}; HttpOnly; SameSite=Lax; Path=/; Max-Age={LIFE if cookie else 0}')
+            secure='; Secure' if self.server.proxy_host else ''
+            self.send_header('Set-Cookie',f'{self.cookie_name}={cookie}; HttpOnly; SameSite=Lax; Path=/; Max-Age={LIFE if cookie else 0}{secure}')
             self.send_header('Location','/')
         self.send_header('Content-Type',mime+'; charset=utf-8')
         self.send_header('Content-Length',str(len(data)))
@@ -120,18 +167,23 @@ class Gate(BaseHTTPRequestHandler):
             self.wfile.write(data)
 
     def host_ok(self):
-        return self.headers.get('Host') in (f'127.0.0.1:{PORT}',f'localhost:{PORT}')
+        hosts=self.headers.get_all('Host',[])
+        protocols=self.headers.get_all('X-Forwarded-Proto',[])
+        if self.server.proxy_host:
+            return hosts==[self.server.proxy_host] and protocols==['https']
+        return not protocols and hosts in ([f'127.0.0.1:{PORT}'],[f'localhost:{PORT}'])
 
     def token(self):
         jar=cookies.SimpleCookie()
         try:
             jar.load(self.headers.get('Cookie',''))
-            return jar[COOKIE].value
+            return jar[self.cookie_name].value
         except (KeyError,cookies.CookieError):
             return ''
 
     def do_POST(self):
-        if not self.host_ok() or self.headers.get('Origin')!='http://'+self.headers['Host']:
+        scheme='https://' if self.server.proxy_host else 'http://'
+        if not self.host_ok() or self.headers.get_all('Origin',[])!=[scheme+self.headers['Host']]:
             return self.send(403)
         if self.path=='/_logout':
             with self.server.members.connect() as db:
@@ -180,7 +232,7 @@ class Gate(BaseHTTPRequestHandler):
                 shutil.copyfileobj(stream,self.wfile)
 
 
-def admin(members):
+def admin(members,host):
     path=STATE/'admin.sock'
     path.unlink(missing_ok=True)
     with socket.socket(socket.AF_UNIX) as server:
@@ -195,7 +247,7 @@ def admin(members):
                     conn.settimeout(3)
                     action,name=json.loads(conn.recv(1024))
                     if action=='invite':
-                        result='http://127.0.0.1:%s/_invite#%s'%(PORT,members.issue(name))
+                        result=invite_url(host,members.issue(name))
                     elif action=='revoke':
                         members.revoke(name)
                         result='Revoked'
@@ -204,7 +256,7 @@ def admin(members):
                     elif action=='status':
                         result=json.loads((STATE/'current/sync.json').read_bytes())
                     elif action=='test':
-                        result=smoke(members)
+                        result=smoke(members,host)
                     else:
                         result='Unknown command'
                     conn.sendall(json.dumps(result,ensure_ascii=False).encode())
@@ -215,12 +267,17 @@ def admin(members):
                         pass
 
 
-def smoke(members):
+def smoke(members,host='',address=PROXY_SOCKET):
     from http.client import HTTPConnection
     name='test-'+secrets.token_hex(8)
     def request(path,token='',code=''):
         client=HTTPConnection('127.0.0.1',PORT,timeout=5)
         headers={'Origin':f'http://127.0.0.1:{PORT}','Content-Type':'application/x-www-form-urlencoded','Cookie':token}
+        if host:
+            client.sock=socket.socket(socket.AF_UNIX,socket.SOCK_STREAM)
+            client.sock.settimeout(5)
+            client.sock.connect(address)
+            headers.update({'Host':host,'Origin':'https://'+host,'X-Forwarded-Proto':'https'})
         client.request('POST' if code else 'GET',path,'code='+code if code else None,headers)
         r=client.getresponse()
         result=r.status,r.getheader('Set-Cookie','').split(';')[0],r.read()
@@ -254,9 +311,11 @@ if __name__=='__main__':
     else:
         if not (STATE/'current').is_symlink():
             (STATE/'current').symlink_to(gnd_sync.SEED)
-        server=ThreadingHTTPServer(('127.0.0.1',PORT),Gate)
+        host=proxy_host(os.getenv('GND_PROXY_HOST',''))
+        server=reader_server(host)
+        server.proxy_host=host
         server.state=STATE
         server.members=Members(STATE)
-        threading.Thread(target=admin,args=(server.members,),daemon=True).start()
+        threading.Thread(target=admin,args=(server.members,host),daemon=True).start()
         threading.Thread(target=gnd_sync.watch,args=(STATE,),daemon=True).start()
         server.serve_forever()
