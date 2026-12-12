@@ -50,3 +50,15 @@ class Tracking(unittest.TestCase):
         self.assertNotIn("eventId", trend["item"])
         assign_topics([original, trend, self.record("news", "other", 3, topicId="another")])
         self.assertNotIn("topicId", trend["item"])
+
+    def test_featured_update_attaches_to_exact_home_story(self):
+        earlier = self.record("news","first",3,topicId="budget")
+        current = self.record("news","final",4,topicId="budget")
+        current["body"]["update"] = "两院表决通过。"
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            write_indexes(root, [current, earlier], {})
+            home = json.loads((root / "home-index.json").read_bytes())
+            self.assertFalse(home["tracking"])
+            self.assertEqual(home["items"][0]["progress"]["change"], "两院表决通过。")
+            self.assertNotIn("progress",home["items"][1])

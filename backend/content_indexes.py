@@ -105,9 +105,10 @@ def write_indexes(output: Path, records, promotions):
                  if len(group) > 1 and group[0].get("eventId")]
     timelines.sort(key=lambda group: order_time(group[0]), reverse=True)
     write_json(output / "events.json", {"schema": "EVENTS_V1", "groups": timelines})
+    tracking = write_tracking(output, ranked, items[0].get("topicId") if items else None, items)
     write_json(output / "home-index.json", {
         "latestIds": [item["contentId"] for item in recent],
         "schema": "HOME_INDEX_V1", "asOf": ranked[0]["item"]["windowEnd"] if ranked else None,
         "items": items, "topicCounts": {i["topicId"]: topic_counts[i["topicId"]] for i in items if i.get("topicId")},
-        "tracking": write_tracking(output, ranked, items[0].get("topicId") if items else None),
+        "tracking": tracking,
     })

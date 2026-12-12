@@ -53,6 +53,21 @@ def voice_photos(report):
     yield from report["sections"]
 
 
+def incompatible_cover(row, photo):
+    """Conservative vetoes. Do not infer a match just because a town has the same name."""
+    title = row.get("title") or row.get("headline") or ""
+    description = " ".join(str(photo.get(k, "")) for k in ("alt", "label", "sourceUrl"))
+    for family in ("GPT", "Claude", "Gemini"):
+        pattern = rf"{family}[-_ ]?(\d+(?:\.\d+)*)"
+        expected = set(re.findall(pattern, title, re.I))
+        pictured = set(re.findall(pattern, description, re.I))
+        if expected and pictured and expected.isdisjoint(pictured):
+            return True
+    return bool(re.search(r"工厂|厂房|工业园|化工厂", title) and re.search(r"爆炸|火灾|泄漏", title)
+                and re.search(r"教堂|寺庙|清真寺|旅游景点", description)
+                and not re.search(r"教堂|寺庙|清真寺|旅游景点", title))
+
+
 def prioritize_covers(editions, overlays, reports, time_key):
     """Return suppressed news covers and remove repeated covers from the public Voices copy."""
     alternatives = {(entry["editionId"], entry["storyId"]): entry["photo"] for entry in overlays}
@@ -73,6 +88,12 @@ def prioritize_covers(editions, overlays, reports, time_key):
     seen = set()
     for _, owner, photo, row in sorted(entries, key=lambda item: item[0]):
         keys = photo_keys(photo)
+        if incompatible_cover(row, photo):
+            if owner:
+                suppressed.setdefault(owner[0], []).append(owner[1])
+            else:
+                row.pop("photo", None)
+            continue
         if keys & seen:
             if owner:
                 suppressed.setdefault(owner[0], []).append(owner[1])

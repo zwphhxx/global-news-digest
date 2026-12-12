@@ -426,7 +426,10 @@ def draw_panels(api, secret, stories):
 
 
 def save_cover(content, issue, story, result, seen):
+    from photo_reuse import incompatible_cover
     from reader_media import optimize_cover
+    if incompatible_cover(story, result[0]):
+        return None
     photo, data, suffix = optimize_cover(*result)
     digest = sha256(data).hexdigest()
     keys = photo_keys(photo) | {digest}

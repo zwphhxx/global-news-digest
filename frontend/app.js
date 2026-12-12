@@ -668,6 +668,11 @@ function startNews(archive, loadHistory, indexed = false) {
       const time = contentTime(item);
       const meta = compact ? `<div class="tagline"><span class="desk">${dateOf(time) === today ? timeOf(time) : timeText(time)}</span>${desk}</div>`
         : storyMeta({story:{...story,channel:desk},edition:{publishedAt:item.collectedAt}});
+      const progress = item.progress;
+      const update = progress?.change;
+      const change = update && update !== item.summary && update !== item.title && update.length <= 100;
+      const timeline = progress?.id && progress.count > 1
+        ? `<div class="home-progress"><a href="${topicUrl(progress.id)}">${esc(progress.count)} 条进展 →</a>${!compact && change ? `<span>${esc(update)}</span>` : ""}</div>` : "";
       const saved = slot === "lead" && readContentSaves().items.has(item.contentId);
       return `<article class="edition-${slot}" data-home-source="${column}">
         ${art ? `<div class="edition-photo">${art}</div>` : ""}
@@ -675,7 +680,7 @@ function startNews(archive, loadHistory, indexed = false) {
         ${!compact && item.summary ? `<p class="home-summary">${esc(item.summary)}</p>` : ""}
         ${slot === "lead" ? `<div class="lead-actions"><a href="${esc(contentHref(item.contentId))}" data-content-id="${esc(item.contentId)}">阅读全文 →</a>
           <button class="save-story" data-save="${contentSaveToken(item.contentId)}" aria-pressed="${saved}">${saved?"已收藏":"收藏"}</button></div>` : ""}
-        ${track(item)}${relatedContent(item)}</div></article>`;
+        ${timeline}${track(item)}${relatedContent(item)}</div></article>`;
     }
     app.innerHTML = `<header class="edition-date"><h1>${esc(title)}</h1><span>${newest===null?"":dayText(dateOf(newest))+"　"+timeOf(newest)+" · 北京时间"}</span></header>
       <div id="homepage-reports">${lead ? `<div class="edition-front"><div class="front-column">${card(lead,"lead",0)}
