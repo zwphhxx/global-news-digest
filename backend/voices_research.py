@@ -247,7 +247,8 @@ def enrich_trends(report, request, secret, model):
         "tool_choice": "required", "max_tool_calls": 6, "max_output_tokens": 4800,
         "include": ["web_search_call.action.sources"],
         "instructions": TREND_CONTEXT_INSTRUCTIONS + CONTEXT_INSTRUCTIONS +
-            "仅对 topics 补热搜背景。对 reading 每条（含公开发言和讨论）在同一 JSON 顶层另给 reading 数组，"
+            "优先解释读者看完标题仍不明白的一个具体问题。数字给出分母和参照时间，文娱补作品或典故，科学解释原理和局限，体育说关键赛况。不要空泛推测搜索动机。"
+            "公开发言补充回应对象和前次立场，社区观点注明样本边界，意见相反时逐一署明出处。仅对 topics 补热搜背景。对 reading 每条（含公开发言和讨论）在同一 JSON 顶层另给 reading 数组，"
             "元素含 index、glossary、companies 以及可核实的 eventIdentity、topicId 和 topicSourceUrl。"
             "对 statement 和 discussion，另在对应 reading 元素给 background 和 backgroundUrls。"
             "用中文说明原话所回应的具体问题、此前的变化、可核实的分歧，区分个人看法与可核实事实。"

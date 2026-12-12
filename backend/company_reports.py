@@ -127,6 +127,13 @@ def material_update(item, documents, known, event, published):
     return update_key, {"fact": fact, "sourceUrl": update["sourceUrl"]}
 
 
+def incremental_copy(title, paragraphs):
+    if re.search(r"董事会审议相关事项|审议通过相关议案|审议有关事项|披露相关公告", title):
+        return False
+    sentences = [re.sub(r"[\W_]+", "", p.casefold()) for p in paragraphs]
+    return len(set(sentences)) == len(sentences) and all(sentences)
+
+
 def make_sections(events, cited, history, end, *, exact_time=False):
     previous_sections = [section for report in history for section in report["sections"]]
     used_ids = {section["eventId"] for section in previous_sections}
@@ -152,6 +159,8 @@ def make_sections(events, cited, history, end, *, exact_time=False):
             for text in paragraphs
         ):
             continue
+        if not incremental_copy(title, paragraphs):
+            continue
         sources = []
         seen = set()
         documents = set()
@@ -173,7 +182,15 @@ def make_sections(events, cited, history, end, *, exact_time=False):
         update = material_update(item, documents, known_updates, event, published)
         if (event in used_ids or documents & used_documents) and not update:
             continue
+        # A changed generated ID is not proof of a new development in the same filing.
         reused_event = event in used_ids
+        if not reused_event and documents <= used_documents:
+            continue
+        if update and documents <= used_documents:
+            prior = [p for s in previous_sections + sections if s["eventId"] == event
+                     for p in s.get("paragraphs", [])]
+            if not prior or all(p in prior for p in paragraphs) or any(update[1]["fact"] in p for p in prior):
+                continue
         if update:
             known_updates.add(update[0])
         used_ids.add(event)
@@ -184,6 +201,10 @@ def make_sections(events, cited, history, end, *, exact_time=False):
                          "sources": sources, "relatedNews": [],
                          "companies": reading_entries(item.get("companies"), cited),
                          "glossary": reading_entries(item.get("glossary"), cited, wikipedia=True)}
+        heads = item.get("paragraphHeadings")
+        if isinstance(heads, list) and len(heads) == len(paragraphs) and all(
+                isinstance(h, str) and len(h) <= 34 and not re.search(r"https?://|[<>]", h) for h in heads):
+            section["paragraphHeadings"] = heads
         if isinstance(item.get("issuer"), str) and isinstance(item.get("ticker"), str):
             section.update(issuer=item["issuer"], ticker=item["ticker"])
         capture_topic(section, item, [row["url"] for row in sources])
@@ -262,7 +283,12 @@ def search_window(history, start, end, secret, *, strict=False):
         "store": False, "reasoning": {"effort": "low"},
         "tools": [{"type": "web_search", "search_context_size": "medium"}],
         "tool_choice": "required", "max_tool_calls": 8, "max_output_tokens": 5400,
-        "include": ["web_search_call.action.sources"], "instructions": INSTRUCTIONS + CONTEXT_INSTRUCTIONS + (" 本次仅核对指定窗口内的披露。每条必须从一手出处核实并返回 publishedAt（带时区的 ISO 8601 时间）和 publicationTimeSource（列入 primary 的可核时间出处）。只有日期、时区不明或不能确认处于窗口内的事件不要入选。" if strict else ""),
+        "include": ["web_search_call.action.sources"], "instructions": INSTRUCTIONS + CONTEXT_INSTRUCTIONS +
+        "逐一比对历史披露，沿用同一事件的 eventId。换标题、重发同一公告不得再发，新增必须有可指向原文的具体变化。"
+        "核对公告首页证券代码、公司与议案对象。董事会决议必须提取实质议案、回避表决及待审事项，无法查实跳过。"
+        "财报区分同比环比、利润和现金流；并购区分估值和支付、控制权、审批；融资区分额度和到账。"
+        "第二段起可给 paragraphHeadings 字符串数组，索引对齐 paragraphs，第一项留空，小标题含具体主体、差异或数字。"
+        + (" 本次仅核对指定窗口内的披露。每条必须从一手出处核实并返回 publishedAt（带时区的 ISO 8601 时间）和 publicationTimeSource（列入 primary 的可核时间出处）。只有日期、时区不明或不能确认处于窗口内的事件不要入选。" if strict else ""),
         "input": json.dumps({"windowStart": start.isoformat(), "windowEnd": end.isoformat(),
                              "rules": {"version": VERSION, **RULES["companies"], "importance": RULES["importance"], "statistics": RULES["statistics"]},
                              "topicCatalog": topic_catalog(), "recentTitles": [s["title"] for r in history[:12] for s in r["sections"]]}, ensure_ascii=False),
