@@ -891,3 +891,6 @@ tv-mini-chart[hidden] { display:none }
 .compare-row i {background:var(--accent);height:13px}
 .compare-row:first-of-type i {background:var(--muted)}
 .compare-row b {text-align:right}
+.filing-metrics {display:flex;flex-wrap:wrap;gap:16px 28px;padding:18px 0;border-block:1px solid var(--rule);font-family:var(--sans)}
+.filing-metrics dt {font-size:14px;color:var(--muted)}
+.filing-metrics dd {font:700 21px/1.5 var(--serif);margin:0;font-variant-numeric:tabular-nums}

@@ -1578,6 +1578,10 @@ function startNews(archive, loadHistory, indexed = false) {
       : articleReportParagraphs(newText(body.paragraphs, seen), renderText)
         + articleParagraphs(newText(body.trendContext?.text, seen), renderText)
         + citations.links(asArray(body.trendContext?.sources).map(source => source.url));
+    const brief = record.reading?.companyBrief;
+    const ticker = brief?.ticker ? `　${esc(brief.issuer)}　${esc(brief.ticker)}` : "";
+    const numbers = !record.reading?.visual && brief?.figures?.length
+      ? `<dl class="filing-metrics">${brief.figures.map(([key,value])=>`<div><dt>${esc(key)}</dt><dd>${esc(value)}</dd></div>`).join("")}</dl>` : "";
     const dates = [knownDate("原文发布", item.sourcePublishedAt), knownDate("事件时间", item.eventAt),
       knownDate("本站发布", item.sitePublishedAt), knownDate("本站收录", item.collectedAt),
       knownDate("收录时段",item.windowEnd)].filter(Boolean);
@@ -1610,10 +1614,10 @@ function startNews(archive, loadHistory, indexed = false) {
       <div class="article-bar">${backLink}<button class="save-story" type="button"
       data-save="${contentSaveToken(item.contentId)}" aria-pressed="${isSaved}">${isSaved ? "已收藏" : "收藏"}</button>
       <button class="save-story" type="button" id="text-size" aria-label="调整正文字号">Aa</button></div>
-      <header><p class="desk">${contentKinds[item.kind]}${item.kind === "voice" && voiceType ? ` · ${voiceType}` : ""}</p>
+      <header><p class="desk">${contentKinds[item.kind]}${ticker}${item.kind === "voice" && voiceType ? ` · ${voiceType}` : ""}</p>
       <h1 tabindex="-1">${headlineText(item.displayTitle || item.title)}</h1><div class="byline">${times}</div></header>
-      ${lead}${picture(story)}
-      <div class="body"><div class="reading-copy">${facts}${eventChart(item)}${supportingVisuals(story)}</div>
+      ${lead}${record.reading?.visual ? "" : picture(story)}
+      <div class="body"><div class="reading-copy">${numbers}${facts}${eventChart(item)}${supportingVisuals(story)}</div>
       ${references.length ? `<section class="reading-next"><h2>接着读</h2><ul>${references.join("")}</ul></section>` : ""}
       <div class="reader-links">${track({...item,related:record.related})}${more}</div>
       ${glossary ? `<details class="reading-notes" data-entry="terms"><summary>名词与资料　${terms.length}</summary>${glossary}</details>` : ""}

@@ -181,6 +181,7 @@ def prepare(content, output, *, frontend=ROOT / "frontend", thumbnails=False, pa
             section["readingLead"] = item["summary"]
         if item["kind"] == "company" and (brief := company_brief(section, briefs)):
             section["brief"] = brief
+            record["reading"]["companyBrief"] = brief
         for field in ("companies", "glossary"):
             section[field] = record["body"].get(field, [])
     hidden = {(i["legacyLocator"]["issueId"], i["legacyLocator"]["section"]) for i in retired}
