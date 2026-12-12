@@ -87,6 +87,20 @@ def company_cards(body):
     return f'<section class="company-cards"><h2>公司资料</h2><dl class="article-glossary">{cards}</dl></section>'
 
 
+def reading_html(reading):
+    result = []
+    for block in reading["blocks"]:
+        heading = block["heading"]
+        text = "".join(paragraph_html(row["text"]) for row in block["rows"])
+        if heading == "核实说明":
+            result.append(f'<details class="evidence-note"><summary>核实说明</summary>{text}</details>')
+        elif heading:
+            result.append(f'<section class="article-section"><h2>{escape(heading)}</h2>{text}</section>')
+        else:
+            result.append(text)
+    return "".join(result)
+
+
 def main_content(record):
     item, body = record["item"], record["body"]
     sections = body.get("sections", [])
@@ -101,6 +115,8 @@ def main_content(record):
     context = (body.get("trendContext") or {}).get("text")
     if context and context != item["summary"]:
         text += paragraph_html(context)
+    if record.get("reading"):
+        text = reading_html(record["reading"])
     origins = "".join(
         f'<li><a href="{escape(row["url"])}" rel="noopener noreferrer">{escape(row["label"])}</a></li>'
         for row in item["sources"]
@@ -110,7 +126,7 @@ def main_content(record):
     return (
         f'<main id="app" class="shell" tabindex="-1" data-content-id="{item["contentId"]}">'
         f'<article class="article"><header><p class="range-caption">{NAMES[item["kind"]]} {date}</p>'
-        f'<h1>{escape(item["title"])}</h1><p class="dek">{escape(item["summary"])}</p></header>'
+        f'<h1>{escape(item.get("displayTitle", item["title"]))}</h1><p class="dek">{escape(item["summary"])}</p></header>'
         f'{cover_html(item)}<div class="body">{text}{exhibit_tables(body)}{company_cards(body)}{glossary_html(body)}</div>'
         + (f'<section aria-label="来源"><h2>来源</h2><ul class="all-links">{origins}</ul></section>' if origins else "")
         + "</article></main>"

@@ -805,7 +805,7 @@ tv-mini-chart[hidden] { display:none }
 }
 .article .body { line-height:1.86; line-break:strict }
 .article .body p { margin:.86em 0 }
-.article .body .article-citations {
+.article .article-citations,.article .body .article-citations {
   display:inline; margin:0 0 0 .22em; font:500 .69em/0 var(--sans); vertical-align:super;
   white-space:nowrap; font-variant-numeric:tabular-nums
 }
@@ -823,3 +823,7 @@ tv-mini-chart[hidden] { display:none }
   .edition-front .edition-lead h2 { font-size:clamp(25px,6.8vw,30px) }
   .edition-grid .edition-pick h2,.edition-grid .edition-pick:not(:has(.edition-photo)) h2 {font-size:clamp(19px,5.6cqi,21px)}
 }
+
+.evidence-note { margin:1.6em 0; padding:10px 0; border-block:1px solid var(--rule); color:var(--muted); font:15px/1.7 var(--sans) }
+.evidence-note summary { min-height:36px; display:list-item; cursor:pointer }
+.article .article-citations a { margin-inline:1px; scroll-margin-top:100px; color:var(--accent) }

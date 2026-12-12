@@ -8,10 +8,12 @@ import re
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 if __package__:
+    from .reading_edition import reading_edition
     from .reading_context import apply_context, accepted_identity
     from .edition_validation import LEVELS, fingerprint, public_url, timestamp
     from .photo_reuse import photo_priority
 else:
+    from reading_edition import reading_edition
     from reading_context import apply_context, accepted_identity
     from edition_validation import LEVELS, fingerprint, public_url, timestamp
     from photo_reuse import photo_priority
@@ -344,6 +346,9 @@ def project(content, archive, overlays, voices, companies, frontend=ROOT / "fron
         raise ValueError("Duplicate content or legacy identity")
     catalog = read_json(identity / "reading-catalog.json", {"glossary": [], "companies": []})
     report_terms = {report["id"]: report.get("glossary") or [] for report in voices["reports"]}
+    edits = read_json(identity / "reading-edits.json", {})
+    for record in records:
+        record["reading"] = reading_edition(record, edits)
     apply_context(records, catalog, report_terms)
     pending = assign_events(records, events)
     assign_topics(records)

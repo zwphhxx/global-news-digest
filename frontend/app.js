@@ -1146,7 +1146,7 @@ function startNews(archive, loadHistory, indexed = false) {
   }
   const paragraphKey = part => part.trim().replace(/[\s。．.!！?？；;]+$/gu, "");
   function newText(value, seen) {
-    return textList(value).filter(part => {
+    return textList(value).map(text => text.replace(/^(?:跨窗口补报|跨窗补报|独立补报)[。．，： ]*/u, "")).filter(part => {
       const key = paragraphKey(part);
       if (!key || seen.has(key)) return false;
       seen.add(key);
@@ -1501,6 +1501,14 @@ function startNews(archive, loadHistory, indexed = false) {
       return source ? `<a href="${esc(source)}" target="_blank" rel="noopener noreferrer">依据 ${index+1}</a>` : "";
     }).join(" ")}</p>`).join("")}</details>`;
   }
+  function readingBlocks(reading, renderText, links) {
+    return reading.blocks.map(({heading, rows}) => {
+      const copy = rows.map(row => withCitations(articleParagraphs(row.text, renderText), links(row.refs))).join("");
+      if (!heading) return copy;
+      if (heading === "核实说明") return `<details class="evidence-note"><summary>核实说明</summary>${copy}</details>`;
+      return `<section class="article-section"><h2>${esc(heading)}</h2>${copy}</section>`;
+    }).join("");
+  }
   function standaloneArticle(record) {
     const backState = history.state?.contentReturn;
     const fallback = kind => kind === "voice" ? "view=voices" : kind === "company" ? "view=companies" : "view=all&r=24h";
@@ -1522,8 +1530,10 @@ function startNews(archive, loadHistory, indexed = false) {
     const citations = articleSources(story);
     const seen = new Set();
     const summary = newText(item.summary, seen);
-    const lead = summary.length ? `<div class="dek">${articleParagraphs(summary, renderText)}</div>` : "";
-    const facts = item.kind === "news" ? articleContent(story, seen, citations.links, renderText, item.format)
+    const lead = summary.length ? `<div class="dek">${withCitations(articleParagraphs(summary, renderText), citations.links(record.reading?.leadRefs))}</div>` : "";
+    const facts = record.reading ? readingBlocks(record.reading, renderText, citations.links)
+      + exhibitTables(story, renderText) + (story.explainerImage?.credit && story.explainerImage.license ? picture(story,story.explainerImage) : "")
+      : item.kind === "news" ? articleContent(story, seen, citations.links, renderText, item.format)
       : articleReportParagraphs(newText(body.paragraphs, seen), renderText)
         + articleParagraphs(newText(body.trendContext?.text, seen), renderText)
         + citations.links(asArray(body.trendContext?.sources).map(source => source.url));

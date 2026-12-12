@@ -167,6 +167,8 @@ def prepare(content, output, *, frontend=ROOT / "frontend", thumbnails=False, pa
         if section is None or section.get("contentId", item["contentId"]) != item["contentId"]:
             continue
         section["contentId"] = item["contentId"]
+        if "shortTitle" in item:
+            section["shortTitle"] = item["shortTitle"]
         if item["kind"] == "company" and (brief := company_brief(section, briefs)):
             section["brief"] = brief
         for field in ("companies", "glossary"):
