@@ -121,7 +121,10 @@ function startNews(archive, loadHistory, indexed = false) {
       }
     } catch {}
   }
-  const contentLink = item => `<a href="${esc(contentHref(item.contentId))}" data-content-id="${esc(item.contentId)}">${esc(item.title)}</a>`;
+  // Escape each title before marking short number-and-unit pairs as indivisible.
+  const headlineText = value => esc(value).replace(/(?:\d{1,3}(?:,\d{3})+|\d{1,8})(?:\.\d+)?(?:万亿|亿|万)?(?:美元|欧元|港元|亿元|元|人|例|架|宗|起|票|股|吨|家|天|%|％)/gu,
+    part => '<span class="numeric-unit">' + part + '</span>');
+  const contentLink = item => `<a href="${esc(contentHref(item.contentId))}" data-content-id="${esc(item.contentId)}">${headlineText(item.title)}</a>`;
   const contentTime = item => readTimestamp(item.collectedAt) ?? readTimestamp(item.windowEnd);
   const contentDate = item => selectDay(item.sourcePublishedAt)
     || dateOfOrEmpty(readTimestamp(item.sourcePublishedAt) ?? contentTime(item));
@@ -351,10 +354,13 @@ function startNews(archive, loadHistory, indexed = false) {
   }
   function row(entry, query, index) {
     const {story} = entry;
+    const brief = indexed && story.level === "C";
+    const summary = indexed && story.level === "B"
+      ? String(story.summary || "").match(/^[^。！？]*[。！？]?/u)?.[0] : story.summary;
     return `<li class="news-row" data-grade="${esc(story.level)}"><article class="digest-story">
       <div class="digest-copy">${storyMeta(entry)}<h2>${titledLink(entry, query)}</h2>
-        <p class="summary">${esc(story.summary)}</p></div>
-      ${picture(story, story.photo, "thumbnail", index)}</article></li>`;
+        ${brief || !summary ? "" : `<p class="summary">${esc(summary)}</p>`}</div>
+      ${brief ? "" : picture(story, story.photo, "thumbnail", index)}</article></li>`;
   }
   function options(label, field, values, query) {
     const selected = query.get(field);
@@ -664,6 +670,7 @@ function startNews(archive, loadHistory, indexed = false) {
       const desk = contentKinds[item.kind];
       const column = {news:"news",voice:"voices",company:"companies"}[item.kind];
       const compact = slot === "recent";
+      const contextual = slot === "lead" && story.photo?.kind !== "event-photo";
       const art = picture(story, story.photo, compact ? "thumbnail" : slot, index);
       const time = contentTime(item);
       const meta = compact ? `<div class="tagline"><span class="desk">${dateOf(time) === today ? timeOf(time) : timeText(time)}</span>${desk}</div>`
@@ -674,7 +681,7 @@ function startNews(archive, loadHistory, indexed = false) {
       const timeline = progress?.id && progress.count > 1
         ? `<div class="home-progress"><a href="${topicUrl(progress.id)}">${esc(progress.count)} 条进展 →</a>${!compact && change ? `<span>${esc(update)}</span>` : ""}</div>` : "";
       const saved = slot === "lead" && readContentSaves().items.has(item.contentId);
-      return `<article class="edition-${slot}" data-home-source="${column}">
+      return `<article class="edition-${slot}" data-home-source="${column}"${contextual ? ' data-contextual="true"' : ""}>
         ${art ? `<div class="edition-photo">${art}</div>` : ""}
         <div>${meta}<h2>${contentLink(item)}</h2>
         ${!compact && item.summary ? `<p class="home-summary">${esc(item.summary)}</p>` : ""}

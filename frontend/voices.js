@@ -122,8 +122,16 @@ function archiveStory(report, index, context, eager, independent) {
   const background = section.trendContext?.sources?.[0];
   if (background && !section.summary) meta.append(sourceLink({...background, label: `背景 · ${background.label}`}));
   copy.append(meta, headline);
-  const summary = section.summary || section.trendContext?.text || section.paragraphs?.[0];
-  if (summary) copy.append(node("p", summary, "voices-archive-summary"));
+  const company = publication(context).view === "companies";
+  const contextText = section.trendContext?.text;
+  let summary = section.kind === "trend" && contextText
+    ? contextText : (section.summary || contextText || section.paragraphs?.[0]);
+  // Highlight only an explicit qualification in the source wording, never infer approval.
+  const status = company && summary?.match(/[^。！？]*(?:尚需|尚待|仍需|并非获批|不是获批|不代表获批|有待批准|尚未获批)[^。！？]*[。！？]?$/u)?.[0];
+  if (status && status.length <= 65) summary = summary.slice(0, -status.length);
+  if (summary && summary !== title && (!company || section.importance !== "C" || status))
+    copy.append(node("p", summary, "voices-archive-summary"));
+  if (status && status.length <= 65) copy.append(node("p", status, "company-stage"));
   if (section.brief?.figures?.length) {
     const figures = node("dl", "", "company-figures");
     for (const [label, value] of section.brief.figures) {
