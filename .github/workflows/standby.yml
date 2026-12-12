@@ -3,11 +3,6 @@ on:
   schedule:
     - cron: '11 20 * * *'
   workflow_dispatch:
-    inputs:
-      publish:
-        description: Publish this verified static site as the Vercel standby build source
-        type: boolean
-        default: false
 permissions:
   contents: read
 concurrency:
@@ -18,8 +13,6 @@ jobs:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 14
-    permissions:
-      contents: write
     steps:
       - uses: actions/checkout@v4
         with:
@@ -41,18 +34,13 @@ jobs:
           node tests/reader-scale.cjs restored
           echo "$sha  reader.zip" >reader.sha256
           cat reader.sha256 >> "$GITHUB_STEP_SUMMARY"
+          echo "$GITHUB_SHA" > source.txt
+          cp restored/media-index.json media-index.json
       - uses: actions/upload-artifact@v4
         with:
-          name: restored-reader
+          name: recovery-inventory
           path: |
-            reader.zip
+            source.txt
             reader.sha256
+            media-index.json
           retention-days: 7
-          compression-level: 0
-      - name: Publish verified public files for standalone build
-        if: inputs.publish && github.event_name == 'workflow_dispatch'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          tag="standby-$GITHUB_RUN_ID"
-          gh release create "$tag" reader.zip reader.sha256 --target "$GITHUB_SHA" --latest=false --prerelease --title "全球新闻动态 · 备用站存档 $GITHUB_RUN_ID" --notes "静态站点和文件校验值"
