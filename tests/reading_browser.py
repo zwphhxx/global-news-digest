@@ -196,5 +196,31 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Silent, directory=str(root)))
     page.wait_for_function("id=>location.pathname.includes(id) && document.querySelector('.series-brief')?.textContent.includes('上次读后新增')",arg=sample["steps"][2]["contentId"])
     assert not errors, errors
     print(f"{len(pages)*len(widths)} responsive checks passed")
+    # A full-width object-fit box can hide side gutters. Check the painted photo.
+    photo_page = browser.new_page()
+    photo_page.set_content('<!doctype html><main class="shell"><article class="article reading-page">'
+                           '<figure class="cover"><a class="full-image"><img></a>'
+                           '<figcaption></figcaption></figure></article></main>')
+    photo_page.add_style_tag(path=str(root / "styles.css"))
+    for w, h, caption_class in [(960, 1360, ""), (1920, 1080, "media-caption")]:
+        photo_page.evaluate("""async ([w,h,cls]) => {
+            const caption = document.querySelector('figcaption');
+            caption.className = cls;
+            caption.textContent = '资料图 · ' + 'LongPhotoCredit'.repeat(12);
+            const img = document.querySelector('img');
+            img.src = 'data:image/svg+xml,' + encodeURIComponent(
+                `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"/>`);
+            await img.decode();
+        }""", [w, h, caption_class])
+        for width in widths:
+            photo_page.set_viewport_size({"width": width, "height": 820})
+            image = photo_page.locator("img").bounding_box()
+            caption = photo_page.locator("figcaption").bounding_box()
+            painted = min(image["width"], image["height"] * w / h)
+            left = image["x"] + (image["width"] - painted) / 2
+            assert painted > 0 and abs(left - caption["x"]) <= 1, (width, image, caption)
+            assert abs(painted - caption["width"]) <= 1, (width, image, caption)
+            assert photo_page.locator("figcaption").evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+    photo_page.close()
     browser.close()
     server.shutdown()
