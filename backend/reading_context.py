@@ -77,7 +77,7 @@ def visible(value):
         for key, part in value.items():
             if key in ("title", "summary", "text", "event", "background", "update", "why", "impact",
                        "status", "watch", "paragraphs", "details", "sections", "trendContext", "exhibits",
-                       "rows", "columns", "headers", "label", "evidence", "impactScope"):
+                       "blocks", "heading", "rows", "columns", "headers", "label", "evidence", "impactScope"):
                 yield from visible(part)
 
 
@@ -87,7 +87,8 @@ def apply_context(records, catalog, report_terms):
     review = []
     for record in records:
         body, item = record["body"], record["item"]
-        text = "\n".join([item["title"], item["summary"], *visible(body)])
+        text = "\n".join([item["title"], item["summary"], item.get("displayTitle", ""), item.get("shortTitle", ""),
+                          *visible(body), *visible(record.get("reading"))])
         for field in FIELDS:
             rows, taken = [], set()
             local = body.get(field)

@@ -827,3 +827,15 @@ tv-mini-chart[hidden] { display:none }
 .evidence-note { margin:1.6em 0; padding:10px 0; border-block:1px solid var(--rule); color:var(--muted); font:15px/1.7 var(--sans) }
 .evidence-note summary { min-height:36px; display:list-item; cursor:pointer }
 .article .article-citations a { margin-inline:1px; scroll-margin-top:100px; color:var(--accent) }
+
+.term-bubble {z-index:60; text-align:left}
+.term-bubble-copy {padding:16px 18px 8px; overscroll-behavior:contain}
+.term-actions {display:flex; justify-content:space-between; align-items:center; margin-top:8px; border-top:1px solid var(--rule)}
+.term-source, .term-actions a {font:13px/1.5 var(--sans); color:var(--accent); white-space:nowrap}
+.term-close, .term-actions a {display:inline-flex; align-items:center; min-height:44px}
+.term-close {background:none; border:0; color:var(--ink); font:inherit; cursor:pointer; padding:0 8px}
+@media(max-width:740px) {
+  .term-bubble {left:0!important; right:0; top:auto!important; bottom:0; max-width:none; width:100%; border-radius:16px 16px 0 0; box-shadow:0 -6px 30px #18140f24; font-size:16px}
+  .term-bubble::before {display:none}
+  .term-bubble-copy {padding:20px 20px calc(8px + env(safe-area-inset-bottom)); max-height:55dvh}
+}

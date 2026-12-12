@@ -1271,7 +1271,7 @@ function startNews(archive, loadHistory, indexed = false) {
         used.add(index);
         const entry = entries[index];
         html += esc(text.slice(position, match.index)) +
-          `<span class="article-term-wrap"><button class="article-term" type="button" aria-expanded="false" aria-controls="term-bubble-${index}" aria-describedby="term-bubble-${index}">${esc(term)}</button><span class="term-bubble" id="term-bubble-${index}" role="tooltip" hidden><span class="term-bubble-copy"><strong>${esc(entry.term)}</strong><span>${esc(entry.definition)}</span></span></span></span>`;
+          `<span class="article-term-wrap"><button class="article-term" type="button" aria-expanded="false" aria-controls="term-bubble-${index}" aria-describedby="term-bubble-${index}">${esc(term)}</button><span class="term-bubble" id="term-bubble-${index}" role="group" aria-label="词条释义" hidden><span class="term-bubble-copy"><strong>${esc(entry.term)}</strong><span>${esc(entry.definition)}</span><span class="term-actions"><a href="${esc(entry.source)}" target="_blank" rel="noopener noreferrer">${entry.isCompany ? "公司资料" : "维基百科"} ↗</a><button class="term-close" type="button">关闭</button></span></span></span></span>`;
         position = end;
       }
       return html + esc(text.slice(position));
@@ -1280,7 +1280,7 @@ function startNews(archive, loadHistory, indexed = false) {
   function articleGlossary(entries) {
     const glossary = entries.filter(entry => !entry.isCompany);
     if (!glossary.length) return "";
-    const rows = glossary.map(({term, definition}) => `<div><dt>${esc(term)}</dt><dd>${esc(definition)}</dd></div>`);
+    const rows = glossary.map(({term, definition, source}) => `<div><dt>${esc(term)}</dt><dd>${esc(definition)} <a class="term-source" href="${esc(source)}" target="_blank" rel="noopener noreferrer">维基百科 ↗</a></dd></div>`);
     return `<h2>名词解释</h2><dl class="article-glossary">${rows.join("")}</dl>`;
   }
   let activeTerm;
@@ -1292,6 +1292,11 @@ function startNews(archive, loadHistory, indexed = false) {
     activeTerm.bubble.hidden = true;
     activeTerm.button.setAttribute("aria-expanded", "false");
     activeTerm = null;
+  }
+  function dismissTerm() {
+    const button = activeTerm?.button;
+    closeTerm();
+    button?.focus({preventScroll:true});
   }
   function positionTerm() {
     if (!activeTerm) return;
@@ -1863,6 +1868,10 @@ function startNews(archive, loadHistory, indexed = false) {
       event.target.setAttribute("aria-expanded",String(event.target.getAttribute("aria-expanded")!=="true"));
       return;
     }
+    if (event.target.closest(".term-close")) {
+      dismissTerm();
+      return;
+    }
     const termButton = event.target.closest(".article-term");
     if (termButton) {
       const wrapper = termButton.parentElement;
@@ -1963,11 +1972,12 @@ function startNews(archive, loadHistory, indexed = false) {
     }
   });
   app.addEventListener("focusout", event => {
-    if (activeTerm?.pinned && event.target === activeTerm.button) closeTerm();
+    if (activeTerm?.pinned && activeTerm.wrapper.contains(event.target) && !activeTerm.wrapper.contains(event.relatedTarget)) closeTerm();
   });
   document.addEventListener("keydown", event => {
     if (event.key === "Escape" && activeTerm) {
-      closeTerm();
+      if (activeTerm.pinned) dismissTerm();
+      else closeTerm();
       event.preventDefault();
     }
   });

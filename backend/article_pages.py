@@ -3,6 +3,7 @@ from html import escape
 import re
 
 from content_items import strings
+from reading_context import valid_entry
 from edition_validation import public_url
 
 NAMES = {"news": "全球新闻", "voice": "全球声音", "company": "全球公司"}
@@ -67,8 +68,8 @@ def exhibit_tables(body):
 
 
 def glossary_html(body):
-    entries = "".join(f'<div><dt>{escape(entry["term"])}</dt><dd>{escape(entry["definition"])}</dd></div>'
-                      for entry in body.get("glossary", []) if entry.get("term") and entry.get("definition"))
+    entries = "".join(f'<div><dt>{escape(entry["term"])}</dt><dd>{escape(entry["definition"])} <a class="term-source" href="{escape(entry["url"])}" target="_blank" rel="noopener noreferrer">维基百科 ↗</a></dd></div>'
+                      for entry in body.get("glossary", []) if valid_entry(entry, "glossary"))
     return f'<h2>名词解释</h2><dl class="article-glossary">{entries}</dl>' if entries else ""
 
 

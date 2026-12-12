@@ -151,10 +151,12 @@ primary.glossary = [
 vm.runInContext('startNews(topicArchive)',script);
 assert.equal([...app.innerHTML.matchAll(/class="article-term"/g)].length, 2);
 assert.match(app.innerHTML, /Sx5848 和 XS\.5848 与 <span class="article-term-wrap"><button[^>]+>S\.5848<\/button>/);
-assert.match(app.innerHTML, /<button[^>]+>FERC<\/button><span[^>]+role="tooltip" hidden><span[^>]+><strong>联邦能源监管委员会<\/strong><span>联邦机构<\/span><\/span><\/span><\/span>。&lt;img src=x&gt;/);
+assert.match(app.innerHTML, /<button[^>]+>FERC<\/button><span[^>]+role="group"[^>]+hidden><span[^>]+><strong>联邦能源监管委员会<\/strong><span>联邦机构<\/span><span class="term-actions"><a href="https:\/\/en\.wikipedia\.org\/wiki\/Federal_Energy_Regulatory_Commission"/);
+assert.match(app.innerHTML, /class="term-close" type="button">关闭/);
+assert.match(app.innerHTML, /。&lt;img src=x&gt;/);
 assert.match(app.innerHTML, /<button[^>]+aria-controls="term-bubble-0"/);
 assert.match(app.innerHTML, /<dt>联邦能源监管委员会<\/dt>/);
-assert.doesNotMatch(app.innerHTML, /非维基来源|无效来源|wikipedia\.org|>查看来源<|<img src=x>/);
+assert.doesNotMatch(app.innerHTML, /非维基来源|无效来源|example\.org\/wiki\/entry|>查看来源<|<img src=x>/);
 console.log('Glossary links match whole abbreviations once and preserve escaped article text.');
 
 const titleBeforeTerms = primary.title;
@@ -171,7 +173,7 @@ assert.match(app.innerHTML, /<th scope="col">S\.5848<\/th>/);
 assert.match(app.innerHTML, /与 <span class="article-term-wrap"><button[^>]+aria-controls="term-bubble-0" aria-describedby="term-bubble-0">S\.5848<\/button>/);
 assert.doesNotMatch(app.innerHTML, /显示全部术语|<button[^>]+class="article-term"[^>]+hidden/);
 assert.match(app.innerHTML, /<button[^>]+aria-controls="term-bubble-1" aria-describedby="term-bubble-1">FERC<\/button>/);
-assert.match(app.innerHTML, /<dt>S\.5848<\/dt><dd>法案编号<\/dd>/);
+assert.match(app.innerHTML, /<dt>S\.5848<\/dt><dd>法案编号 <a class="term-source"/);
 assert.match(app.innerHTML, /<th scope="row">FERC<\/th><td>100<\/td>/);
 assert.equal([...app.innerHTML.matchAll(/aria-controls="term-bubble-0"/g)].length, 1);
 primary.title = titleBeforeTerms;
