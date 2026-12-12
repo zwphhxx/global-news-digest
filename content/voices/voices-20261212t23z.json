@@ -1,0 +1,789 @@
+{
+  "schema": "GLOBAL_VOICE_REPORT_V1",
+  "id": "voices-20261212t23z",
+  "editorialRulesVersion": "gnd-editorial-v1",
+  "windowStart": "2026-12-12T22:01:37+00:00",
+  "windowEnd": "2026-12-12T23:02:00+00:00",
+  "observedIds": [
+    "trend:DE:army navy game",
+    "trend:DE:thomalla",
+    "trend:DE:classement málaga cf – fc barcelone",
+    "trend:DE:dune 1",
+    "trend:FR:high potential",
+    "trend:FR:michel drucker",
+    "trend:FR:miss univers 2026",
+    "trend:FR:miss mayotte",
+    "trend:FR:angelique angarni filopon",
+    "trend:FR:alicia aylies",
+    "trend:FR:asvel",
+    "trend:FR:sandra bullock",
+    "trend:FR:parc asterix",
+    "trend:FR:sonia rolland",
+    "trend:MX:beveren vs",
+    "trend:MX:al leong",
+    "trend:MX:le havre - le mans football club",
+    "trend:MX:los ángeles negros",
+    "trend:MX:brest vs troyes",
+    "trend:MX:nice vs",
+    "trend:MX:army vs navy",
+    "trend:MX:posiciones de borussia mönchengladbach contra eintracht frankfurt",
+    "trend:MX:brest",
+    "trend:MX:metacritic gta vi",
+    "trend:CA:jelly roll weight loss",
+    "trend:CA:gil vicente vs sporting",
+    "trend:CA:david reinbacher",
+    "trend:CA:maman j'ai raté l'avion",
+    "trend:CA:vanessa kirby",
+    "trend:CA:dylan larkin",
+    "trend:CA:zachary bolduc",
+    "trend:CA:habs score",
+    "trend:CA:timo meier",
+    "trend:ZA:microsoft",
+    "trend:ZA:como fc",
+    "trend:ZA:psg players",
+    "trend:AU:newcastle weather",
+    "trend:AU:mclaren",
+    "trend:AU:geelong weather",
+    "trend:AU:al leong",
+    "trend:AU:como vs bologna",
+    "trend:AU:bivol vs smith",
+    "https://news.ycombinator.com/item?id=50867196",
+    "https://news.ycombinator.com/item?id=50869132",
+    "https://news.ycombinator.com/item?id=50867211",
+    "https://news.ycombinator.com/item?id=50866496",
+    "trend:baidu:追雪航线火了",
+    "trend:baidu:小狼舔铁管舌头被冻住",
+    "trend:baidu:飞行员签完你的签你的",
+    "trend:baidu:霍启山娜然婚礼变港姐团建",
+    "trend:baidu:孙颖莎王楚钦混双夺冠",
+    "trend:baidu:“儿子去世孙子疑非亲生”事件进展",
+    "trend:baidu:1217亿元 国有大行大手笔分红来了",
+    "trend:US:seton hall basketball",
+    "trend:US:louisville vs kentucky",
+    "trend:US:northwestern vs michigan",
+    "trend:US:rosario central - river plate",
+    "trend:US:central vs river",
+    "trend:US:unlv basketball",
+    "trend:US:darwin blanch",
+    "trend:US:new giving pledge signatories study",
+    "trend:GB:ryan reynolds",
+    "trend:GB:colin farrell",
+    "trend:GB:fallon sherrock",
+    "trend:GB:grizzlies vs bucks",
+    "trend:GB:bruce willis",
+    "trend:GB:sandra bullock",
+    "trend:GB:wayne mardle",
+    "trend:GB:emma paton",
+    "trend:GB:mads mikkelsen",
+    "trend:GB:black panther",
+    "trend:JP:明石家さんま",
+    "trend:JP:地方交付税",
+    "trend:JP:コモ 対 ボローニャ",
+    "trend:JP:ボルシアmg 対 アイントラハト・フランクフルト",
+    "trend:JP:klasemen man city vs chelsea",
+    "trend:JP:志田千陽",
+    "trend:JP:阪神競馬場 馬場",
+    "trend:JP:銀行",
+    "trend:JP:สภาพอากาศ",
+    "trend:JP:ベン ロートベット",
+    "trend:BR:macaco japonês",
+    "trend:BR:latvéria",
+    "trend:BR:serena williams",
+    "trend:BR:filme dia d",
+    "trend:BR:bebê",
+    "trend:BR:rauls netflix elenco",
+    "trend:BR:emmanuel nassar",
+    "trend:BR:yassir zabiri",
+    "trend:BR:pluto tv",
+    "trend:BR:rosario x river plate",
+    "trend:DE:real betis",
+    "trend:DE:plazibat vs kromah",
+    "trend:DE:vicky pruim",
+    "trend:DE:franjo pooth",
+    "trend:DE:michael vogt",
+    "trend:DE:thor",
+    "trend:DE:allison mollin",
+    "trend:DE:wladimir klitschko",
+    "trend:DE:zielfahnder polarjagd",
+    "trend:DE:wayne carpendale",
+    "trend:FR:betis seville",
+    "trend:FR:natalie portman",
+    "trend:FR:beau greaves",
+    "trend:FR:nathalie portman",
+    "trend:FR:charlize theron",
+    "trend:FR:samson baidoo",
+    "trend:FR:adriana lima",
+    "trend:FR:rihanna",
+    "trend:FR:qui a présenté la première émission de miss france à la télé",
+    "trend:FR:grizzlies – bucks",
+    "trend:MX:nico paz",
+    "trend:MX:rosario central - river plate",
+    "trend:MX:river",
+    "trend:MX:sporting lisboa",
+    "trend:MX:alex pereira",
+    "trend:MX:grizzlies - bucks",
+    "trend:MX:acuerdo comercial",
+    "trend:MX:betis fc",
+    "trend:MX:bologna vs",
+    "trend:CA:star wars: knights of the old republic remake",
+    "trend:CA:nilson rojas",
+    "trend:CA:quinn hughes",
+    "trend:CA:darwin blanch",
+    "trend:CA:la victoire de montréal",
+    "trend:CA:michelle montague",
+    "trend:CA:judge",
+    "trend:CA:ethyn ewing",
+    "trend:CA:hollow knight silksong sea of sorrow",
+    "trend:CA:bucks vs grizzlies",
+    "trend:ZA:sporting cp",
+    "trend:AU:betis vs racing santander",
+    "trend:AU:jake lang",
+    "trend:AU:quentin pasley",
+    "trend:AU:grizzlies vs bucks",
+    "trend:AU:crime",
+    "trend:AU:nhl",
+    "trend:AU:mark labbett",
+    "https://news.ycombinator.com/item?id=50867875",
+    "https://news.ycombinator.com/item?id=50870018",
+    "https://news.ycombinator.com/item?id=50869674",
+    "https://news.ycombinator.com/item?id=50869920",
+    "https://news.ycombinator.com/item?id=50867581",
+    "https://news.ycombinator.com/item?id=50869666",
+    "https://news.ycombinator.com/item?id=50868134",
+    "https://news.ycombinator.com/item?id=50869011",
+    "https://news.ycombinator.com/item?id=50867684",
+    "https://news.ycombinator.com/item?id=50869673",
+    "https://news.ycombinator.com/item?id=50869237",
+    "https://news.ycombinator.com/item?id=50869526",
+    "trend:baidu:央视曝光康养水骗局",
+    "trend:baidu:国补还在 但变了",
+    "trend:baidu:风靡全球的千元“丑鞋”遇到麻烦",
+    "trend:baidu:侵华日军亲笔写下：南京只剩一座死城",
+    "trend:baidu:294万炒股钱 被骗子买成了车厘子",
+    "trend:baidu:15岁少年花上万元压岁钱买日军罪证",
+    "trend:US:tyler herro",
+    "trend:US:brad nessler",
+    "trend:US:byron donalds",
+    "trend:US:ukraine",
+    "trend:US:aden holloway",
+    "trend:US:ifc",
+    "trend:US:taylor swift pregnancy rumors",
+    "trend:US:trump news",
+    "trend:US:december 13 2026 astrology forecast",
+    "trend:US:kyle whittingham staff exits michigan",
+    "trend:GB:darts results",
+    "trend:GB:poll tax",
+    "trend:GB:brendan gleeson",
+    "trend:GB:shanelle dyer",
+    "trend:GB:barry keoghan",
+    "trend:GB:michelle montague",
+    "trend:GB:chase hooper",
+    "trend:GB:wi-w vs pakw",
+    "trend:GB:malcolm wellmaker",
+    "trend:GB:pdc world championship 2027",
+    "trend:JP:妙義山",
+    "trend:JP:スバル",
+    "trend:JP:thứ hạng của man city gặp chelsea",
+    "trend:JP:横浜市",
+    "trend:IN:pakistan vs west indies",
+    "trend:IN:patna khan sir accident",
+    "trend:BR:river",
+    "trend:BR:angela hill",
+    "trend:BR:alex pereira",
+    "trend:BR:lito sousa",
+    "trend:BR:j. k. rowling",
+    "trend:BR:damian pinas",
+    "trend:BR:ge flamengo",
+    "trend:BR:paramount+",
+    "trend:BR:carabobo",
+    "trend:BR:junior tafa",
+    "trend:HK:weather",
+    "trend:TW:ลำดับของ แมนซิตี้ พบ สโมสรฟุตบอลเชลซี",
+    "trend:TW:天气",
+    "trend:TW:請提供冬至前後強冷空氣來襲與全台降溫的最新氣象預報",
+    "trend:TW:thứ hạng của man city gặp chelsea",
+    "trend:TW:thời tiết",
+    "trend:TW:停火",
+    "trend:TW:阮慕驊",
+    "trend:TW:灰熊 對 公鹿",
+    "trend:DE:miss france 2027",
+    "trend:DE:sternstunden spenden 2026",
+    "trend:DE:dart",
+    "trend:DE:charles oliveira",
+    "trend:DE:britische atomenergiebehörde",
+    "trend:DE:alex pereira",
+    "trend:DE:gabriel clemens",
+    "trend:DE:bob-weltcup",
+    "trend:DE:robbie williams",
+    "trend:DE:chris evans",
+    "trend:FR:élisabeth borne",
+    "trend:FR:accident",
+    "trend:FR:hailee steinfeld",
+    "trend:FR:sergei pavlovich",
+    "trend:FR:star a domicile",
+    "trend:FR:thierry miss france",
+    "trend:FR:julia roberts",
+    "trend:FR:halle berry",
+    "trend:FR:miss champagne ardenne",
+    "trend:FR:classement real betis balompié – racing de santander",
+    "trend:MX:ufc",
+    "trend:MX:ufc hoy",
+    "trend:MX:nilson rojas",
+    "trend:MX:carlos reinoso",
+    "trend:MX:diego simeone",
+    "trend:MX:álvaro fidalgo",
+    "trend:MX:monterrey vs chivas femenil",
+    "trend:CA:pakistan vs west indies",
+    "trend:CA:the giving pledge",
+    "trend:CA:nico daws",
+    "trend:CA:erik portillo",
+    "trend:CA:quentin pasley",
+    "trend:CA:volodymyr zelenskyy",
+    "trend:CA:geminids meteor showers",
+    "trend:CA:practical magic 2",
+    "trend:CA:shanelle dyer",
+    "trend:CA:whitecaps game",
+    "trend:SG:david beckham",
+    "trend:ZA:grizzlies vs bucks",
+    "trend:ZA:new covid variant pj 2.1",
+    "trend:AU:shanelle dyer",
+    "trend:AU:army vs navy",
+    "trend:AU:cody haddon",
+    "trend:AU:epik music festival",
+    "trend:AU:knights report eels nrl integrity",
+    "trend:AU:oleksandr usyk",
+    "trend:AU:john yannis",
+    "trend:AU:junior tafa",
+    "trend:AU:chris padilla",
+    "https://news.ycombinator.com/item?id=50869171",
+    "https://news.ycombinator.com/item?id=50869932",
+    "https://news.ycombinator.com/item?id=50869544",
+    "https://news.ycombinator.com/item?id=50868442"
+  ],
+  "coverage": {
+    "selectionVersion": 4,
+    "statements": 0,
+    "trends": 100,
+    "discussions": 15,
+    "sourcesRead": 38,
+    "sourcesTotal": 38,
+    "unavailable": [],
+    "sourceChecks": {
+      "un-sg": {
+        "status": "observed",
+        "observedAt": "2026-12-12T23:02:00+00:00",
+        "candidates": 0
+      },
+      "google": {
+        "status": "observed",
+        "observedAt": "2026-12-12T23:02:00+00:00",
+        "candidates": 3
+      },
+      "openai": {
+        "status": "observed",
+        "observedAt": "2026-12-12T23:02:00+00:00",
+        "candidates": 2
+      },
+      "fed": {
+        "status": "observed",
+        "observedAt": "2026-12-12T23:02:00+00:00",
+        "candidates": 1
+      },
+      "fed-policy": {
+        "status": "observed",
+        "observedAt": "2026-12-12T23:02:00+00:00",
+        "candidates": 0
+      },
+      "ecb": {
+        "status": "observed",
+        "observedAt": "2026-12-12T23:02:00+00:00",
+        "candidates": 0
+      },
+      "boj": {
+        "status": "observed",
+        "observedAt": "2026-12-12T23:02:00+00:00",
+        "candidates": 0
+      },
+      "statcan": {
+        "status": "observed",
+        "observedAt": "2026-12-12T23:02:00+00:00",
+        "candidates": 0
+      },
+      "un-geneva": {
+        "status": "observed",
+        "observedAt": "2026-12-12T23:02:00+00:00",
+        "candidates": 0
+      },
+      "eu": {
+        "status": "observed",
+        "observedAt": "2026-12-12T23:02:00+00:00",
+        "candidates": 7
+      },
+      "rbnz": {
+        "status": "observed",
+        "observedAt": "2026-12-12T23:02:00+00:00",
+        "candidates": 0
+      },
+      "unevoc": {
+        "status": "observed",
+        "observedAt": "2026-12-12T23:02:00+00:00",
+        "candidates": 0
+      },
+      "noaa": {
+        "status": "observed",
+        "observedAt": "2026-12-12T23:02:00+00:00",
+        "candidates": 0
+      },
+      "nasa": {
+        "status": "observed",
+        "observedAt": "2026-12-12T23:02:00+00:00",
+        "candidates": 10
+      },
+      "mfa": {
+        "status": "observed",
+        "observedAt": "2026-12-12T23:02:00+00:00",
+        "candidates": 0
+      },
+      "nbs": {
+        "status": "observed",
+        "observedAt": "2026-12-12T23:02:00+00:00",
+        "candidates": 0
+      },
+      "sse": {
+        "status": "observed",
+        "observedAt": "2026-12-12T23:02:00+00:00",
+        "candidates": 0
+      },
+      "trends-baidu": {
+        "status": "observed",
+        "observedAt": "2026-12-12T23:02:00+00:00",
+        "candidates": 19
+      },
+      "who": {
+        "status": "observed",
+        "observedAt": "2026-12-12T23:02:00+00:00",
+        "candidates": 0
+      },
+      "bsky-bruceandy.bsky.social": {
+        "status": "observed",
+        "observedAt": "2026-12-12T23:02:00+00:00",
+        "candidates": 1
+      },
+      "bsky-michaelstone.bsky.social": {
+        "status": "observed",
+        "observedAt": "2026-12-12T23:02:00+00:00",
+        "candidates": 0
+      },
+      "bsky-pkrugman.bsky.social": {
+        "status": "observed",
+        "observedAt": "2026-12-12T23:02:00+00:00",
+        "candidates": 0
+      },
+      "trends-US": {
+        "status": "observed",
+        "observedAt": "2026-12-12T23:02:00+00:00",
+        "candidates": 10
+      },
+      "trends-GB": {
+        "status": "observed",
+        "observedAt": "2026-12-12T23:02:00+00:00",
+        "candidates": 10
+      },
+      "trends-JP": {
+        "status": "observed",
+        "observedAt": "2026-12-12T23:02:00+00:00",
+        "candidates": 10
+      },
+      "trends-IN": {
+        "status": "observed",
+        "observedAt": "2026-12-12T23:02:00+00:00",
+        "candidates": 10
+      },
+      "trends-BR": {
+        "status": "observed",
+        "observedAt": "2026-12-12T23:02:00+00:00",
+        "candidates": 10
+      },
+      "trends-HK": {
+        "status": "observed",
+        "observedAt": "2026-12-12T23:02:00+00:00",
+        "candidates": 10
+      },
+      "trends-TW": {
+        "status": "observed",
+        "observedAt": "2026-12-12T23:02:00+00:00",
+        "candidates": 10
+      },
+      "trends-DE": {
+        "status": "observed",
+        "observedAt": "2026-12-12T23:02:00+00:00",
+        "candidates": 10
+      },
+      "trends-FR": {
+        "status": "observed",
+        "observedAt": "2026-12-12T23:02:00+00:00",
+        "candidates": 10
+      },
+      "trends-KR": {
+        "status": "observed",
+        "observedAt": "2026-12-12T23:02:00+00:00",
+        "candidates": 10
+      },
+      "trends-MX": {
+        "status": "observed",
+        "observedAt": "2026-12-12T23:02:00+00:00",
+        "candidates": 10
+      },
+      "trends-CA": {
+        "status": "observed",
+        "observedAt": "2026-12-12T23:02:00+00:00",
+        "candidates": 10
+      },
+      "trends-SG": {
+        "status": "observed",
+        "observedAt": "2026-12-12T23:02:00+00:00",
+        "candidates": 10
+      },
+      "trends-ZA": {
+        "status": "observed",
+        "observedAt": "2026-12-12T23:02:00+00:00",
+        "candidates": 10
+      },
+      "trends-AU": {
+        "status": "observed",
+        "observedAt": "2026-12-12T23:02:00+00:00",
+        "candidates": 10
+      },
+      "hn": {
+        "status": "observed",
+        "observedAt": "2026-12-12T23:02:00+00:00",
+        "candidates": 26
+      }
+    },
+    "followUps": 3,
+    "excludedNewsTopics": 0,
+    "mainlandSources": {
+      "国家统计局": {
+        "status": "ok",
+        "items": 0
+      },
+      "上海证券交易所": {
+        "status": "ok",
+        "items": 0
+      },
+      "百度热搜 · 中国大陆": {
+        "status": "ok",
+        "items": 19
+      }
+    },
+    "expandedLookback": false,
+    "shortlisted": 20,
+    "examined": 20,
+    "accepted": 5,
+    "searchRegions": [
+      "中国大陆",
+      "加拿大",
+      "台湾",
+      "墨西哥",
+      "巴西",
+      "日本",
+      "澳大利亚"
+    ]
+  },
+  "photo": null,
+  "sections": [
+    {
+      "kind": "trend",
+      "title": "热搜｜小塔法称重超标后仍保住UFC 335出场",
+      "paragraphs": [
+        "热榜搜索词包括「junior tafa」、「quentin pasley」。"
+      ],
+      "sources": [
+        {
+          "label": "澳大利亚搜索热榜",
+          "url": "https://trends.google.com/trending?geo=AU&q=junior+tafa"
+        },
+        {
+          "label": "巴西搜索热榜",
+          "url": "https://trends.google.com/trending?geo=BR&q=junior+tafa"
+        },
+        {
+          "label": "加拿大搜索热榜",
+          "url": "https://trends.google.com/trending?geo=CA&q=quentin+pasley"
+        },
+        {
+          "label": "相关报道 · bbc.com",
+          "url": "https://www.bbc.com/sport/mixed-martial-arts/articles/c6gm3kgvk49lo"
+        },
+        {
+          "label": "相关报道 · foxsports.com.au",
+          "url": "https://www.foxsports.com.au/en-AU/news/mma/aussie-ufc-fighter-gives-up-40-per-cent-of-purse-after-7kg-weigh-in-blowout/32tosjql7czk1mrpzzabm96h0"
+        }
+      ],
+      "relatedNews": [],
+      "searchObservations": [
+        {
+          "platform": "Google Trends",
+          "region": "澳大利亚",
+          "url": "https://trends.google.com/trending?geo=AU&q=junior+tafa",
+          "query": "junior tafa",
+          "rankTimestamp": "2026-12-12T22:10:00+00:00"
+        },
+        {
+          "platform": "Google Trends",
+          "region": "巴西",
+          "url": "https://trends.google.com/trending?geo=BR&q=junior+tafa",
+          "query": "junior tafa",
+          "rankTimestamp": "2026-12-12T22:10:00+00:00"
+        },
+        {
+          "platform": "Google Trends",
+          "region": "加拿大",
+          "url": "https://trends.google.com/trending?geo=CA&q=quentin+pasley",
+          "query": "quentin pasley",
+          "rankTimestamp": "2026-12-12T22:40:00+00:00"
+        }
+      ],
+      "evidenceKeys": [
+        "accbb204ec169f1e5b3b",
+        "18b80c9539a2d0b3aa4f",
+        "17845f7315fc3135566b"
+      ],
+      "trendContext": {
+        "text": "Junior Tafa在拉斯维加斯称重超出轻重量级上限7公斤，比赛改为222磅catchweight，且需让出40%出场费；对手是美国选手Quentin Pasley。触发讨论的具体时点是UFC 335赛前称重，报道还提到这是他在UFC近一年的又一次体重管理失误，因而把原本的对阵焦点转成“能否按期开打”。",
+        "sources": [
+          {
+            "label": "foxsports.com.au",
+            "url": "https://www.foxsports.com.au/en-AU/news/mma/aussie-ufc-fighter-gives-up-40-per-cent-of-purse-after-7kg-weigh-in-blowout/32tosjql7czk1mrpzzabm96h0"
+          },
+          {
+            "label": "ufc.com",
+            "url": "https://www.ufc.com/event/ufc-335?page=2"
+          }
+        ],
+        "association": "explicit"
+      },
+      "importance": "B",
+      "eventIdentity": {
+        "subject": "Junior Tafa",
+        "action": "在UFC 335赛前称重超出轻重量级上限并改签222磅catchweight、让出40%出场费",
+        "date": "2026-12-12",
+        "sourceUrl": "https://www.foxsports.com.au/en-AU/news/mma/aussie-ufc-fighter-gives-up-40-per-cent-of-purse-after-7kg-weigh-in-blowout/32tosjql7czk1mrpzzabm96h0"
+      },
+      "contentId": "voice--voices-20261212t23z-1",
+      "legacySection": 1
+    },
+    {
+      "kind": "trend",
+      "title": "热搜｜雷诺索为美国队医生祈福",
+      "paragraphs": [
+        "热榜搜索词包括「carlos reinoso」。"
+      ],
+      "sources": [
+        {
+          "label": "墨西哥搜索热榜",
+          "url": "https://trends.google.com/trending?geo=MX&q=carlos+reinoso"
+        },
+        {
+          "label": "相关报道 · marca.com",
+          "url": "https://www.marca.com/mx/futbol/liga-mx/2026/12/12/muere-leyenda-america-ruso-brailovsky-reacciona-sensible-mensaje.html"
+        }
+      ],
+      "relatedNews": [],
+      "searchObservations": [
+        {
+          "platform": "Google Trends",
+          "region": "墨西哥",
+          "url": "https://trends.google.com/trending?geo=MX&q=carlos+reinoso",
+          "query": "carlos reinoso",
+          "rankTimestamp": "2026-12-12T22:40:00+00:00"
+        }
+      ],
+      "evidenceKeys": [
+        "e46857b81e171b2745a7"
+      ],
+      "trendContext": {
+        "text": "墨西哥热搜里的Carlos Reinoso，指的是前美国队名宿卡洛斯·雷诺索。12月10日他在社交媒体上为俱乐部医生阿方索·迪亚斯·里韦拉祈祷，触发球迷关注；这类转发更像是情感性声援，而非俱乐部已公布的新赛果或伤情进展。Reinoso常被视为美洲队“传奇人物”，与“Ruso Brailovsky”是不同球员。",
+        "sources": [
+          {
+            "label": "record.com.mx",
+            "url": "https://www.record.com.mx/historia/carlos-reinoso-pide-oraciones-para-recuperacion-de-leyenda-del-america-2026121019421230213"
+          },
+          {
+            "label": "oem.com.mx",
+            "url": "https://oem.com.mx/esto/liga-mx/carlos-reinoso-asegura-que-club-america-es-su-vida-le-di-todo-32546614"
+          }
+        ],
+        "association": "explicit"
+      },
+      "importance": "B",
+      "contentId": "voice--voices-20261212t23z-2",
+      "legacySection": 2
+    },
+    {
+      "kind": "trend",
+      "title": "热搜｜15岁少年自费购回日军罪证",
+      "paragraphs": [
+        "「15岁少年花上万元压岁钱买日军罪证」出现在百度热搜榜上。"
+      ],
+      "sources": [
+        {
+          "label": "百度热搜 · 中国大陆",
+          "url": "https://www.baidu.com/s?wd=15%E5%B2%81%E5%B0%91%E5%B9%B4%E8%8A%B1%E4%B8%8A%E4%B8%87%E5%85%83%E5%8E%8B%E5%B2%81%E9%92%B1%E4%B9%B0%E6%97%A5%E5%86%9B%E7%BD%AA%E8%AF%81"
+        }
+      ],
+      "relatedNews": [],
+      "searchObservations": [
+        {
+          "platform": "百度热搜",
+          "region": "中国大陆",
+          "url": "https://www.baidu.com/s?wd=15%E5%B2%81%E5%B0%91%E5%B9%B4%E8%8A%B1%E4%B8%8A%E4%B8%87%E5%85%83%E5%8E%8B%E5%B2%81%E9%92%B1%E4%B9%B0%E6%97%A5%E5%86%9B%E7%BD%AA%E8%AF%81",
+          "query": "15岁少年花上万元压岁钱买日军罪证",
+          "observedAt": "2026-12-12T23:02:00+00:00"
+        }
+      ],
+      "evidenceKeys": [
+        "47015e976e786aff2410"
+      ],
+      "trendContext": {
+        "text": "这条百度热搜对应的是一名15岁少年自费购买并捐赠侵华日军史料的报道；公开报道显示，他最初于去年12月发现相关旧信件，后多次购入并捐出。热搜中的“压岁钱”与部分报道的“零花钱、勤工俭学收入”口径并不完全一致，较稳妥的说法是：资金主要来自未成年人个人积蓄，具体构成各报道表述不同。",
+        "sources": [
+          {
+            "label": "sina.cn",
+            "url": "https://www.sina.cn/news/detail/5331767934583275.html"
+          },
+          {
+            "label": "thepaper.cn",
+            "url": "https://www.thepaper.cn/newsDetail_forward_33698350"
+          }
+        ],
+        "association": "explicit"
+      },
+      "importance": "B",
+      "contentId": "voice--voices-20261212t23z-3",
+      "legacySection": 3
+    },
+    {
+      "kind": "trend",
+      "title": "热搜｜台湾热搜“停火”关联俄乌新一轮停战谈判",
+      "paragraphs": [
+        "热榜搜索词包括「停火」。"
+      ],
+      "sources": [
+        {
+          "label": "台湾搜索热榜",
+          "url": "https://trends.google.com/trending?geo=TW&q=%E5%81%9C%E7%81%AB"
+        },
+        {
+          "label": "相关报道 · bj.crntt.com",
+          "url": "https://bj.crntt.com/doc/7_0_107268588_1.html"
+        },
+        {
+          "label": "相关报道 · rti.org.tw",
+          "url": "https://www.rti.org.tw/news?uid=3&pid=1057138"
+        }
+      ],
+      "relatedNews": [],
+      "searchObservations": [
+        {
+          "platform": "Google Trends",
+          "region": "台湾",
+          "url": "https://trends.google.com/trending?geo=TW&q=%E5%81%9C%E7%81%AB",
+          "query": "停火",
+          "rankTimestamp": "2026-12-12T22:30:00+00:00"
+        }
+      ],
+      "evidenceKeys": [
+        "2c87d9048f07f24959b7"
+      ],
+      "trendContext": {
+        "text": "台湾热搜“停火”与俄乌战事中的假日停火提议相互呼应。12月11日，特朗普称普京同意新年和东正教圣诞节期间临时停火，泽连斯基随后表示乌方支持这一提议；因此，这一搜索更可能与俄乌外交进展有关，而不是单一城市或本地事件。",
+        "sources": [
+          {
+            "label": "reutersconnect.com",
+            "url": "https://www.reutersconnect.com/item/zelenskyy-says-ukraine-backs-christmas-new-year-truces-proposed-by-trump/dGFnOnJldXRlcnMuY29tLDIwMjY6bmV3c21sX09XQU5BQ0FBVklERU8yMDI2MTIxMjQzMzM3Nzg3"
+          }
+        ],
+        "association": "possible"
+      },
+      "contentId": "voice--voices-20261212t23z-4",
+      "legacySection": 4
+    },
+    {
+      "kind": "trend",
+      "title": "热搜｜妙义山热搜因登山滑落事故被关注",
+      "paragraphs": [
+        "热榜搜索词包括「妙義山」。"
+      ],
+      "sources": [
+        {
+          "label": "日本搜索热榜",
+          "url": "https://trends.google.com/trending?geo=JP&q=%E5%A6%99%E7%BE%A9%E5%B1%B1"
+        },
+        {
+          "label": "相关报道 · news.yahoo.co.jp",
+          "url": "https://news.yahoo.co.jp/pickup/6606033"
+        }
+      ],
+      "relatedNews": [],
+      "searchObservations": [
+        {
+          "platform": "Google Trends",
+          "region": "日本",
+          "url": "https://trends.google.com/trending?geo=JP&q=%E5%A6%99%E7%BE%A9%E5%B1%B1",
+          "query": "妙義山",
+          "rankTimestamp": "2026-12-12T22:50:00+00:00"
+        }
+      ],
+      "evidenceKeys": [
+        "dafe2c4d6349f8d30cf0"
+      ],
+      "trendContext": {
+        "text": "最新可核实事实是，群马县妙义山12日发生登山滑落事故：一名千叶县柏市62岁女性在妙义神社西南约350米的登山道上约50米滑落，后续报道指她死亡。妙义山是群马县著名山岳景区，也是登山与攀岩事故高发地；这次热搜由具体救援与伤亡报道触发，不能仅凭热度推断更大的社会情绪。",
+        "sources": [
+          {
+            "label": "oita-press.co.jp",
+            "url": "https://www.oita-press.co.jp/1002000000/2026/12/13/NP2026121201002148?amp=true"
+          },
+          {
+            "label": "pref.gunma.jp",
+            "url": "https://www.pref.gunma.jp/page/1224.html"
+          }
+        ],
+        "association": "explicit"
+      },
+      "importance": "B",
+      "contentId": "voice--voices-20261212t23z-5",
+      "legacySection": 5,
+      "photo": {
+        "credit": "Jesse Fuller",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Mt-myogi-in-summer.jpg",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mt-myogi-in-summer.jpg",
+        "modifications": "源站缩略版本，图像比例与内容保持原样。 等比例保留尺寸并转为 WebP。",
+        "kind": "reference-photo",
+        "alt": "妙义山南部多峰山岩景观",
+        "label": "妙义山南部多峰山岩景观",
+        "width": 960,
+        "height": 456,
+        "sourceDigest": "88674ca5d14c9efec1399155a513de995dca671f778fa8cdf37a1141ba6e020d",
+        "url": "/media/0c869c0acd44fc42e453a6113e03b8aeca986bb91e6a9adde8b167f576dfda5e.webp"
+      }
+    }
+  ],
+  "headline": "热搜｜小塔法称重超标后仍保住UFC 335出场",
+  "summary": "本期还关注「热搜｜雷诺索为美国队医生祈福」、「热搜｜15岁少年自费购回日军罪证」、「热搜｜台湾热搜“停火”关联俄乌新一轮停战谈判」、「热搜｜妙义山热搜因登山滑落事故被关注」。",
+  "glossary": [
+    {
+      "term": "停火",
+      "url": "https://zh.wikipedia.org/wiki/停火",
+      "definition": "交战各方同意在一定时间或范围内停止交战。停火可由交战方协商，或经第三方斡旋。"
+    },
+    {
+      "term": "社交媒体",
+      "url": "https://en.wikipedia.org/wiki/Social_media",
+      "definition": "通过网络支持用户创建、分享内容并与其他用户互动的服务，通常包括社交网络、内容分享及在线社区等形式。"
+    }
+  ]
+}
