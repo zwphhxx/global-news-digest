@@ -1,0 +1,281 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261212t1302z",
+  "windowStart": "2026-12-12T12:24:00Z",
+  "windowEnd": "2026-12-12T13:02:00Z",
+  "publishedAt": "2026-12-12T13:02:56Z",
+  "label": "北京时间12月12日21时全球新闻动态",
+  "counts": {
+    "S": 0,
+    "A": 2,
+    "B": 1,
+    "C": 0
+  },
+  "total": 3,
+  "crossWindowCount": 3,
+  "story_ids": [
+    "tokyo-uhc-forum-ten-health-compacts-20261212",
+    "nyc-liang-family-court-instigation-argument-rejected-20261211",
+    "china-national-winter-weather-five-provinces-level-four-20261212"
+  ],
+  "stories": [
+    {
+      "id": "tokyo-uhc-forum-ten-health-compacts-20261212",
+      "level": "A",
+      "channel": "医学与生命科学",
+      "region": "全球",
+      "title": "东京卫生论坛公布十国改革计划",
+      "summary": "世界银行12月12日称，十个国家在东京全民健康覆盖高级别论坛公布新的国家卫生改革计划，内容涉及扩大医保、加强基层服务及降低居民自付支出。加纳的计划仍在制定。",
+      "source": "世界银行",
+      "url": "https://www.worldbank.org/en/news/press-release/2026/12/12/ten-countries-announce-new-compacts-to-strengthen-health-systems",
+      "sources": [
+        {
+          "name": "坦桑尼亚《公民报》，报道本国计划和卫生部副部长发言",
+          "url": "https://www.thecitizen.co.tz/tanzania/news/national/tanzania-presents-five-year-health-plan-at-international-forum-in-japan-11247826"
+        },
+        {
+          "name": "世界卫生组织，论坛议程与东道方资料",
+          "url": "https://www.who.int/news-room/events/detail/2026/12/12/default-calendar/universal-health-coverage-(uhc)-high-level-forum-2026"
+        }
+      ],
+      "topic": {
+        "id": "global-health-financing",
+        "label": "全球卫生筹资"
+      },
+      "reported": "2026-12-12",
+      "event": "2026年12月12日，东京论坛公布十国卫生改革计划",
+      "update": "论坛公布新一批国家改革计划，坦桑尼亚、塞内加尔等国提出可跟踪的覆盖或支出指标。",
+      "crossWindow": true,
+      "status": "各国公布承诺及计划，执行进度仍须按国家单独核对。",
+      "background": "世界银行称，上一轮有16国推出国家卫生改革计划。本次论坛由日本政府与世界银行集团、世界卫生组织共同举办。",
+      "why": "各国承诺明确了改革要监测的指标。扩大保险覆盖、提高财政预算比重和降低家庭自付份额分别衡量不同环节。",
+      "impactScope": "世界银行列出亚美尼亚、喀麦隆、中非共和国、科特迪瓦、加纳、肯尼亚、巴基斯坦、塞内加尔、坦桑尼亚和突尼斯。",
+      "impact": "新承诺已宣布。新增受益人数、财政拨付和家庭负担的变化仍取决于各国实施。",
+      "evidence": "世界银行公告为名单、计划及本机构项目覆盖数据的出处。坦桑尼亚媒体独立报道该国副部长发言及本国目标。",
+      "contextSources": {
+        "background": [
+          "https://www.worldbank.org/en/news/press-release/2026/12/12/ten-countries-announce-new-compacts-to-strengthen-health-systems",
+          "https://www.who.int/news-room/events/detail/2026/12/12/default-calendar/universal-health-coverage-(uhc)-high-level-forum-2026"
+        ],
+        "why": [
+          "https://www.worldbank.org/en/news/press-release/2026/12/12/ten-countries-announce-new-compacts-to-strengthen-health-systems",
+          "https://www.thecitizen.co.tz/tanzania/news/national/tanzania-presents-five-year-health-plan-at-international-forum-in-japan-11247826"
+        ],
+        "impactScope": [
+          "https://www.worldbank.org/en/news/press-release/2026/12/12/ten-countries-announce-new-compacts-to-strengthen-health-systems"
+        ],
+        "impact": [
+          "https://www.worldbank.org/en/news/press-release/2026/12/12/ten-countries-announce-new-compacts-to-strengthen-health-systems",
+          "https://www.thecitizen.co.tz/tanzania/news/national/tanzania-presents-five-year-health-plan-at-international-forum-in-japan-11247826"
+        ],
+        "evidence": [
+          "https://www.worldbank.org/en/news/press-release/2026/12/12/ten-countries-announce-new-compacts-to-strengthen-health-systems",
+          "https://www.thecitizen.co.tz/tanzania/news/national/tanzania-presents-five-year-health-plan-at-international-forum-in-japan-11247826",
+          "https://www.who.int/news-room/events/detail/2026/12/12/default-calendar/universal-health-coverage-(uhc)-high-level-forum-2026"
+        ]
+      },
+      "glossary": [
+        {
+          "term": "全民健康覆盖",
+          "definition": "使居民获得所需卫生服务并避免因就医承担财务困难的目标。",
+          "url": "https://zh.wikipedia.org/wiki/全民医疗卫生",
+          "aliases": [
+            "UHC"
+          ]
+        }
+      ],
+      "eventIdentity": {
+        "subject": "东京全民健康覆盖高级别论坛参会政府",
+        "action": "公布2026年新一批国家卫生改革和投资承诺",
+        "date": "2026-12-12",
+        "sourceUrl": "https://www.worldbank.org/en/news/press-release/2026/12/12/ten-countries-announce-new-compacts-to-strengthen-health-systems"
+      },
+      "updateId": "tokyo-uhc-national-compacts-2026",
+      "sections": [
+        {
+          "title": "不同国家承诺了什么",
+          "paragraphs": [
+            "坦桑尼亚卫生部副部长在论坛介绍了五年计划。当地《公民报》报道，该国拟到2030年将统筹医保覆盖率从15.3%提高到至少35%，相当于至少提高19.7个百分点。家庭自付支出占比拟由28%降至约10%。",
+            "按照世界银行发布的计划摘要，塞内加尔拟在2029年前将国家预算中的卫生支出比重提高到15%，并把居民自付占卫生总支出的份额降低5个百分点。喀麦隆承诺建立医疗质量标准、外部评估和机构认证体系。"
+          ],
+          "sourceUrls": [
+            "https://www.worldbank.org/en/news/press-release/2026/12/12/ten-countries-announce-new-compacts-to-strengthen-health-systems",
+            "https://www.thecitizen.co.tz/tanzania/news/national/tanzania-presents-five-year-health-plan-at-international-forum-in-japan-11247826"
+          ]
+        },
+        {
+          "title": "区分既有覆盖与新增承诺",
+          "paragraphs": [
+            "世界银行称，截至9月，该机构已有卫生项目覆盖7.42亿人，相当于其2030年覆盖15亿人目标的约49.5%。该统计涵盖世行已有项目进度，新公布的十国计划仍需按各国政策、预算和实施情况分别核验。"
+          ],
+          "sourceUrls": [
+            "https://www.worldbank.org/en/news/press-release/2026/12/12/ten-countries-announce-new-compacts-to-strengthen-health-systems"
+          ]
+        }
+      ],
+      "details": [
+        "坦桑尼亚卫生部副部长在论坛介绍了五年计划。当地《公民报》报道，该国拟到2030年将统筹医保覆盖率从15.3%提高到至少35%，相当于至少提高19.7个百分点。家庭自付支出占比拟由28%降至约10%。",
+        "按照世界银行发布的计划摘要，塞内加尔拟在2029年前将国家预算中的卫生支出比重提高到15%，并把居民自付占卫生总支出的份额降低5个百分点。喀麦隆承诺建立医疗质量标准、外部评估和机构认证体系。",
+        "世界银行称，截至9月，该机构已有卫生项目覆盖7.42亿人，相当于其2030年覆盖15亿人目标的约49.5%。该统计涵盖世行已有项目进度，新公布的十国计划仍需按各国政策、预算和实施情况分别核验。"
+      ]
+    },
+    {
+      "id": "nyc-liang-family-court-instigation-argument-rejected-20261211",
+      "level": "A",
+      "channel": "社会、文化与公共政策",
+      "region": "北美",
+      "title": "纽约梁杰财案法官驳回一项因果主张",
+      "summary": "纽约布鲁克林家庭法院法官12月11日认为，市方现有论证不足以说明一名未成年被告引发后来导致梁杰财死亡的冲突。该被告仍被羁押，其他指控有待审理。",
+      "source": "ABC7纽约",
+      "url": "https://abc7ny.com/post/jacky-liang-subway-beating-death-judge-weighs-trial-delay-15-year-old-suspect/20146045/",
+      "sources": [
+        {
+          "name": "美联社经NBC纽约发布，报道法院及辩方陈述",
+          "url": "https://www.nbcnewyork.com/brooklyn/girl-involved-nyc-subway-fight-chef-death-remain-behind-bars/6584077/"
+        }
+      ],
+      "topic": {
+        "id": "nyc-liang-jie-cai-subway-case",
+        "label": "纽约梁杰财遇害案与地铁公共安全"
+      },
+      "reported": "2026-12-11",
+      "event": "2026年12月11日，布鲁克林家庭法院开庭",
+      "update": "前次听证延期后，法官审阅侦探证词并驳回市方关于该未成年被告引发致命冲突的论证。",
+      "crossWindow": true,
+      "status": "未成年被告的其余指控仍待事实认定，羁押安排仍待后续听证。",
+      "background": "11月25日地铁车厢发生冲突，梁杰财随后在布鲁克林站台遭殴打，12月4日死亡。案件分在家庭法院和成人刑事程序处理。",
+      "why": "车厢内行为与站台致命殴打之间的关联，是判断不同被告责任的一项争点。此次听证只处理一名未成年被告的相关论证和羁押安排。",
+      "impactScope": "本次认定涉及家庭法院审理的一名未成年被告，其他被告的案件仍各自推进。",
+      "impact": "法院当日未准予释放，辩方可以补充家庭监管等具体安排，供法院随后审查。",
+      "watch": "据庭审报道，法院拟于纽约当地时间12月14日14:30复核羁押安排。",
+      "evidence": "ABC7记者和美联社各自报道庭审。监控录像尚未公开，车厢片段依据庭上引用的侦探证词。",
+      "contextSources": {
+        "background": [
+          "https://abc7ny.com/post/jacky-liang-subway-beating-death-judge-weighs-trial-delay-15-year-old-suspect/20146045/",
+          "https://www.nbcnewyork.com/brooklyn/girl-involved-nyc-subway-fight-chef-death-remain-behind-bars/6584077/"
+        ],
+        "why": [
+          "https://abc7ny.com/post/jacky-liang-subway-beating-death-judge-weighs-trial-delay-15-year-old-suspect/20146045/",
+          "https://www.nbcnewyork.com/brooklyn/girl-involved-nyc-subway-fight-chef-death-remain-behind-bars/6584077/"
+        ],
+        "impactScope": [
+          "https://abc7ny.com/post/jacky-liang-subway-beating-death-judge-weighs-trial-delay-15-year-old-suspect/20146045/",
+          "https://www.nbcnewyork.com/brooklyn/girl-involved-nyc-subway-fight-chef-death-remain-behind-bars/6584077/"
+        ],
+        "impact": [
+          "https://abc7ny.com/post/jacky-liang-subway-beating-death-judge-weighs-trial-delay-15-year-old-suspect/20146045/",
+          "https://www.nbcnewyork.com/brooklyn/girl-involved-nyc-subway-fight-chef-death-remain-behind-bars/6584077/"
+        ],
+        "evidence": [
+          "https://abc7ny.com/post/jacky-liang-subway-beating-death-judge-weighs-trial-delay-15-year-old-suspect/20146045/",
+          "https://www.nbcnewyork.com/brooklyn/girl-involved-nyc-subway-fight-chef-death-remain-behind-bars/6584077/"
+        ]
+      },
+      "updateId": "liang-family-court-instigation-ruling-dec11",
+      "sections": [
+        {
+          "title": "法院审查的是哪一段行为",
+          "paragraphs": [
+            "ABC7报道，法官审阅了纽约市警探对车厢监控录像所作的证词，认为市方现有材料未能说明这名未成年被告引发后来致死的冲突。美联社报道，该被告被指控的行为包括威吓和企图袭击，市方并未指控其参与站台上的致命殴打。",
+            "美联社报道，另外两名涉案人员被指走出车厢后在站台殴打梁杰财。其中一人的案件仍由家庭法院处理，另一人被控谋杀并进入成人刑事程序。不同被告所涉指控和程序各有区别。"
+          ],
+          "sourceUrls": [
+            "https://abc7ny.com/post/jacky-liang-subway-beating-death-judge-weighs-trial-delay-15-year-old-suspect/20146045/",
+            "https://www.nbcnewyork.com/brooklyn/girl-involved-nyc-subway-fight-chef-death-remain-behind-bars/6584077/"
+          ]
+        },
+        {
+          "title": "为什么还要复核羁押",
+          "paragraphs": [
+            "法官当日未立即释放这名未成年被告，并表示愿审查其律师和家属能否提供适当服务，包括宵禁监督。据ABC7报道，原定事实认定程序至少再延一周，下一次羁押审查拟在当地时间周一下午进行。"
+          ],
+          "sourceUrls": [
+            "https://abc7ny.com/post/jacky-liang-subway-beating-death-judge-weighs-trial-delay-15-year-old-suspect/20146045/",
+            "https://www.nbcnewyork.com/brooklyn/girl-involved-nyc-subway-fight-chef-death-remain-behind-bars/6584077/"
+          ]
+        }
+      ],
+      "details": [
+        "ABC7报道，法官审阅了纽约市警探对车厢监控录像所作的证词，认为市方现有材料未能说明这名未成年被告引发后来致死的冲突。美联社报道，该被告被指控的行为包括威吓和企图袭击，市方并未指控其参与站台上的致命殴打。",
+        "美联社报道，另外两名涉案人员被指走出车厢后在站台殴打梁杰财。其中一人的案件仍由家庭法院处理，另一人被控谋杀并进入成人刑事程序。不同被告所涉指控和程序各有区别。",
+        "法官当日未立即释放这名未成年被告，并表示愿审查其律师和家属能否提供适当服务，包括宵禁监督。据ABC7报道，原定事实认定程序至少再延一周，下一次羁押审查拟在当地时间周一下午进行。"
+      ]
+    },
+    {
+      "id": "china-national-winter-weather-five-provinces-level-four-20261212",
+      "level": "B",
+      "channel": "环境与气候",
+      "region": "中国",
+      "title": "国家对皖豫鄂湘黔启动雨雪冰冻四级响应",
+      "summary": "国家防灾减灾救灾委员会、应急管理部12月12日18时对安徽、河南、湖北、湖南和贵州启动国家低温雨雪冰冻灾害四级应急响应。",
+      "source": "应急管理部经新华网发布",
+      "url": "https://www.xinhuanet.com/20261212/21ffa39d5e424db9936c739c368a5f64/c.html",
+      "sources": [
+        {
+          "name": "中国新闻网，报道河南省此前独立启动的省级响应",
+          "url": "https://www.chinanews.com.cn/sh/2026/12-11/10747085.shtml"
+        },
+        {
+          "name": "新华网，报道交通运输部门的防御部署",
+          "url": "https://www.xinhuanet.com/politics/20261212/f61d90595eb540319f1d3fd384ba8d9a/c.html"
+        }
+      ],
+      "topic": {
+        "id": "china-winter-storms-202612",
+        "label": "中国中东部雨雪冰冻"
+      },
+      "reported": "2026-12-12",
+      "event": "2026年12月12日北京时间18:00，国家层面启动应急响应",
+      "update": "两部门明确启动国家减灾响应的五省范围，并派工作组赴河南。",
+      "crossWindow": true,
+      "eventAt": "2026-12-12T18:00:00+08:00",
+      "reportedAt": "2026-12-12T19:02:33+08:00",
+      "details": [
+        "国家层面在12月12日18时启动响应并派工作组赴河南。河南省此前已于11日15时启动省级应急响应，并要求加强高速、轨道交通、铁路和民航等环节运行管控，做好除雪及滞留人员保障。",
+        "部门通报预计14日至15日为降雪较强的时段，湖北、湖南西部和中北部、贵州东部等地部分地区可能出现冻雨或冰粒。预报时段与范围会随天气演变更新。此次国家减灾响应、此前气象部门三级应急响应和交通运输部门防御响应各有执行体系。"
+      ],
+      "evidence": "国家响应范围、级别及时间来自应急管理部发布文字。中新网另行报道省级行动。降雪和冻雨时段为预报。",
+      "eventIdentity": {
+        "subject": "国家防灾减灾救灾委员会与应急管理部",
+        "action": "对安徽河南湖北湖南贵州启动国家低温雨雪冰冻灾害四级应急响应",
+        "date": "2026-12-12",
+        "sourceUrl": "https://www.xinhuanet.com/20261212/21ffa39d5e424db9936c739c368a5f64/c.html"
+      },
+      "updateId": "national-winter-weather-five-provinces-level4-dec12"
+    }
+  ],
+  "coverage": {
+    "included": [
+      "医学与生命科学",
+      "社会、文化与公共政策",
+      "环境与气候"
+    ],
+    "gaps": [
+      "12频道、11地区、72小时为部分覆盖。"
+    ]
+  },
+  "market": [
+    {
+      "title": "美东12月11日收盘：标普500涨0.28%至7,066.17点，纳斯达克综合指数涨1.09%，道指跌0.31%。",
+      "url": "https://live.euronext.com/en/financial-news/us-stocks-end-mostly-higher-and-bonds-gain-oil-drops"
+    }
+  ],
+  "schedule": [
+    {
+      "title": "北京时间12月14日07:50，日本央行发布短观调查；日本央行12月17至18日召开货币政策会议。",
+      "url": "https://www.boj.or.jp/en/about/calendar"
+    },
+    {
+      "title": "北京时间12月15日21:30，美国劳工统计局发布11月生产者价格指数。",
+      "url": "https://www.bls.gov/schedule/2026/12_sched_list.htm"
+    },
+    {
+      "title": "12月16至17日，欧洲央行理事会召开货币政策会议，17日举行记者会。",
+      "url": "https://www.ecb.europa.eu/events/calendar/mgcgc/html/index.en.html"
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 3
+  }
+}
