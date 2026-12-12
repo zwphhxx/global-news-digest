@@ -87,7 +87,10 @@ def inventory(records, lead, catalog, examples, *, files=None):
         hints = [g["term"] for g in r["body"].get("glossary", []) if g.get("term") in terms]
         hints.sort(key=lambda t: (t not in examples, t not in title))
         used.update(hints[:3])
-        rows.append({"id": key, "title": title, "time": i["windowEnd"], "kind": i["kind"],
+        paragraphs = (t for block in r.get("reading", {}).get("blocks", [])
+                      for part in block.get("rows", []) for t in part.get("text", []) if isinstance(t, str))
+        length = len(i.get("summary") or "") + sum(map(len, paragraphs))
+        rows.append({"minutes": max(1, (length + 399) // 400), "id": key, "title": title, "time": i["windowEnd"], "kind": i["kind"],
                      "tags": tags(title, i.get("channel"), i["kind"]), "level": i.get("importance"),
                      "terms": hints[:3], "source": token(refs[0]), "keys": sorted(identities),
                      **preview(i, files)})

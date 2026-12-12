@@ -127,6 +127,9 @@
       img.src=(proxy?"https://zwphhxx.github.io/global-news-media":"https://global-news-vercel.vercel.app")+path;
       return;
     }
+    if(img.classList.contains("discovery-image")){
+      img.parentElement.querySelector(".photo-name")?.remove();
+    }
     const hero=img.closest(".immersive,.cover");
     if(!hero || img.classList.contains("thumb")){img.remove();return}
     hero.classList.add("plain");
@@ -235,6 +238,134 @@
       '<div class="progress" id="steps" role="group" aria-label="本组阅读进度"></div>'+
       '<div id="preview"></div></section>';
   }
+  // Each sidebar belongs to this response. No second fetch or synthetic data.
+  function readingContext(data) {
+    const {item,reading:r={},body={}}=data;
+    const sections=[];
+    const text=s=>typeof s==="string" && s.trim();
+    const sourceURLs=arr(item.sources).map(s=>s?.url);
+    const cite=refs=>[...new Set(arr(refs))].filter(u=>text(u)&&/^https:\/\/[^/\s]/.test(u)&&sourceURLs.includes(u))
+      .map(u=>link(u,"来源 "+(sourceURLs.indexOf(u)+1)+" ↗")).join("　");
+    function add(title,content,proof=""){
+      if(text(title)&&content)sections.push('<section><h2>'+esc(title)+'</h2>'+content+
+        (proof?'<div class="proof">'+proof+'</div>':'')+'</section>');
+    }
+    const v=r.visual;
+    if(v?.title && v.caption && cite([v.source])){
+      let figure="", proof=cite([v.source]);
+      if(typeof v.diagram==="string" && /^(?:radiant|colombia-venezuela|atlas-[a-z-]+)$/.test(v.diagram)){
+        const path="./diagrams/"+v.diagram+".svg";
+        figure='<a href="'+path+'" target="_blank" rel="noopener"><img src="'+path+'" alt="'+esc(v.title)+'，查看大图"></a>';
+        if(v.diagram!=="radiant")proof+='　'+link("https://www.naturalearthdata.com/","底图 Natural Earth ↗");
+      }else if(!v.diagram){
+        const series=arr(v.series);
+        if(series.length && series.every(s=>text(s?.label)&&arr(s.bars).length>=2 &&
+          s.bars.every(row=>text(row?.[0])&&Number.isFinite(row[1])&&row[1]>=0))){
+          // Keep the same scale for comparable panels. Values are already in display units.
+          const max=Math.max(...series.flatMap(s=>s.bars.map(row=>row[1])));
+          if(max>0)figure=series.map((s,n)=>{
+            const bars=s.bars.map(([label,value])=>'<li><span>'+esc(label)+'</span><b>'+esc(value)+esc(s.unit)+'</b>'+
+              '<meter aria-hidden="true" min="0" max="'+max+'" value="'+value+'"></meter></li>').join("");
+            const content='<ol class="bars">'+bars+'</ol>';
+            const heading=esc(s.headline||s.label);
+            return series.length===1?'<strong>'+heading+'</strong>'+content:
+              '<details'+(n?'':' open')+'><summary>'+esc(s.label)+(s.headline?'　'+esc(s.headline):'')+'</summary>'+content+'</details>';
+          }).join("");
+        }
+      }
+      if(figure)add(v.title,'<figure>'+figure+'<figcaption>'+esc(v.caption)+'</figcaption></figure>',proof);
+    }
+    const timeline=r.timeline;
+    if(timeline?.title){
+      const dates=arr(timeline.rows).map(row=>{
+        const proof=cite(row?.refs);
+        return proof&&text(row.label)&&text(row.text)?'<li><strong>'+esc(row.label)+'</strong><p>'+esc(row.text)+
+          '</p><div class="proof">'+proof+'</div></li>':"";
+      }).filter(Boolean);
+      if(dates.length>=2)add(timeline.title,'<ol class="dates">'+dates.join("")+'</ol>');
+    }
+    const d=r.diagram;
+    if(d?.title && cite(d.refs)){
+      const steps=arr(d.steps).filter(pair=>text(pair?.[0])&&text(pair[1]))
+        .map(([key,value])=>'<li><strong>'+esc(key)+'</strong><p>'+esc(value)+'</p></li>');
+      if(steps.length>=2)add(d.title,'<ol class="'+(d.kind==="flow"?"flow":"compare")+'">'+steps.join("")+'</ol>',cite(d.refs));
+    }
+    // Preserve the filing's original units, period and qualifications.
+    if(!v && item.kind==="company"){
+      const numbers=arr(body.numbers).filter(n=>text(n?.label)&&text(n.display)&&cite([n.sourceUrl]));
+      const rows=numbers.map(n=>[n.label,n.display,n.period]);
+      const refs=numbers.map(n=>n.sourceUrl);
+      if(!rows.length){
+        rows.push(...arr(r.companyBrief?.figures).filter(pair=>text(pair?.[0])&&text(pair[1])));
+        refs.push(arr(item.sources).find(s=>s?.role==="primary")?.url);
+      }
+      if(rows.length && cite(refs))add("公告数据",'<dl>'+rows.map(([name,value,period])=>
+        '<div><dt>'+esc(name)+'</dt><dd>'+esc(value)+(period?'<small>'+esc(period)+'</small>':'')+'</dd></div>').join("")+'</dl>',cite(refs));
+    }
+    const compact=s=>String(s||"").normalize("NFKC").replace(/[\s，。！？、；：,.!?:;“”‘’]/gu,"");
+    const blocks=arr(r.blocks);
+    let seen=compact(item.summary)+blocks.flatMap(b=>arr(b?.rows).flatMap(row=>arr(row?.text))).map(compact).join("");
+    for(const part of [r.primer,r.answer]){
+      if(!text(part?.text))continue;
+      const copy=compact(part.text);
+      if(!copy||seen.includes(copy))continue;
+      const proof=/^https:\/\/(?:en|zh)\.wikipedia\.org\/wiki\/.+/.test(part.wiki)?
+        link(part.wiki,"维基百科 ↗"):cite(part.refs);
+      if(!proof)continue;
+      const question=part.question && !blocks.some(b=>compact(b?.heading)===compact(part.question));
+      add(part===r.primer?(part.term||"事件背景"):(question?part.question:"关键解释"),'<p>'+esc(part.text)+'</p>',proof);
+      seen+=copy;
+    }
+    const series=data.series, id=item.contentId;
+    const steps=arr(series?.steps).filter(s=>valid(s?.contentId)&&text(s.title));
+    const pathLink=s=>'<a href="'+(items.has(s.contentId)?'./read.html?start='+s.contentId:readURL(s.contentId))+'">'+esc(s.title)+'</a>';
+    if(steps.length>=2 && steps.some(s=>s.contentId===id)){
+      const links=steps.map(s=>{
+        const when=Number.isFinite(Date.parse(s.windowEnd))?'<small>'+esc(date(s.windowEnd))+' 收录</small>':'';
+        const current=s.contentId===id;
+        return '<li'+(current?' aria-current="step"':'')+'>'+when+(current?'<strong>'+esc(s.title)+'</strong>':pathLink(s))+'</li>';
+      });
+      add(series.label,'<ol class="dates">'+links.join("")+'</ol>');
+    }else{
+      const others=arr(data.related).filter(s=>valid(s?.contentId)&&s.contentId!==id&&text(s.title));
+      if(others.length)add("同一事件",others.map(s=>'<p>'+pathLink(s)+'</p>').join(""));
+      else if(valid(item.topicId)&&text(item.topicLabel))
+        add("专题追踪",'<a href="./?topic='+item.topicId+'">'+esc(item.topicLabel)+' →</a>');
+    }
+    if(!sections.length && item.kind==="voice"){
+      // Only link evidence that belongs to the current article's published source list.
+      const shown=new Set();
+      function evidence(url,label){
+        if(!text(url)||!sourceURLs.includes(url)||shown.has(url)||!/^https:\/\/[^\s\\]+$/.test(url))return "";
+        try {
+          const ref=new URL(url);
+          if(ref.username||ref.password||!ref.hostname)return "";
+        } catch {return ""}
+        shown.add(url);
+        return link(url,label+" ↗");
+      }
+      if(body.kind==="trend"){
+        const observations=[];
+        for(const row of arr(body.searchObservations)){
+          const stamp=row?.rankTimestamp;
+          if(!text(row?.platform)||!text(row.region)||!text(stamp)||!/(?:Z|[+-]\d\d:\d\d)$/.test(stamp)||
+             !Number.isFinite(Date.parse(stamp)))continue;
+          const source=evidence(row.url,row.region+" · "+row.platform);
+          if(source)observations.push('<p>'+source+'<small>榜单时间　'+esc(date(stamp))+'（北京时间）</small></p>');
+          if(observations.length===4)break;
+        }
+        if(observations.length)add("热榜记录",observations.join(""));
+      }else if(body.kind==="discussion" && body.discussionEvidence){
+        const d=body.discussionEvidence;
+        const comments=arr(d.comments).map(c=>evidence(c?.url,text(c?.actor)?c.actor+" 的评论":"评论原文")).filter(Boolean).slice(0,2);
+        if(comments.length){
+          const links=[evidence(d.originalUrl,"讨论引用的原文"),...comments,evidence(d.threadUrl,"完整讨论")];
+          add("讨论出处",links.filter(Boolean).map(a=>'<p>'+a+'</p>').join(""));
+        }
+      }
+    }
+    return sections.join("");
+  }
   function article(data,row){
     const {item,reading}=data;
     const blocks=arr(reading?.blocks).map(b=>(b.heading?'<h2>'+esc(b.heading)+'</h2>':'')+
@@ -251,15 +382,22 @@
       return '<details'+(!blocks && index===0?' open':'')+'><summary>'+esc(t)+'</summary><p>'+esc(g.text)+'</p>'+
         (g.example?'<p>'+esc(g.example)+'</p>':'')+link(g.url,"词条出处 ↗")+"</details>";
     }).join("");
-    return immersive(data,row,citation?"查看原文出处":blocks?"开始阅读":notes?"了解背景":"查看来源")+'<article id="body" tabindex="-1">'+
+    const context=readingContext(data);
+    return immersive(data,row,citation?"查看原文出处":blocks?"开始阅读":context||notes?"了解背景":"查看来源")+
+      '<article id="body" tabindex="-1"'+(context?' class="with-context"':'')+'>'+
       '<div class="topline"><small>'+tag(row)+'</small>'+button("now","返回封面 ↑")+'</div>'+
-      '<p class="intro">'+esc(item.summary)+'</p>'+citation+blocks+(notes?'<div class="notes">随文读懂'+notes+'</div>':'')+
+      '<div class="story-copy"><h2 class="article-title">'+typeset(row.title)+'</h2>'+
+      '<p class="intro">'+esc(item.summary)+'</p>'+citation+blocks+'</div>'+
+      (context?'<aside class="reading-context" aria-label="延伸阅读">'+context+'</aside>':'')+
+      '<div class="article-tail">'+(notes?'<div class="notes">随文读懂'+notes+'</div>':'')+
       (citation && item.sources.length===1?'':'<details><summary>报道依据与原文</summary><ol>'+sourceList+'</ol></details>')+
-      '<div class="actions"><a href="'+readURL(row.id)+'">查看完整报道、图表与修订记录 →</a>'+button("explore","探索其他领域")+
-      '</div></article><section id="next" class="reading-end"></section>';
+      '<div class="actions"><a href="'+readURL(row.id)+'">完整报道与修订记录 →</a>'+button("explore","探索其他领域")+
+      '</div></div></article><section id="next" class="reading-end"></section>';
   }
   function nav(type) {
+    progressObserver.disconnect();
     mode=type;
+    $("reading-progress").value=0;
     document.body.dataset.mode=mode;
     document.body.classList.remove("on-cover","reading");
     pinned?.remove();pinned=null;
@@ -267,14 +405,21 @@
   }
   function remember() {
     if(!current || mode!=="now" || !$("body") || paused) return;
-    memory.resume={id:current.id,y:Math.round(scrollY),group};
+    memory.resume={id:current.id,y:Math.round(scrollY),group,only:prefs.only};
     save();
     history.replaceState(memory.resume,"");
   }
   function headerState(){
     document.body.classList.toggle("on-cover",!!current && scrollY<32);
+    if(!current)return;
+    const article=$("body");
+    const length=article.offsetTop+article.offsetHeight-innerHeight;
+    $("reading-progress").value=scrollY<=0?0:scrollY>=length-1?100:Math.floor(100*scrollY/length);
   }
+  window.addEventListener("resize",headerState);
+  const progressObserver=new ResizeObserver(headerState);
   async function show(row,restore=0,replace=false,sequence=[]) {
+    if(mode!=="now"&&!replace)saveDirectory();
     remember();
     const request=++serial;
     paused=false;
@@ -289,6 +434,7 @@
         data.item.withdrawn || data.item.windowEnd!==row.time)throw Error("文章已更新");
       stream.innerHTML=article(data,row);
       current=row;
+      progressObserver.observe($("body"));
       document.body.classList.add("reading");
       syncBookmark();
       group=arr(sequence).filter(id=>items.has(id)).slice(0,groupSize);
@@ -296,7 +442,7 @@
       prefs.streak=prefs.lastTag===row.tags[0]?prefs.streak+1:1;
       prefs.lastTag=row.tags[0];
       renderNext();
-      memory.resume={id:row.id,y:restore,group};
+      memory.resume={id:row.id,y:restore,group,only:prefs.only};
       save();
       const url="./read.html?start="+row.id;
       history[replace?"replaceState":"pushState"](memory.resume,"",url);
@@ -319,41 +465,141 @@
     }).join("");
     return cards ? '<section><h2>随刊词条</h2>'+cards+'</section>' : "";
   }
-  function catalog(type) {
-    remember();serial++;current=null;
-    nav(type);
-    const options=list(false,null);
-    const magazine=type==="magazine";
-    document.title=(magazine?"本期选读":"探索")+" · GND";
-    if(magazine){
-      const withPhoto=options.slice(0,6).findIndex(c=>c.row.photo);
-      if(withPhoto>0)options.unshift(...options.splice(withPhoto,1));
-    }
-    const resume=memory.resume && items.get(memory.resume.id);
-    const filters=["",...fields()].map(t=>'<button data-act="only:'+esc(t)+'" aria-pressed="'+(prefs.only===t)+'">'+esc(t||"全部")+'</button>').join("");
-    const heading=magazine?'<h1>本期选读 <span>THE EDITION</span></h1><small>'+esc(date(inventory.asOf))+' 更新</small>':
-      '<h1>发现新话题</h1><a href="./?search=1">搜索</a>';
-    const choices='<div class="tags">'+filters+'</div>';
-    stream.innerHTML='<section class="catalog"><div class="topline">'+heading+'</div>'+
-      (magazine?'<div id="feature"></div>':"")+
-      (resume?button("resume","上次读到　"+resume.title,"label"):"")+choices+
-      '<div class="grid">'+options.slice(0,12).map(({row})=>'<button class="story" data-act="open:'+row.id+'">'+
-      previewImage(row)+'<small>'+tag(row)+'</small><strong>'+esc(row.title)+'</strong></button>').join("")+'</div>'+
-      (!options.length?'<p>此范围暂无更多未读内容。可选择其他领域或查看<a href="./?view=all&amp;r=24h">全部新闻</a>。</p>':'')+knowledge()+'</section>';
-    if(type==="magazine" && options[0]) {
-      const first=options[0].row,ver=serial;
-      json(readURL(first.id)+"item.json").then(data=>{
-        if(ver!==serial || data.item?.contentId!==first.id || data.item.canonicalId ||
-          data.item.withdrawn || data.item.windowEnd!==first.time)return;
-        const target=stream.querySelector(".grid");
-        target.firstElementChild?.remove();
-        $("feature").innerHTML=magazineCover(data,first);
-        const img=$("feature").querySelector("img");
-        if(img)fitImage(img);
-      }).catch(()=>{});
-    }
-    window.scrollTo(0,0);
+  const narrow=matchMedia("(max-width: 880px)");
+  let directory=null;
+  function filters(active,isExplore){
+    const all=fields();
+    const first=[...(prefs.personal?prefs.favorites:[]),"科技","经济","商业"].filter(t=>all.includes(t));
+    const top=[...new Set(first)].slice(0,3);
+    const choices=isExplore?["",...top,"saved",...all.filter(t=>!top.includes(t))]:["",...all];
+    return '<div class="tags" aria-label="选择领域">'+choices.map(t=>
+      '<button data-act="only:'+esc(t)+'" aria-pressed="'+(t===active)+'">'+
+      esc(t==="saved"?"已收藏":t||(isExplore?"为你":"全部"))+'</button>').join("")+'</div>';
   }
+  function discoveryMeta(row){
+    const topic=prefs.only && row.tags.includes(prefs.only)?prefs.only:row.tags[0];
+    return esc(topic)+(row.minutes?"　/　"+row.minutes+" 分钟":"");
+  }
+  function discoveryCard(row,large=false){
+    const src=mediaURL(navigator.connection?.saveData?row.thumb:large?row.photo:row.thumb||row.photo);
+    const image=src?'<img class="discovery-image" src="'+esc(src)+'" alt="" '+
+      (large?'fetchpriority="high"':'loading="lazy"')+'>':"";
+    const type=esc(row.brief?"机构原文":desks[row.kind]);
+    const photo=src&&row.photoLabel?'<span class="photo-name">'+esc(row.photoLabel)+'</span>':"";
+    const title='<strong>'+typeset(row.title)+'</strong>';
+    const act='data-act="open:'+row.id+'"';
+    if(large){
+      return '<button class="discover-lead" '+act+'>'+image+
+        '<span class="feature-label">'+(directory.filter==="saved"?"已收藏":type)+'　/　'+esc(prefs.only||row.tags[0])+'</span>'+
+        title+'<span class="feature-foot">'+(row.minutes?row.minutes+' 分钟　·　':"")+esc(date(row.time))+
+        ' 收录'+photo+'</span><span class="circle">'+arrow+'</span></button>';
+    }
+    return '<button class="story" '+act+'><span class="tile"><span>'+type+'</span>'+image+photo+
+      '</span><span><small>'+discoveryMeta(row)+'</small>'+title+'</span></button>';
+  }
+  function rowButton(row){
+    return '<button class="story" data-act="open:'+row.id+'">'+previewImage(row)+
+      '<small>'+tag(row)+'</small><strong>'+esc(row.title)+'</strong></button>';
+  }
+  function drawAlternatives(){
+    const side=$("alternatives");
+    if(!side)return;
+    const rows=directory.rows, n=narrow.matches?2:3;
+    const others=rows.slice(1,1+n);
+    side.innerHTML=others.length?'<div class="alt-head"><h2>'+(directory.filter?"接着读":"换个话题")+
+      '</h2>'+(rows.length>1+n?button("swap","换一组"):"")+'</div>'+
+      '<div class="alt-grid" aria-live="polite">'+others.map(r=>discoveryCard(r)).join("")+'</div>':"";
+    const rest=rows.slice(1+n);
+    $("more-stories").innerHTML=rest.slice(0,directory.count).map(rowButton).join("");
+    $("load-stories").hidden=rest.length<=directory.count;
+  }
+  function discovery(){
+    const {rows,filter}=directory;
+    const saved=filter==="saved";
+    let body;
+    if(rows.length){
+      body='<div class="discover-layout'+(rows.length===1?' single':'')+'">'+discoveryCard(rows[0],true)+
+        '<section class="alternatives" id="alternatives"></section></div>'+
+        '<section class="discover-more"><div class="grid" id="more-stories"></div>'+
+        '<button id="load-stories" data-act="more">更多发现 '+arrow+'</button></section>';
+    }else{
+      body='<section class="nothing"><h2>'+(saved?'近期选读里还没有收藏':'这个领域的近期选读已读完')+
+        '</h2>'+button("only:","看看其他报道 →")+'</section>';
+    }
+    return '<section class="catalog discovery"><div class="discover-head"><h1>今天想读什么？</h1>'+
+      filters(filter,true)+'</div>'+body+(saved?'<a class="all-saved" href="./?view=saved">查看全部收藏 →</a>':knowledge())+'</section>';
+  }
+  function magazine(){
+    const resume=memory.resume && items.get(memory.resume.id);
+    return '<section class="catalog"><div class="topline"><h1>本期选读 <span>THE EDITION</span></h1><small>'+
+      esc(date(inventory.asOf))+' 更新</small></div><div id="feature"></div>'+
+      (resume?button("resume","上次读到　"+resume.title,"label"):"")+filters(directory.filter,false)+
+      '<div class="grid">'+directory.rows.slice(0,12).map(rowButton).join("")+'</div>'+
+      (!directory.rows.length?'<p>此范围暂无更多未读内容。可选择其他领域或查看<a href="./?view=all&amp;r=24h">全部新闻</a>。</p>':'')+
+      knowledge()+'</section>';
+  }
+  function fillFeature(first,ver,y){
+    json(readURL(first.id)+"item.json").then(data=>{
+      if(ver!==serial || data.item?.contentId!==first.id || data.item.canonicalId ||
+        data.item.withdrawn || data.item.windowEnd!==first.time)return;
+      stream.querySelector(".grid").firstElementChild?.remove();
+      $("feature").innerHTML=magazineCover(data,first);
+      const img=$("feature").querySelector("img");
+      if(img)fitImage(img);
+      if(y){
+        const restore=()=>{if(ver===serial)window.scrollTo(0,y)};
+        if(img&&!img.complete){
+          img.addEventListener("load",restore,{once:true});
+          img.addEventListener("error",restore,{once:true});
+        }else restore();
+      }
+    }).catch(()=>{});
+  }
+  // Browser history stores just the visible selection and order, not article bodies.
+  function saveDirectory(push=false){
+    if(mode==="now"||!directory)return;
+    const {rows,filter,count}=directory;
+    const state={mode,filter,count,order:rows.map(r=>r.id),y:Math.round(scrollY)};
+    const url="./read.html?mode="+mode+(filter?"&topic="+encodeURIComponent(filter):"");
+    history[push?"pushState":"replaceState"](state,"",url);
+  }
+  function catalog(type,filter="",push=false,restore=null){
+    remember();
+    serial++;current=null;candidate=null;
+    nav(type);
+    const explore=type==="explore";
+    if(!fields().includes(filter)&&!(explore&&filter==="saved"))filter="";
+    prefs.only=filter==="saved"?"":filter;
+    prefs.omit=[];
+    let rows;
+    if(filter==="saved"){
+      rows=(bookmarks()?.items||[]).slice().reverse().map(id=>items.get(id)).filter(Boolean);
+    }else{
+      rows=list(false,null).map(c=>c.row);
+      if(explore)rows=discoveryOrder(rows,!!filter);
+      else{
+        const photo=rows.slice(0,6).findIndex(r=>r.photo);
+        if(photo>0)rows.unshift(...rows.splice(photo,1));
+      }
+    }
+    if(restore?.order && filter!=="saved"){
+      const before=arr(restore.order).map(id=>items.get(id)).filter(Boolean);
+      const prior=new Set(before.map(r=>r.id));
+      rows=before.concat(rows.filter(r=>!prior.has(r.id)));
+    }
+    directory={rows,filter,count:restore?.count||0};
+    document.title=(explore?"探索":"本期选读")+" · GND";
+    stream.innerHTML=explore?discovery():magazine();
+    if(explore)drawAlternatives();
+    const y=restore?.y||0;
+    if(!explore&&rows[0])fillFeature(rows[0],serial,y);
+    const bar=stream.querySelector(".tags"), selected=bar.querySelector('[aria-pressed="true"]');
+    if(selected)bar.scrollLeft=Math.max(0,selected.offsetLeft-bar.offsetLeft-(bar.clientWidth-selected.clientWidth)/2);
+    stream.focus({preventScroll:true});
+    window.scrollTo(0,y);
+    saveDirectory(push);
+  }
+  narrow.addEventListener("change",()=>{if(mode==="explore")drawAlternatives()});
   function action(value) {
     const [key,arg]=value.split(":");
     if(key==="retry"){location.reload();return}
@@ -382,13 +628,35 @@
       prefs.favorites=prefs.favorites.includes(arg)?prefs.favorites.filter(t=>t!==arg):[...prefs.favorites,arg];
       fieldsUI();save();
     }
-    if(key==="only"){prefs.only=arg;prefs.omit=[];catalog(mode)}
-    if(key==="explore"||key==="magazine"){prefs.only="";prefs.omit=[];catalog(key)}
+    if(key==="only")catalog(mode,arg);
+    if(key==="explore"||key==="magazine"){
+      if(key!==mode&&mode!=="now")saveDirectory();
+      catalog(key,"",key!==mode);
+    }
+    if(key==="swap"&&mode==="explore"){
+      const rows=directory.rows;
+      rows.push(...rows.splice(1,narrow.matches?2:3));
+      drawAlternatives();
+      saveDirectory();
+      stream.querySelector("[data-act=swap]")?.focus({preventScroll:true});
+    }
+    if(key==="more"&&mode==="explore"){
+      const visible=directory.count;
+      directory.count+=8;
+      drawAlternatives();
+      const added=$("more-stories").children[visible];
+      added?.focus({preventScroll:true});
+      added?.scrollIntoView({block:"nearest"});
+      saveDirectory();
+    }
     if(key==="open")show(items.get(arg));
     if(key==="now"||key==="resume"){
       const last=items.get(memory.resume?.id);
       if(current)window.scrollTo(0,0);
-      else show(last||list(false,null)[0]?.row,last?memory.resume.y:0,false,memory.resume?.group);
+      else{
+        prefs.only=last?memory.resume.only||"":"";
+        show(last||list(false,null)[0]?.row,last?memory.resume.y:0,false,memory.resume?.group);
+      }
     }
     if(key==="different"&&candidate){prefs.omit.push(candidate.row.id);renderNext(true)}
     if(key==="copy"){
@@ -435,13 +703,18 @@
   settings.onclose=()=>{
     $("toc").replaceChildren();
     if(mode==="now")renderNext();
-    else catalog(mode);
+    else catalog(mode,directory?.filter||"");
   };
   $("photo").onclose=()=>$("credit").replaceChildren();
   window.addEventListener("pagehide",remember);
   window.addEventListener("popstate",e=>{
     clearTimeout(scrollTimer);
     current=null;
+    if(["explore","magazine"].includes(e.state?.mode)){
+      catalog(e.state.mode,e.state.filter,false,e.state);
+      return;
+    }
+    prefs.only=e.state?.only||"";
     show(items.get(e.state?.id || new URLSearchParams(location.search).get("start")),e.state?.y||0,true,e.state?.group);
   });
   history.scrollRestoration="manual";
@@ -450,8 +723,12 @@
     inventory=data;items=new Map(data.items.map(i=>[i.id,i]));
     const query=new URLSearchParams(location.search), start=query.get("start"),after=query.get("after");
     const last=items.get(memory.resume?.id);
-    if(!start&&!after&&query.get("mode")==="magazine"){catalog("magazine");return}
+    if(!start&&!after&&["magazine","explore"].includes(query.get("mode"))){
+      catalog(query.get("mode"),query.get("topic")||"");
+      return;
+    }
     if(after)prefs.read.push(after);
+    if(!after&&!start&&last)prefs.only=memory.resume.only||"";
     const first=after?list(false,items.get(after)||null)[0]?.row:
       items.get(start)||last||items.get(data.lead)||list()[0]?.row;
     if(start&&!items.has(start))timed("该篇未在近期选读中，已切换到可读内容");

@@ -28,3 +28,24 @@ function chooseReading(rows, current, prefs, now, switchTopic = false) {
   return ranked.sort((a,b)=>b.rank-a.rank || Date.parse(b.row.time)-Date.parse(a.row.time));
 }
 if (typeof module !== "undefined") module.exports = chooseReading;
+
+// Keep the recommendation order as the starting point. Look only within the
+// next handful of choices for a different subject and a distinct photograph.
+function discoveryOrder(rows, filtered=false){
+  const pool=rows.slice(), result=[];
+  while(pool.length){
+    const recent=result.slice(-3);
+    let best=-Infinity,index=0;
+    for(let i=0;i<Math.min(pool.length,12);i++){
+      const row=pool[i];
+      const repeat=recent.some(prev=>prev.tags[0]===row.tags[0]);
+      const duplicate=row.photo && recent.some(prev=>prev.photo===row.photo);
+      const score=-i+(row.photo?5:0)+(row.thumb?1:0)-(duplicate?12:0)-
+        (repeat&&!filtered?7:0)-(recent.at(-1)?.kind===row.kind?2:0);
+      if(score>best){best=score;index=i}
+    }
+    result.push(pool.splice(index,1)[0]);
+  }
+  return result;
+}
+if(typeof module!=="undefined")module.exports.discoveryOrder=discoveryOrder;

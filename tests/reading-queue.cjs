@@ -36,3 +36,15 @@ assert.equal(select(twin,null,prefs,clock)[0].row.id,"1");
 prefs.personal=false;
 assert.equal(select(twin,null,prefs,clock)[0].row.id,"0");
 console.log("Reading inventory validated",ids.size);
+const {discoveryOrder}=select;
+const sampleRows=[
+  {id:'one',tags:['科技'],photo:'a',kind:'news'},
+  {id:'same',tags:['科技'],photo:'a',kind:'news'},
+  {id:'two',tags:['商业'],photo:'b',kind:'company'},
+  {id:'text',tags:['世界'],kind:'voice'}
+];
+assert.deepEqual(discoveryOrder(sampleRows).map(r=>r.id),['one','two','text','same']);
+assert.equal(sampleRows[1].id,'same');
+assert.deepEqual(discoveryOrder([]),[]);
+assert.deepEqual(new Set(discoveryOrder(data.items).map(r=>r.id)),ids);
+assert(data.items.every(r=>Number.isInteger(r.minutes)&&r.minutes>=1));

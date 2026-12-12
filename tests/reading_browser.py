@@ -402,6 +402,98 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Silent, directory=str(root)))
     stream.goto(base+"read.html")
     stream.locator("#next .next").wait_for()
     assert hero.is_visible()
+
+    # Discovery should work with both local and offloaded (unavailable) photos.
+    stream.unroute("**/media/**")
+    stream.emulate_media(color_scheme="light")
+    stream.goto(base+"read.html?mode=explore")
+    lead = stream.locator(".catalog .discover-lead")
+    alternatives = stream.locator(".alternatives .story:visible")
+    lead.wait_for()
+    check_responsive()
+    cards = stream.locator(".catalog .discover-lead, .alternatives .story, .discover-more .story")
+    rows = {r["id"]: r for r in supply["items"]}
+
+    def card_ids(locator):
+        actions = locator.evaluate_all("els => els.map(el => el.dataset.act)")
+        assert actions and all(a and a.startswith("open:") for a in actions), actions
+        ids = [a.split(":", 1)[1] for a in actions]
+        assert len(set(ids)) == len(ids) and set(ids) <= rows.keys(), ids
+        return ids
+
+    def open_card(selected):
+        chosen = card_ids(selected)[0]
+        selected.evaluate("el=>el.scrollIntoView({block:'center',behavior:'instant'})")
+        position = stream.evaluate("scrollY")
+        selected.click()
+        stream.wait_for_function("id=>location.search.includes(id) && !!document.querySelector('#body')", arg=chosen)
+        assert hero.locator("h1").text_content() == rows[chosen]["title"]
+        return chosen, position
+
+    assert alternatives.count() == 3
+    main_id = card_ids(lead)
+    old_group = card_ids(alternatives)
+    card_ids(cards)
+    stream.locator("[data-act=swap]").click()
+    assert card_ids(lead) == main_id
+    assert not set(old_group).intersection(card_ids(alternatives))
+    stream.set_viewport_size({"width":390,"height":844})
+    stream.wait_for_function("document.querySelectorAll('.alternatives .story').length===2")
+    changed = card_ids(cards)
+    chosen, before = open_card(alternatives.last)
+    assert stream.locator("#reading-progress").evaluate("el=>el.max===100 && el.value===0")
+    bookmark.click()
+    assert bookmark.get_attribute("aria-pressed") == "true"
+    stream.evaluate("scrollTo(0,document.documentElement.scrollHeight)")
+    stream.wait_for_function("document.getElementById('reading-progress').value===100")
+    stream.go_back()
+    lead.wait_for()
+    stream.wait_for_function("y=>Math.abs(scrollY-y)<=2", arg=before)
+    assert card_ids(cards) == changed
+    stream.locator("[data-act=more]").click()
+    expanded = card_ids(cards)
+    assert len(expanded) > len(changed) and expanded[:len(changed)] == changed
+    stream.locator(".tags [data-act='only:科技']").click()
+    assert all("科技" in rows[key]["tags"] for key in card_ids(cards))
+    stream.locator(".tags [data-act='only:saved']").click()
+    assert card_ids(cards) == [chosen]
+    stream.locator(".tags [data-act='only:']").click()
+    assert alternatives.count() >= 2
+
+    # The asynchronous magazine cover must not displace the restored list.
+    stream.locator("nav [data-act=magazine]").click()
+    stream.locator(".catalog .cover").wait_for()
+    stream.wait_for_function("Array.from(document.images).every(img=>img.loading==='lazy' || img.complete)")
+    stories = stream.locator(".catalog .grid .story")
+    edition_ids = card_ids(stories)
+    _, before = open_card(stories.last)
+    assert before > 0
+    stream.go_back()
+    stream.locator(".catalog .cover").wait_for()
+    stream.wait_for_function("Array.from(document.images).every(img=>img.loading==='lazy' || img.complete)")
+    stream.wait_for_function("y=>Math.abs(scrollY-y)<=2", arg=before)
+    assert card_ids(stories) == edition_ids
+
+    # Prefer current stories. Keep the real archived edition testable after the
+    # rolling feed expires by listing it only in this browser's inventory.
+    for kind, field in (("timeline", "rows"), ("visual", "series")):
+        examples = [slug for slug, edit in edits.items() if edit.get(kind, {}).get(field)]
+        slug = next((key for key in examples if key in rows), examples[0])
+        data = json.loads((root / "articles" / slug / "item.json").read_bytes())
+        spec = data["reading"][kind]
+        if slug not in rows:
+            item = data["item"]
+            supply["items"].append(dict(id=slug, title=item["displayTitle"], time=item["windowEnd"],
+                                        kind=item["kind"], tags=["世界"], terms=[], keys=[], links=[]))
+            stream.route(base+"reading-supply.json", lambda route: route.fulfill(json=supply))
+        stream.goto(base+"read.html?start="+slug)
+        context = stream.locator("#body .reading-context")
+        context.first.wait_for()
+        text = "".join(context.all_text_contents())
+        assert spec["title"] in text and spec[field][0]["label"] in text, slug
+        check_responsive()
+        if slug not in rows:
+            stream.unroute(base+"reading-supply.json")
     stream.close()
     assert not errors, errors
     browser.close()
