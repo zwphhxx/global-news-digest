@@ -132,6 +132,7 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Silent, directory=str(root)))
     page.evaluate("localStorage.removeItem('gnd.read.v1');localStorage.removeItem('gnd.series.v1')")
     page.goto(base+"articles/"+first["contentId"]+"/")
     page.wait_for_function("document.querySelector('.desk-figure img')?.naturalWidth > 0")
+    assert page.locator(".series-strip summary b").inner_text() == f"1 / {sample['count']}"
     page.locator(".series-strip summary").click()
     assert page.locator(".series-strip li").count() == len(sample["steps"])
     page.locator(".series-end h3 a").click()

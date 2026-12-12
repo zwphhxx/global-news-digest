@@ -697,7 +697,7 @@ function startNews(archive, loadHistory, indexed = false) {
     try {localStorage.setItem("gnd.series.v1",JSON.stringify([...seriesMarks].slice(-150)));} catch {}
     const caption = newCount || (next ? "已有后续" : "最新进展");
     const strip = `<details class="series-strip" data-entry="series">
-      <summary><span>${esc(series.label)}</span><b>${series.start+current} / ${series.count}</b></summary>
+      <summary><span>${esc(series.label)}</span><b>${series.start+current+1} / ${series.count}</b></summary>
       <ol start="${series.start+1}">${steps.map((i,n)=>`<li${current===n?' aria-current="step"':""}>
         <small>${timeText(readTimestamp(i.windowEnd))}　${current===n?"正在读":readIds.has(i.contentId)?"已读":""}</small>
         ${current===n?esc(i.title):contentLink(i)}</li>`).join("")}</ol>
