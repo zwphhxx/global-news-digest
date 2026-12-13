@@ -1,18 +1,15 @@
 """Fetch immutable evidence snapshots, then compare company drafting providers."""
 from datetime import datetime, timezone
 from hashlib import sha256
-from html.parser import HTMLParser
 import json
 import os
 from pathlib import Path
 import re
 import subprocess
-from urllib.parse import urlsplit
-from urllib.request import Request, urlopen
 
+from company_source_intake import normalized, read_original
 from desk_model import request_text
 
-MAX_BYTES = 5_000_000
 SAMPLES = (
     ("上海沿浦", "2026-12-12", "registered",
      "https://static.cninfo.com.cn/finalpage/2026-12-12/1225719939.PDF",
@@ -32,33 +29,6 @@ SAMPLES = (
 )
 
 
-class Text(HTMLParser):
-    def __init__(self):
-        super().__init__(convert_charrefs=True)
-        self.skip = 0
-        self.parts = []
-
-    def handle_starttag(self, tag, attrs):
-        if tag in ("script", "style", "noscript", "svg"):
-            self.skip += 1
-        if tag in ("tr", "p", "li", "h1", "h2", "h3", "div", "section"):
-            self.parts.append("\n")
-
-    def handle_endtag(self, tag):
-        if self.skip and tag in ("script", "style", "noscript", "svg"):
-            self.skip -= 1
-        if tag in ("td", "th", "span"):
-            self.parts.append(" ")
-
-    def handle_data(self, data):
-        if not self.skip:
-            self.parts.append(data)
-
-
-def normalized(text):
-    return re.sub(r"\s+", " ", text).strip()
-
-
 def compact_evidence(text):
     # Chinese PDF text extraction can insert spaces inside words at line breaks.
     return re.sub(r"(?<=[\u3400-\u9fff])\s+(?=[\u3400-\u9fff])", "", normalized(text))
@@ -66,25 +36,7 @@ def compact_evidence(text):
 
 def document(sample):
     issuer, published, stage, url, focus, amount_patterns = sample
-    req = Request(url, headers={"User-Agent": "GlobalNewsDigest evidence replay (contact: https://github.com/zwphhxx/global-news-digest)"})
-    with urlopen(req, timeout=24) as response:
-        if urlsplit(response.url).hostname != urlsplit(url).hostname:
-            raise ValueError("Unexpected redirect host")
-        raw = response.read(MAX_BYTES + 1)
-        mime = response.headers.get_content_type()
-        charset = response.headers.get_content_charset() or "utf-8"
-    if not raw or len(raw) > MAX_BYTES:
-        raise ValueError("Invalid document size")
-    if raw.startswith(b"%PDF-"):
-        text = subprocess.run(["pdftotext", "-layout", "-", "-"], input=raw,
-                              capture_output=True, check=True, timeout=20).stdout.decode()
-    elif mime in ("text/html", "application/xhtml+xml"):
-        parser = Text()
-        parser.feed(raw.decode(charset, "replace"))
-        text = "".join(parser.parts)
-    else:
-        raise ValueError("Unsupported document format")
-    body = normalized(text)
+    body, source_hash, _ = read_original(url)
     matches = list(re.finditer(focus, body, re.I))
     if not matches:
         raise ValueError("Document does not contain expected subject")
@@ -100,7 +52,7 @@ def document(sample):
     if not all(re.search(pattern, excerpts, re.I) for pattern in amount_patterns):
         raise ValueError("Required monetary evidence missing from source")
     return {"issuer": issuer, "published": published, "url": url,
-            "source_sha256": sha256(raw).hexdigest(), "excerpts": excerpts,
+            "source_sha256": source_hash, "excerpts": excerpts,
             "retrieved_at": datetime.now(timezone.utc).isoformat()}
 
 
@@ -138,6 +90,10 @@ def assess(result, snapshot, sample):
         numbers = set(re.findall(r"([\d,]+)\s*万", prose))
         if not {"2000", "1200"} <= {n.replace(",", "") for n in numbers}:
             reasons.append("amount_in_copy")
+        cleaned = re.sub(r"(?<=\d),(?=\d)", "", body)
+        funding_clauses = [clause for clause in re.split(r"[，。；;]", cleaned) if re.search(r"1200\s*万", clause)]
+        if not funding_clauses or not all(re.search(r"拟|计划|认缴", clause) for clause in funding_clauses):
+            reasons.append("proposed_funding")
     elif snapshot["issuer"] == "圣戈班":
         if not re.search(r"7\.28\s*亿欧元|72,?800\s*万欧元|728\s*百万欧元", body) or "企业价值" not in body:
             reasons.append("amount_in_copy")
@@ -175,7 +131,9 @@ def main():
             "stage 填 signed、registered、approved、closed、proposed 或 other。"
             "当公告称已达成交易协议（如 has agreed to acquire 或 entered into a definitive agreement）填 signed。"
             "仍在提议或讨论才填 proposed，监管获批填 approved，尚待交割不得填 closed。"
-            "写作时按公告区分投资额、对价、企业价值和合并后资产。若已获审批但交割仍待完成，写明预计交割时间。"
+            "写作时按公告区分投资额、对价、企业价值和合并后资产。"
+            "若原文说拟出资，正文同一句写明拟出资，不要将认缴或注册资本写成已经支付的资金。"
+            "若已获审批但交割仍待完成，写明预计交割时间。"
             "quote 必须从原文逐字复制一段支持本次关键进展的句子。"
             "amounts 每个元素逐字摘录一项公告原文中的核心金额及币种和单位。子公司登记稿填注册资本及上市公司出资额，"
             "签约稿填已披露的交易金额或企业价值。获监管批准稿仅填本公告重申的交易金额。未披露返回空数组。"
