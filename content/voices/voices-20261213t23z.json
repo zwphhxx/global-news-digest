@@ -1,0 +1,859 @@
+{
+  "schema": "GLOBAL_VOICE_REPORT_V1",
+  "id": "voices-20261213t23z",
+  "editorialRulesVersion": "gnd-editorial-v1",
+  "windowStart": "2026-12-13T22:58:09+00:00",
+  "windowEnd": "2026-12-13T23:21:12+00:00",
+  "observedIds": [
+    "trend:SG:real madrid",
+    "trend:ZA:napoli",
+    "trend:ZA:napoli fc",
+    "trend:ZA:porto fc",
+    "trend:ZA:marcus rashford",
+    "trend:ZA:man united fixtures",
+    "trend:ZA:marseille fc",
+    "trend:AU:michael palin monty python feud",
+    "trend:AU:chiefs",
+    "trend:AU:ac milan",
+    "trend:AU:chicago bears",
+    "trend:AU:premier league table",
+    "trend:AU:boxing tim tszyu fight",
+    "trend:AU:49ers vs rams",
+    "trend:AU:commanders vs texans",
+    "https://news.ycombinator.com/item?id=50881180",
+    "https://news.ycombinator.com/item?id=50880412",
+    "https://news.ycombinator.com/item?id=50880582",
+    "trend:baidu:特朗普：将为g20与会政要举行晚宴",
+    "trend:baidu:8省区部分地区有大到暴雪",
+    "trend:baidu:甘肃会宁5.8级地震",
+    "trend:baidu:用gpt-6.3astra做文旅宣传片",
+    "trend:baidu:日本相机在中国卖不动了",
+    "trend:baidu:一首“睡觉诗”登上省级期刊引争议",
+    "trend:baidu:违规销售成瘾性处方药涉事药店被立案",
+    "trend:US:isaiah likely",
+    "trend:US:club de fútbol cruz azul",
+    "trend:US:pascal siakam",
+    "trend:US:clavicular",
+    "trend:US:skattebo",
+    "trend:US:natalie portman",
+    "trend:US:uh basketball",
+    "trend:US:meghan markle harry surprise outing",
+    "trend:US:mercy miller",
+    "trend:US:mike evans",
+    "trend:GB:g20 countries",
+    "trend:GB:jurjen van der velde",
+    "trend:GB:tube strikes 2026",
+    "trend:GB:goldie hawn",
+    "trend:GB:pacers vs pistons",
+    "trend:GB:fc porto vs estrela amadora",
+    "trend:GB:jude bellingham",
+    "trend:GB:vinícius júnior",
+    "trend:GB:carlos espí",
+    "trend:GB:arda güler",
+    "trend:JP:問責決議",
+    "trend:JP:表彰台独占",
+    "trend:JP:片岡信和",
+    "trend:JP:マクドナルド",
+    "trend:JP:及川雅貴",
+    "trend:JP:cdtv",
+    "trend:JP:49ers 対 ラムズ",
+    "trend:JP:gpt-6",
+    "trend:JP:ヤクルト",
+    "trend:JP:株価",
+    "trend:IN:temperature",
+    "trend:IN:mumbai airport",
+    "trend:IN:delhi temperature",
+    "trend:IN:carlos espí",
+    "trend:IN:bengaluru news",
+    "trend:IN:arda güler",
+    "trend:IN:mumbai news",
+    "trend:IN:new delhi news",
+    "trend:BR:club athletico paranaense",
+    "trend:BR:renata saldanha",
+    "trend:BR:br-101",
+    "trend:BR:terremoto",
+    "trend:BR:daniel ortega",
+    "trend:BR:benefício de prestação continuada",
+    "trend:BR:bulls x rockets",
+    "trend:BR:alianza lima",
+    "trend:BR:serra das araras",
+    "trend:BR:avião comercial",
+    "trend:HK:real madrid vs osasuna",
+    "trend:TW:thứ hạng của crystal palace gặp man utd",
+    "trend:TW:klasemen crystal palace vs manchester united f.c.",
+    "trend:TW:天氣",
+    "trend:TW:thời tiết",
+    "trend:TW:ลำดับของ คริสตัลพาเลซ พบ แมนยู",
+    "trend:TW:weather",
+    "trend:TW:สภาพอากาศ",
+    "trend:TW:皇家馬德里 對 奧薩蘇納",
+    "trend:TW:madrid vs osasuna",
+    "trend:TW:阮慕驊",
+    "trend:DE:ترتيبات ريال مدريد – أوساسونا",
+    "trend:DE:steven spielberg",
+    "trend:DE:peter wright",
+    "trend:DE:jude bellingham",
+    "trend:DE:real madrid spiele",
+    "trend:DE:hamburg schnee",
+    "trend:DE:nfl playoff picture",
+    "trend:DE:arda güler",
+    "trend:DE:nfl heute",
+    "trend:DE:nfl tabelle",
+    "trend:FR:bulls – rockets",
+    "trend:FR:carlos espi",
+    "trend:FR:l1",
+    "trend:FR:calendrier ligue 1",
+    "trend:FR:classement ssc napoli – ac milan",
+    "trend:FR:classement serie a",
+    "trend:FR:pacers – pistons",
+    "trend:FR:explosions usine serbie",
+    "trend:FR:le phoceen",
+    "trend:FR:carlos vicens",
+    "trend:KR:약",
+    "trend:KR:미국 대 자메이카",
+    "trend:KR:포르투 대 이스트렐라 아마도라",
+    "trend:KR:real madrid đấu với osasuna",
+    "trend:KR:arsenal f.c. vs afc bournemouth standings",
+    "trend:KR:crystal palace f.c. vs manchester united f.c. standings",
+    "trend:KR:신탁",
+    "trend:KR:la liga",
+    "trend:KR:앨리스 황",
+    "trend:KR:реал мадрид – осасуна",
+    "trend:MX:49ers contra los angeles rams",
+    "trend:MX:steven spielberg",
+    "trend:MX:bulls - rockets",
+    "trend:MX:daniel ortega",
+    "trend:MX:endrick",
+    "trend:MX:colo colo",
+    "trend:MX:nuevas reglas para transferencias bancarias",
+    "trend:MX:epicentro",
+    "trend:MX:posiciones de ssc napoli contra ac milan",
+    "trend:MX:jude bellingham",
+    "trend:CA:fox",
+    "trend:CA:john cena",
+    "trend:CA:superbowl 2027",
+    "trend:CA:harper murray",
+    "trend:CA:andy reid",
+    "trend:CA:alianza lima vs universitario",
+    "trend:CA:jaylin williams",
+    "trend:CA:meteor shower tonight",
+    "trend:CA:blue jackets vs rangers",
+    "trend:CA:rockets vs bulls",
+    "trend:SG:usa vs jamaica",
+    "trend:SG:hoffenheim vs bayern munich standings",
+    "trend:SG:napoli vs milan",
+    "trend:ZA:kylian mbappé",
+    "trend:ZA:vinícius júnior",
+    "trend:ZA:arda güler",
+    "trend:ZA:thunder vs raptors",
+    "trend:ZA:nfl",
+    "trend:AU:bulls vs rockets",
+    "trend:AU:western bulldogs",
+    "trend:AU:pacers vs pistons",
+    "trend:AU:goldie hawn",
+    "trend:AU:the bold and the beautiful",
+    "trend:AU:mitch marsh ipl retirement",
+    "trend:AU:seahawks vs giants",
+    "https://news.ycombinator.com/item?id=50879862",
+    "trend:baidu:习近平抵达美国迈阿密出席g20峰会",
+    "trend:baidu:特朗普发文欢迎后补充专机抵达画面",
+    "trend:baidu:从apec到g20 中国方案汇聚发展合力",
+    "trend:baidu:“之后开车前不会要先看30秒广告吧”",
+    "trend:baidu:最强厄尔尼诺的短期麻烦与不可逆影响",
+    "trend:baidu:六道白烟寄哀思 战鹰奋飞慰忠魂",
+    "trend:baidu:光伏板辐射大、快充伤电池？谣言",
+    "trend:baidu:景区回应演员大雪中跳水",
+    "trend:baidu:雨果首夺wtt总决赛冠军",
+    "trend:baidu:央视曝光后苏州连夜核查处置",
+    "trend:baidu:“我是人民警察 不会害你”",
+    "trend:US:kaelon black",
+    "trend:US:clippers vs spurs",
+    "trend:US:drew brees",
+    "trend:GB:olympus has fallen",
+    "trend:GB:serica energy",
+    "trend:JP:マック 鬼 滅 の 刃",
+    "trend:JP:山口組",
+    "trend:JP:alianza lima - universitario",
+    "trend:JP:長崎市天気",
+    "trend:JP:伊藤あおい",
+    "trend:BR:giovanna ewbank",
+    "trend:BR:colo colo x",
+    "trend:HK:天氣預報",
+    "trend:TW:馬刺 對 快艇",
+    "trend:TW:喬丹·普爾",
+    "trend:DE:angelina jolie",
+    "trend:DE:recep ivedik 8 izle",
+    "trend:FR:spurs – clippers",
+    "trend:MX:clima guadalajara",
+    "trend:MX:green bay",
+    "trend:MX:periodismo deportivo",
+    "trend:MX:coordinadora nacional de trabajadores de la educación",
+    "trend:MX:alianza lima",
+    "trend:MX:independiente santa fe",
+    "trend:CA:ducks vs maple leafs",
+    "trend:CA:clippers vs spurs",
+    "trend:CA:angelina jolie",
+    "trend:CA:niners",
+    "trend:CA:rj barrett",
+    "trend:CA:stephen harper",
+    "https://news.ycombinator.com/item?id=50880229",
+    "https://news.ycombinator.com/item?id=50880426",
+    "https://news.ycombinator.com/item?id=50879699",
+    "https://news.ycombinator.com/item?id=50881179"
+  ],
+  "coverage": {
+    "selectionVersion": 4,
+    "statements": 1,
+    "trends": 41,
+    "discussions": 8,
+    "sourcesRead": 38,
+    "sourcesTotal": 38,
+    "unavailable": [],
+    "sourceChecks": {
+      "un-sg": {
+        "status": "observed",
+        "observedAt": "2026-12-13T23:21:12+00:00",
+        "candidates": 0
+      },
+      "google": {
+        "status": "observed",
+        "observedAt": "2026-12-13T23:21:12+00:00",
+        "candidates": 0
+      },
+      "openai": {
+        "status": "observed",
+        "observedAt": "2026-12-13T23:21:12+00:00",
+        "candidates": 0
+      },
+      "fed": {
+        "status": "observed",
+        "observedAt": "2026-12-13T23:21:12+00:00",
+        "candidates": 0
+      },
+      "fed-policy": {
+        "status": "observed",
+        "observedAt": "2026-12-13T23:21:12+00:00",
+        "candidates": 0
+      },
+      "ecb": {
+        "status": "observed",
+        "observedAt": "2026-12-13T23:21:12+00:00",
+        "candidates": 0
+      },
+      "boj": {
+        "status": "observed",
+        "observedAt": "2026-12-13T23:21:12+00:00",
+        "candidates": 0
+      },
+      "statcan": {
+        "status": "observed",
+        "observedAt": "2026-12-13T23:21:12+00:00",
+        "candidates": 0
+      },
+      "un-geneva": {
+        "status": "observed",
+        "observedAt": "2026-12-13T23:21:12+00:00",
+        "candidates": 0
+      },
+      "eu": {
+        "status": "observed",
+        "observedAt": "2026-12-13T23:21:12+00:00",
+        "candidates": 0
+      },
+      "rbnz": {
+        "status": "observed",
+        "observedAt": "2026-12-13T23:21:12+00:00",
+        "candidates": 0
+      },
+      "unevoc": {
+        "status": "observed",
+        "observedAt": "2026-12-13T23:21:12+00:00",
+        "candidates": 0
+      },
+      "noaa": {
+        "status": "observed",
+        "observedAt": "2026-12-13T23:21:12+00:00",
+        "candidates": 0
+      },
+      "nasa": {
+        "status": "observed",
+        "observedAt": "2026-12-13T23:21:12+00:00",
+        "candidates": 3
+      },
+      "mfa": {
+        "status": "observed",
+        "observedAt": "2026-12-13T23:21:12+00:00",
+        "candidates": 0
+      },
+      "nbs": {
+        "status": "observed",
+        "observedAt": "2026-12-13T23:21:12+00:00",
+        "candidates": 0
+      },
+      "sse": {
+        "status": "observed",
+        "observedAt": "2026-12-13T23:21:12+00:00",
+        "candidates": 0
+      },
+      "trends-baidu": {
+        "status": "observed",
+        "observedAt": "2026-12-13T23:21:12+00:00",
+        "candidates": 19
+      },
+      "who": {
+        "status": "observed",
+        "observedAt": "2026-12-13T23:21:12+00:00",
+        "candidates": 0
+      },
+      "bsky-bruceandy.bsky.social": {
+        "status": "observed",
+        "observedAt": "2026-12-13T23:21:12+00:00",
+        "candidates": 1
+      },
+      "bsky-michaelstone.bsky.social": {
+        "status": "observed",
+        "observedAt": "2026-12-13T23:21:12+00:00",
+        "candidates": 0
+      },
+      "bsky-pkrugman.bsky.social": {
+        "status": "observed",
+        "observedAt": "2026-12-13T23:21:12+00:00",
+        "candidates": 0
+      },
+      "trends-US": {
+        "status": "observed",
+        "observedAt": "2026-12-13T23:21:12+00:00",
+        "candidates": 10
+      },
+      "trends-GB": {
+        "status": "observed",
+        "observedAt": "2026-12-13T23:21:12+00:00",
+        "candidates": 10
+      },
+      "trends-JP": {
+        "status": "observed",
+        "observedAt": "2026-12-13T23:21:12+00:00",
+        "candidates": 10
+      },
+      "trends-IN": {
+        "status": "observed",
+        "observedAt": "2026-12-13T23:21:12+00:00",
+        "candidates": 10
+      },
+      "trends-BR": {
+        "status": "observed",
+        "observedAt": "2026-12-13T23:21:12+00:00",
+        "candidates": 10
+      },
+      "trends-HK": {
+        "status": "observed",
+        "observedAt": "2026-12-13T23:21:12+00:00",
+        "candidates": 10
+      },
+      "trends-TW": {
+        "status": "observed",
+        "observedAt": "2026-12-13T23:21:12+00:00",
+        "candidates": 10
+      },
+      "trends-DE": {
+        "status": "observed",
+        "observedAt": "2026-12-13T23:21:12+00:00",
+        "candidates": 10
+      },
+      "trends-FR": {
+        "status": "observed",
+        "observedAt": "2026-12-13T23:21:12+00:00",
+        "candidates": 10
+      },
+      "trends-KR": {
+        "status": "observed",
+        "observedAt": "2026-12-13T23:21:12+00:00",
+        "candidates": 10
+      },
+      "trends-MX": {
+        "status": "observed",
+        "observedAt": "2026-12-13T23:21:12+00:00",
+        "candidates": 10
+      },
+      "trends-CA": {
+        "status": "observed",
+        "observedAt": "2026-12-13T23:21:12+00:00",
+        "candidates": 10
+      },
+      "trends-SG": {
+        "status": "observed",
+        "observedAt": "2026-12-13T23:21:12+00:00",
+        "candidates": 10
+      },
+      "trends-ZA": {
+        "status": "observed",
+        "observedAt": "2026-12-13T23:21:12+00:00",
+        "candidates": 10
+      },
+      "trends-AU": {
+        "status": "observed",
+        "observedAt": "2026-12-13T23:21:12+00:00",
+        "candidates": 10
+      },
+      "hn": {
+        "status": "observed",
+        "observedAt": "2026-12-13T23:21:12+00:00",
+        "candidates": 22
+      }
+    },
+    "followUps": 7,
+    "excludedNewsTopics": 0,
+    "mainlandSources": {
+      "国家统计局": {
+        "status": "ok",
+        "items": 0
+      },
+      "上海证券交易所": {
+        "status": "ok",
+        "items": 0
+      },
+      "百度热搜 · 中国大陆": {
+        "status": "ok",
+        "items": 19
+      }
+    },
+    "expandedLookback": false,
+    "shortlisted": 21,
+    "examined": 21,
+    "accepted": 7,
+    "searchRegions": [
+      "中国大陆",
+      "加拿大",
+      "墨西哥",
+      "巴西",
+      "德国",
+      "美国",
+      "英国"
+    ],
+    "deskChecked": 1,
+    "deskAdded": 1,
+    "deskWithheld": {}
+  },
+  "photo": null,
+  "sections": [
+    {
+      "kind": "trend",
+      "title": "热搜｜安吉丽娜·朱莉现身瓦拉纳西",
+      "paragraphs": [
+        "热榜搜索词包括「angelina jolie」。"
+      ],
+      "sources": [
+        {
+          "label": "德国搜索热榜",
+          "url": "https://trends.google.com/trending?geo=DE&q=angelina+jolie"
+        },
+        {
+          "label": "加拿大搜索热榜",
+          "url": "https://trends.google.com/trending?geo=CA&q=angelina+jolie"
+        },
+        {
+          "label": "相关报道 · imdb.com",
+          "url": "https://www.imdb.com/news/ni66150126/?ref_=nmnw_art_perm"
+        },
+        {
+          "label": "相关报道 · mid-day.com",
+          "url": "https://www.mid-day.com/text-shots/mumbai-traffic-update-belgrami-road-in-kurla-closed-for-three-months-for-pod-taxi-construction-23663736"
+        }
+      ],
+      "relatedNews": [],
+      "searchObservations": [
+        {
+          "platform": "Google Trends",
+          "region": "德国",
+          "url": "https://trends.google.com/trending?geo=DE&q=angelina+jolie",
+          "query": "angelina jolie",
+          "rankTimestamp": "2026-12-13T23:00:00+00:00"
+        },
+        {
+          "platform": "Google Trends",
+          "region": "加拿大",
+          "url": "https://trends.google.com/trending?geo=CA&q=angelina+jolie",
+          "query": "angelina jolie",
+          "rankTimestamp": "2026-12-13T23:10:00+00:00"
+        }
+      ],
+      "evidenceKeys": [
+        "b77adee267ee50b0000b",
+        "0f8a6f3bce6c593e0536"
+      ],
+      "trendContext": {
+        "text": "最新可核实事实是，安吉丽娜·朱莉12月10日被报道在印度瓦拉纳西（Varanasi，北方邦古城）出行，先到卡尔·巴拉夫神庙（Kaal Bhairav Temple），后乘船游恒河；多家媒体称这是她约20年来再访印度。热搜之所以被带动，可能与这次公开现身及配套影像传播有关，但其动机未获官方说明。",
+        "sources": [
+          {
+            "label": "theweek.in",
+            "url": "https://www.theweek.in/wire-updates/entertainment/2026/12/10/hollywood-actress-angelina-jolie-visits-varanasi-offers-prayers-at-kaal-bhairav-temple.amp.html"
+          },
+          {
+            "label": "ndtvprofit.com",
+            "url": "https://www.ndtvprofit.com/entertainment/angelina-jolie-back-in-india-after-two-decades-spotted-exploring-varanasi-videos-of-hollywood-star-go-viral-12447104"
+          }
+        ],
+        "association": "explicit"
+      },
+      "importance": "B",
+      "contentId": "voice--voices-20261213t23z-1",
+      "legacySection": 1
+    },
+    {
+      "kind": "trend",
+      "title": "热搜｜绿湾或指NFL周14球迷关注",
+      "paragraphs": [
+        "热榜搜索词包括「green bay」。"
+      ],
+      "sources": [
+        {
+          "label": "墨西哥搜索热榜",
+          "url": "https://trends.google.com/trending?geo=MX&q=green+bay"
+        },
+        {
+          "label": "相关报道 · nfl.com",
+          "url": "https://www.nfl.com/news/notable-injuries-news-sunday-week-14-games-2026"
+        },
+        {
+          "label": "相关报道 · nfl.com",
+          "url": "https://www.nfl.com/videos/doink-alert-andre-szmyt-banks-in-a-50-yard-fg-to-extend-browns-lead-to-21"
+        }
+      ],
+      "relatedNews": [],
+      "searchObservations": [
+        {
+          "platform": "Google Trends",
+          "region": "墨西哥",
+          "url": "https://trends.google.com/trending?geo=MX&q=green+bay",
+          "query": "green bay",
+          "rankTimestamp": "2026-12-13T23:10:00+00:00"
+        }
+      ],
+      "evidenceKeys": [
+        "33a2242f65aed33eff68"
+      ],
+      "trendContext": {
+        "text": "最新可核实事实是，绿湾包装工队（Green Bay Packers）12月13日主场对布法罗比尔队，NFL官网当天也集中更新了周14伤情与出场状态。墨西哥热搜词只写“green bay”，不能直接证明搜索动机；但结合附带的NFL报道，较可能是在跟进这场比赛和伤情消息，而非单指地名绿湾。",
+        "sources": [
+          {
+            "label": "nfl.com",
+            "url": "https://www.nfl.com/news/nfl-week-14-injury-report-2026-season?remove_header%5C="
+          }
+        ],
+        "association": "possible"
+      },
+      "importance": "B",
+      "contentId": "voice--voices-20261213t23z-2",
+      "legacySection": 2,
+      "photo": {
+        "credit": "Tony Webster from Minneapolis, Minnesota",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Lambeau_Field_-_Green_Bay_Packers_-_Wisconsin_(31664331660).jpg",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lambeau_Field_-_Green_Bay_Packers_-_Wisconsin_(31664331660).jpg",
+        "modifications": "源站缩略版本，图像比例与内容保持原样。 等比例保留尺寸并转为 WebP。",
+        "kind": "reference-photo",
+        "alt": "威斯康星绿湾包装工队主场拉姆博球场大门外景",
+        "label": "威斯康星绿湾包装工队主场拉姆博球场大门外景",
+        "width": 960,
+        "height": 560,
+        "sourceDigest": "bec71fa64658936456c4424147e70ea28940a421fc81630336818d66064d084d",
+        "url": "/media/1fc37f037a15f07fbf28eefff332f5f7b49b091d4d59754d568035f59f7c9dc7.webp"
+      }
+    },
+    {
+      "kind": "trend",
+      "title": "热搜｜厄尔尼诺强势延续至2027年初",
+      "paragraphs": [
+        "「最强厄尔尼诺的短期麻烦与不可逆影响」出现在百度热搜榜上。"
+      ],
+      "sources": [
+        {
+          "label": "百度热搜 · 中国大陆",
+          "url": "https://www.baidu.com/s?wd=%E6%9C%80%E5%BC%BA%E5%8E%84%E5%B0%94%E5%B0%BC%E8%AF%BA%E7%9A%84%E7%9F%AD%E6%9C%9F%E9%BA%BB%E7%83%A6%E4%B8%8E%E4%B8%8D%E5%8F%AF%E9%80%86%E5%BD%B1%E5%93%8D"
+        }
+      ],
+      "relatedNews": [],
+      "searchObservations": [
+        {
+          "platform": "百度热搜",
+          "region": "中国大陆",
+          "url": "https://www.baidu.com/s?wd=%E6%9C%80%E5%BC%BA%E5%8E%84%E5%B0%94%E5%B0%BC%E8%AF%BA%E7%9A%84%E7%9F%AD%E6%9C%9F%E9%BA%BB%E7%83%A6%E4%B8%8E%E4%B8%8D%E5%8F%AF%E9%80%86%E5%BD%B1%E5%93%8D",
+          "query": "最强厄尔尼诺的短期麻烦与不可逆影响",
+          "observedAt": "2026-12-13T23:21:12+00:00"
+        }
+      ],
+      "evidenceKeys": [
+        "ad040205f6444c0e9ee7"
+      ],
+      "trendContext": {
+        "text": "最新可核实事实是，NOAA和世界气象组织在12月初都判断强厄尔尼诺仍在持续，并预计在2027年1—3月前后才逐步减弱；WMO还称其为自1950年以来最强之一。百度热搜把它概括为“短期麻烦与不可逆影响”，其中“不可逆”属于评论性表述，正文应按已证实的气候与生态风险来理解。",
+        "sources": [
+          {
+            "label": "cpc.ncep.noaa.gov",
+            "url": "https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.shtml?hl=en-US"
+          },
+          {
+            "label": "public.wmo.int",
+            "url": "https://public.wmo.int/resources/publication-series/global-seasonal-climate-updates/gscu-d2026-jf2027"
+          }
+        ],
+        "association": "explicit"
+      },
+      "importance": "A",
+      "homepagePriority": 2,
+      "contentId": "voice--voices-20261213t23z-3",
+      "legacySection": 3,
+      "photo": {
+        "credit": "Unknown author Unknown author",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Nashville_flooding_paralyzes_NOAA_headquarters.jpg",
+        "license": "公有领域",
+        "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Licensing",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nashville_flooding_paralyzes_NOAA_headquarters.jpg",
+        "modifications": "源站缩略版本，图像比例与内容保持原样。 等比例保留尺寸并转为 WebP。",
+        "kind": "reference-photo",
+        "alt": "美国纳什维尔洪水淹没街区，导致重要机构瘫痪",
+        "label": "美国纳什维尔洪水淹没街区，导致重要机构瘫痪",
+        "width": 960,
+        "height": 384,
+        "sourceDigest": "15af564a0add041e52d8c26b1eb9f7d8e84a8235b471ab1a44e1cf17007559f1",
+        "url": "/media/65fc790086f0d406a48b9a529c6241cf69a7fe8a5189cab74f4d087375111cf1.webp"
+      }
+    },
+    {
+      "kind": "trend",
+      "title": "热搜｜智利杯决赛打出“超级经典”",
+      "paragraphs": [
+        "热榜搜索词包括「colo colo x」。"
+      ],
+      "sources": [
+        {
+          "label": "巴西搜索热榜",
+          "url": "https://trends.google.com/trending?geo=BR&q=colo+colo+x"
+        },
+        {
+          "label": "相关报道 · esportesmais.com.br",
+          "url": "https://esportesmais.com.br/copa-chile-de-2026-tem-superclassico-na-final"
+        },
+        {
+          "label": "相关报道 · spacemoney.com.br",
+          "url": "https://www.spacemoney.com.br/esportes/colo-colo-x-u-de-chile-final-copa-chile-retrospecto/"
+        }
+      ],
+      "relatedNews": [],
+      "searchObservations": [
+        {
+          "platform": "Google Trends",
+          "region": "巴西",
+          "url": "https://trends.google.com/trending?geo=BR&q=colo+colo+x",
+          "query": "colo colo x",
+          "rankTimestamp": "2026-12-13T23:00:00+00:00"
+        }
+      ],
+      "evidenceKeys": [
+        "50073d2c69f0ec78bbd0"
+      ],
+      "trendContext": {
+        "text": "最新可核实事实是，科洛科洛（Colo-Colo）与智利大学（Universidad de Chile，常缩写U de Chile）已在12月13日会师2026年智利杯决赛，外界称之为“超级经典”（两队同城宿敌对决）。热搜词“colo colo x”对应的正是这场决赛对阵；此前两队先后淘汰对手晋级，因此讨论焦点从“谁进决赛”转为“谁能在单场决胜中夺冠”。",
+        "sources": [
+          {
+            "label": "esportesmais.com.br",
+            "url": "https://esportesmais.com.br/copa-chile-de-2026-tem-superclassico-na-final"
+          },
+          {
+            "label": "spacemoney.com.br",
+            "url": "https://www.spacemoney.com.br/esportes/colo-colo-x-u-de-chile-final-copa-chile-retrospecto/"
+          }
+        ],
+        "association": "explicit"
+      },
+      "importance": "A",
+      "homepagePriority": 2,
+      "contentId": "voice--voices-20261213t23z-4",
+      "legacySection": 4
+    },
+    {
+      "kind": "trend",
+      "title": "热搜｜英国热搜聚焦 Serica 与北海资产",
+      "paragraphs": [
+        "热榜搜索词包括「serica energy」。"
+      ],
+      "sources": [
+        {
+          "label": "英国搜索热榜",
+          "url": "https://trends.google.com/trending?geo=GB&q=serica+energy"
+        },
+        {
+          "label": "相关报道 · telegraph.co.uk",
+          "url": "https://www.telegraph.co.uk/business/2026/12/13/bp-brink-north-sea-exit-after-60-years/"
+        },
+        {
+          "label": "相关报道 · news.sky.com",
+          "url": "https://news.sky.com/story/bp-close-to-offloading-historic-north-sea-operations-13623442"
+        }
+      ],
+      "relatedNews": [],
+      "searchObservations": [
+        {
+          "platform": "Google Trends",
+          "region": "英国",
+          "url": "https://trends.google.com/trending?geo=GB&q=serica+energy",
+          "query": "serica energy",
+          "rankTimestamp": "2026-12-13T23:00:00+00:00"
+        }
+      ],
+      "evidenceKeys": [
+        "2fee804f8bf13b53eb3b"
+      ],
+      "trendContext": {
+        "text": "英国热搜“serica energy”与 bp 宣布启动北海业务出售程序的时间点重合；bp称这项市场化出售是其组合评审的一部分，并点名北海业务由另一家公司接手可能更合适。Serica 方面则早在 2025 年就公开宣布拟收购 bp 在 P111 和 P2544 许可中的全部权益，因此这轮关注更像是围绕北海资产重组的后续检索。",
+        "sources": [
+          {
+            "label": "bp.com",
+            "url": "https://www.bp.com/press-and-publications/press-releases/bp-to-market-north-sea-business"
+          },
+          {
+            "label": "serica-energy.com",
+            "url": "https://www.serica-energy.com/media/press-releases"
+          }
+        ],
+        "association": "explicit"
+      },
+      "importance": "B",
+      "topicId": "gulf-oil-shipping",
+      "topicSourceUrl": "https://www.bp.com/press-and-publications/press-releases/bp-to-market-north-sea-business",
+      "eventIdentity": {
+        "subject": "bp p.l.c.",
+        "action": "启动北海业务出售程序",
+        "date": "2026-12-13",
+        "sourceUrl": "https://www.bp.com/press-and-publications/press-releases/bp-to-market-north-sea-business"
+      },
+      "contentId": "voice--voices-20261213t23z-5",
+      "legacySection": 5
+    },
+    {
+      "kind": "trend",
+      "title": "热搜｜49人队新秀Black伤情牵动讨论",
+      "paragraphs": [
+        "热榜搜索词包括「kaelon black」。"
+      ],
+      "sources": [
+        {
+          "label": "美国搜索热榜",
+          "url": "https://trends.google.com/trending?geo=US&q=kaelon+black"
+        },
+        {
+          "label": "相关报道 · sfchronicle.com",
+          "url": "https://www.sfchronicle.com/sports/49ers/article/49ers-christian-mccaffrey-not-it-sees-value-22576342.php"
+        },
+        {
+          "label": "相关报道 · sports.yahoo.com",
+          "url": "https://sports.yahoo.com/general/videos/cmc-chases-jerry-rice-history-141725012.html"
+        }
+      ],
+      "relatedNews": [],
+      "searchObservations": [
+        {
+          "platform": "Google Trends",
+          "region": "美国",
+          "url": "https://trends.google.com/trending?geo=US&q=kaelon+black",
+          "query": "kaelon black",
+          "rankTimestamp": "2026-12-13T23:00:00+00:00"
+        }
+      ],
+      "evidenceKeys": [
+        "d0bba6ee9ddffff692ee"
+      ],
+      "trendContext": {
+        "text": "“kaelon black”指旧金山49人队跑卫Kaelon Black，他在赛季初因冲球表现受关注，随后又因腹股沟伤势进入伤病名单讨论。热搜的直接背景是球队是否能在对海豚队的比赛前确认他出场，以及这会不会影响49人队对克里斯蒂安·麦卡弗里的轮换安排。这里是围绕一名新秀轮换与伤情的即时检索，不是已证实的长期伤情恶化。",
+        "sources": [
+          {
+            "label": "sfchronicle.com",
+            "url": "https://www.sfchronicle.com/sports/49ers/article/49ers-kaelon-black-eddy-pi-eiro-vs-dolphins-22438927.php"
+          },
+          {
+            "label": "sports.yahoo.com",
+            "url": "https://sports.yahoo.com/articles/kaelon-black-injury-49ers-rb-175805076.html"
+          }
+        ],
+        "association": "explicit"
+      },
+      "importance": "B",
+      "eventIdentity": {
+        "subject": "Kaelon Black",
+        "action": "因腹股沟伤势在2026年9月对海豚队前的伤情报告中成为出战疑问",
+        "date": "2026-09-19",
+        "sourceUrl": "https://www.sfchronicle.com/sports/49ers/article/49ers-kaelon-black-eddy-pi-eiro-vs-dolphins-22438927.php"
+      },
+      "contentId": "voice--voices-20261213t23z-6",
+      "legacySection": 6
+    },
+    {
+      "kind": "statement",
+      "title": "古特雷斯对塞尔维亚军工厂爆炸事故造成人员伤亡表示哀悼",
+      "paragraphs": [
+        "据联合国新闻报道，联合国秘书长古特雷斯周日通过发言人发表声明，对塞尔维亚首都贝尔格莱德附近一座军工厂发生爆炸、造成重大人员伤亡表示深切悲痛，并向遇难者家属以及塞尔维亚人民和政府致以诚挚慰问。"
+      ],
+      "sources": [
+        {
+          "label": "联合国新闻",
+          "url": "https://news.un.org/zh/story/2026/12/1143352"
+        }
+      ],
+      "relatedNews": [],
+      "evidenceKeys": [
+        "49992afbbaed9db6d6a4"
+      ],
+      "publicStatements": [
+        {
+          "key": "49992afbbaed9db6d6a4",
+          "actor": "联合国新闻",
+          "url": "https://news.un.org/zh/story/2026/12/1143352",
+          "sourcePublishedAt": "2026-12-13T22:11:14+00:00"
+        }
+      ],
+      "searchObservations": [],
+      "sourcePublishedAt": "2026-12-13T22:11:14+00:00",
+      "importance": "C",
+      "sourceBrief": {
+        "feed": "un-cn",
+        "title": "古特雷斯对塞尔维亚军工厂爆炸事故造成人员伤亡表示哀悼",
+        "translated": false,
+        "checkedAt": "2026-12-13T23:21:12+00:00",
+        "fingerprint": "5059ac31a4206a8d3550336dabc410acbe0eea231fb16d309e1286f8b458c434"
+      },
+      "contentId": "voice--voices-20261213t23z-7",
+      "legacySection": 7
+    }
+  ],
+  "headline": "热搜｜安吉丽娜·朱莉现身瓦拉纳西",
+  "summary": "本期还关注「热搜｜绿湾或指NFL周14球迷关注」、「热搜｜厄尔尼诺强势延续至2027年初」、「热搜｜智利杯决赛打出“超级经典”」、「热搜｜英国热搜聚焦 Serica 与北海资产」、「热搜｜49人队新秀Black伤情牵动讨论」、「古特雷斯对塞尔维亚军工厂爆炸事故造成人员伤亡表示哀悼」。",
+  "glossary": [
+    {
+      "term": "收购",
+      "url": "https://en.wikipedia.org/wiki/Takeover",
+      "definition": "一家公司购买另一家公司、取得其所有权或控制权的交易。"
+    },
+    {
+      "term": "联合国秘书长",
+      "url": "https://en.wikipedia.org/wiki/Secretary-General_of_the_United_Nations",
+      "aliases": [
+        "秘书长"
+      ],
+      "definition": "联合国的首席行政官，由联合国大会根据安理会推荐任命。"
+    },
+    {
+      "term": "恒河",
+      "url": "https://zh.wikipedia.org/wiki/恒河",
+      "aliases": [
+        "帕德玛河"
+      ],
+      "definition": "发源于喜马拉雅山南麓、流经印度北部和孟加拉国的河流，在孟加拉国境内部分河段称帕德玛河。"
+    },
+    {
+      "term": "厄尔尼诺",
+      "url": "https://zh.wikipedia.org/wiki/聖嬰現象",
+      "definition": "赤道中东太平洋海温偏高并影响大气环流的一种周期性海气现象。"
+    }
+  ]
+}
