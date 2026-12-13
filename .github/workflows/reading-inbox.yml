@@ -61,7 +61,7 @@ jobs:
             print(stats, 'leads:', len(report['candidates']))
             if not stats.get('checked'):
                 raise SystemExit('All feeds in this batch failed')
-            PYTHON
+          PYTHON
           fi
       - uses: actions/cache/save@v4
         if: always() && hashFiles('.reading-state/inbox.sqlite') != ''
