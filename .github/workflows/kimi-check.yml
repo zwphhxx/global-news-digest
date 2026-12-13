@@ -20,7 +20,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Verify source records with minimal search options
+      - name: Verify source records with explicit source inclusion
         env:
           GND_KIMI_API_KEY: ${{ secrets.GND_KIMI_API_KEY }}
           GND_KIMI_REGION: ${{ vars.GND_KIMI_REGION }}
@@ -29,16 +29,12 @@ jobs:
         run: |
           python3 - <<'PY'
           import os
-          from backend.desk_model import kimi_response
+          from backend.desk_model import request_text, request_research
           assert os.environ["GND_KIMI_REGION"] == "cn"
           if os.getenv("SEARCH") == "true":
-              response = kimi_response(dict(
+              request_research("responses", dict(
                   input="Find the UN home page using web search. Return the URL.",
                   tools=[dict(type="web_search", search_context_size="medium")],
                   include=["web_search_call.action.sources"], tool_choice="required",
-                  max_tool_calls=1, max_output_tokens=1500, store=False), "research", 100)
-              for row in response["output"]:
-                  print(row.get("type"), sorted(row.keys()), sorted((row.get("action") or {}).keys()))
-                  for part in row.get("content", []):
-                      print(sorted(part.keys()), [sorted(a.keys()) for a in part.get("annotations", [])][:2])
+                  max_tool_calls=1, max_output_tokens=1500, store=False), "", 100)
           PY

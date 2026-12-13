@@ -58,7 +58,7 @@ def kimi_response(payload, task, timeout=75):
     data = dict(payload, model="k3.1-pro", reasoning={"effort": "low"})
     if "tools" in data:
         data["tools"] = [{"type": "web_search"}]
-        for field in ("tool_choice", "include", "max_tool_calls"):
+        for field in ("tool_choice", "max_tool_calls"):
             data.pop(field, None)
     else:
         schema = data.pop("text")["format"]["schema"]
