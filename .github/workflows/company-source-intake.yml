@@ -1,0 +1,24 @@
+name: Company source intake
+on:
+  push:
+    branches: [codex/company-source-replay]
+    paths: [.github/workflows/company-source-intake.yml, backend/company_source_intake.py]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  evidence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: command -v pdftotext || (sudo apt-get update && sudo apt-get install -y poppler-utils)
+      - name: Capture issuer RSS originals
+        run: python3 backend/company_source_intake.py --hours 72
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: company-disclosures-${{ github.run_id }}
+          path: company-disclosures.json
