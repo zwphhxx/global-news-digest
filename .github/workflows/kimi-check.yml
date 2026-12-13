@@ -1,5 +1,8 @@
 name: Kimi desk smoke test
 on:
+  push:
+    branches: [codex/kimi-desk]
+    paths: [.github/workflows/kimi-check.yml]
   workflow_dispatch:
     inputs:
       search:
@@ -10,7 +13,7 @@ permissions:
   contents: read
 jobs:
   check:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' || (github.event_name == 'push' && github.ref == 'refs/heads/codex/kimi-desk')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -22,7 +25,7 @@ jobs:
           GND_KIMI_API_KEY: ${{ secrets.GND_KIMI_API_KEY }}
           GND_KIMI_REGION: ${{ vars.GND_KIMI_REGION }}
           GND_DESK_PROVIDER: kimi
-          SEARCH: ${{ inputs.search }}
+          SEARCH: ${{ github.event_name == 'push' || inputs.search }}
         run: |
           python3 - <<'PY'
           import os
