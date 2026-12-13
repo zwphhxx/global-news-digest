@@ -373,19 +373,28 @@ jobs:
               return json.loads(next(c['text'] for m in result['output'] for c in m.get('content',[]) if c.get('type')=='output_text'))
           def fields(mapping):
               return dict(type='object',additionalProperties=False,properties=mapping,required=list(mapping))
-          schema = fields(dict(index=dict(type='integer'),**{k:dict(type='string') for k in ['title','summary','source','channel','region','quote']}))
-          evidence = [[l['title'],l['feed'],l['url'],detail] for l,detail in sources]
-          draft = ask('选择一条可独立核实且相对已刊有实质新增的普通新闻，index从0开始，证据不足、争议、高风险、投资建议、医疗、政治、伤亡、重大事件或摘要残缺填-1。以来源正文为准，不可引用网页导航和无关推荐，不写相对时间。只用给定原文，中文标题及80至150字中文简讯，准确归属，保留不确定性；source真实来源名，channel中文频道，region中文地区，quote为支持核心事实的连续原文。',dict(sources=evidence,archived=recent[:100]))
-          i = draft.pop('index')
-          quote = draft.pop('quote')
-          if not 0 <= i < len(sources) or len(quote)<20 or quote not in sources[i][1] or len(draft['summary'])<60:
-              print('No supported brief',i,len(quote),len(draft['summary']))
-              exit()
-          lead = sources[i][0]
-          schema = fields(dict(approved=dict(type='boolean')))
-          review = ask('严审稿件。仅当来源身份正确、全部事实数字和因果有直接支持、中文通顺、非重复、无重大风险、没有遗漏关键限制且适合作普通公开简讯时批准。',dict(source=evidence[i],draft=draft,archive=recent[:100]))
-          if not review['approved']:
-              print('Held for review')
+          for attempt in range(min(3,len(sources))):
+              schema = fields(dict(index=dict(type='integer'),**{k:dict(type='string') for k in ['title','summary','source','channel','region','quote']}))
+              evidence = [[l['title'],l['feed'],l['url'],detail] for l,detail in sources]
+              draft = ask('选择一条可独立核实且相对已刊有实质新增的普通新闻，index从0开始，证据不足、争议、高风险、投资建议、医疗、政治、伤亡、重大事件或摘要残缺填-1。以来源正文为准，不可引用网页导航和无关推荐，不写相对时间。只用给定原文，中文标题及80至150字中文简讯，优先选有完整正文、可量化、有明确主体和时间的客观进展，避免笼统推断、夸张和预言，准确归属，保留不确定性；source真实来源名，channel中文频道，region中文地区，quote为支持核心事实的连续原文。',dict(sources=evidence,archived=recent[:100]))
+              i = draft.pop('index')
+              quote = draft.pop('quote')
+              if not 0 <= i < len(sources) or len(quote)<20 or quote not in sources[i][1] or len(draft['summary'])<60:
+                  print('No supported brief',i,len(quote),len(draft['summary']))
+                  if 0 <= i < len(sources):
+                      sources.pop(i)
+                      continue
+                  exit()
+              lead = sources[i][0]
+              schema = fields(dict(approved=dict(type='boolean'),reason=dict(type='string',enum=['ok','duplicate','evidence','attribution','risk','language'])))
+              review = ask('严审稿件。仅当来源身份正确、全部事实数字和因果有直接支持、中文通顺、非重复、无重大风险、没有遗漏关键限制且适合作普通公开简讯时批准。',dict(source=evidence[i],draft=draft,archive=recent[:100]))
+              if not review['approved']:
+                  print('Held for review',review['reason'],lead['feed'])
+                  sources.pop(i)
+                  continue
+              break
+          else:
+              print('No verified candidate after review')
               exit()
           level = 'C' if lead['reviewPriority']=='C' else 'B'
           draft['crossWindow'] = timestamp(lead['published']) <= start
