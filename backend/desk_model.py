@@ -1,0 +1,103 @@
+"""Provider routing for the Reading desk's schema-constrained text tasks."""
+import json
+import os
+from urllib.error import HTTPError, URLError
+from urllib.request import HTTPRedirectHandler, Request, build_opener
+
+if __package__:
+    from .reading_brief import request_brief
+else:
+    from reading_brief import request_brief
+
+
+class NoRedirect(HTTPRedirectHandler):
+    def redirect_request(self, *args):
+        return None
+
+
+def check_shape(value, schema):
+    kind = schema["type"]
+    expected = {"object": dict, "array": list, "integer": int, "string": str, "boolean": bool}
+    if type(value) is not expected[kind]:
+        raise ValueError("Unexpected JSON type")
+    if "enum" in schema and value not in schema["enum"]:
+        raise ValueError("Invalid choice")
+    if kind == "object":
+        if set(value) != set(schema["properties"]):
+            raise ValueError("Unexpected fields")
+        for key, child in value.items():
+            check_shape(child, schema["properties"][key])
+    if kind == "array":
+        for item in value:
+            check_shape(item, schema["items"])
+
+
+def kimi_response(payload, task, timeout=75):
+    key = os.environ.get("GND_KIMI_API_KEY")
+    if not key:
+        raise ValueError("GND_KIMI_API_KEY missing")
+    host = {"cn": "api.kimi.com", "global": "api.kimi.ai"}[os.getenv("GND_KIMI_REGION") or "global"]
+    data = dict(payload, model="k3.1-pro", reasoning={"effort": "low"})
+    if "tools" not in data:
+        schema = data.pop("text")["format"]["schema"]
+        data["instructions"] += "\nReturn JSON matching: " + json.dumps(schema)
+        data["max_output_tokens"] = 4096
+    req = Request(f"https://{host}/coding/v1/responses", data=json.dumps(data).encode(),
+                  headers={"Authorization": "Bearer " + key, "Content-Type": "application/json"})
+    try:
+        with build_opener(NoRedirect()).open(req, timeout=timeout) as response:
+            result = json.load(response)
+    except HTTPError as exc:
+        raise RuntimeError(f"Kimi HTTP {exc.code}, no automatic retry") from None
+    except (URLError, TimeoutError):
+        raise RuntimeError("Kimi unavailable, no automatic retry") from None
+
+    record_usage(result, task, "kimi")
+    if result.get("status") != "completed":
+        raise ValueError("Incomplete Kimi response")
+    return result
+
+
+def request_research(endpoint, payload, secret, timeout):
+    if endpoint != "responses" or not payload.get("tools"):
+        raise ValueError("Expected a research request")
+    result = kimi_response(payload, "research", timeout)
+    if not any(item.get("type") == "web_search_call" and item.get("status") == "completed"
+               and item.get("action", {}).get("sources") for item in result.get("output", [])):
+        raise ValueError("Kimi response lacks completed search sources")
+    return result
+
+
+def request_text(payload, openai_key, task):
+    provider = os.getenv("GND_DESK_PROVIDER") or "openai"
+    if provider == "kimi":
+        result = kimi_response(payload, task)
+    elif provider == "openai":
+        result = request_brief(json.dumps(payload, ensure_ascii=False).encode(), openai_key)
+    else:
+        raise ValueError("Unknown desk provider")
+    if provider == "openai":
+        record_usage(result, task, provider)
+    if result.get("status") != "completed":
+        raise ValueError("Incomplete response")
+    raw = "".join(c["text"] for m in result["output"] for c in m.get("content", [])
+                  if c.get("type") == "output_text")
+    value = json.loads(raw)
+    check_shape(value, payload["text"]["format"]["schema"])
+    if task == "triage":
+        indices = sorted(i for group in value.values() for i in group)
+        if indices != list(range(len(json.loads(payload["input"])))):
+            raise ValueError("Incomplete or duplicate grades")
+    return value
+
+
+def record_usage(result, task, provider):
+    usage = result.get("usage") or {}
+    counters = {k: usage[k] for k in ("input_tokens", "output_tokens", "total_tokens")
+                if type(usage.get(k)) is int}
+    print("GND_USAGE " + json.dumps(dict(provider=provider, task=task, **counters)), flush=True)
+    summary = os.getenv("GITHUB_STEP_SUMMARY")
+    if summary:
+        with open(summary, "a", encoding="utf-8") as out:
+            print(f"- {provider} / {task} · input {counters.get('input_tokens', 'unknown')} "
+                  f"· output {counters.get('output_tokens', 'unknown')}", file=out)
