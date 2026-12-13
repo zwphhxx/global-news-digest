@@ -1,0 +1,21 @@
+name: Ordinary news replay
+on:
+  push:
+    branches: [codex/kimi-desk]
+    paths: [.github/workflows/ordinary-news-replay.yml]
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Compare triage and ordinary draft review without publishing
+        env:
+          DESK_KEY: ${{ secrets.GND_OPENAI_API_KEY }}
+          GND_KIMI_API_KEY: ${{ secrets.GND_KIMI_API_KEY }}
+          GND_KIMI_REGION: ${{ vars.GND_KIMI_REGION }}
+        run: python3 -m backend.ordinary_replay
