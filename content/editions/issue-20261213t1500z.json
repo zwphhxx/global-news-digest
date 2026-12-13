@@ -1,0 +1,174 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261213t1500z",
+  "publishedAt": "2026-12-13T15:00:00Z",
+  "windowStart": "2026-12-13T14:45:00Z",
+  "windowEnd": "2026-12-13T15:00:00Z",
+  "label": "北京时间12月13日23:00轮",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 2,
+    "C": 0
+  },
+  "total": 2,
+  "story_ids": [
+    "india-maruti-suzuki-haryana-supplier-fire-production-warning-20261213",
+    "us-nsf-six-energy-water-resilience-project-awards-20261211"
+  ],
+  "stories": [
+    {
+      "id": "india-maruti-suzuki-haryana-supplier-fire-production-warning-20261213",
+      "level": "B",
+      "channel": "半导体与先进制造",
+      "region": "南亚",
+      "title": "印度马鲁蒂铃木供应商起火，哈里亚纳邦工厂生产或受影响",
+      "summary": "马鲁蒂铃木向交易所披露，一家供应商12月12日发生火灾，零部件供应中断，哈里亚纳邦工厂生产可能受影响。公司称古吉拉特邦工厂仍照常生产。",
+      "source": "马鲁蒂铃木致交易所公告",
+      "url": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=9ec556c2-8048-443e-9441-935c95d9d6a5.pdf",
+      "reported": "2026-12-12",
+      "event": "2026-12-12",
+      "topic": {
+        "id": "series-maruti-suzuki-supplier-fire-202612",
+        "label": "马鲁蒂铃木供应商火灾与生产影响"
+      },
+      "sections": [
+        {
+          "title": "供应中断已确认，产量影响仍在评估",
+          "paragraphs": [
+            "马鲁蒂铃木在提交交易所的公告中说，供应商厂区发生火灾后，零部件供货中断。公司预计哈里亚纳邦工厂可能受影响，尚未公布具体车型、产线或减产数量，并表示完成评估后会再披露。"
+          ],
+          "sourceUrls": [
+            "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=9ec556c2-8048-443e-9441-935c95d9d6a5.pdf",
+            "https://www.reuters.com/world/india/indias-maruti-suzuki-warns-output-disruption-after-fire-suppliers-facility-2026-12-13/",
+            "https://m.rediff.com/news/commentary/2026/dec/13/maruti-suzuki-flags-production-disruption-after-supplier-fire/081d7166b47f5a4eaee96a9b75d840c3"
+          ]
+        },
+        {
+          "title": "古吉拉特邦工厂继续生产",
+          "paragraphs": [
+            "据印度报业托拉斯，马鲁蒂铃木在哈里亚纳邦拥有古尔冈、马内萨尔及哈尔科达三处制造设施。车企将另一处工厂的情况单独列出，表示位于古吉拉特邦汉萨尔普尔的设施生产未受影响。"
+          ],
+          "sourceUrls": [
+            "https://m.rediff.com/news/commentary/2026/dec/13/maruti-suzuki-flags-production-disruption-after-supplier-fire/081d7166b47f5a4eaee96a9b75d840c3",
+            "https://www.reuters.com/world/india/indias-maruti-suzuki-warns-output-disruption-after-fire-suppliers-facility-2026-12-13/"
+          ]
+        }
+      ],
+      "details": [
+        "马鲁蒂铃木在提交交易所的公告中说，供应商厂区发生火灾后，零部件供货中断。公司预计哈里亚纳邦工厂可能受影响，尚未公布具体车型、产线或减产数量，并表示完成评估后会再披露。",
+        "据印度报业托拉斯，马鲁蒂铃木在哈里亚纳邦拥有古尔冈、马内萨尔及哈尔科达三处制造设施。车企将另一处工厂的情况单独列出，表示位于古吉拉特邦汉萨尔普尔的设施生产未受影响。"
+      ],
+      "sources": [
+        {
+          "name": "路透社",
+          "url": "https://www.reuters.com/world/india/indias-maruti-suzuki-warns-output-disruption-after-fire-suppliers-facility-2026-12-13/"
+        },
+        {
+          "name": "Rediff转载印度报业托拉斯",
+          "url": "https://m.rediff.com/news/commentary/2026/dec/13/maruti-suzuki-flags-production-disruption-after-supplier-fire/081d7166b47f5a4eaee96a9b75d840c3"
+        }
+      ],
+      "crossWindow": true,
+      "update": "供应商火灾已中断零部件供应，车企披露相关制造设施的风险范围。",
+      "status": "哈里亚纳邦的实际产量影响仍在评估。",
+      "eventIdentity": {
+        "subject": "马鲁蒂铃木印度公司",
+        "action": "披露供应商火灾导致零部件供应中断",
+        "date": "2026-12-12",
+        "sourceUrl": "https://www.bseindia.com/stockinfo/AnnPdfOpen.aspx?Pname=9ec556c2-8048-443e-9441-935c95d9d6a5.pdf"
+      },
+      "watch": "关注公司完成评估后的交易所公告。",
+      "evidence": "路透社与印度报业托拉斯均引用同一发行人交易所披露。",
+      "companies": [
+        {
+          "term": "马鲁蒂铃木",
+          "aliases": [
+            "Maruti Suzuki India",
+            "Maruti Suzuki"
+          ],
+          "definition": "印度乘用车制造商，运营多个乘用车品牌与销售渠道。",
+          "url": "https://www.marutisuzuki.com/corporate/about-us"
+        }
+      ]
+    },
+    {
+      "id": "us-nsf-six-energy-water-resilience-project-awards-20261211",
+      "level": "B",
+      "channel": "科学与前沿技术",
+      "region": "北美",
+      "title": "美国国家科学基金会拨款逾3100万美元，支持能源与用水研究",
+      "summary": "美国国家科学基金会公布六项研究资助，资金合计超过3100万美元。项目主要关注科罗拉多河流域缺水对能源系统的影响，涵盖工业水回用、水库预测及新水源研究。",
+      "source": "美国国家科学基金会",
+      "url": "https://www.nsf.gov/geo/updates/nsf-invests-projects-secure-american-energy-infrastructure",
+      "reported": "2026-12-11",
+      "event": "2026-12-11",
+      "topic": {
+        "id": "series-nsf-colorado-energy-water-research-202612",
+        "label": "美国西部能源与用水科研资助"
+      },
+      "sections": [
+        {
+          "title": "六项资助来自7月征集",
+          "paragraphs": [
+            "美国国家科学基金会称，这批资助源自7月公布的能源与用水安全研究征集。项目分两类，一类关注能源供应可靠性和水库运行，另一类关注工业用水和能源效率。基金会披露的是六项资助总额。"
+          ],
+          "sourceUrls": [
+            "https://www.nsf.gov/geo/updates/nsf-invests-projects-secure-american-energy-infrastructure"
+          ]
+        },
+        {
+          "title": "项目将测试哪些方案",
+          "paragraphs": [
+            "犹他州立大学牵头的团队计划试验油气开采伴生水的处理方式，并研究将其用于储能和数据中心冷却。新墨西哥州立大学牵头的团队拟在试验点研究水回用、脱盐及浓盐水处理。奥本大学团队计划改进水库来水和水文预测，初期聚焦鲍威尔湖。公告描述的是科研与试验安排，相关方案的工程效果仍待验证。"
+          ],
+          "sourceUrls": [
+            "https://www.nsf.gov/geo/updates/nsf-invests-projects-secure-american-energy-infrastructure"
+          ]
+        }
+      ],
+      "details": [
+        "美国国家科学基金会称，这批资助源自7月公布的能源与用水安全研究征集。项目分两类，一类关注能源供应可靠性和水库运行，另一类关注工业用水和能源效率。基金会披露的是六项资助总额。",
+        "犹他州立大学牵头的团队计划试验油气开采伴生水的处理方式，并研究将其用于储能和数据中心冷却。新墨西哥州立大学牵头的团队拟在试验点研究水回用、脱盐及浓盐水处理。奥本大学团队计划改进水库来水和水文预测，初期聚焦鲍威尔湖。公告描述的是科研与试验安排，相关方案的工程效果仍待验证。"
+      ],
+      "sources": [],
+      "crossWindow": true,
+      "update": "基金会公布六个受资助研究联合体及其拟测试方向。",
+      "evidence": "资助金额和项目范围据基金会公告；研究目标尚待项目实施验证。",
+      "eventIdentity": {
+        "subject": "美国国家科学基金会",
+        "action": "公布能源与用水安全倡议首批六项目资助",
+        "date": "2026-12-11",
+        "sourceUrl": "https://www.nsf.gov/geo/updates/nsf-invests-projects-secure-american-energy-infrastructure"
+      },
+      "glossary": [
+        {
+          "term": "美国国家科学基金会",
+          "aliases": [
+            "NSF",
+            "National Science Foundation"
+          ],
+          "definition": "支持非医学领域科学与工程研究及教育的美国联邦独立机构。",
+          "url": "https://en.wikipedia.org/wiki/National_Science_Foundation"
+        },
+        {
+          "term": "科罗拉多河",
+          "aliases": [
+            "Colorado River"
+          ],
+          "definition": "流经美国西南部和墨西哥北部的河流，其流域为美国西部多个州供水。",
+          "url": "https://en.wikipedia.org/wiki/Colorado_River"
+        }
+      ]
+    }
+  ],
+  "coverage": {
+    "status": "partial",
+    "radar": "failed",
+    "watermarkAdvanced": false
+  },
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 2
+  }
+}
