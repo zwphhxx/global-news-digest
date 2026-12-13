@@ -122,6 +122,8 @@ def assess(result, snapshot, sample):
         reasons.append("quote")
     if result["stage"] != stage:
         reasons.append("stage")
+    if not result["title"].startswith(snapshot["issuer"]):
+        reasons.append("issuer")
     amounts = [normalized(value) for value in result["amounts"]]
     if (len(amounts) != len(amount_patterns)
             or not all(amount and compact_evidence(amount) in excerpts for amount in amounts)
@@ -169,6 +171,7 @@ def main():
         fields = schema()
         instructions = (
             "仅凭输入中的公告原文，输出中文新闻标题及60至150字正文。匹配 sourceUrl 和 published。"
+            "标题必须以输入 issuer 原样开头。核对签约方是母公司、子公司还是银行本身，不能用集团内另一家法人替代。"
             "stage 填 signed、registered、approved、closed、proposed 或 other。"
             "当公告称已达成交易协议（如 has agreed to acquire 或 entered into a definitive agreement）填 signed。"
             "仍在提议或讨论才填 proposed，监管获批填 approved，尚待交割不得填 closed。"
