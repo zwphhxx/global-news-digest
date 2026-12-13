@@ -1,0 +1,198 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261213t1359z",
+  "publishedAt": "2026-12-13T13:59:00Z",
+  "windowStart": "2026-12-13T11:24:00Z",
+  "windowEnd": "2026-12-13T13:59:00Z",
+  "label": "北京时间12月13日20:00延迟轮",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 3,
+    "C": 0
+  },
+  "total": 3,
+  "story_ids": [
+    "italy-urbania-school-attack-arrest-review-20261212",
+    "china-winter-storms-cross-province-road-grid-preparations-20261213",
+    "ukraine-zelenskyy-g20-response-to-russia-participation-20261213"
+  ],
+  "stories": [
+    {
+      "id": "italy-urbania-school-attack-arrest-review-20261212",
+      "level": "B",
+      "channel": "社会、文化与公共政策",
+      "region": "欧洲",
+      "title": "意大利乌尔巴尼亚校园袭击致两人受伤，涉案少年被捕",
+      "summary": "意大利中部乌尔巴尼亚一所学校发生袭击，一名学生和一名教师受伤。当地宪兵以涉嫌两起谋杀未遂逮捕一名未成年学生。法院将审查逮捕。",
+      "source": "意大利地方媒体Il Ducato",
+      "url": "https://www.ilducato.it/2026/12/12/accoltellamento-a-urbania-tra-lunedi-e-martedi-udienza-di-convalida-arresto-dellaggressore/",
+      "reported": "2026-12-12",
+      "event": "2026-12-11",
+      "topic": {
+        "id": "series-urbania-school-attack-202612",
+        "label": "意大利乌尔巴尼亚校园袭击调查"
+      },
+      "sections": [
+        {
+          "title": "逮捕案将进入司法审查",
+          "paragraphs": [
+            "Il Ducato援引宪兵通报称，乌尔比诺和乌尔巴尼亚的宪兵已逮捕涉案学生，之后将其转入博洛尼亚的未成年人接收机构。该媒体独立询问了嫌疑人家属委托的律师。律师说，按法定时限，审查逮捕的听证会预计于12月14日或15日举行。"
+          ],
+          "sourceUrls": [
+            "https://www.ilducato.it/2026/12/12/accoltellamento-a-urbania-tra-lunedi-e-martedi-udienza-di-convalida-arresto-dellaggressore/"
+          ]
+        },
+        {
+          "title": "受伤教师当时上前保护学生",
+          "paragraphs": [
+            "《卡利诺邮报》报道，受伤教师是在试图保护学生时受伤。案件正在调查，警方仍需厘清袭击经过和动机。涉嫌谋杀未遂是当前程序中的指控。"
+          ],
+          "sourceUrls": [
+            "https://www.ilrestodelcarlino.it/pesaro/cronaca/coltellate-a-scuola-arrestato-6d1070d1",
+            "https://www.ilducato.it/2026/12/12/accoltellamento-a-urbania-tra-lunedi-e-martedi-udienza-di-convalida-arresto-dellaggressore/"
+          ]
+        }
+      ],
+      "details": [
+        "Il Ducato援引宪兵通报称，乌尔比诺和乌尔巴尼亚的宪兵已逮捕涉案学生，之后将其转入博洛尼亚的未成年人接收机构。该媒体独立询问了嫌疑人家属委托的律师。律师说，按法定时限，审查逮捕的听证会预计于12月14日或15日举行。",
+        "《卡利诺邮报》报道，受伤教师是在试图保护学生时受伤。案件正在调查，警方仍需厘清袭击经过和动机。涉嫌谋杀未遂是当前程序中的指控。"
+      ],
+      "sources": [
+        {
+          "name": "《卡利诺邮报》",
+          "url": "https://www.ilrestodelcarlino.it/pesaro/cronaca/coltellate-a-scuola-arrestato-6d1070d1"
+        }
+      ],
+      "crossWindow": true,
+      "update": "警方通报逮捕，律师说明法院审查逮捕的预计时间。",
+      "status": "两人受伤，涉案学生已被捕，案件仍在调查。",
+      "watch": "关注预计于12月14日或15日举行的逮捕审查听证。",
+      "evidence": "人员受伤和逮捕据宪兵通报所载信息；听证安排由地方媒体向律师核实。",
+      "glossary": [
+        {
+          "term": "乌尔巴尼亚",
+          "aliases": [
+            "Urbania"
+          ],
+          "definition": "意大利中部马尔凯大区的市镇。",
+          "url": "https://en.wikipedia.org/wiki/Urbania"
+        }
+      ]
+    },
+    {
+      "id": "china-winter-storms-cross-province-road-grid-preparations-20261213",
+      "level": "B",
+      "channel": "环境与气候",
+      "region": "中国",
+      "title": "雨雪冰冻期间，跨省道路和电网被列为应急调度重点",
+      "summary": "应急管理部等部门在12月13日会商中要求，针对跨省路段、桥梁和山道等提前准备分流措施，并加强电网、通信抢修准备。河南、安徽、湖北、湖南部分地区预计雨雪持续时间较长。",
+      "source": "应急管理部",
+      "url": "https://www.mem.gov.cn/xw/bndt/202612/t20261213_742491.shtml",
+      "reported": "2026-12-13",
+      "event": "2026-12-13",
+      "topic": {
+        "id": "china-winter-storms-202612",
+        "label": "中国中东部雨雪冰冻"
+      },
+      "sections": [
+        {
+          "title": "跨省路段和桥梁优先监测",
+          "paragraphs": [
+            "会商要求地方持续掌握通行状态，对跨省路段、桥梁和公路坡弯道等高风险部位提前研判，必要时在较远路段分流，出现极端情况时可封路，同时做好除雪和应急抢通。此前国家低温雨雪冰冻灾害四级应急响应已覆盖安徽、河南、湖北、湖南及贵州。"
+          ],
+          "sourceUrls": [
+            "https://www.mem.gov.cn/xw/bndt/202612/t20261213_742491.shtml",
+            "https://www.chinanews.com.cn/gn/2026/12-13/10747920.shtml"
+          ]
+        },
+        {
+          "title": "电力、通信和高风险建筑同步排查",
+          "paragraphs": [
+            "此次会商要求电网和通信运营部门加密监测，并提前安排抢修人员、装备和设施。需要排查的场所还包括危旧房、工业厂房、大棚、大跨度场馆和农贸市场。公告公布的是防范和调度要求，未列出已经封闭的具体路段或停电规模。"
+          ],
+          "sourceUrls": [
+            "https://www.mem.gov.cn/xw/bndt/202612/t20261213_742491.shtml",
+            "https://www.chinanews.com.cn/gn/2026/12-13/10747920.shtml"
+          ]
+        }
+      ],
+      "details": [
+        "会商要求地方持续掌握通行状态，对跨省路段、桥梁和公路坡弯道等高风险部位提前研判，必要时在较远路段分流，出现极端情况时可封路，同时做好除雪和应急抢通。此前国家低温雨雪冰冻灾害四级应急响应已覆盖安徽、河南、湖北、湖南及贵州。",
+        "此次会商要求电网和通信运营部门加密监测，并提前安排抢修人员、装备和设施。需要排查的场所还包括危旧房、工业厂房、大棚、大跨度场馆和农贸市场。公告公布的是防范和调度要求，未列出已经封闭的具体路段或停电规模。"
+      ],
+      "sources": [
+        {
+          "name": "中新网转央视新闻",
+          "url": "https://www.chinanews.com.cn/gn/2026/12-13/10747920.shtml"
+        }
+      ],
+      "reportedAt": "2026-12-13T18:18:00+08:00",
+      "crossWindow": true,
+      "update": "会商细化跨省道路远端分流、极端情况封路，以及电网和通信抢修预置要求。",
+      "status": "地方和行业部门按天气变化开展处置准备。",
+      "watch": "关注交通部门路况通报及各地应急响应调整。",
+      "evidence": "措施据应急管理部公开会商通报；央视报道同一场会商。"
+    },
+    {
+      "id": "ukraine-zelenskyy-g20-response-to-russia-participation-20261213",
+      "level": "B",
+      "channel": "国际政治与外交",
+      "region": "欧洲",
+      "title": "泽连斯基在G20峰会前呼吁各方继续支持乌克兰防空",
+      "summary": "俄方确认总统普京拟远程参加迈阿密G20峰会后，乌克兰总统泽连斯基公开呼吁合作伙伴在决定防空援助和处理对俄关系时，考虑俄方持续袭击乌克兰电力设施。",
+      "source": "美联社",
+      "url": "https://apnews.com/article/russia-ukraine-putin-trump-zelenskyy-g20-545cf38e4968ca9689ce69ba973835df",
+      "reported": "2026-12-13",
+      "event": "2026-12-13",
+      "topic": {
+        "id": "series-miami-g20-summit-202612",
+        "label": "迈阿密二十国集团峰会"
+      },
+      "sections": [
+        {
+          "title": "乌方回应俄方拟参会",
+          "paragraphs": [
+            "泽连斯基12月13日在社交媒体发文，要求伙伴在考虑提供用于防御弹道导弹的装备时，留意俄军对乌克兰电网的持续袭击。美联社和法新社分别引述了这一表态。泽连斯基未获邀参加这次峰会。"
+          ],
+          "sourceUrls": [
+            "https://apnews.com/article/russia-ukraine-putin-trump-zelenskyy-g20-545cf38e4968ca9689ce69ba973835df",
+            "https://www.rte.ie/news/world/2026/1213/1602747-g20-ukraine-russia/"
+          ]
+        },
+        {
+          "title": "外交磋商仍有分歧",
+          "paragraphs": [
+            "美国总统特朗普此前称，他敦促泽连斯基与莫斯科达成协议。泽连斯基称乌方已积极回应有建设性的外交建议，并指责俄方阻碍进程。这一表态未涉及新签署的协议或已实施的停火。"
+          ],
+          "sourceUrls": [
+            "https://apnews.com/article/russia-ukraine-putin-trump-zelenskyy-g20-545cf38e4968ca9689ce69ba973835df",
+            "https://www.rte.ie/news/world/2026/1213/1602747-g20-ukraine-russia/"
+          ]
+        }
+      ],
+      "details": [
+        "泽连斯基12月13日在社交媒体发文，要求伙伴在考虑提供用于防御弹道导弹的装备时，留意俄军对乌克兰电网的持续袭击。美联社和法新社分别引述了这一表态。泽连斯基未获邀参加这次峰会。",
+        "美国总统特朗普此前称，他敦促泽连斯基与莫斯科达成协议。泽连斯基称乌方已积极回应有建设性的外交建议，并指责俄方阻碍进程。这一表态未涉及新签署的协议或已实施的停火。"
+      ],
+      "sources": [
+        {
+          "name": "爱尔兰广播电视台转载法新社",
+          "url": "https://www.rte.ie/news/world/2026/1213/1602747-g20-ukraine-russia/"
+        }
+      ],
+      "reportedAt": "2026-12-13T06:40:00-05:00",
+      "update": "继俄方确认拟远程出席后，乌方公开回应并再次呼吁伙伴提供防空支持。",
+      "evidence": "两家通讯社均引述公开表态，谈判责任归因于乌方。"
+    }
+  ],
+  "coverage": {
+    "status": "partial",
+    "rolling72h": "partial",
+    "watermarkAdvanced": false
+  },
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 3
+  }
+}
