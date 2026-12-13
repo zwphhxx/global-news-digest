@@ -3,12 +3,14 @@ import argparse
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from hashlib import sha256
+from html import unescape
 from html.parser import HTMLParser
 import json
 from pathlib import Path
 import re
 import subprocess
 from urllib.parse import urlsplit
+from urllib.error import HTTPError
 from urllib.request import Request, build_opener
 from xml.etree import ElementTree
 
@@ -23,6 +25,13 @@ FEEDS = (
 USER_AGENT = "GlobalNewsDigest evidence collection (https://github.com/zwphhxx/global-news-digest)"
 MAX_DOCUMENT = 5_000_000
 MAX_FEED = 500_000
+FHB_LIST = "https://ir.fhb.com/news-releases"
+FHB_LINK = re.compile(
+    r'<a\s+href="(/news-releases/news-release-details/[^"?#]+)"[^>]*>(.*?)</a>\s*<time[^>]*>(.*?)</time>',
+    re.I | re.S,
+)
+PUBLISHED_META = re.compile(r'"datePublished"\s*:\s*"([^"]+)"')
+
 
 
 class DocumentText(HTMLParser):
@@ -70,17 +79,21 @@ def fetch(url, limit):
 
 def read_original(url):
     raw, mime, charset = fetch(url, MAX_DOCUMENT)
+    timestamp = None
     if raw.startswith(b"%PDF-"):
         body = subprocess.run(
             ["pdftotext", "-layout", "-", "-"], input=raw, capture_output=True, check=True, timeout=20,
         ).stdout.decode()
     elif mime in ("text/html", "application/xhtml+xml"):
         parser = DocumentText()
-        parser.feed(raw.decode(charset, "replace"))
+        html = raw.decode(charset, "replace")
+        parser.feed(html)
         body = "".join(parser.parts)
+        if match := PUBLISHED_META.search(html):
+            timestamp = match[1]
     else:
         raise ValueError("Unsupported original format")
-    return normalized(body), sha256(raw).hexdigest()
+    return normalized(body), sha256(raw).hexdigest(), timestamp
 
 
 def candidates(feed, start, end):
@@ -113,8 +126,33 @@ def candidates(feed, start, end):
             break
 
 
-def capture(item):
-    body, source_hash = read_original(item["url"])
+def html_listing(start, end):
+    raw, mime, charset = fetch(FHB_LIST, MAX_FEED)
+    if mime not in ("text/html", "application/xhtml+xml"):
+        raise ValueError("Expected a company release list")
+    links = list(FHB_LINK.finditer(raw.decode(charset, "replace")))
+    if not links:
+        raise ValueError("Company release listing has no article links")
+    for match in links[:8]:
+        relative, title_html, date_html = match.groups()
+        day = datetime.strptime(normalized(unescape(date_html)), "%b %d, %Y").date()
+        if not start.date() - timedelta(days=1) <= day <= end.date():
+            continue
+        title = DocumentText()
+        title.feed(title_html)
+        yield {"issuer": "First Hawaiian", "title": normalized("".join(title.parts)),
+               "url": "https://ir.fhb.com" + relative, "feed": FHB_LIST}
+
+
+def capture(item, start, end):
+    body, source_hash, timestamp = read_original(item["url"])
+    if not item.get("publishedAt"):
+        published = datetime.fromisoformat(timestamp or "")
+        if not published.tzinfo:
+            raise ValueError("Original publication time has no timezone")
+        if not start <= published < end:
+            return None
+        item = {**item, "publishedAt": published.isoformat(), "dateSource": item["url"]}
     if len(body) < 250:
         raise ValueError("No original text")
     anchor = body.casefold().find(item["title"].casefold())
@@ -137,15 +175,22 @@ def collect(start, end):
         issuer, url, _ = feed
         row = {"issuer": issuer, "feed": url, "candidates": 0, "captured": 0, "failed": 0}
         try:
-            items = list(candidates(feed, start, end))
+            try:
+                items = list(candidates(feed, start, end))
+            except HTTPError as exc:
+                if issuer != "First Hawaiian" or exc.code not in (403, 429, 503):
+                    raise
+                row.update(rssStatus=exc.code, discoverySource=FHB_LIST)
+                items = list(html_listing(start, end))
             row["candidates"] = len(items)
         except (OSError, ValueError, ElementTree.ParseError) as exc:
             row.update(error=type(exc).__name__, httpStatus=getattr(exc, "code", None))
             items = []
         for item in items:
             try:
-                snapshots.append(capture(item))
-                row["captured"] += 1
+                if snapshot := capture(item, start, end):
+                    snapshots.append(snapshot)
+                    row["captured"] += 1
             except (OSError, ValueError, subprocess.SubprocessError) as exc:
                 row["failed"] += 1
                 print("DOCUMENT_MISSING", item["url"], type(exc).__name__, getattr(exc, "code", ""), flush=True)
