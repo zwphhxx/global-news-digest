@@ -3,6 +3,8 @@ on:
   push:
     branches: [codex/company-source-replay]
     paths: [.github/workflows/company-source-intake.yml, backend/company_source_intake.py]
+  schedule:
+    - cron: '42 * * * *'
   workflow_dispatch:
 permissions:
   contents: read
@@ -15,10 +17,19 @@ jobs:
         with:
           persist-credentials: false
       - run: command -v pdftotext || (sudo apt-get update && sudo apt-get install -y poppler-utils)
-      - name: Capture issuer RSS originals
-        run: python3 backend/company_source_intake.py --hours 72
+      - name: Capture issuer originals and prepare Kimi review drafts
+        env:
+          GND_DESK_PROVIDER: kimi
+          GND_KIMI_API_KEY: ${{ secrets.GND_KIMI_API_KEY }}
+          GND_KIMI_REGION: ${{ vars.GND_KIMI_REGION }}
+        run: |
+          hours=1
+          if [[ "$GITHUB_EVENT_NAME" == push ]]; then hours=72; fi
+          python3 backend/company_source_intake.py --hours "$hours" --draft
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: company-disclosures-${{ github.run_id }}
-          path: company-disclosures.json
+          path: |
+            company-disclosures.json
+            company-pilot-drafts.json
