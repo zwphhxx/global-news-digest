@@ -1,7 +1,7 @@
 name: Reading desk
 on:
   schedule:
-    - cron: '51 * * * *'
+    - cron: '6,21,36,51 * * * *'
     - cron: '38 21 * * *'
   workflow_dispatch:
 permissions:
@@ -31,9 +31,38 @@ jobs:
           GND_BRIEF_KEY: ${{ github.event.schedule == '38 21 * * *' && github.run_attempt == 1 && vars.GND_BRIEF_DISABLED != 'true' && secrets.GND_OPENAI_API_KEY || '' }}
           DAILY: ${{ github.event.schedule == '38 21 * * *' }}
         run: |
-          flags=()
-          if [[ "$DAILY" == true ]]; then flags+=(--daily); fi
-          python3 backend/source_radar.py --state .reading-state/inbox.sqlite --out outbox/reading "${flags[@]}"
+          if [[ "$DAILY" == true ]]; then
+            python3 backend/source_radar.py --state .reading-state/inbox.sqlite --out outbox/reading --daily
+          else
+            python3 - <<'PYTHON'
+            import json
+            import sqlite3
+            from datetime import datetime, timezone
+            from pathlib import Path
+            from backend import source_radar as radar
+
+            now = datetime.now(timezone.utc)
+            state = Path('.reading-state/inbox.sqlite')
+            state.parent.mkdir(parents=True, exist_ok=True)
+            db = sqlite3.connect(state)
+            radar.init(db)
+            checked = dict(db.execute('SELECT feed,checked FROM health'))
+            # Oldest first so delayed or skipped schedules never starve a group.
+            batch = sorted(radar.FEEDS, key=lambda key: checked.get(key, ''))
+            stats = radar.collect(db, now, batch[:(len(batch)+3)//4])
+            known, coverage = radar.snapshot(Path('content'), now)
+            health = [dict(zip(('feed','checked','error','found'), row))
+                      for row in db.execute('SELECT * FROM health ORDER BY feed')]
+            report = dict(asOf=now.isoformat(), stats=stats, coverage=coverage,
+                          health=health, candidates=radar.candidates(db, now, known, limit=150))
+            out = Path('outbox/reading/inbox.json')
+            out.parent.mkdir(parents=True, exist_ok=True)
+            out.write_text(json.dumps(report, ensure_ascii=False))
+            print(stats, 'leads:', len(report['candidates']))
+            if not stats.get('checked'):
+                raise SystemExit('All feeds in this batch failed')
+            PYTHON
+          fi
       - uses: actions/cache/save@v4
         if: always() && hashFiles('.reading-state/inbox.sqlite') != ''
         with:
@@ -45,3 +74,80 @@ jobs:
           path: outbox/reading/inbox.json
           retention-days: 7
           if-no-files-found: error
+
+  reconcile:
+    if: github.ref == 'refs/heads/main' && github.event.schedule != '38 21 * * *'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    permissions:
+      contents: read
+      actions: write
+    steps:
+      - name: Check latest release and recover delayed desks
+        env:
+          GH_TOKEN: ${{ github.token }}
+          COMPANIES: ${{ vars.GND_COMPANY_RECOVERY_ENABLED }}
+        run: |
+          python3 - <<'PYTHON'
+          import json
+          import os
+          import subprocess
+          from datetime import datetime, timezone, timedelta
+          from urllib.request import urlopen
+
+          now = datetime.now(timezone.utc)
+          repo = os.environ['GITHUB_REPOSITORY']
+          def gh(*args):
+              return subprocess.check_output(['gh', *args], text=True, timeout=30)
+
+          def api(path):
+              return json.loads(gh('api', 'repos/' + repo + '/' + path))
+
+          def recover(workflow, cutoff, *inputs):
+              runs = api(f'actions/workflows/{workflow}/runs?branch=main&per_page=30')['workflow_runs']
+              for run in runs:
+                  created = datetime.fromisoformat(run['created_at'].replace('Z', '+00:00'))
+                  if run['status'] != 'completed' or (created >= cutoff and run['event'] == 'workflow_dispatch'):
+                      return
+              gh('workflow', 'run', workflow, '--repo', repo, '--ref', 'main', *inputs)
+              print('Requested', workflow)
+
+          def voices():
+              end = (now - timedelta(minutes=43)).replace(minute=0, second=0, microsecond=0)
+              files = api('git/trees/main:content/voices')['tree']
+              if end.strftime('voices-%Y%m%dt%Hz.json') not in {f['path'] for f in files}:
+                  recover('collect-voices.yml', end + timedelta(minutes=43))
+
+          def companies():
+              if os.getenv('COMPANIES') != 'true':
+                  return
+              end = (now - timedelta(minutes=40)).replace(minute=0, second=0, microsecond=0)
+              files = api('git/trees/gnd-publication-state:runs')['tree']
+              if end.strftime('company-%Y%m%d-%H0000z.json') not in {f['path'] for f in files}:
+                  recover('collect-companies.yml', end + timedelta(minutes=40), '-f', 'recover=true')
+
+          def deployment():
+              head = api('commits/main')['sha']
+              runs = api(f'actions/workflows/check.yml/runs?head_sha={head}&branch=main&per_page=20')['workflow_runs']
+              if not runs or any(r['status'] != 'completed' for r in runs):
+                  return
+              latest = runs[0]
+              if latest['conclusion'] == 'failure' and latest['run_attempt'] == 1:
+                  jobs = api(f"actions/runs/{latest['id']}/jobs")['jobs']
+                  if any(j['name']=='deploy' and j['conclusion']=='failure' for j in jobs):
+                      gh('api', '--method', 'POST', f"repos/{repo}/actions/runs/{latest['id']}/rerun-failed-jobs")
+                      return
+              if latest['conclusion'] == 'success':
+                  with urlopen('https://zwphhxx.github.io/global-news-digest/reader-release.json', timeout=15) as response:
+                      if json.load(response)['commit'] != head:
+                          raise ValueError('Public release differs from main')
+
+          errors = []
+          for check in (deployment, voices, companies):
+              try:
+                  check()
+              except Exception as exc:
+                  errors.append(check.__name__ + ': ' + type(exc).__name__)
+          if errors:
+              raise SystemExit(', '.join(errors))
+          PYTHON
