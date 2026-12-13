@@ -1,6 +1,7 @@
 """Provider routing for the Reading desk's schema-constrained text tasks."""
 import json
 import os
+from urllib.parse import urlsplit
 from urllib.error import HTTPError, URLError
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
@@ -85,7 +86,10 @@ def request_research(endpoint, payload, secret, timeout):
         raise ValueError("Expected a research request")
     result = kimi_response(payload, "research", timeout)
     if not any(item.get("type") == "web_search_call" and item.get("status") == "completed"
-               and item.get("action", {}).get("sources") for item in result.get("output", [])):
+               and any(isinstance(source, dict) and isinstance(source.get("url"), str)
+                       and source["url"].startswith("https://") and urlsplit(source["url"]).hostname
+                       for source in item.get("action", {}).get("sources") or [])
+               for item in result.get("output", [])):
         raise ValueError("Kimi response lacks completed search sources")
     return result
 

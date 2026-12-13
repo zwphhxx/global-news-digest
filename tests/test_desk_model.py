@@ -43,6 +43,24 @@ class DeskModelTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 desk.request_research("responses", {"tools": [{}]}, "", 10)
 
+    def test_domestic_search_retains_source_request(self):
+        request = {"tools": [{"type": "web_search", "search_context_size": "medium"}],
+                   "tool_choice": "required", "max_tool_calls": 1,
+                   "include": ["web_search_call.action.sources"]}
+        result = {"status": "completed", "output": [{"type": "web_search_call",
+                  "status": "completed", "action": {"sources": [{"url": "https://www.un.org/"}]}}]}
+        os.environ["GND_KIMI_REGION"] = "cn"
+        with patch.object(desk, "build_opener") as opener:
+            send = opener.return_value.open
+            send.return_value.__enter__.return_value.read.return_value = json.dumps(result)
+            self.assertEqual(desk.request_research("responses", request, "", 30), result)
+            req = send.call_args.args[0]
+            self.assertEqual(req.full_url, "https://api.kimi.com/coding/v1/responses")
+            body = json.loads(req.data)
+            self.assertEqual(body["include"], request["include"])
+            self.assertNotIn("max_tool_calls", body)
+            self.assertNotIn("tool_choice", body)
+
     def test_false_string_is_not_approval(self):
         with self.assertRaises(ValueError):
             desk.check_shape("false", {"type": "boolean"})
