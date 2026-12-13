@@ -1,0 +1,397 @@
+{
+  "schema": "GLOBAL_VOICE_REPORT_V1",
+  "id": "voices-20261213t15z",
+  "editorialRulesVersion": "gnd-editorial-v1",
+  "windowStart": "2026-12-13T14:17:01+00:00",
+  "windowEnd": "2026-12-13T15:00:00+00:00",
+  "observedIds": [
+    "trend:SG:israel",
+    "trend:AU:nathan lyon test squad omission",
+    "trend:AU:atlético vs valencia",
+    "trend:AU:gurnoor brar",
+    "trend:AU:openai",
+    "https://news.ycombinator.com/item?id=50875702",
+    "trend:baidu:孙颖莎4比3王艺迪夺得女单冠军",
+    "trend:baidu:“我是人民警察 不会害你”",
+    "trend:baidu:从apec到g20 中国方案汇聚发展合力",
+    "trend:baidu:央视曝光成瘾药网上暗语交易",
+    "trend:baidu:湖北多地紧急通知可临时停课",
+    "trend:baidu:“之后开车前不会要先看30秒广告吧”",
+    "trend:baidu:六道白烟寄哀思 战鹰奋飞慰忠魂",
+    "trend:baidu:ai用久了会怎样？数学家陶哲轩警告",
+    "trend:baidu:光伏板辐射大、快充伤电池？谣言",
+    "trend:baidu:波司登营销部年终奖要没了",
+    "trend:baidu:游客冒雪爬老君山冰美式越喝冰越多",
+    "trend:baidu:糕点面包告别重油重糖",
+    "trend:baidu:泰山崂山风景区发布通知",
+    "trend:baidu:医保不再为价高药多付费",
+    "trend:baidu:景区回应演员大雪中跳水",
+    "trend:baidu:中国奥委会原秘书长魏纪中逝世",
+    "trend:US:jessica lange",
+    "trend:US:people magazine",
+    "trend:US:groningen vs feyenoord",
+    "trend:US:farrah fawcett",
+    "trend:US:nfl week 14",
+    "trend:US:kimbal musk",
+    "trend:US:browns depth chart",
+    "trend:US:prison",
+    "trend:US:gurnoor brar",
+    "trend:US:maria shriver",
+    "trend:GB:queen camilla",
+    "trend:GB:cracovia – lech poznań",
+    "trend:GB:football on tv today",
+    "trend:GB:birmingham city vs liverpool",
+    "trend:GB:west ham vs aston villa",
+    "trend:GB:mariah carey",
+    "trend:GB:inter vs torino",
+    "trend:GB:openai mathematics",
+    "trend:GB:avishka fernando",
+    "trend:GB:ba cityflyer leaving stansted airport",
+    "trend:JP:インテル 対 トリノ",
+    "trend:JP:atlético vs valencia",
+    "trend:JP:全国高校駅伝",
+    "trend:JP:punch",
+    "trend:JP:ロリアン 対 リール",
+    "trend:JP:逆賊 の 幕臣 予告",
+    "trend:JP:サンダーランド 対 ノッティンガム・フォレスト",
+    "trend:JP:辰吉寿以輝",
+    "trend:JP:ファミ通",
+    "trend:JP:鶴橋 火事 速報",
+    "trend:IN:राहुल गांधी",
+    "trend:IN:കെ. മുരളീധരന്",
+    "trend:IN:umar sadiq",
+    "trend:IN:pmgc 2026",
+    "trend:IN:শোভনদেব চট্টোপাধ্যায়",
+    "trend:IN:ವಿಜಯಲಕ್ಷ್ಮಿ ದರ್ಶನ್",
+    "trend:IN:groningen vs feyenoord",
+    "trend:IN:inter vs torino",
+    "trend:IN:कुशाल मेंडिस",
+    "trend:IN:বাবা ভাঙ্গা",
+    "trend:BR:mainz 05 x freiburg",
+    "trend:BR:gremio feminino",
+    "trend:BR:o estado de s. paulo",
+    "trend:BR:ciberataque",
+    "trend:BR:arsenal vs bournemouth",
+    "trend:BR:salzburg fc",
+    "trend:BR:feyenoord",
+    "trend:BR:atlético madrid",
+    "trend:BR:daniel cantor",
+    "trend:BR:serie a italia",
+    "trend:HK:王敏奕",
+    "trend:HK:戶上隼輔",
+    "trend:HK:香港瓶",
+    "trend:HK:陳星妤",
+    "trend:HK:arsenal vs bournemouth",
+    "trend:HK:桑德蘭對諾丁漢森林",
+    "trend:HK:兵工廠對伯恩茅斯",
+    "trend:TW:雙子座流星雨時間",
+    "trend:TW:兵工廠 對 伯恩茅斯",
+    "trend:TW:馬德里競技 對 瓦倫西亞",
+    "trend:TW:911",
+    "trend:TW:玖壹壹",
+    "trend:TW:加藤成亮",
+    "trend:DE:آرسنال ضد بورنموث",
+    "trend:DE:emma paton",
+    "trend:DE:lorient – losc",
+    "trend:DE:fc schalke 04",
+    "trend:DE:groningen - feyenoord",
+    "trend:DE:mainz – freiburg",
+    "trend:DE:heizung",
+    "trend:DE:арсенал – борнмут",
+    "trend:DE:campbell wright",
+    "trend:DE:selina freitag",
+    "trend:FR:quentin fillon maillet",
+    "trend:FR:le courrier picard",
+    "trend:FR:senegal france u17",
+    "trend:FR:lee majors",
+    "trend:FR:inter – torino",
+    "trend:FR:brighton – everton",
+    "trend:FR:sunderland – nottm forest",
+    "trend:FR:taxe",
+    "trend:FR:feu",
+    "trend:FR:le barcarès",
+    "trend:KR:아스널 대 본머스",
+    "trend:KR:선덜랜드 대 노팅엄 포레스트",
+    "trend:MX:david faitelson",
+    "trend:MX:inter - torino",
+    "trend:MX:sunderland afc - nottingham forest",
+    "trend:MX:brighton - everton",
+    "trend:MX:inter vs torino",
+    "trend:MX:paul bettany",
+    "trend:MX:águilas monumental",
+    "trend:MX:arsenal - bournemouth",
+    "trend:MX:atletico madrid vs",
+    "trend:MX:morelos",
+    "trend:CA:brighton vs everton",
+    "trend:CA:sunderland vs nottm forest",
+    "trend:CA:rs-28 sarmat",
+    "trend:CA:inter vs torino",
+    "trend:CA:stade tunisien – es tunis",
+    "trend:CA:richard martineau",
+    "trend:CA:essence",
+    "trend:CA:femicide",
+    "trend:CA:openai",
+    "trend:CA:gurnoor brar",
+    "trend:SG:robbery",
+    "trend:SG:sunderland vs nottm forest",
+    "trend:SG:gurnoor brar",
+    "trend:SG:brighton vs everton",
+    "trend:SG:arsenal vs bournemouth",
+    "trend:ZA:jonbenet ramsey",
+    "trend:ZA:salzburg fc",
+    "trend:ZA:anderlecht vs charleroi",
+    "trend:ZA:queen rania of jordan",
+    "trend:ZA:roma fc",
+    "trend:ZA:atletico madrid",
+    "trend:ZA:airline",
+    "trend:ZA:surveillance",
+    "trend:ZA:inter vs torino",
+    "trend:ZA:qarabag vs zira",
+    "trend:AU:sunderland vs nottm forest",
+    "trend:AU:brighton vs everton",
+    "trend:AU:lee majors",
+    "trend:AU:arsenal vs bournemouth",
+    "https://news.ycombinator.com/item?id=50875995",
+    "https://news.ycombinator.com/item?id=50873078",
+    "https://news.ycombinator.com/item?id=50876124",
+    "https://news.ycombinator.com/item?id=50873458",
+    "trend:JP:劇場版 薬屋のひとりごと 亡妃の秘宝",
+    "trend:TW:工業電腦",
+    "trend:TW:韓瑩",
+    "trend:TW:莫允雯",
+    "trend:TW:臺北上海城市論壇",
+    "trend:TW:arsenal đấu với bournemouth",
+    "trend:KR:실버팰리스",
+    "trend:KR:arsenal đấu với bournemouth",
+    "trend:MX:maraton monterrey 2026",
+    "trend:SG:inter vs torino",
+    "trend:ZA:hibernian vs rangers",
+    "trend:AU:inter vs torino",
+    "https://news.ycombinator.com/item?id=50876802",
+    "https://news.ycombinator.com/item?id=50876782",
+    "https://news.ycombinator.com/item?id=50876712"
+  ],
+  "coverage": {
+    "selectionVersion": 3,
+    "statements": 0,
+    "trends": 12,
+    "discussions": 3,
+    "sourcesRead": 38,
+    "sourcesTotal": 38,
+    "unavailable": [],
+    "sourceChecks": {
+      "un-sg": {
+        "status": "observed",
+        "observedAt": "2026-12-13T16:13:00+00:00",
+        "candidates": 0
+      },
+      "google": {
+        "status": "observed",
+        "observedAt": "2026-12-13T16:13:00+00:00",
+        "candidates": 2
+      },
+      "openai": {
+        "status": "observed",
+        "observedAt": "2026-12-13T16:13:00+00:00",
+        "candidates": 1
+      },
+      "fed": {
+        "status": "observed",
+        "observedAt": "2026-12-13T16:13:00+00:00",
+        "candidates": 1
+      },
+      "fed-policy": {
+        "status": "observed",
+        "observedAt": "2026-12-13T16:13:00+00:00",
+        "candidates": 0
+      },
+      "ecb": {
+        "status": "observed",
+        "observedAt": "2026-12-13T16:13:00+00:00",
+        "candidates": 0
+      },
+      "boj": {
+        "status": "observed",
+        "observedAt": "2026-12-13T16:13:00+00:00",
+        "candidates": 0
+      },
+      "statcan": {
+        "status": "observed",
+        "observedAt": "2026-12-13T16:13:00+00:00",
+        "candidates": 0
+      },
+      "un-geneva": {
+        "status": "observed",
+        "observedAt": "2026-12-13T16:13:00+00:00",
+        "candidates": 0
+      },
+      "eu": {
+        "status": "observed",
+        "observedAt": "2026-12-13T16:13:00+00:00",
+        "candidates": 0
+      },
+      "rbnz": {
+        "status": "observed",
+        "observedAt": "2026-12-13T16:13:00+00:00",
+        "candidates": 0
+      },
+      "unevoc": {
+        "status": "observed",
+        "observedAt": "2026-12-13T16:13:00+00:00",
+        "candidates": 0
+      },
+      "noaa": {
+        "status": "observed",
+        "observedAt": "2026-12-13T16:13:00+00:00",
+        "candidates": 0
+      },
+      "nasa": {
+        "status": "observed",
+        "observedAt": "2026-12-13T16:13:00+00:00",
+        "candidates": 10
+      },
+      "mfa": {
+        "status": "observed",
+        "observedAt": "2026-12-13T16:13:00+00:00",
+        "candidates": 0
+      },
+      "nbs": {
+        "status": "observed",
+        "observedAt": "2026-12-13T16:13:00+00:00",
+        "candidates": 0
+      },
+      "sse": {
+        "status": "observed",
+        "observedAt": "2026-12-13T16:13:00+00:00",
+        "candidates": 0
+      },
+      "trends-baidu": {
+        "status": "observed",
+        "observedAt": "2026-12-13T16:13:00+00:00",
+        "candidates": 25
+      },
+      "who": {
+        "status": "observed",
+        "observedAt": "2026-12-13T16:13:00+00:00",
+        "candidates": 0
+      },
+      "bsky-bruceandy.bsky.social": {
+        "status": "observed",
+        "observedAt": "2026-12-13T16:13:00+00:00",
+        "candidates": 1
+      },
+      "bsky-michaelstone.bsky.social": {
+        "status": "observed",
+        "observedAt": "2026-12-13T16:13:00+00:00",
+        "candidates": 0
+      },
+      "bsky-pkrugman.bsky.social": {
+        "status": "observed",
+        "observedAt": "2026-12-13T16:13:00+00:00",
+        "candidates": 0
+      },
+      "trends-US": {
+        "status": "observed",
+        "observedAt": "2026-12-13T16:13:00+00:00",
+        "candidates": 20
+      },
+      "trends-GB": {
+        "status": "observed",
+        "observedAt": "2026-12-13T16:13:00+00:00",
+        "candidates": 20
+      },
+      "trends-JP": {
+        "status": "observed",
+        "observedAt": "2026-12-13T16:13:00+00:00",
+        "candidates": 20
+      },
+      "trends-IN": {
+        "status": "observed",
+        "observedAt": "2026-12-13T16:13:00+00:00",
+        "candidates": 20
+      },
+      "trends-BR": {
+        "status": "observed",
+        "observedAt": "2026-12-13T16:13:00+00:00",
+        "candidates": 20
+      },
+      "trends-HK": {
+        "status": "observed",
+        "observedAt": "2026-12-13T16:13:00+00:00",
+        "candidates": 12
+      },
+      "trends-TW": {
+        "status": "observed",
+        "observedAt": "2026-12-13T16:13:00+00:00",
+        "candidates": 19
+      },
+      "trends-DE": {
+        "status": "observed",
+        "observedAt": "2026-12-13T16:13:00+00:00",
+        "candidates": 20
+      },
+      "trends-FR": {
+        "status": "observed",
+        "observedAt": "2026-12-13T16:13:00+00:00",
+        "candidates": 20
+      },
+      "trends-KR": {
+        "status": "observed",
+        "observedAt": "2026-12-13T16:13:00+00:00",
+        "candidates": 19
+      },
+      "trends-MX": {
+        "status": "observed",
+        "observedAt": "2026-12-13T16:13:00+00:00",
+        "candidates": 20
+      },
+      "trends-CA": {
+        "status": "observed",
+        "observedAt": "2026-12-13T16:13:00+00:00",
+        "candidates": 20
+      },
+      "trends-SG": {
+        "status": "observed",
+        "observedAt": "2026-12-13T16:13:00+00:00",
+        "candidates": 16
+      },
+      "trends-ZA": {
+        "status": "observed",
+        "observedAt": "2026-12-13T16:13:00+00:00",
+        "candidates": 20
+      },
+      "trends-AU": {
+        "status": "observed",
+        "observedAt": "2026-12-13T16:13:00+00:00",
+        "candidates": 12
+      },
+      "hn": {
+        "status": "observed",
+        "observedAt": "2026-12-13T16:13:00+00:00",
+        "candidates": 29
+      }
+    },
+    "followUps": 0,
+    "excludedNewsTopics": 0,
+    "mainlandSources": {
+      "国家统计局": {
+        "status": "ok",
+        "items": 0
+      },
+      "上海证券交易所": {
+        "status": "ok",
+        "items": 0
+      },
+      "百度热搜 · 中国大陆": {
+        "status": "ok",
+        "items": 25
+      }
+    }
+  },
+  "photo": null,
+  "sections": [],
+  "headline": "本时段暂无可核实的补发内容",
+  "summary": "本期为事后补档。已回查有时间记录的公开来源，未能恢复足够的选题材料。",
+  "glossary": [],
+  "recoveredAt": "2026-12-13T16:13:00+00:00"
+}
