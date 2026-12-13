@@ -3,6 +3,10 @@ on:
   schedule:
     - cron: '6,21,36,51 * * * *'
     - cron: '38 21 * * *'
+  workflow_run:
+    workflows: [Cloud news publisher, Update Global Voices, Update Global Companies]
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
     inputs:
       test_signal:
@@ -16,7 +20,12 @@ concurrency:
   cancel-in-progress: false
 jobs:
   observe:
-    if: github.ref == 'refs/heads/main' && vars.GND_INBOX_DISABLED != 'true'
+    if: >-
+      github.ref == 'refs/heads/main' && vars.GND_INBOX_DISABLED != 'true' &&
+      (github.event_name != 'workflow_run' ||
+       (github.event.workflow_run.head_repository.full_name == github.repository &&
+        github.event.workflow_run.conclusion == 'success' &&
+        (github.event.workflow_run.event == 'schedule' || github.event.workflow_run.name == 'Cloud news publisher')))
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
@@ -153,7 +162,7 @@ jobs:
           if-no-files-found: error
 
   reconcile:
-    if: github.ref == 'refs/heads/main' && github.event.schedule != '38 21 * * *'
+    if: github.event_name != 'workflow_run' && github.ref == 'refs/heads/main' && github.event.schedule != '38 21 * * *'
     runs-on: ubuntu-latest
     timeout-minutes: 4
     permissions:
