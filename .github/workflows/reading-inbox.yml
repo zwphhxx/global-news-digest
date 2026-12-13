@@ -51,6 +51,7 @@ jobs:
             python3 - <<'PYTHON'
           import json
           import sqlite3
+          import os
           from datetime import datetime, timezone
           from pathlib import Path
           from backend import source_radar as radar
@@ -63,7 +64,9 @@ jobs:
           checked = dict(db.execute('SELECT feed,checked FROM health'))
           # Oldest first so delayed or skipped schedules never starve a group.
           batch = sorted(radar.FEEDS, key=lambda key: checked.get(key, ''))
-          stats = radar.collect(db, now, batch[:(len(batch)+3)//4])
+          if os.environ['GITHUB_EVENT_NAME'] != 'workflow_dispatch':
+              batch = batch[:(len(batch)+3)//4]
+          stats = radar.collect(db, now, batch)
           known, coverage = radar.snapshot(Path('content'), now)
           health = [dict(zip(('feed','checked','error','found'), row))
                     for row in db.execute('SELECT * FROM health ORDER BY feed')]
@@ -98,6 +101,8 @@ jobs:
               raise SystemExit('Missing key or empty queue; keep original leads')
           db = sqlite3.connect('.reading-state/inbox.sqlite')
           hour = datetime.now(timezone.utc).strftime('%Y-%m-%dT%H')
+          if os.environ['GITHUB_EVENT_NAME'] == 'workflow_dispatch':
+              hour += '-editorial'
           db.execute('CREATE TABLE IF NOT EXISTS triage(hour TEXT PRIMARY KEY, labels TEXT)')
           with db:
               fresh = db.execute('INSERT OR IGNORE INTO triage VALUES (?,NULL)', (hour,)).rowcount
@@ -266,7 +271,9 @@ jobs:
           from pathlib import Path
           leads = json.loads(Path('desk/inbox.json').read_text())['candidates']
           test = os.getenv('TEST_SIGNAL') == 'true'
-          rows = [x for x in leads if x.get('reviewPriority') in ('S','A')]
+          import re
+          urgent = re.compile(r'earthquake|tsunami|evacuat|outbreak|explosion|ceasefire|killed|emergency|央行|地震|紧急|伤亡|停火|爆炸', re.I)
+          rows = [x for x in leads if x.get('reviewPriority') in ('S','A') or urgent.search(x['title'])]
           if not rows and not test:
               print('No major leads')
               exit()
@@ -290,7 +297,10 @@ jobs:
               data = dict(test=test, batch=os.environ['GITHUB_RUN_ID'], leads=new,
                           seen=(seen+[x['id'] for x in new])[-1500:])
               path.write_text(json.dumps(data,ensure_ascii=False,indent=2))
-              git('add',str(path))
+              batch_path = Path('batches') / (data['batch']+'.json')
+              batch_path.parent.mkdir(exist_ok=True)
+              batch_path.write_text(path.read_text())
+              git('add',str(path),str(batch_path))
               git('-c','user.name=github-actions[bot]','-c','user.email=41898282+github-actions[bot]@users.noreply.github.com','commit','-m','Queue editorial review')
               git('push',base,'HEAD:refs/heads/'+branch)
           pr = json.loads(gh('pr','view','80','--json','state,headRefName,baseRefName,isDraft,isCrossRepository'))
@@ -350,6 +360,8 @@ jobs:
           recent = [s['title'] for e in archive if timestamp(e['windowEnd'])>now-timedelta(days=3) for s in e['stories']]
           sources = []
           for lead in leads:
+              if re.search(r'earthquake|tsunami|evacuat|outbreak|explosion|ceasefire|killed|emergency|央行|地震|紧急|伤亡|停火|爆炸',lead['title'],re.I):
+                  continue
               if lead.get('reviewPriority') not in ('B','C','unrated') or lead['url'] in known:
                   continue
               if not end-timedelta(hours=6) < timestamp(lead['published']) <= end:
