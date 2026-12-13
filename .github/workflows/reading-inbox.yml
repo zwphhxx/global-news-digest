@@ -35,32 +35,32 @@ jobs:
             python3 backend/source_radar.py --state .reading-state/inbox.sqlite --out outbox/reading --daily
           else
             python3 - <<'PYTHON'
-            import json
-            import sqlite3
-            from datetime import datetime, timezone
-            from pathlib import Path
-            from backend import source_radar as radar
+          import json
+          import sqlite3
+          from datetime import datetime, timezone
+          from pathlib import Path
+          from backend import source_radar as radar
 
-            now = datetime.now(timezone.utc)
-            state = Path('.reading-state/inbox.sqlite')
-            state.parent.mkdir(parents=True, exist_ok=True)
-            db = sqlite3.connect(state)
-            radar.init(db)
-            checked = dict(db.execute('SELECT feed,checked FROM health'))
-            # Oldest first so delayed or skipped schedules never starve a group.
-            batch = sorted(radar.FEEDS, key=lambda key: checked.get(key, ''))
-            stats = radar.collect(db, now, batch[:(len(batch)+3)//4])
-            known, coverage = radar.snapshot(Path('content'), now)
-            health = [dict(zip(('feed','checked','error','found'), row))
-                      for row in db.execute('SELECT * FROM health ORDER BY feed')]
-            report = dict(asOf=now.isoformat(), stats=stats, coverage=coverage,
-                          health=health, candidates=radar.candidates(db, now, known, limit=150))
-            out = Path('outbox/reading/inbox.json')
-            out.parent.mkdir(parents=True, exist_ok=True)
-            out.write_text(json.dumps(report, ensure_ascii=False))
-            print(stats, 'leads:', len(report['candidates']))
-            if not stats.get('checked'):
-                raise SystemExit('All feeds in this batch failed')
+          now = datetime.now(timezone.utc)
+          state = Path('.reading-state/inbox.sqlite')
+          state.parent.mkdir(parents=True, exist_ok=True)
+          db = sqlite3.connect(state)
+          radar.init(db)
+          checked = dict(db.execute('SELECT feed,checked FROM health'))
+          # Oldest first so delayed or skipped schedules never starve a group.
+          batch = sorted(radar.FEEDS, key=lambda key: checked.get(key, ''))
+          stats = radar.collect(db, now, batch[:(len(batch)+3)//4])
+          known, coverage = radar.snapshot(Path('content'), now)
+          health = [dict(zip(('feed','checked','error','found'), row))
+                    for row in db.execute('SELECT * FROM health ORDER BY feed')]
+          report = dict(asOf=now.isoformat(), stats=stats, coverage=coverage,
+                        health=health, candidates=radar.candidates(db, now, known, limit=150))
+          out = Path('outbox/reading/inbox.json')
+          out.parent.mkdir(parents=True, exist_ok=True)
+          out.write_text(json.dumps(report, ensure_ascii=False))
+          print(stats, 'leads:', len(report['candidates']))
+          if not stats.get('checked'):
+              raise SystemExit('All feeds in this batch failed')
           PYTHON
           fi
       - uses: actions/cache/save@v4
