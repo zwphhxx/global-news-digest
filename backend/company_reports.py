@@ -382,11 +382,11 @@ def market_queries(end):
             for name, companies in markets.items()]
 
 
-def search_window(history, start, end, secret, *, strict=False, expand=False):
+def search_window(history, start, end, secret, *, strict=False, expand=False, research=None, queries=None):
     from cloud_publish import request_openai
     from desk_model import request_research
     use_kimi = os.getenv("GND_RESEARCH_PROVIDER") == "kimi"
-    research_call = request_research if use_kimi else request_openai
+    research_call = research or (request_research if use_kimi else request_openai)
 
     payload = {
         "model": os.getenv("GND_COMPANY_SEARCH_MODEL") or "gpt-5.4-mini",
@@ -409,7 +409,7 @@ def search_window(history, start, end, secret, *, strict=False, expand=False):
     }
     lookback = 48 if expand and not strict else 24
     base = json.loads(payload["input"])
-    queries = market_queries(end)
+    queries = market_queries(end) if queries is None else queries
 
     def scan(query):
         market, hints = query
