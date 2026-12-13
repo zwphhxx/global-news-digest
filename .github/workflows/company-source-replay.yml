@@ -1,0 +1,29 @@
+name: Company source replay
+on:
+  push:
+    branches: [codex/company-source-replay]
+    paths: [.github/workflows/company-source-replay.yml, backend/company_source_replay.py]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Ensure PDF text extraction is available
+        run: command -v pdftotext || (sudo apt-get update && sudo apt-get install -y poppler-utils)
+      - name: Capture original disclosures and compare draft providers
+        env:
+          GND_OPENAI_API_KEY: ${{ secrets.GND_OPENAI_API_KEY }}
+          GND_KIMI_API_KEY: ${{ secrets.GND_KIMI_API_KEY }}
+          GND_KIMI_REGION: ${{ vars.GND_KIMI_REGION }}
+        run: python3 backend/company_source_replay.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: company-source-replay-${{ github.run_id }}
+          path: company-evidence-results/
