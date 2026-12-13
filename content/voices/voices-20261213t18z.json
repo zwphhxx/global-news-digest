@@ -1,0 +1,829 @@
+{
+  "schema": "GLOBAL_VOICE_REPORT_V1",
+  "id": "voices-20261213t18z",
+  "editorialRulesVersion": "gnd-editorial-v1",
+  "windowStart": "2026-12-13T17:18:06+00:00",
+  "windowEnd": "2026-12-13T18:22:45+00:00",
+  "observedIds": [
+    "trend:FR:ars",
+    "trend:FR:tel aviv",
+    "trend:FR:engrillagement",
+    "trend:MX:rennes - mónaco",
+    "trend:MX:hoffenheim - bayern",
+    "trend:MX:coventry city - aston villa",
+    "trend:MX:miguel borja",
+    "trend:MX:fenerbahçe - trabzonspor",
+    "trend:MX:meteoros geminidas",
+    "trend:MX:explosión",
+    "trend:MX:crystal palace vs manchester united",
+    "trend:MX:giovanni simeone",
+    "trend:CA:hoffenheim vs bayern",
+    "trend:CA:russian",
+    "trend:CA:cincinnati weather",
+    "trend:CA:coventry vs aston villa",
+    "trend:CA:terremoto",
+    "trend:CA:bigg boss malayalam season 8 winner",
+    "trend:CA:canada trump",
+    "trend:CA:atlético madrid vs valencia cf standings",
+    "trend:CA:fenerbahçe vs trabzonspor",
+    "trend:CA:cameron skattebo",
+    "trend:SG:bangladesh national cricket team vs south africa national cricket team match scorecard",
+    "trend:SG:coventry vs aston villa",
+    "trend:SG:kusal mendis",
+    "trend:SG:阿森纳 - 伯恩茅斯",
+    "trend:SG:lee majors",
+    "trend:ZA:ir tanger vs rs berkane",
+    "trend:ZA:bangladesh national cricket team vs south africa national cricket team match scorecard",
+    "trend:ZA:hoffenheim vs bayern",
+    "trend:ZA:nottingham forest",
+    "trend:ZA:fenerbahçe vs trabzonspor",
+    "trend:ZA:atlético madrid vs valencia cf standings",
+    "trend:ZA:lille fc",
+    "trend:ZA:lee majors",
+    "trend:ZA:queen camilla",
+    "https://news.ycombinator.com/item?id=50875702",
+    "https://news.ycombinator.com/item?id=50876644",
+    "https://news.ycombinator.com/item?id=50875205",
+    "https://news.ycombinator.com/item?id=50874752",
+    "https://news.ycombinator.com/item?id=50872798",
+    "https://news.ycombinator.com/item?id=50872883",
+    "https://news.ycombinator.com/item?id=50874099",
+    "trend:baidu:习近平抵达美国迈阿密出席g20峰会",
+    "trend:baidu:从apec到g20 中国方案汇聚发展合力",
+    "trend:baidu:孙颖莎4比3王艺迪夺得女单冠军",
+    "trend:baidu:“我是人民警察 不会害你”",
+    "trend:baidu:六道白烟寄哀思 战鹰奋飞慰忠魂",
+    "trend:baidu:60秒看g20峰会举办地迈阿密",
+    "trend:baidu:光伏板辐射大、快充伤电池？谣言",
+    "trend:baidu:“之后开车前不会要先看30秒广告吧”",
+    "trend:baidu:最强厄尔尼诺的短期麻烦与不可逆影响",
+    "trend:US:buccaneers vs ravens",
+    "trend:US:games today",
+    "trend:US:penn state wrestling",
+    "trend:US:darren waller",
+    "trend:US:parma - fiorentina",
+    "trend:US:is jayden daniels playing",
+    "trend:US:real sociedad - getafe",
+    "trend:US:is deebo samuel playing this week",
+    "trend:US:ban vs sa",
+    "trend:US:healthcare marketplace",
+    "trend:GB:bbc",
+    "trend:GB:ibrahim mbaye",
+    "trend:GB:james penrice",
+    "trend:GB:nicolas jackson",
+    "trend:GB:deen castronovo",
+    "trend:GB:parma vs fiorentina",
+    "trend:GB:ccfc",
+    "trend:GB:meteor shower tonight",
+    "trend:GB:arsenal transfer news",
+    "trend:GB:u17 world cup",
+    "trend:JP:ソシエダ 対 ヘタフェ",
+    "trend:IN:nicolas jackson",
+    "trend:IN:real madrid vs osasuna",
+    "trend:IN:star",
+    "trend:IN:real sociedad vs getafe",
+    "trend:IN:bigg boss 10 telugu voting",
+    "trend:IN:avengers secret wars",
+    "trend:IN:parma vs fiorentina",
+    "trend:IN:east",
+    "trend:IN:nasa",
+    "trend:IN:delhi govt holiday guru tegh bahadur",
+    "trend:BR:bayern",
+    "trend:BR:ps",
+    "trend:BR:hoffenheim - bayern",
+    "trend:BR:club atlético river plate",
+    "trend:BR:real madrid x osasuna",
+    "trend:BR:olise",
+    "trend:BR:real sociedad x getafe",
+    "trend:BR:ator lee majors",
+    "trend:BR:bodo",
+    "trend:BR:bayern munich",
+    "trend:HK:德甲",
+    "trend:TW:霍芬海姆 對 拜仁慕尼黑",
+    "trend:TW:vista",
+    "trend:DE:patrick duffy",
+    "trend:DE:fisnik asllani",
+    "trend:DE:stuttgart – rb leipzig",
+    "trend:DE:kader loth",
+    "trend:DE:αεκ εναντίον βόλοσ",
+    "trend:DE:real sociedad – getafe",
+    "trend:DE:parma – fiorentina",
+    "trend:DE:hoffenheim - bayern münih",
+    "trend:DE:nathaniel brown",
+    "trend:DE:deen castronovo",
+    "trend:FR:real sociedad – getafe",
+    "trend:FR:olivier galzi",
+    "trend:FR:france allemagne handball",
+    "trend:FR:racing 92 – gloucester",
+    "trend:FR:espagne italie u17",
+    "trend:FR:andré-frank zambo anguissa",
+    "trend:FR:hervé morin",
+    "trend:FR:parme – fiorentina",
+    "trend:FR:amiens sporting club",
+    "trend:FR:cardinal",
+    "trend:MX:bengals - chiefs",
+    "trend:MX:jets - broncos",
+    "trend:MX:españa vs italia",
+    "trend:MX:eagles - colts",
+    "trend:MX:arsenal f.c. vs afc bournemouth standings",
+    "trend:MX:posiciones de mainz 05 contra sc freiburg",
+    "trend:MX:real sociedad - getafe",
+    "trend:MX:bayern",
+    "trend:MX:economía digital",
+    "trend:MX:bayern vs",
+    "trend:CA:chiefs vs bengals",
+    "trend:CA:bruins vs hurricanes",
+    "trend:CA:bears vs dolphins",
+    "trend:CA:rennes – monaco",
+    "trend:CA:serval cat",
+    "trend:CA:brighton & hove albion f.c. vs everton f.c. standings",
+    "trend:CA:ashley padilla",
+    "trend:CA:newfoundland winter storm",
+    "trend:CA:hibernian vs rangers",
+    "trend:CA:deen castronovo",
+    "trend:SG:ji ye eun",
+    "trend:SG:hoffenheim vs bayern",
+    "trend:ZA:bodo glimt",
+    "trend:ZA:saps",
+    "trend:ZA:real sociedad vs getafe",
+    "trend:ZA:monaco fc",
+    "trend:ZA:court",
+    "trend:ZA:j. cole",
+    "trend:ZA:man united vs crystal palace",
+    "trend:ZA:icc",
+    "trend:ZA:arsenal fixtures",
+    "trend:AU:ban vs sa",
+    "trend:AU:fenerbahçe vs trabzonspor",
+    "trend:AU:serie a",
+    "https://www.nasa.gov/news-release/kazakhstan-joins-artemis-accords-as-nasa-reaches-record-signing-year/",
+    "trend:baidu:礼兵分列红毯两侧欢迎习主席",
+    "trend:baidu:医保不再为价高药多付费",
+    "trend:baidu:结婚43年河南男子照顾患病妻子40年",
+    "trend:baidu:拼多多创始人黄峥拟减持5.81亿元股份",
+    "trend:baidu:波司登营销部年终奖要没了",
+    "trend:baidu:糕点面包告别重油重糖",
+    "trend:US:real sociedad",
+    "trend:US:tv app",
+    "trend:US:is taylor swift at the game today",
+    "trend:US:high wind warning",
+    "trend:US:maryland women's basketball",
+    "trend:US:deportivo de la coruna vs athletic bilbao",
+    "trend:US:walter payton",
+    "trend:US:kentucky volleyball",
+    "trend:US:falcons qb",
+    "trend:US:randy moss",
+    "trend:GB:rory mcilroy",
+    "trend:GB:nick faldo",
+    "trend:GB:katie taylor",
+    "trend:GB:who won sports personality of the year 2025",
+    "trend:GB:panthers vs saints",
+    "trend:GB:de ligt",
+    "trend:GB:bodo glimt",
+    "trend:GB:why is cunha not playing today",
+    "trend:GB:commanders vs texans",
+    "trend:GB:josh kerr",
+    "trend:JP:ソシエダ",
+    "trend:IN:palace vs man utd",
+    "trend:IN:werder vs leverkusen",
+    "trend:IN:lee majors",
+    "trend:IN:johan manzambi",
+    "trend:IN:bundesliga",
+    "trend:IN:ರಜೆ",
+    "trend:IN:nathaniel brown",
+    "trend:IN:who is evicted from bigg boss 20 today",
+    "trend:IN:avengers doomsday movie",
+    "trend:BR:crystal palace x manchester united",
+    "trend:BR:passagens aereas",
+    "trend:BR:dolphins x bears",
+    "trend:BR:eagles x colts",
+    "trend:BR:edwin luisi",
+    "trend:BR:mundial sub 17",
+    "trend:BR:sylvester stallone",
+    "trend:BR:lask x austria wien",
+    "trend:BR:bicho preguiça",
+    "trend:BR:werder bremen x leverkusen",
+    "trend:TW:復仇者聯盟5",
+    "trend:DE:bundesliga spiele",
+    "trend:DE:crystal palace – manunited",
+    "trend:DE:lindsey vonn",
+    "trend:DE:islamismus",
+    "trend:DE:ice",
+    "trend:DE:super g damen heute",
+    "trend:DE:fcbayern",
+    "trend:DE:whisky",
+    "trend:DE:lamine yamal",
+    "trend:DE:panthers – saints",
+    "trend:FR:crystal palace – man utd",
+    "trend:FR:tanguy",
+    "trend:FR:manu tuilagi",
+    "trend:FR:gaëtan paturel",
+    "trend:FR:u17",
+    "trend:FR:crans montana",
+    "trend:FR:bundesliga",
+    "trend:FR:bengals – chiefs",
+    "trend:FR:gueuleton",
+    "trend:FR:deen castronovo",
+    "trend:MX:crystal palace - manchester united",
+    "trend:MX:denver broncos",
+    "trend:MX:werder bremen - leverkusen",
+    "trend:MX:fiorentina vs",
+    "trend:MX:rs-28 sarmat",
+    "trend:MX:washington - texans",
+    "trend:MX:panthers - saints",
+    "trend:MX:deen castronovo",
+    "trend:MX:fenerbahçe contra trabzonspor",
+    "trend:MX:bayern de múnich",
+    "trend:CA:palace vs man utd",
+    "trend:CA:rennes vs monaco",
+    "trend:CA:grant thornton leaderboard",
+    "trend:CA:real sociedad vs getafe",
+    "trend:CA:blue bloods",
+    "trend:CA:saints vs panthers",
+    "trend:CA:texans vs commanders",
+    "trend:CA:falcons vs browns",
+    "trend:CA:ben gvir",
+    "trend:CA:broncos vs jets",
+    "trend:SG:palace vs man utd",
+    "trend:ZA:ticket",
+    "trend:ZA:palace vs man utd",
+    "trend:ZA:bayern munich",
+    "trend:ZA:werder vs leverkusen",
+    "trend:ZA:bayern",
+    "trend:ZA:real sociedad",
+    "trend:ZA:bundesliga",
+    "trend:ZA:nicolas jackson",
+    "trend:ZA:bengals vs chiefs",
+    "trend:ZA:meteor shower south africa",
+    "trend:AU:football scores",
+    "trend:AU:news today",
+    "https://news.ycombinator.com/item?id=50876802",
+    "https://news.ycombinator.com/item?id=50876782",
+    "https://news.ycombinator.com/item?id=50878719",
+    "https://news.ycombinator.com/item?id=50876712"
+  ],
+  "coverage": {
+    "selectionVersion": 4,
+    "statements": 1,
+    "trends": 100,
+    "discussions": 6,
+    "sourcesRead": 38,
+    "sourcesTotal": 38,
+    "unavailable": [],
+    "sourceChecks": {
+      "un-sg": {
+        "status": "observed",
+        "observedAt": "2026-12-13T18:22:45+00:00",
+        "candidates": 0
+      },
+      "google": {
+        "status": "observed",
+        "observedAt": "2026-12-13T18:22:45+00:00",
+        "candidates": 0
+      },
+      "openai": {
+        "status": "observed",
+        "observedAt": "2026-12-13T18:22:45+00:00",
+        "candidates": 1
+      },
+      "fed": {
+        "status": "observed",
+        "observedAt": "2026-12-13T18:22:45+00:00",
+        "candidates": 1
+      },
+      "fed-policy": {
+        "status": "observed",
+        "observedAt": "2026-12-13T18:22:45+00:00",
+        "candidates": 0
+      },
+      "ecb": {
+        "status": "observed",
+        "observedAt": "2026-12-13T18:22:45+00:00",
+        "candidates": 0
+      },
+      "boj": {
+        "status": "observed",
+        "observedAt": "2026-12-13T18:22:45+00:00",
+        "candidates": 0
+      },
+      "statcan": {
+        "status": "observed",
+        "observedAt": "2026-12-13T18:22:45+00:00",
+        "candidates": 0
+      },
+      "un-geneva": {
+        "status": "observed",
+        "observedAt": "2026-12-13T18:22:45+00:00",
+        "candidates": 0
+      },
+      "eu": {
+        "status": "observed",
+        "observedAt": "2026-12-13T18:22:45+00:00",
+        "candidates": 0
+      },
+      "rbnz": {
+        "status": "observed",
+        "observedAt": "2026-12-13T18:22:45+00:00",
+        "candidates": 0
+      },
+      "unevoc": {
+        "status": "observed",
+        "observedAt": "2026-12-13T18:22:45+00:00",
+        "candidates": 0
+      },
+      "noaa": {
+        "status": "observed",
+        "observedAt": "2026-12-13T18:22:45+00:00",
+        "candidates": 0
+      },
+      "nasa": {
+        "status": "observed",
+        "observedAt": "2026-12-13T18:22:45+00:00",
+        "candidates": 4
+      },
+      "mfa": {
+        "status": "observed",
+        "observedAt": "2026-12-13T18:22:45+00:00",
+        "candidates": 0
+      },
+      "nbs": {
+        "status": "observed",
+        "observedAt": "2026-12-13T18:22:45+00:00",
+        "candidates": 0
+      },
+      "sse": {
+        "status": "observed",
+        "observedAt": "2026-12-13T18:22:45+00:00",
+        "candidates": 0
+      },
+      "trends-baidu": {
+        "status": "observed",
+        "observedAt": "2026-12-13T18:22:45+00:00",
+        "candidates": 19
+      },
+      "who": {
+        "status": "observed",
+        "observedAt": "2026-12-13T18:22:45+00:00",
+        "candidates": 0
+      },
+      "bsky-bruceandy.bsky.social": {
+        "status": "observed",
+        "observedAt": "2026-12-13T18:22:45+00:00",
+        "candidates": 1
+      },
+      "bsky-michaelstone.bsky.social": {
+        "status": "observed",
+        "observedAt": "2026-12-13T18:22:45+00:00",
+        "candidates": 0
+      },
+      "bsky-pkrugman.bsky.social": {
+        "status": "observed",
+        "observedAt": "2026-12-13T18:22:45+00:00",
+        "candidates": 0
+      },
+      "trends-US": {
+        "status": "observed",
+        "observedAt": "2026-12-13T18:22:45+00:00",
+        "candidates": 10
+      },
+      "trends-GB": {
+        "status": "observed",
+        "observedAt": "2026-12-13T18:22:45+00:00",
+        "candidates": 10
+      },
+      "trends-JP": {
+        "status": "observed",
+        "observedAt": "2026-12-13T18:22:45+00:00",
+        "candidates": 10
+      },
+      "trends-IN": {
+        "status": "observed",
+        "observedAt": "2026-12-13T18:22:45+00:00",
+        "candidates": 10
+      },
+      "trends-BR": {
+        "status": "observed",
+        "observedAt": "2026-12-13T18:22:45+00:00",
+        "candidates": 10
+      },
+      "trends-HK": {
+        "status": "observed",
+        "observedAt": "2026-12-13T18:22:45+00:00",
+        "candidates": 10
+      },
+      "trends-TW": {
+        "status": "observed",
+        "observedAt": "2026-12-13T18:22:45+00:00",
+        "candidates": 10
+      },
+      "trends-DE": {
+        "status": "observed",
+        "observedAt": "2026-12-13T18:22:45+00:00",
+        "candidates": 10
+      },
+      "trends-FR": {
+        "status": "observed",
+        "observedAt": "2026-12-13T18:22:45+00:00",
+        "candidates": 10
+      },
+      "trends-KR": {
+        "status": "observed",
+        "observedAt": "2026-12-13T18:22:45+00:00",
+        "candidates": 10
+      },
+      "trends-MX": {
+        "status": "observed",
+        "observedAt": "2026-12-13T18:22:45+00:00",
+        "candidates": 10
+      },
+      "trends-CA": {
+        "status": "observed",
+        "observedAt": "2026-12-13T18:22:45+00:00",
+        "candidates": 10
+      },
+      "trends-SG": {
+        "status": "observed",
+        "observedAt": "2026-12-13T18:22:45+00:00",
+        "candidates": 10
+      },
+      "trends-ZA": {
+        "status": "observed",
+        "observedAt": "2026-12-13T18:22:45+00:00",
+        "candidates": 10
+      },
+      "trends-AU": {
+        "status": "observed",
+        "observedAt": "2026-12-13T18:22:45+00:00",
+        "candidates": 10
+      },
+      "hn": {
+        "status": "observed",
+        "observedAt": "2026-12-13T18:22:45+00:00",
+        "candidates": 24
+      }
+    },
+    "followUps": 5,
+    "excludedNewsTopics": 0,
+    "mainlandSources": {
+      "国家统计局": {
+        "status": "ok",
+        "items": 0
+      },
+      "上海证券交易所": {
+        "status": "ok",
+        "items": 0
+      },
+      "百度热搜 · 中国大陆": {
+        "status": "ok",
+        "items": 19
+      }
+    },
+    "expandedLookback": false,
+    "shortlisted": 20,
+    "examined": 20,
+    "accepted": 6,
+    "searchRegions": [
+      "加拿大",
+      "墨西哥",
+      "巴西",
+      "法国"
+    ]
+  },
+  "photo": null,
+  "sections": [
+    {
+      "kind": "statement",
+      "title": "作为美国航天局达到创纪录的签署年份，哈萨克斯坦加入了阿耳忒弥斯协定。",
+      "paragraphs": [
+        "NASA在原文中写道，这一签署使2026年加入\"阿耳忒弥斯协定\"的国家数目达到创纪录的20个，是一年中加入次数最多的。"
+      ],
+      "sources": [
+        {
+          "label": "NASA",
+          "url": "https://www.nasa.gov/news-release/kazakhstan-joins-artemis-accords-as-nasa-reaches-record-signing-year/"
+        }
+      ],
+      "relatedNews": [],
+      "evidenceKeys": [
+        "ed1af3b24a8405edb86a"
+      ],
+      "publicStatements": [
+        {
+          "key": "ed1af3b24a8405edb86a",
+          "actor": "NASA",
+          "url": "https://www.nasa.gov/news-release/kazakhstan-joins-artemis-accords-as-nasa-reaches-record-signing-year/",
+          "sourcePublishedAt": "2026-12-13T16:59:26+00:00"
+        }
+      ],
+      "searchObservations": [],
+      "readingContext": {
+        "text": "NASA在12月13日发布消息称，哈萨克斯坦签署阿耳忒弥斯协定后，2026年新增签署国达到20个，创单年新高。这一表述回应的是“今年签署速度是否破纪录”的问题，属于可核实事实，不等于对未来登月合作成效的判断。",
+        "sources": [
+          {
+            "url": "https://www.nasa.gov/news-release/kazakhstan-joins-artemis-accords-as-nasa-reaches-record-signing-year/",
+            "label": "nasa.gov"
+          },
+          {
+            "url": "https://www.nasa.gov/artemis-accords/",
+            "label": "nasa.gov"
+          }
+        ]
+      },
+      "eventIdentity": {
+        "subject": "哈萨克斯坦",
+        "action": "签署阿耳忒弥斯协定，加入2026年该协定签署国名单",
+        "date": "2026-12-13",
+        "sourceUrl": "https://www.nasa.gov/news-release/kazakhstan-joins-artemis-accords-as-nasa-reaches-record-signing-year/"
+      },
+      "contentId": "voice--voices-20261213t18z-1",
+      "legacySection": 1,
+      "photo": {
+        "credit": "DCAllStar",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:NASA_Headquarters.jpg",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:NASA_Headquarters.jpg",
+        "modifications": "源站缩略版本，图像比例与内容保持原样。 等比例保留尺寸并转为 WebP。",
+        "kind": "reference-photo",
+        "alt": "夜间NASA总部签字牌，写有Mary W. Jackson NASA Headquarters",
+        "label": "夜间NASA总部签字牌，写有Mary W. Jackson NASA Headquarters",
+        "width": 960,
+        "height": 720,
+        "sourceDigest": "75868c1602f62ecd9703158c2631b9c3abc7f74d95d66ecd668ceca0dd9029bf",
+        "url": "/media/78820c1b27b9221a79c278ad101cc96724d38037e9933bc8b9f0ed955ef8a01d.webp"
+      }
+    },
+    {
+      "kind": "trend",
+      "title": "热搜｜德恩·卡斯特罗诺沃去世引发关注",
+      "paragraphs": [
+        "热榜搜索词包括「deen castronovo」。"
+      ],
+      "sources": [
+        {
+          "label": "墨西哥搜索热榜",
+          "url": "https://trends.google.com/trending?geo=MX&q=deen+castronovo"
+        },
+        {
+          "label": "法国搜索热榜",
+          "url": "https://trends.google.com/trending?geo=FR&q=deen+castronovo"
+        },
+        {
+          "label": "相关报道 · 24-horas.mx",
+          "url": "https://24-horas.mx/vida/muere-deen-castronovo-exbaterista-vocalista-journey/"
+        },
+        {
+          "label": "相关报道 · informador.mx",
+          "url": "https://www.informador.mx/entretenimiento/muere-deen-castronovo-a-los-62-anos-exbaterista-de-journey-tras-colapsar-en-un-evento-en-arizona-20261213-0053.html"
+        }
+      ],
+      "relatedNews": [],
+      "searchObservations": [
+        {
+          "platform": "Google Trends",
+          "region": "墨西哥",
+          "url": "https://trends.google.com/trending?geo=MX&q=deen+castronovo",
+          "query": "deen castronovo",
+          "rankTimestamp": "2026-12-13T17:40:00+00:00"
+        },
+        {
+          "platform": "Google Trends",
+          "region": "法国",
+          "url": "https://trends.google.com/trending?geo=FR&q=deen+castronovo",
+          "query": "deen castronovo",
+          "rankTimestamp": "2026-12-13T18:00:00+00:00"
+        }
+      ],
+      "evidenceKeys": [
+        "7fb421cd75a56ebdc668",
+        "2267df79b3f3355e32a7"
+      ],
+      "trendContext": {
+        "text": "Journey前鼓手兼主唱Deen Castronovo于2026年12月12日在亚利桑那州斯科茨代尔因突发医疗事件去世，家属已在其官方社媒确认。墨西哥和法国热榜出现其姓名，时间上与这则死亡消息及其此前刚离队的报道一致，因此更像是对个人健康与乐队变动的集中关注。",
+        "sources": [
+          {
+            "label": "wtae.com",
+            "url": "https://www.wtae.com/article/deen-castronovo-journey-drummer-dies/74687925"
+          },
+          {
+            "label": "azfamily.com",
+            "url": "https://www.azfamily.com/news/273196571.html"
+          }
+        ],
+        "association": "explicit"
+      },
+      "importance": "B",
+      "contentId": "voice--voices-20261213t18z-2",
+      "legacySection": 2
+    },
+    {
+      "kind": "trend",
+      "title": "热搜｜亨德森与康纳斯在邀请赛列第四",
+      "paragraphs": [
+        "热榜搜索词包括「grant thornton leaderboard」。"
+      ],
+      "sources": [
+        {
+          "label": "加拿大搜索热榜",
+          "url": "https://trends.google.com/trending?geo=CA&q=grant+thornton+leaderboard"
+        },
+        {
+          "label": "相关报道 · sportsnet.ca",
+          "url": "https://www.sportsnet.ca/lpga/article/canadas-brooke-henderson-corey-conners-fourth-at-grant-thornton-invitational/"
+        }
+      ],
+      "relatedNews": [],
+      "searchObservations": [
+        {
+          "platform": "Google Trends",
+          "region": "加拿大",
+          "url": "https://trends.google.com/trending?geo=CA&q=grant+thornton+leaderboard",
+          "query": "grant thornton leaderboard",
+          "rankTimestamp": "2026-12-13T18:10:00+00:00"
+        }
+      ],
+      "evidenceKeys": [
+        "b153ed1c1909839431a2"
+      ],
+      "trendContext": {
+        "text": "加拿大组合布鲁克·亨德森和科里·康纳斯在12月11日至13日于佛州那不勒斯举行的 Grant Thornton Invitational 2026 中列第四。这个赛事是PGA巡回赛与LPGA巡回赛联合举办的混双赛，热搜更像是在追踪加拿大球员的即时排名变化，而不是赛外争议。",
+        "sources": [
+          {
+            "label": "sportsnet.ca",
+            "url": "https://www.sportsnet.ca/lpga/article/canadas-brooke-henderson-corey-conners-fourth-at-grant-thornton-invitational/"
+          },
+          {
+            "label": "pgatour.com",
+            "url": "https://www.pgatour.com/tournaments/the-northern-trust/hospitality-clients/tournament-info/general-information"
+          }
+        ],
+        "association": "explicit"
+      },
+      "importance": "B",
+      "contentId": "voice--voices-20261213t18z-3",
+      "legacySection": 3
+    },
+    {
+      "kind": "trend",
+      "title": "热搜｜贝尔斯客战海豚前Ben Johnson再被提起",
+      "paragraphs": [
+        "热榜搜索词包括「dolphins x bears」。"
+      ],
+      "sources": [
+        {
+          "label": "巴西搜索热榜",
+          "url": "https://trends.google.com/trending?geo=BR&q=dolphins+x+bears"
+        },
+        {
+          "label": "相关报道 · phinphanatic.com",
+          "url": "https://phinphanatic.com/ben-johnson-s-time-with-dolphins-taught-him-a-lesson-that-they-must-take-to-heart-01m9dsrj5edh"
+        },
+        {
+          "label": "相关报道 · sports.yahoo.com",
+          "url": "https://sports.yahoo.com/nfl/articles/ben-johnson-miami-revenge-plan-145000386.html"
+        }
+      ],
+      "relatedNews": [],
+      "searchObservations": [
+        {
+          "platform": "Google Trends",
+          "region": "巴西",
+          "url": "https://trends.google.com/trending?geo=BR&q=dolphins+x+bears",
+          "query": "dolphins x bears",
+          "rankTimestamp": "2026-12-13T18:00:00+00:00"
+        }
+      ],
+      "evidenceKeys": [
+        "b6828faf4338917319b7"
+      ],
+      "trendContext": {
+        "text": "芝加哥熊队12月13日客场对迈阿密海豚，Ben Johnson 以熊队主帅身份回到这场 Week 14 对决。之所以引发搜索，可能与他曾在海豚体系工作、以及赛前媒体反复提到这层旧关系有关；但仅凭热搜不能判断球迷情绪或所谓“复仇”是否真是主因。",
+        "sources": [
+          {
+            "label": "chicagobears.com",
+            "url": "https://www.chicagobears.com/news/how-to-watch-chicago-bears-miami-dolphins-2026-week-14-listen-stream-tv-radio-football-online-nfl"
+          },
+          {
+            "label": "sports.yahoo.com",
+            "url": "https://sports.yahoo.com/nfl/articles/ben-johnson-miami-revenge-plan-145000386.html"
+          }
+        ],
+        "association": "possible"
+      },
+      "importance": "B",
+      "contentId": "voice--voices-20261213t18z-4",
+      "legacySection": 4
+    },
+    {
+      "kind": "trend",
+      "title": "热搜｜帕图雷尔迎来大博尔南世界杯首秀",
+      "paragraphs": [
+        "热榜搜索词包括「gaëtan paturel」。"
+      ],
+      "sources": [
+        {
+          "label": "法国搜索热榜",
+          "url": "https://trends.google.com/trending?geo=FR&q=ga%C3%ABtan+paturel"
+        },
+        {
+          "label": "相关报道 · nordicmag.info",
+          "url": "https://www.nordicmag.info/biathlon-je-nai-aucun-regret-huitieme-gaetan-paturel-revient-sur-sa-belle-mass-start-du-grand-bornand-1213/"
+        }
+      ],
+      "relatedNews": [],
+      "searchObservations": [
+        {
+          "platform": "Google Trends",
+          "region": "法国",
+          "url": "https://trends.google.com/trending?geo=FR&q=ga%C3%ABtan+paturel",
+          "query": "gaëtan paturel",
+          "rankTimestamp": "2026-12-13T18:10:00+00:00"
+        }
+      ],
+      "evidenceKeys": [
+        "486da69b95d54878a9d8"
+      ],
+      "trendContext": {
+        "text": "Gaëtan Paturel（加埃唐·帕图雷尔，法国男子冬季两项选手）在12月10—13日大博尔南世界杯期间进入男子项目名单，13日的集体出发名单中他排在第18位。法媒报道把这次热搜与他在该站的首次世界杯参赛联系起来；此前他已在追逐赛和短距离项目中出场。",
+        "sources": [
+          {
+            "label": "biathlonworld.com",
+            "url": "https://www.biathlonworld.com/calendar?CupLevel=all&EventId=BT2627SNATEV02&SeasonId=2627&event_level=WC"
+          },
+          {
+            "label": "ledauphine.com",
+            "url": "https://www.ledauphine.com/skichrono/2026/12/07/sophie-chauveau-remplace-camille-bened-fabien-claude-reste-dans-le-groupe-les-selections-tricolores-pour-l-etape-du-grand-bornand"
+          }
+        ],
+        "association": "explicit"
+      },
+      "importance": "B",
+      "contentId": "voice--voices-20261213t18z-5",
+      "legacySection": 5,
+      "photo": {
+        "credit": "Strubbl",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Ga%C3%ABtan_Paturel_beim_Quali_Loop_One_Biathlon_Opening_Festival_2026_Bild_2_2026-10-18.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ga%C3%ABtan_Paturel_beim_Quali_Loop_One_Biathlon_Opening_Festival_2026_Bild_2_2026-10-18.jpg",
+        "modifications": "源站缩略版本，图像比例与内容保持原样。 等比例保留尺寸并转为 WebP。",
+        "kind": "reference-photo",
+        "alt": "男子冬季两项选手在雨天进行轮滑赛的比赛瞬间",
+        "label": "男子冬季两项选手在雨天进行轮滑赛的比赛瞬间",
+        "width": 960,
+        "height": 640,
+        "sourceDigest": "9546f2adf3bab6faf91cee61676f1f1f00a6f9befe32fcaa2fb8ec97542e2c2c",
+        "url": "/media/354f165d6b55bce3d24cf37f1c6a9930ff4e6ed59ddd87d4276991eef12b6d98.webp"
+      }
+    },
+    {
+      "kind": "trend",
+      "title": "热搜｜图伊拉吉续约巴约讷至2028年",
+      "paragraphs": [
+        "热榜搜索词包括「manu tuilagi」。"
+      ],
+      "sources": [
+        {
+          "label": "法国搜索热榜",
+          "url": "https://trends.google.com/trending?geo=FR&q=manu+tuilagi"
+        },
+        {
+          "label": "相关报道 · blog-rct.com",
+          "url": "https://www.blog-rct.com/officiel-courtise-par-lusap-et-biarritz-manu-tuilagi-a-pris-sa-decision/"
+        }
+      ],
+      "relatedNews": [],
+      "searchObservations": [
+        {
+          "platform": "Google Trends",
+          "region": "法国",
+          "url": "https://trends.google.com/trending?geo=FR&q=manu+tuilagi",
+          "query": "manu tuilagi",
+          "rankTimestamp": "2026-12-13T18:10:00+00:00"
+        }
+      ],
+      "evidenceKeys": [
+        "4fefece13e74cd35ebf4"
+      ],
+      "trendContext": {
+        "text": "马努·图伊拉吉（Manu Tuilagi，英格兰中锋）已决定把合同延长到2028年6月，不离开巴约讷。此前外界一度传出USAP和比亚里茨有意引进他，热搜之所以升温，正是因为这笔续约在法国橄榄球转会窗口里被视作关键留人动作。",
+        "sources": [
+          {
+            "label": "blog-rct.com",
+            "url": "https://www.blog-rct.com/officiel-courtise-par-lusap-et-biarritz-manu-tuilagi-a-pris-sa-decision/"
+          },
+          {
+            "label": "lequipe.fr",
+            "url": "https://www.lequipe.fr/Rugby/Actualites/Manu-tuilagi-prolonge-a-bayonne-pour-une-saison-de-plus/1603728"
+          }
+        ],
+        "association": "explicit"
+      },
+      "importance": "B",
+      "contentId": "voice--voices-20261213t18z-6",
+      "legacySection": 6
+    }
+  ],
+  "headline": "作为美国航天局达到创纪录的签署年份，哈萨克斯坦加入了阿耳忒弥斯协定。",
+  "summary": "本期还关注「热搜｜德恩·卡斯特罗诺沃去世引发关注」、「热搜｜亨德森与康纳斯在邀请赛列第四」、「热搜｜贝尔斯客战海豚前Ben Johnson再被提起」、「热搜｜帕图雷尔迎来大博尔南世界杯首秀」、「热搜｜图伊拉吉续约巴约讷至2028年」。",
+  "glossary": []
+}
