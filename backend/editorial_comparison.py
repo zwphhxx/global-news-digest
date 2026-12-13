@@ -30,6 +30,13 @@ def compare(provider, voice_base, documents, history, end):
             scope["referenceDocuments"] = documents
             payload = {**payload, "input": json.dumps(scope, ensure_ascii=False),
                        "instructions": payload["instructions"] + "本次回放仅考虑 referenceDocuments 内的公告，必须核对原文及日期。"}
+        payload["instructions"] += (
+            "\n必须先调用网页搜索核对原文，再输出一个可用 json.loads 直接解析的 JSON 对象。"
+            "禁止在 JSON 外加 Markdown、引文标记或说明。"
+            + (' 顶层为 {"topics":[],"reading":[]}。'
+               "每个 topics 元素含 index、title、text、association、urls，urls 写实际检索的完整原文链接。"
+               if column == "voices" else ' 顶层为 {"events":[]}。用公告名称和发行人检索。')
+        )
         model = "k3.1-pro" if provider == "kimi" else payload["model"]
         digest = sha256(payload["input"].encode()).hexdigest()
         result = (kimi_response(payload, column, timeout) if provider == "kimi"
@@ -106,9 +113,9 @@ def main():
     voice["headline"] = selected[0]["title"]
     voice["summary"] = ""
     samples = ("companies-20261212t14z", "companies-20261212t22z", "companies-20261212t23z")
-    documents = [{"url": a["url"], "published": s["published"]}
+    documents = [{"url": a["url"], "published": s["published"], "title": s["title"]}
                  for name in samples for s in load("companies", name)["sections"]
-                 for a in s["sources"][:1] if a["role"] == "primary"]
+                 for a in s["sources"][:1] if a["role"] == "primary" and s["published"] >= "2026-12-11"]
     end = datetime.fromisoformat("2026-12-12T23:00:00+00:00")
     history = [r for r in companies.read_reports(ROOT / "content" / "companies")
                if timestamp(r["windowEnd"]) < timestamp("2026-12-12T07:00:00Z")]
