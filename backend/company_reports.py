@@ -382,8 +382,11 @@ def market_queries(end):
             for name, companies in markets.items()]
 
 
-def search_window(history, start, end, secret, *, strict=False, expand=False):
+def search_window(history, start, end, secret, *, strict=False, expand=False, research=None, queries=None):
     from cloud_publish import request_openai
+    from desk_model import request_research
+    use_kimi = os.getenv("GND_RESEARCH_PROVIDER") == "kimi"
+    research_call = research or (request_research if use_kimi else request_openai)
 
     payload = {
         "model": os.getenv("GND_COMPANY_SEARCH_MODEL") or "gpt-5.4-mini",
@@ -406,19 +409,19 @@ def search_window(history, start, end, secret, *, strict=False, expand=False):
     }
     lookback = 48 if expand and not strict else 24
     base = json.loads(payload["input"])
-    queries = market_queries(end)
+    queries = market_queries(end) if queries is None else queries
 
     def scan(query):
         market, hints = query
         scope = {**base, "market": market, "discoveryHints": hints, "lookbackHours": 1 if strict else lookback}
         try:
             request = {**payload, "input": json.dumps(scope, ensure_ascii=False)}
-            return result_data(request_openai("responses", request, secret, 130))
+            return result_data(research_call("responses", request, secret, 130))
         except (ValueError, KeyError, TypeError, RuntimeError, OSError) as exc:
             print(f"Company search failed: {market} ({type(exc).__name__})", flush=True)
             return None
 
-    with ThreadPoolExecutor(max_workers=3) as pool:
+    with ThreadPoolExecutor(max_workers=1 if use_kimi else 3) as pool:
         results = list(pool.map(scan, queries))
     if not any(result is not None for result in results):
         raise ValueError("All market searches failed")

@@ -61,6 +61,9 @@ jobs:
         env:
           GND_VOICE_INBOX: ${{ steps.desk.outcome == 'success' && '.reading-state/inbox.sqlite' || '' }}
           ENRICH_ISSUE: ${{ inputs.enrich_issue }}
+          GND_RESEARCH_PROVIDER: ${{ vars.GND_VOICES_PROVIDER }}
+          GND_KIMI_REGION: ${{ vars.GND_KIMI_REGION }}
+          GND_KIMI_API_KEY: ${{ vars.GND_VOICES_PROVIDER == 'kimi' && secrets.GND_KIMI_API_KEY || '' }}
           GND_OPENAI_API_KEY: ${{ secrets.GND_OPENAI_API_KEY }}
           GND_VOICES_SEARCH_MODEL: ${{ vars.GND_VOICES_SEARCH_MODEL }}
           GND_IMAGE_MODEL: ${{ vars.GND_IMAGE_MODEL }}

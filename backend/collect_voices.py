@@ -499,9 +499,12 @@ def attach_trend_context(report, media, editions):
     if not secret or not report["sections"]:
         return 0
     from cloud_publish import request_openai
+    from desk_model import request_research
+    use_kimi = os.getenv("GND_RESEARCH_PROVIDER") == "kimi"
+    research_call = request_research if use_kimi else request_openai
 
     try:
-        count = enrich_trends(report, request_openai, secret, os.getenv("GND_VOICES_SEARCH_MODEL") or "gpt-5.4-mini")
+        count = enrich_trends(report, research_call, secret, os.getenv("GND_VOICES_SEARCH_MODEL") or "gpt-5.4-mini")
     except (OSError, RuntimeError, TypeError, ValueError, KeyError) as error:
         print(f"Voices web research unavailable: {error}")
         return 0
