@@ -32,6 +32,24 @@ def check_shape(value, schema):
             check_shape(item, schema["items"])
 
 
+def rejection_category(error):
+    # Never log upstream bodies, which can contain echoed credentials or input.
+    body = error.read(8192).decode("utf-8", "replace").lower()
+    for category, markers in (
+        ("client_restricted", ("coding agent", "coding tool", "coding client", "only available for coding", "仅支持编程")),
+        ("region", ("region", "country", "territory", "地区")),
+        ("quota", ("quota", "balance", "rate limit", "usage limit", "额度")),
+        ("membership", ("subscription", "membership", "upgrade", "plan tier", "会员")),
+        ("model_access", ("model_not_found", "access to model", "model permission", "access this model")),
+        ("credential", ("invalid api key", "authentication", "invalid_authentication")),
+        ("network", ("cloudflare", "ip address", "<html")),
+        ("permission", ("permission", "forbidden", "access denied")),
+    ):
+        if any(marker in body for marker in markers):
+            return category
+    return "unknown"
+
+
 def kimi_response(payload, task, timeout=75):
     key = os.environ.get("GND_KIMI_API_KEY")
     if not key:
@@ -48,7 +66,7 @@ def kimi_response(payload, task, timeout=75):
         with build_opener(NoRedirect()).open(req, timeout=timeout) as response:
             result = json.load(response)
     except HTTPError as exc:
-        raise RuntimeError(f"Kimi HTTP {exc.code}, no automatic retry") from None
+        raise RuntimeError(f"Kimi HTTP {exc.code} ({rejection_category(exc)}), no automatic retry") from None
     except (URLError, TimeoutError):
         raise RuntimeError("Kimi unavailable, no automatic retry") from None
 

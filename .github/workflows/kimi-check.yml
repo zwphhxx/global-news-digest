@@ -20,7 +20,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Validate Responses compatibility without publishing
+      - name: Diagnose Responses compatibility without publishing
         env:
           GND_KIMI_API_KEY: ${{ secrets.GND_KIMI_API_KEY }}
           GND_KIMI_REGION: ${{ vars.GND_KIMI_REGION }}
