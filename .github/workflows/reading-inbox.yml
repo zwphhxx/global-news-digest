@@ -236,7 +236,7 @@ jobs:
     timeout-minutes: 6
     permissions:
       contents: write
-      pull-requests: write
+      pull-requests: read
       actions: write
     steps:
       - uses: actions/checkout@v4
@@ -284,8 +284,8 @@ jobs:
               git('add',str(path))
               git('-c','user.name=github-actions[bot]','-c','user.email=41898282+github-actions[bot]@users.noreply.github.com','commit','-m','Queue editorial review')
               git('push',base,'HEAD:refs/heads/'+branch)
-          if not json.loads(gh('pr','list','--head',branch,'--base','main','--json','number')):
-              print(gh('pr','create','--draft','--base','main','--head',branch,'--title','GND Major Review','--body','Editorial signals only. Do not merge.'))
+          if gh('pr','view','80','--json','state','--jq','.state') != 'OPEN':
+              raise SystemExit('Review PR unavailable')
           PY
       - uses: actions/checkout@v4
         with:
@@ -315,15 +315,15 @@ jobs:
           hour = now.replace(minute=0, second=0, microsecond=0)
           archive = [read(p) for p in Path('trusted/content/editions').glob('issue-*.json')]
           start = max(timestamp(e['windowEnd']) for e in archive)
-          if start >= hour or now-hour < timedelta(minutes=5):
+          if now-start < timedelta(minutes=15) or now.minute >= 50:
               print('Window already covered or within grace period')
               exit()
-          end = hour
+          end = now.replace(second=0, microsecond=0)
           known = {canonical(s['url']) for e in archive for s in e['stories']}
           recent = [s['title'] for e in archive if timestamp(e['windowEnd'])>now-timedelta(days=3) for s in e['stories']]
           sources = []
           for lead in leads:
-              if lead.get('reviewPriority') not in ('B','C') or lead['url'] in known:
+              if lead.get('reviewPriority') not in ('B','C','unrated') or lead['url'] in known:
                   continue
               if not max(start,end-timedelta(hours=3)) < timestamp(lead['published']) <= end:
                   continue
@@ -337,7 +337,7 @@ jobs:
                       break
               except Exception:
                   continue
-              if len(sources)>=4:
+              if len(sources)>=8:
                   break
           print('Eligible sources',len(sources))
           if not sources:
@@ -358,7 +358,7 @@ jobs:
           i = draft.pop('index')
           quote = draft.pop('quote')
           if not 0 <= i < len(sources) or len(quote)<20 or quote not in sources[i][1] or len(draft['summary'])<60:
-              print('No supported brief')
+              print('No supported brief',i,len(quote),len(draft['summary']))
               exit()
           lead = sources[i][0]
           schema = fields(dict(approved=dict(type='boolean')))
@@ -366,7 +366,7 @@ jobs:
           if not review['approved']:
               print('Held for review')
               exit()
-          level = lead['reviewPriority']
+          level = 'C' if lead['reviewPriority']=='C' else 'B'
           draft.update(id='brief-'+lead['id'],level=level,url=lead['url'],sources=[dict(label=draft['source'],url=lead['url'])])
           edition = dict(schema='NEWS_V2',id=end.strftime('issue-%Y%m%dt%H%Mz'),windowStart=start.isoformat(),windowEnd=end.isoformat(),publishedAt=now.isoformat(),label=(end+timedelta(hours=8)).strftime('%m月%d日 %H:%M'),counts={g:int(g==level) for g in 'SABC'},total=1,story_ids=[draft['id']],stories=[draft],end=dict(schema='END_NEWS_V2',total=1))
           validate(edition,archive)
