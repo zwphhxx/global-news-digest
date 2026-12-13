@@ -1,5 +1,8 @@
 name: Kimi desk smoke test
 on:
+  push:
+    branches: [codex/kimi-desk]
+    paths: [.github/workflows/kimi-check.yml]
   workflow_dispatch:
     inputs:
       search:
@@ -10,23 +13,24 @@ permissions:
   contents: read
 jobs:
   check:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' || (github.event_name == 'push' && github.ref == 'refs/heads/codex/kimi-desk')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Validate Responses compatibility without publishing
+      - name: Diagnose Responses compatibility without publishing
         env:
           GND_KIMI_API_KEY: ${{ secrets.GND_KIMI_API_KEY }}
           GND_KIMI_REGION: ${{ vars.GND_KIMI_REGION }}
           GND_DESK_PROVIDER: kimi
-          SEARCH: ${{ inputs.search }}
+          SEARCH: ${{ github.event_name == 'push' || inputs.search }}
         run: |
           python3 - <<'PY'
           import os
           from backend.desk_model import request_text, request_research
+          assert os.environ["GND_KIMI_REGION"] == "cn"
           schema = dict(type="object", properties={"reply": {"type": "string", "enum": ["OK"]}})
           request_text(dict(input="Test", instructions='Return {"reply":"OK"} only.',
                             text={"format": {"schema": schema}}), "", "smoke")
