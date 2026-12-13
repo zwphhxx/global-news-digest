@@ -2,7 +2,7 @@ name: Company source replay
 on:
   push:
     branches: [codex/company-source-replay]
-    paths: [.github/workflows/company-source-replay.yml]
+    paths: [.github/workflows/company-source-replay.yml, backend/company_source_replay.py]
   workflow_dispatch:
 permissions:
   contents: read
