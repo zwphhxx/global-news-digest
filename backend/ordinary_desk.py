@@ -82,7 +82,7 @@ def write_edition(sources, archive, now, start):
         return request_text(payload, os.environ.get('DESK_KEY'), task)
     def fields(mapping):
         return dict(type='object',additionalProperties=False,properties=mapping,required=list(mapping))
-    for attempt in range(min(3,len(sources))):
+    for _ in range(min(3, len(sources))):
         schema = fields(dict(index=dict(type='integer'),**{k:dict(type='string') for k in ['title','summary','source','channel','region','quote']}))
         evidence = [[l['title'],l['feed'],l['url'],detail] for l,detail in sources]
         draft = ask('选择一条可独立核实且相对已刊有实质新增的普通新闻，index从0开始，证据不足、争议、高风险、投资建议、医疗、政治、伤亡、重大事件或摘要残缺填-1。以来源正文为准，不可引用网页导航和无关推荐，不写相对时间。只用给定原文，中文标题及80至150字中文简讯，优先选有完整正文、可量化、有明确主体和时间的客观进展，避免笼统推断、夸张和预言，准确归属，保留不确定性；source真实来源名，channel中文频道，region中文地区，quote为支持核心事实的连续原文。',dict(sources=evidence,archived=recent[:100]))

@@ -1,8 +1,5 @@
 name: Ordinary news replay
-on:
-  push:
-    branches: [codex/kimi-desk]
-    paths: [.github/workflows/ordinary-news-replay.yml]
+on: workflow_dispatch
 permissions:
   contents: read
 jobs:

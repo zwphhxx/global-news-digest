@@ -1,8 +1,5 @@
 name: Editorial provider comparison
-on:
-  push:
-    branches: [codex/kimi-desk]
-    paths: [.github/workflows/editorial-comparison.yml]
+on: workflow_dispatch
 permissions:
   contents: read
 jobs:

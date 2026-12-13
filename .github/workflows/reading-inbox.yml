@@ -1,5 +1,8 @@
 name: Reading desk
 on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/reading-inbox.yml, backend/ordinary_desk.py]
   schedule:
     - cron: '6,21,36,51 * * * *'
     - cron: '38 21 * * *'
@@ -64,7 +67,7 @@ jobs:
           checked = dict(db.execute('SELECT feed,checked FROM health'))
           # Oldest first so delayed or skipped schedules never starve a group.
           batch = sorted(radar.FEEDS, key=lambda key: checked.get(key, ''))
-          if os.environ['GITHUB_EVENT_NAME'] != 'workflow_dispatch':
+          if os.environ['GITHUB_EVENT_NAME'] not in ('workflow_dispatch', 'push'):
               batch = batch[:(len(batch)+3)//4]
           stats = radar.collect(db, now, batch)
           known, coverage = radar.snapshot(Path('content'), now)
@@ -84,10 +87,10 @@ jobs:
         if: github.run_attempt == 1 && vars.GND_TRIAGE_DISABLED != 'true' && github.event.schedule != '38 21 * * *'
         continue-on-error: true
         env:
-          GND_DESK_PROVIDER: ${{ vars.GND_DESK_PROVIDER }}
+          GND_DESK_PROVIDER: ${{ vars.GND_DESK_PROVIDER || 'kimi' }}
           GND_KIMI_REGION: ${{ vars.GND_KIMI_REGION }}
-          GND_KIMI_API_KEY: ${{ vars.GND_DESK_PROVIDER == 'kimi' && secrets.GND_KIMI_API_KEY || '' }}
-          TRIAGE_KEY: ${{ vars.GND_DESK_PROVIDER != 'kimi' && secrets.GND_OPENAI_API_KEY || '' }}
+          GND_KIMI_API_KEY: ${{ (vars.GND_DESK_PROVIDER || 'kimi') == 'kimi' && secrets.GND_KIMI_API_KEY || '' }}
+          TRIAGE_KEY: ${{ (vars.GND_DESK_PROVIDER || 'kimi') != 'kimi' && secrets.GND_OPENAI_API_KEY || '' }}
         run: |
           python3 - <<'PYTHON'
           import json, os, sqlite3
@@ -103,7 +106,8 @@ jobs:
           if not leads or (not key and os.getenv('GND_DESK_PROVIDER') != 'kimi'):
               raise SystemExit('Missing key or empty queue; keep original leads')
           db = sqlite3.connect('.reading-state/inbox.sqlite')
-          hour = datetime.now(timezone.utc).strftime('%Y-%m-%dT%H')
+          provider = os.getenv('GND_DESK_PROVIDER') or 'openai'
+          hour = datetime.now(timezone.utc).strftime('%Y-%m-%dT%H') + '-' + provider
           if os.environ['GITHUB_EVENT_NAME'] == 'workflow_dispatch':
               hour += '-editorial'
           db.execute('CREATE TABLE IF NOT EXISTS triage(hour TEXT PRIMARY KEY, labels TEXT)')
@@ -165,7 +169,7 @@ jobs:
           if-no-files-found: error
 
   reconcile:
-    if: github.event_name != 'workflow_run' && github.ref == 'refs/heads/main' && github.event.schedule != '38 21 * * *'
+    if: (github.event_name == 'workflow_dispatch' || github.event_name == 'schedule') && github.ref == 'refs/heads/main' && github.event.schedule != '38 21 * * *'
     runs-on: ubuntu-latest
     timeout-minutes: 4
     permissions:
@@ -245,7 +249,7 @@ jobs:
     needs: observe
     if: >-
       github.ref == 'refs/heads/main' && vars.GND_DESK_PAUSED != 'true' && github.run_attempt == 1 &&
-      (github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'workflow_dispatch' || github.event_name == 'push' ||
        github.event.schedule == '6,21,36,51 * * * *' ||
        (github.event_name == 'workflow_run' && github.event.workflow_run.name == 'Cloud news publisher'))
     runs-on: ubuntu-latest
@@ -322,9 +326,9 @@ jobs:
         if: success() && !inputs.test_signal && hashFiles('desk/inbox.json') != '' && vars.GND_ORDINARY_PAUSED != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
-          GND_DESK_PROVIDER: ${{ vars.GND_DESK_PROVIDER }}
+          GND_DESK_PROVIDER: ${{ vars.GND_DESK_PROVIDER || 'kimi' }}
           GND_KIMI_REGION: ${{ vars.GND_KIMI_REGION }}
-          GND_KIMI_API_KEY: ${{ vars.GND_DESK_PROVIDER == 'kimi' && secrets.GND_KIMI_API_KEY || '' }}
-          DESK_KEY: ${{ vars.GND_DESK_PROVIDER != 'kimi' && secrets.GND_OPENAI_API_KEY || '' }}
+          GND_KIMI_API_KEY: ${{ (vars.GND_DESK_PROVIDER || 'kimi') == 'kimi' && secrets.GND_KIMI_API_KEY || '' }}
+          DESK_KEY: ${{ (vars.GND_DESK_PROVIDER || 'kimi') != 'kimi' && secrets.GND_OPENAI_API_KEY || '' }}
         run: python3 -m backend.ordinary_desk
         working-directory: trusted
