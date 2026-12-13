@@ -56,7 +56,11 @@ def kimi_response(payload, task, timeout=75):
         raise ValueError("GND_KIMI_API_KEY missing")
     host = {"cn": "api.kimi.com", "global": "api.kimi.ai"}[os.getenv("GND_KIMI_REGION") or "global"]
     data = dict(payload, model="k3.1-pro", reasoning={"effort": "low"})
-    if "tools" not in data:
+    if "tools" in data:
+        data["tools"] = [{"type": "web_search"}]
+        for field in ("tool_choice", "include", "max_tool_calls"):
+            data.pop(field, None)
+    else:
         schema = data.pop("text")["format"]["schema"]
         data["instructions"] += "\nReturn JSON matching: " + json.dumps(schema)
         data["max_output_tokens"] = 4096

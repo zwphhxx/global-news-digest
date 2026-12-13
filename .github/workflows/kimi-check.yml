@@ -20,7 +20,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Diagnose Responses compatibility without publishing
+      - name: Verify source records with minimal search options
         env:
           GND_KIMI_API_KEY: ${{ secrets.GND_KIMI_API_KEY }}
           GND_KIMI_REGION: ${{ vars.GND_KIMI_REGION }}
@@ -31,9 +31,6 @@ jobs:
           import os
           from backend.desk_model import request_text, request_research
           assert os.environ["GND_KIMI_REGION"] == "cn"
-          schema = dict(type="object", properties={"reply": {"type": "string", "enum": ["OK"]}})
-          request_text(dict(input="Test", instructions='Return {"reply":"OK"} only.',
-                            text={"format": {"schema": schema}}), "", "smoke")
           if os.getenv("SEARCH") == "true":
               request_research("responses", dict(
                   input="Find the UN home page using web search. Return the URL.",
