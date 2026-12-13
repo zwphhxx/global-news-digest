@@ -236,7 +236,7 @@ jobs:
     timeout-minutes: 6
     permissions:
       contents: write
-      pull-requests: read
+      pull-requests: write
       actions: write
     steps:
       - uses: actions/checkout@v4
@@ -284,8 +284,11 @@ jobs:
               git('add',str(path))
               git('-c','user.name=github-actions[bot]','-c','user.email=41898282+github-actions[bot]@users.noreply.github.com','commit','-m','Queue editorial review')
               git('push',base,'HEAD:refs/heads/'+branch)
-          if gh('pr','view','80','--json','state','--jq','.state') != 'OPEN':
+          pr = json.loads(gh('pr','view','80','--json','state,headRefName,baseRefName,isDraft,isCrossRepository'))
+          if pr != dict(state='OPEN',headRefName=branch,baseRefName='main',isDraft=True,isCrossRepository=False):
               raise SystemExit('Review PR unavailable')
+          if new or test:
+              print(gh('pr','comment','80','--body','GND_SIGNAL '+os.environ['GITHUB_RUN_ID']))
           PY
       - uses: actions/checkout@v4
         with:
@@ -294,7 +297,7 @@ jobs:
           persist-credentials: false
           path: trusted
       - name: Write and verify ordinary updates
-        if: success() && hashFiles('desk/inbox.json') != '' && vars.GND_ORDINARY_PAUSED != 'true'
+        if: success() && !inputs.test_signal && hashFiles('desk/inbox.json') != '' && vars.GND_ORDINARY_PAUSED != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           DESK_KEY: ${{ secrets.GND_OPENAI_API_KEY }}
