@@ -1,0 +1,963 @@
+{
+  "schema": "GLOBAL_VOICE_REPORT_V1",
+  "id": "voices-20261213t01z",
+  "editorialRulesVersion": "gnd-editorial-v1",
+  "windowStart": "2026-12-13T00:03:04+00:00",
+  "windowEnd": "2026-12-13T01:02:40+00:00",
+  "observedIds": [
+    "trend:DE:alex pereira",
+    "trend:DE:gabriel clemens",
+    "trend:DE:bob-weltcup",
+    "trend:DE:robbie williams",
+    "trend:DE:chris evans",
+    "trend:FR:élisabeth borne",
+    "trend:FR:accident",
+    "trend:FR:hailee steinfeld",
+    "trend:FR:sergei pavlovich",
+    "trend:FR:star a domicile",
+    "trend:FR:thierry miss france",
+    "trend:FR:julia roberts",
+    "trend:FR:halle berry",
+    "trend:FR:miss champagne ardenne",
+    "trend:FR:classement real betis balompié – racing de santander",
+    "trend:MX:ufc",
+    "trend:MX:ufc hoy",
+    "trend:MX:nilson rojas",
+    "trend:MX:carlos reinoso",
+    "trend:MX:diego simeone",
+    "trend:MX:álvaro fidalgo",
+    "trend:MX:monterrey vs chivas femenil",
+    "trend:CA:pakistan vs west indies",
+    "trend:CA:the giving pledge",
+    "trend:CA:nico daws",
+    "trend:CA:erik portillo",
+    "trend:CA:quentin pasley",
+    "trend:CA:volodymyr zelenskyy",
+    "trend:CA:geminids meteor showers",
+    "trend:CA:practical magic 2",
+    "trend:CA:shanelle dyer",
+    "trend:CA:whitecaps game",
+    "trend:SG:david beckham",
+    "trend:ZA:grizzlies vs bucks",
+    "trend:ZA:new covid variant pj 2.1",
+    "trend:AU:shanelle dyer",
+    "trend:AU:army vs navy",
+    "trend:AU:cody haddon",
+    "trend:AU:epik music festival",
+    "trend:AU:knights report eels nrl integrity",
+    "trend:AU:oleksandr usyk",
+    "trend:AU:john yannis",
+    "trend:AU:junior tafa",
+    "trend:AU:chris padilla",
+    "https://news.ycombinator.com/item?id=50869171",
+    "https://news.ycombinator.com/item?id=50869932",
+    "https://news.ycombinator.com/item?id=50869544",
+    "https://news.ycombinator.com/item?id=50868442",
+    "trend:baidu:塞尔维亚选举暂停 全国哀悼",
+    "trend:baidu:坐飞机带充电宝要求再升级",
+    "trend:baidu:国家公祭日",
+    "trend:baidu:王楚钦与孙颖莎冠军自拍",
+    "trend:baidu:杭州两人一顿35元的老年食堂将停业",
+    "trend:baidu:19371213 一刻也不敢忘",
+    "trend:baidu:塞尔维亚炸药厂爆炸瞬间曝光",
+    "trend:baidu:铁路畅行积分不会12月31日统一清零",
+    "trend:baidu:霍启山娜然婚礼港姐团建",
+    "trend:baidu:马斯克出庭与前女友争儿子抚养权",
+    "trend:baidu:“南京大屠杀”正在日本消失",
+    "trend:baidu:女子夜间打捞地沟油 当地回应",
+    "trend:baidu:王楚钦孙颖莎颁奖笑料不断",
+    "trend:baidu:上海本轮入冬失败",
+    "trend:US:marquette basketball",
+    "trend:US:alexandra daddario",
+    "trend:US:dune 1",
+    "trend:US:miss france 2027",
+    "trend:US:hung cao",
+    "trend:US:olivia babcock",
+    "trend:US:serena williams",
+    "trend:US:depaul basketball",
+    "trend:US:bad day cameron diaz",
+    "trend:US:indiana state sycamores men's basketball vs oregon ducks men's basketball",
+    "trend:GB:honey bbc drama",
+    "trend:GB:king green",
+    "trend:GB:cody haddon",
+    "trend:GB:quentin pasley",
+    "trend:GB:ethyn ewing",
+    "trend:GB:damian pinas",
+    "trend:GB:robert downey jr",
+    "trend:GB:army vs navy",
+    "trend:GB:azealia banks",
+    "trend:JP:honor",
+    "trend:JP:ロアッソ熊本",
+    "trend:JP:ソフトテニス",
+    "trend:JP:ロバート",
+    "trend:JP:スリーアミーゴス",
+    "trend:JP:マラソン",
+    "trend:JP:大雨警報",
+    "trend:JP:飛鳥",
+    "trend:JP:ウォロディミル・ゼレンスキー",
+    "trend:JP:根尾昂",
+    "trend:IN:india vs sri lanka",
+    "trend:IN:टेस्ट क्रिकेट",
+    "trend:IN:స్పిరిట్",
+    "trend:IN:पाकिस्तान महिला बनाम वेस्ट इंडीज महिला",
+    "trend:BR:star wars kotor remake",
+    "trend:BR:fatec",
+    "trend:BR:raul",
+    "trend:BR:charlotte fc",
+    "trend:BR:new england x charlotte fc",
+    "trend:BR:jair ventura",
+    "trend:BR:latveria",
+    "trend:BR:por voce",
+    "trend:BR:king green",
+    "trend:HK:定期存款",
+    "trend:TW:分析師",
+    "trend:TW:矽盾",
+    "trend:TW:消費 券",
+    "trend:DE:all blacks",
+    "trend:DE:tanja wedhorn",
+    "trend:DE:natalie portman",
+    "trend:FR:avengers doomsday",
+    "trend:FR:tom holland",
+    "trend:FR:kendall jenner",
+    "trend:FR:jean christophe mitterrand",
+    "trend:MX:76ers - magic",
+    "trend:MX:michelle montague",
+    "trend:MX:david faitelson",
+    "trend:MX:wizards - hornets",
+    "trend:MX:gil vicente contra sporting lisboa",
+    "trend:MX:estadio ciudad de los deportes",
+    "trend:MX:wilson tamayo",
+    "trend:MX:malcolm wellmaker",
+    "trend:MX:michelle núñez ponce",
+    "trend:CA:magic vs 76ers",
+    "trend:CA:ducks vs sabres",
+    "trend:CA:mitch marner",
+    "trend:CA:dune 1",
+    "trend:CA:raptors rapture",
+    "trend:CA:panthers vs red wings",
+    "trend:CA:mammoth vs blackhawks",
+    "trend:CA:tf1",
+    "trend:CA:hornets vs wizards",
+    "trend:CA:chauffage",
+    "trend:SG:singapore",
+    "trend:SG:fraud",
+    "trend:AU:76ers vs magic",
+    "trend:AU:ethyn ewing",
+    "trend:AU:the chase mark labbett",
+    "trend:AU:wizards vs hornets",
+    "trend:AU:australia cyber attack",
+    "trend:AU:kyler phillips",
+    "trend:AU:charles johnson",
+    "trend:AU:miss france 2027",
+    "trend:AU:jared gordon",
+    "https://news.ycombinator.com/item?id=50870672",
+    "https://news.ycombinator.com/item?id=50870982",
+    "https://news.ycombinator.com/item?id=50870425",
+    "https://news.ycombinator.com/item?id=50870327",
+    "https://news.ycombinator.com/item?id=50869295",
+    "trend:baidu:追雪航线火了",
+    "trend:baidu:小狼舔铁管舌头被冻住",
+    "trend:baidu:全球有记录最长寿老人离世 享年117岁",
+    "trend:baidu:想买千元机先别急 手机店老板提醒",
+    "trend:baidu:南京为30余万遇难同胞下半旗",
+    "trend:baidu:《飞屋环游记》照进现实",
+    "trend:baidu:霍启山娜然接吻霍启刚郭晶晶表情",
+    "trend:baidu:和学生互扇巴掌老师再发声",
+    "trend:baidu:45岁男子在公厕去世65小时后被发现",
+    "trend:baidu:国际金价或创十多年来最大跌幅",
+    "trend:baidu:南京！南京！南京！",
+    "at://did:plc:zpgmsa7eo63jbc57nd5gbr2c/app.bsky.feed.post/3n4j6h5w6c22k",
+    "trend:US:travis hunter",
+    "trend:US:gio lopez parents",
+    "trend:US:ufc",
+    "trend:US:darian mensah",
+    "trend:US:gio lopez",
+    "trend:US:rob ezell",
+    "trend:US:dominic mclaughlin",
+    "trend:US:chris fowler",
+    "trend:US:twee",
+    "trend:US:cynthia nixon",
+    "trend:GB:cavaliers vs warriors",
+    "trend:GB:whitecaps",
+    "trend:GB:wizards vs hornets",
+    "trend:GB:river plate",
+    "trend:JP:ブルース キャ リントン",
+    "trend:JP:寺島実郎",
+    "trend:JP:茨城県議会議員選挙 候補者",
+    "trend:JP:高校駅伝",
+    "trend:JP:関口宏",
+    "trend:JP:王貞治",
+    "trend:JP:コストコお買い得商品",
+    "trend:JP:ヘンリー王子",
+    "trend:JP:原油",
+    "trend:JP:ケンタッキーフライドチキン",
+    "trend:IN:new england vs charlotte",
+    "trend:IN:today weather",
+    "trend:IN:weather report",
+    "trend:IN:జియో",
+    "trend:IN:todays weather",
+    "trend:IN:আবহাওয়া",
+    "trend:IN:rohit sharma",
+    "trend:IN:mls",
+    "trend:IN:బౌలర్",
+    "trend:IN:ಸೌಂದರ್ಯ",
+    "trend:BR:campeonato argentino",
+    "trend:BR:heat x knicks",
+    "trend:BR:obituário",
+    "trend:BR:uf",
+    "trend:BR:cody haddon",
+    "trend:BR:junno andrade",
+    "trend:BR:combate",
+    "trend:BR:osasco volei",
+    "trend:BR:river x rosario",
+    "trend:BR:britney spears",
+    "trend:HK:黎諾懿",
+    "trend:TW:駐立陶宛台灣代表處",
+    "trend:TW:台股大跌引爆高股息etf搶購潮,有哪些投信祭出創新高配息?",
+    "trend:TW:謝佩芬",
+    "trend:TW:副署",
+    "trend:TW:巫師 對 黃蜂",
+    "trend:TW:大寮紅豆花田季",
+    "trend:TW:騎士 對 勇士",
+    "trend:DE:76ers – magic",
+    "trend:DE:wizards – hornets",
+    "trend:DE:senators – oilers",
+    "trend:DE:office christmas party",
+    "trend:DE:vizepräsident der vereinigten staaten",
+    "trend:FR:nvidia",
+    "trend:FR:cavaliers – warriors",
+    "trend:FR:kelsey grammer",
+    "trend:FR:ufc 335 carte",
+    "trend:FR:76ers – magic",
+    "trend:FR:malcolm wellmaker",
+    "trend:FR:wizards – hornets",
+    "trend:MX:chris gutiérrez",
+    "trend:MX:heat - knicks",
+    "trend:MX:delincuencia organizada",
+    "trend:MX:kyler phillips",
+    "trend:MX:cruz azul vs chivas final",
+    "trend:MX:hallazgo arqueológico",
+    "trend:MX:box azteca",
+    "trend:MX:chris padilla",
+    "trend:MX:chivas vs cruz azul cuando juegan",
+    "trend:MX:junior tafa",
+    "trend:CA:frankie valli",
+    "trend:CA:melanie joly",
+    "trend:CA:meteor shower",
+    "trend:CA:knicks vs heat",
+    "trend:CA:blues vs stars",
+    "trend:CA:trevor connelly",
+    "trend:CA:united arab emirates",
+    "trend:CA:maison mobile",
+    "trend:CA:ifc",
+    "trend:CA:john ramsey",
+    "trend:SG:巴士",
+    "trend:AU:heat vs knicks",
+    "trend:AU:central vs river",
+    "trend:AU:harry styles sydney concert review",
+    "trend:AU:pakistan vs west indies",
+    "trend:AU:king green",
+    "trend:AU:cam spencer",
+    "trend:AU:cavaliers vs warriors",
+    "https://news.ycombinator.com/item?id=50870018",
+    "https://news.ycombinator.com/item?id=50871407",
+    "https://news.ycombinator.com/item?id=50869674",
+    "https://news.ycombinator.com/item?id=50871509",
+    "https://news.ycombinator.com/item?id=50869526"
+  ],
+  "coverage": {
+    "selectionVersion": 4,
+    "statements": 1,
+    "trends": 103,
+    "discussions": 12,
+    "sourcesRead": 38,
+    "sourcesTotal": 38,
+    "unavailable": [],
+    "sourceChecks": {
+      "un-sg": {
+        "status": "observed",
+        "observedAt": "2026-12-13T01:02:40+00:00",
+        "candidates": 0
+      },
+      "google": {
+        "status": "observed",
+        "observedAt": "2026-12-13T01:02:40+00:00",
+        "candidates": 3
+      },
+      "openai": {
+        "status": "observed",
+        "observedAt": "2026-12-13T01:02:40+00:00",
+        "candidates": 1
+      },
+      "fed": {
+        "status": "observed",
+        "observedAt": "2026-12-13T01:02:40+00:00",
+        "candidates": 1
+      },
+      "fed-policy": {
+        "status": "observed",
+        "observedAt": "2026-12-13T01:02:40+00:00",
+        "candidates": 0
+      },
+      "ecb": {
+        "status": "observed",
+        "observedAt": "2026-12-13T01:02:40+00:00",
+        "candidates": 0
+      },
+      "boj": {
+        "status": "observed",
+        "observedAt": "2026-12-13T01:02:40+00:00",
+        "candidates": 0
+      },
+      "statcan": {
+        "status": "observed",
+        "observedAt": "2026-12-13T01:02:40+00:00",
+        "candidates": 0
+      },
+      "un-geneva": {
+        "status": "observed",
+        "observedAt": "2026-12-13T01:02:40+00:00",
+        "candidates": 0
+      },
+      "eu": {
+        "status": "observed",
+        "observedAt": "2026-12-13T01:02:40+00:00",
+        "candidates": 7
+      },
+      "rbnz": {
+        "status": "observed",
+        "observedAt": "2026-12-13T01:02:40+00:00",
+        "candidates": 0
+      },
+      "unevoc": {
+        "status": "observed",
+        "observedAt": "2026-12-13T01:02:40+00:00",
+        "candidates": 0
+      },
+      "noaa": {
+        "status": "observed",
+        "observedAt": "2026-12-13T01:02:40+00:00",
+        "candidates": 0
+      },
+      "nasa": {
+        "status": "observed",
+        "observedAt": "2026-12-13T01:02:40+00:00",
+        "candidates": 10
+      },
+      "mfa": {
+        "status": "observed",
+        "observedAt": "2026-12-13T01:02:40+00:00",
+        "candidates": 0
+      },
+      "nbs": {
+        "status": "observed",
+        "observedAt": "2026-12-13T01:02:40+00:00",
+        "candidates": 0
+      },
+      "sse": {
+        "status": "observed",
+        "observedAt": "2026-12-13T01:02:40+00:00",
+        "candidates": 0
+      },
+      "trends-baidu": {
+        "status": "observed",
+        "observedAt": "2026-12-13T01:02:40+00:00",
+        "candidates": 19
+      },
+      "who": {
+        "status": "observed",
+        "observedAt": "2026-12-13T01:02:40+00:00",
+        "candidates": 0
+      },
+      "bsky-bruceandy.bsky.social": {
+        "status": "observed",
+        "observedAt": "2026-12-13T01:02:40+00:00",
+        "candidates": 2
+      },
+      "bsky-michaelstone.bsky.social": {
+        "status": "observed",
+        "observedAt": "2026-12-13T01:02:40+00:00",
+        "candidates": 0
+      },
+      "bsky-pkrugman.bsky.social": {
+        "status": "observed",
+        "observedAt": "2026-12-13T01:02:40+00:00",
+        "candidates": 0
+      },
+      "trends-US": {
+        "status": "observed",
+        "observedAt": "2026-12-13T01:02:40+00:00",
+        "candidates": 10
+      },
+      "trends-GB": {
+        "status": "observed",
+        "observedAt": "2026-12-13T01:02:40+00:00",
+        "candidates": 10
+      },
+      "trends-JP": {
+        "status": "observed",
+        "observedAt": "2026-12-13T01:02:40+00:00",
+        "candidates": 10
+      },
+      "trends-IN": {
+        "status": "observed",
+        "observedAt": "2026-12-13T01:02:40+00:00",
+        "candidates": 10
+      },
+      "trends-BR": {
+        "status": "observed",
+        "observedAt": "2026-12-13T01:02:40+00:00",
+        "candidates": 10
+      },
+      "trends-HK": {
+        "status": "observed",
+        "observedAt": "2026-12-13T01:02:40+00:00",
+        "candidates": 10
+      },
+      "trends-TW": {
+        "status": "observed",
+        "observedAt": "2026-12-13T01:02:40+00:00",
+        "candidates": 10
+      },
+      "trends-DE": {
+        "status": "observed",
+        "observedAt": "2026-12-13T01:02:40+00:00",
+        "candidates": 10
+      },
+      "trends-FR": {
+        "status": "observed",
+        "observedAt": "2026-12-13T01:02:40+00:00",
+        "candidates": 10
+      },
+      "trends-KR": {
+        "status": "observed",
+        "observedAt": "2026-12-13T01:02:40+00:00",
+        "candidates": 10
+      },
+      "trends-MX": {
+        "status": "observed",
+        "observedAt": "2026-12-13T01:02:40+00:00",
+        "candidates": 10
+      },
+      "trends-CA": {
+        "status": "observed",
+        "observedAt": "2026-12-13T01:02:40+00:00",
+        "candidates": 10
+      },
+      "trends-SG": {
+        "status": "observed",
+        "observedAt": "2026-12-13T01:02:40+00:00",
+        "candidates": 10
+      },
+      "trends-ZA": {
+        "status": "observed",
+        "observedAt": "2026-12-13T01:02:40+00:00",
+        "candidates": 10
+      },
+      "trends-AU": {
+        "status": "observed",
+        "observedAt": "2026-12-13T01:02:40+00:00",
+        "candidates": 10
+      },
+      "hn": {
+        "status": "observed",
+        "observedAt": "2026-12-13T01:02:40+00:00",
+        "candidates": 27
+      }
+    },
+    "followUps": 3,
+    "excludedNewsTopics": 0,
+    "mainlandSources": {
+      "国家统计局": {
+        "status": "ok",
+        "items": 0
+      },
+      "上海证券交易所": {
+        "status": "ok",
+        "items": 0
+      },
+      "百度热搜 · 中国大陆": {
+        "status": "ok",
+        "items": 19
+      }
+    },
+    "expandedLookback": false,
+    "shortlisted": 20,
+    "examined": 16,
+    "accepted": 8,
+    "searchRegions": [
+      "加拿大",
+      "墨西哥",
+      "巴西",
+      "法国",
+      "澳大利亚",
+      "美国",
+      "英国",
+      "香港"
+    ]
+  },
+  "photo": null,
+  "sections": [
+    {
+      "kind": "statement",
+      "title": "安迪·布鲁斯",
+      "paragraphs": [
+        "安迪·布鲁斯公开表示，周六晚上/周日早上，这里储存着一个很棒的， 因为我们的正门外有气体泄漏。"
+      ],
+      "sources": [
+        {
+          "label": "Bluesky",
+          "url": "https://bsky.app/profile/bruceandy.bsky.social/post/3n4j6h5w6c22k"
+        }
+      ],
+      "relatedNews": [],
+      "evidenceKeys": [
+        "778d383dc61a75ada9d5"
+      ],
+      "publicStatements": [
+        {
+          "key": "778d383dc61a75ada9d5",
+          "actor": "安迪·布鲁斯",
+          "url": "https://bsky.app/profile/bruceandy.bsky.social/post/3n4j6h5w6c22k",
+          "sourcePublishedAt": "2026-12-13T00:35:31+00:00"
+        }
+      ],
+      "searchObservations": [],
+      "contentId": "voice--voices-20261213t01z-1",
+      "legacySection": 1
+    },
+    {
+      "kind": "trend",
+      "title": "热搜｜Cody Haddon对阵Gutierrez引发巴西、墨西哥关注",
+      "paragraphs": [
+        "热榜搜索词包括「cody haddon」、「chris gutiérrez」。"
+      ],
+      "sources": [
+        {
+          "label": "巴西搜索热榜",
+          "url": "https://trends.google.com/trending?geo=BR&q=cody+haddon"
+        },
+        {
+          "label": "墨西哥搜索热榜",
+          "url": "https://trends.google.com/trending?geo=MX&q=chris+guti%C3%A9rrez"
+        },
+        {
+          "label": "相关报道 · mmamania.com",
+          "url": "https://www.mmamania.com/ufc-335-fight-card-start-time-date-location-oliveira-lopes-pereira/490649/broken-forgotten-how-ufc-335s-cody-haddon-looks-to-make-up-for-lost-time"
+        },
+        {
+          "label": "相关报道 · sportsnet.ca",
+          "url": "https://www.sportsnet.ca/ufc/video/gutierrez-eager-to-enjoy-the-moment-ahead-of-first-fight-in-over-a-year/"
+        }
+      ],
+      "relatedNews": [],
+      "searchObservations": [
+        {
+          "platform": "Google Trends",
+          "region": "巴西",
+          "url": "https://trends.google.com/trending?geo=BR&q=cody+haddon",
+          "query": "cody haddon",
+          "rankTimestamp": "2026-12-13T00:20:00+00:00"
+        },
+        {
+          "platform": "Google Trends",
+          "region": "墨西哥",
+          "url": "https://trends.google.com/trending?geo=MX&q=chris+guti%C3%A9rrez",
+          "query": "chris gutiérrez",
+          "rankTimestamp": "2026-12-13T00:50:00+00:00"
+        }
+      ],
+      "evidenceKeys": [
+        "5b4da8c1816507bc0a2f",
+        "12810fe92c6215006206"
+      ],
+      "trendContext": {
+        "text": "Cody Haddon与Chris Gutierrez在UFC 335的对阵，正是巴西和墨西哥热搜里被追问的焦点。12月11日至12日的赛前报道显示，这场雏量级对决定于12月12日在拉斯维加斯进行，Haddon此前曾因伤缺阵、去年11月才回归，因此“补回失去时间”的叙事被放大；但热搜本身只能证明关注上升，不能证明两国舆论都指向同一动机。",
+        "sources": [
+          {
+            "label": "mmamania.com",
+            "url": "https://www.mmamania.com/ufc-335-fight-card-start-time-date-location-oliveira-lopes-pereira/490649/broken-forgotten-how-ufc-335s-cody-haddon-looks-to-make-up-for-lost-time"
+          },
+          {
+            "label": "sportsnet.ca",
+            "url": "https://www.sportsnet.ca/ufc/video/gutierrez-eager-to-enjoy-the-moment-ahead-of-first-fight-in-over-a-year/"
+          }
+        ],
+        "association": "explicit"
+      },
+      "importance": "B",
+      "eventIdentity": {
+        "subject": "Cody Haddon",
+        "action": "在UFC 335预赛中对阵Chris Gutierrez",
+        "date": "2026-12-12",
+        "sourceUrl": "https://www.mmamania.com/ufc-335-fight-card-start-time-date-location-oliveira-lopes-pereira/490649/broken-forgotten-how-ufc-335s-cody-haddon-looks-to-make-up-for-lost-time"
+      },
+      "contentId": "voice--voices-20261213t01z-2",
+      "legacySection": 2
+    },
+    {
+      "kind": "trend",
+      "title": "热搜｜黎諾懿回应《義和》版权误传",
+      "paragraphs": [
+        "热榜搜索词包括「黎諾懿」。"
+      ],
+      "sources": [
+        {
+          "label": "香港搜索热榜",
+          "url": "https://trends.google.com/trending?geo=HK&q=%E9%BB%8E%E8%AB%BE%E6%87%BF"
+        },
+        {
+          "label": "相关报道 · hk01.com",
+          "url": "https://www.hk01.com/%E5%8D%B3%E6%99%82%E5%A8%9B%E6%A8%82/60421109/%E7%BE%A9%E5%92%8C-%E7%89%88%E6%AC%8A%E7%BE%85%E7%94%9F%E9%96%80%E9%81%ADtvb%E5%90%A6%E8%AA%8D-%E9%BB%8E%E8%AB%BE%E6%87%BF%E5%96%8A%E5%86%A4%E5%86%87%E8%AC%9B%E9%81%8E-%E6%88%91%E4%BF%82%E8%AC%9B%E8%81%BD%E8%81%9E"
+        },
+        {
+          "label": "相关报道 · mpweekly.com",
+          "url": "https://www.mpweekly.com/entertainment/article/%E9%BB%83%E7%BF%A0%E5%A6%82%E8%B6%81%E8%95%AD%E6%AD%A3%E6%A5%A0%E9%A4%B5%E4%BB%94%E5%81%B7%E8%B5%B0%E5%87%BA%E6%B4%BB%E5%8B%95%E3%80%80%E9%BB%8E%E8%AB%BE%E6%87%BF%E8%A6%AA%E8%A7%A3%E3%80%8A%E7%BE%A9"
+        }
+      ],
+      "relatedNews": [],
+      "searchObservations": [
+        {
+          "platform": "Google Trends",
+          "region": "香港",
+          "url": "https://trends.google.com/trending?geo=HK&q=%E9%BB%8E%E8%AB%BE%E6%87%BF",
+          "query": "黎諾懿",
+          "rankTimestamp": "2026-12-13T00:40:00+00:00"
+        }
+      ],
+      "evidenceKeys": [
+        "e90b08c79f6c9a15c644"
+      ],
+      "trendContext": {
+        "text": "黎諾懿12月12日公开澄清，自己先前只是提到“听闻”，并未证实TVB已买下剧集《義和》版权；TVB也已否认相关说法。事件之所以发酵，是因为他早前受访后，报道标题被解读成“爆料”，随后公司声明反驳，令原本围绕播映权与制作方沟通的讨论变成罗生门。",
+        "sources": [
+          {
+            "label": "hk01.com",
+            "url": "https://www.hk01.com/%E5%8D%B3%E6%99%82%E5%A8%9B%E6%A8%82/60421109/%E7%BE%A9%E5%92%8C-%E7%89%88%E6%AC%8A%E7%BE%85%E7%94%9F%E9%96%80%E9%81%ADtvb%E5%90%A6%E8%AA%8D-%E9%BB%8E%E8%AB%BE%E6%87%BF%E5%96%8A%E5%86%A4%E5%86%87%E8%AC%9B%E9%81%8E-%E6%88%91%E4%BF%82%E8%AC%9B%E8%81%BD%E8%81%9E"
+          },
+          {
+            "label": "mpweekly.com",
+            "url": "https://www.mpweekly.com/entertainment/article/%E9%BB%83%E7%BF%A0%E5%A6%82%E8%B6%81%E8%95%AD%E6%AD%A3%E6%A5%A0%E9%A4%B5%E4%BB%94%E5%81%B7%E8%B5%B0%E5%87%BA%E6%B4%BB%E5%8B%95%E3%80%80%E9%BB%8E%E8%AB%BE%E6%87%BF%E8%A6%AA%E8%A7%A3%E3%80%8A%E7%BE%A9"
+          }
+        ],
+        "association": "explicit"
+      },
+      "importance": "B",
+      "eventIdentity": {
+        "subject": "黎諾懿",
+        "action": "就《義和》版权误传公开澄清自己仅提“听闻”",
+        "date": "2026-12-12",
+        "sourceUrl": "https://www.hk01.com/%E5%8D%B3%E6%99%82%E5%A8%9B%E6%A8%82/60421109/%E7%BE%A9%E5%92%8C-%E7%89%88%E6%AC%8A%E7%BE%85%E7%94%9F%E9%96%80%E9%81%ADtvb%E5%90%A6%E8%AA%8D-%E9%BB%8E%E8%AB%BE%E6%87%BF%E5%96%8A%E5%86%A4%E5%86%87%E8%AC%9B%E9%81%8E-%E6%88%91%E4%BF%82%E8%AC%9B%E8%81%BD%E8%81%9E"
+      },
+      "contentId": "voice--voices-20261213t01z-3",
+      "legacySection": 3
+    },
+    {
+      "kind": "trend",
+      "title": "热搜｜吉奥·洛佩斯父母引出海斯曼关注",
+      "paragraphs": [
+        "热榜搜索词包括「gio lopez parents」。"
+      ],
+      "sources": [
+        {
+          "label": "美国搜索热榜",
+          "url": "https://trends.google.com/trending?geo=US&q=gio+lopez+parents"
+        },
+        {
+          "label": "相关报道 · wxii12.com",
+          "url": "https://www.wxii12.com/article/heisman-wake-forest-star-gio-lopez/74643148"
+        },
+        {
+          "label": "相关报道 · al.com",
+          "url": "https://www.al.com/sports/2026/12/gio-lopez-and-the-history-of-alabamians-in-the-heisman-trophy-voting.html"
+        }
+      ],
+      "relatedNews": [],
+      "searchObservations": [
+        {
+          "platform": "Google Trends",
+          "region": "美国",
+          "url": "https://trends.google.com/trending?geo=US&q=gio+lopez+parents",
+          "query": "gio lopez parents",
+          "rankTimestamp": "2026-12-13T00:40:00+00:00"
+        }
+      ],
+      "evidenceKeys": [
+        "6df8252ed5800f15ef0e"
+      ],
+      "trendContext": {
+        "text": "Wake Forest 四分卫吉奥·洛佩斯已在12月7日被确认为海斯曼奖决赛入围者，这次热搜更像是在追问他的家庭背景。公开报道写到他来自阿拉巴马州麦迪逊，父母分别是 Barney 和 Dee；校方资料也提到父亲在他低谷时持续支持他。该话题之所以升温，是因为入围消息刚出、又叠加外界对其是否能成就学校首个海斯曼奖得主的讨论。",
+        "sources": [
+          {
+            "label": "wxii12.com",
+            "url": "https://www.wxii12.com/article/wake-forest-quarterback-gio-lopez-named-heisman-finalist/74634786"
+          },
+          {
+            "label": "themadisonrecord.com",
+            "url": "https://www.themadisonrecord.com/2025/11/19/gio-lopez-ease-college-life-football/"
+          }
+        ],
+        "association": "explicit"
+      },
+      "importance": "B",
+      "eventIdentity": {
+        "subject": "Gio Lopez",
+        "action": "2026赛季成为Wake Forest首位海斯曼奖决赛入围者",
+        "date": "2026-12-07",
+        "sourceUrl": "https://www.wxii12.com/article/wake-forest-quarterback-gio-lopez-named-heisman-finalist/74634786"
+      },
+      "contentId": "voice--voices-20261213t01z-4",
+      "legacySection": 4
+    },
+    {
+      "kind": "trend",
+      "title": "热搜｜Harry Styles 悉尼演出带动评论",
+      "paragraphs": [
+        "热榜搜索词包括「harry styles sydney concert review」。"
+      ],
+      "sources": [
+        {
+          "label": "澳大利亚搜索热榜",
+          "url": "https://trends.google.com/trending?geo=AU&q=harry+styles+sydney+concert+review"
+        },
+        {
+          "label": "相关报道 · 1039waynefm.com",
+          "url": "https://www.1039waynefm.com/2026/12/10/harry-styles-climbs-australian-charts-as-stadium-tour-boosts-album-and-singles-sales/"
+        }
+      ],
+      "relatedNews": [],
+      "searchObservations": [
+        {
+          "platform": "Google Trends",
+          "region": "澳大利亚",
+          "url": "https://trends.google.com/trending?geo=AU&q=harry+styles+sydney+concert+review",
+          "query": "harry styles sydney concert review",
+          "rankTimestamp": "2026-12-13T00:30:00+00:00"
+        }
+      ],
+      "evidenceKeys": [
+        "a6c7557ae8e29e87191a"
+      ],
+      "trendContext": {
+        "text": "Harry Styles 已于12月12日至13日在悉尼 Accor Stadium 连开两场，澳媒随后集中刊出现场评论与观演指南。公开报道说明，这次热搜对应的是他 2026 年 Together, Together 巡演在澳大利亚收官阶段的悉尼站，而非单纯的旧闻回流；讨论焦点主要是舞台表现、现场氛围和巡演在澳洲市场的热度。",
+        "sources": [
+          {
+            "label": "afr.com",
+            "url": "https://www.afr.com/life-and-luxury/arts-and-culture/what-it-was-like-at-harry-styles-first-sydney-show-20261213-p61m0x"
+          },
+          {
+            "label": "accorstadium.com.au",
+            "url": "https://www.accorstadium.com.au/events/harry_styles_together_together_tour_2026"
+          }
+        ],
+        "association": "explicit"
+      },
+      "importance": "B",
+      "eventIdentity": {
+        "subject": "Harry Styles",
+        "action": "2026年Together, Together巡演悉尼站开演",
+        "date": "2026-12-12",
+        "sourceUrl": "https://www.accorstadium.com.au/events/harry_styles_together_together_tour_2026"
+      },
+      "contentId": "voice--voices-20261213t01z-5",
+      "legacySection": 5
+    },
+    {
+      "kind": "trend",
+      "title": "热搜｜Whitecaps 争冠与去留疑问升温",
+      "paragraphs": [
+        "热榜搜索词包括「whitecaps」。"
+      ],
+      "sources": [
+        {
+          "label": "英国搜索热榜",
+          "url": "https://trends.google.com/trending?geo=GB&q=whitecaps"
+        },
+        {
+          "label": "相关报道 · theguardian.com",
+          "url": "https://www.theguardian.com/football/2026/dec/11/ryan-gauld-it-would-be-terrible-to-imagine-vancouver-without-an-mls-team"
+        },
+        {
+          "label": "相关报道 · bbc.co.uk",
+          "url": "https://www.bbc.co.uk/sport/football/articles/ckz6q276lz3eo"
+        }
+      ],
+      "relatedNews": [],
+      "searchObservations": [
+        {
+          "platform": "Google Trends",
+          "region": "英国",
+          "url": "https://trends.google.com/trending?geo=GB&q=whitecaps",
+          "query": "whitecaps",
+          "rankTimestamp": "2026-12-13T00:10:00+00:00"
+        }
+      ],
+      "evidenceKeys": [
+        "096bd932f0e1fd0394b1"
+      ],
+      "trendContext": {
+        "text": "Ryan Gauld 近日接受采访时直言，若温哥华没有 MLS 球队会很可怕。紧接着，Guardian 和 BBC 相关报道都把焦点放在 Whitecaps 的季后赛冲刺、俱乐部出售传闻与球队未来去向上；这解释了为何“whitecaps”在英国热搜上升。这里的 Whitecaps 指温哥华白浪队，即美国职业足球大联盟 MLS 的温哥华球队，讨论核心是竞技成绩与城市留队前景，而不是单一球员本身。",
+        "sources": [
+          {
+            "label": "theguardian.com",
+            "url": "https://www.theguardian.com/football/2026/dec/11/ryan-gauld-it-would-be-terrible-to-imagine-vancouver-without-an-mls-team"
+          },
+          {
+            "label": "news-barge.destructuring-bind.org",
+            "url": "https://news-barge.destructuring-bind.org/articles/2026/12/09/bbc--sport-football-articles-ckz6q276lz3eo/"
+          }
+        ],
+        "association": "explicit"
+      },
+      "importance": "B",
+      "glossary": [
+        {
+          "term": "Whitecaps",
+          "definition": "加拿大温哥华的职业足球俱乐部，参加 MLS。",
+          "url": "https://en.wikipedia.org/wiki/Vancouver_Whitecaps_FC",
+          "aliases": [
+            "Vancouver Whitecaps",
+            "Vancouver Whitecaps FC"
+          ]
+        }
+      ],
+      "eventIdentity": {
+        "subject": "Ryan Gauld",
+        "action": "在2026年MLS季后赛中谈及温哥华Whitecaps的留城与争冠前景",
+        "date": "2026-12-11",
+        "sourceUrl": "https://www.theguardian.com/football/2026/dec/11/ryan-gauld-it-would-be-terrible-to-imagine-vancouver-without-an-mls-team"
+      },
+      "contentId": "voice--voices-20261213t01z-6",
+      "legacySection": 6,
+      "photo": {
+        "credit": "Tumford14",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Los_Angeles_FC_vs_Vancouver_Whitecaps,_October_27_2024.jpg",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Los_Angeles_FC_vs_Vancouver_Whitecaps,_October_27_2024.jpg",
+        "modifications": "源站缩略版本，图像比例与内容保持原样。 等比例保留尺寸并转为 WebP。",
+        "kind": "reference-photo",
+        "alt": "BMO球场内一场比赛的远景，观众席坐满观众，灯光明亮",
+        "label": "BMO球场内一场比赛的远景，观众席坐满观众，灯光明亮",
+        "width": 960,
+        "height": 1041,
+        "sourceDigest": "3248a9ffd27b280bf283e3cdbd4a91a4b7e00a9f46baccad1f96999e6ea03961",
+        "url": "/media/c0b67d908874cc791771a84fc29f2cf6329df457cf053d6b73f53bb49f1eb180.webp"
+      }
+    },
+    {
+      "kind": "trend",
+      "title": "热搜｜黄仁勋与英伟达再陷国会审视",
+      "paragraphs": [
+        "热榜搜索词包括「nvidia」。"
+      ],
+      "sources": [
+        {
+          "label": "法国搜索热榜",
+          "url": "https://trends.google.com/trending?geo=FR&q=nvidia"
+        },
+        {
+          "label": "相关报道 · wsj.com",
+          "url": "https://www.wsj.com/politics/national-security/capitol-hill-now-has-trump-administration-in-its-sights-over-nvidia-97833ac0"
+        },
+        {
+          "label": "相关报道 · cnbc.com",
+          "url": "https://www.cnbc.com/2026/12/11/nvidia-jensen-huang-house-intelligence-gotteheimer-chips.html"
+        }
+      ],
+      "relatedNews": [],
+      "searchObservations": [
+        {
+          "platform": "Google Trends",
+          "region": "法国",
+          "url": "https://trends.google.com/trending?geo=FR&q=nvidia",
+          "query": "nvidia",
+          "rankTimestamp": "2026-12-13T00:40:00+00:00"
+        }
+      ],
+      "evidenceKeys": [
+        "c63e34ecffb605cc3300"
+      ],
+      "trendContext": {
+        "text": "最新事实是，英伟达首席执行官黄仁勋已同意并出席美国国会相关闭门听证，焦点是外国反情报威胁、先进技术外泄与芯片管控；众议院情报委员会11月17日和12月2日的公开文件都显示，这轮审视正在升级。法国热榜中的“Nvidia”更可能对应这一持续发酵的监管与安全争议，而非单一企业新闻。(intelligence.house.gov)",
+        "sources": [
+          {
+            "label": "intelligence.house.gov",
+            "url": "https://intelligence.house.gov/2026/11/17/jensen-huang-and-nvidia-agree-to-appear-before-congress/?utm_source=openai"
+          },
+          {
+            "label": "intelligence.house.gov",
+            "url": "https://intelligence.house.gov/wp-content/uploads/2026/12/Jensen-Huang-Letter-Request-Classified-Hearing-120226.pdf?ftag=MSF0951a18#page=1"
+          }
+        ],
+        "association": "possible"
+      },
+      "importance": "B",
+      "contentId": "voice--voices-20261213t01z-7",
+      "legacySection": 7
+    },
+    {
+      "kind": "trend",
+      "title": "热搜｜双子座流星雨进入加拿大观测高峰",
+      "paragraphs": [
+        "热榜搜索词包括「meteor shower」。"
+      ],
+      "sources": [
+        {
+          "label": "加拿大搜索热榜",
+          "url": "https://trends.google.com/trending?geo=CA&q=meteor+shower"
+        },
+        {
+          "label": "相关报道 · cbc.ca",
+          "url": "https://www.cbc.ca/news/science/2026-geminid-meteor-shower-9.7455907"
+        },
+        {
+          "label": "相关报道 · amsmeteors.org",
+          "url": "https://www.amsmeteors.org/2026/12/viewing-the-2026-geminid-meteor-shower/"
+        }
+      ],
+      "relatedNews": [],
+      "searchObservations": [
+        {
+          "platform": "Google Trends",
+          "region": "加拿大",
+          "url": "https://trends.google.com/trending?geo=CA&q=meteor+shower",
+          "query": "meteor shower",
+          "rankTimestamp": "2026-12-13T00:50:00+00:00"
+        }
+      ],
+      "evidenceKeys": [
+        "7c94aec0ecfe40ad5280"
+      ],
+      "trendContext": {
+        "text": "最新可核实进展是，双子座流星雨在12月中旬迎来峰值；NASA写明12月13日夜间约11:30可朝东北方观测，AMS也称其在12月13日至14日前后达到高峰，12月20日后活动迅速减弱。加拿大热搜中的“meteor shower”很可能与这一年度天象窗口有关。这里的“流星雨”指地球穿过彗星或小天体留下的尘埃流，观测效果受月光和天气影响。(nasa.gov)",
+        "sources": [
+          {
+            "label": "science.nasa.gov",
+            "url": "https://science.nasa.gov/solar-system/skywatching/skywatching-tips/whats-up-december-2026-skywatching-tips-from-nasa/?linkId=1048651153"
+          },
+          {
+            "label": "amsmeteors.org",
+            "url": "https://www.amsmeteors.org/2026/12/viewing-the-2026-geminid-meteor-shower/"
+          }
+        ],
+        "association": "possible"
+      },
+      "importance": "B",
+      "contentId": "voice--voices-20261213t01z-8",
+      "legacySection": 8
+    }
+  ],
+  "headline": "安迪·布鲁斯",
+  "summary": "本期还关注「热搜｜Cody Haddon对阵Gutierrez引发巴西、墨西哥关注」、「热搜｜黎諾懿回应《義和》版权误传」、「热搜｜吉奥·洛佩斯父母引出海斯曼关注」、「热搜｜Harry Styles 悉尼演出带动评论」、「热搜｜Whitecaps 争冠与去留疑问升温」、「热搜｜黄仁勋与英伟达再陷国会审视」、「热搜｜双子座流星雨进入加拿大观测高峰」。",
+  "glossary": [
+    {
+      "term": "瓦时",
+      "url": "https://zh.wikipedia.org/wiki/瓦时",
+      "aliases": [
+        "Wh"
+      ],
+      "definition": "能量单位，1瓦时相当于1瓦功率持续1小时消耗的能量。"
+    }
+  ]
+}
