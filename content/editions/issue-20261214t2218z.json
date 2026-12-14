@@ -1,0 +1,297 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261214t2218z",
+  "windowStart": "2026-12-14T22:14:00+00:00",
+  "windowEnd": "2026-12-14T22:18:00+00:00",
+  "publishedAt": "2026-12-14T22:18:00+00:00",
+  "label": "12月15日 06:18",
+  "counts": {
+    "S": 0,
+    "A": 2,
+    "B": 0,
+    "C": 0
+  },
+  "total": 2,
+  "story_ids": [
+    "us-supreme-court-ten-commandments-school-laws-20261214",
+    "eu-sanctions-rwanda-mining-chief-drc-minerals-20261214"
+  ],
+  "stories": [
+    {
+      "id": "us-supreme-court-ten-commandments-school-laws-20261214",
+      "level": "A",
+      "channel": "政治与治理",
+      "region": "北美",
+      "title": "美国最高法院拒绝受理两州“十诫进课堂”上诉，相关法律继续有效但宪法争议未获终局裁决",
+      "summary": "美国最高法院12月14日分别拒绝受理路易斯安那州与得克萨斯州公立学校展示《十诫》法律的上诉，未附解释或异议意见。结果是第五巡回上诉法院的两项处理继续有效：路易斯安那州案件因时机未成熟而撤销初步禁令，得州法律则被判不违反宪法宗教条款。拒绝受理不等于最高法院认可法律合宪，也未建立全国性先例。",
+      "source": "美国最高法院、路透社",
+      "url": "https://www.reuters.com/world/us/us-supreme-court-leaves-intact-rulings-allowing-ten-commandments-schools-2026-12-14/",
+      "reported": "2026-12-14",
+      "reportedAt": "2026-12-14T22:01:00Z",
+      "event": "美国最高法院拒绝受理路易斯安那州和得克萨斯州公立学校《十诫》展示法案件",
+      "topic": {
+        "id": "us-public-schools-ten-commandments-laws",
+        "label": "美国公立学校《十诫》展示法争议"
+      },
+      "eventIdentity": {
+        "subject": "美国路易斯安那州和得克萨斯州公立学校《十诫》展示法",
+        "action": "美国最高法院拒绝两宗调卷申请",
+        "date": "2026-12-14",
+        "sourceUrl": "https://www.supremecourt.gov/docket/docketfiles/html/public/25-1360.html"
+      },
+      "updateId": "scotus-denies-ten-commandments-school-law-petitions-20261214",
+      "status": "两宗调卷申请均被拒绝；第五巡回法院处理继续有效，但最高法院没有审理实体宪法问题。",
+      "update": "最高法院案卷确认，路易斯安那案25-1360和得州案26-257均在12月14日被拒绝受理，这是相关州法诉讼在最高法院层面的最新程序结果。",
+      "watch": "两州学校系统的具体执行范围；后续个案能否形成成熟争议；其他巡回法院是否作出相反裁判并促使最高法院再次受理。",
+      "impactScope": "本次是拒绝受理，不是对州法合宪性的最高法院判决。它没有推翻1980年Stone v. Graham判例，也没有形成全国统一规则；直接法律效果集中在第五巡回辖区内的路易斯安那州和得克萨斯州案件。",
+      "impact": "两州相关法律暂时获得继续执行的司法空间，公立学校、学生家庭和地方学区将面对展示要求与宗教自由诉讼风险并存的局面。全国层面的宪法界线仍不确定，其他州若采取类似立法，可能出现不同巡回法院结论。",
+      "background": "路易斯安那州HB 71要求从幼儿园至高中以及州资助高校展示《十诫》；得州SB 10适用于公立中小学。第五巡回法院2026年2月认为路易斯安那案尚未成熟，4月则认定得州法不违反宪法宗教条款。",
+      "why": "争议同时涉及公立教育、政府宗教表达与第一修正案边界，并可能影响多个州正在推进的类似立法；最高法院不受理使法律继续生效，却留下全国性不确定性。",
+      "evidence": "美国最高法院公开案卷分别记载，25-1360与26-257两宗申请均于12月14日被拒绝。路透社独立核对两州法律和第五巡回法院裁判，确认此次拒绝受理只保留下级法院结果，不解决实体宪法问题，也不设全国先例。",
+      "frontPage": {
+        "scope": "international",
+        "reason": "美国最高法院处理两州宗教与公立教育争议，直接影响州法执行并可能牵动其他州类似立法。",
+        "material": true,
+        "systemic": false
+      },
+      "glossary": [
+        {
+          "term": "美国宪法第一修正案",
+          "aliases": [
+            "第一修正案"
+          ],
+          "definition": "美国宪法权利法案的一部分，其中宗教条款限制政府设立宗教，并保护宗教自由实践。",
+          "url": "https://en.wikipedia.org/wiki/First_Amendment_to_the_United_States_Constitution"
+        },
+        {
+          "term": "调卷令",
+          "aliases": [
+            "writ of certiorari",
+            "调卷申请"
+          ],
+          "definition": "上级法院决定调取下级法院案卷并审查案件的一种程序；美国最高法院拒绝调卷通常不表示认可下级法院理由。",
+          "url": "https://en.wikipedia.org/wiki/Certiorari"
+        }
+      ],
+      "photo": {
+        "kind": "reference-photo",
+        "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/U.S._Supreme_Court_building-m.jpg",
+        "width": 6009,
+        "height": 4661,
+        "alt": "美国华盛顿的美国最高法院大楼正面",
+        "label": "资料图 · 美国最高法院大楼（非案件审理现场）",
+        "credit": "Carol M. Highsmith／Library of Congress／Wikimedia Commons",
+        "license": "公共领域（Carol M. Highsmith Archive）",
+        "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-Highsmith",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:U.S._Supreme_Court_building-m.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:U.S._Supreme_Court_building-m.jpg"
+      },
+      "sources": [
+        {
+          "name": "美国最高法院｜路易斯安那州案25-1360案卷",
+          "url": "https://www.supremecourt.gov/docket/docketfiles/html/public/25-1360.html"
+        },
+        {
+          "name": "美国最高法院｜得克萨斯州案26-257案卷",
+          "url": "https://www.supremecourt.gov/docket/docketfiles/html/public/26-257.html"
+        },
+        {
+          "name": "路透社｜两州《十诫》展示法裁判继续有效",
+          "url": "https://www.reuters.com/world/us/us-supreme-court-leaves-intact-rulings-allowing-ten-commandments-schools-2026-12-14/"
+        }
+      ],
+      "contextSources": {
+        "background": [
+          "https://www.reuters.com/world/us/us-supreme-court-leaves-intact-rulings-allowing-ten-commandments-schools-2026-12-14/"
+        ],
+        "why": [
+          "https://www.reuters.com/world/us/us-supreme-court-leaves-intact-rulings-allowing-ten-commandments-schools-2026-12-14/"
+        ],
+        "impactScope": [
+          "https://www.supremecourt.gov/docket/docketfiles/html/public/25-1360.html",
+          "https://www.supremecourt.gov/docket/docketfiles/html/public/26-257.html",
+          "https://www.reuters.com/world/us/us-supreme-court-leaves-intact-rulings-allowing-ten-commandments-schools-2026-12-14/"
+        ],
+        "impact": [
+          "https://www.reuters.com/world/us/us-supreme-court-leaves-intact-rulings-allowing-ten-commandments-schools-2026-12-14/"
+        ],
+        "evidence": [
+          "https://www.supremecourt.gov/docket/docketfiles/html/public/25-1360.html",
+          "https://www.supremecourt.gov/docket/docketfiles/html/public/26-257.html",
+          "https://www.reuters.com/world/us/us-supreme-court-leaves-intact-rulings-allowing-ten-commandments-schools-2026-12-14/"
+        ]
+      },
+      "sections": [
+        {
+          "title": "两宗申请同日被拒，下级法院结果继续有效",
+          "paragraphs": [
+            "美国最高法院公开案卷显示，路易斯安那州教育主管部门提出的25-1360号申请和得州学生家庭提出的26-257号申请，均在12月14日被拒绝。法院没有附解释，也没有公开异议意见。",
+            "程序结果使第五巡回上诉法院此前处理继续有效。路易斯安那案的初步禁令因争议时机未成熟而被撤销；得州案中，第五巡回法院认定SB 10没有违反第一修正案的政教分离与宗教自由条款。"
+          ],
+          "sourceUrls": [
+            "https://www.supremecourt.gov/docket/docketfiles/html/public/25-1360.html",
+            "https://www.supremecourt.gov/docket/docketfiles/html/public/26-257.html",
+            "https://www.reuters.com/world/us/us-supreme-court-leaves-intact-rulings-allowing-ten-commandments-schools-2026-12-14/"
+          ]
+        },
+        {
+          "title": "不等于合宪终审，争议可能以其他案件重返最高法院",
+          "paragraphs": [
+            "拒绝调卷不代表最高法院认同下级法院的全部理由，也不会产生全国性实体先例。最高法院没有在本次程序中判断强制展示《十诫》是否违反宪法，更没有推翻其1980年在Stone v. Graham案中否定肯塔基州类似法律的判例。",
+            "直接影响目前集中在路易斯安那州和得克萨斯州。随着其他州提出或通过类似法律，不同巡回法院若出现分歧，或新的学校执行个案形成更成熟的事实记录，相关问题仍可能再次进入最高法院。"
+          ],
+          "sourceUrls": [
+            "https://www.reuters.com/world/us/us-supreme-court-leaves-intact-rulings-allowing-ten-commandments-schools-2026-12-14/"
+          ]
+        }
+      ],
+      "paragraphs": [
+        "美国最高法院公开案卷显示，路易斯安那州教育主管部门提出的25-1360号申请和得州学生家庭提出的26-257号申请，均在12月14日被拒绝。法院没有附解释，也没有公开异议意见。",
+        "程序结果使第五巡回上诉法院此前处理继续有效。路易斯安那案的初步禁令因争议时机未成熟而被撤销；得州案中，第五巡回法院认定SB 10没有违反第一修正案的政教分离与宗教自由条款。",
+        "拒绝调卷不代表最高法院认同下级法院的全部理由，也不会产生全国性实体先例。最高法院没有在本次程序中判断强制展示《十诫》是否违反宪法，更没有推翻其1980年在Stone v. Graham案中否定肯塔基州类似法律的判例。",
+        "直接影响目前集中在路易斯安那州和得克萨斯州。随着其他州提出或通过类似法律，不同巡回法院若出现分歧，或新的学校执行个案形成更成熟的事实记录，相关问题仍可能再次进入最高法院。"
+      ],
+      "crossWindow": true
+    },
+    {
+      "id": "eu-sanctions-rwanda-mining-chief-drc-minerals-20261214",
+      "level": "A",
+      "channel": "国际安全",
+      "region": "非洲",
+      "title": "欧盟制裁卢旺达矿业监管负责人，将刚果（金）冲突矿产追溯责任纳入措施依据",
+      "summary": "欧盟正式将卢旺达矿业、石油和天然气委员会首席执行官Alice Uwase列入刚果（金）制裁名单，措施包括资产冻结、旅行禁令及禁止欧盟主体向其提供资金。欧盟认定她负责卢旺达矿业监管与矿产追溯，并指称M23控制区矿产被运入卢旺达、与本国产量混合后进入供应链。相关指控来自欧盟法律文件，Uwase和卢旺达政府未立即回应，卢旺达长期否认支持M23。",
+      "source": "欧盟理事会、欧盟官方公报、路透社",
+      "url": "https://www.reuters.com/world/africa/eu-sanctions-senior-rwandan-mining-official-over-minerals-trafficked-congo-2026-12-14/",
+      "reported": "2026-12-14",
+      "reportedAt": "2026-12-14T21:19:00Z",
+      "event": "欧盟将卢旺达矿业监管负责人Alice Uwase列入刚果（金）制裁名单",
+      "topic": {
+        "id": "drc-conflict-minerals-sanctions",
+        "label": "刚果（金）冲突矿产与制裁"
+      },
+      "eventIdentity": {
+        "subject": "卢旺达矿业、石油和天然气委员会首席执行官Alice Uwase",
+        "action": "欧盟以刚果（金）冲突矿产交易为由实施资产冻结和旅行禁令",
+        "date": "2026-12-10",
+        "sourceUrl": "https://publications.europa.eu/resource/cellar/1b0788b7-f585-11f1-a9c0-01aa75ed71a1.0006.01/DOC_1#page=13"
+      },
+      "updateId": "eu-lists-alice-uwase-drc-conflict-minerals-20261210",
+      "status": "Alice Uwase已被列入欧盟刚果（金）自主制裁名单；该制度续期至2027年12月12日。",
+      "update": "欧盟官方公报新增Alice Uwase条目，首次把卢旺达矿业监管和矿产追溯责任直接写入对个人的列名理由。",
+      "watch": "卢旺达政府及Uwase的正式回应；欧盟成员国资产冻结和旅行限制执行；区域矿产追溯、认证与采购审查是否收紧。",
+      "impactScope": "制裁直接约束Uwase在欧盟辖区内的资产、旅行及资金获取，不等于欧盟对卢旺达整个采矿业实施行业禁运，也不能单独证明每批卢旺达出口矿产均来自冲突地区。矿产流向与混合指控是欧盟的列名认定，卢旺达对此类支持M23指控一直否认。",
+      "impact": "欧盟把个人监管职责和矿产追溯链条纳入制裁依据，可能提高卢旺达来源锡、钽、钨等矿产的合规审查压力。对采购方而言，风险将从交易对手名单筛查延伸到矿山来源、跨境流向和认证记录。",
+      "background": "欧盟2016年建立刚果（金）自主限制措施，2022年把利用冲突非法开采或交易自然资源纳入列名标准。12月11日的续期后，该框架覆盖23名个人和1个实体，并与联合国相关名单并行。",
+      "why": "刚果（金）东部矿产是武装冲突融资和全球关键矿物供应链的交叉点；此次列名把监管机构负责人及追溯责任直接纳入制裁，超出对武装人员的传统措施范围。",
+      "evidence": "欧盟官方公报列明Alice Uwase的职务、监管及追溯职责，并写明欧盟对M23控制区矿产流入卢旺达、混入本国产量的认定。欧盟理事会公告确认列名人员适用资产冻结、旅行禁令和资金提供禁令；路透社独立报道并向Uwase及卢旺达政府寻求回应。",
+      "frontPage": {
+        "scope": "international",
+        "reason": "欧盟首次以卢旺达矿业监管和矿产追溯责任为核心理由制裁高级官员，连接地区冲突与关键矿物供应链合规。",
+        "material": true,
+        "systemic": false
+      },
+      "glossary": [
+        {
+          "term": "冲突矿产",
+          "aliases": [
+            "conflict minerals"
+          ],
+          "definition": "在武装冲突地区开采、交易并可能为武装团体提供资金的矿物；国际供应链通常要求开展来源尽职调查。",
+          "url": "https://en.wikipedia.org/wiki/Conflict_resource"
+        },
+        {
+          "term": "M23运动",
+          "aliases": [
+            "M23",
+            "3月23日运动"
+          ],
+          "definition": "主要活动于刚果民主共和国东部的武装组织，其名称来自2009年3月23日的一项和平协议。",
+          "url": "https://en.wikipedia.org/wiki/March_23_Movement"
+        }
+      ],
+      "photo": {
+        "kind": "reference-photo",
+        "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/SRSG_visits_coltan_mine_in_Rubaya_(13406579753).jpg",
+        "width": 1250,
+        "height": 833,
+        "alt": "刚果民主共和国北基伍鲁巴亚附近的卢沃沃钶钽铁矿",
+        "label": "资料图 · 2014年北基伍鲁巴亚附近矿区（非本次制裁现场）",
+        "credit": "MONUSCO Photos／Sylvain Liechti／Wikimedia Commons",
+        "license": "CC BY-SA 2.0，原图",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:SRSG_visits_coltan_mine_in_Rubaya_(13406579753).jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:SRSG_visits_coltan_mine_in_Rubaya_(13406579753).jpg"
+      },
+      "sources": [
+        {
+          "name": "欧盟官方公报｜对Alice Uwase的列名理由",
+          "url": "https://publications.europa.eu/resource/cellar/1b0788b7-f585-11f1-a9c0-01aa75ed71a1.0006.01/DOC_1#page=13"
+        },
+        {
+          "name": "欧盟理事会｜刚果（金）限制措施续期与适用范围",
+          "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/11/democratic-republic-of-the-congo-council-updates-and-renews-the-eu-autonomous-restrictive-measures-regime/"
+        },
+        {
+          "name": "路透社｜欧盟制裁卢旺达矿业监管负责人",
+          "url": "https://www.reuters.com/world/africa/eu-sanctions-senior-rwandan-mining-official-over-minerals-trafficked-congo-2026-12-14/"
+        }
+      ],
+      "contextSources": {
+        "background": [
+          "https://www.consilium.europa.eu/en/press/press-releases/2026/12/11/democratic-republic-of-the-congo-council-updates-and-renews-the-eu-autonomous-restrictive-measures-regime/"
+        ],
+        "why": [
+          "https://publications.europa.eu/resource/cellar/1b0788b7-f585-11f1-a9c0-01aa75ed71a1.0006.01/DOC_1#page=13",
+          "https://www.reuters.com/world/africa/eu-sanctions-senior-rwandan-mining-official-over-minerals-trafficked-congo-2026-12-14/"
+        ],
+        "impactScope": [
+          "https://www.consilium.europa.eu/en/press/press-releases/2026/12/11/democratic-republic-of-the-congo-council-updates-and-renews-the-eu-autonomous-restrictive-measures-regime/",
+          "https://www.reuters.com/world/africa/eu-sanctions-senior-rwandan-mining-official-over-minerals-trafficked-congo-2026-12-14/"
+        ],
+        "impact": [
+          "https://publications.europa.eu/resource/cellar/1b0788b7-f585-11f1-a9c0-01aa75ed71a1.0006.01/DOC_1#page=13"
+        ],
+        "evidence": [
+          "https://publications.europa.eu/resource/cellar/1b0788b7-f585-11f1-a9c0-01aa75ed71a1.0006.01/DOC_1#page=13",
+          "https://www.consilium.europa.eu/en/press/press-releases/2026/12/11/democratic-republic-of-the-congo-council-updates-and-renews-the-eu-autonomous-restrictive-measures-regime/",
+          "https://www.reuters.com/world/africa/eu-sanctions-senior-rwandan-mining-official-over-minerals-trafficked-congo-2026-12-14/"
+        ]
+      },
+      "sections": [
+        {
+          "title": "列名理由直接指向矿业监管与追溯责任",
+          "paragraphs": [
+            "欧盟12月11日生效的实施决定把Alice Uwase加入刚果（金）自主制裁名单。官方文件确认她是卢旺达矿业、石油和天然气委员会首席执行官，该机构负责采矿业监管、矿产追溯与认证。",
+            "欧盟在列名理由中指称，M23控制矿区的矿产被运入卢旺达，既使M23及其联盟获益，也进入卢旺达经济；这些矿产随后与本国产量混合，并以卢旺达来源进入供应链。欧盟据此认定Uwase因领导和监督职责参与利用刚果（金）的冲突与不安全局势。"
+          ],
+          "sourceUrls": [
+            "https://publications.europa.eu/resource/cellar/1b0788b7-f585-11f1-a9c0-01aa75ed71a1.0006.01/DOC_1#page=13",
+            "https://www.reuters.com/world/africa/eu-sanctions-senior-rwandan-mining-official-over-minerals-trafficked-congo-2026-12-14/"
+          ]
+        },
+        {
+          "title": "措施约束个人，供应链影响取决于后续审查",
+          "paragraphs": [
+            "被列名人员在欧盟境内适用资产冻结和旅行禁令，欧盟公民与企业不得向其提供资金。欧盟同时把刚果（金）限制措施延长至2027年12月12日，现覆盖23名个人和1个实体。",
+            "制裁并非对卢旺达矿业的全面禁运，但欧盟将追溯责任写入列名依据，可能促使采购商和金融机构加强对矿山来源、跨境流向和认证文件的核查。Uwase和卢旺达政府未立即回应路透社置评请求；卢旺达长期否认支持M23，并称其安全协调出于自卫需要。"
+          ],
+          "sourceUrls": [
+            "https://www.consilium.europa.eu/en/press/press-releases/2026/12/11/democratic-republic-of-the-congo-council-updates-and-renews-the-eu-autonomous-restrictive-measures-regime/",
+            "https://www.reuters.com/world/africa/eu-sanctions-senior-rwandan-mining-official-over-minerals-trafficked-congo-2026-12-14/"
+          ]
+        }
+      ],
+      "paragraphs": [
+        "欧盟12月11日生效的实施决定把Alice Uwase加入刚果（金）自主制裁名单。官方文件确认她是卢旺达矿业、石油和天然气委员会首席执行官，该机构负责采矿业监管、矿产追溯与认证。",
+        "欧盟在列名理由中指称，M23控制矿区的矿产被运入卢旺达，既使M23及其联盟获益，也进入卢旺达经济；这些矿产随后与本国产量混合，并以卢旺达来源进入供应链。欧盟据此认定Uwase因领导和监督职责参与利用刚果（金）的冲突与不安全局势。",
+        "被列名人员在欧盟境内适用资产冻结和旅行禁令，欧盟公民与企业不得向其提供资金。欧盟同时把刚果（金）限制措施延长至2027年12月12日，现覆盖23名个人和1个实体。",
+        "制裁并非对卢旺达矿业的全面禁运，但欧盟将追溯责任写入列名依据，可能促使采购商和金融机构加强对矿山来源、跨境流向和认证文件的核查。Uwase和卢旺达政府未立即回应路透社置评请求；卢旺达长期否认支持M23，并称其安全协调出于自卫需要。"
+      ],
+      "crossWindow": true
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 2
+  }
+}
