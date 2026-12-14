@@ -1,0 +1,413 @@
+{
+  "schema": "GLOBAL_VOICE_REPORT_V1",
+  "id": "voices-20261214t21z",
+  "editorialRulesVersion": "gnd-editorial-v1",
+  "windowStart": "2026-12-14T20:19:45+00:00",
+  "windowEnd": "2026-12-14T21:00:00+00:00",
+  "observedIds": [
+    "trend:BR:espanyol x celta de vigo",
+    "trend:BR:celta de vigo",
+    "trend:BR:juventus x a.c. monza",
+    "trend:BR:marlei cevada",
+    "trend:BR:pilar quem ama cuida",
+    "trend:BR:todd haynes",
+    "trend:BR:senhor dos aneis",
+    "trend:BR:fortaleza esporte clube",
+    "trend:DE:flüssigerdgas",
+    "trend:DE:ndr livestream",
+    "trend:DE:mission impossible – dead reckoning teil eins",
+    "trend:DE:höhle der löwen",
+    "trend:DE:brody klinge",
+    "trend:DE:juventus – monza",
+    "trend:DE:gerhard schröder",
+    "trend:DE:kiel",
+    "trend:DE:mallorca",
+    "trend:DE:barock weihnachtsmarkt ludwigsburg",
+    "trend:FR:the hunt for gollum",
+    "trend:FR:kamilya",
+    "trend:FR:saint genis laval",
+    "trend:FR:juventus – monza",
+    "trend:FR:natacha polony",
+    "trend:FR:justine braisaz-bouchet",
+    "trend:FR:eva longoria",
+    "trend:FR:budget",
+    "trend:FR:haaland",
+    "trend:FR:françois provost",
+    "trend:MX:infobae méxico",
+    "trend:MX:benfica",
+    "trend:MX:ios 27.3",
+    "trend:MX:juventus - monza",
+    "trend:MX:nissan skyline",
+    "trend:MX:14 de diciembre",
+    "trend:MX:gaziantep vs. beşiktaş",
+    "trend:CA:cosmin dzsurdzsa",
+    "trend:CA:pippa middleton",
+    "trend:CA:montembeault",
+    "trend:CA:besiktas",
+    "trend:CA:commander banned cards",
+    "trend:CA:tesla model y l",
+    "trend:ZA:hull vs spurs",
+    "trend:ZA:hail",
+    "trend:ZA:pyramids fc",
+    "trend:AU:hull vs spurs",
+    "trend:AU:microsoft",
+    "trend:AU:gaziantep vs beşiktaş",
+    "trend:AU:real estate market",
+    "trend:AU:news.com.au",
+    "https://news.ycombinator.com/item?id=50894458",
+    "https://news.ycombinator.com/item?id=50895017",
+    "https://news.ycombinator.com/item?id=50894248",
+    "https://news.ycombinator.com/item?id=50891222",
+    "https://news.ycombinator.com/item?id=50888073",
+    "https://news.ycombinator.com/item?id=50894740",
+    "https://news.ycombinator.com/item?id=50890140",
+    "https://news.ycombinator.com/item?id=50894685",
+    "https://news.ycombinator.com/item?id=50890044",
+    "https://news.ycombinator.com/item?id=50891739",
+    "https://news.ycombinator.com/item?id=50888574",
+    "https://news.ycombinator.com/item?id=50891104",
+    "https://news.ycombinator.com/item?id=50890881",
+    "https://news.ycombinator.com/item?id=50891531",
+    "https://news.ycombinator.com/item?id=50891170",
+    "https://news.ycombinator.com/item?id=50890071",
+    "https://openai.com/index/norad-tracks-santa-2026",
+    "https://openai.com/business/customer-stories/coderabbit-design-production-codex",
+    "https://ec.europa.eu/commission/presscorner/detail/en/mex_26_2826",
+    "https://www.nasa.gov/image-article/cyclones-spinning-in-opposite-directions/",
+    "trend:baidu:习近平出席g20峰会并发表重要讲话",
+    "trend:baidu:特朗普系红色领带亮相",
+    "trend:baidu:高市突然向美国国旗鞠躬 美士兵懵了",
+    "trend:baidu:王楚钦笑称不敢答香港哪里可以更好",
+    "at://did:plc:zpgmsa7eo63jbc57nd5gbr2c/app.bsky.feed.post/3n4nbllvd7c2m",
+    "trend:US:juventus",
+    "trend:US:juventus fc",
+    "trend:US:benfica - braga",
+    "trend:US:benfica vs braga",
+    "trend:US:ryan williams",
+    "trend:US:gta 6 ps5 discount",
+    "trend:US:blake miller",
+    "trend:GB:un secretary general",
+    "trend:GB:carabao cup",
+    "trend:GB:rob cross",
+    "trend:GB:juventus",
+    "trend:GB:kim huybrechts darts",
+    "trend:GB:benfica",
+    "trend:GB:wayne mardle",
+    "trend:GB:rich knighton",
+    "trend:GB:benfica vs braga",
+    "trend:GB:zaire",
+    "trend:JP:海上自衛隊",
+    "trend:IN:hitter",
+    "trend:IN:dune 2",
+    "trend:IN:varanasi rajamouli",
+    "trend:IN:punch kun",
+    "trend:BR:hull city",
+    "trend:BR:claudinho no santos",
+    "trend:BR:rafa justus",
+    "trend:BR:juventus",
+    "trend:BR:nordsjaelland",
+    "trend:BR:figueirense futebol clube",
+    "trend:BR:imposto sobre a propriedade de veículos automotores",
+    "trend:BR:andré",
+    "trend:HK:赫爾城對熱刺",
+    "trend:DE:karin prien",
+    "trend:DE:hayley atwell",
+    "trend:DE:hull city",
+    "trend:DE:huybrechts",
+    "trend:DE:halbfinale",
+    "trend:DE:kurt russell",
+    "trend:DE:esavea höhle der löwen",
+    "trend:DE:benfica – braga",
+    "trend:DE:juventus",
+    "trend:DE:waldemar anton",
+    "trend:FR:sochaux montpellier",
+    "trend:FR:juventus",
+    "trend:FR:hull city",
+    "trend:FR:le gout du crime",
+    "trend:FR:channing tatum",
+    "trend:FR:hull vs spurs",
+    "trend:FR:the marvels",
+    "trend:FR:le meurtre de jonbenét ramsey",
+    "trend:FR:programme tv ce soir",
+    "trend:FR:benfica – braga",
+    "trend:MX:hull vs spurs",
+    "trend:MX:eldense",
+    "trend:MX:benfica - braga",
+    "trend:MX:juventus",
+    "trend:MX:h. beer sheva vs. juventus",
+    "trend:CA:espanyol vs celta",
+    "trend:CA:benfica vs braga",
+    "trend:CA:claude giroux",
+    "trend:CA:juventus",
+    "trend:CA:canadian airports luggage tag taskforce",
+    "trend:CA:christian barmore",
+    "trend:CA:stubhub",
+    "trend:SG:hull vs spurs",
+    "trend:ZA:juventus",
+    "trend:ZA:juventus fc",
+    "trend:ZA:benfica vs braga",
+    "trend:AU:facebook instagram whatsapp outages",
+    "trend:AU:connections today",
+    "trend:AU:the hunt for gollum",
+    "trend:AU:juventus vs monza",
+    "https://news.ycombinator.com/item?id=50889013",
+    "https://news.ycombinator.com/item?id=50889233",
+    "https://news.ycombinator.com/item?id=50892628",
+    "https://news.ycombinator.com/item?id=50893372",
+    "https://news.ycombinator.com/item?id=50895783",
+    "trend:US:college basketball top 25",
+    "trend:US:jamie ohara",
+    "trend:IN:oracle share price",
+    "trend:IN:dune 3",
+    "trend:IN:juventus",
+    "trend:IN:new delhi traffic",
+    "trend:IN:ss rajamouli varanasi",
+    "trend:IN:benfica vs braga",
+    "trend:DE:skydive",
+    "trend:KR:오라클 주가",
+    "trend:KR:박항서",
+    "trend:KR:프리미어리그",
+    "trend:KR:환율",
+    "trend:KR:김지찬",
+    "trend:MX:claudia sheinbaum g20",
+    "trend:CA:orcl stock",
+    "trend:CA:skydive",
+    "trend:CA:tim stützle",
+    "trend:CA:mel tiangco",
+    "trend:SG:ai",
+    "trend:ZA:celta vigo",
+    "trend:ZA:benfica",
+    "trend:ZA:carabao cup",
+    "trend:AU:cruz hewitt",
+    "trend:AU:benfica vs braga",
+    "trend:AU:virgin australia airlines",
+    "trend:AU:7 news",
+    "trend:AU:rob reiner",
+    "trend:AU:breaking bad",
+    "https://news.ycombinator.com/item?id=50896804",
+    "https://news.ycombinator.com/item?id=50896787"
+  ],
+  "coverage": {
+    "selectionVersion": 3,
+    "statements": 0,
+    "trends": 29,
+    "discussions": 2,
+    "sourcesRead": 38,
+    "sourcesTotal": 38,
+    "unavailable": [],
+    "sourceChecks": {
+      "un-sg": {
+        "status": "observed",
+        "observedAt": "2026-12-14T22:13:08+00:00",
+        "candidates": 0
+      },
+      "google": {
+        "status": "observed",
+        "observedAt": "2026-12-14T22:13:08+00:00",
+        "candidates": 3
+      },
+      "openai": {
+        "status": "observed",
+        "observedAt": "2026-12-14T22:13:08+00:00",
+        "candidates": 4
+      },
+      "fed": {
+        "status": "observed",
+        "observedAt": "2026-12-14T22:13:08+00:00",
+        "candidates": 0
+      },
+      "fed-policy": {
+        "status": "observed",
+        "observedAt": "2026-12-14T22:13:08+00:00",
+        "candidates": 0
+      },
+      "ecb": {
+        "status": "observed",
+        "observedAt": "2026-12-14T22:13:08+00:00",
+        "candidates": 0
+      },
+      "boj": {
+        "status": "observed",
+        "observedAt": "2026-12-14T22:13:08+00:00",
+        "candidates": 0
+      },
+      "statcan": {
+        "status": "observed",
+        "observedAt": "2026-12-14T22:13:08+00:00",
+        "candidates": 0
+      },
+      "un-geneva": {
+        "status": "observed",
+        "observedAt": "2026-12-14T22:13:08+00:00",
+        "candidates": 0
+      },
+      "eu": {
+        "status": "observed",
+        "observedAt": "2026-12-14T22:13:08+00:00",
+        "candidates": 8
+      },
+      "rbnz": {
+        "status": "observed",
+        "observedAt": "2026-12-14T22:13:08+00:00",
+        "candidates": 0
+      },
+      "unevoc": {
+        "status": "observed",
+        "observedAt": "2026-12-14T22:13:08+00:00",
+        "candidates": 0
+      },
+      "noaa": {
+        "status": "observed",
+        "observedAt": "2026-12-14T22:13:08+00:00",
+        "candidates": 0
+      },
+      "nasa": {
+        "status": "observed",
+        "observedAt": "2026-12-14T22:13:08+00:00",
+        "candidates": 6
+      },
+      "mfa": {
+        "status": "observed",
+        "observedAt": "2026-12-14T22:13:08+00:00",
+        "candidates": 1
+      },
+      "nbs": {
+        "status": "observed",
+        "observedAt": "2026-12-14T22:13:08+00:00",
+        "candidates": 1
+      },
+      "sse": {
+        "status": "observed",
+        "observedAt": "2026-12-14T22:13:08+00:00",
+        "candidates": 1
+      },
+      "trends-baidu": {
+        "status": "observed",
+        "observedAt": "2026-12-14T22:13:08+00:00",
+        "candidates": 21
+      },
+      "who": {
+        "status": "observed",
+        "observedAt": "2026-12-14T22:13:08+00:00",
+        "candidates": 0
+      },
+      "bsky-bruceandy.bsky.social": {
+        "status": "observed",
+        "observedAt": "2026-12-14T22:13:08+00:00",
+        "candidates": 2
+      },
+      "bsky-michaelstone.bsky.social": {
+        "status": "observed",
+        "observedAt": "2026-12-14T22:13:08+00:00",
+        "candidates": 1
+      },
+      "bsky-pkrugman.bsky.social": {
+        "status": "observed",
+        "observedAt": "2026-12-14T22:13:08+00:00",
+        "candidates": 0
+      },
+      "trends-US": {
+        "status": "observed",
+        "observedAt": "2026-12-14T22:13:08+00:00",
+        "candidates": 20
+      },
+      "trends-GB": {
+        "status": "observed",
+        "observedAt": "2026-12-14T22:13:08+00:00",
+        "candidates": 20
+      },
+      "trends-JP": {
+        "status": "observed",
+        "observedAt": "2026-12-14T22:13:08+00:00",
+        "candidates": 20
+      },
+      "trends-IN": {
+        "status": "observed",
+        "observedAt": "2026-12-14T22:13:08+00:00",
+        "candidates": 20
+      },
+      "trends-BR": {
+        "status": "observed",
+        "observedAt": "2026-12-14T22:13:08+00:00",
+        "candidates": 20
+      },
+      "trends-HK": {
+        "status": "observed",
+        "observedAt": "2026-12-14T22:13:08+00:00",
+        "candidates": 12
+      },
+      "trends-TW": {
+        "status": "observed",
+        "observedAt": "2026-12-14T22:13:08+00:00",
+        "candidates": 15
+      },
+      "trends-DE": {
+        "status": "observed",
+        "observedAt": "2026-12-14T22:13:08+00:00",
+        "candidates": 20
+      },
+      "trends-FR": {
+        "status": "observed",
+        "observedAt": "2026-12-14T22:13:08+00:00",
+        "candidates": 20
+      },
+      "trends-KR": {
+        "status": "observed",
+        "observedAt": "2026-12-14T22:13:08+00:00",
+        "candidates": 20
+      },
+      "trends-MX": {
+        "status": "observed",
+        "observedAt": "2026-12-14T22:13:08+00:00",
+        "candidates": 20
+      },
+      "trends-CA": {
+        "status": "observed",
+        "observedAt": "2026-12-14T22:13:08+00:00",
+        "candidates": 20
+      },
+      "trends-SG": {
+        "status": "observed",
+        "observedAt": "2026-12-14T22:13:08+00:00",
+        "candidates": 12
+      },
+      "trends-ZA": {
+        "status": "observed",
+        "observedAt": "2026-12-14T22:13:08+00:00",
+        "candidates": 15
+      },
+      "trends-AU": {
+        "status": "observed",
+        "observedAt": "2026-12-14T22:13:08+00:00",
+        "candidates": 20
+      },
+      "hn": {
+        "status": "observed",
+        "observedAt": "2026-12-14T22:13:08+00:00",
+        "candidates": 34
+      }
+    },
+    "followUps": 0,
+    "excludedNewsTopics": 1,
+    "mainlandSources": {
+      "国家统计局": {
+        "status": "ok",
+        "items": 1
+      },
+      "上海证券交易所": {
+        "status": "ok",
+        "items": 1
+      },
+      "百度热搜 · 中国大陆": {
+        "status": "ok",
+        "items": 21
+      }
+    }
+  },
+  "photo": null,
+  "sections": [],
+  "headline": "本时段暂无可核实的补发内容",
+  "summary": "本期为事后补档。已回查有时间记录的公开来源，未能恢复足够的选题材料。",
+  "glossary": [],
+  "recoveredAt": "2026-12-14T22:13:08+00:00"
+}
