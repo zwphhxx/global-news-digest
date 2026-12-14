@@ -53,6 +53,9 @@ def pull(name, now, fetch=official_entries):
 def init(db):
     db.executescript("""
     CREATE TABLE IF NOT EXISTS leads (url TEXT PRIMARY KEY, feed TEXT, published TEXT, title TEXT);
+    CREATE TABLE IF NOT EXISTS lead_revisions (
+        url TEXT PRIMARY KEY, published TEXT NOT NULL, title TEXT NOT NULL
+    );
     CREATE TABLE IF NOT EXISTS health (feed TEXT PRIMARY KEY, checked TEXT, error TEXT, found INTEGER);
     CREATE TABLE IF NOT EXISTS desk_priority (url TEXT PRIMARY KEY, expires TEXT);
     CREATE TABLE IF NOT EXISTS spend (day TEXT PRIMARY KEY, reserved INTEGER, usage_json TEXT);
@@ -67,25 +70,40 @@ def collect(db, now, names, fetch=official_entries):
                        (name, now.isoformat(), error, len(rows)))
             counts["failed" if error else "checked"] += 1
             for row in rows:
-                counts["new"] += db.execute("INSERT OR IGNORE INTO leads VALUES(?,?,?,?)", row).rowcount
-        db.execute("DELETE FROM leads WHERE published < ?", ((now-timedelta(days=7)).isoformat(),))
+                inserted = db.execute("INSERT OR IGNORE INTO leads VALUES(?,?,?,?)", row).rowcount
+                counts["new"] += inserted
+                if not inserted:
+                    url, feed, published, title = row
+                    changed = db.execute(
+                        "UPDATE leads SET feed=?, published=?, title=? WHERE url=? AND published<? AND title<>?",
+                        (feed, published, title, url, published, title),
+                    ).rowcount
+                    if changed:
+                        db.execute("INSERT OR REPLACE INTO lead_revisions VALUES(?,?,?)", (url, published, title))
+                        counts["updated"] += 1
+        cutoff = (now - timedelta(days=7)).isoformat()
+        db.execute("DELETE FROM leads WHERE published < ?", (cutoff,))
+        db.execute("DELETE FROM lead_revisions WHERE published < ?", (cutoff,))
     return dict(counts)
 
 
 def candidates(db, now, published, limit=40, *, lookback=timedelta(hours=48)):
     known = set(published)
     out, host_count = [], Counter()
-    for url, feed, stamp, title in db.execute(
-            "SELECT * FROM leads WHERE published >= ? ORDER BY published DESC,url LIMIT 1500",
+    for url, feed, stamp, title, revision in db.execute(
+            """SELECT l.url,l.feed,l.published,l.title,r.url FROM leads l
+               LEFT JOIN lead_revisions r ON r.url=l.url AND r.published=l.published AND r.title=l.title
+               WHERE l.published >= ? ORDER BY l.published DESC,l.url LIMIT 1500""",
             ((now-lookback).isoformat(),)):
         key = re.sub(r"\W+", "", title.casefold())
         host = urlsplit(url).hostname
-        if url in known or key in known or host_count[host] >= 4:
+        if (url in known and not revision) or key in known or host_count[host] >= 4:
             continue
         host_count[host] += 1
         known.update((key, url))
-        out.append(dict(feed=feed, url=url, title=title, published=stamp,
-                        id=sha256(url.encode()).hexdigest()[:16]))
+        identity = f"{url}\n{stamp}\n{title}" if revision else url
+        out.append(dict(feed=feed, url=url, title=title, published=stamp, revised=bool(revision),
+                        id=sha256(identity.encode()).hexdigest()[:16]))
         if len(out) >= limit:
             break
     return out

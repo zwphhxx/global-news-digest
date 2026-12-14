@@ -159,6 +159,24 @@ jobs:
           tmp.write_text(json.dumps(report, ensure_ascii=False))
           tmp.replace(path)
           PYTHON
+      - name: Record a Kimi shadow comparison and source-based draft candidates
+        if: >-
+          github.run_attempt == 1 && vars.GND_EDITORIAL_SHADOW_DISABLED != 'true' && !inputs.test_signal &&
+          (github.event.schedule == '6,21,36,51 * * * *' || github.event_name == 'workflow_dispatch')
+        continue-on-error: true
+        env:
+          GND_KIMI_API_KEY: ${{ secrets.GND_KIMI_API_KEY }}
+          GND_KIMI_REGION: ${{ vars.GND_KIMI_REGION }}
+        run: >-
+          python3 -m backend.editorial_shadow
+          --inbox outbox/reading/inbox.json --state .reading-state/inbox.sqlite
+          --out outbox/reading/editorial-shadow.json
+      - uses: actions/upload-artifact@v4
+        if: hashFiles('outbox/reading/editorial-shadow.json') != ''
+        with:
+          name: editorial-shadow-${{ github.run_id }}-${{ github.run_attempt }}
+          path: outbox/reading/editorial-shadow.json
+          retention-days: 7
       - uses: actions/cache/save@v4
         if: always() && hashFiles('.reading-state/inbox.sqlite') != ''
         with:
@@ -193,81 +211,31 @@ jobs:
           if-no-files-found: error
 
   reconcile:
-    if: (github.event_name == 'workflow_dispatch' || github.event_name == 'schedule') && github.ref == 'refs/heads/main' && github.event.schedule != '38 21 * * *'
+    if: >-
+      (github.event_name == 'workflow_dispatch' || github.event_name == 'schedule') &&
+      github.ref == 'refs/heads/main' && github.event.schedule != '38 21 * * *' && !inputs.test_signal
     runs-on: ubuntu-latest
-    timeout-minutes: 4
+    timeout-minutes: 5
     permissions:
       contents: read
       actions: write
+      pull-requests: read
     steps:
-      - name: Check latest release and recover delayed desks
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Read back recent editions and reconcile delayed desks
         env:
           GH_TOKEN: ${{ github.token }}
           COMPANIES: ${{ vars.GND_COMPANY_RECOVERY_ENABLED }}
-        run: |
-          python3 - <<'PYTHON'
-          import json
-          import os
-          import subprocess
-          from datetime import datetime, timezone, timedelta
-          from urllib.request import urlopen
-
-          now = datetime.now(timezone.utc)
-          repo = os.environ['GITHUB_REPOSITORY']
-          def gh(*args):
-              return subprocess.check_output(['gh', *args], text=True, timeout=30)
-
-          def api(path):
-              return json.loads(gh('api', 'repos/' + repo + '/' + path))
-
-          def recover(workflow, cutoff, *inputs):
-              runs = api(f'actions/workflows/{workflow}/runs?branch=main&per_page=30')['workflow_runs']
-              for run in runs:
-                  created = datetime.fromisoformat(run['created_at'].replace('Z', '+00:00'))
-                  if run['status'] != 'completed' or (created >= cutoff and run['event'] == 'workflow_dispatch'):
-                      return
-              gh('workflow', 'run', workflow, '--repo', repo, '--ref', 'main', *inputs)
-              print('Requested', workflow)
-
-          def voices():
-              end = (now - timedelta(minutes=43)).replace(minute=0, second=0, microsecond=0)
-              files = api('git/trees/main:content/voices')['tree']
-              if end.strftime('voices-%Y%m%dt%Hz.json') not in {f['path'] for f in files}:
-                  recover('collect-voices.yml', end + timedelta(minutes=43))
-
-          def companies():
-              if os.getenv('COMPANIES') != 'true':
-                  return
-              end = (now - timedelta(minutes=40)).replace(minute=0, second=0, microsecond=0)
-              files = api('git/trees/gnd-publication-state:runs')['tree']
-              if end.strftime('company-%Y%m%d-%H0000z.json') not in {f['path'] for f in files}:
-                  recover('collect-companies.yml', end + timedelta(minutes=40), '-f', 'recover=true')
-
-          def deployment():
-              head = api('commits/main')['sha']
-              runs = api(f'actions/workflows/check.yml/runs?head_sha={head}&branch=main&per_page=20')['workflow_runs']
-              if not runs or any(r['status'] != 'completed' for r in runs):
-                  return
-              latest = runs[0]
-              if latest['conclusion'] == 'failure' and latest['run_attempt'] == 1:
-                  jobs = api(f"actions/runs/{latest['id']}/jobs")['jobs']
-                  if any(j['name']=='deploy' and j['conclusion']=='failure' for j in jobs):
-                      gh('api', '--method', 'POST', f"repos/{repo}/actions/runs/{latest['id']}/rerun-failed-jobs")
-                      return
-              if latest['conclusion'] == 'success':
-                  with urlopen('https://zwphhxx.github.io/global-news-digest/reader-release.json', timeout=15) as response:
-                      if json.load(response)['commit'] != head:
-                          raise ValueError('Public release differs from main')
-
-          errors = []
-          for check in (deployment, voices, companies):
-              try:
-                  check()
-              except Exception as exc:
-                  errors.append(check.__name__ + ': ' + type(exc).__name__)
-          if errors:
-              raise SystemExit(', '.join(errors))
-          PYTHON
+        run: python3 -m backend.desk_reconcile --out outbox/reading/publication-receipt.json --repair
+      - uses: actions/upload-artifact@v4
+        if: always() && hashFiles('outbox/reading/publication-receipt.json') != ''
+        with:
+          name: publication-receipt-${{ github.run_id }}-${{ github.run_attempt }}
+          path: outbox/reading/publication-receipt.json
+          retention-days: 7
 
   edit-news:
     needs: observe
