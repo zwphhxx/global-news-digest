@@ -1,0 +1,434 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261214t1116z",
+  "windowStart": "2026-12-14T11:00:00+00:00",
+  "windowEnd": "2026-12-14T11:16:00+00:00",
+  "publishedAt": "2026-12-14T11:16:34+00:00",
+  "label": "北京时间12月14日 19:16",
+  "counts": {
+    "S": 0,
+    "A": 3,
+    "B": 0,
+    "C": 0
+  },
+  "total": 3,
+  "story_ids": [
+    "india-myntra-ed-fema-show-cause-20261214",
+    "eu-transnational-organised-crime-sanctions-framework-20261214",
+    "eu-russia-fimi-sanctions-eight-three-20261214"
+  ],
+  "stories": [
+    {
+      "id": "india-myntra-ed-fema-show-cause-20261214",
+      "level": "A",
+      "channel": "商业与公司",
+      "region": "南亚",
+      "title": "印度执法局通知披露：Myntra所涉外资金额约1.78亿美元，最高罚款提示达5.35亿美元",
+      "summary": "路透社12月14日根据印度执法局文件披露，沃尔玛旗下时尚电商Myntra因被指通过关联销售安排规避外资零售限制，面临最高为所涉金额三倍、约5.35亿美元的罚款提示，Tiger Global、Accel等早期投资者也被指未尽审慎义务。Navi最新招股书独立确认，执法局已于2026年7月发出说明理由通知，涉及Myntra接受外资约165.44亿卢比；目前仍是行政裁决前的指控和答辩阶段，尚无最终罚款或没收决定。",
+      "source": "路透社、Navi招股书、印度经济时报",
+      "url": "https://www.reuters.com/world/india-warns-walmart-unit-myntra-tiger-global-penalties-e-commerce-probe-2026-12-14/",
+      "reported": "2026-12-14",
+      "reportedAt": "2026-12-14T11:03:31Z",
+      "event": "印度执法局对Myntra及相关外资股东的FEMA说明理由通知细节公开",
+      "topic": {
+        "id": "india-ecommerce-foreign-investment-enforcement",
+        "label": "印度电商外资规则执法"
+      },
+      "eventIdentity": {
+        "subject": "Myntra及其早期外资股东",
+        "action": "印度执法局说明理由通知的金额、指控和潜在处罚细节公开",
+        "date": "2026-12-14",
+        "sourceUrl": "https://www.reuters.com/world/india-warns-walmart-unit-myntra-tiger-global-penalties-e-commerce-probe-2026-12-14/"
+      },
+      "updateId": "myntra-ed-show-cause-details-disclosed-20261214",
+      "status": "说明理由通知已发出，Myntra和相关当事人仍可答辩；行政裁决机关尚未作出最终处罚或股份没收决定。",
+      "update": "既有公开信息主要确认执法局已提出外资违规投诉；本次新增了2026年通知、约5.35亿美元最高罚款提示、早期投资者所受指控及股份可能被追缴等细节。",
+      "watch": "Myntra在12月17日前如何答复；法院是否受理或限制执法局程序；行政裁决是否确认违法、实际罚款金额以及股份追缴对象。",
+      "impactScope": "5.35亿美元是按所涉金额三倍计算的法定最高风险提示，不是已裁定罚款。执法局指控尚待当事人答辩和行政裁决；报道也不等于沃尔玛、Flipkart、Myntra或投资者已被法院认定违法。",
+      "impact": "若指控在后续裁决中成立，潜在罚款接近Myntra截至2026年3月年度约5.65亿美元的收入，并可能把历史外资持股的追缴风险传导至现持有人。案件也会成为印度审查外资电商通过批发商和关联卖家开展零售的重要先例。",
+      "background": "印度外资政策长期限制外资控股电商直接从事面向消费者的多品牌零售，允许其经营批发或连接第三方买卖双方的平台。执法局指控Myntra在2010至2015年间通过Vector E-Commerce销售商品，实质控制相关零售链条；Myntra及有关投资者尚未就路透社查询作公开回应。",
+      "why": "本次披露把一项长期外资合规调查推进到可量化的处罚风险和投资者责任层面，涉及沃尔玛在印度的重要电商资产及Tiger Global、Accel等跨境投资机构。",
+      "evidence": "路透社查阅的执法局73页文件载明约1.78亿美元所涉金额、三倍最高罚款提示和3,040万股可能被没收；Navi招股书披露2026年7月6日Myntra通知、2026年11月25日收悉、约165.44亿卢比外资金额及对Sachin Bansal的相关指控；印度经济时报依据同一招股书独立报道了通知和诉讼进展。",
+      "frontPage": {
+        "scope": "international",
+        "reason": "印度将历史电商外资合规争议推进至高额处罚风险和机构投资者责任阶段。",
+        "material": true,
+        "systemic": false
+      },
+      "glossary": [
+        {
+          "term": "外国直接投资",
+          "aliases": ["FDI"],
+          "definition": "一国投资者对另一国企业取得持久权益并参与经营影响的跨境投资形式。",
+          "url": "https://zh.wikipedia.org/wiki/外國直接投資"
+        },
+        {
+          "term": "外汇管理法",
+          "aliases": ["FEMA"],
+          "definition": "印度规范外汇、跨境投资和相关支付活动的主要法律，违法指控可进入行政裁决和司法复核程序。",
+          "url": "https://en.wikipedia.org/wiki/Foreign_Exchange_Management_Act"
+        }
+      ],
+      "photo": {
+        "kind": "reference-photo",
+        "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Rahul_Navin_(IRS_1993)_ED_Chief.jpg",
+        "width": 602,
+        "height": 548,
+        "alt": "印度执法局局长Rahul Navin在执法局成立纪念活动上发言",
+        "label": "资料图 · 印度执法局局长Rahul Navin（非本案现场）",
+        "credit": "Press Information Bureau, Government of India／Wikimedia Commons",
+        "license": "Government Open Data License - India",
+        "licenseUrl": "https://data.gov.in/sites/default/files/Gazette_Notification_OGDL.pdf",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Rahul_Navin_(IRS_1993)_ED_Chief.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rahul_Navin_(IRS_1993)_ED_Chief.jpg"
+      },
+      "sources": [
+        {
+          "name": "路透社｜Myntra及投资者所涉通知、金额与程序",
+          "url": "https://www.reuters.com/world/india-warns-walmart-unit-myntra-tiger-global-penalties-e-commerce-probe-2026-12-14/"
+        },
+        {
+          "name": "Navi Limited招股书｜Myntra Notice及FEMA风险披露",
+          "url": "https://www.axiscapital.co.in/contents/Navi%20Limited%20-%20DRHP-1796980117.pdf#page=39"
+        },
+        {
+          "name": "印度经济时报｜Sachin Bansal所涉通知与法院申请",
+          "url": "https://economictimes.indiatimes.com/tech/technology/sachin-bansal-faces-fresh-ed-notice-over-flipkarts-myntra-acquisition/articleshow/136644582.cms"
+        }
+      ],
+      "contextSources": {
+        "background": [
+          "https://www.reuters.com/world/india-warns-walmart-unit-myntra-tiger-global-penalties-e-commerce-probe-2026-12-14/",
+          "https://www.axiscapital.co.in/contents/Navi%20Limited%20-%20DRHP-1796980117.pdf#page=39"
+        ],
+        "why": [
+          "https://www.reuters.com/world/india-warns-walmart-unit-myntra-tiger-global-penalties-e-commerce-probe-2026-12-14/",
+          "https://economictimes.indiatimes.com/tech/technology/sachin-bansal-faces-fresh-ed-notice-over-flipkarts-myntra-acquisition/articleshow/136644582.cms"
+        ],
+        "impactScope": [
+          "https://www.reuters.com/world/india-warns-walmart-unit-myntra-tiger-global-penalties-e-commerce-probe-2026-12-14/",
+          "https://www.axiscapital.co.in/contents/Navi%20Limited%20-%20DRHP-1796980117.pdf#page=39"
+        ],
+        "impact": [
+          "https://www.reuters.com/world/india-warns-walmart-unit-myntra-tiger-global-penalties-e-commerce-probe-2026-12-14/"
+        ],
+        "evidence": [
+          "https://www.reuters.com/world/india-warns-walmart-unit-myntra-tiger-global-penalties-e-commerce-probe-2026-12-14/",
+          "https://www.axiscapital.co.in/contents/Navi%20Limited%20-%20DRHP-1796980117.pdf#page=39",
+          "https://economictimes.indiatimes.com/tech/technology/sachin-bansal-faces-fresh-ed-notice-over-flipkarts-myntra-acquisition/articleshow/136644582.cms"
+        ]
+      },
+      "sections": [
+        {
+          "title": "从历史投诉推进到可量化处罚风险",
+          "paragraphs": [
+            "路透社根据印度执法局内部文件报道，Myntra被指在2010至2015年间接受外资并以批发业务名义采购商品，再把商品出售给由员工和前员工管理、初始股本仅1,000美元的Vector E-Commerce，由后者通过Myntra.com向消费者销售。执法局认为这种安排使Myntra持续施加控制，并绕开当时外资企业不得直接从事多品牌零售的限制。",
+            "文件把Myntra所涉金额列为约1.78亿美元，并提示最高可按三倍、约5.35亿美元处罚。Navi最新招股书以公司风险披露形式独立确认，执法局2026年7月6日发出说明理由通知，涉及Myntra接受外资约165.44亿卢比，并就Flipkart收购及后续投资提出指控。"
+          ],
+          "sourceUrls": [
+            "https://www.reuters.com/world/india-warns-walmart-unit-myntra-tiger-global-penalties-e-commerce-probe-2026-12-14/",
+            "https://www.axiscapital.co.in/contents/Navi%20Limited%20-%20DRHP-1796980117.pdf#page=39"
+          ]
+        },
+        {
+          "title": "投资者也被列入，但尚无最终裁决",
+          "paragraphs": [
+            "路透社称，执法局还指Tiger Global、Accel等早期外资投资者在被禁止领域投资且未尽审慎义务，并提出相关3,040万股可能被没收。由于原投资者已退出，一名知情人士称最坏情形下追缴对象可能转向现持有人Flipkart；这一判断尚未经过行政裁决或法院确认。",
+            "目前案件仍处于说明理由和答辩阶段。路透社称Myntra曾请求法院撤销通知，法院给其至12月17日答复；Navi招股书及印度经济时报则确认Sachin Bansal就相关通知另向卡纳塔克邦高等法院申请救济。后续只有行政裁决或法院决定才能确定是否违法、实际罚款和股份处置。"
+          ],
+          "sourceUrls": [
+            "https://www.reuters.com/world/india-warns-walmart-unit-myntra-tiger-global-penalties-e-commerce-probe-2026-12-14/",
+            "https://www.axiscapital.co.in/contents/Navi%20Limited%20-%20DRHP-1796980117.pdf#page=39",
+            "https://economictimes.indiatimes.com/tech/technology/sachin-bansal-faces-fresh-ed-notice-over-flipkarts-myntra-acquisition/articleshow/136644582.cms"
+          ]
+        }
+      ],
+      "paragraphs": [
+        "路透社根据印度执法局内部文件报道，Myntra被指在2010至2015年间接受外资并以批发业务名义采购商品，再把商品出售给由员工和前员工管理、初始股本仅1,000美元的Vector E-Commerce，由后者通过Myntra.com向消费者销售。执法局认为这种安排使Myntra持续施加控制，并绕开当时外资企业不得直接从事多品牌零售的限制。",
+        "文件把Myntra所涉金额列为约1.78亿美元，并提示最高可按三倍、约5.35亿美元处罚。Navi最新招股书以公司风险披露形式独立确认，执法局2026年7月6日发出说明理由通知，涉及Myntra接受外资约165.44亿卢比，并就Flipkart收购及后续投资提出指控。",
+        "路透社称，执法局还指Tiger Global、Accel等早期外资投资者在被禁止领域投资且未尽审慎义务，并提出相关3,040万股可能被没收。由于原投资者已退出，一名知情人士称最坏情形下追缴对象可能转向现持有人Flipkart；这一判断尚未经过行政裁决或法院确认。",
+        "目前案件仍处于说明理由和答辩阶段。路透社称Myntra曾请求法院撤销通知，法院给其至12月17日答复；Navi招股书及印度经济时报则确认Sachin Bansal就相关通知另向卡纳塔克邦高等法院申请救济。后续只有行政裁决或法院决定才能确定是否违法、实际罚款和股份处置。"
+      ],
+      "crossWindow": false
+    },
+    {
+      "id": "eu-transnational-organised-crime-sanctions-framework-20261214",
+      "level": "A",
+      "channel": "国际政治与外交",
+      "region": "欧洲",
+      "title": "欧盟建立跨国有组织犯罪制裁框架，可冻结资产并限制入境但尚未列名",
+      "summary": "欧盟理事会12月14日正式建立新的横向制裁框架，允许对在欧盟外实施人口贩运、偷运移民、毒品及枪支非法生产和贩运等有组织犯罪、且对欧盟或国际安全构成严重威胁的个人和实体实施资产冻结、资金禁供和旅行禁令。框架有效期36个月并持续复核；欧盟此次只建立法律工具，尚未列入任何个人或实体。",
+      "source": "欧盟理事会、欧洲议会研究处、欧洲理事会",
+      "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/14/council-establishes-new-sanctions-regime-to-combat-human-trafficking-migrant-smuggling-drug-trafficking-and-other-actions-originating-outside-the-eu-that-pose-a-security-threat-to-the-eu/",
+      "reported": "2026-12-14",
+      "reportedAt": "2026-12-14T10:24:00Z",
+      "event": "欧盟理事会正式建立针对跨国有组织犯罪的横向制裁框架",
+      "topic": {
+        "id": "eu-transnational-organised-crime-sanctions",
+        "label": "欧盟跨国有组织犯罪制裁"
+      },
+      "eventIdentity": {
+        "subject": "欧盟跨国有组织犯罪制裁框架",
+        "action": "欧盟理事会正式建立横向制裁制度",
+        "date": "2026-12-14",
+        "sourceUrl": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/14/council-establishes-new-sanctions-regime-to-combat-human-trafficking-migrant-smuggling-drug-trafficking-and-other-actions-originating-outside-the-eu-that-pose-a-security-threat-to-the-eu/"
+      },
+      "updateId": "eu-organised-crime-sanctions-framework-established-20261214",
+      "status": "框架已建立并适用36个月；截至公告发布时尚无个人或实体被列名。",
+      "update": "欧盟此前处于政策倡议和立法准备阶段，本次由理事会完成正式建立，使资产冻结、旅行禁令和资金禁供成为可执行的列名工具。",
+      "watch": "首批列名对象和证据标准；欧盟如何与刑事司法、资产追缴及第三国合作衔接；36个月期限内的复核和续期安排。",
+      "impactScope": "框架本身不等于任何个人或企业已被制裁，也不取代成员国刑事调查、起诉或国际司法合作。只有理事会后续作出具体列名决定，资产冻结和旅行禁令才会对相应对象生效。",
+      "impact": "欧盟由主要针对国家安全、恐怖主义和人权侵害的既有制裁体系，扩展出专门面向境外跨国有组织犯罪的横向工具，可直接针对犯罪网络的人员、企业和资金通道。",
+      "background": "欧洲理事会2026年6月已提出建立面向跨国有组织犯罪集团的横向制裁机制；欧洲议会研究处此前指出，欧盟缺少独立、统一的此类自治制裁制度。本次决定完成从政策意向到正式框架的转换。",
+      "why": "新框架为欧盟处理人口贩运、移民偷运、毒品和枪支网络增加了可跨境运用的金融和旅行限制工具，政策影响超出单一案件。",
+      "evidence": "欧盟理事会公告明确了适用行为、资产冻结、旅行禁令、资金禁供、36个月期限及尚无列名对象；欧洲理事会2026年6月结论记录此前建立新制度的政策意向；欧洲议会研究处说明了旧体系缺少专门横向工具的制度缺口。",
+      "frontPage": {
+        "scope": "international",
+        "reason": "欧盟新增针对境外跨国有组织犯罪网络的常设金融与旅行制裁工具。",
+        "material": true,
+        "systemic": true
+      },
+      "glossary": [
+        {
+          "term": "欧盟理事会",
+          "aliases": ["理事会"],
+          "definition": "由欧盟各成员国部长按政策领域组成的决策机构，与欧洲议会共同参与立法，并在共同外交与安全政策下作出相关决定。",
+          "url": "https://zh.wikipedia.org/wiki/歐洲聯盟理事會"
+        },
+        {
+          "term": "资产冻结",
+          "aliases": ["冻结资金"],
+          "definition": "限制被列名对象转移、使用或处置其资金和经济资源的制裁措施。",
+          "url": "https://en.wikipedia.org/wiki/Economic_sanctions"
+        }
+      ],
+      "photo": {
+        "kind": "reference-photo",
+        "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Europa_building_European_Union_Brussels_01.jpg",
+        "width": 5472,
+        "height": 3648,
+        "alt": "布鲁塞尔欧罗巴大楼内部",
+        "label": "资料图 · 欧盟理事会所在地欧罗巴大楼（非本次会议现场）",
+        "credit": "FrDr／Wikimedia Commons",
+        "license": "CC BY-SA 4.0，原图",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Europa_building_European_Union_Brussels_01.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Europa_building_European_Union_Brussels_01.jpg"
+      },
+      "sources": [
+        {
+          "name": "欧盟理事会｜建立跨国有组织犯罪制裁框架",
+          "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/14/council-establishes-new-sanctions-regime-to-combat-human-trafficking-migrant-smuggling-drug-trafficking-and-other-actions-originating-outside-the-eu-that-pose-a-security-threat-to-the-eu/"
+        },
+        {
+          "name": "欧洲议会研究处｜新横向制裁制度的制度背景",
+          "url": "https://www.europarl.europa.eu/thinktank/en/document/EPRS_BRI(2026)785657"
+        },
+        {
+          "name": "欧洲理事会｜2026年6月结论中的政策授权背景",
+          "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/06/19/european-council-conclusions-on-the-next-multiannual-financial-framework-migration-illicit-drugs-the-republic-of-moldova-western-balkans-and-other-items/"
+        }
+      ],
+      "contextSources": {
+        "background": [
+          "https://www.europarl.europa.eu/thinktank/en/document/EPRS_BRI(2026)785657",
+          "https://www.consilium.europa.eu/en/press/press-releases/2026/06/19/european-council-conclusions-on-the-next-multiannual-financial-framework-migration-illicit-drugs-the-republic-of-moldova-western-balkans-and-other-items/"
+        ],
+        "why": [
+          "https://www.consilium.europa.eu/en/press/press-releases/2026/12/14/council-establishes-new-sanctions-regime-to-combat-human-trafficking-migrant-smuggling-drug-trafficking-and-other-actions-originating-outside-the-eu-that-pose-a-security-threat-to-the-eu/",
+          "https://www.europarl.europa.eu/thinktank/en/document/EPRS_BRI(2026)785657"
+        ],
+        "impactScope": [
+          "https://www.consilium.europa.eu/en/press/press-releases/2026/12/14/council-establishes-new-sanctions-regime-to-combat-human-trafficking-migrant-smuggling-drug-trafficking-and-other-actions-originating-outside-the-eu-that-pose-a-security-threat-to-the-eu/"
+        ],
+        "impact": [
+          "https://www.consilium.europa.eu/en/press/press-releases/2026/12/14/council-establishes-new-sanctions-regime-to-combat-human-trafficking-migrant-smuggling-drug-trafficking-and-other-actions-originating-outside-the-eu-that-pose-a-security-threat-to-the-eu/",
+          "https://www.europarl.europa.eu/thinktank/en/document/EPRS_BRI(2026)785657"
+        ],
+        "evidence": [
+          "https://www.consilium.europa.eu/en/press/press-releases/2026/12/14/council-establishes-new-sanctions-regime-to-combat-human-trafficking-migrant-smuggling-drug-trafficking-and-other-actions-originating-outside-the-eu-that-pose-a-security-threat-to-the-eu/",
+          "https://www.europarl.europa.eu/thinktank/en/document/EPRS_BRI(2026)785657",
+          "https://www.consilium.europa.eu/en/press/press-releases/2026/06/19/european-council-conclusions-on-the-next-multiannual-financial-framework-migration-illicit-drugs-the-republic-of-moldova-western-balkans-and-other-items/"
+        ]
+      },
+      "sections": [
+        {
+          "title": "新工具覆盖境外犯罪网络",
+          "paragraphs": [
+            "欧盟理事会12月14日建立新的定向限制措施框架，适用于源自欧盟外部、因广泛、系统或有组织性质而对欧盟及其成员国价值与安全、或国际安全构成严重威胁的行为。公告列举人口贩运、偷运移民、毒品及枪支的非法生产和贩运等有组织犯罪。",
+            "框架允许欧盟冻结被列名个人和实体的资金及经济资源，禁止欧盟境内个人和实体直接或间接向其提供资金，并对被列名个人实施入境和过境禁令。措施适用36个月且持续复核。"
+          ],
+          "sourceUrls": [
+            "https://www.consilium.europa.eu/en/press/press-releases/2026/12/14/council-establishes-new-sanctions-regime-to-combat-human-trafficking-migrant-smuggling-drug-trafficking-and-other-actions-originating-outside-the-eu-that-pose-a-security-threat-to-the-eu/"
+          ]
+        },
+        {
+          "title": "今天建立制度，尚未处罚具体对象",
+          "paragraphs": [
+            "理事会明确表示，此阶段尚未列入任何个人或实体。因此，今天的法律增量是建立可供未来列名的制度，而不是已经对某一犯罪集团冻结资产。后续影响取决于理事会是否公布首批对象及列名理由。",
+            "欧洲理事会2026年6月已记录建立新机制的政策意向，欧洲议会研究处此前则指出欧盟没有专门针对跨国有组织犯罪集团及其协助者的自治横向制裁制度。本次决定填补的是这一制度缺口，但不能替代刑事调查、司法程序和国际执法合作。"
+          ],
+          "sourceUrls": [
+            "https://www.consilium.europa.eu/en/press/press-releases/2026/12/14/council-establishes-new-sanctions-regime-to-combat-human-trafficking-migrant-smuggling-drug-trafficking-and-other-actions-originating-outside-the-eu-that-pose-a-security-threat-to-the-eu/",
+            "https://www.europarl.europa.eu/thinktank/en/document/EPRS_BRI(2026)785657",
+            "https://www.consilium.europa.eu/en/press/press-releases/2026/06/19/european-council-conclusions-on-the-next-multiannual-financial-framework-migration-illicit-drugs-the-republic-of-moldova-western-balkans-and-other-items/"
+          ]
+        }
+      ],
+      "paragraphs": [
+        "欧盟理事会12月14日建立新的定向限制措施框架，适用于源自欧盟外部、因广泛、系统或有组织性质而对欧盟及其成员国价值与安全、或国际安全构成严重威胁的行为。公告列举人口贩运、偷运移民、毒品及枪支的非法生产和贩运等有组织犯罪。",
+        "框架允许欧盟冻结被列名个人和实体的资金及经济资源，禁止欧盟境内个人和实体直接或间接向其提供资金，并对被列名个人实施入境和过境禁令。措施适用36个月且持续复核。",
+        "理事会明确表示，此阶段尚未列入任何个人或实体。因此，今天的法律增量是建立可供未来列名的制度，而不是已经对某一犯罪集团冻结资产。后续影响取决于理事会是否公布首批对象及列名理由。",
+        "欧洲理事会2026年6月已记录建立新机制的政策意向，欧洲议会研究处此前则指出欧盟没有专门针对跨国有组织犯罪集团及其协助者的自治横向制裁制度。本次决定填补的是这一制度缺口，但不能替代刑事调查、司法程序和国际执法合作。"
+      ],
+      "crossWindow": true
+    },
+    {
+      "id": "eu-russia-fimi-sanctions-eight-three-20261214",
+      "level": "A",
+      "channel": "国际政治与外交",
+      "region": "欧洲",
+      "title": "欧盟就俄罗斯信息操纵新增制裁8人3实体，首次列入游戏工作室",
+      "summary": "欧盟理事会12月14日以俄罗斯破坏稳定活动制裁机制，新增列名8名个人和3个实体，涉及俄罗斯总统办公厅官员、亲克里姆林宫智库与媒体网络、宣传人员及游戏开发商Cats Who Play。相关对象面临资产冻结、资金禁供和个人旅行禁令；该机制累计覆盖118名个人和24个实体。欧盟的列名理由属于其法律与政策认定，相关对象的回应尚未见于公告。",
+      "source": "欧盟理事会、欧盟官方公报、路透社",
+      "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/14/russian-hybrid-threats-eu-lists-eight-individuals-and-three-entities-over-information-manipulation-and-interference-fimi/",
+      "reported": "2026-12-14",
+      "reportedAt": "2026-12-14T10:39:00Z",
+      "event": "欧盟新增俄罗斯信息操纵与干预相关制裁名单",
+      "topic": {
+        "id": "eu-russia-hybrid-activities-sanctions",
+        "label": "欧盟对俄罗斯混合活动制裁"
+      },
+      "eventIdentity": {
+        "subject": "俄罗斯信息操纵与干预相关8名个人和3个实体",
+        "action": "欧盟理事会正式列名并实施资产冻结和旅行限制",
+        "date": "2026-12-14",
+        "sourceUrl": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/14/russian-hybrid-threats-eu-lists-eight-individuals-and-three-entities-over-information-manipulation-and-interference-fimi/"
+      },
+      "updateId": "eu-fimi-eight-persons-three-entities-listed-20261214",
+      "status": "8名个人和3个实体已被欧盟正式列名，相关资产冻结、资金禁供和个人旅行禁令生效。",
+      "update": "欧盟在既有俄罗斯破坏稳定活动框架下新增一批FIMI对象，范围从总统办公厅和宣传网络扩展到制作正面描绘俄军在乌行动游戏的开发商。",
+      "watch": "被列名对象是否提出行政复核或向欧盟普通法院起诉；成员国执行资产冻结的范围；欧盟是否继续扩展至游戏平台、分发商或关联资金网络。",
+      "impactScope": "制裁冻结的是欧盟管辖范围内的资金和经济资源，并禁止欧盟主体提供资金；旅行禁令只适用于被列名自然人。欧盟列名理由不等同于刑事定罪，也不自动禁止相关内容在全球传播。",
+      "impact": "新增名单把传统官员、智库、媒体和宣传人员与数字内容生产商纳入同一混合威胁制裁链条，显示欧盟正把游戏和社交媒体生态视为信息影响行动的可制裁基础设施。",
+      "background": "欧盟2024年建立针对俄罗斯破坏稳定活动的制裁框架。路透社12月14日关于英国联合情报委员会评估的报道显示，欧洲政府正预期俄罗斯在2027年加强针对北约国家的低于战争门槛活动；该背景与欧盟扩大列名方向一致，但不是本次具体列名的证据。",
+      "why": "欧盟正式扩大FIMI制裁名单，直接影响俄罗斯政府关联官员和传播网络，并首次在本批中把电子游戏开发活动列为支持对乌战争叙事的制裁依据。",
+      "evidence": "欧盟理事会公告和同日官方公报法律文件共同确认8名个人、3个实体及列名理由；公告列出总统办公厅官员、EISI、Readovka、ANO Dialog Regions相关高管、宣传人员和Cats Who Play，并确认累计118人、24实体。路透社独立报道提供欧洲对俄罗斯混合活动风险上升的安全背景。",
+      "frontPage": {
+        "scope": "international",
+        "reason": "欧盟扩大对俄罗斯信息影响网络的正式制裁，并将数字游戏内容生产纳入列名。",
+        "material": true,
+        "systemic": false
+      },
+      "glossary": [
+        {
+          "term": "外国信息操纵与干预",
+          "aliases": ["FIMI"],
+          "definition": "欧盟用于描述外国行为者以协调、操纵或欺骗方式影响信息环境、公共讨论或民主过程的政策术语。",
+          "url": "https://en.wikipedia.org/wiki/Foreign_information_manipulation_and_interference"
+        },
+        {
+          "term": "混合战争",
+          "aliases": ["混合活动", "混合威胁"],
+          "definition": "结合军事、网络、经济、政治和信息手段，以低于公开战争门槛影响对手的冲突方式。",
+          "url": "https://zh.wikipedia.org/wiki/混合戰爭"
+        }
+      ],
+      "photo": {
+        "kind": "reference-photo",
+        "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Europa_Building_(EU_Brussels)_12.jpg",
+        "width": 1200,
+        "height": 800,
+        "alt": "布鲁塞尔欧盟理事会欧罗巴大楼外观",
+        "label": "资料图 · 欧盟理事会欧罗巴大楼（非本次制裁会议现场）",
+        "credit": "Philippe Samyn and Partners／Wikimedia Commons",
+        "license": "CC BY-SA 3.0，原图",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Europa_Building_(EU_Brussels)_12.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Europa_Building_(EU_Brussels)_12.jpg"
+      },
+      "sources": [
+        {
+          "name": "欧盟理事会｜FIMI新增8人3实体名单与理由",
+          "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/14/russian-hybrid-threats-eu-lists-eight-individuals-and-three-entities-over-information-manipulation-and-interference-fimi/"
+        },
+        {
+          "name": "欧盟官方公报｜实施条例(EU) 2026/2765",
+          "url": "https://eur-lex.europa.eu/eli/reg_impl/2026/2765/oj/eng"
+        },
+        {
+          "name": "欧盟官方公报｜共同外交与安全政策决定2026/2774",
+          "url": "https://eur-lex.europa.eu/eli/dec/2026/2774/oj/eng"
+        },
+        {
+          "name": "路透社｜欧洲对俄罗斯混合活动风险的独立背景",
+          "url": "https://www.reuters.com/business/aerospace-defense/russia-intensify-ukraine-attacks-hybrid-warfare-2027-uk-military-chief-warn-2026-12-14/"
+        }
+      ],
+      "contextSources": {
+        "background": [
+          "https://www.consilium.europa.eu/en/press/press-releases/2026/12/14/russian-hybrid-threats-eu-lists-eight-individuals-and-three-entities-over-information-manipulation-and-interference-fimi/",
+          "https://www.reuters.com/business/aerospace-defense/russia-intensify-ukraine-attacks-hybrid-warfare-2027-uk-military-chief-warn-2026-12-14/"
+        ],
+        "why": [
+          "https://www.consilium.europa.eu/en/press/press-releases/2026/12/14/russian-hybrid-threats-eu-lists-eight-individuals-and-three-entities-over-information-manipulation-and-interference-fimi/",
+          "https://eur-lex.europa.eu/eli/reg_impl/2026/2765/oj/eng"
+        ],
+        "impactScope": [
+          "https://eur-lex.europa.eu/eli/reg_impl/2026/2765/oj/eng",
+          "https://eur-lex.europa.eu/eli/dec/2026/2774/oj/eng"
+        ],
+        "impact": [
+          "https://www.consilium.europa.eu/en/press/press-releases/2026/12/14/russian-hybrid-threats-eu-lists-eight-individuals-and-three-entities-over-information-manipulation-and-interference-fimi/"
+        ],
+        "evidence": [
+          "https://www.consilium.europa.eu/en/press/press-releases/2026/12/14/russian-hybrid-threats-eu-lists-eight-individuals-and-three-entities-over-information-manipulation-and-interference-fimi/",
+          "https://eur-lex.europa.eu/eli/reg_impl/2026/2765/oj/eng",
+          "https://eur-lex.europa.eu/eli/dec/2026/2774/oj/eng"
+        ]
+      },
+      "sections": [
+        {
+          "title": "名单覆盖官员、智库、媒体与宣传人员",
+          "paragraphs": [
+            "欧盟理事会12月14日列入俄罗斯总统办公厅官员Sergey Kiriyenko、Tatiana Matveyeva、Sergey Novikov和Vadim Petrovich。欧盟称这些人不同程度参与选举干预、信息操纵、虚假信息和政治破坏活动，影响对象包括欧盟成员国、亚美尼亚、摩尔多瓦、乌克兰及西方公众。",
+            "实体名单包括与俄罗斯总统办公厅相关的社会研究专家研究所EISI、传播俄罗斯政府叙事的Readovka，以及游戏开发商Cats Who Play；个人名单还包括ANO Dialog Regions高管Andrei Tsepelev及Anastasia Kashevarova、Christian Lamesa、Aleksander Prokhanov等宣传人员。"
+          ],
+          "sourceUrls": [
+            "https://www.consilium.europa.eu/en/press/press-releases/2026/12/14/russian-hybrid-threats-eu-lists-eight-individuals-and-three-entities-over-information-manipulation-and-interference-fimi/",
+            "https://eur-lex.europa.eu/eli/reg_impl/2026/2765/oj/eng",
+            "https://eur-lex.europa.eu/eli/dec/2026/2774/oj/eng"
+          ]
+        },
+        {
+          "title": "列名已生效，但不是刑事定罪",
+          "paragraphs": [
+            "公告称，Cats Who Play因制作以俄罗斯视角正面描绘俄军在乌行动的游戏而被列名。这使本次制裁不只覆盖政府和媒体节点，也把数字文化产品的生产者纳入信息影响网络。",
+            "被列名对象在欧盟管辖范围内面临资产冻结，欧盟主体不得直接或间接向其提供资金；自然人另受入境和过境禁令。相关机制累计覆盖118名个人和24个实体。列名是欧盟的行政与外交政策措施，不等同于刑事定罪，被列名对象仍可申请复核或向欧盟法院提出挑战。"
+          ],
+          "sourceUrls": [
+            "https://www.consilium.europa.eu/en/press/press-releases/2026/12/14/russian-hybrid-threats-eu-lists-eight-individuals-and-three-entities-over-information-manipulation-and-interference-fimi/",
+            "https://eur-lex.europa.eu/eli/reg_impl/2026/2765/oj/eng",
+            "https://eur-lex.europa.eu/eli/dec/2026/2774/oj/eng"
+          ]
+        }
+      ],
+      "paragraphs": [
+        "欧盟理事会12月14日列入俄罗斯总统办公厅官员Sergey Kiriyenko、Tatiana Matveyeva、Sergey Novikov和Vadim Petrovich。欧盟称这些人不同程度参与选举干预、信息操纵、虚假信息和政治破坏活动，影响对象包括欧盟成员国、亚美尼亚、摩尔多瓦、乌克兰及西方公众。",
+        "实体名单包括与俄罗斯总统办公厅相关的社会研究专家研究所EISI、传播俄罗斯政府叙事的Readovka，以及游戏开发商Cats Who Play；个人名单还包括ANO Dialog Regions高管Andrei Tsepelev及Anastasia Kashevarova、Christian Lamesa、Aleksander Prokhanov等宣传人员。",
+        "公告称，Cats Who Play因制作以俄罗斯视角正面描绘俄军在乌行动的游戏而被列名。这使本次制裁不只覆盖政府和媒体节点，也把数字文化产品的生产者纳入信息影响网络。",
+        "被列名对象在欧盟管辖范围内面临资产冻结，欧盟主体不得直接或间接向其提供资金；自然人另受入境和过境禁令。相关机制累计覆盖118名个人和24个实体。列名是欧盟的行政与外交政策措施，不等同于刑事定罪，被列名对象仍可申请复核或向欧盟法院提出挑战。"
+      ],
+      "crossWindow": true
+    }
+  ],
+  "crossWindowCount": 2,
+  "coverage": {
+    "status": "partial",
+    "watermarkAdvanced": false
+  },
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 3
+  }
+}
