@@ -162,7 +162,9 @@ jobs:
       - name: Record a Kimi shadow comparison and source-based draft candidates
         if: >-
           github.run_attempt == 1 && vars.GND_EDITORIAL_SHADOW_DISABLED != 'true' && !inputs.test_signal &&
-          (github.event.schedule == '6,21,36,51 * * * *' || github.event_name == 'workflow_dispatch')
+          (github.event.schedule == '6,21,36,51 * * * *' || github.event_name == 'workflow_dispatch' ||
+           github.event_name == 'push' ||
+           (github.event_name == 'workflow_run' && github.event.workflow_run.name == 'Cloud news publisher'))
         continue-on-error: true
         env:
           GND_KIMI_API_KEY: ${{ secrets.GND_KIMI_API_KEY }}
@@ -212,7 +214,7 @@ jobs:
 
   reconcile:
     if: >-
-      (github.event_name == 'workflow_dispatch' || github.event_name == 'schedule') &&
+      (github.event_name == 'workflow_dispatch' || github.event_name == 'schedule' || github.event_name == 'push') &&
       github.ref == 'refs/heads/main' && github.event.schedule != '38 21 * * *' && !inputs.test_signal
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -229,7 +231,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           COMPANIES: ${{ vars.GND_COMPANY_RECOVERY_ENABLED }}
-        run: python3 -m backend.desk_reconcile --out outbox/reading/publication-receipt.json --repair
+        run: |
+          args=()
+          if [[ "$GITHUB_EVENT_NAME" != push ]]; then args+=(--repair); fi
+          python3 -m backend.desk_reconcile --out outbox/reading/publication-receipt.json "${args[@]}"
       - uses: actions/upload-artifact@v4
         if: always() && hashFiles('outbox/reading/publication-receipt.json') != ''
         with:

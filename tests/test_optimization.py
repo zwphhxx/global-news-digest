@@ -61,6 +61,9 @@ class OptimizationChecks(TestCase):
             self.assertFalse(result["wouldAvoidWake"])
             self.assertEqual(observe(db, inbox, [], assess=lambda _: self.fail("Duplicate paid call"))["status"],
                              "already_attempted")
+            later = {**inbox, "asOf": (now + timedelta(hours=24)).isoformat()}
+            self.assertEqual(observe(db, later, [], assess=lambda _: self.fail("Paid call after observation"))["status"],
+                             "observation_ended")
 
     def test_source_update_survives_normalized_url_deduplication(self):
         with sqlite3.connect(":memory:") as db:

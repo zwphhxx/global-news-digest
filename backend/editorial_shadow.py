@@ -19,11 +19,18 @@ def observe(db, report, editions, *, assess=dispositions):
     rows = select_new(eligible, [], [], editions)
     result = gap_summary(report, FEEDS, now)
     result.update(status="no_candidates", runId=os.getenv("GITHUB_RUN_ID"), candidateCount=len(rows), results=[])
-    if not rows:
-        return result
     hour = now.strftime("%Y-%m-%dT%H")
     with db:
         db.execute("CREATE TABLE IF NOT EXISTS editorial_shadow(hour TEXT PRIMARY KEY)")
+        db.execute("CREATE TABLE IF NOT EXISTS editorial_shadow_window(id INTEGER PRIMARY KEY, started TEXT NOT NULL)")
+        db.execute("INSERT OR IGNORE INTO editorial_shadow_window VALUES (1, ?)", (now.isoformat(),))
+        started, = db.execute("SELECT started FROM editorial_shadow_window WHERE id=1").fetchone()
+        stop = datetime.fromisoformat(started) + timedelta(hours=24)
+        result.update(windowStart=started, windowEnd=stop.isoformat())
+        if now >= stop:
+            return {**result, "status": "observation_ended"}
+        if not rows:
+            return result
         db.execute("DELETE FROM editorial_shadow WHERE hour < ?", ((now - timedelta(days=8)).isoformat()[:13],))
         reserved = db.execute("INSERT OR IGNORE INTO editorial_shadow VALUES (?)", (hour,)).rowcount
     if not reserved:
