@@ -64,7 +64,7 @@ def kimi_response(payload, task, timeout=75):
     else:
         schema = data.pop("text")["format"]["schema"]
         data["instructions"] += "\nReturn JSON matching: " + json.dumps(schema)
-        data["max_output_tokens"] = 4096
+        data["max_output_tokens"] = payload.get("max_output_tokens", 4096) if (task.startswith(("major-", "cover-")) or task == "daily-editorial-review") else 4096
     req = Request(f"https://{host}/coding/v1/responses", data=json.dumps(data).encode(),
                   headers={"Authorization": "Bearer " + key, "Content-Type": "application/json"})
     try:
@@ -121,7 +121,8 @@ def record_usage(result, task, provider):
     usage = result.get("usage") or {}
     counters = {k: usage[k] for k in ("input_tokens", "output_tokens", "total_tokens")
                 if type(usage.get(k)) is int}
-    print("GND_USAGE " + json.dumps(dict(provider=provider, task=task, **counters)), flush=True)
+    print("GND_USAGE " + json.dumps(dict(provider=provider, task=task, model=result.get("model"),
+          run_id=os.getenv("GITHUB_RUN_ID"), run_attempt=os.getenv("GITHUB_RUN_ATTEMPT"), **counters)), flush=True)
     summary = os.getenv("GITHUB_STEP_SUMMARY")
     if summary:
         with open(summary, "a", encoding="utf-8") as out:

@@ -45,7 +45,10 @@ jobs:
           restore-keys: gnd-inbox-v1-
       - name: Collect public metadata and prepare a review queue
         env:
-          GND_BRIEF_KEY: ${{ github.event.schedule == '38 21 * * *' && github.run_attempt == 1 && vars.GND_BRIEF_DISABLED != 'true' && secrets.GND_OPENAI_API_KEY || '' }}
+          GND_BRIEF_PROVIDER: ${{ vars.GND_BRIEF_PROVIDER || 'kimi' }}
+          GND_BRIEF_KEY: ${{ github.event.schedule == '38 21 * * *' && github.run_attempt == 1 && vars.GND_BRIEF_DISABLED != 'true' && vars.GND_BRIEF_PROVIDER == 'openai' && secrets.GND_OPENAI_API_KEY || '' }}
+          GND_KIMI_API_KEY: ${{ github.event.schedule == '38 21 * * *' && github.run_attempt == 1 && vars.GND_BRIEF_DISABLED != 'true' && vars.GND_BRIEF_PROVIDER != 'openai' && secrets.GND_KIMI_API_KEY || '' }}
+          GND_KIMI_REGION: ${{ vars.GND_KIMI_REGION }}
           DAILY: ${{ github.event.schedule == '38 21 * * *' }}
         run: |
           if [[ "$DAILY" == true ]]; then
@@ -165,6 +168,27 @@ jobs:
         with:
           name: editorial-inbox-${{ github.run_id }}-${{ github.run_attempt }}
           path: outbox/reading/inbox.json
+          retention-days: 7
+          if-no-files-found: error
+
+      - name: Record source gaps for incremental follow-up
+        run: |
+          python3 - <<'PY'
+          import json
+          from datetime import datetime
+          from pathlib import Path
+          from backend.editorial_gaps import gap_summary
+          from backend.source_radar import FEEDS
+
+          path = Path('outbox/reading/inbox.json')
+          report = json.loads(path.read_text())
+          gaps = gap_summary(report, FEEDS, datetime.fromisoformat(report['asOf']))
+          path.with_name('gaps.json').write_text(json.dumps(gaps, ensure_ascii=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: editorial-gaps-${{ github.run_id }}-${{ github.run_attempt }}
+          path: outbox/reading/gaps.json
           retention-days: 7
           if-no-files-found: error
 

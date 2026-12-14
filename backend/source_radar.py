@@ -72,12 +72,12 @@ def collect(db, now, names, fetch=official_entries):
     return dict(counts)
 
 
-def candidates(db, now, published, limit=40):
+def candidates(db, now, published, limit=40, *, lookback=timedelta(hours=48)):
     known = set(published)
     out, host_count = [], Counter()
     for url, feed, stamp, title in db.execute(
             "SELECT * FROM leads WHERE published >= ? ORDER BY published DESC,url LIMIT 1500",
-            ((now-timedelta(hours=48)).isoformat(),)):
+            ((now-lookback).isoformat(),)):
         key = re.sub(r"\W+", "", title.casefold())
         host = urlsplit(url).hostname
         if url in known or key in known or host_count[host] >= 4:
@@ -137,7 +137,7 @@ def main():
     names = list(FEEDS) if args.all else list(FEEDS)[now.hour % 4::4]
     stats = {} if args.daily and not args.all else collect(db, now, names)
     known, count = snapshot(ROOT / "content", now)
-    leads = candidates(db, now, known)
+    leads = candidates(db, now, known, lookback=timedelta(hours=72 if args.daily else 48))
     report = dict(asOf=now.isoformat(), stats=stats, coverage=count, candidates=leads,
                   health=[dict(zip(("feed","checked","error","found"), row))
                           for row in db.execute("SELECT * FROM health ORDER BY feed")])
