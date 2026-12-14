@@ -13,7 +13,7 @@ from desk_model import request_text
 SAMPLES = (
     ("上海沿浦", "2026-12-12", "registered",
      "https://static.cninfo.com.cn/finalpage/2026-12-12/1225719939.PDF",
-     r"营业执照|注册资本", (r"2,?000\s*万", r"1,?200\s*万")),
+     r"已完成.{0,28}工商注册登记手续|营业执照|注册资本", (r"2,?000\s*万", r"1,?200\s*万")),
     ("圣戈班", "2026-12-10", "signed",
      "https://webdisclosure.fr/press-release/saint-gobain-epa-sgo-saint-gobain-has-signed-a-728-million-agreement-for-the-sale-of-its-building-materials-distribution-business-in-norway-sweden-and-the-baltics-gsUqaTAdTzR",
      r"enterprise value|signed a binding agreement", (r"(?:€|EUR)\s*728\s*million",)),
@@ -24,7 +24,7 @@ SAMPLES = (
      "https://www.sojitz.com/en/news/article/20261211.html",
      r"has agreed to acquire|complete the acquisition", (r"USD\s*500\s*million",)),
     ("First Hawaiian", "2026-12-11", "approved",
-     "https://ir.fhb.com/news-releases/news-release-details/first-hawaiian-inc-and-trico-bancshares-announce-regulatory",
+     "https://www.fhb.com/en/about-us/newsroom/2026-press-release/news-release/121126",
      r"received all required regulatory approvals|expect to complete", ()),
 )
 

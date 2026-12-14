@@ -68,6 +68,7 @@ jobs:
           GND_OPENAI_API_KEY: ${{ secrets.GND_OPENAI_API_KEY }}
           GND_VOICES_SEARCH_MODEL: ${{ vars.GND_VOICES_SEARCH_MODEL }}
           GND_IMAGE_MODEL: ${{ vars.GND_IMAGE_MODEL }}
+          GND_COVER_TEXT_PROVIDER: ${{ vars.GND_COVER_TEXT_PROVIDER || 'kimi' }}
           GND_VISION_MODEL: ${{ vars.GND_VISION_MODEL }}
         run: |
           if [ -n "$ENRICH_ISSUE" ]; then

@@ -30,9 +30,10 @@ def reserve(db, day):
 
 def briefing(db, now, leads, coverage, call=request_brief):
     key = os.getenv("GND_BRIEF_KEY")
+    kimi = os.getenv("GND_BRIEF_PROVIDER", "openai") == "kimi"
     day = (now + timedelta(hours=8)).date().isoformat()
     result = {"status": "metadata-only", "reviewRequired": True, "suggestions": []}
-    if not key or not leads:
+    if not leads or not (os.getenv("GND_KIMI_API_KEY") if kimi else key):
         return result
     schema = {"type": "object", "additionalProperties": False, "required": ["cards"],
               "properties": {"cards": {"type": "array", "items": {
@@ -47,16 +48,40 @@ def briefing(db, now, leads, coverage, call=request_brief):
         "input": json.dumps({"recentCounts": coverage, "leads": options}, ensure_ascii=False),
         "text": {"format": {"type": "json_schema", "name": "editorial", "strict": True, "schema": schema}},
     }, ensure_ascii=False).encode()
-    if len(body) > 10000 or not reserve(db, day):
+    if len(body) > 10000:
         return {**result, "status": "skipped-limit"}
-    result.update(reservedMills=RESERVE_MILLS, model=MODEL)
+    if kimi:
+        with db:
+            db.execute("CREATE TABLE IF NOT EXISTS kimi_brief(day TEXT PRIMARY KEY)")
+            reserved = db.execute("INSERT OR IGNORE INTO kimi_brief VALUES (?)", (day,)).rowcount
+    else:
+        reserved = reserve(db, day)
+    if not reserved:
+        return {**result, "status": "skipped-limit"}
+    result.update(model="k3.1-pro" if kimi else MODEL)
+    if not kimi:
+        result["reservedMills"] = RESERVE_MILLS
     try:
-        response = call(body, key)
+        if kimi:
+            if __package__:
+                from .desk_model import kimi_response
+            else:
+                from desk_model import kimi_response
+            response = kimi_response(json.loads(body), "daily-editorial-review", timeout=40)
+        else:
+            response = call(body, key)
+            if __package__:
+                from .desk_model import record_usage
+            else:
+                from desk_model import record_usage
+            record_usage(response, "daily-editorial-review", "openai")
         usage = response.get("usage") or {}
         inp, out = int(usage["input_tokens"]), int(usage["output_tokens"])
-        billing = dict(input=inp, output=out, estimatedUSD=round((inp*.75 + out*4.5)/1e6, 6))
-        with db:
-            db.execute("UPDATE spend SET usage_json=? WHERE day=?", (json.dumps(billing), day))
+        billing = dict(input=inp, output=out)
+        if not kimi:
+            billing["estimatedUSD"] = round((inp*.75 + out*4.5)/1e6, 6)
+            with db:
+                db.execute("UPDATE spend SET usage_json=? WHERE day=?", (json.dumps(billing), day))
         result.update(billing)
         if response.get("status") != "completed":
             return {**result, "status": "incomplete"}
@@ -73,6 +98,6 @@ def briefing(db, now, leads, coverage, call=request_brief):
             used.add(index)
             result["suggestions"].append(dict(id=leads[index]["id"], question=parts[0], check=parts[1]))
         result["status"] = "review"
-    except (OSError, ValueError, KeyError, TypeError, AttributeError, StopIteration):
+    except (OSError, RuntimeError, ValueError, KeyError, TypeError, AttributeError, StopIteration):
         result.update(status="unavailable", suggestions=[])
     return result

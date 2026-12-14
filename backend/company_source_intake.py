@@ -152,7 +152,17 @@ def html_listing(start, end):
 
 
 def capture(item, start, end):
-    body, source_hash, timestamp = read_original(item["url"])
+    try:
+        body, source_hash, timestamp = read_original(item["url"])
+    except HTTPError as error:
+        if (error.code not in (403, 429, 503) or item["issuer"] != "First Hawaiian"
+                or not item.get("publishedAt") or urlsplit(item["url"]).hostname != "ir.fhb.com"):
+            raise
+        day = datetime.fromisoformat(item["publishedAt"]).date()
+        fallback = f"https://www.fhb.com/en/about-us/newsroom/{day.year}-press-release/news-release/{day:%m%d%y}"
+        body, source_hash, timestamp = read_original(fallback)
+        item = {**item, "url": fallback}
+
     if not item.get("publishedAt"):
         published = datetime.fromisoformat(timestamp or "")
         if not published.tzinfo:
@@ -160,6 +170,15 @@ def capture(item, start, end):
         if not start <= published < end:
             return None
         item = {**item, "publishedAt": published.isoformat(), "dateSource": item["url"]}
+    elif timestamp:
+        try:
+            original_time = datetime.fromisoformat(timestamp)
+        except ValueError:
+            original_time = None
+        if original_time and original_time.tzinfo:
+            if not start <= original_time < end:
+                return None
+            item = {**item, "publishedAt": original_time.isoformat(), "dateSource": item["url"]}
     if len(body) < 250:
         raise ValueError("No original text")
     anchor = body.casefold().find(item["title"].casefold())
