@@ -1,0 +1,938 @@
+{
+  "schema": "GLOBAL_VOICE_REPORT_V1",
+  "id": "voices-20261214t00z",
+  "editorialRulesVersion": "gnd-editorial-v1",
+  "windowStart": "2026-12-13T23:21:12+00:00",
+  "windowEnd": "2026-12-14T00:20:53+00:00",
+  "observedIds": [
+    "trend:JP:問責決議",
+    "trend:JP:表彰台独占",
+    "trend:JP:片岡信和",
+    "trend:JP:マクドナルド",
+    "trend:JP:及川雅貴",
+    "trend:JP:cdtv",
+    "trend:JP:49ers 対 ラムズ",
+    "trend:JP:gpt-6",
+    "trend:JP:ヤクルト",
+    "trend:JP:株価",
+    "trend:IN:temperature",
+    "trend:IN:mumbai airport",
+    "trend:IN:delhi temperature",
+    "trend:IN:carlos espí",
+    "trend:IN:bengaluru news",
+    "trend:IN:arda güler",
+    "trend:IN:mumbai news",
+    "trend:IN:new delhi news",
+    "trend:BR:club athletico paranaense",
+    "trend:BR:renata saldanha",
+    "trend:BR:br-101",
+    "trend:BR:terremoto",
+    "trend:BR:daniel ortega",
+    "trend:BR:benefício de prestação continuada",
+    "trend:BR:bulls x rockets",
+    "trend:BR:alianza lima",
+    "trend:BR:serra das araras",
+    "trend:BR:avião comercial",
+    "trend:HK:real madrid vs osasuna",
+    "trend:TW:thứ hạng của crystal palace gặp man utd",
+    "trend:TW:klasemen crystal palace vs manchester united f.c.",
+    "trend:TW:天氣",
+    "trend:TW:thời tiết",
+    "trend:TW:ลำดับของ คริสตัลพาเลซ พบ แมนยู",
+    "trend:TW:weather",
+    "trend:TW:สภาพอากาศ",
+    "trend:TW:皇家馬德里 對 奧薩蘇納",
+    "trend:TW:madrid vs osasuna",
+    "trend:TW:阮慕驊",
+    "trend:DE:ترتيبات ريال مدريد – أوساسونا",
+    "trend:DE:steven spielberg",
+    "trend:DE:peter wright",
+    "trend:DE:jude bellingham",
+    "trend:DE:real madrid spiele",
+    "trend:DE:hamburg schnee",
+    "trend:DE:nfl playoff picture",
+    "trend:DE:arda güler",
+    "trend:DE:nfl heute",
+    "trend:DE:nfl tabelle",
+    "trend:FR:bulls – rockets",
+    "trend:FR:carlos espi",
+    "trend:FR:l1",
+    "trend:FR:calendrier ligue 1",
+    "trend:FR:classement ssc napoli – ac milan",
+    "trend:FR:classement serie a",
+    "trend:FR:pacers – pistons",
+    "trend:FR:explosions usine serbie",
+    "trend:FR:le phoceen",
+    "trend:FR:carlos vicens",
+    "trend:KR:약",
+    "trend:KR:미국 대 자메이카",
+    "trend:KR:포르투 대 이스트렐라 아마도라",
+    "trend:KR:real madrid đấu với osasuna",
+    "trend:KR:arsenal f.c. vs afc bournemouth standings",
+    "trend:KR:crystal palace f.c. vs manchester united f.c. standings",
+    "trend:KR:신탁",
+    "trend:KR:la liga",
+    "trend:KR:앨리스 황",
+    "trend:KR:реал мадрид – осасуна",
+    "trend:MX:49ers contra los angeles rams",
+    "trend:MX:steven spielberg",
+    "trend:MX:bulls - rockets",
+    "trend:MX:daniel ortega",
+    "trend:MX:endrick",
+    "trend:MX:colo colo",
+    "trend:MX:nuevas reglas para transferencias bancarias",
+    "trend:MX:epicentro",
+    "trend:MX:posiciones de ssc napoli contra ac milan",
+    "trend:MX:jude bellingham",
+    "trend:CA:fox",
+    "trend:CA:john cena",
+    "trend:CA:superbowl 2027",
+    "trend:CA:harper murray",
+    "trend:CA:andy reid",
+    "trend:CA:alianza lima vs universitario",
+    "trend:CA:jaylin williams",
+    "trend:CA:meteor shower tonight",
+    "trend:CA:blue jackets vs rangers",
+    "trend:CA:rockets vs bulls",
+    "trend:SG:usa vs jamaica",
+    "trend:SG:hoffenheim vs bayern munich standings",
+    "trend:SG:napoli vs milan",
+    "trend:ZA:kylian mbappé",
+    "trend:ZA:vinícius júnior",
+    "trend:ZA:arda güler",
+    "trend:ZA:thunder vs raptors",
+    "trend:ZA:nfl",
+    "trend:AU:bulls vs rockets",
+    "trend:AU:western bulldogs",
+    "trend:AU:pacers vs pistons",
+    "trend:AU:goldie hawn",
+    "trend:AU:the bold and the beautiful",
+    "trend:AU:mitch marsh ipl retirement",
+    "trend:AU:seahawks vs giants",
+    "https://news.ycombinator.com/item?id=50879862",
+    "trend:baidu:习近平抵达美国迈阿密出席g20峰会",
+    "trend:baidu:特朗普发文欢迎后补充专机抵达画面",
+    "trend:baidu:从apec到g20 中国方案汇聚发展合力",
+    "trend:baidu:“之后开车前不会要先看30秒广告吧”",
+    "trend:baidu:最强厄尔尼诺的短期麻烦与不可逆影响",
+    "trend:baidu:六道白烟寄哀思 战鹰奋飞慰忠魂",
+    "trend:baidu:光伏板辐射大、快充伤电池？谣言",
+    "trend:baidu:景区回应演员大雪中跳水",
+    "trend:baidu:雨果首夺wtt总决赛冠军",
+    "trend:baidu:央视曝光后苏州连夜核查处置",
+    "trend:baidu:“我是人民警察 不会害你”",
+    "trend:US:kaelon black",
+    "trend:US:clippers vs spurs",
+    "trend:US:drew brees",
+    "trend:GB:olympus has fallen",
+    "trend:GB:serica energy",
+    "trend:JP:マック 鬼 滅 の 刃",
+    "trend:JP:山口組",
+    "trend:JP:alianza lima - universitario",
+    "trend:JP:長崎市天気",
+    "trend:JP:伊藤あおい",
+    "trend:BR:giovanna ewbank",
+    "trend:BR:colo colo x",
+    "trend:HK:天氣預報",
+    "trend:TW:馬刺 對 快艇",
+    "trend:TW:喬丹·普爾",
+    "trend:DE:angelina jolie",
+    "trend:DE:recep ivedik 8 izle",
+    "trend:FR:spurs – clippers",
+    "trend:MX:clima guadalajara",
+    "trend:MX:green bay",
+    "trend:MX:periodismo deportivo",
+    "trend:MX:coordinadora nacional de trabajadores de la educación",
+    "trend:MX:alianza lima",
+    "trend:MX:independiente santa fe",
+    "trend:CA:ducks vs maple leafs",
+    "trend:CA:clippers vs spurs",
+    "trend:CA:angelina jolie",
+    "trend:CA:niners",
+    "trend:CA:rj barrett",
+    "trend:CA:stephen harper",
+    "https://news.ycombinator.com/item?id=50880229",
+    "https://news.ycombinator.com/item?id=50880426",
+    "https://news.ycombinator.com/item?id=50879699",
+    "https://news.ycombinator.com/item?id=50881179",
+    "trend:baidu:甘肃会宁5.8级地震有人遇难",
+    "trend:baidu:艺考男生被擦肚子：怕用阴影画腹肌",
+    "trend:baidu:人民日报评师生互扇耳光辞退教师",
+    "trend:baidu:甘肃会宁地震部分农村房屋受损",
+    "trend:baidu:车锁完好 后备厢的茅台现金一夜消失",
+    "trend:baidu:g20为什么叫“20”却有21个成员",
+    "trend:baidu:结婚43年男子照顾患病妻子40年",
+    "trend:baidu:特朗普戴棒球帽乘专车前往g20会场",
+    "trend:baidu:会宁居民：晃动和声响持续约1分钟",
+    "trend:US:john lynch",
+    "trend:US:60 minutes",
+    "trend:US:canary credentials slow ai attacks",
+    "trend:US:mclaren",
+    "trend:US:upton stout",
+    "trend:US:rob reiner",
+    "trend:US:ty okada",
+    "trend:US:josh jacobs",
+    "trend:US:jackson smith njigba",
+    "trend:US:super bowl 2026",
+    "trend:GB:seattle seahawks",
+    "trend:GB:julia roberts",
+    "trend:GB:seahawks",
+    "trend:GB:clavicular",
+    "trend:GB:spurs vs clippers",
+    "trend:JP:石原良純",
+    "trend:JP:自然災害",
+    "trend:JP:津波",
+    "trend:JP:政府",
+    "trend:JP:国税庁",
+    "trend:JP:松井秀喜",
+    "trend:JP:日銀短観",
+    "trend:JP:microsoft",
+    "trend:JP:博多大吉",
+    "trend:JP:スポンジ・シノ",
+    "trend:IN:today temperature",
+    "trend:BR:sicario",
+    "trend:BR:joaquín piquerez",
+    "trend:BR:santa fe",
+    "trend:BR:cela lopes",
+    "trend:BR:circuito mundial masculino de surfe",
+    "trend:BR:acusação",
+    "trend:BR:marina markova",
+    "trend:BR:são paulo futebol clube",
+    "trend:BR:roger machado",
+    "trend:BR:coldzera",
+    "trend:HK:周俊樂",
+    "trend:HK:冷鋒",
+    "trend:TW:詐騙",
+    "trend:TW:桃园捷运绿线",
+    "trend:TW:老化",
+    "trend:TW:thứ hạng của real madrid gặp osasuna",
+    "trend:DE:kassenbon",
+    "trend:DE:smillas gespür für schnee",
+    "trend:DE:muse whatsapp",
+    "trend:FR:cdl",
+    "trend:FR:nick kyrgios",
+    "trend:MX:olympique de lyon contra olympique de marsella",
+    "trend:MX:jaxon smith-njigba",
+    "trend:MX:matthew stafford",
+    "trend:MX:privacidad",
+    "trend:MX:viento",
+    "trend:MX:obed vargas",
+    "trend:MX:cuando se estrena avengers doomsday",
+    "trend:MX:santa fe - bucaramanga",
+    "trend:MX:miguel díaz-canel",
+    "trend:CA:seahawks schedule",
+    "trend:CA:jj mccarthy",
+    "trend:CA:matthew stafford",
+    "trend:CA:chivas vs cruz azul",
+    "trend:CA:rashee rice",
+    "trend:CA:lindsey vonn",
+    "trend:CA:business insider africa",
+    "trend:CA:kylie jenner",
+    "trend:CA:jsn",
+    "trend:CA:luca del bel belluz",
+    "trend:SG:新加坡",
+    "trend:AU:azure outage",
+    "trend:AU:john cena",
+    "trend:AU:reese witherspoon",
+    "trend:AU:tropical cyclone",
+    "trend:AU:demolition",
+    "https://news.ycombinator.com/item?id=50881180",
+    "https://news.ycombinator.com/item?id=50882876",
+    "https://news.ycombinator.com/item?id=50880412",
+    "https://news.ycombinator.com/item?id=50880582"
+  ],
+  "coverage": {
+    "selectionVersion": 4,
+    "statements": 0,
+    "trends": 81,
+    "discussions": 9,
+    "sourcesRead": 38,
+    "sourcesTotal": 38,
+    "unavailable": [],
+    "sourceChecks": {
+      "un-sg": {
+        "status": "observed",
+        "observedAt": "2026-12-14T00:20:53+00:00",
+        "candidates": 0
+      },
+      "google": {
+        "status": "observed",
+        "observedAt": "2026-12-14T00:20:53+00:00",
+        "candidates": 0
+      },
+      "openai": {
+        "status": "observed",
+        "observedAt": "2026-12-14T00:20:53+00:00",
+        "candidates": 0
+      },
+      "fed": {
+        "status": "observed",
+        "observedAt": "2026-12-14T00:20:53+00:00",
+        "candidates": 0
+      },
+      "fed-policy": {
+        "status": "observed",
+        "observedAt": "2026-12-14T00:20:53+00:00",
+        "candidates": 0
+      },
+      "ecb": {
+        "status": "observed",
+        "observedAt": "2026-12-14T00:20:53+00:00",
+        "candidates": 0
+      },
+      "boj": {
+        "status": "observed",
+        "observedAt": "2026-12-14T00:20:53+00:00",
+        "candidates": 0
+      },
+      "statcan": {
+        "status": "observed",
+        "observedAt": "2026-12-14T00:20:53+00:00",
+        "candidates": 0
+      },
+      "un-geneva": {
+        "status": "observed",
+        "observedAt": "2026-12-14T00:20:53+00:00",
+        "candidates": 0
+      },
+      "eu": {
+        "status": "observed",
+        "observedAt": "2026-12-14T00:20:53+00:00",
+        "candidates": 0
+      },
+      "rbnz": {
+        "status": "observed",
+        "observedAt": "2026-12-14T00:20:53+00:00",
+        "candidates": 0
+      },
+      "unevoc": {
+        "status": "observed",
+        "observedAt": "2026-12-14T00:20:53+00:00",
+        "candidates": 0
+      },
+      "noaa": {
+        "status": "observed",
+        "observedAt": "2026-12-14T00:20:53+00:00",
+        "candidates": 0
+      },
+      "nasa": {
+        "status": "observed",
+        "observedAt": "2026-12-14T00:20:53+00:00",
+        "candidates": 3
+      },
+      "mfa": {
+        "status": "observed",
+        "observedAt": "2026-12-14T00:20:53+00:00",
+        "candidates": 0
+      },
+      "nbs": {
+        "status": "observed",
+        "observedAt": "2026-12-14T00:20:53+00:00",
+        "candidates": 0
+      },
+      "sse": {
+        "status": "observed",
+        "observedAt": "2026-12-14T00:20:53+00:00",
+        "candidates": 0
+      },
+      "trends-baidu": {
+        "status": "observed",
+        "observedAt": "2026-12-14T00:20:53+00:00",
+        "candidates": 19
+      },
+      "who": {
+        "status": "observed",
+        "observedAt": "2026-12-14T00:20:53+00:00",
+        "candidates": 0
+      },
+      "bsky-bruceandy.bsky.social": {
+        "status": "observed",
+        "observedAt": "2026-12-14T00:20:53+00:00",
+        "candidates": 1
+      },
+      "bsky-michaelstone.bsky.social": {
+        "status": "observed",
+        "observedAt": "2026-12-14T00:20:53+00:00",
+        "candidates": 0
+      },
+      "bsky-pkrugman.bsky.social": {
+        "status": "observed",
+        "observedAt": "2026-12-14T00:20:53+00:00",
+        "candidates": 0
+      },
+      "trends-US": {
+        "status": "observed",
+        "observedAt": "2026-12-14T00:20:53+00:00",
+        "candidates": 10
+      },
+      "trends-GB": {
+        "status": "observed",
+        "observedAt": "2026-12-14T00:20:53+00:00",
+        "candidates": 10
+      },
+      "trends-JP": {
+        "status": "observed",
+        "observedAt": "2026-12-14T00:20:53+00:00",
+        "candidates": 10
+      },
+      "trends-IN": {
+        "status": "observed",
+        "observedAt": "2026-12-14T00:20:53+00:00",
+        "candidates": 10
+      },
+      "trends-BR": {
+        "status": "observed",
+        "observedAt": "2026-12-14T00:20:53+00:00",
+        "candidates": 10
+      },
+      "trends-HK": {
+        "status": "observed",
+        "observedAt": "2026-12-14T00:20:53+00:00",
+        "candidates": 10
+      },
+      "trends-TW": {
+        "status": "observed",
+        "observedAt": "2026-12-14T00:20:53+00:00",
+        "candidates": 10
+      },
+      "trends-DE": {
+        "status": "observed",
+        "observedAt": "2026-12-14T00:20:53+00:00",
+        "candidates": 10
+      },
+      "trends-FR": {
+        "status": "observed",
+        "observedAt": "2026-12-14T00:20:53+00:00",
+        "candidates": 10
+      },
+      "trends-KR": {
+        "status": "observed",
+        "observedAt": "2026-12-14T00:20:53+00:00",
+        "candidates": 10
+      },
+      "trends-MX": {
+        "status": "observed",
+        "observedAt": "2026-12-14T00:20:53+00:00",
+        "candidates": 10
+      },
+      "trends-CA": {
+        "status": "observed",
+        "observedAt": "2026-12-14T00:20:53+00:00",
+        "candidates": 10
+      },
+      "trends-SG": {
+        "status": "observed",
+        "observedAt": "2026-12-14T00:20:53+00:00",
+        "candidates": 10
+      },
+      "trends-ZA": {
+        "status": "observed",
+        "observedAt": "2026-12-14T00:20:53+00:00",
+        "candidates": 10
+      },
+      "trends-AU": {
+        "status": "observed",
+        "observedAt": "2026-12-14T00:20:53+00:00",
+        "candidates": 10
+      },
+      "hn": {
+        "status": "observed",
+        "observedAt": "2026-12-14T00:20:53+00:00",
+        "candidates": 23
+      }
+    },
+    "followUps": 7,
+    "excludedNewsTopics": 0,
+    "mainlandSources": {
+      "国家统计局": {
+        "status": "ok",
+        "items": 0
+      },
+      "上海证券交易所": {
+        "status": "ok",
+        "items": 0
+      },
+      "百度热搜 · 中国大陆": {
+        "status": "ok",
+        "items": 19
+      }
+    },
+    "expandedLookback": false,
+    "shortlisted": 20,
+    "examined": 16,
+    "accepted": 8,
+    "searchRegions": [
+      "中国大陆",
+      "加拿大",
+      "印度",
+      "台湾",
+      "墨西哥",
+      "德国",
+      "澳大利亚",
+      "美国",
+      "英国",
+      "香港"
+    ]
+  },
+  "photo": null,
+  "sections": [
+    {
+      "kind": "trend",
+      "title": "热搜｜马修·斯塔福德被曝带伤出战公羊",
+      "paragraphs": [
+        "热榜搜索词包括「matthew stafford」。"
+      ],
+      "sources": [
+        {
+          "label": "墨西哥搜索热榜",
+          "url": "https://trends.google.com/trending?geo=MX&q=matthew+stafford"
+        },
+        {
+          "label": "加拿大搜索热榜",
+          "url": "https://trends.google.com/trending?geo=CA&q=matthew+stafford"
+        },
+        {
+          "label": "相关报道 · espn.com",
+          "url": "https://www.espn.com/nfl/story/_/id/50768782/rams-matthew-stafford-dealing-ucl-sprain-sources-say"
+        },
+        {
+          "label": "相关报道 · sports.yahoo.com",
+          "url": "https://sports.yahoo.com/nfl/articles/smells-pr-him-having-down-204557196.html"
+        }
+      ],
+      "relatedNews": [],
+      "searchObservations": [
+        {
+          "platform": "Google Trends",
+          "region": "墨西哥",
+          "url": "https://trends.google.com/trending?geo=MX&q=matthew+stafford",
+          "query": "matthew stafford",
+          "rankTimestamp": "2026-12-14T00:00:00+00:00"
+        },
+        {
+          "platform": "Google Trends",
+          "region": "加拿大",
+          "url": "https://trends.google.com/trending?geo=CA&q=matthew+stafford",
+          "query": "matthew stafford",
+          "rankTimestamp": "2026-12-14T00:10:00+00:00"
+        }
+      ],
+      "evidenceKeys": [
+        "a47cad2991fedb7c28da",
+        "d6e0b502864b1ccdd89a"
+      ],
+      "trendContext": {
+        "text": "洛杉矶公羊四分卫马修·斯塔福德（Matthew Stafford）被多家美媒引述消息称正带着右肘UCL扭伤出战，若伤势加重，赛季后可能考虑手术；这条消息在球队进入收官阶段、还要再战49人和海鹰的背景下被放大。UCL是肘部尺侧副韧带，关系到投掷动作稳定性。(amp.nfl.com)",
+        "sources": [
+          {
+            "label": "amp.nfl.com",
+            "url": "https://amp.nfl.com/news/rams-qb-matthew-stafford-ucl-sprain-right-elbow-may-need-surgery"
+          },
+          {
+            "label": "sports.yahoo.com",
+            "url": "https://sports.yahoo.com/nfl/articles/report-matthew-stafford-playing-ucl-135546367.html"
+          }
+        ],
+        "association": "explicit"
+      },
+      "importance": "B",
+      "contentId": "voice--voices-20261214t00z-1",
+      "legacySection": 1
+    },
+    {
+      "kind": "trend",
+      "title": "热搜｜海鹰安全卫泰·奥卡达膝伤缺阵",
+      "paragraphs": [
+        "热榜搜索词包括「ty okada」、「seattle seahawks」。"
+      ],
+      "sources": [
+        {
+          "label": "美国搜索热榜",
+          "url": "https://trends.google.com/trending?geo=US&q=ty+okada"
+        },
+        {
+          "label": "英国搜索热榜",
+          "url": "https://trends.google.com/trending?geo=GB&q=seattle+seahawks"
+        },
+        {
+          "label": "相关报道 · nbcsports.com",
+          "url": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/seahawks-rule-ty-okada-out-with-a-knee-injury"
+        },
+        {
+          "label": "相关报道 · si.com",
+          "url": "https://www.si.com/nfl/seahawks/onsi/ty-okada-injury-update-seahawks-starting-safety-leaves-in-fourth"
+        }
+      ],
+      "relatedNews": [],
+      "searchObservations": [
+        {
+          "platform": "Google Trends",
+          "region": "美国",
+          "url": "https://trends.google.com/trending?geo=US&q=ty+okada",
+          "query": "ty okada",
+          "rankTimestamp": "2026-12-13T23:40:00+00:00"
+        },
+        {
+          "platform": "Google Trends",
+          "region": "英国",
+          "url": "https://trends.google.com/trending?geo=GB&q=seattle+seahawks",
+          "query": "seattle seahawks",
+          "rankTimestamp": "2026-12-14T00:00:00+00:00"
+        }
+      ],
+      "evidenceKeys": [
+        "5e134cc3f6c36f4a9356",
+        "27931122e92040667406"
+      ],
+      "trendContext": {
+        "text": "西雅图海鹰安全卫泰·奥卡达（Ty Okada）在赛前伤病报告中被列为缺阵，官方写明为膝伤；这类搜索升温通常与临场阵容变化有关。海鹰是NFL的西雅图 Seahawks，安全卫负责后场防传与协防。该队随后迎战巨人，官方伤报也列出相关人员状态。(seahawks.com)",
+        "sources": [
+          {
+            "label": "seahawks.com",
+            "url": "https://www.seahawks.com/news/week-2-injury-report-seahawks-vs-cardinals"
+          },
+          {
+            "label": "giants.com",
+            "url": "https://www.giants.com/news/injury-report-statuses-for-giants-vs-seahawks-week-14"
+          }
+        ],
+        "association": "explicit"
+      },
+      "importance": "B",
+      "contentId": "voice--voices-20261214t00z-2",
+      "legacySection": 2
+    },
+    {
+      "kind": "trend",
+      "title": "热搜｜微软Azure存储故障波及多地区",
+      "paragraphs": [
+        "热榜搜索词包括「azure outage」。"
+      ],
+      "sources": [
+        {
+          "label": "澳大利亚搜索热榜",
+          "url": "https://trends.google.com/trending?geo=AU&q=azure+outage"
+        },
+        {
+          "label": "相关报道 · thedefiant.io",
+          "url": "https://thedefiant.io/frontier/infrastructure/azure-storage-outage-persists-as-microsoft-restores-servers"
+        },
+        {
+          "label": "相关报道 · indiagazette.com",
+          "url": "https://www.indiagazette.com/news/279501766/indigo-reports-technical-disruptions-amid-global-microsoft-outage-as-azure-storage-issues-hit-multiple-regions"
+        }
+      ],
+      "relatedNews": [],
+      "searchObservations": [
+        {
+          "platform": "Google Trends",
+          "region": "澳大利亚",
+          "url": "https://trends.google.com/trending?geo=AU&q=azure+outage",
+          "query": "azure outage",
+          "rankTimestamp": "2026-12-14T00:00:00+00:00"
+        }
+      ],
+      "evidenceKeys": [
+        "930994eb1b4011d7d078"
+      ],
+      "trendContext": {
+        "text": "最新可核实事实是，澳大利亚热搜对应微软Azure在12月13日出现的跨多地区存储故障，微软状态页称受影响的是Azure Storage基础设施，部分存储资源不可用，并说明问题与承载存储服务的Host Agent异常有关。(azure.status.microsoft) 这是一场云服务中断，不等于所有Azure产品都宕机；澳大利亚相关搜索更像是因为本地业务依赖该云服务而被牵动，因果只能写“可能相关”。(azure.status.microsoft)",
+        "sources": [
+          {
+            "label": "azure.status.microsoft",
+            "url": "https://azure.status.microsoft/en-us/status"
+          },
+          {
+            "label": "azure.status.microsoft",
+            "url": "https://azure.status.microsoft/en-us/status?nocdn=true"
+          }
+        ],
+        "association": "possible"
+      },
+      "eventIdentity": {
+        "subject": "Microsoft Azure Storage",
+        "action": "自2026-12-13 17:30 UTC起在多个地区出现存储故障并影响依赖服务",
+        "date": "2026-12-13",
+        "sourceUrl": "https://azure.status.microsoft/en-us/status"
+      },
+      "contentId": "voice--voices-20261214t00z-3",
+      "legacySection": 3
+    },
+    {
+      "kind": "trend",
+      "title": "热搜｜德国推进电子收据替代纸质小票",
+      "paragraphs": [
+        "热榜搜索词包括「kassenbon」。"
+      ],
+      "sources": [
+        {
+          "label": "德国搜索热榜",
+          "url": "https://trends.google.com/trending?geo=DE&q=kassenbon"
+        },
+        {
+          "label": "相关报道 · heise.de",
+          "url": "https://www.heise.de/news/Bundestag-Kassenbon-wird-digital-ab-2028-keine-Papierpflicht-mehr-11558088.html"
+        }
+      ],
+      "relatedNews": [],
+      "searchObservations": [
+        {
+          "platform": "Google Trends",
+          "region": "德国",
+          "url": "https://trends.google.com/trending?geo=DE&q=kassenbon",
+          "query": "kassenbon",
+          "rankTimestamp": "2026-12-14T00:00:00+00:00"
+        }
+      ],
+      "evidenceKeys": [
+        "645b470ec0411e83a7db"
+      ],
+      "trendContext": {
+        "text": "最新可核实事实是，德国热搜词“kassenbon”对应联邦政府推动的税务数字化法案：联邦议院资料显示，企业纸质小票发放义务拟自2028年起取消，改为电子凭证提供义务。(bundestag.de) 这里的“Kassenbon”就是收银小票/购物小票；热词升温说明公众在关注法案落地，但目前只能确认立法进程，不能直接推断最终执行细则已完全定案。(bundestag.de)",
+        "sources": [
+          {
+            "label": "bundestag.de",
+            "url": "https://www.bundestag.de/presse/hib/kurzmeldungen-1230814"
+          },
+          {
+            "label": "bundesfinanzministerium.de",
+            "url": "https://www.bundesfinanzministerium.de/Content/DE/Standardartikel/Themen/Steuern/registrierkassenpflicht.html"
+          }
+        ],
+        "association": "explicit"
+      },
+      "importance": "B",
+      "contentId": "voice--voices-20261214t00z-4",
+      "legacySection": 4,
+      "photo": {
+        "credit": "Jörg Braukmann",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Reichstagsgeb%C3%A4ude_von_Westen.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Reichstagsgeb%C3%A4ude_von_Westen.jpg",
+        "modifications": "源站缩略版本，图像比例与内容保持原样。 等比例保留尺寸并转为 WebP。",
+        "kind": "reference-photo",
+        "alt": "德国国会大厦莱希斯塔格建筑外景",
+        "label": "德国国会大厦莱希斯塔格建筑外景",
+        "width": 960,
+        "height": 566,
+        "sourceDigest": "bf4caf7baf7ab52147434cd74152e3f08aa029c81546ebe97e55b240f01cb57d",
+        "url": "/media/fd692253d10ec87bff0573012b59150f8717077008cc968ddc1d963d35ca0faa.webp"
+      }
+    },
+    {
+      "kind": "trend",
+      "title": "热搜｜周俊樂迎來香港國際賽事登場",
+      "paragraphs": [
+        "热榜搜索词包括「周俊樂」。"
+      ],
+      "sources": [
+        {
+          "label": "香港搜索热榜",
+          "url": "https://trends.google.com/trending?geo=HK&q=%E5%91%A8%E4%BF%8A%E6%A8%82"
+        },
+        {
+          "label": "相关报道 · stheadline.com",
+          "url": "https://www.stheadline.com/realtime-racing/3647521/%E9%A6%AC%E5%A0%B4%E6%B5%AE%E4%B8%96%E7%B9%AA%E6%B1%9F%E7%BE%8E%E5%84%80%E6%89%93%E6%B0%A3-%E5%91%A8%E4%BF%8A%E6%A8%82%E9%9F%BF%E5%8B%9D%E9%BC%93"
+        },
+        {
+          "label": "相关报道 · idolhorse.com",
+          "url": "https://idolhorse.com/zh-hant/horse-racing-news/hong-kong/jerry-chau-how-joao-moreira-inspired-a-career-and-why-hes-still-uncomfortable-taking-other-jockeys-rides/"
+        }
+      ],
+      "relatedNews": [],
+      "searchObservations": [
+        {
+          "platform": "Google Trends",
+          "region": "香港",
+          "url": "https://trends.google.com/trending?geo=HK&q=%E5%91%A8%E4%BF%8A%E6%A8%82",
+          "query": "周俊樂",
+          "rankTimestamp": "2026-12-14T00:00:00+00:00"
+        }
+      ],
+      "evidenceKeys": [
+        "b7285014845f46925df4"
+      ],
+      "trendContext": {
+        "text": "周俊樂是香港本地騎師周俊樂（Jerry Chau），在12月9日國際騎師錦標賽及12月13日香港國際賽事前後成為焦點。星島與《Idol Horse》都提到他當周復出、獲配多匹一級賽坐騎，背景是他此前曾停賽，12月初才重返賽場。這波討論更接近他在國際賽週的配馬與狀態，而非單一賽果。",
+        "sources": [
+          {
+            "label": "stheadline.com",
+            "url": "https://www.stheadline.com/realtime-racing/3643502/%E5%91%A8%E4%BF%8A%E6%A8%82%E5%91%A8%E6%97%A5%E5%88%91%E6%BB%BF%E5%BE%A9%E5%87%BA"
+          },
+          {
+            "label": "idolhorse.com",
+            "url": "https://idolhorse.com/zh-hant/horse-racing-news/hong-kong/jerry-chau-relishes-ijc-and-hkir-with-three-group-1-rides/"
+          }
+        ],
+        "association": "explicit"
+      },
+      "importance": "B",
+      "contentId": "voice--voices-20261214t00z-5",
+      "legacySection": 5
+    },
+    {
+      "kind": "trend",
+      "title": "热搜｜桃園捷運綠線七站開放申請",
+      "paragraphs": [
+        "热榜搜索词包括「桃园捷运绿线」。"
+      ],
+      "sources": [
+        {
+          "label": "台湾搜索热榜",
+          "url": "https://trends.google.com/trending?geo=TW&q=%E6%A1%83%E5%9B%AD%E6%8D%B7%E8%BF%90%E7%BB%BF%E7%BA%BF"
+        },
+        {
+          "label": "相关报道 · bella.tw",
+          "url": "https://www.bella.tw/articles/design&gadget/61601/taoyuan-green-line-chocolate-station"
+        },
+        {
+          "label": "相关报道 · storm.mg",
+          "url": "https://www.storm.mg/lifestyle/11190430"
+        }
+      ],
+      "relatedNews": [],
+      "searchObservations": [
+        {
+          "platform": "Google Trends",
+          "region": "台湾",
+          "url": "https://trends.google.com/trending?geo=TW&q=%E6%A1%83%E5%9B%AD%E6%8D%B7%E8%BF%90%E7%BB%BF%E7%BA%BF",
+          "query": "桃园捷运绿线",
+          "rankTimestamp": "2026-12-14T00:00:00+00:00"
+        }
+      ],
+      "evidenceKeys": [
+        "113d84ad78c980aff52a"
+      ],
+      "trendContext": {
+        "text": "桃園捷運綠線是桃園市的捷運新線，相關討論主要來自G03「巧克力站」與7站率先通車／開放申請的進度。桃園捷運公司7月公告，自2026年8月1日起綠線G11至G15b等7站開放申請；12月媒體則再以「巧克力站」與沿線設計帶動話題。這次熱搜顯示關注點在工程分段啟用與周邊開發。",
+        "sources": [
+          {
+            "label": "tymetro.com.tw",
+            "url": "https://www.tymetro.com.tw/tymetro-new/tw/_pages/news/show-1513-1.html"
+          },
+          {
+            "label": "bella.tw",
+            "url": "https://www.bella.tw/articles/design%26gadget/61601/taoyuan-green-line-chocolate-station"
+          }
+        ],
+        "association": "explicit"
+      },
+      "importance": "B",
+      "contentId": "voice--voices-20261214t00z-6",
+      "legacySection": 6,
+      "photo": {
+        "credit": "4300streetcar",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Taoyuan_Metro_Green_Line_test_train_May_2026.jpg",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Taoyuan_Metro_Green_Line_test_train_May_2026.jpg",
+        "modifications": "源站缩略版本，图像比例与内容保持原样。 等比例保留尺寸并转为 WebP。",
+        "kind": "reference-photo",
+        "alt": "桃園捷運綠線試驗列車停靠坑口站附近，背景為周邊建築與高架軌道。",
+        "label": "桃園捷運綠線試驗列車停靠坑口站附近，背景為周邊建築與高架軌道。",
+        "width": 960,
+        "height": 720,
+        "sourceDigest": "fc69f9e7807e4f3cf28449f3c35c0d042b4a1f7ade73a5323f3628776ff010cf",
+        "url": "/media/089308f3cf8b1c58389200d8554f8f0187584adfa1a153c1077ea5535d120cb2.webp"
+      }
+    },
+    {
+      "kind": "trend",
+      "title": "热搜｜浦那高溫刷新十二月百年紀錄",
+      "paragraphs": [
+        "热榜搜索词包括「today temperature」。"
+      ],
+      "sources": [
+        {
+          "label": "印度搜索热榜",
+          "url": "https://trends.google.com/trending?geo=IN&q=today+temperature"
+        },
+        {
+          "label": "相关报道 · punecitylive.in",
+          "url": "https://punecitylive.in/central-pune/winter-missing-in-pune-mercury-hits-32c-today-after-breaking-137-year-record/"
+        },
+        {
+          "label": "相关报道 · inshorts.com",
+          "url": "https://inshorts.com/en/news/pune-logs-warmest-december-day-in-137-years-at-35-1-c-1796975096009"
+        }
+      ],
+      "relatedNews": [],
+      "searchObservations": [
+        {
+          "platform": "Google Trends",
+          "region": "印度",
+          "url": "https://trends.google.com/trending?geo=IN&q=today+temperature",
+          "query": "today temperature",
+          "rankTimestamp": "2026-12-13T23:50:00+00:00"
+        }
+      ],
+      "evidenceKeys": [
+        "c20073bd477c33a17625"
+      ],
+      "trendContext": {
+        "text": "印度浦那在12月中旬出現異常高溫，IMD浦那（Shivajinagar）站點記錄到35.1°C，打破自1896年以來的十二月最高氣溫紀錄；另一篇報導則稱當天仍達32°C。這類搜尋通常反映民眾在問「今天幾度」，但可核實的背景是當地12月高溫已明顯偏離常年，且屬於具體觀測站的極值，不宜直接推到整個印度。",
+        "sources": [
+          {
+            "label": "inshorts.com",
+            "url": "https://inshorts.com/en/news/pune-logs-warmest-december-day-in-137-years-at-35-1-c-1796975096009"
+          },
+          {
+            "label": "city.imd.gov.in",
+            "url": "https://city.imd.gov.in/citywx/extreme/DEC/pune2.htm"
+          }
+        ],
+        "association": "explicit"
+      },
+      "importance": "B",
+      "contentId": "voice--voices-20261214t00z-7",
+      "legacySection": 7
+    },
+    {
+      "kind": "trend",
+      "title": "热搜｜烟台课堂互扇耳光后教师被解聘",
+      "paragraphs": [
+        "「人民日报评师生互扇耳光辞退教师」出现在百度热搜榜上。"
+      ],
+      "sources": [
+        {
+          "label": "百度热搜 · 中国大陆",
+          "url": "https://www.baidu.com/s?wd=%E4%BA%BA%E6%B0%91%E6%97%A5%E6%8A%A5%E8%AF%84%E5%B8%88%E7%94%9F%E4%BA%92%E6%89%87%E8%80%B3%E5%85%89%E8%BE%9E%E9%80%80%E6%95%99%E5%B8%88"
+        }
+      ],
+      "relatedNews": [],
+      "searchObservations": [
+        {
+          "platform": "百度热搜",
+          "region": "中国大陆",
+          "url": "https://www.baidu.com/s?wd=%E4%BA%BA%E6%B0%91%E6%97%A5%E6%8A%A5%E8%AF%84%E5%B8%88%E7%94%9F%E4%BA%92%E6%89%87%E8%80%B3%E5%85%89%E8%BE%9E%E9%80%80%E6%95%99%E5%B8%88",
+          "query": "人民日报评师生互扇耳光辞退教师",
+          "observedAt": "2026-12-14T00:20:53+00:00"
+        }
+      ],
+      "evidenceKeys": [
+        "ec84e7561fe78332d21f"
+      ],
+      "trendContext": {
+        "text": "12月2日烟台科技学院一堂《生理与心理健康教育》课上，外聘教师姜秋鸿与学生发生冲突并互扇耳光，学校随后解除其劳务合同，学生被留校察看。12月10日《人民日报》相关评论登上热搜，争议焦点是课堂管教边界与“简单解聘”是否足以回应事件。",
+        "sources": [
+          {
+            "label": "thepaper.cn",
+            "url": "https://www.thepaper.cn/newsDetail_forward_34665850"
+          },
+          {
+            "label": "bjnews.com.cn",
+            "url": "https://www.bjnews.com.cn/detail/1796857328129678.html"
+          }
+        ],
+        "association": "explicit"
+      },
+      "importance": "B",
+      "contentId": "voice--voices-20261214t00z-8",
+      "legacySection": 8
+    }
+  ],
+  "headline": "热搜｜马修·斯塔福德被曝带伤出战公羊",
+  "summary": "本期还关注「热搜｜海鹰安全卫泰·奥卡达膝伤缺阵」、「热搜｜微软Azure存储故障波及多地区」、「热搜｜德国推进电子收据替代纸质小票」、「热搜｜周俊樂迎來香港國際賽事登場」、「热搜｜桃園捷運綠線七站開放申請」、「热搜｜浦那高溫刷新十二月百年紀錄」、「热搜｜烟台课堂互扇耳光后教师被解聘」。",
+  "glossary": []
+}
