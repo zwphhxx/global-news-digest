@@ -1,0 +1,103 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261214t1100z",
+  "label": "12月14日 19:00",
+  "windowStart": "2026-12-14T10:15:00+00:00",
+  "windowEnd": "2026-12-14T11:00:00+00:00",
+  "publishedAt": "2026-12-14T11:02:33+00:00",
+  "stories": [
+    {
+      "id": "gansu-huining-earthquake-response-level-two-funding-20261214",
+      "level": "A",
+      "channel": "社会、文化与公共政策",
+      "region": "中国",
+      "topic": {
+        "id": "gansu-huining-earthquake-2026",
+        "label": "甘肃会宁地震与救援"
+      },
+      "eventIdentity": {
+        "subject": "甘肃会宁5.8级地震",
+        "action": "地震发生及甘肃、宁夏伤亡与救援通报",
+        "date": "2026-12-14",
+        "sourceUrl": "https://www.ief.ac.cn/dzxx/info/2026/97671.html"
+      },
+      "updateId": "gansu-huining-earthquake-response-level-two-funding-20261214",
+      "title": "会宁地震国家响应升至二级，中央安排两笔救灾与恢复资金",
+      "summary": "会宁地震后，国家地震灾害和自然灾害救助两项应急响应均由三级升至二级。财政部、应急管理部拨付1.4亿元救灾资金，国家发展改革委另安排1亿元中央预算内投资。",
+      "update": "两项国家响应升至二级。中央分别安排抢险救助资金和应急恢复建设投资。",
+      "status": "国家层面已派工作组赴灾区。具体项目及资金使用进度有待进一步披露。",
+      "watch": "关注甘肃、宁夏后续公布的安置、资金分配和设施恢复进度。",
+      "background": "北京时间12月14日5时13分，甘肃会宁发生5.8级地震。国家此前启动三级响应并调拨救灾物资。",
+      "why": "应急抢险、群众救助和恢复设施分别需要资金支持。两笔安排分别对应现场救助和灾后基础设施恢复。",
+      "impactScope": "1.4亿元救灾资金用于甘肃、宁夏。1亿元中央预算内投资用于灾区基础设施和公共服务设施的应急恢复。",
+      "impact": "国家响应已提级，中央已作出资金安排。现有报道未列出县级分配或项目完工时间。",
+      "evidence": "中国日报网刊载发改委投资安排，搜狐转载报道援引应急管理部和财政部门通报，联合早报另报道响应升级和恢复投资。资金用途按各部门所述区分。",
+      "source": "中国日报网",
+      "url": "https://cn.chinadaily.com.cn/a/202612/14/WS6b1f826ee4b0e14252fd1329.html",
+      "sources": [
+        {
+          "name": "搜狐转载｜响应与救灾资金",
+          "url": "https://m.sohu.com/a/1114549976_313745"
+        },
+        {
+          "name": "联合早报",
+          "url": "https://www.zaobao.com.sg/news/china/story20261214-10151816"
+        }
+      ],
+      "event": "北京时间2026年12月14日5时13分，甘肃会宁县发生5.8级地震",
+      "reported": "2026-12-14",
+      "reportedAt": "2026-12-14T13:45:00+08:00",
+      "crossWindow": true,
+      "frontPage": {
+        "scope": "national",
+        "reason": "国家两项应急响应升级，中央安排跨省救灾和灾区设施恢复资金。",
+        "material": true,
+        "systemic": false
+      },
+      "sections": [
+        {
+          "title": "两项国家应急响应分别升至二级",
+          "paragraphs": [
+            "国务院抗震救灾指挥部、应急管理部按国家地震应急预案，将国家地震灾害应急响应由三级提升至二级。",
+            "国家防减救灾委、应急管理部也按自然灾害救助预案，将国家自然灾害救助响应从三级升至二级，并已派救灾工作组赴灾区。"
+          ],
+          "sourceUrls": [
+            "https://m.sohu.com/a/1114549976_313745",
+            "https://www.zaobao.com.sg/news/china/story20261214-10151816"
+          ]
+        },
+        {
+          "title": "两笔资金分别用于救助和设施恢复",
+          "paragraphs": [
+            "财政部和应急管理部紧急拨付1.4亿元中央自然灾害救灾资金，用于甘肃、宁夏的应急抢险救援和受灾群众救助。",
+            "国家发展改革委另安排1亿元中央预算内投资，支持灾区基础设施和公共服务设施的应急恢复建设。"
+          ],
+          "sourceUrls": [
+            "https://cn.chinadaily.com.cn/a/202612/14/WS6b1f826ee4b0e14252fd1329.html",
+            "https://m.sohu.com/a/1114549976_313745",
+            "https://www.zaobao.com.sg/news/china/story20261214-10151816"
+          ]
+        }
+      ]
+    }
+  ],
+  "story_ids": [
+    "gansu-huining-earthquake-response-level-two-funding-20261214"
+  ],
+  "total": 1,
+  "counts": {
+    "S": 0,
+    "A": 1,
+    "B": 0,
+    "C": 0
+  },
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 1
+  },
+  "crossWindowCount": 1,
+  "coverage": {
+    "status": "partial",
+    "watermarkAdvanced": false
+  }
+}
