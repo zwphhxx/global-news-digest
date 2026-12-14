@@ -1,0 +1,67 @@
+name: GND editorial shadow check
+on:
+  workflow_dispatch:
+  push:
+    branches: [codex/gnd-editorial-shadow]
+    paths:
+      - '.github/workflows/gnd-editorial-shadow-check.yml'
+      - 'backend/editorial_shadow.py'
+      - 'backend/major_filter.py'
+      - 'backend/desk_reconcile.py'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Replay genuine review batches without sending a signal
+        env:
+          GND_KIMI_API_KEY: ${{ secrets.GND_KIMI_API_KEY }}
+          GND_KIMI_REGION: ${{ vars.GND_KIMI_REGION }}
+        run: |
+          git fetch --depth=1 origin refs/heads/gnd-major-review
+          python3 - <<'PYTHON'
+          import json
+          import subprocess
+          from pathlib import Path
+          from backend.major_filter import dispositions, DISPOSITIONS, receipt
+
+          def git(*args):
+              return subprocess.check_output(['git', *args], text=True)
+
+          totals = dict(batches=0, candidates=0, examined=0, wouldHold=0, drafts=0, wouldAvoidWake=0)
+          batches = []
+          for name in sorted(git('ls-tree', '--name-only', 'FETCH_HEAD:batches').splitlines(), reverse=True):
+              if not name.endswith('.json') or not name[:-5].isdecimal():
+                  continue
+              batch = json.loads(git('show', 'FETCH_HEAD:batches/' + name))
+              if batch.get('test') or name != str(batch.get('batch')) + '.json' or not batch.get('leads'):
+                  continue
+              assessed = dispositions(batch['leads'])
+              held = [row for row in assessed if row['decision'] in DISPOSITIONS[:2]]
+              if not all(row['grade'] == 'A' and row['excerptSha256'] for row in held):
+                  raise SystemExit('Unsafe suppression proposal')
+              totals['batches'] += 1
+              totals['candidates'] += len(assessed)
+              totals['examined'] += sum(row['decision'] in DISPOSITIONS for row in assessed)
+              totals['wouldHold'] += len(held)
+              totals['drafts'] += sum(row['draft'] is not None for row in assessed)
+              totals['wouldAvoidWake'] += len(held) == len(assessed)
+              batches.append({'batch': batch['batch'], 'results': receipt(assessed)})
+              if totals['batches'] == 3:
+                  break
+          Path('shadow-replay.json').write_text(json.dumps(dict(totals=totals, batches=batches), ensure_ascii=False))
+          print('SHADOW_REPLAY', json.dumps(totals), flush=True)
+          if totals['batches'] < 3 or not totals['examined']:
+              raise SystemExit('Insufficient live article evidence for the replay')
+          PYTHON
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: editorial-shadow-replay-${{ github.run_id }}
+          path: shadow-replay.json
+          retention-days: 7
