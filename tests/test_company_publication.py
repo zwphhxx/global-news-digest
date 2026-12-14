@@ -42,13 +42,26 @@ class CompanyRecovery(unittest.TestCase):
 
     def test_event_wake_up_prioritizes_regular_scan_and_keeps_history_separate(self):
         now = timestamp("2026-12-11T06:45:00Z")
-        with patch("company_publication.collect_one", side_effect=[False, True]) as scan:
+        with patch("company_publication.receipt_for", return_value={}), patch(
+                "company_publication.collect_one", side_effect=[False, True]) as scan:
             self.assertTrue(collect_due(None, None, now, "recover", "test"))
         self.assertEqual(scan.call_args_list[0].args[2:4], ([(self.start, self.end)], "refresh"))
         windows, trigger = scan.call_args_list[1].args[2:4]
         self.assertEqual(trigger, "recover")
         self.assertTrue(windows)
         self.assertTrue(all(end <= self.end - timedelta(hours=1) for _, end in windows))
+
+    def test_recovery_checks_overdue_originals_without_repeating_failed_search(self):
+        now = timestamp("2026-12-11T06:45:00Z")
+        with TemporaryDirectory() as temp, patch("company_publication.persist_git_state"), patch(
+                "company_publication.search_window", side_effect=[CompanySearchUnavailable, (0, [])]
+        ) as search:
+            root = Path(temp)
+            self.assertFalse(collect_due(Store(root / "state"), root, now, "recover", "test"))
+        self.assertEqual(search.call_count, 2)
+        self.assertFalse(search.call_args_list[0].kwargs["skip_kimi_search"])
+        self.assertTrue(search.call_args_list[1].kwargs["skip_kimi_search"])
+        self.assertTrue(search.call_args_list[1].kwargs["strict"])
 
     def test_strict_backfill_requires_timestamp_and_primary_time_source(self):
         row = {"publishedAt": "2026-12-11T13:30:00+08:00", "sources": self.section["sources"],

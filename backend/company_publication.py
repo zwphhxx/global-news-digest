@@ -52,7 +52,7 @@ def collection_record(store, run_id, start, end, trigger, attempts, *, finished=
     return store.write_run(receipt)
 
 
-def collect_one(store, directory, windows, trigger, secret):
+def collect_one(store, directory, windows, trigger, secret, *, pause_search=False):
     history = read_reports(directory)
     existing = {report["id"] for report in history}
     windows = sorted(windows, key=lambda window: receipt_for(store, window_id(window[1])).get("attempts", 0))
@@ -76,7 +76,8 @@ def collect_one(store, directory, windows, trigger, secret):
             )
             candidates, sections = search_window(
                 history, start, end, secret, strict=trigger in {"backfill", "recover"}, expand=expand,
-                skip_kimi_search=provider_failed and trigger != "backfill", report_kimi_failure=True,
+                skip_kimi_search=(pause_search or provider_failed) and trigger != "backfill",
+                report_kimi_failure=True,
             )
         except CompanySearchUnavailable:
             collection_record(store, run_id, start, end, trigger, attempts + 1, failure="kimi-search-evidence")
@@ -108,7 +109,9 @@ def collect_due(store, directory, now, trigger, secret):
     if collect_one(store, directory, latest, "refresh", secret):
         return True
     overdue = [window for window in due_windows(now, True) if window != latest[0]]
-    return collect_one(store, directory, overdue, "recover", secret)
+    latest_receipt = receipt_for(store, window_id(latest[0][1]))
+    pause_search = latest_receipt.get("failureStage") == "kimi-search-evidence"
+    return collect_one(store, directory, overdue, "recover", secret, pause_search=pause_search)
 
 
 def public_bytes(path):
