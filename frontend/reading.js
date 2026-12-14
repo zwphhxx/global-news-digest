@@ -272,7 +272,7 @@
             const bars=s.bars.map(([label,value])=>'<li><span>'+esc(label)+'</span><b>'+esc(value)+esc(s.unit)+'</b>'+
               '<meter aria-hidden="true" min="0" max="'+max+'" value="'+value+'"></meter></li>').join("");
             const content='<ol class="bars">'+bars+'</ol>';
-            const heading=esc(s.headline||s.label);
+            const heading=esc(s.label)+(s.headline&&s.headline!==s.label?'　'+esc(s.headline):"");
             return series.length===1?'<strong>'+heading+'</strong>'+content:
               '<details'+(n?'':' open')+'><summary>'+esc(s.label)+(s.headline?'　'+esc(s.headline):'')+'</summary>'+content+'</details>';
           }).join("");
