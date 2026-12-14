@@ -1,0 +1,46 @@
+name: Original source routing check
+on:
+  push:
+    branches: [codex/source-first-routing]
+    paths: [backend/source_first.py, backend/voices_research.py, backend/company_source_intake.py, .github/workflows/source-first-check.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: command -v pdftotext || (sudo apt-get update && sudo apt-get install -y poppler-utils)
+      - name: Replay original sources without publication
+        env:
+          GND_KIMI_API_KEY: ${{ secrets.GND_KIMI_API_KEY }}
+          GND_KIMI_REGION: ${{ vars.GND_KIMI_REGION }}
+          GND_RESEARCH_PROVIDER: hybrid
+          PYTHONPATH: backend
+        run: |
+          python3 - <<'PY'
+          import json
+          from datetime import datetime, timedelta, timezone
+          from pathlib import Path
+          from source_first import originals, explain
+          from voices_research import evidence_host
+          end = datetime.now(timezone.utc)
+          rows = originals([], end-timedelta(days=6), end, lookback=144)
+          print("Company accepted", len(rows))
+          for row in rows:
+              print(json.dumps([row["published"],row["title"],row["sources"][0]["url"]], ensure_ascii=False))
+          tried = accepted = 0
+          for file in sorted(Path("content/voices").glob("voices-*.json"))[-72:][::-1]:
+              for row in json.loads(file.read_text())["sections"]:
+                  if tried < 3 and row.get("kind") == "statement" and any(evidence_host(s["url"]) for s in row["sources"]):
+                      row.pop("readingContext", None)
+                      tried += 1
+                      accepted += int(explain(row))
+          print("Voice accepted", accepted, "of", tried)
+          if not (rows and accepted):
+              raise SystemExit("Insufficient qualified output")
+          PY
