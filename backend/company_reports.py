@@ -412,15 +412,24 @@ def search_window(history, start, end, secret, *, strict=False, expand=False, re
     queries = market_queries(end) if queries is None else queries
 
     direct = []
-    if os.getenv("GND_RESEARCH_PROVIDER") == "hybrid" and not research:
+    if use_kimi and not research and not os.getenv("GND_KIMI_API_KEY"):
+        raise ValueError("Kimi is required for automatic company collection")
+    if (use_kimi or os.getenv("GND_RESEARCH_PROVIDER") == "hybrid") and not research:
         from source_first import enabled, originals
         payload["tools"][0]["search_context_size"] = "low"
-        if enabled() and not strict:
+        if (use_kimi or enabled()) and not strict:
             try:
                 direct = originals(history, start, end)
             except Exception as exc:
                 print("Company intake unavailable", type(exc).__name__)
             base["recentTitles"].extend(row["title"] for row in direct)
+        if use_kimi:
+            if direct:
+                print(f"Company Kimi originals accepted={len(direct)}")
+                return len(direct), direct
+            # One combined Kimi search for gaps. Keep exact-time checks on catch-up.
+            queries = [("全球跨市场补查", dict(queries))]
+            expand = False
         print(f"Company search remaining markets={len(queries)} exact={strict}")
 
     def scan(query):
@@ -435,6 +444,9 @@ def search_window(history, start, end, secret, *, strict=False, expand=False, re
 
     with ThreadPoolExecutor(max_workers=1 if use_kimi else 3) as pool:
         results = list(pool.map(scan, queries))
+    if use_kimi and not research and results == [None]:
+        print("::warning::Kimi search lacks usable evidence, window coverage partial")
+        return 0, []
     if not direct and not any(result is not None for result in results):
         raise ValueError("All market searches failed")
     candidates, sections, buckets = len(direct), [], [direct] if direct else []

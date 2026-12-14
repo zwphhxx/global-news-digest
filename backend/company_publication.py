@@ -250,7 +250,7 @@ def main():
     store = Store(args.state)
     directory = ROOT / "content/companies"
     publish_pending(store, args.origin)
-    secret = os.environ["GND_OPENAI_API_KEY"]
+    secret = os.getenv("GND_OPENAI_API_KEY", "")
     if args.photo_issue:
         accepted = collect_photos(store, directory, args.photo_issue, secret)
     elif args.window_start or args.window_end:
@@ -260,7 +260,7 @@ def main():
         accepted = collect_one(store, directory, [(start, end)], "backfill", secret)
     else:
         accepted = collect_due(store, directory, datetime.now(timezone.utc), args.trigger, secret)
-        if not accepted:
+        if secret and not accepted:
             # Cover retries cannot block collecting or publishing a qualified new issue.
             redirects = reading_aliases()
             backlog = next((item for item in store.image_backlog() if item["kind"] == "company"

@@ -494,14 +494,37 @@ def replay_snapshot(data, previous):
     return {**data, "sources": sources}
 
 
-def attach_trend_context(report, media, editions):
+def limited_voice_research():
+    """Share a single OpenAI supplement across all batches in this edition."""
+    from cloud_publish import request_openai
+    from desk_model import request_research
+    available = True
+
+    def research(endpoint, payload, secret, timeout):
+        nonlocal available
+        try:
+            return request_research(endpoint, payload, None, min(timeout, 50))
+        except (OSError, RuntimeError, TypeError, ValueError, KeyError) as error:
+            print(f"Voice Kimi search unavailable ({type(error).__name__})")
+        if not available or not secret:
+            return {"status": "incomplete"}
+        available = False
+        print("Voice OpenAI supplement: one batch, up to two tool calls")
+        return request_openai(endpoint, {**payload, "max_tool_calls": 2}, secret, timeout)
+
+    return research
+
+
+def attach_trend_context(report, media, editions, research=None):
     secret = os.getenv("GND_OPENAI_API_KEY")
-    if not secret or not report["sections"]:
+    if research is None and os.getenv("GND_VOICE_LIMITED") == "1":
+        research = limited_voice_research()
+    if (not secret and not research) or not report["sections"]:
         return 0
     from cloud_publish import request_openai
     from desk_model import request_research
     use_kimi = os.getenv("GND_RESEARCH_PROVIDER") == "kimi"
-    research_call = request_research if use_kimi else request_openai
+    research_call = research or (request_research if use_kimi else request_openai)
 
     try:
         count = enrich_trends(report, research_call, secret, os.getenv("GND_VOICES_SEARCH_MODEL") or "gpt-5.4-mini")
@@ -538,13 +561,18 @@ def verify_shortlist(report, media, editions, *, target=8):
     candidates = report["sections"]
     accepted, titles, evidence = [], set(), set()
     examined = 0
-    for offset in range(0, len(candidates), 4):
+    limited = os.getenv("GND_VOICE_LIMITED") == "1"
+    research = limited_voice_research() if limited else None
+    if limited:
+        target = min(target, 4)
+    review_count = min(len(candidates), 8) if limited else len(candidates)
+    for offset in range(0, review_count, 4):
         batch = {**report, "sections": candidates[offset:offset+4]}
         original = batch["sections"][0]["title"]
         if len(candidates) > 1:
             batch["headline"] = original
         examined += len(batch["sections"])
-        attach_trend_context(batch, media, editions)
+        attach_trend_context(batch, media, editions, research)
         if len(batch["sections"]) == 1 and batch["sections"][0].get("trendContext"):
             batch["sections"][0]["title"] = batch["headline"]
         keep_explained_topics(batch)

@@ -11,6 +11,8 @@ try:
     import voices_research as voices
     import company_reports
     import cloud_publish
+    import collect_voices
+    import desk_model
 finally:
     sys.path.pop(0)
 
@@ -72,3 +74,35 @@ class SourceFirst(unittest.TestCase):
                 company_reports.search_window([], end-timedelta(hours=1), end, "stub", strict=strict)
             self.assertEqual(request.call_count, 2 * len(company_reports.market_queries(end)))
             intake.assert_called_once()
+
+    @patch.dict(os.environ, {"GND_RESEARCH_PROVIDER": "kimi"})
+    def test_company_auto_never_calls_openai(self):
+        from datetime import datetime, timedelta, timezone
+        end = datetime(2026, 12, 14, 1, tzinfo=timezone.utc)
+        start = end - timedelta(hours=1)
+        with patch.object(route, "originals", return_value=[{"title": "已核公告"}]) as intake, \
+                patch.object(cloud_publish, "request_openai") as openai, \
+                patch.object(desk_model, "request_research", side_effect=ValueError("no evidence")) as kimi:
+            self.assertEqual(company_reports.search_window([], start, end, "")[0], 1)
+            kimi.assert_not_called()
+            intake.return_value = []
+            for strict in (False, True):
+                self.assertEqual(company_reports.search_window([], start, end, "", strict=strict, expand=True), (0, []))
+            self.assertEqual(kimi.call_count, 2)
+            openai.assert_not_called()
+
+    def test_supplement_is_shared_across_batches(self):
+        with patch.object(desk_model, "request_research", side_effect=ValueError("no sources")), \
+                patch.object(cloud_publish, "request_openai", return_value={"status":"completed"}) as search:
+            research = collect_voices.limited_voice_research()
+            for _ in range(2):
+                research("responses", {"max_tool_calls":6}, "stub", 105)
+            search.assert_called_once()
+            self.assertEqual(search.call_args.args[1]["max_tool_calls"], 2)
+
+    def test_verified_kimi_search_skips_supplement(self):
+        response = {"status":"completed"}
+        with patch.object(desk_model, "request_research", return_value=response), \
+                patch.object(cloud_publish, "request_openai") as search:
+            self.assertEqual(collect_voices.limited_voice_research()("responses", {}, "stub", 105), response)
+            search.assert_not_called()

@@ -75,10 +75,10 @@ jobs:
       - name: Reconcile company windows and publish frozen packages
         env:
           GH_TOKEN: ${{ github.token }}
-          GND_RESEARCH_PROVIDER: ${{ vars.GND_COMPANY_PROVIDER || 'hybrid' }}
+          GND_RESEARCH_PROVIDER: kimi
           GND_KIMI_REGION: ${{ vars.GND_KIMI_REGION }}
-          GND_KIMI_API_KEY: ${{ vars.GND_COMPANY_PROVIDER != 'openai' && secrets.GND_KIMI_API_KEY || '' }}
-          GND_OPENAI_API_KEY: ${{ secrets.GND_OPENAI_API_KEY }}
+          GND_KIMI_API_KEY: ${{ secrets.GND_KIMI_API_KEY }}
+          GND_OPENAI_API_KEY: ${{ inputs.photo_issue != '' && secrets.GND_OPENAI_API_KEY || '' }}
           GND_COMPANY_SEARCH_MODEL: ${{ vars.GND_COMPANY_SEARCH_MODEL }}
           GND_IMAGE_MODEL: ${{ vars.GND_IMAGE_MODEL }}
           GND_VISION_MODEL: ${{ vars.GND_VISION_MODEL }}
