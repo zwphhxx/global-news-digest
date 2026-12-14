@@ -287,6 +287,8 @@ def wikimedia_candidates(api, secret, story):
     preferred = list(dict.fromkeys(filter(None, map(common_filename, source_urls(story)))))[:3]
     if preferred:
         yield wikimedia_files(titles=preferred)
+    if story.get("sourcePhotoOnly") and story.get("level") in {"B", "C"}:
+        return
     query = response_json(api, secret,
                           "Return one concise English Wikimedia Commons file search query for an actual photograph "
                           "of the exact institution, person, place or physical object named in this story. "
@@ -297,6 +299,19 @@ def wikimedia_candidates(api, secret, story):
 
 
 def lookup_photo(api, secret, story, used=frozenset()):
+    reviewed = {}
+
+    def check_photo(proposals, digests):
+        missing = {}
+        for index, ((_, description, _), digest) in enumerate(zip(proposals, digests)):
+            key = digest, description
+            if key not in reviewed:
+                missing.setdefault(key, index)
+        if missing:
+            judgments = review_covers(api, secret, [proposals[i] for i in missing.values()], generated=False)
+            reviewed.update(zip(missing, judgments))
+        return [reviewed[digest, proposal[1]] for proposal, digest in zip(proposals, digests)]
+
     originals = (url for url in source_urls(story) if urlsplit(url).netloc in PUBLISHER_HOSTS)
     for source in islice(originals, 3):
         try:
@@ -309,7 +324,7 @@ def lookup_photo(api, secret, story, used=frozenset()):
                         continue
                 except (ValueError, OSError):
                     continue
-                caption, = review_covers(api, secret, [(story, description, image)], generated=False)
+                caption, = check_photo([(story, description, image)], [sha256(data).hexdigest()])
                 if caption:
                     photo.update(kind="reference-photo", alt=caption, label=f"原文图片 · {caption}", assetUrl=url,
                                  width=image.width, height=image.height)
@@ -339,7 +354,7 @@ def lookup_photo(api, secret, story, used=frozenset()):
                 break
         if not proposals:
             continue
-        captions = review_covers(api, secret, proposals, generated=False)
+        captions = check_photo(proposals, [sha256(data).hexdigest() for _, data, _, _ in assets])
         for caption, (photo, data, suffix, size) in zip(captions, assets):
             if caption:
                 photo.update(kind="reference-photo", alt=caption, label=f"资料图 · {caption}",

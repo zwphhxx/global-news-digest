@@ -274,7 +274,7 @@ jobs:
           TEST_SIGNAL: ${{ inputs.test_signal }}
         run: |
           python3 - <<'PY'
-          import hashlib, json, os, subprocess
+          import json, os, subprocess, sys
           from pathlib import Path
           leads = json.loads(Path('desk/inbox.json').read_text())['candidates']
           test = os.getenv('TEST_SIGNAL') == 'true'
@@ -284,6 +284,9 @@ jobs:
           if not rows and not test:
               print('No major leads')
               exit()
+          sys.path.insert(0, 'backend')
+          from major_review import recent_archives, select_new
+          editions = recent_archives(Path('content/editions')) if not test else []
           branch = 'gnd-major-review'
           def gh(*args):
               return subprocess.check_output(['gh', *args], text=True).strip()
@@ -299,7 +302,11 @@ jobs:
           path = Path('major-review.json')
           previous = json.loads(path.read_text()) if path.exists() else {}
           seen = previous.get('seen',[])
-          new = [] if test else [x for x in rows if x['id'] not in seen]
+          recent_batches = recent_archives(Path('batches')) if not test else []
+          new = [] if test else select_new(rows, seen, recent_batches, editions)
+          print(f'Major review candidates={len(rows)} new={len(new)}')
+          if not new and not test:
+              exit()
           if new or test:
               data = dict(test=test, batch=os.environ['GITHUB_RUN_ID'], leads=new,
                           seen=(seen+[x['id'] for x in new])[-1500:])
