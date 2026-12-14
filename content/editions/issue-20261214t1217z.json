@@ -1,0 +1,305 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261214t1217z",
+  "windowStart": "2026-12-14T12:13:00+00:00",
+  "windowEnd": "2026-12-14T12:17:00+00:00",
+  "publishedAt": "2026-12-14T12:17:34+00:00",
+  "label": "北京时间12月14日 20:17",
+  "counts": {
+    "S": 0,
+    "A": 2,
+    "B": 0,
+    "C": 0
+  },
+  "total": 2,
+  "story_ids": [
+    "us-government-iis-ai-assisted-hacking-wave-20261214",
+    "uk-cma-blocks-nexfibre-substantial-deal-20261214"
+  ],
+  "stories": [
+    {
+      "id": "us-government-iis-ai-assisted-hacking-wave-20261214",
+      "level": "A",
+      "channel": "科技与产业",
+      "region": "北美",
+      "title": "微软IIS漏洞引发AI辅助攻击波，NASA、能源部等美国机构出现在约80个受害方数据中",
+      "summary": "路透社12月14日核验攻击者暴露的日志及多家安全公司数据后披露，NASA、美国能源部、专利商标局、橡树岭国家实验室等机构出现在约80个被入侵受害方名单中；肯塔基州政府确认发现恶意活动并隔离服务器，能源部称已采取加固措施。攻击利用微软IIS高危漏洞CVE-2026-105519并使用AI工具加速操作，但多数机构未确认，入侵深度和实际损失仍不清楚。微软已于12月10日发布带外补丁，要求安装后重启服务器并排查后门与密钥泄露。",
+      "source": "路透社、微软安全响应中心、微软安全博客",
+      "url": "https://www.reuters.com/legal/government/us-space-energy-patent-agencies-hit-by-new-ai-hacking-wave-data-shows-2026-12-14/",
+      "reported": "2026-12-14",
+      "reportedAt": "2026-12-14T11:06:38Z",
+      "event": "美国多级政府机构出现在利用微软IIS漏洞的AI辅助攻击受害方数据中",
+      "topic": {
+        "id": "microsoft-iis-ai-hacking-wave",
+        "label": "微软IIS漏洞与AI辅助攻击"
+      },
+      "eventIdentity": {
+        "subject": "美国联邦、州和地方政府的IIS服务器",
+        "action": "攻击者利用CVE-2026-105519实施AI辅助入侵的受害方数据被核验披露",
+        "date": "2026-12-14",
+        "sourceUrl": "https://www.reuters.com/legal/government/us-space-energy-patent-agencies-hit-by-new-ai-hacking-wave-data-shows-2026-12-14/"
+      },
+      "updateId": "us-government-iis-victim-data-disclosed-20261214",
+      "status": "微软补丁已经发布并确认漏洞遭主动利用；部分机构采取隔离或加固措施，但大多数被点名机构尚未确认入侵及损失范围。",
+      "update": "此前公开信息确认IIS漏洞及主动利用，本次新增了NASA、能源部、专利商标局等约80个受害方数据，以及攻击日志中AI工具参与和个别机构处置情况。",
+      "watch": "CISA或FBI是否发布统一事件通报；各机构是否确认数据泄露和业务中断；受影响服务器补丁覆盖、机器密钥轮换和攻击者持久化清除进度。",
+      "impactScope": "约80个受害方来自路透社核验的攻击者暴露数据，并不等于所有机构已独立确认或核心网络被攻破；安全厂商所称300多个潜在受害方也不是300起已确认泄露。NASA数据中的凭证和邮箱文件线索尚未得到NASA确认，实际损害仍待调查。",
+      "impact": "同一互联网基础软件漏洞在公开后数日内扩散至多层级政府系统，显示AI工具正在压缩扫描、利用和入侵后侦察的时间。对仍运行外网IIS的公共机构和企业而言，风险不仅是补丁缺失，还包括补丁安装前已被窃取的机器密钥、凭证和后门。",
+      "background": "CVE-2026-105519影响受支持的Windows和Windows Server上的IIS，在特定配置下可绕过访问限制、暴露敏感信息、造成拒绝服务或实现远程代码执行。微软12月10日发布带外更新，并明确表示漏洞已被主动利用；另一个ASP.NET漏洞CVE-2026-142748需要单独安装12月8日的.NET更新。",
+      "why": "受害方涵盖航天、能源、专利、法院和州级部门，其中包括核研究及国家安全相关设施；攻击规模和速度又与AI辅助工具结合，构成跨机构、可复制的公共部门网络风险。",
+      "evidence": "路透社审阅攻击者日志和底层数据，并与SocRadar、Hudson Rock、Infrawatch等机构的数据交叉核对；肯塔基州政府确认检测到恶意活动并隔离服务器，能源部确认正在评估并加固系统。微软官方确认CVE-2026-105519遭主动利用，说明其潜在影响和12月10日带外补丁、整机重启及入侵排查要求。",
+      "frontPage": {
+        "scope": "international",
+        "reason": "AI辅助攻击通过通用服务器漏洞快速波及美国多个关键公共机构，且涉及潜在凭证与邮箱数据泄露。",
+        "material": true,
+        "systemic": true
+      },
+      "glossary": [
+        {
+          "term": "Internet Information Services",
+          "aliases": [
+            "IIS",
+            "微软IIS"
+          ],
+          "definition": "微软为Windows提供的网页服务器软件，可承载网站、应用程序和网络服务。",
+          "url": "https://en.wikipedia.org/wiki/Internet_Information_Services"
+        },
+        {
+          "term": "远程代码执行",
+          "aliases": [
+            "RCE"
+          ],
+          "definition": "攻击者通过网络在目标系统上运行其选择代码的一类安全漏洞后果。",
+          "url": "https://en.wikipedia.org/wiki/Arbitrary_code_execution"
+        }
+      ],
+      "photo": {
+        "kind": "reference-photo",
+        "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/NASA_Headquarters_(53839146142).jpg",
+        "width": 4423,
+        "height": 2488,
+        "alt": "华盛顿的NASA总部入口及红色NASA标志",
+        "label": "资料图 · 华盛顿NASA总部（非本次攻击现场）",
+        "credit": "Ajay Suresh／Wikimedia Commons",
+        "license": "CC BY 2.0，原图",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:NASA_Headquarters_(53839146142).jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:NASA_Headquarters_(53839146142).jpg"
+      },
+      "sources": [
+        {
+          "name": "路透社｜美国政府机构受害方数据与攻击日志核验",
+          "url": "https://www.reuters.com/legal/government/us-space-energy-patent-agencies-hit-by-new-ai-hacking-wave-data-shows-2026-12-14/"
+        },
+        {
+          "name": "微软安全响应中心｜CVE-2026-105519带外更新与处置要求",
+          "url": "https://www.microsoft.com/en-us/msrc/blog/2026/12/customer-guidance-for-the-out-of-band-iis-security-update-cve-2026-105519"
+        },
+        {
+          "name": "微软安全博客｜IIS与ASP.NET漏洞利用、检测和缓解",
+          "url": "https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/"
+        }
+      ],
+      "contextSources": {
+        "background": [
+          "https://www.microsoft.com/en-us/msrc/blog/2026/12/customer-guidance-for-the-out-of-band-iis-security-update-cve-2026-105519",
+          "https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/"
+        ],
+        "why": [
+          "https://www.reuters.com/legal/government/us-space-energy-patent-agencies-hit-by-new-ai-hacking-wave-data-shows-2026-12-14/"
+        ],
+        "impactScope": [
+          "https://www.reuters.com/legal/government/us-space-energy-patent-agencies-hit-by-new-ai-hacking-wave-data-shows-2026-12-14/",
+          "https://www.microsoft.com/en-us/msrc/blog/2026/12/customer-guidance-for-the-out-of-band-iis-security-update-cve-2026-105519"
+        ],
+        "impact": [
+          "https://www.reuters.com/legal/government/us-space-energy-patent-agencies-hit-by-new-ai-hacking-wave-data-shows-2026-12-14/",
+          "https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/"
+        ],
+        "evidence": [
+          "https://www.reuters.com/legal/government/us-space-energy-patent-agencies-hit-by-new-ai-hacking-wave-data-shows-2026-12-14/",
+          "https://www.microsoft.com/en-us/msrc/blog/2026/12/customer-guidance-for-the-out-of-band-iis-security-update-cve-2026-105519",
+          "https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/"
+        ]
+      },
+      "sections": [
+        {
+          "title": "约80个受害方数据指向多级政府系统",
+          "paragraphs": [
+            "路透社审阅两名攻击者意外暴露在互联网上的日志和受害方数据，并与多家网络安全公司的记录交叉核对。约80个名单化受害方包括NASA、美国能源部、专利商标局、国家公园管理局、橡树岭国家实验室、内华达国家安全试验场、联邦法院以及多个州和地方政府部门。数据还显示，攻击者的AI工具参与了扫描、利用和入侵后操作。",
+            "已公开确认仍有限。肯塔基州政府表示本周检测到恶意活动并迅速隔离服务器；能源部称正在评估报告并已加固系统。NASA通常不评论具体潜在漏洞，专利商标局等多家机构未回复。攻击者数据称NASA一侧出现凭证和邮箱文件被窃线索，但这一点尚未由NASA独立确认。"
+          ],
+          "sourceUrls": [
+            "https://www.reuters.com/legal/government/us-space-energy-patent-agencies-hit-by-new-ai-hacking-wave-data-shows-2026-12-14/"
+          ]
+        },
+        {
+          "title": "补丁已发布，重启和失陷排查同样关键",
+          "paragraphs": [
+            "微软确认CVE-2026-105519已经遭到主动利用。漏洞可在特定IIS和ASP.NET配置下绕过访问限制，进一步造成敏感信息泄露、拒绝服务或远程代码执行。微软12月10日发布带外累计更新，要求优先处理面向互联网和承载敏感业务的IIS服务器。",
+            "微软明确提示，安装更新后必须重启整台服务器，仅重启IIS或回收应用池并不足够。若怀疑服务器在修补前已失陷，还应检查Web shell、异常子进程和机器密钥暴露并轮换受影响密钥；补丁不会自动清除攻击者此前获得的持久访问。"
+          ],
+          "sourceUrls": [
+            "https://www.microsoft.com/en-us/msrc/blog/2026/12/customer-guidance-for-the-out-of-band-iis-security-update-cve-2026-105519",
+            "https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/"
+          ]
+        }
+      ],
+      "paragraphs": [
+        "路透社审阅两名攻击者意外暴露在互联网上的日志和受害方数据，并与多家网络安全公司的记录交叉核对。约80个名单化受害方包括NASA、美国能源部、专利商标局、国家公园管理局、橡树岭国家实验室、内华达国家安全试验场、联邦法院以及多个州和地方政府部门。数据还显示，攻击者的AI工具参与了扫描、利用和入侵后操作。",
+        "已公开确认仍有限。肯塔基州政府表示本周检测到恶意活动并迅速隔离服务器；能源部称正在评估报告并已加固系统。NASA通常不评论具体潜在漏洞，专利商标局等多家机构未回复。攻击者数据称NASA一侧出现凭证和邮箱文件被窃线索，但这一点尚未由NASA独立确认。",
+        "微软确认CVE-2026-105519已经遭到主动利用。漏洞可在特定IIS和ASP.NET配置下绕过访问限制，进一步造成敏感信息泄露、拒绝服务或远程代码执行。微软12月10日发布带外累计更新，要求优先处理面向互联网和承载敏感业务的IIS服务器。",
+        "微软明确提示，安装更新后必须重启整台服务器，仅重启IIS或回收应用池并不足够。若怀疑服务器在修补前已失陷，还应检查Web shell、异常子进程和机器密钥暴露并轮换受影响密钥；补丁不会自动清除攻击者此前获得的持久访问。"
+      ],
+      "crossWindow": true
+    },
+    {
+      "id": "uk-cma-blocks-nexfibre-substantial-deal-20261214",
+      "level": "A",
+      "channel": "商业与公司",
+      "region": "欧洲",
+      "title": "英国CMA阻止nexfibre约20亿英镑收购Substantial，认定将削弱批发宽带竞争",
+      "summary": "英国竞争与市场管理局12月14日作出最终决定，阻止Liberty Global、Telefónica与InfraVia通过合资公司nexfibre约20亿英镑收购Substantial；标的包括Netomnia、Brsk、Brsk ISP和YouFibre。CMA认为双方网络约有250万处地址重叠，交易会减少批发固定宽带竞争，并可能导致更高价格、更差服务和更少选择。nexfibre表示正在考虑通过竞争上诉法庭申请司法复核；决定针对这一交易，不代表英国监管机构全面反对替代光纤网络整合。",
+      "source": "英国竞争与市场管理局、CMA案件页、《卫报》",
+      "url": "https://www.gov.uk/government/news/nexfibre-substantial-merger-blocked-over-broadband-price-rise-concerns",
+      "reported": "2026-12-14",
+      "reportedAt": "2026-12-14T11:35:29Z",
+      "event": "英国CMA最终阻止nexfibre收购Substantial",
+      "topic": {
+        "id": "uk-fibre-broadband-consolidation",
+        "label": "英国光纤宽带整合"
+      },
+      "eventIdentity": {
+        "subject": "nexfibre收购Substantial交易",
+        "action": "英国CMA作出最终禁止决定",
+        "date": "2026-12-14",
+        "sourceUrl": "https://www.gov.uk/government/news/nexfibre-substantial-merger-blocked-over-broadband-price-rise-concerns"
+      },
+      "updateId": "cma-final-block-nexfibre-substantial-20261214",
+      "status": "CMA最终报告结论已发布，拟议交易被禁止；nexfibre称正考虑包括向竞争上诉法庭申请司法复核在内的选择。",
+      "update": "CMA此前只在中期报告中提出竞争担忧，本次转为最终禁止决定，并明确无交易情景、网络投资抗辩及约250万处重叠地址的判断。",
+      "watch": "nexfibre是否申请司法复核；Substantial股东是否转向CityFibre等买家；英国替代光纤网络行业后续再融资和并购方案如何调整。",
+      "impactScope": "CMA结论仅针对nexfibre收购Substantial这一具体交易，不是对英国所有替代光纤网络并购的普遍禁令。所谓CityFibre可能收购是CMA用于评估无交易情景的判断，并非已签署或获批的新交易；nexfibre提出的司法复核也尚未启动或改变禁令效力。",
+      "impact": "禁止决定保留了Substantial网络与VMO2/nexfibre在批发市场成为独立竞争力量的可能性，直接改变英国第四大宽带网络运营商的整合路径，也提高了高负债替代光纤网络通过横向并购解决融资压力的监管门槛。",
+      "background": "nexfibre由Virgin Media O2股东Liberty Global、Telefónica及InfraVia共同持有；Substantial旗下包括Netomnia、Brsk、Brsk ISP和YouFibre。CMA于7月应交易各方快速转入深入调查，并在10月中期报告中提出批发固定宽带竞争担忧。",
+      "why": "交易金额约20亿英镑，关系到英国全光纤基础设施的主要竞争格局。CMA没有接受以约35亿英镑投资承诺抵消竞争损害的主张，并认为在不合并情况下仍会出现网络升级和批发竞争。",
+      "evidence": "CMA最终公告和案件页确认禁止决定、交易主体、标的范围及批发固定宽带市场的实质性竞争减少结论；CMA称约250万处地址存在网络重叠，并判断Substantial在无交易情景下最可能被CityFibre收购并向Sky、VodafoneThree等开放批发。《卫报》独立报道交易金额、当事方反应及nexfibre考虑司法复核。",
+      "frontPage": {
+        "scope": "international",
+        "reason": "英国监管机构否决大型光纤网络整合，直接影响全国宽带竞争结构和替代网络行业的并购路径。",
+        "material": true,
+        "systemic": false
+      },
+      "glossary": [
+        {
+          "term": "英国竞争与市场管理局",
+          "aliases": [
+            "CMA"
+          ],
+          "definition": "英国负责竞争执法、并购审查和消费者保护的独立公共机构。",
+          "url": "https://en.wikipedia.org/wiki/Competition_and_Markets_Authority"
+        },
+        {
+          "term": "光纤到户",
+          "aliases": [
+            "FTTP",
+            "全光纤"
+          ],
+          "definition": "以光纤线路直接连接到住宅或经营场所的宽带接入方式。",
+          "url": "https://en.wikipedia.org/wiki/Fiber_to_the_x"
+        }
+      ],
+      "photo": {
+        "kind": "reference-photo",
+        "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Fibre_broadband_Fibre_Distribution_Hub_outdoor_enclosure_Tottenham,_London_02.jpg",
+        "width": 2182,
+        "height": 2728,
+        "alt": "伦敦托特纳姆一处户外光纤分配箱",
+        "label": "资料图 · 伦敦托特纳姆的光纤分配设施（非涉案公司设备）",
+        "credit": "Acabashi／Wikimedia Commons",
+        "license": "CC BY-SA 4.0，原图",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Fibre_broadband_Fibre_Distribution_Hub_outdoor_enclosure_Tottenham,_London_02.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fibre_broadband_Fibre_Distribution_Hub_outdoor_enclosure_Tottenham,_London_02.jpg"
+      },
+      "sources": [
+        {
+          "name": "英国CMA｜阻止nexfibre收购Substantial的最终决定",
+          "url": "https://www.gov.uk/government/news/nexfibre-substantial-merger-blocked-over-broadband-price-rise-concerns"
+        },
+        {
+          "name": "CMA案件页｜最终报告摘要与调查时间线",
+          "url": "https://www.gov.uk/cma-cases/nexfibre-slash-substantial-merger-inquiry"
+        },
+        {
+          "name": "卫报｜交易金额、网络重叠与当事方回应",
+          "url": "https://www.theguardian.com/business/2026/dec/14/virgin-media-o2-nexfibre-bid-broadband-firm-netomnia-blocked-cma"
+        }
+      ],
+      "contextSources": {
+        "background": [
+          "https://www.gov.uk/cma-cases/nexfibre-slash-substantial-merger-inquiry",
+          "https://www.gov.uk/government/news/nexfibre-substantial-merger-blocked-over-broadband-price-rise-concerns"
+        ],
+        "why": [
+          "https://www.gov.uk/government/news/nexfibre-substantial-merger-blocked-over-broadband-price-rise-concerns",
+          "https://www.theguardian.com/business/2026/dec/14/virgin-media-o2-nexfibre-bid-broadband-firm-netomnia-blocked-cma"
+        ],
+        "impactScope": [
+          "https://www.gov.uk/government/news/nexfibre-substantial-merger-blocked-over-broadband-price-rise-concerns",
+          "https://www.theguardian.com/business/2026/dec/14/virgin-media-o2-nexfibre-bid-broadband-firm-netomnia-blocked-cma"
+        ],
+        "impact": [
+          "https://www.gov.uk/government/news/nexfibre-substantial-merger-blocked-over-broadband-price-rise-concerns",
+          "https://www.theguardian.com/business/2026/dec/14/virgin-media-o2-nexfibre-bid-broadband-firm-netomnia-blocked-cma"
+        ],
+        "evidence": [
+          "https://www.gov.uk/government/news/nexfibre-substantial-merger-blocked-over-broadband-price-rise-concerns",
+          "https://www.gov.uk/cma-cases/nexfibre-slash-substantial-merger-inquiry",
+          "https://www.theguardian.com/business/2026/dec/14/virgin-media-o2-nexfibre-bid-broadband-firm-netomnia-blocked-cma"
+        ]
+      },
+      "sections": [
+        {
+          "title": "最终决定从中期担忧升级为禁止交易",
+          "paragraphs": [
+            "CMA独立调查组12月14日作出最终决定，阻止Liberty Global、Telefónica和InfraVia通过合资公司nexfibre约20亿英镑收购Substantial。标的资产包括Netomnia、Brsk、Brsk ISP和YouFibre。调查组认定交易会在批发固定宽带供应市场造成实质性竞争减少。",
+            "CMA称双方网络约在250万处地址重叠，特别集中于英格兰中部和北部。监管机构认为，合并会把部分区域的基础设施竞争压缩为Openreach与VMO2/nexfibre两大网络之间的竞争，可能传导为更高批发和零售价格、更差服务及更少选择。"
+          ],
+          "sourceUrls": [
+            "https://www.gov.uk/government/news/nexfibre-substantial-merger-blocked-over-broadband-price-rise-concerns",
+            "https://www.gov.uk/cma-cases/nexfibre-slash-substantial-merger-inquiry",
+            "https://www.theguardian.com/business/2026/dec/14/virgin-media-o2-nexfibre-bid-broadband-firm-netomnia-blocked-cma"
+          ]
+        },
+        {
+          "title": "监管机构不接受投资抗辩，当事方考虑司法复核",
+          "paragraphs": [
+            "交易方主张合并可释放约35亿英镑的英国宽带基础设施投资，并形成更有持续性的Openreach竞争者。CMA认为，VMO2即使没有交易也会继续把网络升级为全光纤，新增改善规模较小且持续时间有限；其评估还认为，若交易不存在，Substantial最可能由CityFibre收购并向更多互联网服务商开放批发接入。",
+            "nexfibre表示不同意CMA判断，正在考虑包括向竞争上诉法庭申请司法复核在内的选择。CMA同时强调，本案结论只针对这一交易，不代表其对英国替代光纤网络整合作出普遍判断。"
+          ],
+          "sourceUrls": [
+            "https://www.gov.uk/government/news/nexfibre-substantial-merger-blocked-over-broadband-price-rise-concerns",
+            "https://www.theguardian.com/business/2026/dec/14/virgin-media-o2-nexfibre-bid-broadband-firm-netomnia-blocked-cma"
+          ]
+        }
+      ],
+      "paragraphs": [
+        "CMA独立调查组12月14日作出最终决定，阻止Liberty Global、Telefónica和InfraVia通过合资公司nexfibre约20亿英镑收购Substantial。标的资产包括Netomnia、Brsk、Brsk ISP和YouFibre。调查组认定交易会在批发固定宽带供应市场造成实质性竞争减少。",
+        "CMA称双方网络约在250万处地址重叠，特别集中于英格兰中部和北部。监管机构认为，合并会把部分区域的基础设施竞争压缩为Openreach与VMO2/nexfibre两大网络之间的竞争，可能传导为更高批发和零售价格、更差服务及更少选择。",
+        "交易方主张合并可释放约35亿英镑的英国宽带基础设施投资，并形成更有持续性的Openreach竞争者。CMA认为，VMO2即使没有交易也会继续把网络升级为全光纤，新增改善规模较小且持续时间有限；其评估还认为，若交易不存在，Substantial最可能由CityFibre收购并向更多互联网服务商开放批发接入。",
+        "nexfibre表示不同意CMA判断，正在考虑包括向竞争上诉法庭申请司法复核在内的选择。CMA同时强调，本案结论只针对这一交易，不代表其对英国替代光纤网络整合作出普遍判断。"
+      ],
+      "crossWindow": true
+    }
+  ],
+  "crossWindowCount": 2,
+  "coverage": {
+    "status": "partial",
+    "watermarkAdvanced": false
+  },
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 2
+  }
+}
