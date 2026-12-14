@@ -95,10 +95,14 @@ class SourceFirst(unittest.TestCase):
         with patch.object(desk_model, "request_research", side_effect=ValueError("no sources")), \
                 patch.object(cloud_publish, "request_openai", return_value={"status":"completed"}) as search:
             research = collect_voices.limited_voice_research()
+            payload = json.dumps({"reading": [{"index": 0, "editorialPriority": False},
+                                              {"index": 1, "editorialPriority": True}],
+                                  "topics": [{"index": 0}, {"index": 1}]})
             for _ in range(2):
-                research("responses", {"max_tool_calls":6}, "stub", 105)
+                research("responses", {"max_tool_calls": 6, "input": payload}, "stub", 105)
             search.assert_called_once()
             self.assertEqual(search.call_args.args[1]["max_tool_calls"], 2)
+            self.assertEqual([r["index"] for r in json.loads(search.call_args.args[1]["input"])["topics"]], [1])
 
     def test_verified_kimi_search_skips_supplement(self):
         response = {"status":"completed"}

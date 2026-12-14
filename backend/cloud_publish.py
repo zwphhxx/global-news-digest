@@ -107,7 +107,8 @@ def cover_plan(content, editions, target, now):
             if row:
                 print(f"Existing cover addition requires review: {issue}/{story['id']}")
                 continue
-            candidates.append((end, issue, story))
+            candidate = {**story, "sourcePhotoOnly": True} if story["level"] in ("B", "C") else story
+            candidates.append((end, issue, candidate))
     candidates.sort(key=lambda job: (bool(job[2].get("sourcePhotoOnly")), -job[0].timestamp(),
                                      LEVELS.index(job[2]["level"])))
     existing.extend(story.get("photo") for edition in editions.values() for story in edition["stories"])

@@ -17,7 +17,7 @@ if __package__:
     from .content_items import freeze_voice_identities
     from .voice_enrichment import enrich_frozen
     from .voices_zh import chinese_translator, localize
-    from .voices_research import complete_sentences, enrich_trends, research
+    from .voices_research import complete_sentences, enrich_trends, priority_voice, research
     from .voices_report import add_reading_aids, hour_id, lead_key, load_news, make_report, new_items, read_report, reports
     from .voices_topics import terms
 else:
@@ -25,7 +25,7 @@ else:
     from content_items import freeze_voice_identities
     from voice_enrichment import enrich_frozen
     from voices_zh import chinese_translator, localize
-    from voices_research import complete_sentences, enrich_trends, research
+    from voices_research import complete_sentences, enrich_trends, priority_voice, research
     from voices_report import add_reading_aids, hour_id, lead_key, load_news, make_report, new_items, read_report, reports
     from voices_topics import terms
 
@@ -434,6 +434,8 @@ def collect(previous):
 
 def fill_topic_photos(report, content):
     pending = [(index, section) for index, section in enumerate(report["sections"]) if not section.get("photo") and not section.get("sourceBrief")]
+    if os.getenv("GND_VOICE_LIMITED") == "1":
+        pending = [(index, section) for index, section in pending if priority_voice(section)][:1]
     if not pending:
         return
     secret = os.getenv("GND_OPENAI_API_KEY")
@@ -508,9 +510,19 @@ def limited_voice_research():
             print(f"Voice Kimi search unavailable ({type(error).__name__})")
         if not available or not secret:
             return {"status": "incomplete"}
+        scope = json.loads(payload["input"])
+        reading = [row for row in scope["reading"] if row.get("editorialPriority")]
+        if not reading:
+            print("Voice OpenAI supplement skipped: no priority items")
+            return {"status": "incomplete"}
+        ids = {row["index"] for row in reading}
+        remainder = {**scope, "reading": reading, "topics": [row for row in scope["topics"] if row["index"] in ids]}
         available = False
-        print("Voice OpenAI supplement: one batch, up to two tool calls")
-        return request_openai(endpoint, {**payload, "max_tool_calls": 2}, secret, timeout)
+        print(f"Voice OpenAI supplement: {len(reading)} priority items, up to two tool calls")
+        response = request_openai(endpoint, {**payload, "max_tool_calls": 2,
+                                            "input": json.dumps(remainder, ensure_ascii=False)}, secret, timeout)
+        # The prompt preserves batch-local indices, so regular evidence validation still applies.
+        return response
 
     return research
 
