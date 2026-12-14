@@ -1,0 +1,167 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261214t0915z",
+  "windowStart": "2026-12-14T09:13:00+00:00",
+  "windowEnd": "2026-12-14T09:15:00+00:00",
+  "publishedAt": "2026-12-14T09:15:20+00:00",
+  "label": "北京时间12月14日 17:15",
+  "counts": {
+    "S": 0,
+    "A": 1,
+    "B": 0,
+    "C": 0
+  },
+  "total": 1,
+  "story_ids": [
+    "meta-global-platform-outage-20261214"
+  ],
+  "stories": [
+    {
+      "id": "meta-global-platform-outage-20261214",
+      "level": "A",
+      "channel": "科技与安全",
+      "region": "全球",
+      "title": "Meta多平台一度全球故障，主要消费者服务已恢复，原因仍未公布",
+      "summary": "Meta确认部分平台12月14日出现临时故障；Instagram、Facebook、WhatsApp、Messenger和Muse在多国集中出现访问、发帖或发送消息异常。美国Instagram故障报告一度超过3.4万份，英国、西班牙、印度和澳大利亚也出现集中报告。多数消费者服务随后恢复，但故障原因尚未公布，Meta业务状态页仍显示Facebook Ads Manager存在高等级中断。",
+      "source": "Meta、路透社、澳大利亚广播公司",
+      "url": "https://about.fb.com/ko/news/2026/12/service-notice-16/",
+      "reported": "2026-12-14",
+      "reportedAt": "2026-12-14T04:00:00Z",
+      "event": "Meta旗下多项消费者与商业服务发生跨地区故障并逐步恢复",
+      "topic": {
+        "id": "meta-platform-service-outages",
+        "label": "Meta平台服务故障"
+      },
+      "eventIdentity": {
+        "subject": "Meta旗下Instagram、Facebook、WhatsApp、Messenger与Muse服务",
+        "action": "多国用户集中报告访问与功能异常，Meta确认故障并推进恢复",
+        "date": "2026-12-14",
+        "sourceUrl": "https://about.fb.com/ko/news/2026/12/service-notice-16/"
+      },
+      "updateId": "meta-global-platform-outage-recovery-20261214",
+      "status": "多数消费者服务已恢复；Meta尚未披露根因，Facebook Ads Manager仍被官方状态页标记为高等级中断。",
+      "update": "Meta确认多项平台发生临时故障；独立监测和多国报道显示影响跨越美洲、欧洲、亚洲与澳大利亚，随后大幅回落。",
+      "watch": "Meta是否公布根因与完整影响时段；Ads Manager残余故障何时解除；Muse及各地区服务是否完全恢复。",
+      "impactScope": "Downdetector数字是用户主动提交的故障报告，不等于受影响用户总数。Meta只确认部分平台出现问题，故障并非覆盖所有用户；目前也没有证据表明事件由网络攻击造成。",
+      "impact": "故障在同一时段影响多个大型社交、通信和广告工具，短时干扰个人沟通、内容发布和部分企业广告管理。消费者服务大体恢复且未出现持续性基础设施影响，因此不能据此推断发生长期或系统性中断。",
+      "background": "Meta的消费者平台与商业工具共享部分基础设施，但官方业务状态页不能完整代表消费者应用状态。本次消费者端异常与Ads Manager、WhatsApp商业工具故障在时间上重合，根因是否相同仍待Meta说明。",
+      "why": "Instagram、Facebook、WhatsApp和Messenger在多个国家同时出现故障，影响范围明确；虽然持续时间较短且多数服务已恢复，但涉及全球高频通信和广告平台，值得作为A级事件记录并追踪根因。",
+      "evidence": "Meta官方新闻稿确认部分平台出现临时故障并致歉；Meta业务状态页记录Ads Manager高等级中断；路透社核对美国Instagram报告峰值超过3.4万份及英国、西班牙、印度、澳大利亚的集中报告；澳大利亚广播公司确认多数消费者应用随后恢复，并指出没有证据显示为网络攻击。",
+      "frontPage": {
+        "scope": "international",
+        "reason": "Meta多项全球高频通信与社交平台在多国同时发生服务故障。",
+        "material": true,
+        "systemic": false
+      },
+      "glossary": [
+        {
+          "term": "Meta Platforms",
+          "aliases": [
+            "Meta",
+            "元宇宙平台公司"
+          ],
+          "definition": "一家总部位于美国的科技公司，旗下产品包括Facebook、Instagram、WhatsApp和Messenger。",
+          "url": "https://zh.wikipedia.org/wiki/Meta_Platforms"
+        }
+      ],
+      "photo": {
+        "kind": "reference-photo",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/4/43/Meta_Headquarters_Sign.jpg",
+        "width": 1080,
+        "height": 810,
+        "alt": "美国门洛帕克Meta总部入口标识",
+        "label": "资料图 · Meta总部入口（非本次故障现场）",
+        "credit": "Nokia621／Wikimedia Commons",
+        "license": "CC BY-SA 4.0，原图",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Meta_Headquarters_Sign.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Meta_Headquarters_Sign.jpg"
+      },
+      "sources": [
+        {
+          "name": "Meta官方｜服务故障确认与致歉",
+          "url": "https://about.fb.com/ko/news/2026/12/service-notice-16/"
+        },
+        {
+          "name": "Meta Status｜业务产品实时状态",
+          "url": "https://metastatus.com/"
+        },
+        {
+          "name": "路透社｜多国故障规模与恢复状态",
+          "url": "https://www.reuters.com/technology/metas-instagram-facebook-whatsapp-down-thousands-us-users-downdetector-shows-2026-12-14/"
+        },
+        {
+          "name": "澳大利亚广播公司｜消费者服务恢复与影响边界",
+          "url": "https://www.abc.net.au/news/2026-12-14/global-meta-outage-affects-instagram-facebook-messenger/107498944"
+        }
+      ],
+      "contextSources": {
+        "background": [
+          "https://about.fb.com/ko/news/2026/12/service-notice-16/",
+          "https://metastatus.com/"
+        ],
+        "why": [
+          "https://www.reuters.com/technology/metas-instagram-facebook-whatsapp-down-thousands-us-users-downdetector-shows-2026-12-14/",
+          "https://www.abc.net.au/news/2026-12-14/global-meta-outage-affects-instagram-facebook-messenger/107498944"
+        ],
+        "impactScope": [
+          "https://about.fb.com/ko/news/2026/12/service-notice-16/",
+          "https://www.reuters.com/technology/metas-instagram-facebook-whatsapp-down-thousands-us-users-downdetector-shows-2026-12-14/",
+          "https://www.abc.net.au/news/2026-12-14/global-meta-outage-affects-instagram-facebook-messenger/107498944"
+        ],
+        "impact": [
+          "https://metastatus.com/",
+          "https://www.reuters.com/technology/metas-instagram-facebook-whatsapp-down-thousands-us-users-downdetector-shows-2026-12-14/"
+        ],
+        "evidence": [
+          "https://about.fb.com/ko/news/2026/12/service-notice-16/",
+          "https://metastatus.com/",
+          "https://www.reuters.com/technology/metas-instagram-facebook-whatsapp-down-thousands-us-users-downdetector-shows-2026-12-14/",
+          "https://www.abc.net.au/news/2026-12-14/global-meta-outage-affects-instagram-facebook-messenger/107498944"
+        ]
+      },
+      "sections": [
+        {
+          "title": "多项消费者平台在多个国家同时出现异常",
+          "paragraphs": [
+            "Meta在官方新闻稿中确认，12月14日约韩国时间13时起部分平台出现临时故障，公司正在处理并向用户致歉。路透社和澳大利亚广播公司的核对显示，受影响服务包括Instagram、Facebook、WhatsApp、Messenger和AI助手Muse，常见问题包括无法登录、刷新信息流、发帖或发送消息。",
+            "Downdetector记录显示，美国Instagram故障报告在美东时间13日23时45分左右超过3.4万份；Facebook和WhatsApp也出现数千份报告。英国、西班牙、印度和澳大利亚同时出现报告上升，说明影响跨越多个地区。但这些数字来自用户主动报告，只能用于判断故障趋势，不能当作受影响用户总数。"
+          ],
+          "sourceUrls": [
+            "https://about.fb.com/ko/news/2026/12/service-notice-16/",
+            "https://www.reuters.com/technology/metas-instagram-facebook-whatsapp-down-thousands-us-users-downdetector-shows-2026-12-14/",
+            "https://www.abc.net.au/news/2026-12-14/global-meta-outage-affects-instagram-facebook-messenger/107498944"
+          ]
+        },
+        {
+          "title": "多数消费者服务恢复，根因与残余商业故障待查",
+          "paragraphs": [
+            "截至本稿截止时，路透社称美国Instagram报告已从峰值降至约400份，澳大利亚广播公司也观察到多数消费者应用接近恢复；Muse在部分市场仍有零星异常。Meta业务状态页显示，WhatsApp Business Platform相关问题已解除，但Facebook Ads Manager仍存在高等级中断。",
+            "Meta尚未解释故障原因，也没有证据显示事件由网络攻击造成。现阶段可以确认的是多平台短时跨地区中断及逐步恢复，不能把同时发生的消费者端和商业工具故障直接认定为同一技术根因，也不能据此推断存在数据泄露或长期服务中断。"
+          ],
+          "sourceUrls": [
+            "https://metastatus.com/",
+            "https://www.reuters.com/technology/metas-instagram-facebook-whatsapp-down-thousands-us-users-downdetector-shows-2026-12-14/",
+            "https://www.abc.net.au/news/2026-12-14/global-meta-outage-affects-instagram-facebook-messenger/107498944"
+          ]
+        }
+      ],
+      "paragraphs": [
+        "Meta在官方新闻稿中确认，12月14日约韩国时间13时起部分平台出现临时故障，公司正在处理并向用户致歉。路透社和澳大利亚广播公司的核对显示，受影响服务包括Instagram、Facebook、WhatsApp、Messenger和AI助手Muse，常见问题包括无法登录、刷新信息流、发帖或发送消息。",
+        "Downdetector记录显示，美国Instagram故障报告在美东时间13日23时45分左右超过3.4万份；Facebook和WhatsApp也出现数千份报告。英国、西班牙、印度和澳大利亚同时出现报告上升，说明影响跨越多个地区。但这些数字来自用户主动报告，只能用于判断故障趋势，不能当作受影响用户总数。",
+        "截至本稿截止时，路透社称美国Instagram报告已从峰值降至约400份，澳大利亚广播公司也观察到多数消费者应用接近恢复；Muse在部分市场仍有零星异常。Meta业务状态页显示，WhatsApp Business Platform相关问题已解除，但Facebook Ads Manager仍存在高等级中断。",
+        "Meta尚未解释故障原因，也没有证据显示事件由网络攻击造成。现阶段可以确认的是多平台短时跨地区中断及逐步恢复，不能把同时发生的消费者端和商业工具故障直接认定为同一技术根因，也不能据此推断存在数据泄露或长期服务中断。"
+      ],
+      "crossWindow": true
+    }
+  ],
+  "crossWindowCount": 1,
+  "coverage": {
+    "status": "partial",
+    "watermarkAdvanced": false
+  },
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 1
+  }
+}
