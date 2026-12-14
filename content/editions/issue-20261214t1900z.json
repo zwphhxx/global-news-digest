@@ -1,0 +1,73 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261214t1900z",
+  "label": "12月15日 03:00",
+  "windowStart": "2026-12-14T18:17:00+00:00",
+  "windowEnd": "2026-12-14T19:00:00+00:00",
+  "publishedAt": "2026-12-14T19:00:02+00:00",
+  "stories": [
+    {
+      "id": "saudi-oil-output-november-opec-december-2026",
+      "title": "沙特11月原油日产量降至930万桶",
+      "level": "B",
+      "channel": "能源商品",
+      "region": "中东",
+      "source": "路透社（亚洲新闻台转载）",
+      "url": "https://www.channelnewsasia.com/world/saudi-arabia-oil-production-cuts-november-russia-6715661",
+      "event": "2026-11",
+      "reported": "2026-12-14",
+      "crossWindow": true,
+      "summary": "路透社援引石油输出国组织月报称，沙特自报11月原油日产量为930万桶，较10月减少126万桶。该报告基于二手来源估算的OPEC+合计产量小幅上升。",
+      "update": "沙特向OPEC报送的11月日产量环比下降约12%。",
+      "status": "11月产量数据已发布，沙特和OPEC+合计数字来源口径不同。",
+      "evidence": "沙特数字为向OPEC直接报送，OPEC+总量为月报所列二手来源估算。亚洲新闻台与路透原文同源。",
+      "sources": [
+        {
+          "name": "路透社原文",
+          "url": "https://www.reuters.com/world/middle-east/saudi-arabia-cuts-oil-production-sharply-november-2026-12-14/"
+        }
+      ],
+      "sections": [
+        {
+          "title": "沙特自报日产量减少126万桶",
+          "paragraphs": [
+            "路透社援引OPEC月报称，沙特自报11月原油日产量为930万桶，10月为1056万桶。按这两个数字计算，环比下降约12%。"
+          ],
+          "sourceUrls": [
+            "https://www.channelnewsasia.com/world/saudi-arabia-oil-production-cuts-november-russia-6715661",
+            "https://www.reuters.com/world/middle-east/saudi-arabia-cuts-oil-production-sharply-november-2026-12-14/"
+          ]
+        },
+        {
+          "title": "OPEC+合计产量小幅回升",
+          "paragraphs": [
+            "OPEC基于二手来源估算，OPEC+在11月的日产量为4145万桶，较10月增加约11万桶。该总量采用另一统计口径。"
+          ],
+          "sourceUrls": [
+            "https://www.channelnewsasia.com/world/saudi-arabia-oil-production-cuts-november-russia-6715661",
+            "https://www.reuters.com/world/middle-east/saudi-arabia-cuts-oil-production-sharply-november-2026-12-14/"
+          ]
+        }
+      ]
+    }
+  ],
+  "story_ids": [
+    "saudi-oil-output-november-opec-december-2026"
+  ],
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 1,
+    "C": 0
+  },
+  "total": 1,
+  "crossWindowCount": 1,
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 1
+  },
+  "coverage": {
+    "status": "partial",
+    "watermarkAdvanced": false
+  }
+}
