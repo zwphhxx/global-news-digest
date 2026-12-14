@@ -1,0 +1,66 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261214t2300z",
+  "label": "12月15日 07:00",
+  "windowStart": "2026-12-14T22:18:00+00:00",
+  "windowEnd": "2026-12-14T23:00:00+00:00",
+  "publishedAt": "2026-12-14T23:02:44+00:00",
+  "stories": [
+    {
+      "id": "trump-china-crude-refining-proposal-g20-20261214",
+      "title": "特朗普称正研究向中国出口原油供炼制",
+      "level": "B",
+      "channel": "能源商品",
+      "region": "全球",
+      "source": "亚洲新闻台",
+      "url": "https://www.channelnewsasia.com/world/trump-oil-jinping-china-us-deal-g20-6715966",
+      "event": "2026-12-14",
+      "reported": "2026-12-15",
+      "reportedAt": "2026-12-15T05:05:00+08:00",
+      "crossWindow": true,
+      "summary": "特朗普在佛罗里达州二十国集团峰会上表示，美方希望与中方达成向中国出口原油供炼制的安排。白宫未公布条款，中方领导人在峰会发言中没有提及这项安排。",
+      "update": "特朗普公开提出原油出口供炼制的设想。",
+      "status": "未披露签署、采购量或交付时间。",
+      "evidence": "亚洲新闻台刊载特朗普会议发言，报道亦区分了白宫和中方公开回应。",
+      "sections": [
+        {
+          "title": "美方提出原油出口设想",
+          "paragraphs": [
+            "特朗普12月14日对与会领导人说，希望同中国国家主席习近平达成安排，将美国原油送往中国炼制。白宫就细节提问援引特朗普原话，未进一步说明美国政府将如何推动企业供货。"
+          ],
+          "sourceUrls": [
+            "https://www.channelnewsasia.com/world/trump-oil-jinping-china-us-deal-g20-6715966"
+          ]
+        },
+        {
+          "title": "历史贸易数据与尚待确认的安排",
+          "paragraphs": [
+            "报道援引美国能源信息署数据称，美国曾在2020年和2023年向中国出口较多原油，但自2025年2月以来没有发运。两国是否达成安排以及何时可能恢复发运，仍有待公开信息确认。"
+          ],
+          "sourceUrls": [
+            "https://www.channelnewsasia.com/world/trump-oil-jinping-china-us-deal-g20-6715966"
+          ]
+        }
+      ]
+    }
+  ],
+  "story_ids": [
+    "trump-china-crude-refining-proposal-g20-20261214"
+  ],
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 1,
+    "C": 0
+  },
+  "total": 1,
+  "crossWindowCount": 1,
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 1
+  },
+  "coverage": {
+    "status": "partial",
+    "watermarkAdvanced": false
+  }
+}
