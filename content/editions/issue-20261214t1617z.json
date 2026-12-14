@@ -1,0 +1,302 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261214t1617z",
+  "windowStart": "2026-12-14T16:11:00+00:00",
+  "windowEnd": "2026-12-14T16:17:00+00:00",
+  "publishedAt": "2026-12-14T16:17:20+00:00",
+  "label": "北京时间12月15日 00:17",
+  "counts": {
+    "S": 1,
+    "A": 1,
+    "B": 0,
+    "C": 0
+  },
+  "total": 2,
+  "story_ids": [
+    "colombia-padilla-cauca-mass-shooting-20261214",
+    "meta-project-vellum-book-scanning-disclosures-20261214"
+  ],
+  "stories": [
+    {
+      "id": "colombia-padilla-cauca-mass-shooting-20261214",
+      "level": "S",
+      "channel": "冲突与安全",
+      "region": "拉丁美洲",
+      "title": "哥伦比亚考卡省帕迪亚发生聚会枪击，至少13人死亡",
+      "summary": "哥伦比亚考卡省帕迪亚市政府官员12月14日确认，武装人员前一晚在Yarumales村一处住宅向参加聚会者开枪，至少13人死亡。不同机构对伤者人数报出7至11人的暂定数字；军方已派第29旅进入现场，中央政府要求加快调查。袭击动机和责任方尚未由司法机关确认，关于特定武装组织涉案的说法仍属初步判断。",
+      "source": "帕迪亚市政府官员、哥伦比亚陆军、Caracol Radio、El País、France 24",
+      "url": "https://caracol.com.co/2026/12/14/ataque-armado-en-padilla-cauca-dejo-13-personas-muertas-y-al-menos-8-heridas/",
+      "reported": "2026-12-14",
+      "reportedAt": "2026-12-14T15:36:10Z",
+      "event": "哥伦比亚考卡省帕迪亚Yarumales村发生造成至少13人死亡的武装袭击",
+      "topic": {
+        "id": "colombia-cauca-armed-violence",
+        "label": "哥伦比亚考卡省武装暴力"
+      },
+      "eventIdentity": {
+        "subject": "帕迪亚市Yarumales村一处住宅聚会",
+        "action": "武装人员向聚会者开枪造成至少13人死亡",
+        "date": "2026-12-13",
+        "sourceUrl": "https://caracol.com.co/2026/12/14/ataque-armado-en-padilla-cauca-dejo-13-personas-muertas-y-al-menos-8-heridas/"
+      },
+      "updateId": "padilla-yarumales-death-toll-confirmed-20261214",
+      "status": "地方政府确认至少13人死亡；军警已进入现场调查，伤者数字和作案者身份仍待统一确认。",
+      "update": "本批次新增的是地方官员确认的死亡人数、住宅聚会遭枪击的基本经过和军方进场；责任归属尚无最终调查结论。",
+      "watch": "伤亡数字是否由检察机关统一；涉案人员和动机是否获司法确认；考卡省是否采取额外安全措施；伤者救治情况。",
+      "impactScope": "可以确认的是帕迪亚一处住宅聚会遭武装人员袭击并造成至少13人死亡。伤者数字在7、8、9和11人之间不一，本文不把任何单一数字写成最终结果。军方消息人士对FARC异议组织的怀疑尚未转化为司法确认，也不能据此认定整个考卡省出现同规模持续袭击。",
+      "impact": "单一地点出现两位数死亡，已构成重大公共安全事件；若调查最终确认有组织武装参与，将进一步显示考卡省地方治安、非法武装活动与平民聚集场所防护的脆弱性。当前最直接影响集中在遇难者家庭、伤者救治和帕迪亚周边社区安全。",
+      "background": "帕迪亚位于哥伦比亚西南部考卡省北部。当地及周边长期存在犯罪团伙与非法武装活动，但这只能作为地区背景，不能代替对本案责任方的证据认定。",
+      "why": "死亡人数达到重大伤亡事件门槛，袭击对象为住宅内普通聚会人群，且发生在武装组织活动频繁地区；责任方未明又增加了后续报复、误归因和治安升级风险。",
+      "evidence": "帕迪亚市政府秘书Cristóbal Lasso Belalcázar接受Caracol Radio采访时确认13人死亡，并描述武装人员乘车抵达住宅后开枪；哥伦比亚陆军第三师公开说明第29旅正前往现场核实。El País、France 24及哥伦比亚多家媒体独立报道均确认至少13人死亡，但伤者数字不一致，因此本文只采用死亡人数并明确伤者仍待核。",
+      "frontPage": {
+        "scope": "international",
+        "reason": "针对平民聚会的武装袭击造成至少13人死亡，属于重大伤亡和地区安全事件。",
+        "material": true,
+        "systemic": false
+      },
+      "glossary": [
+        {
+          "term": "考卡省",
+          "aliases": [
+            "Cauca"
+          ],
+          "definition": "哥伦比亚西南部的一个省级行政区，省会为波帕扬。",
+          "url": "https://zh.wikipedia.org/wiki/%E8%80%83%E5%8D%A1%E7%9C%81"
+        },
+        {
+          "term": "哥伦比亚革命武装力量异议组织",
+          "aliases": [
+            "FARC异议组织"
+          ],
+          "definition": "拒绝或脱离2016年和平进程、继续以武装方式活动的若干组织的统称，并非单一统一实体。",
+          "url": "https://en.wikipedia.org/wiki/FARC_dissidents"
+        }
+      ],
+      "photo": {
+        "kind": "reference-photo",
+        "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Colombia_-_Cauca_-_Padilla.svg",
+        "width": 1538,
+        "height": 1455,
+        "alt": "地图标出帕迪亚市在哥伦比亚考卡省的位置",
+        "label": "资料图 · 帕迪亚市在考卡省的位置（非袭击现场）",
+        "credit": "Milenioscuro／Wikimedia Commons",
+        "license": "CC BY-SA 3.0，原图",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Colombia_-_Cauca_-_Padilla.svg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Colombia_-_Cauca_-_Padilla.svg"
+      },
+      "sources": [
+        {
+          "name": "Caracol Radio｜帕迪亚市政府秘书直接确认伤亡与经过",
+          "url": "https://caracol.com.co/2026/12/14/ataque-armado-en-padilla-cauca-dejo-13-personas-muertas-y-al-menos-8-heridas/"
+        },
+        {
+          "name": "El País｜独立报道至少13人死亡及调查进展",
+          "url": "https://elpais.com/america-colombia/2026-12-14/varios-muertos-y-heridos-en-una-masacre-en-padilla-cauca.html"
+        },
+        {
+          "name": "France 24｜批次原始线索与现场信息",
+          "url": "https://www.france24.com/es/am%C3%A9rica-latina/20261214-colombia-al-menos-13-muertos-en-un-ataque-armado-contra-una-fiesta-en-el-departamento-del-cauca"
+        }
+      ],
+      "contextSources": {
+        "background": [
+          "https://elpais.com/america-colombia/2026-12-14/varios-muertos-y-heridos-en-una-masacre-en-padilla-cauca.html"
+        ],
+        "why": [
+          "https://caracol.com.co/2026/12/14/ataque-armado-en-padilla-cauca-dejo-13-personas-muertas-y-al-menos-8-heridas/",
+          "https://www.france24.com/es/am%C3%A9rica-latina/20261214-colombia-al-menos-13-muertos-en-un-ataque-armado-contra-una-fiesta-en-el-departamento-del-cauca"
+        ],
+        "impactScope": [
+          "https://caracol.com.co/2026/12/14/ataque-armado-en-padilla-cauca-dejo-13-personas-muertas-y-al-menos-8-heridas/",
+          "https://elpais.com/america-colombia/2026-12-14/varios-muertos-y-heridos-en-una-masacre-en-padilla-cauca.html"
+        ],
+        "impact": [
+          "https://elpais.com/america-colombia/2026-12-14/varios-muertos-y-heridos-en-una-masacre-en-padilla-cauca.html"
+        ],
+        "evidence": [
+          "https://caracol.com.co/2026/12/14/ataque-armado-en-padilla-cauca-dejo-13-personas-muertas-y-al-menos-8-heridas/",
+          "https://elpais.com/america-colombia/2026-12-14/varios-muertos-y-heridos-en-una-masacre-en-padilla-cauca.html",
+          "https://www.france24.com/es/am%C3%A9rica-latina/20261214-colombia-al-menos-13-muertos-en-un-ataque-armado-contra-una-fiesta-en-el-departamento-del-cauca"
+        ]
+      },
+      "sections": [
+        {
+          "title": "住宅聚会遭袭，至少13人死亡",
+          "paragraphs": [
+            "帕迪亚市政府秘书Cristóbal Lasso Belalcázar对Caracol Radio表示，12月13日晚，Yarumales村一处住宅内有人聚会时，武装人员乘车抵达并向屋内人群开枪。12人当场死亡，另1人送往卡利后死亡；伤者被送往帕迪亚、Puerto Tejada和卡利等地救治。",
+            "哥伦比亚陆军第三师随后说明，第29旅已向现场移动，以核实时间、方式和地点并协助恢复安全。中央政府要求加快调查。各方对伤者人数仍有7至11人的不同口径，因此伤者总数暂不写成定值。"
+          ],
+          "sourceUrls": [
+            "https://caracol.com.co/2026/12/14/ataque-armado-en-padilla-cauca-dejo-13-personas-muertas-y-al-menos-8-heridas/",
+            "https://elpais.com/america-colombia/2026-12-14/varios-muertos-y-heridos-en-una-masacre-en-padilla-cauca.html"
+          ]
+        },
+        {
+          "title": "责任方和动机尚未定案",
+          "paragraphs": [
+            "地方官员称，安全部门已召开或准备召开安全会议。现阶段可以确认的是针对住宅聚会的枪击和至少13人死亡；关于袭击者来自何种组织、是否属于团伙报复以及具体目标，公开信息仍不一致。",
+            "部分军方消息人士把怀疑指向FARC异议组织相关结构，但检察和司法机关尚未公布完成核验的责任认定。报道因此不把这一初步线索写成事实，并继续跟踪统一伤亡数字、嫌疑人身份和调查结论。"
+          ],
+          "sourceUrls": [
+            "https://elpais.com/america-colombia/2026-12-14/varios-muertos-y-heridos-en-una-masacre-en-padilla-cauca.html",
+            "https://www.france24.com/es/am%C3%A9rica-latina/20261214-colombia-al-menos-13-muertos-en-un-ataque-armado-contra-una-fiesta-en-el-departamento-del-cauca"
+          ]
+        }
+      ],
+      "paragraphs": [
+        "帕迪亚市政府秘书Cristóbal Lasso Belalcázar对Caracol Radio表示，12月13日晚，Yarumales村一处住宅内有人聚会时，武装人员乘车抵达并向屋内人群开枪。12人当场死亡，另1人送往卡利后死亡；伤者被送往帕迪亚、Puerto Tejada和卡利等地救治。",
+        "哥伦比亚陆军第三师随后说明，第29旅已向现场移动，以核实时间、方式和地点并协助恢复安全。中央政府要求加快调查。各方对伤者人数仍有7至11人的不同口径，因此伤者总数暂不写成定值。",
+        "地方官员称，安全部门已召开或准备召开安全会议。现阶段可以确认的是针对住宅聚会的枪击和至少13人死亡；关于袭击者来自何种组织、是否属于团伙报复以及具体目标，公开信息仍不一致。",
+        "部分军方消息人士把怀疑指向FARC异议组织相关结构，但检察和司法机关尚未公布完成核验的责任认定。报道因此不把这一初步线索写成事实，并继续跟踪统一伤亡数字、嫌疑人身份和调查结论。"
+      ],
+      "crossWindow": true
+    },
+    {
+      "id": "meta-project-vellum-book-scanning-disclosures-20261214",
+      "level": "A",
+      "channel": "科技与产业",
+      "region": "北美",
+      "title": "诉讼材料披露Meta“Project Vellum”实体书扫描计划，规模曾上探2000万册",
+      "summary": "美国版权诉讼中新近公开的内部材料显示，Meta曾规划通过购买、拆解和扫描实体书为AI训练获取文本，项目代号“Project Vellum”，方案一度讨论数月内处理最多2000万册，并评估以2000万至8000万美元在一至两周内取得100万册书。文件和原告指控证明项目规划与部分训练用途，但不能据此认定2000万册已全部购入或扫描，也不能预判法院对合理使用和侵权的最终结论。",
+      "source": "美国联邦法院诉讼材料、Politico、The Verge、Meta回应",
+      "url": "https://www.politico.com/news/2026/12/14/project-vellum-inside-metas-effort-train-ai-on-millions-of-books-without-paying-the-authors",
+      "reported": "2026-12-14",
+      "reportedAt": "2026-12-14T15:27:04Z",
+      "event": "版权诉讼中新公开的内部材料披露Meta实体书扫描项目Project Vellum的规模和目的",
+      "topic": {
+        "id": "ai-training-copyright-litigation",
+        "label": "生成式AI训练与版权诉讼"
+      },
+      "eventIdentity": {
+        "subject": "Meta的Project Vellum实体书扫描项目",
+        "action": "诉讼材料披露项目规模、采购方案和AI训练用途",
+        "date": "2026-12-14",
+        "sourceUrl": "https://cdn.arstechnica.net/wp-content/uploads/2026/10/Entrepreneur-Media.v-Meta-Joint-Letter-9-11-26.pdf"
+      },
+      "updateId": "meta-vellum-documents-unsealed-20261214",
+      "status": "多起版权诉讼仍在审理；公开材料显示Project Vellum的规划和部分训练用途，项目最终执行总量与侵权责任尚未判定。",
+      "update": "此前诉讼已提到Meta获取训练材料，本次新增是新公开内部文件所显示的实体书采购、工业化扫描、最多2000万册规划和供应链安排。",
+      "watch": "法院是否公开更多内部文件；原告能否证明具体作品被扫描和用于训练；Meta关于合理使用的抗辩；项目实际处理册数、预算和供应商范围。",
+      "impactScope": "“最多2000万册”和“100万册需2000万至8000万美元”来自内部规划或方案讨论，不等于已经完成采购和扫描。原告关于无许可使用的说法仍属诉讼主张；Meta认为相关做法受合理使用保护，法院尚未对Project Vellum在这些案件中的责任作出最终判决。",
+      "impact": "若法院认定大规模购书、破坏性扫描和AI训练需要另行许可，将改变模型公司获取高质量书籍语料的成本与供应链；若合理使用抗辩成立，实体书扫描可能成为行业绕开盗版来源风险的重要路径。",
+      "background": "生成式AI公司面临多起作者和出版商版权诉讼，争议集中在训练材料的来源、复制行为及合理使用边界。此前另一案件的地区法院判决区分了购买实体书后扫描与从影子图书馆下载盗版副本，但不同法院不必然作出相同判断。",
+      "why": "项目涉及潜在数千万册作品、数千万美元采购预算和全球扫描设备供应，规模足以影响出版市场、模型训练成本及版权诉讼规则；但最终法律责任仍需法院认定。",
+      "evidence": "联邦案件联合函件明确提到Meta通过Project Vellum取得并扫描实体书训练内容。Politico审阅新公开内部材料，报道项目曾计划数月内扫描最多2000万册、讨论一至两周内以2000万至8000万美元取得100万册，并已用于Muse Spark系列训练；The Verge独立转述文件并取得Meta回应。Meta称已有法院认为购买并扫描实体书用于训练可构成合理使用。",
+      "frontPage": {
+        "scope": "international",
+        "reason": "新公开诉讼材料揭示大型AI公司获取书籍语料的工业化路径和潜在规模，可能影响全球出版版权与模型训练成本。",
+        "material": true,
+        "systemic": true
+      },
+      "glossary": [
+        {
+          "term": "合理使用",
+          "aliases": [
+            "Fair use"
+          ],
+          "definition": "美国版权法中允许在特定条件下未经许可使用受版权保护作品的原则，判断通常考虑使用目的、作品性质、使用数量和对潜在市场的影响。",
+          "url": "https://zh.wikipedia.org/wiki/%E5%90%88%E7%90%86%E4%BD%BF%E7%94%A8"
+        },
+        {
+          "term": "破坏性扫描",
+          "aliases": [
+            "Destructive book scanning"
+          ],
+          "definition": "为快速数字化而拆除书脊、分离页面并进行批量扫描的流程，通常会使实体书无法恢复原状。",
+          "url": "https://en.wikipedia.org/wiki/Book_scanning"
+        }
+      ],
+      "photo": {
+        "kind": "reference-photo",
+        "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Book_scanning_at_the_Internet_Archive.jpg",
+        "width": 3264,
+        "height": 1952,
+        "alt": "互联网档案馆旧金山总部的实体书扫描工作站",
+        "label": "资料图 · 互联网档案馆的书籍扫描工作站（非Meta项目现场）",
+        "credit": "Steven Walling／Wikimedia Commons",
+        "license": "CC BY-SA 3.0，原图",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Book_scanning_at_the_Internet_Archive.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Book_scanning_at_the_Internet_Archive.jpg"
+      },
+      "sources": [
+        {
+          "name": "美国联邦法院案件联合函件｜Project Vellum及实体书扫描争议",
+          "url": "https://cdn.arstechnica.net/wp-content/uploads/2026/10/Entrepreneur-Media.v-Meta-Joint-Letter-9-11-26.pdf"
+        },
+        {
+          "name": "Politico｜新公开内部文件、规模和Meta回应",
+          "url": "https://www.politico.com/news/2026/12/14/project-vellum-inside-metas-effort-train-ai-on-millions-of-books-without-paying-the-authors"
+        },
+        {
+          "name": "The Verge｜批次原始报道与Meta声明",
+          "url": "https://www.theverge.com/tech/1055677/meta-project-vellum-book-scanning"
+        }
+      ],
+      "contextSources": {
+        "background": [
+          "https://cdn.arstechnica.net/wp-content/uploads/2026/10/Entrepreneur-Media.v-Meta-Joint-Letter-9-11-26.pdf",
+          "https://www.politico.com/news/2026/12/14/project-vellum-inside-metas-effort-train-ai-on-millions-of-books-without-paying-the-authors"
+        ],
+        "why": [
+          "https://www.politico.com/news/2026/12/14/project-vellum-inside-metas-effort-train-ai-on-millions-of-books-without-paying-the-authors"
+        ],
+        "impactScope": [
+          "https://cdn.arstechnica.net/wp-content/uploads/2026/10/Entrepreneur-Media.v-Meta-Joint-Letter-9-11-26.pdf",
+          "https://www.theverge.com/tech/1055677/meta-project-vellum-book-scanning"
+        ],
+        "impact": [
+          "https://www.politico.com/news/2026/12/14/project-vellum-inside-metas-effort-train-ai-on-millions-of-books-without-paying-the-authors",
+          "https://www.theverge.com/tech/1055677/meta-project-vellum-book-scanning"
+        ],
+        "evidence": [
+          "https://cdn.arstechnica.net/wp-content/uploads/2026/10/Entrepreneur-Media.v-Meta-Joint-Letter-9-11-26.pdf",
+          "https://www.politico.com/news/2026/12/14/project-vellum-inside-metas-effort-train-ai-on-millions-of-books-without-paying-the-authors",
+          "https://www.theverge.com/tech/1055677/meta-project-vellum-book-scanning"
+        ]
+      },
+      "sections": [
+        {
+          "title": "内部方案把实体书扫描推向工业规模",
+          "paragraphs": [
+            "Politico审阅的新公开材料显示，Meta以Project Vellum为代号，研究通过书商和扫描供应商购买、拆解并数字化实体书。方案一度把目标定为数月内最多2000万册，并列出优先获取的教材和理工类书目。",
+            "内部文件还讨论过在一至两周内以2000万至8000万美元取得100万册，以及建设大型扫描站点。文件称设备采购已经影响扫描仪供应，但现有公开材料不足以证明2000万册目标最终全部执行。"
+          ],
+          "sourceUrls": [
+            "https://www.politico.com/news/2026/12/14/project-vellum-inside-metas-effort-train-ai-on-millions-of-books-without-paying-the-authors",
+            "https://www.theverge.com/tech/1055677/meta-project-vellum-book-scanning"
+          ]
+        },
+        {
+          "title": "版权责任仍由法院裁判",
+          "paragraphs": [
+            "作者和出版商主张，Meta选择购买后扫描实体书，是为了以低于许可费的成本取得受版权保护文本并训练模型。联邦案件文件已明确把Project Vellum列为争议的一部分，Politico称数据被用于Muse Spark系列模型和AI代理。",
+            "Meta回应称，已有法院在其他案件中把购买、扫描并销毁实体书后用于训练认定为合理使用，并强调开放模型的创新价值。该判决来自其他案件和地区法院，不能自动决定这些针对Meta诉讼的结果；原告仍需证明具体复制、训练用途及市场影响。"
+          ],
+          "sourceUrls": [
+            "https://cdn.arstechnica.net/wp-content/uploads/2026/10/Entrepreneur-Media.v-Meta-Joint-Letter-9-11-26.pdf",
+            "https://www.politico.com/news/2026/12/14/project-vellum-inside-metas-effort-train-ai-on-millions-of-books-without-paying-the-authors",
+            "https://www.theverge.com/tech/1055677/meta-project-vellum-book-scanning"
+          ]
+        }
+      ],
+      "paragraphs": [
+        "Politico审阅的新公开材料显示，Meta以Project Vellum为代号，研究通过书商和扫描供应商购买、拆解并数字化实体书。方案一度把目标定为数月内最多2000万册，并列出优先获取的教材和理工类书目。",
+        "内部文件还讨论过在一至两周内以2000万至8000万美元取得100万册，以及建设大型扫描站点。文件称设备采购已经影响扫描仪供应，但现有公开材料不足以证明2000万册目标最终全部执行。",
+        "作者和出版商主张，Meta选择购买后扫描实体书，是为了以低于许可费的成本取得受版权保护文本并训练模型。联邦案件文件已明确把Project Vellum列为争议的一部分，Politico称数据被用于Muse Spark系列模型和AI代理。",
+        "Meta回应称，已有法院在其他案件中把购买、扫描并销毁实体书后用于训练认定为合理使用，并强调开放模型的创新价值。该判决来自其他案件和地区法院，不能自动决定这些针对Meta诉讼的结果；原告仍需证明具体复制、训练用途及市场影响。"
+      ],
+      "crossWindow": true
+    }
+  ],
+  "crossWindowCount": 2,
+  "coverage": {
+    "status": "partial",
+    "watermarkAdvanced": false
+  },
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 2
+  }
+}
