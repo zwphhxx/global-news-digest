@@ -104,6 +104,15 @@ jobs:
             gh workflow run check.yml --repo "$GITHUB_REPOSITORY" --ref main
           fi
           python backend/cloud_publish.py "$GITHUB_EVENT_PATH" "$RUNNER_TEMP/news-manifest.json" --verify
+      - name: Request the company scan after an internal news dispatch
+        if: >-
+          github.event_name == 'workflow_dispatch' && inputs.publish && inputs.edition_json != '' &&
+          steps.commit.outputs.candidate != '' && vars.GND_COMPANY_RECOVERY_ENABLED == 'true'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          COMPANIES: ${{ vars.GND_COMPANY_RECOVERY_ENABLED }}
+        run: python -m backend.desk_reconcile --after-publication --repair
       - name: Save recovery payload for an interrupted push
         if: failure() && env.GND_PREVIEW != 'true' && steps.base.outputs.sha != ''
         env:
