@@ -2,6 +2,7 @@
 from concurrent.futures import ThreadPoolExecutor
 from html.parser import HTMLParser
 import json
+import os
 import re
 from urllib.parse import parse_qs, urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
@@ -116,7 +117,7 @@ def complete_sentences(paragraphs):
                 yield text
 
 
-def document_evidence(url):
+def document_evidence(url, *, extended=False):
     host = evidence_host(url)
     if not host:
         return None
@@ -129,7 +130,8 @@ def document_evidence(url):
             return None
         page = PageParagraphs(mfa=host == "www.fmprc.gov.cn")
         page.feed(data.decode(response.headers.get_content_charset() or "utf-8", errors="replace"))
-        sentence = next(complete_sentences(page.paragraphs[:14]), "")
+        sentences = complete_sentences(page.paragraphs[:14])
+        sentence = " ".join(list(sentences)[:12]) if extended else next(sentences, "")
         if sentence:
             final_host = evidence_host(response.geturl())
             return {"url": response.geturl(), "label": READABLE_HOSTS[final_host], "text": sentence,
@@ -242,9 +244,28 @@ def enrich_trends(report, request, secret, model):
     if not reading:
         return 0
 
+    context = "medium"
+    if os.getenv("GND_RESEARCH_PROVIDER") == "hybrid":
+        from source_first import enabled, explain
+        context = "low"
+        resolved = set()
+        if enabled():
+            for entry in reading:
+                index = entry["index"]
+                try:
+                    if explain(report["sections"][index]):
+                        resolved.add(index)
+                except Exception as exc:
+                    print("Voices original held", type(exc).__name__)
+                    if isinstance(exc, RuntimeError):
+                        break
+        reading = [row for row in reading if row["index"] not in resolved]
+        print(f"Voices originals qualified={len(resolved)} supplement={len(reading)}")
+        if not reading:
+            return 0
     response = request("responses", {
         "model": model, "store": False, "reasoning": {"effort": "low"},
-        "tools": [{"type": "web_search", "search_context_size": "medium"}],
+        "tools": [{"type": "web_search", "search_context_size": context}],
         "tool_choice": "required", "max_tool_calls": 6, "max_output_tokens": 4800,
         "include": ["web_search_call.action.sources"],
         "instructions": TREND_CONTEXT_INSTRUCTIONS + CONTEXT_INSTRUCTIONS +
@@ -327,6 +348,8 @@ def enrich_trends(report, request, secret, model):
         count += 1
     for row in payload.get("reading") or []:
         if not isinstance(row, dict) or type(row.get("index")) is not int or not 0 <= row["index"] < len(report["sections"]):
+            continue
+        if row["index"] not in {r["index"] for r in reading}:
             continue
         section = report["sections"][row["index"]]
         background = row.get("background")

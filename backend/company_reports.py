@@ -411,6 +411,18 @@ def search_window(history, start, end, secret, *, strict=False, expand=False, re
     base = json.loads(payload["input"])
     queries = market_queries(end) if queries is None else queries
 
+    direct = []
+    if os.getenv("GND_RESEARCH_PROVIDER") == "hybrid" and not research:
+        from source_first import enabled, originals
+        payload["tools"][0]["search_context_size"] = "low"
+        if enabled() and not strict:
+            try:
+                direct = originals(history, start, end, INSTRUCTIONS)
+            except Exception as exc:
+                print("Company intake unavailable", type(exc).__name__)
+            base["recentTitles"].extend(row["title"] for row in direct)
+        print(f"Company search remaining markets={len(queries)} exact={strict}")
+
     def scan(query):
         market, hints = query
         scope = {**base, "market": market, "discoveryHints": hints, "lookbackHours": 1 if strict else lookback}
@@ -423,9 +435,9 @@ def search_window(history, start, end, secret, *, strict=False, expand=False, re
 
     with ThreadPoolExecutor(max_workers=1 if use_kimi else 3) as pool:
         results = list(pool.map(scan, queries))
-    if not any(result is not None for result in results):
+    if not direct and not any(result is not None for result in results):
         raise ValueError("All market searches failed")
-    candidates, sections, buckets = 0, [], []
+    candidates, sections, buckets = len(direct), [], [direct] if direct else []
 
     def qualify(market, result):
         nonlocal candidates

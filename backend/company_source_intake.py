@@ -18,6 +18,12 @@ from xml.etree import ElementTree
 from desk_model import NoRedirect, request_text
 
 FEEDS = (
+    ("NVIDIA", "https://investor.nvidia.com/rss/PressRelease.aspx?LanguageId=1", ("/news/press-release-details/",)),
+    ("Meta", "https://investor.atmeta.com/rss/PressRelease.aspx?LanguageId=1", ("/investor-news/press-release-details/",)),
+    ("Amazon", "https://ir.aboutamazon.com/rss/PressRelease.aspx?LanguageId=1", ("/news-release/news-release-details/",)),
+    ("Costco", "https://investor.costco.com/rss/PressRelease.aspx?LanguageId=1", ("/news/news-details/",)),
+    ("Microsoft", "https://blogs.microsoft.com/feed/", ("/blog/",)),
+    ("Samsung", "https://news.samsung.com/global/feed", ("/global/",)),
     ("Sojitz", "https://www.sojitz.com/en/news/atom_news.xml",
      ("/en/news/article/", "/news/news_file/file/")),
     ("First Hawaiian", "https://ir.fhb.com/rss/news-releases.xml",
@@ -170,9 +176,9 @@ def capture(item, start, end):
             "retrievedAt": datetime.now(timezone.utc).isoformat(), "excerpt": body[start:start + 6500]}
 
 
-def collect(start, end):
+def collect(start, end, feeds=FEEDS, limit=8):
     snapshots, status = [], []
-    for feed in FEEDS:
+    for feed in feeds:
         issuer, url, _ = feed
         row = {"issuer": issuer, "feed": url, "candidates": 0, "captured": 0, "failed": 0}
         try:
@@ -187,7 +193,7 @@ def collect(start, end):
         except (OSError, ValueError, ElementTree.ParseError) as exc:
             row.update(error=type(exc).__name__, httpStatus=getattr(exc, "code", None))
             items = []
-        for item in items:
+        for item in items[:limit]:
             try:
                 if snapshot := capture(item, start, end):
                     snapshots.append(snapshot)
