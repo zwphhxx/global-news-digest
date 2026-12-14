@@ -1,32 +1,41 @@
 {
   "test": false,
-  "batch": "49381941263",
+  "batch": "49394055855",
   "leads": [
     {
-      "feed": "australia-news",
-      "url": "https://www.abc.net.au/news/2026-12-15/vape-disposal-fire-risk/107496616",
-      "title": "Discarded vapes suspected of starting 20ha fire on 40C day",
-      "published": "2026-12-14T19:59:18+00:00",
+      "feed": "cna",
+      "url": "https://www.channelnewsasia.com/world/trump-oil-jinping-china-us-deal-g20-6715966",
+      "title": "Trump says US working on deal to send oil to China",
+      "published": "2026-12-14T21:05:37+00:00",
       "revised": false,
-      "id": "9d6ed8544b038be0",
+      "id": "9240163c60f9d28a",
       "reviewPriority": "A"
     },
     {
-      "feed": "bbc-world",
-      "url": "https://www.bbc.co.uk/news/articles/c6zxvz1k5rneo?at_medium=RSS&at_campaign=rss",
-      "title": "Some UK defence capabilities will soon be at lowest point, military chief warns",
-      "published": "2026-12-14T19:37:42+00:00",
-      "revised": true,
-      "id": "bdbab8922d9deafc",
+      "feed": "verge",
+      "url": "https://www.theverge.com/policy/1055987/epa-archive-deadline-protest-letters",
+      "title": "The EPA is about to pull the plug on 30 years of environmental records",
+      "published": "2026-12-14T20:48:44+00:00",
+      "revised": false,
+      "id": "5f0232e1976d66a9",
       "reviewPriority": "A"
     },
     {
-      "feed": "guardian-environment",
-      "url": "https://www.theguardian.com/environment/2026/dec/14/un-water-conference-scarcity-access",
-      "title": "‘I know what it means to wake up without water’: UN conference shines light on effect of scarcity",
-      "published": "2026-12-14T19:20:29+00:00",
+      "feed": "france24",
+      "url": "https://www.france24.com/en/putin-denies-russian-invasion-of-ukraine-in-speech-to-g20",
+      "title": "Putin denies Russian 'invasion' of Ukraine in speech to G20",
+      "published": "2026-12-14T20:07:37+00:00",
       "revised": false,
-      "id": "aa6b9943197466dc",
+      "id": "303b5e0d391eea28",
+      "reviewPriority": "S"
+    },
+    {
+      "feed": "ars",
+      "url": "https://arstechnica.com/gadgets/2026/12/microsoft-cloud-reliability-woes-continue-with-11-hour-azure-outage/",
+      "title": "A month after declaring \"Code Red,\" Microsoft suffers another outage",
+      "published": "2026-12-14T19:47:27+00:00",
+      "revised": false,
+      "id": "97181b81c82cf152",
       "reviewPriority": "A"
     }
   ],
@@ -181,6 +190,10 @@
     "926d73d337ff90f2",
     "9d6ed8544b038be0",
     "bdbab8922d9deafc",
-    "aa6b9943197466dc"
+    "aa6b9943197466dc",
+    "9240163c60f9d28a",
+    "5f0232e1976d66a9",
+    "303b5e0d391eea28",
+    "97181b81c82cf152"
   ]
 }
