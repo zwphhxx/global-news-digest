@@ -1,5 +1,6 @@
 """Bounded Kimi drafting from issuer documents and approved public statements."""
 from datetime import datetime
+import calendar
 import json
 import os
 import re
@@ -25,9 +26,17 @@ def ask(task, instructions, data):
 
 def supported(task, source, copy, quote):
     if not isinstance(quote, str) or not 24 <= len(quote) <= 480 or quote not in source:
+        print(task, "hold: missing verbatim evidence")
         return False
-    tokens = lambda s: set(re.findall(r"\d+(?:\.\d+)?%?", s.replace(",", "")))
-    if tokens(copy) - tokens(source) or re.search(r"https?://|[<>]", copy):
+    # Recognize English month names and written percent signs, never rescale amounts.
+    numeric_source = re.sub(r"(?<=\d)\s+percent\b", "%", source, flags=re.I)
+    for n in range(1, 13):
+        numeric_source = re.sub(rf"\b({calendar.month_name[n]}|{calendar.month_abbr[n]})\b",
+                                str(n), numeric_source, flags=re.I)
+    def tokens(value):
+        return {v.lstrip("0") or "0" for v in re.findall(r"\d+(?:\.\d+)?%?", value.replace(",", ""))}
+    if tokens(copy) - tokens(numeric_source) or re.search(r"https?://|[<>]", copy):
+        print(task, "hold: number or markup")
         return False
     review = ask(task + "-review",
                  '逐句审查稿件。仅在主体、日期、币种、金额、量级、阶段和归因均有原文支持，且没有'
@@ -36,18 +45,26 @@ def supported(task, source, copy, quote):
     return review.get("supported") is True
 
 
-def company_event(doc, instructions):
+def company_event(doc):
     raw = doc["excerpt"]
-    draft = ask("company-original", instructions.split("只输出 JSON")[0].replace(
-        "使用当地语言和英语独立检索", "只使用所附原文") +
-        ' 本轮只读所附原文，不做外查。返回单个对象，字段 eventId（英文小写短横线）、title、'
-        'paragraphs（2至4段）、published（YYYY-MM-DD）、dateLine（逐字摘录原文日期）、'
-        'quote（支持核心事实的原文连续24至480字符）。数字原样保留，不换算单位，金额保留原币种和英文量级。'
-        '公告仅有活动预告、营销、观点或缺少关键证据则跳过。', doc)
     stamp = datetime.fromisoformat(doc["publishedAt"])
-    if (draft.get("published") != stamp.date().isoformat() or not draft.get("dateLine")
-            or draft["dateLine"] not in raw or not isinstance(draft.get("paragraphs"), list)):
+    day = stamp.date()
+    formats = ("%b. %d, %Y", "%B %d, %Y", "%b %d, %Y", "%Y-%m-%d", "%B %d %Y", "%Y年%m月%d日")
+    dates = [day.strftime(f) for f in formats]
+    dates += [v.replace(" 0", " ") for v in dates]
+    dateline = next((v for v in dates if v in raw[:1200]), None)
+    if not dateline:
+        print("Company hold: missing dated original")
         return None
+    draft = ask("company-original",
+        '只读所附公司原文，写中文财经稿，须有实质进展。只输出一个对象，字段 eventId（英文小写短横线）、'
+        'title（公司名开头）、paragraphs（2至4个中文段落，写新增事实、业务影响和待确认事项）、'
+        'quote（从正文逐字复制连续一段英文证据，至少30至最多300字符。不能省略、改写或拼接）。'
+        '数字和货币保留原文表达如 $74.36 billion，不得换算。区分签约和交割、预测与实现。'
+        '纯营销或评论不写。不要使用网址、Markdown、引文标记。', doc)
+    if not isinstance(draft.get("paragraphs"), list) or draft.get("published", day.isoformat()) != day.isoformat():
+        return None
+    draft.update(published=day.isoformat(), dateLine=dateline)
     copy = "\n".join([draft["title"], *draft["paragraphs"]])
     if not supported("company-original", raw, copy, draft.get("quote")):
         return None
@@ -56,7 +73,7 @@ def company_event(doc, instructions):
             "sources": [{"url": doc["url"], "label": doc["issuer"], "role": "primary"}]}
 
 
-def originals(history, start, end, instructions, *, lookback=24):
+def originals(history, start, end, *, lookback=24):
     from concurrent.futures import ThreadPoolExecutor
     from company_source_intake import collect, FEEDS
     from company_reports import safe_document, dated_primary, make_sections
@@ -67,7 +84,7 @@ def originals(history, start, end, instructions, *, lookback=24):
     rows = []
     for d in docs[:3]:
         try:
-            item = company_event(d, instructions)
+            item = company_event(d)
             keys = {safe_document(d["url"])}
             if item and dated_primary(item, keys):
                 rows.extend(make_sections([item], keys, [*history, {"sections": rows}], end, lookback=lookback))

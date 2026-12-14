@@ -70,6 +70,8 @@ jobs:
               commit --allow-empty -m 'Initialize publication state'
             git -C "$state" push -u origin gnd-publication-state
           fi
+      - name: Enable PDF disclosure reading
+        run: command -v pdftotext || (sudo apt-get update && sudo apt-get install -y poppler-utils) || echo "PDF unavailable, retain search fallback"
       - name: Reconcile company windows and publish frozen packages
         env:
           GH_TOKEN: ${{ github.token }}

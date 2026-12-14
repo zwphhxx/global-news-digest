@@ -58,9 +58,9 @@ class SourceFirst(unittest.TestCase):
                  "published":"2026-12-12", "dateLine":"December 12, 2026", "quote":quote,
                  "sources":[{"url":"https://other.org"}]}
         with patch.object(route, "ask", side_effect=[draft, {"supported":True}]):
-            self.assertEqual(route.company_event(doc, "")["sources"][0]["url"], doc["url"])
+            self.assertEqual(route.company_event(doc)["sources"][0]["url"], doc["url"])
         with patch.object(route, "ask", return_value=dict(draft, published="2026-12-09")):
-            self.assertIsNone(route.company_event(doc, ""))
+            self.assertIsNone(route.company_event(doc))
 
     def test_uncovered_markets_and_exact_recovery_still_search(self):
         from datetime import datetime, timedelta, timezone

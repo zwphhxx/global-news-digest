@@ -417,7 +417,7 @@ def search_window(history, start, end, secret, *, strict=False, expand=False, re
         payload["tools"][0]["search_context_size"] = "low"
         if enabled() and not strict:
             try:
-                direct = originals(history, start, end, INSTRUCTIONS)
+                direct = originals(history, start, end)
             except Exception as exc:
                 print("Company intake unavailable", type(exc).__name__)
             base["recentTitles"].extend(row["title"] for row in direct)
