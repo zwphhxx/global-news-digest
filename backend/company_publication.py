@@ -13,7 +13,7 @@ from time import monotonic, sleep, time_ns
 from urllib.request import urlopen
 
 from check_release import assets
-from company_reports import ROOT, fill_company_photos, issue_id, make_report, read_reports, search_window
+from company_reports import CompanySearchUnavailable, ROOT, fill_company_photos, issue_id, make_report, read_reports, search_window
 from content_items import correct_report, correction_rows
 from edition_validation import timestamp
 from publication import GitPublication, Store, persist_git_state, publish_next
@@ -61,7 +61,7 @@ def collect_one(store, directory, windows, trigger, secret):
         receipt = receipt_for(store, run_id)
         attempts = receipt.get("attempts", 0)
         if (issue_id(end) in existing or receipt.get("packetHash") or receipt.get("scopeComplete")
-            or attempts >= (2 if trigger == "recover" else 1)):
+                or (trigger != "backfill" and attempts >= (2 if trigger == "recover" else 1))):
             continue
         collection_record(store, run_id, start, end, trigger, attempts + 1)
         persist_git_state(store)
@@ -69,14 +69,26 @@ def collect_one(store, directory, windows, trigger, secret):
         try:
             recent = [receipt_for(store, window_id(end - timedelta(hours=i))) for i in (1, 2)]
             expand = all(row and (row.get("selected") or 0) < 5 for row in recent)
-            candidates, sections = search_window(history, start, end, secret,
-                                                 strict=trigger in {"backfill", "recover"}, expand=expand)
+            # The three-hour probe interval applies only to provider evidence failures.
+            # Original documents still run through the hourly collection path.
+            provider_failed = any(
+                row.get("failureStage") == "kimi-search-evidence" for row in [receipt, *recent]
+            )
+            candidates, sections = search_window(
+                history, start, end, secret, strict=trigger in {"backfill", "recover"}, expand=expand,
+                skip_kimi_search=provider_failed and trigger != "backfill", report_kimi_failure=True,
+            )
+        except CompanySearchUnavailable:
+            collection_record(store, run_id, start, end, trigger, attempts + 1, failure="kimi-search-evidence")
+            persist_git_state(store)
+            return False
         except Exception:
             collection_record(store, run_id, start, end, trigger, attempts + 1, failure="source-search")
             persist_git_state(store)
             raise
+        failure = receipt.get("failureStage") if provider_failed and not sections and trigger != "backfill" else None
         collection_record(store, run_id, start, end, trigger, attempts + 1,
-                          finished=True, candidates=candidates, selected=len(sections))
+                          finished=True, candidates=candidates, selected=len(sections), failure=failure)
         if sections:
             pending = [section.get("articleId") or section["eventId"] for section in sections]
             store.freeze(run_id, "company", make_report(start, end, sections), None, pending)

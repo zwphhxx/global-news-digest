@@ -8,7 +8,7 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "backend"))
 from company_publication import collect_due, collect_one, collect_photos, due_windows, read_public, window_id
-from company_reports import ROOT, filing_document, make_report, within_window
+from company_reports import CompanySearchUnavailable, ROOT, filing_document, make_report, within_window
 from edition_validation import timestamp
 from publication import Store
 
@@ -78,6 +78,20 @@ class CompanyRecovery(unittest.TestCase):
                 self.assertEqual(packet["payload"]["sections"], [self.section])
                 self.assertFalse(collect_one(store, directory, windows, "recover", "test"))
                 self.assertEqual(search.call_count, 2)
+
+    def test_search_backoff_preserves_failure_and_still_revisits_originals(self):
+        with TemporaryDirectory() as temp, patch("company_publication.persist_git_state"), patch(
+                "company_publication.search_window", side_effect=[CompanySearchUnavailable, (0, []), (1, [self.section])]
+        ) as search:
+            root = Path(temp)
+            store = Store(root / "state")
+            windows = [(self.start, self.end)]
+            self.assertFalse(collect_one(store, root, windows, "schedule", "test"))
+            self.assertFalse(collect_one(store, root, windows, "recover", "test"))
+            self.assertTrue(search.call_args.kwargs["skip_kimi_search"])
+            self.assertEqual(store.run(window_id(self.end))["failureStage"], "kimi-search-evidence")
+            self.assertTrue(collect_one(store, root, windows, "backfill", "test"))
+            self.assertFalse(search.call_args.kwargs["skip_kimi_search"])
 
     def test_readback_requires_archive_and_matching_independent_article(self):
         section = {key: value for key, value in self.section.items() if key != "photo"}

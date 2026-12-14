@@ -73,7 +73,7 @@ def company_event(doc):
             "sources": [{"url": doc["url"], "label": doc["issuer"], "role": "primary"}]}
 
 
-def originals(history, start, end, *, lookback=24):
+def originals(history, start, end, *, lookback=24, exact_time=False):
     from concurrent.futures import ThreadPoolExecutor
     from company_source_intake import collect, FEEDS
     from company_reports import safe_document, dated_primary, make_sections
@@ -82,12 +82,18 @@ def originals(history, start, end, *, lookback=24):
         results = pool.map(lambda feed: collect(start, end, [feed], limit=2), FEEDS)
         docs = [d for result in results for d in result["evidence"] if safe_document(d["url"]) not in seen]
     rows = []
+    if exact_time:
+        docs = [doc for doc in docs if doc.get("dateSource") == doc["url"]]
     for d in docs[:3]:
         try:
             item = company_event(d)
             keys = {safe_document(d["url"])}
             if item and dated_primary(item, keys):
-                rows.extend(make_sections([item], keys, [*history, {"sections": rows}], end, lookback=lookback))
+                if exact_time:
+                    # Catch-up requires a timestamp printed on the original itself.
+                    item["publishedAt"] = d["publishedAt"]
+                rows.extend(make_sections([item], keys, [*history, {"sections": rows}], end,
+                                          exact_time=exact_time, lookback=lookback))
         except (ValueError, TypeError, RuntimeError, OSError, KeyError, AttributeError) as exc:
             print("Company original held", type(exc).__name__)
             if isinstance(exc, RuntimeError):
