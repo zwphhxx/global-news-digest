@@ -115,3 +115,13 @@ class OptimizationChecks(TestCase):
             result = watcher.legacy_batches({"123.json", "456.json"}, now.isoformat())
         self.assertEqual(result, {"123.json": "test"})
 
+    @patch.dict(os.environ, {"COMPANIES": "true"})
+    def test_cloud_publication_checks_latest_closed_company_window(self):
+        now = datetime(2026, 12, 14, 17, 9, tzinfo=timezone.utc)
+        watcher = Reconcile("owner/repo", now, True)
+        with patch.object(watcher, "missing_slot") as slot:
+            watcher.companies(after_publication=True)
+        slot.assert_called_once_with("collect-companies.yml", "gnd-publication-state:runs",
+                                     "company-20261214-170000z.json", now.replace(minute=0),
+                                     "-f", "recover=true", read_receipt=True)
+

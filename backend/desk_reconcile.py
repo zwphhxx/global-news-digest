@@ -97,12 +97,13 @@ class Reconcile:
         return self.missing_slot("collect-voices.yml", "main:content/voices",
                                  end.strftime("voices-%Y%m%dt%Hz.json"), end + timedelta(minutes=43))
 
-    def companies(self):
+    def companies(self, *, after_publication=False):
         if os.getenv("COMPANIES") != "true":
             return "disabled"
-        end = (self.now - timedelta(minutes=40)).replace(minute=0, second=0, microsecond=0)
+        grace = timedelta() if after_publication else timedelta(minutes=40)
+        end = (self.now - grace).replace(minute=0, second=0, microsecond=0)
         return self.missing_slot("collect-companies.yml", "gnd-publication-state:runs",
-                                 end.strftime("company-%Y%m%d-%H0000z.json"), end + timedelta(minutes=40),
+                                 end.strftime("company-%Y%m%d-%H0000z.json"), end + grace,
                                  "-f", "recover=true", read_receipt=True)
 
     def legacy_batches(self, missing, since):
@@ -166,11 +167,16 @@ class Reconcile:
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--out", type=Path, required=True)
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--out", type=Path)
+    mode.add_argument("--after-publication", action="store_true")
     parser.add_argument("--repair", action="store_true")
     args = parser.parse_args()
     now = datetime.now(timezone.utc)
     checker = Reconcile(os.environ["GITHUB_REPOSITORY"], now, args.repair)
+    if args.after_publication:
+        print("Company coverage after publication", checker.companies(after_publication=True))
+        return
     result = {"asOf": now.isoformat(), "mode": "repair" if args.repair else "observe"}
     errors = []
     for check in (checker.deployment, checker.voices, checker.companies, checker.major_review):
