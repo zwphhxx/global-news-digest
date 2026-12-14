@@ -1,0 +1,92 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261214t0500z",
+  "label": "12月14日 13:00",
+  "windowStart": "2026-12-14T04:17:00+00:00",
+  "windowEnd": "2026-12-14T05:00:00+00:00",
+  "publishedAt": "2026-12-14T05:00:05+00:00",
+  "stories": [
+    {
+      "id": "bangkok-pm25-work-from-home-dec14-15-2026",
+      "title": "曼谷11区细颗粒物超标，市府倡议居家办公两天",
+      "level": "B",
+      "channel": "环境与气候",
+      "region": "东南亚",
+      "source": "亚洲新闻台（CNA）",
+      "url": "https://www.channelnewsasia.com/asia/bangkok-air-quality-pollution-work-home-6713936",
+      "event": "2026-12-14",
+      "reported": "2026-12-14",
+      "crossWindow": true,
+      "topic": {
+        "id": "bangkok-air-pollution",
+        "label": "曼谷空气污染治理"
+      },
+      "update": "12月14日上午，曼谷11个区的细颗粒物浓度超过泰国安全阈值。市政府呼吁有条件的单位于14日至15日安排居家办公。",
+      "summary": "曼谷市政府建议机关、企业及教育机构在条件允许时安排两天居家办公。市府希望在16日预计空气流通转弱前，减少通勤带来的车辆排放。",
+      "status": "措施为倡议，直接面向公众提供服务的机构可豁免。",
+      "watch": "关注16日实测的颗粒物浓度及市府是否扩大限制。",
+      "evidence": "CNA援引曼谷市政府14日上午数据，曼谷邮报援引市长说明措施和天气背景。",
+      "sources": [
+        {
+          "name": "曼谷邮报｜市长说明",
+          "url": "https://www.bangkokpost.com/thailand/general/3371619/bma-urges-workfromhome-on-dec-1415-to-curb-pm25-surge"
+        },
+        {
+          "name": "海峡时报｜市府应对措施",
+          "url": "https://www.straitstimes.com/asia/se-asia/bangkok-calls-for-two-days-of-working-from-home-as-air-quality-remains-unhealthy"
+        }
+      ],
+      "sections": [
+        {
+          "title": "11区超过泰国阈值",
+          "paragraphs": [
+            "CNA援引曼谷市政府通报称，12月14日上午有11个区的PM2.5浓度超过每立方米37.5微克。市府建议居民减少开私家车，改乘公共交通，并减少产生烟尘的活动。"
+          ],
+          "sourceUrls": [
+            "https://www.channelnewsasia.com/asia/bangkok-air-quality-pollution-work-home-6713936"
+          ]
+        },
+        {
+          "title": "市府希望在弱风到来前降低排放",
+          "paragraphs": [
+            "曼谷邮报援引市长称，14日至16日预计风力较弱。市府希望提前两天减少通勤排放。空气流通减弱时，即便排放没有增加，细颗粒物也可能在近地面积聚。直接面向公众提供服务的机构可维持原有安排。"
+          ],
+          "sourceUrls": [
+            "https://www.channelnewsasia.com/asia/bangkok-air-quality-pollution-work-home-6713936",
+            "https://www.bangkokpost.com/thailand/general/3371619/bma-urges-workfromhome-on-dec-1415-to-curb-pm25-surge",
+            "https://www.straitstimes.com/asia/se-asia/bangkok-calls-for-two-days-of-working-from-home-as-air-quality-remains-unhealthy"
+          ]
+        }
+      ],
+      "glossary": [
+        {
+          "term": "细颗粒物",
+          "aliases": [
+            "PM2.5"
+          ],
+          "definition": "空气动力学直径不超过2.5微米的颗粒物。",
+          "url": "https://zh.wikipedia.org/wiki/细颗粒物"
+        }
+      ]
+    }
+  ],
+  "story_ids": [
+    "bangkok-pm25-work-from-home-dec14-15-2026"
+  ],
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 1,
+    "C": 0
+  },
+  "total": 1,
+  "crossWindowCount": 1,
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 1
+  },
+  "coverage": {
+    "status": "partial",
+    "watermarkAdvanced": false
+  }
+}
