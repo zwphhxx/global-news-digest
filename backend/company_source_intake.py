@@ -14,6 +14,7 @@ from urllib.parse import urlsplit
 from urllib.error import HTTPError
 from urllib.request import Request, build_opener
 from xml.etree import ElementTree
+from zoneinfo import ZoneInfo
 
 from desk_model import NoRedirect, request_text
 
@@ -33,8 +34,14 @@ USER_AGENT = "GlobalNewsDigest evidence collection (https://github.com/zwphhxx/g
 MAX_DOCUMENT = 5_000_000
 MAX_FEED = 500_000
 FHB_LIST = "https://ir.fhb.com/news-releases"
+FHB_NEWSROOM = "https://www.fhb.com/en/about-us/newsroom"
 FHB_LINK = re.compile(
     r'<a\s+href="(/news-releases/news-release-details/[^"?#]+)"[^>]*>(.*?)</a>\s*<time[^>]*>(.*?)</time>',
+    re.I | re.S,
+)
+FHB_NEWSROOM_ENTRY = re.compile(
+    r'>\s*([A-Za-z]+\s+\d{1,2},\s+\d{4})\s*-\s*</span>\s*'
+    r'<a\s+href="(?:/en)?/about-us/newsroom/(\d{4}-press-release/news-release/\d{6})"[^>]*>(.*?)</a>',
     re.I | re.S,
 )
 PUBLISHED_META = re.compile(r'"datePublished"\s*:\s*"([^"]+)"')
@@ -151,7 +158,29 @@ def html_listing(start, end):
                "url": "https://ir.fhb.com" + relative, "feed": FHB_LIST}
 
 
-def capture(item, start, end):
+def newsroom_listing(start, end):
+    hawaii = ZoneInfo("Pacific/Honolulu")
+    first, last = start.astimezone(hawaii).date(), end.astimezone(hawaii).date()
+    for year in sorted({first.year, last.year}):
+        listing = f"{FHB_NEWSROOM}/{year}-press-releases"
+        raw, mime, charset = fetch(listing, MAX_FEED)
+        if mime not in ("text/html", "application/xhtml+xml"):
+            raise ValueError("Expected the issuer's newsroom archive")
+        entries = FHB_NEWSROOM_ENTRY.findall(raw.decode(charset, "replace"))
+        if not entries:
+            raise ValueError("Issuer newsroom archive has no release links")
+        for date_text, link, title_html in entries:
+            release_day = datetime.strptime(normalized(date_text), "%B %d, %Y").date()
+            expected = f"{release_day.year}-press-release/news-release/{release_day:%m%d%y}"
+            if not first <= release_day <= last or link != expected:
+                continue
+            title = DocumentText()
+            title.feed(title_html)
+            yield {"issuer": "First Hawaiian", "title": normalized("".join(title.parts)),
+                   "url": f"{FHB_NEWSROOM}/{link}", "feed": listing, "publishedDay": release_day.isoformat()}
+
+
+def capture(item, start, end, *, allow_date=False):
     try:
         body, source_hash, timestamp = read_original(item["url"])
     except HTTPError as error:
@@ -163,7 +192,7 @@ def capture(item, start, end):
         body, source_hash, timestamp = read_original(fallback)
         item = {**item, "url": fallback}
 
-    if not item.get("publishedAt"):
+    if not item.get("publishedAt") and not (allow_date and item.get("publishedDay") and not timestamp):
         published = datetime.fromisoformat(timestamp or "")
         if not published.tzinfo:
             raise ValueError("Original publication time has no timezone")
@@ -195,7 +224,7 @@ def capture(item, start, end):
             "retrievedAt": datetime.now(timezone.utc).isoformat(), "excerpt": body[start:start + 6500]}
 
 
-def collect(start, end, feeds=FEEDS, limit=8):
+def collect(start, end, feeds=FEEDS, limit=8, *, allow_date=False):
     snapshots, status = [], []
     for feed in feeds:
         issuer, url, _ = feed
@@ -207,14 +236,20 @@ def collect(start, end, feeds=FEEDS, limit=8):
                 if issuer != "First Hawaiian" or exc.code not in (403, 429, 503):
                     raise
                 row.update(rssStatus=exc.code, discoverySource=FHB_LIST)
-                items = list(html_listing(start, end))
+                try:
+                    items = list(html_listing(start, end))
+                except HTTPError as listing_error:
+                    if listing_error.code not in (403, 429, 503):
+                        raise
+                    row.update(investorListingStatus=listing_error.code, discoverySource=FHB_NEWSROOM)
+                    items = list(newsroom_listing(start, end))
             row["candidates"] = len(items)
         except (OSError, ValueError, ElementTree.ParseError) as exc:
             row.update(error=type(exc).__name__, httpStatus=getattr(exc, "code", None))
             items = []
         for item in items[:limit]:
             try:
-                if snapshot := capture(item, start, end):
+                if snapshot := capture(item, start, end, allow_date=allow_date):
                     snapshots.append(snapshot)
                     row["captured"] += 1
             except (OSError, ValueError, subprocess.SubprocessError) as exc:

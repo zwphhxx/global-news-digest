@@ -47,8 +47,7 @@ def supported(task, source, copy, quote):
 
 def company_event(doc):
     raw = doc["excerpt"]
-    stamp = datetime.fromisoformat(doc["publishedAt"])
-    day = stamp.date()
+    day = datetime.fromisoformat(doc.get("publishedAt") or doc["publishedDay"]).date()
     formats = ("%b. %d, %Y", "%B %d, %Y", "%b %d, %Y", "%Y-%m-%d", "%B %d %Y", "%Y年%m月%d日")
     dates = [day.strftime(f) for f in formats]
     dates += [v.replace(" 0", " ") for v in dates]
@@ -79,7 +78,7 @@ def originals(history, start, end, *, lookback=24, exact_time=False):
     from company_reports import safe_document, dated_primary, make_sections
     seen = {safe_document(s["url"]) for r in history for row in r["sections"] for s in row["sources"]}
     with ThreadPoolExecutor(max_workers=4) as pool:
-        results = pool.map(lambda feed: collect(start, end, [feed], limit=2), FEEDS)
+        results = pool.map(lambda feed: collect(start, end, [feed], limit=2, allow_date=not exact_time), FEEDS)
         docs = [d for result in results for d in result["evidence"] if safe_document(d["url"]) not in seen]
     rows = []
     if exact_time:

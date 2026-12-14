@@ -1,5 +1,6 @@
 import json
 import os
+from datetime import datetime, timezone
 from pathlib import Path
 import sys
 import unittest
@@ -12,6 +13,7 @@ try:
     import company_reports
     import cloud_publish
     import collect_voices
+    import company_source_intake as intake
     import desk_model
 finally:
     sys.path.pop(0)
@@ -63,6 +65,21 @@ class SourceFirst(unittest.TestCase):
             self.assertEqual(route.company_event(doc)["sources"][0]["url"], doc["url"])
         with patch.object(route, "ask", return_value=dict(draft, published="2026-12-09")):
             self.assertIsNone(route.company_event(doc))
+
+    def test_official_newsroom_date_is_usable_without_inventing_an_hour(self):
+        start = datetime(2026, 12, 11, 16, tzinfo=timezone.utc)
+        end = start.replace(hour=17)
+        listing = (b'<p><span>December 11, 2026 - </span>'
+                   b'<a href="/about-us/newsroom/2026-press-release/news-release/121126">'
+                   b'<span>First Hawaiian announces regulatory approvals</span></a></p>')
+        body = "First Hawaiian announces regulatory approvals. December 11, 2026. " * 5
+        with patch.object(intake, "fetch", return_value=(listing, "text/html", "utf-8")), patch.object(
+                intake, "read_original", return_value=(body, "digest", None)):
+            item, = intake.newsroom_listing(start, end)
+            self.assertEqual(item["url"], intake.FHB_NEWSROOM + "/2026-press-release/news-release/121126")
+            self.assertEqual(intake.capture(item, start, end, allow_date=True)["publishedDay"], "2026-12-11")
+            with self.assertRaises(ValueError):
+                intake.capture(item, start, end)
 
     def test_uncovered_markets_and_exact_recovery_still_search(self):
         from datetime import datetime, timedelta, timezone
