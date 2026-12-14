@@ -1,0 +1,41 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261214t1413z",
+  "windowStart": "2026-12-14T13:13:00+00:00",
+  "windowEnd": "2026-12-14T14:13:00+00:00",
+  "publishedAt": "2026-12-14T14:13:59.112192+00:00",
+  "label": "12月14日 22:13",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 1,
+    "C": 0
+  },
+  "total": 1,
+  "story_ids": [
+    "brief-44c6903641863c8d"
+  ],
+  "stories": [
+    {
+      "title": "加拿大11月通胀率降至2.4%，汽油价格创2020年以来最大月度跌幅",
+      "summary": "加拿大统计局周一公布的数据显示，11月全国通胀率同比上涨2.4%。汽油价格环比下降13.6%，创2020年4月以来最大月度跌幅，同比涨幅由10月的30.9%放缓至11.1%；食品杂货价格同比上涨1.5%，低于10月的2%。",
+      "source": "CBC News",
+      "channel": "商业",
+      "region": "加拿大",
+      "crossWindow": false,
+      "id": "brief-44c6903641863c8d",
+      "level": "B",
+      "url": "https://www.cbc.ca/news/business/cpi-inflation-november-9.7460429?cmp=rss",
+      "sources": [
+        {
+          "label": "CBC News",
+          "url": "https://www.cbc.ca/news/business/cpi-inflation-november-9.7460429?cmp=rss"
+        }
+      ]
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 1
+  }
+}
