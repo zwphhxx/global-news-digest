@@ -1,0 +1,318 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261214t1718z",
+  "windowStart": "2026-12-14T17:04:00+00:00",
+  "windowEnd": "2026-12-14T17:18:00+00:00",
+  "publishedAt": "2026-12-14T17:18:16+00:00",
+  "label": "12月15日 01:18",
+  "counts": {
+    "S": 0,
+    "A": 2,
+    "B": 0,
+    "C": 0
+  },
+  "total": 2,
+  "story_ids": [
+    "russia-orders-three-holiday-ceasefires-20261214",
+    "france-government-survives-four-confidence-votes-20261214"
+  ],
+  "stories": [
+    {
+      "id": "russia-orders-three-holiday-ceasefires-20261214",
+      "level": "A",
+      "channel": "国际新闻",
+      "region": "欧洲",
+      "title": "俄军下令实施三段节日停火，首段覆盖12月24日至26日",
+      "summary": "俄罗斯国防部12月14日宣布，俄军已接令在整条接触线及对乌纵深打击中实施三段各48小时的停火，分别覆盖12月24日至26日、12月31日至1月2日和1月6日至8日。乌克兰此前已公开支持美国提出的三段日期，但截至截稿时尚未就俄方这份新命令公布执行细则；停火能否生效仍须以双方实际行动核验。",
+      "source": "俄罗斯国防部、乌克兰总统办公室、美联社、路透社",
+      "url": "https://t.me/mod_russia/69881",
+      "reported": "2026-12-14",
+      "reportedAt": "2026-12-14T13:00:00Z",
+      "event": "俄罗斯国防部公布三段节日停火的正式部队命令",
+      "topic": {
+        "id": "russia-ukraine-war",
+        "label": "俄乌战争"
+      },
+      "eventIdentity": {
+        "subject": "俄乌三段节日停火安排",
+        "action": "俄罗斯国防部命令俄军在三段日期停火并停止对乌纵深打击",
+        "date": "2026-12-14",
+        "sourceUrl": "https://t.me/mod_russia/69881"
+      },
+      "updateId": "russia-holiday-ceasefire-orders-20261214",
+      "status": "俄方已公布部队命令；乌方此前原则支持三段日期，具体协调和实际履行仍待核验。",
+      "update": "相较12月11日的领导人表态和日期磋商，本次新增俄国防部正式列明三段时间、适用武器范围及部队命令。",
+      "watch": "乌克兰是否公布对等命令或协调机制、三段停火是否按时生效、双方是否报告违规，以及停火后能否延续更长期谈判。",
+      "impactScope": "俄方命令覆盖其军队在整条接触线的炮火及对乌纵深的导弹、航空、远程精确武器和无人机打击。俄方同时保留在其认定乌军违规或袭击俄境内目标时回应的条件；这不是永久停火或和平协议。",
+      "impact": "若双方执行，三个窗口可短暂降低前线和城市遭远程打击的风险，并为平民活动及可能的外交接触提供时间。但单方公布的命令不能证明届时战斗一定停止，执行结果需逐段核验。",
+      "background": "美国总统特朗普此前在与俄乌领导人通话后提出节日停火。乌克兰总统泽连斯基12月11日表示支持三段日期并称团队将继续协调；此前俄方公开确认的重点是新年和东正教圣诞窗口。",
+      "why": "这是从政治表态转为俄军正式命令的实质增量，并新增覆盖12月24日至26日的第一段安排。",
+      "evidence": "俄罗斯国防部官方Telegram逐项列出三段莫斯科时间、适用的武器和回应条件；乌克兰总统办公室此前确认支持相同三段日期；美联社、路透社和乌克兰真理报独立核对了俄方命令，并均把实际执行列为待观察事项。",
+      "frontPage": {
+        "scope": "international",
+        "reason": "俄乌双方此前均原则支持节日停火日期，俄方现已发布正式部队命令，但执行仍待核验。",
+        "material": true,
+        "systemic": false
+      },
+      "glossary": [
+        {
+          "term": "停火",
+          "aliases": [
+            "休战"
+          ],
+          "definition": "交战方在约定时间或范围内停止敌对行动的安排，可以是临时措施，也可以作为后续谈判的一部分。",
+          "url": "https://zh.wikipedia.org/wiki/%E5%81%9C%E7%81%AB"
+        }
+      ],
+      "photo": {
+        "kind": "reference-photo",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/9/94/Christmas_tree_in_Kyiv%2C_2020.jpg",
+        "width": 1600,
+        "height": 1030,
+        "alt": "乌克兰基辅夜间点亮的圣诞树",
+        "label": "资料图 · 基辅圣诞树（2020年，非本次停火现场）",
+        "credit": "KressInsel／Wikimedia Commons",
+        "license": "CC BY-SA 4.0，原图",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Christmas_tree_in_Kyiv,_2020.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Christmas_tree_in_Kyiv,_2020.jpg"
+      },
+      "sources": [
+        {
+          "name": "俄罗斯国防部｜三段节日停火命令",
+          "url": "https://t.me/mod_russia/69881"
+        },
+        {
+          "name": "乌克兰总统办公室｜乌方支持三段日期并继续协调",
+          "url": "https://www.president.gov.ua/en/news/prezidenti-ukrayini-ta-ssha-obgovorili-obmin-polonenimi-i-pr-107789"
+        },
+        {
+          "name": "美联社｜俄方命令、范围及回应条件",
+          "url": "https://apnews.com/article/cfb9b9cb8f9743284b4db78fe8a37f8f"
+        },
+        {
+          "name": "路透社｜三段日期及美方推动背景",
+          "url": "https://www.reuters.com/world/europe/russia-says-it-will-observe-ukraine-ceasefire-western-christmas-december-24-25-2026-12-14/"
+        },
+        {
+          "name": "乌克兰真理报｜乌方媒体核对俄国防部命令",
+          "url": "https://www.pravda.com.ua/eng/news/2026/12/14/8067689/"
+        }
+      ],
+      "contextSources": {
+        "background": [
+          "https://www.president.gov.ua/en/news/prezidenti-ukrayini-ta-ssha-obgovorili-obmin-polonenimi-i-pr-107789",
+          "https://apnews.com/article/cfb9b9cb8f9743284b4db78fe8a37f8f"
+        ],
+        "why": [
+          "https://t.me/mod_russia/69881",
+          "https://www.reuters.com/world/europe/russia-says-it-will-observe-ukraine-ceasefire-western-christmas-december-24-25-2026-12-14/"
+        ],
+        "impactScope": [
+          "https://t.me/mod_russia/69881",
+          "https://apnews.com/article/cfb9b9cb8f9743284b4db78fe8a37f8f"
+        ],
+        "impact": [
+          "https://www.president.gov.ua/en/news/prezidenti-ukrayini-ta-ssha-obgovorili-obmin-polonenimi-i-pr-107789",
+          "https://www.pravda.com.ua/eng/news/2026/12/14/8067689/"
+        ],
+        "evidence": [
+          "https://t.me/mod_russia/69881",
+          "https://www.president.gov.ua/en/news/prezidenti-ukrayini-ta-ssha-obgovorili-obmin-polonenimi-i-pr-107789",
+          "https://apnews.com/article/cfb9b9cb8f9743284b4db78fe8a37f8f",
+          "https://www.reuters.com/world/europe/russia-says-it-will-observe-ukraine-ceasefire-western-christmas-december-24-25-2026-12-14/"
+        ]
+      },
+      "sections": [
+        {
+          "title": "三段时间和适用范围首次写入俄军命令",
+          "paragraphs": [
+            "俄罗斯国防部称，联合部队集团已经接到命令，在整条接触线完全停火，并停止对乌克兰纵深目标的打击。三段时间均按莫斯科时间计算：12月24日00:01至26日00:01、12月31日00:01至2027年1月2日00:01，以及1月6日00:01至8日00:01。",
+            "俄方列明暂停炮火、导弹部队和航空兵打击、各类远程精确武器及无人机攻击。命令同时规定，若俄方认定乌军违反停火或打击俄罗斯境内居民点和设施，俄军将作出回应，因此停火并非无条件或不可撤回。"
+          ],
+          "sourceUrls": [
+            "https://t.me/mod_russia/69881",
+            "https://apnews.com/article/cfb9b9cb8f9743284b4db78fe8a37f8f",
+            "https://www.reuters.com/world/europe/russia-says-it-will-observe-ukraine-ceasefire-western-christmas-december-24-25-2026-12-14/"
+          ]
+        },
+        {
+          "title": "乌方此前支持日期，实际执行仍需逐段核验",
+          "paragraphs": [
+            "乌克兰总统办公室12月11日公布，泽连斯基在与特朗普通话后支持圣诞和新年节日停火，并列出与俄方此次命令相同的三段日期，当时的表述是双方团队仍将协调安排。俄方新命令使日期和俄军适用范围更明确，但不等于双方已发布共同执行文本。",
+            "美联社与乌克兰真理报均将重点放在停火能否落实。此前俄乌曾出现短期停火主张与实际交火互相冲突的情况；本次应分别核对三个窗口内的前线炮火、远程打击和双方违规通报，不能把命令公布直接写成战事已经停止。"
+          ],
+          "sourceUrls": [
+            "https://www.president.gov.ua/en/news/prezidenti-ukrayini-ta-ssha-obgovorili-obmin-polonenimi-i-pr-107789",
+            "https://apnews.com/article/cfb9b9cb8f9743284b4db78fe8a37f8f",
+            "https://www.pravda.com.ua/eng/news/2026/12/14/8067689/"
+          ]
+        }
+      ],
+      "paragraphs": [
+        "俄罗斯国防部称，联合部队集团已经接到命令，在整条接触线完全停火，并停止对乌克兰纵深目标的打击。三段时间均按莫斯科时间计算：12月24日00:01至26日00:01、12月31日00:01至2027年1月2日00:01，以及1月6日00:01至8日00:01。",
+        "俄方列明暂停炮火、导弹部队和航空兵打击、各类远程精确武器及无人机攻击。命令同时规定，若俄方认定乌军违反停火或打击俄罗斯境内居民点和设施，俄军将作出回应，因此停火并非无条件或不可撤回。",
+        "乌克兰总统办公室12月11日公布，泽连斯基在与特朗普通话后支持圣诞和新年节日停火，并列出与俄方此次命令相同的三段日期，当时的表述是双方团队仍将协调安排。俄方新命令使日期和俄军适用范围更明确，但不等于双方已发布共同执行文本。",
+        "美联社与乌克兰真理报均将重点放在停火能否落实。此前俄乌曾出现短期停火主张与实际交火互相冲突的情况；本次应分别核对三个窗口内的前线炮火、远程打击和双方违规通报，不能把命令公布直接写成战事已经停止。"
+      ],
+      "crossWindow": true
+    },
+    {
+      "id": "france-government-survives-four-confidence-votes-20261214",
+      "level": "A",
+      "channel": "国际新闻",
+      "region": "欧洲",
+      "title": "法国政府连续挺过4项不信任动议，2027年预算仍未走完程序",
+      "summary": "法国国民议会12月14日先后否决4项针对政府动用宪法第49条第3款推进社保预算和国家预算的不信任动议，赞成票分别为130、172、125和166票，均未达到倒阁门槛。总理勒科尔尼随后又就两项预算的后续部分承担政府责任，反对派当日再提交4项动议，因此政府留任并不等于2027年预算已经最终通过。",
+      "source": "法国国民议会、路透社",
+      "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10421",
+      "reported": "2026-12-14",
+      "reportedAt": "2026-12-14T15:31:00Z",
+      "event": "法国国民议会否决4项预算相关不信任动议",
+      "topic": {
+        "id": "france-2027-budget-confidence-votes",
+        "label": "法国2027年预算与政府信任表决"
+      },
+      "eventIdentity": {
+        "subject": "法国勒科尔尼政府与2027年预算",
+        "action": "国民议会否决4项不信任动议并继续预算程序",
+        "date": "2026-12-14",
+        "sourceUrl": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10421"
+      },
+      "updateId": "france-four-budget-censure-votes-rejected-20261214",
+      "status": "政府未被推翻；社保预算和国家预算继续依第49.3条推进，但后续新动议和最终程序尚待完成。",
+      "update": "继12月11日两项动议遭否决后，国民议会本日再否决4项动议，并进入两项预算的下一程序阶段。",
+      "watch": "当日新提交的4项不信任动议表决结果、两项预算最终文本、法国2027年赤字目标及欧盟财政规则下的后续调整。",
+      "impactScope": "4次表决确认政府暂时留任，并使社保预算第二部分及国家预算第一部分继续推进；它们没有一次性批准完整预算，也不代表法国赤字已经降至目标水平。",
+      "impact": "政府在悬峙议会中继续推进2027年财政安排，降低短期倒阁和无预算状态的风险。但预算依赖第49.3条分阶段通过，新的不信任动议仍可能改变时间表，财政紧缩措施也继续面临政治阻力。",
+      "background": "勒科尔尼政府在国民议会没有绝对多数，近一周多次依据宪法第49条第3款把预算文本与政府责任挂钩。国民联盟决定不支持本轮动议，使反对派票数无法达到通过门槛。",
+      "why": "法国是欧元区第二大经济体，政府连续通过4次信任考验使预算程序取得实质进展，但新的动议说明政治风险尚未解除。",
+      "evidence": "法国国民议会第10421至10424号公开表决记录分别记载130、172、125和166票赞成，均显示动议未获通过；国民议会程序公告确认政府随后对两项预算后续部分再次承担责任并收到新的动议；路透社独立报道政府留任、国民联盟立场及赤字目标。",
+      "frontPage": {
+        "scope": "international",
+        "reason": "法国政府在无绝对多数议会中连续挺过4次倒阁表决，预算继续推进但尚未最终通过。",
+        "material": true,
+        "systemic": false
+      },
+      "glossary": [
+        {
+          "term": "法国宪法第49条第3款",
+          "aliases": [
+            "49.3条"
+          ],
+          "definition": "法国政府可在特定法案上把文本通过与政府责任挂钩；若国民议会未通过不信任动议，相关文本可视为通过。",
+          "url": "https://zh.wikipedia.org/wiki/%E6%B3%95%E5%9B%BD%E5%AE%AA%E6%B3%95%E7%AC%AC49%E6%9D%A1"
+        }
+      ],
+      "photo": {
+        "kind": "reference-photo",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/5/50/Hemicycle_of_the_French_National_Assembly_at_the_Palais_Bourbon_in_Paris%2C_July_2026_01.jpg",
+        "width": 4000,
+        "height": 3000,
+        "alt": "法国国民议会波旁宫半圆形议事厅",
+        "label": "资料图 · 法国国民议会议事厅（2026年7月，非本次表决现场）",
+        "credit": "Dev Jadiya／Wikimedia Commons",
+        "license": "CC BY-SA 4.0，原图",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Hemicycle_of_the_French_National_Assembly_at_the_Palais_Bourbon_in_Paris,_July_2026_01.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hemicycle_of_the_French_National_Assembly_at_the_Palais_Bourbon_in_Paris,_July_2026_01.jpg"
+      },
+      "sources": [
+        {
+          "name": "法国国民议会｜第10421号表决：130票",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10421"
+        },
+        {
+          "name": "法国国民议会｜第10422号表决：172票",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10422"
+        },
+        {
+          "name": "法国国民议会｜第10423号表决：125票",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10423"
+        },
+        {
+          "name": "法国国民议会｜第10424号表决：166票",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/10424"
+        },
+        {
+          "name": "法国国民议会｜后续预算程序和新动议",
+          "url": "https://www.assemblee-nationale.fr/dyn/actualites-accueil-hub/depot-de-2-motions-de-censure-apres-engagement-de-la-responsabilite-du-gouvernement-49-al.3-sur-la-seconde-partie-et-l-ensemble-du-projet-de-loi"
+        },
+        {
+          "name": "路透社｜政府留任、党派立场及赤字目标",
+          "url": "https://www.reuters.com/world/french-government-survives-latest-no-confidence-vote-2026-12-14/"
+        }
+      ],
+      "contextSources": {
+        "background": [
+          "https://www.assemblee-nationale.fr/dyn/actualites-accueil-hub/depot-de-2-motions-de-censure-apres-engagement-de-la-responsabilite-du-gouvernement-49-al.3-sur-la-seconde-partie-et-l-ensemble-du-projet-de-loi",
+          "https://www.reuters.com/world/french-government-survives-latest-no-confidence-vote-2026-12-14/"
+        ],
+        "why": [
+          "https://www.reuters.com/world/french-government-survives-latest-no-confidence-vote-2026-12-14/"
+        ],
+        "impactScope": [
+          "https://www.assemblee-nationale.fr/dyn/17/scrutins/10421",
+          "https://www.assemblee-nationale.fr/dyn/17/scrutins/10422",
+          "https://www.assemblee-nationale.fr/dyn/17/scrutins/10423",
+          "https://www.assemblee-nationale.fr/dyn/17/scrutins/10424"
+        ],
+        "impact": [
+          "https://www.assemblee-nationale.fr/dyn/actualites-accueil-hub/depot-de-2-motions-de-censure-apres-engagement-de-la-responsabilite-du-gouvernement-49-al.3-sur-la-seconde-partie-et-l-ensemble-du-projet-de-loi",
+          "https://www.reuters.com/world/french-government-survives-latest-no-confidence-vote-2026-12-14/"
+        ],
+        "evidence": [
+          "https://www.assemblee-nationale.fr/dyn/17/scrutins/10421",
+          "https://www.assemblee-nationale.fr/dyn/17/scrutins/10422",
+          "https://www.assemblee-nationale.fr/dyn/17/scrutins/10423",
+          "https://www.assemblee-nationale.fr/dyn/17/scrutins/10424",
+          "https://www.reuters.com/world/french-government-survives-latest-no-confidence-vote-2026-12-14/"
+        ]
+      },
+      "sections": [
+        {
+          "title": "4项动议均未达到倒阁门槛",
+          "paragraphs": [
+            "法国国民议会第10421至10424号表决记录显示，4项动议的赞成票依次为130、172、125和166票，均未获通过。其中两项对应2027年社保融资法案第二部分及协调条款，另两项对应2027年国家预算第一部分。",
+            "路透社报道，国民联盟在政府保留养老金随通胀调整并缩减部分养老金税收优惠改革后，没有支持本轮动议。由于反对派无法凑足法定票数，勒科尔尼政府继续留任，相关预算部分按第49.3条程序推进。"
+          ],
+          "sourceUrls": [
+            "https://www.assemblee-nationale.fr/dyn/17/scrutins/10421",
+            "https://www.assemblee-nationale.fr/dyn/17/scrutins/10422",
+            "https://www.assemblee-nationale.fr/dyn/17/scrutins/10423",
+            "https://www.assemblee-nationale.fr/dyn/17/scrutins/10424",
+            "https://www.reuters.com/world/french-government-survives-latest-no-confidence-vote-2026-12-14/"
+          ]
+        },
+        {
+          "title": "政府留任不等于完整预算已经通过",
+          "paragraphs": [
+            "国民议会公告显示，4次表决后，总理又分别就社保预算第三部分及全文、国家预算第二部分及全文承担政府责任。左翼议员随即再提交4项不信任动议，后续仍需表决，因此本轮结果只是分阶段程序进展。",
+            "勒科尔尼称预算目标是把法国财政赤字占国内生产总值的比例从2026年的5.4%降至2027年的5%，仍高于欧盟3%的参考上限。预算能否按期落地，还取决于后续表决、最终文本及经济增长和利息支出等变量。"
+          ],
+          "sourceUrls": [
+            "https://www.assemblee-nationale.fr/dyn/actualites-accueil-hub/depot-de-2-motions-de-censure-apres-engagement-de-la-responsabilite-du-gouvernement-49-al.3-sur-la-seconde-partie-et-l-ensemble-du-projet-de-loi",
+            "https://www.assemblee-nationale.fr/dyn/actualites-accueil-hub/engagement-de-la-responsabilite-du-gouvernement-49-al.3-sur-la-3eme-partie-et-l-ensemble-du-projet-de-loi-financement-de-la-securite-sociale-pour",
+            "https://www.reuters.com/world/french-government-survives-latest-no-confidence-vote-2026-12-14/"
+          ]
+        }
+      ],
+      "paragraphs": [
+        "法国国民议会第10421至10424号表决记录显示，4项动议的赞成票依次为130、172、125和166票，均未获通过。其中两项对应2027年社保融资法案第二部分及协调条款，另两项对应2027年国家预算第一部分。",
+        "路透社报道，国民联盟在政府保留养老金随通胀调整并缩减部分养老金税收优惠改革后，没有支持本轮动议。由于反对派无法凑足法定票数，勒科尔尼政府继续留任，相关预算部分按第49.3条程序推进。",
+        "国民议会公告显示，4次表决后，总理又分别就社保预算第三部分及全文、国家预算第二部分及全文承担政府责任。左翼议员随即再提交4项不信任动议，后续仍需表决，因此本轮结果只是分阶段程序进展。",
+        "勒科尔尼称预算目标是把法国财政赤字占国内生产总值的比例从2026年的5.4%降至2027年的5%，仍高于欧盟3%的参考上限。预算能否按期落地，还取决于后续表决、最终文本及经济增长和利息支出等变量。"
+      ],
+      "crossWindow": true
+    }
+  ],
+  "crossWindowCount": 2,
+  "coverage": {
+    "status": "partial",
+    "watermarkAdvanced": false
+  },
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 2
+  }
+}
