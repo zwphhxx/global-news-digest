@@ -1,0 +1,81 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261214t0800z",
+  "label": "12月14日 16:00",
+  "windowStart": "2026-12-14T07:17:00+00:00",
+  "windowEnd": "2026-12-14T08:00:00+00:00",
+  "publishedAt": "2026-12-14T08:00:07+00:00",
+  "stories": [
+    {
+      "id": "lee-jae-myung-north-korea-talks-interview-20261214",
+      "title": "李在明称可就暂停朝鲜核导活动展开谈判",
+      "level": "B",
+      "channel": "国际外交",
+      "region": "日韩",
+      "source": "CNBC",
+      "url": "https://www.cnbc.com/2026/12/13/south-korea-president-nuclear-talks-north.html",
+      "event": "2026-12-13",
+      "reported": "2026-12-13",
+      "crossWindow": true,
+      "summary": "韩国总统李在明在CNBC专访中说，值得就阻止朝鲜进一步发展核武与导弹项目展开谈判。他判断特朗普和金正恩都有再次会面的需要，会面时点仍不明朗。",
+      "update": "李在明在专访中提出，暂停朝鲜核导项目的进一步发展可以成为谈判目标。",
+      "status": "报道未披露双方已确认会谈日程。",
+      "evidence": "CNBC发表原始专访，韩联社和亚洲新闻台转述李在明的公开表态。",
+      "sources": [
+        {
+          "name": "韩联社",
+          "url": "https://en.yna.co.kr/view/AEN20261214002651315"
+        },
+        {
+          "name": "亚洲新闻台",
+          "url": "https://www.channelnewsasia.com/east-asia/donald-trump-kim-jong-un-feel-need-meet-again-6714396"
+        }
+      ],
+      "sections": [
+        {
+          "title": "暂停核导活动可作为谈判议题",
+          "paragraphs": [
+            "李在明说，阻止朝鲜进一步发展核武与导弹项目本身就值得谈判。他同时重申，朝鲜半岛无核化仍是韩国的长期目标。"
+          ],
+          "sourceUrls": [
+            "https://www.cnbc.com/2026/12/13/south-korea-president-nuclear-talks-north.html",
+            "https://en.yna.co.kr/view/AEN20261214002651315"
+          ]
+        },
+        {
+          "title": "再次会面的时间仍不明朗",
+          "paragraphs": [
+            "李在明判断，美国总统特朗普与朝鲜领导人金正恩都感到有必要再次会面，但他说很难判断具体时间。这是李在明对双方意愿的判断。"
+          ],
+          "sourceUrls": [
+            "https://www.cnbc.com/2026/12/13/south-korea-president-nuclear-talks-north.html",
+            "https://www.channelnewsasia.com/east-asia/donald-trump-kim-jong-un-feel-need-meet-again-6714396"
+          ]
+        }
+      ],
+      "topic": {
+        "id": "korean-peninsula-security",
+        "label": "朝鲜半岛安全"
+      }
+    }
+  ],
+  "story_ids": [
+    "lee-jae-myung-north-korea-talks-interview-20261214"
+  ],
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 1,
+    "C": 0
+  },
+  "total": 1,
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 1
+  },
+  "crossWindowCount": 1,
+  "coverage": {
+    "status": "partial",
+    "watermarkAdvanced": false
+  }
+}
