@@ -1,0 +1,552 @@
+{
+  "schema": "GLOBAL_VOICE_REPORT_V1",
+  "id": "voices-20261214t17z",
+  "editorialRulesVersion": "gnd-editorial-v1",
+  "windowStart": "2026-12-14T16:13:06+00:00",
+  "windowEnd": "2026-12-14T17:23:13+00:00",
+  "observedIds": [
+    "trend:CA:george russell",
+    "trend:CA:iran news al jazeera",
+    "trend:CA:canada pension plan",
+    "trend:CA:séisme",
+    "trend:CA:gta vi game",
+    "trend:CA:regina weather",
+    "trend:SG:arrest",
+    "trend:SG:youlin chen",
+    "trend:ZA:neil morrice horse racing tips",
+    "trend:ZA:mbuyiseli madlanga",
+    "trend:AU:kim chiu",
+    "https://news.ycombinator.com/item?id=50889875",
+    "https://news.ycombinator.com/item?id=50888820",
+    "https://www.nasa.gov/directorates/stmd/prizes-challenges-crowdsourcing-program/nasa-data-to-discovery-challenge/",
+    "trend:US:ps5 pro",
+    "trend:US:netflix stock",
+    "trend:GB:trent alexander-arnold",
+    "trend:JP:情熱大陸",
+    "trend:JP:日本損害保険協会",
+    "trend:JP:新聞",
+    "trend:JP:crazy raccoon",
+    "trend:JP:ジュビロ磐田",
+    "trend:BR:mr. olympia",
+    "trend:HK:羅天宇",
+    "trend:TW:全家 咖啡",
+    "trend:KR:증여",
+    "trend:KR:12·3 내란",
+    "trend:MX:tren",
+    "trend:MX:perú",
+    "trend:MX:sobrecapacidad",
+    "trend:MX:águilas monumental",
+    "trend:MX:propiedad",
+    "trend:MX:fred vasseur",
+    "trend:CA:regina king",
+    "trend:CA:service de police de la ville de montréal",
+    "trend:CA:g20 countries",
+    "trend:ZA:smouha vs zamalek",
+    "trend:ZA:mc alger",
+    "trend:ZA:zed fc",
+    "trend:ZA:turan tovuz",
+    "https://news.ycombinator.com/item?id=50890747",
+    "https://news.ycombinator.com/item?id=50890715",
+    "https://news.ycombinator.com/item?id=50890802",
+    "https://news.ycombinator.com/item?id=50890845",
+    "https://ec.europa.eu/commission/presscorner/detail/en/mex_26_2826",
+    "trend:baidu:习近平出席g20峰会",
+    "trend:baidu:习近平同二十国集团领导人集体合影",
+    "trend:baidu:迈阿密迎来g20峰会时刻",
+    "trend:baidu:g20峰会特朗普请谁不请谁有讲究",
+    "trend:baidu:八个维度读懂明年经济工作“施工图”",
+    "trend:baidu:深圳人排队入“托”",
+    "trend:baidu:“铁路畅行积分12月31日清零”不实",
+    "trend:baidu:山姆399元的抗炎三件套火了",
+    "trend:baidu:航拍甘肃震区 救援车辆点亮前行的路",
+    "trend:baidu:郑钦文获wta年度最佳复出球员",
+    "trend:baidu:小学门口200个草垫从马路铺到教学楼",
+    "trend:baidu:四川一女子驾车折返载陌生大叔一程",
+    "at://did:plc:zpgmsa7eo63jbc57nd5gbr2c/app.bsky.feed.post/3n4nbllvd7c2m",
+    "trend:US:mtg news",
+    "trend:US:sacred heart basketball",
+    "trend:US:supreme court",
+    "trend:US:tampa international airport",
+    "trend:US:medicaid work requirements",
+    "trend:US:new nissan skyline 2027",
+    "trend:US:butch jones",
+    "trend:US:orcl",
+    "trend:GB:rna vaccine",
+    "trend:GB:chloe watson trial",
+    "trend:GB:ipswich town f.c.",
+    "trend:GB:covid variant perijove",
+    "trend:GB:state pension christmas payment dates",
+    "trend:GB:lana nusseibeh",
+    "trend:GB:russia holiday truce ukraine warning",
+    "trend:GB:fa trophy draw",
+    "trend:GB:john cena",
+    "trend:JP:his",
+    "trend:JP:セレッソ大阪",
+    "trend:JP:東京ディズニーシー",
+    "trend:JP:ちい かわ 特典",
+    "trend:JP:リヴァイ 誕生日",
+    "trend:IN:मुद्रास्फीति",
+    "trend:IN:ottawa",
+    "trend:IN:ferrari f1 fred vasseur",
+    "trend:IN:india women vs england women",
+    "trend:IN:india us trade deal",
+    "trend:IN:clat 2027 provisional allotment list",
+    "trend:IN:cai",
+    "trend:IN:ప్రభుదేవా",
+    "trend:IN:realme 17 ultra",
+    "trend:IN:సౌందర్య",
+    "trend:BR:flamengo jorginho",
+    "trend:BR:jenson button",
+    "trend:BR:chris evans",
+    "trend:BR:gta 6 no pc",
+    "trend:BR:jovem pan ao vivo",
+    "trend:BR:dario durigan",
+    "trend:BR:sada cruzeiro vôlei",
+    "trend:BR:rsc-287",
+    "trend:BR:dave keuning",
+    "trend:HK:馬會",
+    "trend:TW:緯穎科技",
+    "trend:DE:phishing",
+    "trend:DE:philipp lahm",
+    "trend:DE:alexander wehrle",
+    "trend:DE:letizia von spanien",
+    "trend:DE:igor levit",
+    "trend:DE:wir in bayern",
+    "trend:DE:украина",
+    "trend:DE:oliver kahn",
+    "trend:DE:ios 27.3 iphone duo",
+    "trend:DE:sky formel 1",
+    "trend:FR:camille bened",
+    "trend:FR:oscar",
+    "trend:FR:romain carmignani",
+    "trend:FR:florent pagny",
+    "trend:FR:pétition",
+    "trend:FR:slogan police nationale acab",
+    "trend:FR:atterrissage",
+    "trend:FR:avion",
+    "trend:FR:excès de vitesse",
+    "trend:FR:cerballiance",
+    "trend:KR:여주시",
+    "trend:MX:cuando se estrena avengers doomsday",
+    "trend:CA:fusion nucléaire",
+    "trend:CA:eskimo curlew",
+    "trend:CA:dale earnhardt jr.",
+    "trend:CA:chess",
+    "trend:CA:mtg commander update",
+    "trend:CA:dane cook",
+    "trend:CA:china earthquake",
+    "trend:ZA:bail",
+    "trend:ZA:sassa january 2027 payout schedule",
+    "trend:ZA:south africa petrol cost outlook",
+    "https://news.ycombinator.com/item?id=50888574",
+    "https://news.ycombinator.com/item?id=50891230",
+    "https://news.ycombinator.com/item?id=50891222",
+    "https://news.ycombinator.com/item?id=50888073",
+    "https://news.ycombinator.com/item?id=50891104",
+    "https://news.ycombinator.com/item?id=50890140",
+    "https://news.ycombinator.com/item?id=50891739",
+    "https://news.ycombinator.com/item?id=50891531",
+    "https://news.ycombinator.com/item?id=50890881",
+    "https://news.ycombinator.com/item?id=50891170",
+    "https://news.ycombinator.com/item?id=50890071",
+    "https://news.ycombinator.com/item?id=50888384",
+    "https://news.ycombinator.com/item?id=50891117",
+    "https://news.ycombinator.com/item?id=50890206",
+    "https://news.ycombinator.com/item?id=50890044",
+    "https://news.ycombinator.com/item?id=50889685",
+    "https://news.ycombinator.com/item?id=50890109",
+    "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/",
+    "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-live-agent/",
+    "https://blog.google/company-news/inside-google/around-the-globe/google-europe/united-kingdom/year-in-search-2026-uk-irl-dating-trends/",
+    "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2822",
+    "https://ec.europa.eu/commission/presscorner/detail/en/qanda_26_2821",
+    "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2820",
+    "https://ec.europa.eu/commission/presscorner/detail/en/read_26_2818",
+    "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2816",
+    "trend:baidu:习近平出席g20峰会并发表重要讲话",
+    "trend:baidu:特朗普系红色领带亮相",
+    "trend:baidu:高市突然向美国国旗鞠躬 美士兵懵了",
+    "trend:baidu:中美大模型差距又拉开了",
+    "trend:US:usc trojans men's basketball vs texas tech red raiders men's basketball",
+    "trend:US:who killed jonbenet",
+    "trend:US:atalanta - genoa",
+    "trend:US:burger king snoopy beanie",
+    "trend:US:atalanta vs genoa",
+    "trend:US:rocket league",
+    "trend:US:gaziantep vs beşiktaş",
+    "trend:US:olivia ponton",
+    "trend:US:weather chicago",
+    "trend:GB:nico raskin",
+    "trend:GB:the beast the chase",
+    "trend:GB:islamophobia",
+    "trend:GB:gaziantep fk - beşiktaş",
+    "trend:GB:howe oklahoma police resign",
+    "trend:GB:danny o'carroll",
+    "trend:GB:atalanta vs genoa",
+    "trend:GB:joan laporta",
+    "trend:GB:rachel riley",
+    "trend:GB:cyber attacks",
+    "trend:IN:finn allen",
+    "trend:IN:dax",
+    "trend:IN:atalanta vs genoa",
+    "trend:IN:ios 27.3 release date",
+    "trend:IN:bigg boss 20 contestants",
+    "trend:BR:denis villeneuve",
+    "trend:BR:nasa",
+    "trend:BR:besiktas",
+    "trend:BR:emilie keuning",
+    "trend:BR:atalanta x genoa",
+    "trend:BR:metacritic gta 6",
+    "trend:BR:germán cano",
+    "trend:BR:griselbrand",
+    "trend:BR:cuca treinador",
+    "trend:BR:gabriel milito",
+    "trend:DE:sven hannawald",
+    "trend:DE:tote person",
+    "trend:DE:bayley",
+    "trend:DE:schneetreiben",
+    "trend:DE:elektromobil",
+    "trend:DE:fassberg",
+    "trend:DE:teenager",
+    "trend:DE:atalanta – genua",
+    "trend:DE:oțelul - petrolul",
+    "trend:DE:südafrika",
+    "trend:FR:air france",
+    "trend:FR:cournon-d'auvergne",
+    "trend:FR:caurel",
+    "trend:FR:atalanta – genoa",
+    "trend:FR:famille royale britannique",
+    "trend:FR:aéroport",
+    "trend:FR:cardiologue et statines",
+    "trend:FR:tabac espagne",
+    "trend:FR:benoît bastien",
+    "trend:FR:gaziantep – beşiktaş",
+    "trend:KR:가지안테프 대 베식타시",
+    "trend:MX:instituto politécnico nacional",
+    "trend:MX:atalanta - genoa",
+    "trend:MX:gaziantep - beşiktaş",
+    "trend:CA:gregory woolley",
+    "trend:CA:ticketmaster",
+    "trend:CA:northwest china earthquake",
+    "trend:CA:whitecaps presale code",
+    "trend:CA:driving",
+    "trend:CA:sylvan primordial",
+    "https://news.ycombinator.com/item?id=50889013",
+    "https://news.ycombinator.com/item?id=50889233",
+    "https://news.ycombinator.com/item?id=50892628",
+    "https://news.ycombinator.com/item?id=50891433",
+    "https://news.ycombinator.com/item?id=50888828",
+    "https://news.ycombinator.com/item?id=50892557",
+    "https://news.ycombinator.com/item?id=50892901"
+  ],
+  "coverage": {
+    "selectionVersion": 4,
+    "statements": 11,
+    "trends": 68,
+    "discussions": 24,
+    "sourcesRead": 37,
+    "sourcesTotal": 38,
+    "unavailable": [
+      "上海证券交易所"
+    ],
+    "sourceChecks": {
+      "un-sg": {
+        "status": "observed",
+        "observedAt": "2026-12-14T17:23:13+00:00",
+        "candidates": 0
+      },
+      "google": {
+        "status": "observed",
+        "observedAt": "2026-12-14T17:23:13+00:00",
+        "candidates": 3
+      },
+      "openai": {
+        "status": "observed",
+        "observedAt": "2026-12-14T17:23:13+00:00",
+        "candidates": 0
+      },
+      "fed": {
+        "status": "observed",
+        "observedAt": "2026-12-14T17:23:13+00:00",
+        "candidates": 0
+      },
+      "fed-policy": {
+        "status": "observed",
+        "observedAt": "2026-12-14T17:23:13+00:00",
+        "candidates": 0
+      },
+      "ecb": {
+        "status": "observed",
+        "observedAt": "2026-12-14T17:23:13+00:00",
+        "candidates": 0
+      },
+      "boj": {
+        "status": "observed",
+        "observedAt": "2026-12-14T17:23:13+00:00",
+        "candidates": 0
+      },
+      "statcan": {
+        "status": "observed",
+        "observedAt": "2026-12-14T17:23:13+00:00",
+        "candidates": 0
+      },
+      "un-geneva": {
+        "status": "observed",
+        "observedAt": "2026-12-14T17:23:13+00:00",
+        "candidates": 0
+      },
+      "eu": {
+        "status": "observed",
+        "observedAt": "2026-12-14T17:23:13+00:00",
+        "candidates": 6
+      },
+      "rbnz": {
+        "status": "observed",
+        "observedAt": "2026-12-14T17:23:13+00:00",
+        "candidates": 0
+      },
+      "unevoc": {
+        "status": "observed",
+        "observedAt": "2026-12-14T17:23:13+00:00",
+        "candidates": 0
+      },
+      "noaa": {
+        "status": "observed",
+        "observedAt": "2026-12-14T17:23:13+00:00",
+        "candidates": 0
+      },
+      "nasa": {
+        "status": "observed",
+        "observedAt": "2026-12-14T17:23:13+00:00",
+        "candidates": 5
+      },
+      "mfa": {
+        "status": "observed",
+        "observedAt": "2026-12-14T17:23:13+00:00",
+        "candidates": 1
+      },
+      "nbs": {
+        "status": "observed",
+        "observedAt": "2026-12-14T17:23:13+00:00",
+        "candidates": 1
+      },
+      "sse": {
+        "status": "unavailable",
+        "observedAt": "2026-12-14T16:13:06+00:00",
+        "candidates": null
+      },
+      "trends-baidu": {
+        "status": "observed",
+        "observedAt": "2026-12-14T17:23:13+00:00",
+        "candidates": 19
+      },
+      "who": {
+        "status": "observed",
+        "observedAt": "2026-12-14T17:23:13+00:00",
+        "candidates": 0
+      },
+      "bsky-bruceandy.bsky.social": {
+        "status": "observed",
+        "observedAt": "2026-12-14T17:23:13+00:00",
+        "candidates": 2
+      },
+      "bsky-michaelstone.bsky.social": {
+        "status": "observed",
+        "observedAt": "2026-12-14T17:23:13+00:00",
+        "candidates": 1
+      },
+      "bsky-pkrugman.bsky.social": {
+        "status": "observed",
+        "observedAt": "2026-12-14T17:23:13+00:00",
+        "candidates": 0
+      },
+      "trends-US": {
+        "status": "observed",
+        "observedAt": "2026-12-14T17:23:13+00:00",
+        "candidates": 10
+      },
+      "trends-GB": {
+        "status": "observed",
+        "observedAt": "2026-12-14T17:23:13+00:00",
+        "candidates": 10
+      },
+      "trends-JP": {
+        "status": "observed",
+        "observedAt": "2026-12-14T17:23:13+00:00",
+        "candidates": 10
+      },
+      "trends-IN": {
+        "status": "observed",
+        "observedAt": "2026-12-14T17:23:13+00:00",
+        "candidates": 10
+      },
+      "trends-BR": {
+        "status": "observed",
+        "observedAt": "2026-12-14T17:23:13+00:00",
+        "candidates": 10
+      },
+      "trends-HK": {
+        "status": "observed",
+        "observedAt": "2026-12-14T17:23:13+00:00",
+        "candidates": 10
+      },
+      "trends-TW": {
+        "status": "observed",
+        "observedAt": "2026-12-14T17:23:13+00:00",
+        "candidates": 10
+      },
+      "trends-DE": {
+        "status": "observed",
+        "observedAt": "2026-12-14T17:23:13+00:00",
+        "candidates": 10
+      },
+      "trends-FR": {
+        "status": "observed",
+        "observedAt": "2026-12-14T17:23:13+00:00",
+        "candidates": 10
+      },
+      "trends-KR": {
+        "status": "observed",
+        "observedAt": "2026-12-14T17:23:13+00:00",
+        "candidates": 10
+      },
+      "trends-MX": {
+        "status": "observed",
+        "observedAt": "2026-12-14T17:23:13+00:00",
+        "candidates": 10
+      },
+      "trends-CA": {
+        "status": "observed",
+        "observedAt": "2026-12-14T17:23:13+00:00",
+        "candidates": 10
+      },
+      "trends-SG": {
+        "status": "observed",
+        "observedAt": "2026-12-14T17:23:13+00:00",
+        "candidates": 10
+      },
+      "trends-ZA": {
+        "status": "observed",
+        "observedAt": "2026-12-14T17:23:13+00:00",
+        "candidates": 10
+      },
+      "trends-AU": {
+        "status": "observed",
+        "observedAt": "2026-12-14T17:23:13+00:00",
+        "candidates": 10
+      },
+      "hn": {
+        "status": "observed",
+        "observedAt": "2026-12-14T17:23:13+00:00",
+        "candidates": 24
+      }
+    },
+    "followUps": 14,
+    "excludedNewsTopics": 0,
+    "mainlandSources": {
+      "国家统计局": {
+        "status": "ok",
+        "items": 1
+      },
+      "上海证券交易所": {
+        "status": "unavailable",
+        "items": 0
+      },
+      "百度热搜 · 中国大陆": {
+        "status": "ok",
+        "items": 19
+      }
+    },
+    "expandedLookback": true,
+    "shortlisted": 21,
+    "examined": 9,
+    "accepted": 2,
+    "searchRegions": [],
+    "deskChecked": 4,
+    "deskAdded": 1,
+    "deskWithheld": {
+      "copy": 2,
+      "excerpt": 1
+    }
+  },
+  "photo": null,
+  "sections": [
+    {
+      "kind": "statement",
+      "title": "来见见新的双子星特工 挺身而出",
+      "paragraphs": [
+        "Google 官方博客在原文中写道，双子座已经可以在190多个国家免费承担日常任务。"
+      ],
+      "sources": [
+        {
+          "label": "Google 官方博客",
+          "url": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/"
+        }
+      ],
+      "relatedNews": [],
+      "evidenceKeys": [
+        "4bb2b88b53e465292396"
+      ],
+      "publicStatements": [
+        {
+          "key": "4bb2b88b53e465292396",
+          "actor": "Google 官方博客",
+          "url": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/",
+          "sourcePublishedAt": "2026-12-14T17:00:00+00:00"
+        }
+      ],
+      "searchObservations": [],
+      "readingContext": {
+        "text": "原文进一步说明的是新推出的 Gemini agent：用户可在一段连续对话中跨应用和网页处理日常事务，包括整理 Google 日历日程、在 Gmail 起草回复、比较网页价格及致电商家询问详情；它还会主动呈现收件箱更新并协调日程。新功能的实际开放方式是，用户当天起可在指定国家的 Gemini 应用中选择 Agent 标签免费试用。",
+        "sources": [
+          {
+            "url": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/",
+            "label": "Google 官方博客"
+          }
+        ]
+      },
+      "contentId": "voice--voices-20261214t17z-1",
+      "legacySection": 1
+    },
+    {
+      "kind": "statement",
+      "title": "当AI模型不断改善时，公司应该投资什么?",
+      "paragraphs": [
+        "英伟达（机器翻译）提到，NVIDIA专家解释了为什么公司应该随着AI模型的推进而投资专门化开放模型，并使用自己的数据和评价。"
+      ],
+      "sources": [
+        {
+          "label": "英伟达（机器翻译）",
+          "url": "https://blogs.nvidia.com/blog/investing-when-models-keep-getting-better/"
+        }
+      ],
+      "relatedNews": [],
+      "evidenceKeys": [
+        "7fefcacb8fece89e732d"
+      ],
+      "publicStatements": [
+        {
+          "key": "7fefcacb8fece89e732d",
+          "actor": "英伟达",
+          "url": "https://blogs.nvidia.com/blog/investing-when-models-keep-getting-better/",
+          "sourcePublishedAt": "2026-12-14T17:00:57+00:00"
+        }
+      ],
+      "searchObservations": [],
+      "sourcePublishedAt": "2026-12-14T17:00:57+00:00",
+      "importance": "C",
+      "sourceBrief": {
+        "feed": "nvidia",
+        "title": "What Should Companies Invest in When AI Models Keep Getting Better?",
+        "translated": true,
+        "checkedAt": "2026-12-14T17:23:13+00:00",
+        "fingerprint": "ab734160bb19d9f821f4acd9df94556b1f4271c97a8edca4e3743bbdf0393071"
+      },
+      "contentId": "voice--voices-20261214t17z-2",
+      "legacySection": 2
+    }
+  ],
+  "headline": "来见见新的双子星特工 挺身而出",
+  "summary": "本期还关注「当AI模型不断改善时，公司应该投资什么?」。",
+  "glossary": []
+}
