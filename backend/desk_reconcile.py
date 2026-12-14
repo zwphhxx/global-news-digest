@@ -1,5 +1,6 @@
 """Read back recent reader editions and reconcile overdue publishing workflows."""
 import argparse
+from base64 import b64decode
 from datetime import datetime, timedelta, timezone
 from hashlib import sha256
 import json
@@ -71,10 +72,16 @@ class Reconcile:
     def api(self, path):
         return json.loads(self.gh("api", f"repos/{self.repo}/{path}"))
 
-    def missing_slot(self, workflow, tree, target, cutoff, *inputs):
+    def missing_slot(self, workflow, tree, target, cutoff, *inputs, read_receipt=False):
         files = self.api(f"git/trees/{tree}")["tree"]
-        if target in {entry["path"] for entry in files}:
-            return "receipt_present"
+        for entry in files:
+            if entry["path"] != target:
+                continue
+            if not read_receipt:
+                return "receipt_present"
+            receipt = json.loads(b64decode(self.api(f'git/blobs/{entry["sha"]}')["content"]))
+            return {key: receipt[key] for key in ("runId", "status", "attempts", "failureStage", "scopeComplete")
+                    if key in receipt}
         runs = self.api(f"actions/workflows/{workflow}/runs?branch=main&per_page=30")["workflow_runs"]
         if any(run["status"] != "completed" for run in runs):
             return "in_progress"
@@ -96,7 +103,27 @@ class Reconcile:
         end = (self.now - timedelta(minutes=40)).replace(minute=0, second=0, microsecond=0)
         return self.missing_slot("collect-companies.yml", "gnd-publication-state:runs",
                                  end.strftime("company-%Y%m%d-%H0000z.json"), end + timedelta(minutes=40),
-                                 "-f", "recover=true")
+                                 "-f", "recover=true", read_receipt=True)
+
+    def legacy_batches(self, missing, since):
+        if not missing:
+            return {}
+        subprocess.run(["git", "fetch", "--depth=110", "origin", "refs/heads/gnd-major-review"],
+                       capture_output=True, check=True, timeout=30)
+        history = subprocess.check_output(
+            ["git", "log", "--format=%H", f"--since={since}", "FETCH_HEAD", "--", "major-review.json"],
+            text=True, timeout=15,
+        ).splitlines()
+        recovered = {}
+        for commit in history:
+            body = subprocess.check_output(["git", "show", f"{commit}:major-review.json"], timeout=10)
+            batch = json.loads(body)
+            filename = f'{batch.get("batch")}.json'
+            if filename in missing and (batch.get("test") is True or batch.get("leads")):
+                recovered[filename] = "test" if batch.get("test") is True else "original_snapshot"
+            if recovered.keys() == missing:
+                break
+        return recovered
 
     def major_review(self):
         since = (self.now - timedelta(hours=72)).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -108,7 +135,10 @@ class Reconcile:
                    and row["body"].strip()[len(prefix):].isdigit()}
         tree = self.api("git/trees/gnd-major-review:batches")["tree"]
         batch_files = {item["path"] for item in tree if item["type"] == "blob"}
-        return {"signalsObserved": len(signals), "missingBatches": sorted(signals - batch_files),
+        missing = signals - batch_files
+        recovered = self.legacy_batches(missing, since)
+        return {"signalsObserved": len(signals), "missingBatches": sorted(missing - recovered.keys()),
+                "legacyBatches": recovered,
                 "coverage": "first_100_comments" if len(comments) == 100 else "rolling_72h",
                 "editorialAcknowledgement": "external_task"}
 

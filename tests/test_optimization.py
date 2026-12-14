@@ -105,3 +105,13 @@ class OptimizationChecks(TestCase):
             self.assertEqual(watcher.missing_slot("workflow", "tree", "expected", now), "already_requested")
             dispatch.assert_not_called()
 
+    def test_legacy_snapshot_can_identify_test_signal_without_hiding_missing_real_batch(self):
+        now = datetime(2026, 12, 14, 12, tzinfo=timezone.utc)
+        watcher = Reconcile("owner/repo", now, False)
+        with patch("backend.desk_reconcile.subprocess.run"), patch(
+                "backend.desk_reconcile.subprocess.check_output",
+                side_effect=["commit\n", b'{"test":true,"batch":"123","leads":[]}'],
+        ):
+            result = watcher.legacy_batches({"123.json", "456.json"}, now.isoformat())
+        self.assertEqual(result, {"123.json": "test"})
+
