@@ -45,9 +45,9 @@ jobs:
           restore-keys: gnd-inbox-v1-
       - name: Collect public metadata and prepare a review queue
         env:
-          GND_BRIEF_PROVIDER: ${{ vars.GND_BRIEF_PROVIDER || 'openai' }}
-          GND_BRIEF_KEY: ${{ github.event.schedule == '38 21 * * *' && github.run_attempt == 1 && vars.GND_BRIEF_DISABLED != 'true' && vars.GND_BRIEF_PROVIDER != 'kimi' && secrets.GND_OPENAI_API_KEY || '' }}
-          GND_KIMI_API_KEY: ${{ github.event.schedule == '38 21 * * *' && github.run_attempt == 1 && vars.GND_BRIEF_DISABLED != 'true' && vars.GND_BRIEF_PROVIDER == 'kimi' && secrets.GND_KIMI_API_KEY || '' }}
+          GND_BRIEF_PROVIDER: ${{ vars.GND_BRIEF_PROVIDER || 'kimi' }}
+          GND_BRIEF_KEY: ${{ github.event.schedule == '38 21 * * *' && github.run_attempt == 1 && vars.GND_BRIEF_DISABLED != 'true' && vars.GND_BRIEF_PROVIDER == 'openai' && secrets.GND_OPENAI_API_KEY || '' }}
+          GND_KIMI_API_KEY: ${{ github.event.schedule == '38 21 * * *' && github.run_attempt == 1 && vars.GND_BRIEF_DISABLED != 'true' && vars.GND_BRIEF_PROVIDER != 'openai' && secrets.GND_KIMI_API_KEY || '' }}
           GND_KIMI_REGION: ${{ vars.GND_KIMI_REGION }}
           DAILY: ${{ github.event.schedule == '38 21 * * *' }}
         run: |

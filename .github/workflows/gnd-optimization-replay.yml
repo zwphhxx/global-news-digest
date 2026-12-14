@@ -3,6 +3,12 @@ on:
   workflow_dispatch:
   push:
     branches: [codex/gnd-kimi-replay]
+    paths:
+      - '.github/workflows/gnd-optimization-replay.yml'
+      - 'backend/company_*.py'
+      - 'backend/cloud_covers.py'
+      - 'backend/major_filter.py'
+      - 'backend/reading_brief.py'
 permissions:
   contents: read
 jobs:
