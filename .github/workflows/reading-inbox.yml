@@ -45,7 +45,10 @@ jobs:
           restore-keys: gnd-inbox-v1-
       - name: Collect public metadata and prepare a review queue
         env:
-          GND_BRIEF_KEY: ${{ github.event.schedule == '38 21 * * *' && github.run_attempt == 1 && vars.GND_BRIEF_DISABLED != 'true' && secrets.GND_OPENAI_API_KEY || '' }}
+          GND_BRIEF_PROVIDER: ${{ vars.GND_BRIEF_PROVIDER || 'openai' }}
+          GND_BRIEF_KEY: ${{ github.event.schedule == '38 21 * * *' && github.run_attempt == 1 && vars.GND_BRIEF_DISABLED != 'true' && vars.GND_BRIEF_PROVIDER != 'kimi' && secrets.GND_OPENAI_API_KEY || '' }}
+          GND_KIMI_API_KEY: ${{ github.event.schedule == '38 21 * * *' && github.run_attempt == 1 && vars.GND_BRIEF_DISABLED != 'true' && vars.GND_BRIEF_PROVIDER == 'kimi' && secrets.GND_KIMI_API_KEY || '' }}
+          GND_KIMI_REGION: ${{ vars.GND_KIMI_REGION }}
           DAILY: ${{ github.event.schedule == '38 21 * * *' }}
         run: |
           if [[ "$DAILY" == true ]]; then
@@ -294,7 +297,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TEST_SIGNAL: ${{ inputs.test_signal }}
           GND_KIMI_REGION: ${{ vars.GND_KIMI_REGION }}
-          GND_KIMI_API_KEY: ${{ secrets.GND_KIMI_API_KEY }}
+          GND_KIMI_API_KEY: ${{ !inputs.test_signal && vars.GND_MAJOR_FILTER != '' && vars.GND_MAJOR_FILTER != 'off' && secrets.GND_KIMI_API_KEY || '' }}
           GND_MAJOR_FILTER: ${{ vars.GND_MAJOR_FILTER || 'off' }}
         run: |
           python3 - <<'PY'
@@ -303,7 +306,7 @@ jobs:
           leads = json.loads(Path('desk/inbox.json').read_text())['candidates']
           test = os.getenv('TEST_SIGNAL') == 'true'
           from backend.major_filter import URGENT, dispositions, DISPOSITIONS
-          rows = [x for x in leads if x.get('reviewPriority') in ('S','A') or URGENT.search(x['title'])]
+          rows = [x for x in leads if x.get('reviewPriority') in ('S','A') or x.get('revised') or URGENT.search(x['title'])]
           if not rows and not test:
               print('No major leads')
               exit()

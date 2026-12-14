@@ -51,7 +51,8 @@ def assess(evidence):
 
 def dispositions(rows, *, fetch=fetch_article, classify=assess):
     reasons = {row["id"]: "protected" for row in rows}
-    eligible = [row for row in rows if row.get("reviewPriority") == "A" and not URGENT.search(row["title"])]
+    eligible = [row for row in rows if row.get("reviewPriority") == "A" and not row.get("revised")
+                and not URGENT.search(row["title"])]
     evidence, eligible = [], eligible[:12]
     with ThreadPoolExecutor(max_workers=6) as pool:
         for row, body in zip(eligible, pool.map(fetch, eligible)):

@@ -83,3 +83,28 @@ jobs:
           if not query["query"] or not panels[0]["objects"]:
               raise SystemExit("Empty cover search or panel plan")
           PY
+      - name: Verify the daily Kimi editorial review using current archive metadata
+        if: '!cancelled()'
+        env:
+          GND_BRIEF_PROVIDER: kimi
+        run: |
+          python3 - <<'PY'
+          import json
+          import sqlite3
+          from datetime import datetime, timezone
+          from pathlib import Path
+          from backend.reading_brief import briefing
+
+          root = Path("content/editions")
+          leads = [{"id": row["id"], "title": row["title"]}
+                   for path in sorted(root.glob("issue-*.json"))[-8:]
+                   for row in json.loads(path.read_text())["stories"]]
+          db = sqlite3.connect(":memory:")
+          now = datetime.now(timezone.utc)
+          report = briefing(db, now, leads, {})
+          print("Daily Kimi brief", report["status"], len(report["suggestions"]))
+          if report["status"] != "review":
+              raise SystemExit("Daily Kimi review did not complete")
+          if briefing(db, now, leads, {})["status"] != "skipped-limit":
+              raise SystemExit("Repeated daily review was not blocked")
+          PY

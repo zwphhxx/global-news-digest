@@ -64,7 +64,7 @@ def kimi_response(payload, task, timeout=75):
     else:
         schema = data.pop("text")["format"]["schema"]
         data["instructions"] += "\nReturn JSON matching: " + json.dumps(schema)
-        data["max_output_tokens"] = payload.get("max_output_tokens", 4096) if task.startswith(("major-", "cover-")) else 4096
+        data["max_output_tokens"] = payload.get("max_output_tokens", 4096) if (task.startswith(("major-", "cover-")) or task == "daily-editorial-review") else 4096
     req = Request(f"https://{host}/coding/v1/responses", data=json.dumps(data).encode(),
                   headers={"Authorization": "Bearer " + key, "Content-Type": "application/json"})
     try:

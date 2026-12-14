@@ -45,3 +45,18 @@ class OptimizationChecks(TestCase):
                   "checked": "2026-12-14T11:00:00+00:00"}]}
         self.assertEqual(gap_summary(report, ["a", "b", "c"], now)["gaps"],
                          {"a": "fetch_failed", "c": "unchecked"})
+
+    def test_changed_title_and_timestamp_on_existing_url_survive_deduplication(self):
+        import sqlite3
+        from backend.source_radar import FEEDS, candidates, collect, init
+        db = sqlite3.connect(":memory:")
+        init(db)
+        now = datetime(2026, 12, 14, 12, tzinfo=timezone.utc)
+        feed = next(iter(FEEDS))
+        url = "https://example.com/report"
+        for title, hour in [("Initial report", 10), ("Material update", 11)]:
+            stamp = now.replace(hour=hour).isoformat()
+            collect(db, now, [feed], fetch=lambda _: [(title, url, stamp, "")])
+        revised, = candidates(db, now, {url})
+        self.assertTrue(revised["revised"])
+        self.assertEqual(revised["title"], "Material update")

@@ -82,6 +82,7 @@ jobs:
           GND_OPENAI_API_KEY: ${{ inputs.photo_issue != '' && secrets.GND_OPENAI_API_KEY || '' }}
           GND_COMPANY_SEARCH_MODEL: ${{ vars.GND_COMPANY_SEARCH_MODEL }}
           GND_IMAGE_MODEL: ${{ vars.GND_IMAGE_MODEL }}
+          GND_COVER_TEXT_PROVIDER: ${{ vars.GND_COVER_TEXT_PROVIDER || 'openai' }}
           GND_VISION_MODEL: ${{ vars.GND_VISION_MODEL }}
           RECOVER: ${{ inputs.recover }}
           WINDOW_START: ${{ inputs.window_start }}
