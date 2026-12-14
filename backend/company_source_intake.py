@@ -160,6 +160,15 @@ def capture(item, start, end):
         if not start <= published < end:
             return None
         item = {**item, "publishedAt": published.isoformat(), "dateSource": item["url"]}
+    elif timestamp:
+        try:
+            original_time = datetime.fromisoformat(timestamp)
+        except ValueError:
+            original_time = None
+        if original_time and original_time.tzinfo:
+            if not start <= original_time < end:
+                return None
+            item = {**item, "publishedAt": original_time.isoformat(), "dateSource": item["url"]}
     if len(body) < 250:
         raise ValueError("No original text")
     anchor = body.casefold().find(item["title"].casefold())

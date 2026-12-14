@@ -168,6 +168,27 @@ jobs:
           retention-days: 7
           if-no-files-found: error
 
+      - name: Record source gaps for incremental follow-up
+        run: |
+          python3 - <<'PY'
+          import json
+          from datetime import datetime
+          from pathlib import Path
+          from backend.editorial_gaps import gap_summary
+          from backend.source_radar import FEEDS
+
+          path = Path('outbox/reading/inbox.json')
+          report = json.loads(path.read_text())
+          gaps = gap_summary(report, FEEDS, datetime.fromisoformat(report['asOf']))
+          path.with_name('gaps.json').write_text(json.dumps(gaps, ensure_ascii=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: editorial-gaps-${{ github.run_id }}-${{ github.run_attempt }}
+          path: outbox/reading/gaps.json
+          retention-days: 7
+          if-no-files-found: error
+
   reconcile:
     if: (github.event_name == 'workflow_dispatch' || github.event_name == 'schedule') && github.ref == 'refs/heads/main' && github.event.schedule != '38 21 * * *'
     runs-on: ubuntu-latest
@@ -272,15 +293,17 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           TEST_SIGNAL: ${{ inputs.test_signal }}
+          GND_KIMI_REGION: ${{ vars.GND_KIMI_REGION }}
+          GND_KIMI_API_KEY: ${{ secrets.GND_KIMI_API_KEY }}
+          GND_MAJOR_FILTER: ${{ vars.GND_MAJOR_FILTER || 'off' }}
         run: |
           python3 - <<'PY'
           import json, os, subprocess, sys
           from pathlib import Path
           leads = json.loads(Path('desk/inbox.json').read_text())['candidates']
           test = os.getenv('TEST_SIGNAL') == 'true'
-          import re
-          urgent = re.compile(r'earthquake|tsunami|evacuat|outbreak|explosion|ceasefire|killed|emergency|央行|地震|紧急|伤亡|停火|爆炸', re.I)
-          rows = [x for x in leads if x.get('reviewPriority') in ('S','A') or urgent.search(x['title'])]
+          from backend.major_filter import URGENT, dispositions, DISPOSITIONS
+          rows = [x for x in leads if x.get('reviewPriority') in ('S','A') or URGENT.search(x['title'])]
           if not rows and not test:
               print('No major leads')
               exit()
@@ -305,6 +328,17 @@ jobs:
           recent_batches = recent_archives(Path('batches')) if not test else []
           new = [] if test else select_new(rows, seen, recent_batches, editions)
           print(f'Major review candidates={len(rows)} new={len(new)}')
+          mode = os.getenv('GND_MAJOR_FILTER')
+          if new and mode in ('shadow', 'on'):
+              review = dispositions(new)
+              held = {r['id'] for r in review if r['decision'] in DISPOSITIONS[:2]}
+              report = dict(batch=os.environ['GITHUB_RUN_ID'], mode=mode,
+                            candidates=len(new), wouldHold=len(held), dispositions=review)
+              summary = Path(os.environ['RUNNER_TEMP']) / 'major-review-receipt.json'
+              summary.write_text(json.dumps(report, ensure_ascii=False))
+              if mode == 'on':
+                  new = [row for row in new if row['id'] not in held]
+              print(f'Major evidence review mode={mode} would_hold={len(held)} forwarded={len(new)}')
           if not new and not test:
               exit()
           if new or test:
@@ -323,6 +357,12 @@ jobs:
           if new or test:
               print(gh('pr','comment','80','--body','GND_SIGNAL '+os.environ['GITHUB_RUN_ID']))
           PY
+      - uses: actions/upload-artifact@v4
+        if: always() && github.event_name == 'workflow_dispatch'
+        with:
+          name: major-review-receipt-${{ github.run_id }}
+          path: ${{ runner.temp }}/major-review-receipt.json
+          if-no-files-found: ignore
       - uses: actions/checkout@v4
         with:
           ref: main

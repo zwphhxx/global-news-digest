@@ -1,0 +1,85 @@
+name: GND optimization replay
+on:
+  workflow_dispatch:
+  push:
+    branches: [codex/gnd-kimi-replay]
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GND_KIMI_API_KEY: ${{ secrets.GND_KIMI_API_KEY }}
+      GND_KIMI_REGION: ${{ vars.GND_KIMI_REGION }}
+      PYTHONPATH: backend
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install PDF reader
+        run: command -v pdftotext || (sudo apt-get update -qq && sudo apt-get install -y poppler-utils)
+      - name: Replay filed company announcements against both providers
+        env:
+          GND_OPENAI_API_KEY: ${{ secrets.GND_OPENAI_API_KEY }}
+        run: python3 backend/company_source_replay.py
+      - name: Assess genuine major review batches without sending a signal
+        if: '!cancelled()'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh auth setup-git
+          git fetch --depth=1 origin refs/heads/gnd-major-review
+          python3 - <<'PY'
+          import json
+          import subprocess
+          from backend.major_filter import dispositions, DISPOSITIONS
+
+          files = subprocess.check_output(
+              ['git', 'ls-tree', '--name-only', 'FETCH_HEAD:batches'], text=True).splitlines()
+          stats = {'batches': 0, 'candidates': 0, 'reviewed': 0, 'wouldHold': 0}
+          for name in sorted(files, reverse=True):
+              if not name.endswith('.json') or not name[:-5].isdecimal():
+                  continue
+              batch = json.loads(subprocess.check_output(['git', 'show', 'FETCH_HEAD:batches/' + name]))
+              if batch.get('test') or name != str(batch.get('batch')) + '.json' or not batch.get('leads'):
+                  continue
+              result = dispositions(batch['leads'])
+              held = [row for row in result if row['decision'] in DISPOSITIONS[:2]]
+              assert all(row['grade'] == 'A' and row['excerptSha256'] for row in held)
+              stats['batches'] += 1
+              stats['candidates'] += len(result)
+              stats['reviewed'] += sum(row['decision'] in DISPOSITIONS for row in result)
+              stats['wouldHold'] += len(held)
+              print(json.dumps({'batch': batch['batch'], 'result': result}, ensure_ascii=False), flush=True)
+              if stats['batches'] == 3:
+                  break
+          print('Replay', json.dumps(stats), flush=True)
+          if stats['batches'] < 3 or not stats['reviewed']:
+              raise SystemExit('Live major review path did not receive enough article evidence')
+          PY
+      - name: Verify Kimi cover search and panel planning with one real archived story
+        if: '!cancelled()'
+        env:
+          GND_COVER_TEXT_PROVIDER: kimi
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          from backend.cloud_covers import context, message, caption_schema, panel_subjects, response_json
+
+          def no_openai(*args):
+              raise AssertionError("Unexpected OpenAI call")
+          edition = json.loads(sorted(Path("content/editions").glob("issue-*.json"))[-1].read_text())
+          story = edition["stories"][0]
+          query = response_json(no_openai, "", "Give one short English Wikimedia file query for the relevant subject.",
+                                [message(context(story))], caption_schema({"query": {"type": "string"}}),
+                                task="cover-query")
+          panels = panel_subjects(no_openai, "", [story])
+          print("Cover text validation", bool(query["query"]), len(panels))
+          if not query["query"] or not panels[0]["objects"]:
+              raise SystemExit("Empty cover search or panel plan")
+          PY

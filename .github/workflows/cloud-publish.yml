@@ -61,6 +61,7 @@ jobs:
         env:
           GND_OPENAI_API_KEY: ${{ env.GND_PREVIEW != 'true' && secrets.GND_OPENAI_API_KEY || '' }}
           GND_KIMI_API_KEY: ${{ env.GND_PREVIEW != 'true' && secrets.GND_KIMI_API_KEY || '' }}
+          GND_COVER_TEXT_PROVIDER: ${{ vars.GND_COVER_TEXT_PROVIDER || 'openai' }}
           GND_KIMI_REGION: ${{ vars.GND_KIMI_REGION }}
         run: |
           args=()

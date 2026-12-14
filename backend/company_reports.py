@@ -417,9 +417,9 @@ def search_window(history, start, end, secret, *, strict=False, expand=False, re
     if (use_kimi or os.getenv("GND_RESEARCH_PROVIDER") == "hybrid") and not research:
         from source_first import enabled, originals
         payload["tools"][0]["search_context_size"] = "low"
-        if (use_kimi or enabled()) and not strict:
+        if use_kimi or (enabled() and not strict):
             try:
-                direct = originals(history, start, end)
+                direct = originals(history, start, end, exact_time=strict)
             except Exception as exc:
                 print("Company intake unavailable", type(exc).__name__)
             base["recentTitles"].extend(row["title"] for row in direct)
@@ -427,6 +427,9 @@ def search_window(history, start, end, secret, *, strict=False, expand=False, re
             if direct:
                 print(f"Company Kimi originals accepted={len(direct)}")
                 return len(direct), direct
+            if os.getenv("GND_COMPANY_SEARCH_FALLBACK", "on") == "off":
+                print("Company originals yielded no publishable result; remaining coverage is partial")
+                return 0, []
             # One combined Kimi search for gaps. Keep exact-time checks on catch-up.
             queries = [("全球跨市场补查", dict(queries))]
             expand = False
