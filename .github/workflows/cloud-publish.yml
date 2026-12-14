@@ -60,6 +60,8 @@ jobs:
       - name: Validate frozen issue and prepare covers
         env:
           GND_OPENAI_API_KEY: ${{ env.GND_PREVIEW != 'true' && secrets.GND_OPENAI_API_KEY || '' }}
+          GND_KIMI_API_KEY: ${{ env.GND_PREVIEW != 'true' && secrets.GND_KIMI_API_KEY || '' }}
+          GND_KIMI_REGION: ${{ vars.GND_KIMI_REGION }}
         run: |
           args=()
           if [[ "$GND_PREVIEW" == true ]]; then args+=(--preview); fi

@@ -69,6 +69,7 @@ class CloudCovers(unittest.TestCase):
                 request_openai("images/generations", {}, "unused", 1)
             send.assert_called_once()
 
+    @patch.dict("os.environ", {"GND_KIMI_API_KEY": "test"})
     def test_generation_is_pooled_and_bounded(self):
         for count, sizes in [(4,[4]), (9,[9]), (10,[9,1]), (12,[9,3]), (21,[9,9])]:
             jobs = [(0,"issue",dict(id=str(i))) for i in range(count)]
@@ -128,6 +129,7 @@ class CloudCovers(unittest.TestCase):
         self.assertEqual(photo["kind"], "reference-photo")
         commons.assert_not_called()
 
+    @patch.dict("os.environ", {"GND_KIMI_API_KEY": "test"})
     def test_source_only_rechecks_never_generate_again(self):
         with TemporaryDirectory() as tmp, patch.object(covers, "lookup_photo", return_value=None), patch.object(
             covers, "draw_panels", return_value=[None]
@@ -137,6 +139,26 @@ class CloudCovers(unittest.TestCase):
                 (0, "issue", {"id": "missing"}),
             ], "unused", None, [], Mock())
         draw.assert_called_once_with(None, "unused", [{"id": "missing"}])
+
+    def test_kimi_failure_leaves_photo_pending_without_generating(self):
+        jobs = [(0, "issue", {"id": "news", "title": "飞船发射"})]
+        with TemporaryDirectory() as root, patch.dict("os.environ", {"GND_KIMI_API_KEY": "test"}), patch.object(
+            covers, "lookup_photo", side_effect=covers.CoverReviewUnavailable("Kimi unavailable")
+        ), patch.object(covers, "draw_panels") as draw:
+            save = Mock()
+            covers.render_covers(Path(root), jobs, "unused", None, [], save)
+        draw.assert_not_called()
+        save.assert_not_called()
+
+    def test_invalid_kimi_assessment_cannot_approve_a_photo(self):
+        response = {"output": [{"type": "message", "content": [{"type": "output_text",
+            "text": '{"results":[{"position":1,"approved":"true","prohibited_detail":false,"description":"飞船停在平台上"}]}'
+        }]}]}
+        with patch.object(covers, "preview", return_value={}), patch.object(
+            covers, "kimi_response", return_value=response
+        ):
+            with self.assertRaisesRegex(covers.CoverReviewUnavailable, "invalid cover assessments"):
+                covers.review_covers([({"title": "飞船发射"}, "飞船", Mock())], generated=False)
 
     def test_illustration_caption_rejects_invented_official_scenes(self):
         self.assertFalse(covers.safe_illustration_caption("韩国贸易部长在讲台上讲话，背景为国旗"))

@@ -42,16 +42,31 @@ class Visuals(TestCase):
                 calls.append(payload["size"])
                 self.assertIn("3x3",payload["prompt"])
                 return {"data":[{"b64_json":b64encode(buf.getvalue()).decode()}]}
-            # Deliberately shuffle review order and reject the center cell.
-            if "panels" in payload["text"]["format"]["schema"]["properties"]:
-                result={"panels":[dict(position=j,style="explainer" if j%2 else "object",objects=["晶圆","机台"]) for j in range(9,0,-1)]}
-            else:
-                result={"results":[dict(position=j,approved=j!=5,prohibited_detail=False,description="硅晶圆与芯片制造机台") for j in range(9,0,-1)]}
-            return {"output":[{"content":[{"type":"output_text","text":json.dumps(result)}]}]}
+            self.assertIn("panels", payload["text"]["format"]["schema"]["properties"])
+            result = {"panels": [dict(position=j, style="explainer" if j % 2 else "object",
+                                     objects=["晶圆", "机台"]) for j in range(9, 0, -1)]}
+            return {"output": [{"content": [{"type": "output_text", "text": json.dumps(result)}]}]}
+
+        def review(payload, task, timeout):
+            self.assertEqual(task, "cover-review")
+            self.assertNotIn("tools", payload)
+            images = [part["image_url"] for part in payload["input"][0]["content"]
+                      if part["type"] == "input_image"]
+            self.assertEqual(len(images), 9)
+            self.assertTrue(all(url.startswith("data:image/jpeg;base64,") for url in images))
+            # Shuffle review order and reject the center cell.
+            result = {"results": [dict(position=j, approved=j != 5, prohibited_detail=False,
+                                       description="硅晶圆与芯片制造机台") for j in range(9, 0, -1)]}
+            return {"output": [{"type": "message", "content": [
+                {"type": "output_text", "text": json.dumps(result)}]}]}
+
         saved=[]
         jobs=[(0,"issue",dict(id=f"s{j}",title="晶圆制造")) for j in range(9)]
-        with TemporaryDirectory() as root, patch.object(covers,"lookup_photo",return_value=None):
+        with TemporaryDirectory() as root, patch.dict("os.environ", {"GND_KIMI_API_KEY": "test"}), patch.object(
+            covers, "lookup_photo", return_value=None
+        ), patch.object(covers, "kimi_response", side_effect=review) as vision:
             covers.render_covers(Path(root),jobs,"unused",fake,[],saved.append)
+            vision.assert_called_once()
             self.assertEqual(calls, ["2048x1408"])
             self.assertEqual([r["storyId"] for r in saved], [f"s{n}" for n in range(9) if n!=4])
             for r in saved:
