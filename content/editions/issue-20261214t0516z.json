@@ -1,0 +1,171 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261214t0516z",
+  "windowStart": "2026-12-14T05:00:00+00:00",
+  "windowEnd": "2026-12-14T05:16:00+00:00",
+  "publishedAt": "2026-12-14T05:16:24+00:00",
+  "label": "北京时间12月14日 13:16",
+  "counts": {
+    "S": 1,
+    "A": 0,
+    "B": 0,
+    "C": 0
+  },
+  "total": 1,
+  "story_ids": [
+    "azure-multiregion-storage-outage-indigo-flights-20261214"
+  ],
+  "stories": [
+    {
+      "id": "azure-multiregion-storage-outage-indigo-flights-20261214",
+      "level": "S",
+      "channel": "人工智能与软件",
+      "region": "南亚、全球",
+      "title": "微软Azure多区域存储故障，印度靛蓝航空约12%计划航班取消",
+      "summary": "微软称，12月13日17:30 UTC起，Azure多个区域的部分存储资源一度无法访问。印度民航部称，故障影响靛蓝航空系统，12月14日约12%的计划航班被取消。航空公司系统已重新上线，航班运行仍在恢复。",
+      "source": "微软Azure、印度民航部",
+      "url": "https://azure.status.microsoft/en-us/status?gsid=08b03462-7002-4ca9-9629-0c3ebc53fa49",
+      "reported": "2026-12-14",
+      "reportedAt": "2026-12-14T04:15:00Z",
+      "event": "微软Azure发生多区域部分存储服务故障，印度靛蓝航空取消多班航班",
+      "topic": {
+        "id": "cloud-service-outages-and-aviation",
+        "label": "云服务故障与航空运行"
+      },
+      "eventIdentity": {
+        "subject": "微软Azure多区域存储服务故障",
+        "action": "部分存储资源不可用并影响靛蓝航空系统",
+        "date": "2026-12-13",
+        "sourceUrl": "https://azure.status.microsoft/en-us/status?gsid=08b03462-7002-4ca9-9629-0c3ebc53fa49"
+      },
+      "updateId": "azure-storage-indigo-aviation-impact-20261214",
+      "status": "靛蓝航空系统已上线，航班服务逐步恢复。Azure相关服务仍在恢复。",
+      "update": "微软确认多区域存储异常，印度民航部披露航空取消比例，媒体按不同航班统计口径核实规模。",
+      "watch": "Azure是否宣布全面恢复、印度民航部门更新的实际取消延误数量、航空公司恢复航班计划。",
+      "impactScope": "已确认影响包括Azure多个区域的部分存储资源和印度靛蓝航空的航班。各云服务和各航司影响范围不同，Meta平台同一时段的报障与本次故障尚无已核关联。",
+      "impact": "旅客在印度多个机场面临航班取消或延误，民航部表示正在协调机场及航空公司。",
+      "background": "云计算平台的部分存储资源暂时不可用，依赖这些资源的服务也可能受到影响。",
+      "why": "靛蓝航空将自身系统异常归因于微软的服务故障，系统恢复后仍需要调整受影响的航班和旅客安排。",
+      "evidence": "微软状态页确认故障开始时间及多区域存储影响。印度民航部公布靛蓝航空取消比例。路透社使用FlightAware航班数据，《印度快报》查阅航空公司取消名单，各自统计口径不同。",
+      "frontPage": {
+        "scope": "global",
+        "reason": "多区域云基础设施故障外溢至航空运营，已造成大量航班取消和延误。",
+        "material": true,
+        "systemic": true
+      },
+      "glossary": [
+        {
+          "term": "云计算",
+          "aliases": [
+            "云服务"
+          ],
+          "definition": "经网络按需提供计算、存储等资源的模式。",
+          "url": "https://zh.wikipedia.org/wiki/雲端運算"
+        }
+      ],
+      "photo": {
+        "kind": "reference-photo",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Indigo_aircraft_at_Delhi_Airport_Terminal_1.jpg",
+        "width": 4000,
+        "height": 3000,
+        "alt": "2022年德里机场一号航站楼附近的靛蓝航空客机",
+        "label": "资料图 · 2022年德里机场靛蓝航空客机",
+        "credit": "Ravi Dwivedi／Wikimedia Commons",
+        "license": "CC BY-SA 4.0，原图",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Indigo_aircraft_at_Delhi_Airport_Terminal_1.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Indigo_aircraft_at_Delhi_Airport_Terminal_1.jpg"
+      },
+      "sources": [
+        {
+          "name": "微软Azure｜多区域故障通报",
+          "url": "https://azure.status.microsoft/en-us/status?gsid=08b03462-7002-4ca9-9629-0c3ebc53fa49"
+        },
+        {
+          "name": "印度民航部｜航班取消比例与恢复",
+          "url": "https://x.com/MoCA_GoI/status/2132327080985817497"
+        },
+        {
+          "name": "路透社｜航班数据及航空公司回应",
+          "url": "https://www.reuters.com/world/india/indias-indigo-adjusts-flight-schedule-amid-global-microsoft-outage-2026-12-14/"
+        },
+        {
+          "name": "印度快报｜航空公司取消清单和民航部声明",
+          "url": "https://indianexpress.com/article/india/indigo-flights-cancelled-delayed-global-microsoft-azure-outage-refund-rescheduling-11004561/"
+        },
+        {
+          "name": "华尔街日报｜云服务受影响报道",
+          "url": "https://www.wsj.com/tech/microsoft-azure-outage-disrupts-cloud-storage-prompts-flight-cancellations-b78b512a"
+        }
+      ],
+      "contextSources": {
+        "background": [
+          "https://azure.status.microsoft/en-us/status?gsid=08b03462-7002-4ca9-9629-0c3ebc53fa49",
+          "https://www.wsj.com/tech/microsoft-azure-outage-disrupts-cloud-storage-prompts-flight-cancellations-b78b512a"
+        ],
+        "why": [
+          "https://www.reuters.com/world/india/indias-indigo-adjusts-flight-schedule-amid-global-microsoft-outage-2026-12-14/",
+          "https://indianexpress.com/article/india/indigo-flights-cancelled-delayed-global-microsoft-azure-outage-refund-rescheduling-11004561/"
+        ],
+        "impactScope": [
+          "https://azure.status.microsoft/en-us/status?gsid=08b03462-7002-4ca9-9629-0c3ebc53fa49",
+          "https://www.reuters.com/world/india/indias-indigo-adjusts-flight-schedule-amid-global-microsoft-outage-2026-12-14/",
+          "https://indianexpress.com/article/india/indigo-flights-cancelled-delayed-global-microsoft-azure-outage-refund-rescheduling-11004561/"
+        ],
+        "impact": [
+          "https://x.com/MoCA_GoI/status/2132327080985817497",
+          "https://www.reuters.com/world/india/indias-indigo-adjusts-flight-schedule-amid-global-microsoft-outage-2026-12-14/",
+          "https://indianexpress.com/article/india/indigo-flights-cancelled-delayed-global-microsoft-azure-outage-refund-rescheduling-11004561/"
+        ],
+        "evidence": [
+          "https://azure.status.microsoft/en-us/status?gsid=08b03462-7002-4ca9-9629-0c3ebc53fa49",
+          "https://x.com/MoCA_GoI/status/2132327080985817497",
+          "https://www.reuters.com/world/india/indias-indigo-adjusts-flight-schedule-amid-global-microsoft-outage-2026-12-14/",
+          "https://indianexpress.com/article/india/indigo-flights-cancelled-delayed-global-microsoft-azure-outage-refund-rescheduling-11004561/",
+          "https://www.wsj.com/tech/microsoft-azure-outage-disrupts-cloud-storage-prompts-flight-cancellations-b78b512a"
+        ]
+      },
+      "sections": [
+        {
+          "title": "多个区域的部分云存储资源不可用",
+          "paragraphs": [
+            "微软状态页称，故障约于12月13日17:30 UTC开始，涉及Azure多个区域的部分存储基础设施。受影响客户一度无法访问相关资源，依赖这些存储资源的其他Azure服务也可能遇到异常。",
+            "截至微软12月14日04:15 UTC通报，受影响服务继续恢复，部分数据库可用性问题仍在排查。微软公布的影响范围是部分资源，覆盖区域内的服务恢复时间各不相同。"
+          ],
+          "sourceUrls": [
+            "https://azure.status.microsoft/en-us/status?gsid=08b03462-7002-4ca9-9629-0c3ebc53fa49",
+            "https://www.wsj.com/tech/microsoft-azure-outage-disrupts-cloud-storage-prompts-flight-cancellations-b78b512a"
+          ]
+        },
+        {
+          "title": "靛蓝航空系统恢复，航班运行仍受影响",
+          "paragraphs": [
+            "印度民航部称，12月14日靛蓝航空约12%的计划航班被取消。路透社根据FlightAware数据报道，该航司取消逾230班、延误约870班。《印度快报》按航空公司的取消清单报道了另一统计时点的数字。不同来源的航班数不宜相加。",
+            "靛蓝航空表示，受影响的系统已重新上线，服务正逐步稳定。民航部表示正在与机场及航空公司协调。系统恢复之后，航班计划和旅客安排还需要时间恢复。"
+          ],
+          "sourceUrls": [
+            "https://x.com/MoCA_GoI/status/2132327080985817497",
+            "https://www.reuters.com/world/india/indias-indigo-adjusts-flight-schedule-amid-global-microsoft-outage-2026-12-14/",
+            "https://indianexpress.com/article/india/indigo-flights-cancelled-delayed-global-microsoft-azure-outage-refund-rescheduling-11004561/"
+          ]
+        }
+      ],
+      "paragraphs": [
+        "微软状态页称，故障约于12月13日17:30 UTC开始，涉及Azure多个区域的部分存储基础设施。受影响客户一度无法访问相关资源，依赖这些存储资源的其他Azure服务也可能遇到异常。",
+        "截至微软12月14日04:15 UTC通报，受影响服务继续恢复，部分数据库可用性问题仍在排查。微软公布的影响范围是部分资源，覆盖区域内的服务恢复时间各不相同。",
+        "印度民航部称，12月14日靛蓝航空约12%的计划航班被取消。路透社根据FlightAware数据报道，该航司取消逾230班、延误约870班。《印度快报》按航空公司的取消清单报道了另一统计时点的数字。不同来源的航班数不宜相加。",
+        "靛蓝航空表示，受影响的系统已重新上线，服务正逐步稳定。民航部表示正在与机场及航空公司协调。系统恢复之后，航班计划和旅客安排还需要时间恢复。"
+      ],
+      "crossWindow": true
+    }
+  ],
+  "crossWindowCount": 1,
+  "coverage": {
+    "status": "partial",
+    "watermarkAdvanced": false
+  },
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 1
+  }
+}
