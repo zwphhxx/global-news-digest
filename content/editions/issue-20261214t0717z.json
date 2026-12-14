@@ -1,0 +1,392 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261214t0717z",
+  "windowStart": "2026-12-14T07:13:00+00:00",
+  "windowEnd": "2026-12-14T07:17:00+00:00",
+  "publishedAt": "2026-12-14T07:17:20+00:00",
+  "label": "北京时间12月14日 15:17",
+  "counts": {
+    "S": 0,
+    "A": 3,
+    "B": 0,
+    "C": 0
+  },
+  "total": 3,
+  "story_ids": [
+    "gansu-huining-earthquake-61-dead-20261214",
+    "west-bengal-chinakuri-mine-blast-rescue-20261214",
+    "nigeria-acled-conflict-index-2026"
+  ],
+  "stories": [
+    {
+      "id": "gansu-huining-earthquake-61-dead-20261214",
+      "level": "A",
+      "channel": "国际新闻",
+      "region": "中国内地",
+      "title": "甘肃会宁5.8级地震已致61人死亡，低温与道路受阻增加救援难度",
+      "summary": "中国官方通报，12月14日清晨甘肃会宁发生5.8级地震，甘肃和宁夏合计61人死亡、121人受伤。甘肃初步统计超过6300间房屋受损或倒塌，降雪、低温及部分道路受阻增加安置和灾损核查难度。",
+      "source": "中国政府网、新华社",
+      "url": "https://english.www.gov.cn/news/202612/14/content_WS6b1f565ec6d00ca5f9a0eded.html",
+      "reported": "2026-12-14",
+      "reportedAt": "2026-12-14T02:37:00Z",
+      "event": "甘肃会宁及邻近宁夏地区发生致命地震",
+      "topic": {
+        "id": "gansu-huining-earthquake-20261214",
+        "label": "甘肃会宁地震"
+      },
+      "eventIdentity": {
+        "subject": "甘肃省白银市会宁县地震",
+        "action": "造成重大人员伤亡和房屋损毁",
+        "date": "2026-12-14",
+        "sourceUrl": "https://english.www.gov.cn/news/202612/14/content_WS6b1f565ec6d00ca5f9a0eded.html"
+      },
+      "updateId": "gansu-huining-earthquake-casualties-20261214",
+      "status": "甘肃搜救已大体结束，宁夏及灾损核查、受灾群众安置和次生灾害防范仍在进行。",
+      "update": "官方伤亡数字升至61人死亡、121人受伤，并披露房屋受损规模及跨省影响。",
+      "watch": "伤亡与失联数字是否继续调整、房屋和道路灾损终核、低温安置与次生灾害情况。",
+      "impactScope": "已确认伤亡集中在甘肃会宁及邻近的宁夏西吉。不同机构给出的震级存在差异，中国地震台网测定为5.8级，美国地质调查局测定为5.4级，本文沿用中国官方口径并保留差异。",
+      "impact": "当地农村房屋、道路和基本生活保障受到影响，低温和降雪使搜救、转移安置及物资投送更困难。",
+      "background": "震中位于甘肃会宁县，靠近宁夏边界，属于沟壑和山地较多的农村地区。地震发生在清晨，震源深度约10公里。",
+      "why": "人员伤亡、房屋损毁和冬季安置需求已达到需要持续公开跟进的程度，但影响目前主要局限于震区及其周边。",
+      "evidence": "中国政府网转引新华社确认震中、时间和救援部署；新华社引用地方政府更新死亡和受伤数字；路透社独立汇总地方通报、房屋损毁及救援受低温和道路条件影响的情况；美联社核对了不同机构的震级差异。",
+      "frontPage": {
+        "scope": "regional",
+        "reason": "61人死亡、121人受伤并有数千间房屋受损，寒冷天气增加救援和安置风险。",
+        "material": true,
+        "systemic": false
+      },
+      "glossary": [
+        {
+          "term": "地震震级",
+          "aliases": ["震级"],
+          "definition": "衡量地震释放能量大小的尺度；不同机构因数据和算法差异可能给出不同结果。",
+          "url": "https://zh.wikipedia.org/wiki/地震震级"
+        }
+      ],
+      "sources": [
+        {
+          "name": "中国政府网｜救援部署与中国地震台网参数",
+          "url": "https://english.www.gov.cn/news/202612/14/content_WS6b1f565ec6d00ca5f9a0eded.html"
+        },
+        {
+          "name": "新华社｜61人死亡、121人受伤",
+          "url": "https://thepeninsulaqatar.com/article/14/12/2026/death-toll-rises-to-61-in-58-magnitude-quake-in-northwest-china-121-injured"
+        },
+        {
+          "name": "路透社｜房屋损毁、救援与低温影响",
+          "url": "https://www.reuters.com/business/environment/earthquake-northwest-china-kills-14-state-media-reports-2026-12-14/"
+        },
+        {
+          "name": "美联社｜伤亡与震级差异核对",
+          "url": "https://apnews.com/article/17c515ea2df9f7b137cbeb358d00471f"
+        }
+      ],
+      "contextSources": {
+        "background": [
+          "https://english.www.gov.cn/news/202612/14/content_WS6b1f565ec6d00ca5f9a0eded.html",
+          "https://www.reuters.com/business/environment/earthquake-northwest-china-kills-14-state-media-reports-2026-12-14/"
+        ],
+        "why": [
+          "https://www.reuters.com/business/environment/earthquake-northwest-china-kills-14-state-media-reports-2026-12-14/",
+          "https://apnews.com/article/17c515ea2df9f7b137cbeb358d00471f"
+        ],
+        "impactScope": [
+          "https://thepeninsulaqatar.com/article/14/12/2026/death-toll-rises-to-61-in-58-magnitude-quake-in-northwest-china-121-injured",
+          "https://apnews.com/article/17c515ea2df9f7b137cbeb358d00471f"
+        ],
+        "impact": [
+          "https://www.reuters.com/business/environment/earthquake-northwest-china-kills-14-state-media-reports-2026-12-14/"
+        ],
+        "evidence": [
+          "https://english.www.gov.cn/news/202612/14/content_WS6b1f565ec6d00ca5f9a0eded.html",
+          "https://thepeninsulaqatar.com/article/14/12/2026/death-toll-rises-to-61-in-58-magnitude-quake-in-northwest-china-121-injured",
+          "https://www.reuters.com/business/environment/earthquake-northwest-china-kills-14-state-media-reports-2026-12-14/",
+          "https://apnews.com/article/17c515ea2df9f7b137cbeb358d00471f"
+        ]
+      },
+      "sections": [
+        {
+          "title": "伤亡波及甘肃和宁夏",
+          "paragraphs": [
+            "中国地震台网测定，12月14日05:13，甘肃省白银市会宁县发生5.8级地震，震源深度约10公里。官方通报称，甘肃有59人死亡、116人受伤，邻近宁夏西吉有2人死亡、5人受伤。",
+            "美联社报道，美国地质调查局给出的震级为5.4级。震级差异来自不同机构的观测和计算口径，不影响已确认的伤亡事实。"
+          ],
+          "sourceUrls": [
+            "https://english.www.gov.cn/news/202612/14/content_WS6b1f565ec6d00ca5f9a0eded.html",
+            "https://thepeninsulaqatar.com/article/14/12/2026/death-toll-rises-to-61-in-58-magnitude-quake-in-northwest-china-121-injured",
+            "https://apnews.com/article/17c515ea2df9f7b137cbeb358d00471f"
+          ]
+        },
+        {
+          "title": "低温、降雪和道路受阻影响救援",
+          "paragraphs": [
+            "路透社援引地方通报称，甘肃初步确认超过6300间房屋受损或倒塌，超过1000名救援和急救人员被调动。甘肃搜救已大体结束，灾损评估和受灾群众安置仍在继续。",
+            "震区持续降雪，部分乡村道路因坍塌和滑坡受阻，夜间最低气温预计在零下15摄氏度至零下7摄氏度之间。官方要求同步防范余震、滑坡等次生灾害，并保障受灾群众冬季取暖和临时安置。"
+          ],
+          "sourceUrls": [
+            "https://www.reuters.com/business/environment/earthquake-northwest-china-kills-14-state-media-reports-2026-12-14/",
+            "https://english.www.gov.cn/news/202612/14/content_WS6b1f565ec6d00ca5f9a0eded.html"
+          ]
+        }
+      ],
+      "paragraphs": [
+        "中国地震台网测定，12月14日05:13，甘肃省白银市会宁县发生5.8级地震，震源深度约10公里。官方通报称，甘肃有59人死亡、116人受伤，邻近宁夏西吉有2人死亡、5人受伤。",
+        "美联社报道，美国地质调查局给出的震级为5.4级。震级差异来自不同机构的观测和计算口径，不影响已确认的伤亡事实。",
+        "路透社援引地方通报称，甘肃初步确认超过6300间房屋受损或倒塌，超过1000名救援和急救人员被调动。甘肃搜救已大体结束，灾损评估和受灾群众安置仍在继续。",
+        "震区持续降雪，部分乡村道路因坍塌和滑坡受阻，夜间最低气温预计在零下15摄氏度至零下7摄氏度之间。官方要求同步防范余震、滑坡等次生灾害，并保障受灾群众冬季取暖和临时安置。"
+      ],
+      "crossWindow": true
+    },
+    {
+      "id": "west-bengal-chinakuri-mine-blast-rescue-20261214",
+      "level": "A",
+      "channel": "国际新闻",
+      "region": "南亚",
+      "title": "印度西孟加拉邦煤矿爆炸致2人死亡，至少约40人仍被困井下",
+      "summary": "印度煤炭部称，西孟加拉邦Chinakuri三号煤矿12月13日晚发生爆炸，初步估计约40人仍在井下。矿方和地方官员后续向媒体提供的数字一度升至53人；有5人被救出，其中2人死亡。高浓度一氧化碳和可燃气体阻碍救援。",
+      "source": "印度煤炭部",
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2349197&lang=1&reg=3",
+      "reported": "2026-12-14",
+      "reportedAt": "2026-12-14T06:54:00Z",
+      "event": "西孟加拉邦Chinakuri三号煤矿爆炸并发生多人被困",
+      "topic": {
+        "id": "west-bengal-chinakuri-mine-blast-20261213",
+        "label": "西孟加拉邦煤矿爆炸"
+      },
+      "eventIdentity": {
+        "subject": "Chinakuri三号煤矿",
+        "action": "爆炸导致人员死亡和多人被困井下",
+        "date": "2026-12-13",
+        "sourceUrl": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2349197&lang=1&reg=3"
+      },
+      "updateId": "chinakuri-mine-blast-rescue-20261214",
+      "status": "多部门持续排除有毒和可燃气体并向井下推进，被困人数仍待统一核实。",
+      "update": "中央和邦政府调动空军、灾害响应和专业矿山救援队，矿方确认已有2人死亡。",
+      "watch": "被困人数统一口径、救援队到达作业面后的搜救结果、爆炸原因和矿山运营方责任调查。",
+      "impactScope": "事故影响集中在Chinakuri三号煤矿。印度煤炭部初步估计约40人在井下，矿方和地方官员向PTI及美联社提供的后续口径为53人被困；数字尚未统一，不能相加或视为最终人数。",
+      "impact": "井下人员面临一氧化碳、可燃气体和通风受损风险。印度空军、国家灾害响应部队及多家煤炭企业的专业救援队已被调动。",
+      "background": "该矿位于西孟加拉邦Asansol附近的Kulti地区，属于地下煤矿。爆炸后通风系统受损，救援队需要先降低气体浓度才能继续深入。",
+      "why": "多人仍被困井下且有毒、可燃气体阻碍救援，伤亡可能继续变化，需要持续核对官方和现场指挥口径。",
+      "evidence": "印度煤炭部确认爆炸、约40人在井下及跨部门救援部署；PTI援引矿方负责人和地区行政长官称58人在井下、5人被救出、2人死亡、53人仍被困；美联社与路透社分别核实救援受气体影响及官方人数差异。",
+      "frontPage": {
+        "scope": "regional",
+        "reason": "多人被困地下煤矿且救援受有毒和可燃气体阻碍，伤亡仍可能上升。",
+        "material": true,
+        "systemic": false
+      },
+      "glossary": [
+        {
+          "term": "一氧化碳",
+          "aliases": ["CO"],
+          "definition": "无色无味的有毒气体，可因不完全燃烧产生；高浓度会阻碍井下安全救援。",
+          "url": "https://zh.wikipedia.org/wiki/一氧化碳"
+        }
+      ],
+      "sources": [
+        {
+          "name": "印度煤炭部｜事故与救援部署通报",
+          "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2349197&lang=1&reg=3"
+        },
+        {
+          "name": "PTI／The Week｜矿方和地方官员的救援更新",
+          "url": "https://www.theweek.in/wire-updates/national/2026/12/14/bengal-coal-mine-blast-53-workers-remain-trapped-toxic-gas-hamper-rescue-operations.amp.html"
+        },
+        {
+          "name": "美联社｜死亡与被困人员核对",
+          "url": "https://www.winnipegfreepress.com/world?cids=274876391%2C274877971%2C274881251%2C274891031%2C274907431%2C274911021%2C274912481%2C274918241%2C274884561%2C274938481%2C274950851%2C274966511%2C274962781&device=mobile&section=%2Fworld"
+        },
+        {
+          "name": "路透社｜官方救援行动与约40人被困口径",
+          "url": "https://www.reuters.com/world/india/india-mobilises-air-force-rescue-teams-after-mine-blast-traps-40-workers-2026-12-14/"
+        }
+      ],
+      "contextSources": {
+        "background": [
+          "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2349197&lang=1&reg=3",
+          "https://www.theweek.in/wire-updates/national/2026/12/14/bengal-coal-mine-blast-53-workers-remain-trapped-toxic-gas-hamper-rescue-operations.amp.html"
+        ],
+        "why": [
+          "https://www.theweek.in/wire-updates/national/2026/12/14/bengal-coal-mine-blast-53-workers-remain-trapped-toxic-gas-hamper-rescue-operations.amp.html",
+          "https://www.winnipegfreepress.com/world?cids=274876391%2C274877971%2C274881251%2C274891031%2C274907431%2C274911021%2C274912481%2C274918241%2C274884561%2C274938481%2C274950851%2C274966511%2C274962781&device=mobile&section=%2Fworld"
+        ],
+        "impactScope": [
+          "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2349197&lang=1&reg=3",
+          "https://www.theweek.in/wire-updates/national/2026/12/14/bengal-coal-mine-blast-53-workers-remain-trapped-toxic-gas-hamper-rescue-operations.amp.html"
+        ],
+        "impact": [
+          "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2349197&lang=1&reg=3",
+          "https://www.theweek.in/wire-updates/national/2026/12/14/bengal-coal-mine-blast-53-workers-remain-trapped-toxic-gas-hamper-rescue-operations.amp.html"
+        ],
+        "evidence": [
+          "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2349197&lang=1&reg=3",
+          "https://www.theweek.in/wire-updates/national/2026/12/14/bengal-coal-mine-blast-53-workers-remain-trapped-toxic-gas-hamper-rescue-operations.amp.html",
+          "https://www.winnipegfreepress.com/world?cids=274876391%2C274877971%2C274881251%2C274891031%2C274907431%2C274911021%2C274912481%2C274918241%2C274884561%2C274938481%2C274950851%2C274966511%2C274962781&device=mobile&section=%2Fworld",
+          "https://www.reuters.com/world/india/india-mobilises-air-force-rescue-teams-after-mine-blast-traps-40-workers-2026-12-14/"
+        ]
+      },
+      "sections": [
+        {
+          "title": "被困人数存在不同现场口径",
+          "paragraphs": [
+            "印度煤炭部通报，Chinakuri三号煤矿12月13日晚发生爆炸，Coal India专家初步估计约40人仍在地下。中央政府和西孟加拉邦政府已联合组织救援。",
+            "PTI援引Eastern Coalfields负责人和地区行政长官称，爆炸时有58人在井下，5人已被救出，其中2人死亡，因此当时仍有53人被困。两个数字来自不同时间和统计链条，最终人数仍待现场统一。"
+          ],
+          "sourceUrls": [
+            "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2349197&lang=1&reg=3",
+            "https://www.theweek.in/wire-updates/national/2026/12/14/bengal-coal-mine-blast-53-workers-remain-trapped-toxic-gas-hamper-rescue-operations.amp.html",
+            "https://www.winnipegfreepress.com/world?cids=274876391%2C274877971%2C274881251%2C274891031%2C274907431%2C274911021%2C274912481%2C274918241%2C274884561%2C274938481%2C274950851%2C274966511%2C274962781&device=mobile&section=%2Fworld"
+          ]
+        },
+        {
+          "title": "通风和有害气体决定救援速度",
+          "paragraphs": [
+            "矿方和救援人员表示，爆炸损坏通风系统，高浓度一氧化碳及可燃气体迫使队伍分段向井下推进。部分通风已经恢复，但救援人员需要持续监测气体浓度。",
+            "印度空军已调动C-130J运输专业矿山救援队和设备，国家灾害响应部队、消防、警方以及多家煤炭企业救援队参与行动。事故原因和运营方责任尚未完成调查。"
+          ],
+          "sourceUrls": [
+            "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2349197&lang=1&reg=3",
+            "https://www.theweek.in/wire-updates/national/2026/12/14/bengal-coal-mine-blast-53-workers-remain-trapped-toxic-gas-hamper-rescue-operations.amp.html",
+            "https://www.reuters.com/world/india/india-mobilises-air-force-rescue-teams-after-mine-blast-traps-40-workers-2026-12-14/"
+          ]
+        }
+      ],
+      "paragraphs": [
+        "印度煤炭部通报，Chinakuri三号煤矿12月13日晚发生爆炸，Coal India专家初步估计约40人仍在地下。中央政府和西孟加拉邦政府已联合组织救援。",
+        "PTI援引Eastern Coalfields负责人和地区行政长官称，爆炸时有58人在井下，5人已被救出，其中2人死亡，因此当时仍有53人被困。两个数字来自不同时间和统计链条，最终人数仍待现场统一。",
+        "矿方和救援人员表示，爆炸损坏通风系统，高浓度一氧化碳及可燃气体迫使队伍分段向井下推进。部分通风已经恢复，但救援人员需要持续监测气体浓度。",
+        "印度空军已调动C-130J运输专业矿山救援队和设备，国家灾害响应部队、消防、警方以及多家煤炭企业救援队参与行动。事故原因和运营方责任尚未完成调查。"
+      ],
+      "crossWindow": true
+    },
+    {
+      "id": "nigeria-acled-conflict-index-2026",
+      "level": "A",
+      "channel": "战争与国际安全",
+      "region": "非洲",
+      "title": "ACLED将尼日利亚列为2026年全球第二致命冲突国家",
+      "summary": "ACLED发布2026年冲突指数称，2025年12月1日至2026年11月30日期间，尼日利亚在冲突致命程度指标上仅次于乌克兰，整体冲突指数排名第二。该结果综合圣战组织活动、武装匪帮和族群间冲突，属于事件数据库估算，并非尼日利亚政府的最终伤亡统计。",
+      "source": "ACLED",
+      "url": "https://acleddata.com/series/acled-conflict-index",
+      "reported": "2026-12-14",
+      "reportedAt": "2026-12-14T06:38:01Z",
+      "event": "ACLED发布2026年全球冲突指数并将尼日利亚列为第二致命冲突国家",
+      "topic": {
+        "id": "nigeria-conflict-violence-2026",
+        "label": "尼日利亚安全局势"
+      },
+      "eventIdentity": {
+        "subject": "ACLED 2026年冲突指数中的尼日利亚",
+        "action": "在致命程度上排名全球第二并在综合指数中排名第二",
+        "date": "2026-12-14",
+        "sourceUrl": "https://acleddata.com/series/acled-conflict-index"
+      },
+      "updateId": "nigeria-acled-conflict-index-release-20261214",
+      "status": "指数已经发布，尼日利亚2027年大选前的暴力活动及数据修订仍需继续跟踪。",
+      "update": "新指数把尼日利亚列入最高的Extreme类别，并显示其致命程度、平民风险和武装主体碎片化均处于全球前列。",
+      "watch": "ACLED后续数据修订、选举相关袭击、尼日利亚政府安全行动及各地区冲突死亡变化。",
+      "impactScope": "该指数覆盖156个国家和地区，观察期为2025年12月1日至2026年11月30日。尼日利亚排名反映ACLED事件数据库和方法，不等同于官方死亡登记，也不能与其他统计期或伤亡定义直接相加。",
+      "impact": "报告显示尼日利亚多类暴力同时存在，约45%人口生活在距离政治暴力事件地点5公里以内的区域，安全风险对北部社区及选举活动尤其突出。",
+      "background": "ACLED按致命程度、平民危险、地理扩散和武装团体碎片化四项指标比较各地政治暴力，并用事件数据库估算死亡和暴露人口。",
+      "why": "排名把分散在不同地区和行为主体的暴力纳入同一年度尺度，显示尼日利亚安全危机已超出单一叛乱或地方冲突的范围。",
+      "evidence": "ACLED原始指数将尼日利亚综合排名列为第二、致命程度排名第二，并解释主要驱动因素；ACLED Explorer给出过去一年约15497人死亡的估算；BBC独立报道引用超过15400人死亡、约45%人口接近暴力地点等结果。",
+      "frontPage": {
+        "scope": "global",
+        "reason": "全球冲突数据库显示尼日利亚成为仅次于乌克兰的第二致命冲突国家，揭示多重安全危机的累积规模。",
+        "material": true,
+        "systemic": false
+      },
+      "glossary": [
+        {
+          "term": "武装冲突",
+          "aliases": ["冲突"],
+          "definition": "国家或有组织武装团体之间持续使用武力的对抗；不同数据库对事件和死亡的纳入标准可能不同。",
+          "url": "https://zh.wikipedia.org/wiki/武装冲突"
+        }
+      ],
+      "sources": [
+        {
+          "name": "ACLED｜2026年冲突指数",
+          "url": "https://acleddata.com/series/acled-conflict-index"
+        },
+        {
+          "name": "ACLED Explorer｜过去一年政治暴力死亡估算",
+          "url": "https://apps.acleddata.com/newexplorer/?disorder=politicalviolence&time=year&type=fatalities"
+        },
+        {
+          "name": "BBC｜尼日利亚冲突指数独立报道",
+          "url": "https://www.bbc.co.uk/news/articles/crvg2yvdxqx8o"
+        },
+        {
+          "name": "ACLED｜尼日利亚国家资料页",
+          "url": "https://acleddata.com/country/nigeria"
+        }
+      ],
+      "contextSources": {
+        "background": [
+          "https://acleddata.com/series/acled-conflict-index",
+          "https://acleddata.com/country/nigeria"
+        ],
+        "why": [
+          "https://acleddata.com/series/acled-conflict-index",
+          "https://www.bbc.co.uk/news/articles/crvg2yvdxqx8o"
+        ],
+        "impactScope": [
+          "https://acleddata.com/series/acled-conflict-index",
+          "https://apps.acleddata.com/newexplorer/?disorder=politicalviolence&time=year&type=fatalities"
+        ],
+        "impact": [
+          "https://www.bbc.co.uk/news/articles/crvg2yvdxqx8o",
+          "https://acleddata.com/country/nigeria"
+        ],
+        "evidence": [
+          "https://acleddata.com/series/acled-conflict-index",
+          "https://apps.acleddata.com/newexplorer/?disorder=politicalviolence&time=year&type=fatalities",
+          "https://www.bbc.co.uk/news/articles/crvg2yvdxqx8o",
+          "https://acleddata.com/country/nigeria"
+        ]
+      },
+      "sections": [
+        {
+          "title": "致命程度第二，综合指数同列第二",
+          "paragraphs": [
+            "ACLED的2026年冲突指数覆盖2025年12月1日至2026年11月30日。尼日利亚在综合指数中排名第二，仅次于缅甸；在致命程度指标上排名第二，仅次于乌克兰。",
+            "ACLED Explorer显示，过去一年尼日利亚政治暴力死亡估算约15497人。BBC援引报告称超过15400人死亡，平均每天约42人。数字来自事件数据库，可能随新增来源和修订变化。"
+          ],
+          "sourceUrls": [
+            "https://acleddata.com/series/acled-conflict-index",
+            "https://apps.acleddata.com/newexplorer/?disorder=politicalviolence&time=year&type=fatalities",
+            "https://www.bbc.co.uk/news/articles/crvg2yvdxqx8o"
+          ]
+        },
+        {
+          "title": "多类暴力叠加，风险不限于东北部",
+          "paragraphs": [
+            "ACLED把尼日利亚的高死亡水平归因于圣战组织活动扩张、武装匪帮和族群间冲突。其国家资料页同时列出东北部叛乱、西北部武装匪帮及土地相关冲突等不同风险来源。",
+            "BBC援引ACLED估算称，约45%的尼日利亚人口生活在距离政治暴力事件地点5公里以内的区域。该指标表示与事件地点的空间接近程度，不代表这些人口全部直接受到袭击。"
+          ],
+          "sourceUrls": [
+            "https://acleddata.com/series/acled-conflict-index",
+            "https://acleddata.com/country/nigeria",
+            "https://www.bbc.co.uk/news/articles/crvg2yvdxqx8o"
+          ]
+        }
+      ],
+      "paragraphs": [
+        "ACLED的2026年冲突指数覆盖2025年12月1日至2026年11月30日。尼日利亚在综合指数中排名第二，仅次于缅甸；在致命程度指标上排名第二，仅次于乌克兰。",
+        "ACLED Explorer显示，过去一年尼日利亚政治暴力死亡估算约15497人。BBC援引报告称超过15400人死亡，平均每天约42人。数字来自事件数据库，可能随新增来源和修订变化。",
+        "ACLED把尼日利亚的高死亡水平归因于圣战组织活动扩张、武装匪帮和族群间冲突。其国家资料页同时列出东北部叛乱、西北部武装匪帮及土地相关冲突等不同风险来源。",
+        "BBC援引ACLED估算称，约45%的尼日利亚人口生活在距离政治暴力事件地点5公里以内的区域。该指标表示与事件地点的空间接近程度，不代表这些人口全部直接受到袭击。"
+      ],
+      "crossWindow": true
+    }
+  ],
+  "crossWindowCount": 3,
+  "coverage": {
+    "status": "partial",
+    "watermarkAdvanced": false
+  },
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 3
+  }
+}
