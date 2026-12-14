@@ -1,30 +1,38 @@
 {
   "test": false,
-  "batch": "49225211386",
+  "batch": "49233272482",
   "leads": [
     {
       "feed": "cna",
-      "url": "https://www.channelnewsasia.com/east-asia/donald-trump-kim-jong-un-feel-need-meet-again-6714396",
-      "title": "Trump, Kim both ‘feel the need’ to meet again: South Korea’s Lee",
-      "published": "2026-12-14T06:02:00+00:00",
-      "id": "ad206637287ee580",
+      "url": "https://www.channelnewsasia.com/asia/india-coal-mine-explosion-west-bengal-6714236",
+      "title": "India coal mine explosion kills two and leaves at least 53 workers trapped",
+      "published": "2026-12-14T06:54:00+00:00",
+      "id": "90d79dfcd3d96170",
+      "reviewPriority": "S"
+    },
+    {
+      "feed": "npr",
+      "url": "https://www.npr.org/2026/12/14/nx-s1-6077987/earthquake-northwest-china",
+      "title": "Earthquake in China kills at least 61 as rescuers search in freezing temperatures",
+      "published": "2026-12-14T06:46:24+00:00",
+      "id": "c41e6d4ebe089e2f",
+      "reviewPriority": "S"
+    },
+    {
+      "feed": "bbc-world-africa",
+      "url": "https://www.bbc.co.uk/news/articles/crvg2yvdxqx8o?at_medium=RSS&at_campaign=rss",
+      "title": "Nigeria ranks world's second-deadliest conflict zone after Ukraine",
+      "published": "2026-12-14T06:38:01+00:00",
+      "id": "ed8c8e639e590291",
       "reviewPriority": "A"
     },
     {
-      "feed": "cna",
-      "url": "https://www.channelnewsasia.com/business/indias-indigo-cancels-over-230-flights-delays-870-due-microsoft-service-outage-6714326",
-      "title": "India's IndiGo cancels over 230 flights, delays 870 due to Microsoft service outage",
-      "published": "2026-12-14T05:24:52+00:00",
-      "id": "876dc053cf5b6788",
-      "reviewPriority": "A"
-    },
-    {
-      "feed": "guardian-technology",
-      "url": "https://www.theguardian.com/australia-news/2026/dec/14/artificial-intelligence-david-shoebridge-albanese-cyber-attacks-hacks",
-      "title": "‘Gambling with our survival’: Greens call for urgent AI controls as Albanese meets OpenAI and Anthropic bosses",
-      "published": "2026-12-14T05:10:05+00:00",
-      "id": "4ccba151aa3759f5",
-      "reviewPriority": "A"
+      "feed": "bbc-world",
+      "url": "https://www.bbc.co.uk/news/articles/c6p9d30727jro?at_medium=RSS&at_campaign=rss",
+      "title": "China earthquake kills 61 as rescuers search for survivors in freezing weather",
+      "published": "2026-12-14T05:33:36+00:00",
+      "id": "361eab2883d63888",
+      "reviewPriority": "S"
     }
   ],
   "seen": [
@@ -81,6 +89,10 @@
     "798d0eb8f4b3c3eb",
     "ad206637287ee580",
     "876dc053cf5b6788",
-    "4ccba151aa3759f5"
+    "4ccba151aa3759f5",
+    "90d79dfcd3d96170",
+    "c41e6d4ebe089e2f",
+    "ed8c8e639e590291",
+    "361eab2883d63888"
   ]
 }
