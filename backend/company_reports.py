@@ -382,7 +382,12 @@ def market_queries(end):
             for name, companies in markets.items()]
 
 
-def search_window(history, start, end, secret, *, strict=False, expand=False, research=None, queries=None):
+class CompanySearchUnavailable(ValueError):
+    """The search response supplied no verifiable source evidence."""
+
+
+def search_window(history, start, end, secret, *, strict=False, expand=False, research=None, queries=None,
+                  skip_kimi_search=False, report_kimi_failure=False):
     from cloud_publish import request_openai
     from desk_model import request_research
     use_kimi = os.getenv("GND_RESEARCH_PROVIDER") == "kimi"
@@ -417,9 +422,9 @@ def search_window(history, start, end, secret, *, strict=False, expand=False, re
     if (use_kimi or os.getenv("GND_RESEARCH_PROVIDER") == "hybrid") and not research:
         from source_first import enabled, originals
         payload["tools"][0]["search_context_size"] = "low"
-        if (use_kimi or enabled()) and not strict:
+        if use_kimi or (enabled() and not strict):
             try:
-                direct = originals(history, start, end)
+                direct = originals(history, start, end, exact_time=strict)
             except Exception as exc:
                 print("Company intake unavailable", type(exc).__name__)
             base["recentTitles"].extend(row["title"] for row in direct)
@@ -427,6 +432,9 @@ def search_window(history, start, end, secret, *, strict=False, expand=False, re
             if direct:
                 print(f"Company Kimi originals accepted={len(direct)}")
                 return len(direct), direct
+            if skip_kimi_search or os.getenv("GND_COMPANY_SEARCH_FALLBACK", "on") == "off":
+                print("Company originals yielded no publishable result; remaining coverage is partial")
+                return 0, []
             # One combined Kimi search for gaps. Keep exact-time checks on catch-up.
             queries = [("全球跨市场补查", dict(queries))]
             expand = False
@@ -446,6 +454,8 @@ def search_window(history, start, end, secret, *, strict=False, expand=False, re
         results = list(pool.map(scan, queries))
     if use_kimi and not research and results == [None]:
         print("::warning::Kimi search lacks usable evidence, window coverage partial")
+        if report_kimi_failure:
+            raise CompanySearchUnavailable("Kimi search lacks usable evidence")
         return 0, []
     if not direct and not any(result is not None for result in results):
         raise ValueError("All market searches failed")
