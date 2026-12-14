@@ -24,7 +24,7 @@ SAMPLES = (
      "https://www.sojitz.com/en/news/article/20261211.html",
      r"has agreed to acquire|complete the acquisition", (r"USD\s*500\s*million",)),
     ("First Hawaiian", "2026-12-11", "approved",
-     "https://ir.fhb.com/news-releases/news-release-details/first-hawaiian-inc-and-trico-bancshares-announce-regulatory",
+     "https://www.fhb.com/en/about-us/newsroom/2026-press-release/news-release/121126",
      r"received all required regulatory approvals|expect to complete", ()),
 )
 
