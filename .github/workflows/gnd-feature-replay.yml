@@ -56,9 +56,9 @@ jobs:
               {"id": "webb-wasp39b", "reviewPriority": "A", "published": "2022-08-25T12:00:00Z",
                "title": "Webb detects carbon dioxide in exoplanet atmosphere",
                "url": "https://science.nasa.gov/missions/webb/nasas-webb-detects-carbon-dioxide-in-exoplanet-atmosphere/"},
-              {"id": "science-news-wasp39b", "published": "2022-08-25T12:00:00Z",
+              {"id": "guardian-wasp39b", "published": "2022-08-25T12:00:00Z",
                "title": "James Webb telescope spotted carbon dioxide in exoplanet atmosphere",
-               "url": "https://www.sciencenews.org/article/james-webb-space-telescope-carbon-dioxide-exoplanet-atmosphere"},
+               "url": "https://www.theguardian.com/science/2022/aug/25/webb-telescope-zooms-in-on-planet-beyond-our-solar-system"},
           )
           fixed = list(pairs(frozen_pair))
           assert len(fixed) == 1
@@ -68,5 +68,6 @@ jobs:
                   validate_features({"stories": [feature]})
               print("FEATURE_SOURCE_REPLAY", json.dumps(dict(paired=1, qualified=int(bool(feature)))))
           except (OSError, ValueError, KeyError, TypeError, RuntimeError) as error:
-              print("FEATURE_SOURCE_REPLAY", json.dumps(dict(paired=1, qualified=0, failure=type(error).__name__)))
+              print("FEATURE_SOURCE_REPLAY", json.dumps(dict(paired=1, qualified=0, failure=type(error).__name__,
+                                                             httpStatus=getattr(error, "code", None))))
           PY
