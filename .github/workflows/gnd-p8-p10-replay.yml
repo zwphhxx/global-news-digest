@@ -1,0 +1,78 @@
+name: GND P8-P10 replay
+on:
+  workflow_dispatch:
+  push:
+    branches: [gnd-p8-p10]
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Replay historical source evidence without publishing
+        env:
+          GND_DESK_PROVIDER: kimi
+          GND_KIMI_API_KEY: ${{ secrets.GND_KIMI_API_KEY }}
+          GND_KIMI_REGION: ${{ vars.GND_KIMI_REGION }}
+          GND_KIMI_CALL_LIMIT: '10'
+          GND_MODEL_USAGE_FILE: gnd-model-usage.jsonl
+        run: |
+          git fetch --depth=1 origin refs/heads/gnd-major-review
+          python3 - <<'PY'
+          import json, subprocess
+          from pathlib import Path
+          from backend.event_facts import index_editions
+          from backend.event_review import assess, protected
+          from backend.feature_desk import pairs, draft_story
+          from backend.edition_validation import timestamp, validate_features
+
+          def git(*args):
+              return subprocess.check_output(["git", *args], text=True)
+
+          archive = [json.loads(path.read_bytes()) for path in Path("content/editions").glob("issue-*.json")]
+          names = sorted(git("ls-tree", "--name-only", "FETCH_HEAD:batches").splitlines())[-24:]
+          batches = [json.loads(git("show", "FETCH_HEAD:batches/" + name)) for name in names]
+          batches = [b for b in batches if not b.get("test") and b.get("leads")]
+          rows = {r["id"]: r for b in batches for r in b["leads"]}
+          result = dict(batches=len(batches), leads=sum(len(b["leads"]) for b in batches),
+                        protected=sum(protected(r) for b in batches for r in b["leads"]),
+                        examinedBatches=[], featurePairs=len(list(pairs(rows.values()))))
+          for b in [b for b in batches if any(not protected(r) for r in b["leads"])][-3:]:
+              cutoff = max(timestamp(r["published"]) for r in b["leads"])
+              records = index_editions([e for e in archive if timestamp(e["publishedAt"]) < cutoff], cutoff)
+              referred, receipts = assess(b["leads"], records)
+              assert all(r in referred for r in b["leads"] if protected(r))
+              result["examinedBatches"].append(dict(batch=b["batch"], before=len(b["leads"]),
+                    after=len(referred), decisions=receipts))
+          fixed = (
+              {"id":"webb-wasp39b", "reviewPriority":"A","published":"2022-08-25T12:00:00Z",
+               "title":"Webb detects carbon dioxide in exoplanet atmosphere",
+               "url":"https://science.nasa.gov/missions/webb/nasas-webb-detects-carbon-dioxide-in-exoplanet-atmosphere/"},
+              {"id":"guardian-wasp39b","published":"2022-08-25T12:00:00Z",
+               "title":"James Webb telescope spotted carbon dioxide in exoplanet atmosphere",
+               "url":"https://www.theguardian.com/science/2022/aug/25/webb-telescope-zooms-in-on-planet-beyond-our-solar-system"},
+          )
+          result["featureQualified"] = 0
+          for primary, independent in list(pairs(rows.values()))[:1] + list(pairs(fixed)):
+              try:
+                  story = draft_story(primary, independent, [])
+                  if story:
+                      validate_features({"stories":[story]})
+                      result["featureQualified"] += 1
+              except (OSError, ValueError, KeyError, TypeError, RuntimeError) as error:
+                  print("Feature deferred", type(error).__name__)
+          Path("p8-p10-replay.json").write_text(json.dumps(result, ensure_ascii=False))
+          print("P8_P10_REPLAY", json.dumps(result, ensure_ascii=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: p8-p10-replay
+          path: |
+            p8-p10-replay.json
+            gnd-model-usage.jsonl
+          retention-days: 30

@@ -47,3 +47,37 @@ and editorial acknowledgements. A failed state write retains immediate dispatch.
 Set GND_REVIEW_BUFFER_DISABLED=true to restore normal grades and drain the
 queue at the next dispatch. Confirm all IDs accounted for before reverting.
 The separate routine exemption and A auto-publication flags remain unchanged.
+
+### P8–P10: published fact index, second triage and A desk
+
+P8 reconstructs a 72-hour event/fact index from immutable editions, including
+story, event identity, sources, evidence, updates and fact fingerprints.
+Only records with identical publicly readable facts may justify a duplicate
+exemption. Sent candidates are not considered published. Revised metadata
+and newly promoted S leads bypass the old URL/title suppression.
+
+P9 uses at most two bounded Kimi calls per dispatch for comparison and
+independent second-pass audit, based on extracted original articles (no
+truncated excerpts for exemptions). A/B/C ordinary publishing and hourly
+capture are unchanged. A preliminary S can be exempted only for explicit
+routine format or a confirmed repeat of an independently sourced published S,
+with no urgent/risk indicators, revisions, new numerals or conflicting facts.
+Missing evidence, incomplete review, or disagreement refers as before.
+The event-review and model-usage artifacts record decisions and actual usage.
+Set GND_EVENT_REVIEW_SHADOW_ONLY=true for observation without routing;
+GND_EVENT_REVIEW_DISABLED=true disables the comparison. Clear either for its
+normal mode. Read the original archived batch and verified event index on audit.
+
+P10 expands the science/technology source pool and allows either side of a
+dual-source pair to carry A, excluding S and revisions. Complete source
+extraction, two original quotes, numerical check and second review remain
+mandatory. A validated feature can form its own issue without waiting for B/C.
+Only background editorial passes consider this lane; prior referred leads
+are excluded, and an unavailable review ledger disables feature publishing.
+GND_A_EDITORIAL_ENABLED=false disables the lane (revert to true to enable).
+All submissions use the frozen NEWS_V2 window, existing publication workflow
+and main-state conflict check. A manuscript without publication is not
+considered an independently resolved story.
+
+The GND P8-P10 replay workflow is read-only, uses genuine historical batches
+and records actual Kimi usage. Test and replay runs never signal #80.

@@ -16,6 +16,8 @@ class FeatureDesk(unittest.TestCase):
 
     def test_pairs_keep_high_risk_revisions_and_shared_sources_out(self):
         self.assertEqual(list(pairs([self.primary, self.other])), [(self.primary, self.other)])
+        self.assertEqual(len(list(pairs([dict(self.primary, reviewPriority="B"),
+                                         dict(self.other, reviewPriority="A")]))), 1)
         for change in ({"reviewPriority": "S"}, {"revised": True},
                        {"title": self.primary["title"] + " after explosion"}):
             with self.subTest(change=change):
@@ -35,15 +37,29 @@ class FeatureDesk(unittest.TestCase):
         def model(schema, *_):
             return draft if schema is DRAFT else verdict
 
-        result = draft_story(self.primary, self.other, [], fetch=lambda _: source, model=model)
+        result = draft_story(self.primary, self.other, [], fetch=lambda r: source + (" Independent analysis." if r == self.other else ""), model=model)
         validate_features({"stories": [result]})
         verdict["independent"] = False
-        self.assertIsNone(draft_story(self.primary, self.other, [], fetch=lambda _: source, model=model))
+        self.assertIsNone(draft_story(self.primary, self.other, [], fetch=lambda r: source + (" Independent analysis." if r == self.other else ""), model=model))
         draft["independentQuote"] = "fabricated source statement"
-        self.assertIsNone(draft_story(self.primary, self.other, [], fetch=lambda _: source, model=model))
+        self.assertIsNone(draft_story(self.primary, self.other, [], fetch=lambda r: source + (" Independent analysis." if r == self.other else ""), model=model))
 
     def test_feature_failure_does_not_block_ordinary_publication(self):
         now = datetime.now(timezone.utc)
         edition = {"stories": [{"id": "brief-original"}]}
         with patch("backend.feature_desk.collect_feature", side_effect=RuntimeError):
             self.assertIs(add_feature(edition, [], [], now, now), edition)
+
+    def test_feature_can_publish_independently(self):
+        from datetime import timedelta
+        now = datetime(2026, 12, 15, 15, tzinfo=timezone.utc)
+        feature = dict(id="feature-1", level="A", title="Test", summary="Distinct summary",
+                       source="ESA", channel="科学与前沿技术", region="欧洲", url=self.primary["url"],
+                       reportedAt="2026-12-15T14:45:00Z", evidence="Source fact",
+                       sources=[{"url": self.primary["url"], "label":"ESA"}, {"url": self.other["url"], "label":"BBC"}],
+                       sections=[{"title":"New", "paragraphs":["A fact"]},
+                                 {"title":"Context", "paragraphs":["Context one", "Limit two"]}])
+        with patch("backend.feature_desk.collect_feature", return_value=feature):
+            result = add_feature(None, [], [], now-timedelta(minutes=30), now)
+            self.assertEqual(result["story_ids"], ["feature-1"])
+            self.assertEqual(result["counts"], {"S":0, "A":1, "B":0, "C":0})

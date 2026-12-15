@@ -6,6 +6,7 @@ from urllib.parse import urlsplit
 
 from .edition_validation import timestamp
 from .major_filter import URGENT
+from .review_buffer import RISK as URGENT_RISK
 from .ordinary_desk import article
 from .desk_model import request_text
 
@@ -13,11 +14,17 @@ PRIMARY = {
     "www.esa.int": "ESA", "www.nasa.gov": "NASA", "science.nasa.gov": "NASA",
     "www.nsf.gov": "NSF", "news.mit.edu": "MIT", "www.nist.gov": "NIST",
     "github.blog": "GitHub", "aws.amazon.com": "AWS", "azure.microsoft.com": "Microsoft",
+    "www.energy.gov": "U.S. Department of Energy", "www.noaa.gov": "NOAA",
+    "www.cern.ch": "CERN", "home.cern": "CERN", "www.jpl.nasa.gov": "NASA",
+    "research.ibm.com": "IBM Research", "www.csiro.au": "CSIRO",
 }
 INDEPENDENT = {
     "www.bbc.com": "BBC", "www.bbc.co.uk": "BBC", "www.cbc.ca": "CBC",
     "arstechnica.com": "Ars Technica", "www.theguardian.com": "The Guardian",
     "www.sciencenews.org": "Science News", "www.quantamagazine.org": "Quanta Magazine",
+    "phys.org": "Phys.org", "www.theverge.com": "The Verge", "techcrunch.com": "TechCrunch",
+    "www.spectrum.ieee.org": "IEEE Spectrum", "spectrum.ieee.org": "IEEE Spectrum",
+    "www.space.com": "Space.com", "www.technologyreview.com": "MIT Technology Review",
 }
 RISK = re.compile(
     r"national security|militar|weapon|trial|patients?|treatment|lawsuit|sanctions?|"
@@ -30,7 +37,7 @@ CHANNELS = {
 
 
 def safe_text(value):
-    return not (URGENT.search(value) or RISK.search(value))
+    return not (URGENT.search(value) or RISK.search(value) or URGENT_RISK.search(value))
 
 
 def headline_terms(value):
@@ -40,17 +47,19 @@ def headline_terms(value):
 def pairs(leads):
     """Limit paid reviews to two genuinely plausible pairs per invocation."""
     secondary = [row for row in leads
-                 if urlsplit(row["url"]).hostname in INDEPENDENT and safe_text(row["title"])]
+                 if urlsplit(row["url"]).hostname in INDEPENDENT and safe_text(row["title"])
+                 and row.get("reviewPriority") != "S" and not row.get("revised")]
     count = 0
     for lead in leads:
-        if (lead.get("reviewPriority") != "A" or lead.get("revised") or
+        if (lead.get("reviewPriority") == "S" or lead.get("revised") or
                 urlsplit(lead["url"]).hostname not in PRIMARY or not safe_text(lead["title"])):
             continue
         terms = headline_terms(lead["title"])
         candidates = [
             (len(terms & headline_terms(row["title"])), row)
             for row in secondary
-            if abs(timestamp(row["published"]) - timestamp(lead["published"])) <= timedelta(hours=16)
+            if (lead.get("reviewPriority") == "A" or row.get("reviewPriority") == "A")
+            and abs(timestamp(row["published"]) - timestamp(lead["published"])) <= timedelta(hours=16)
         ]
         if candidates:
             overlap, other = max(candidates, key=lambda item: item[0])
@@ -79,7 +88,7 @@ def ask(fields, instructions, data):
 
 
 def read_feature_original(row):
-    return article(row, allowed_hosts=PRIMARY.keys() | INDEPENDENT.keys())
+    return article(row, allowed_hosts=PRIMARY.keys() | INDEPENDENT.keys(), complete=True)
 
 
 def draft_story(lead, independent, archive_titles, *, fetch=read_feature_original, model=ask):
@@ -89,6 +98,8 @@ def draft_story(lead, independent, archive_titles, *, fetch=read_feature_origina
         if len(body) < 500 or not safe_text(body):
             return None
         docs.append({"title": row["title"], "url": row["url"], "body": body})
+    if docs[0]["body"].strip() == docs[1]["body"].strip():
+        return None
     draft = model(DRAFT, "只为低风险科学或技术客观进展撰写专题稿。两份不同机构的原文必须核实同一个事件，"
                   "独立报道不能只是转述机构新闻稿，禁止夸大研究结论或凭空加数字。存疑时 supported=false。"
                   "channel 用 science、software、hardware；给中文标题、摘要、事实段、背景段和限制段，"
@@ -104,6 +115,10 @@ def draft_story(lead, independent, archive_titles, *, fetch=read_feature_origina
     if (not all(fields) or len(set(fields)) != len(fields) or
             not all(25 <= len(value) <= 400 for value in fields[1:5]) or
             any(re.search(r"https?://|[<>]", value) or not safe_text(value) for value in fields)):
+        return None
+    # Reject introduced numerals; the reviewer checks meaning, unit and attribution.
+    nums = lambda text: set(re.findall(r"\d+(?:[.,]\d+)*", text))
+    if not nums(" ".join(fields)) <= nums(" ".join(d["body"] for d in docs)):
         return None
     approved = model(REVIEW, "逐句审稿。四项独立判断。supported 表示每个事实、数字、日期、作用范围及"
                      "限制均有原文支持；independent 表示两份原文有独立核实、并非同稿转述；"
@@ -126,7 +141,8 @@ def draft_story(lead, independent, archive_titles, *, fetch=read_feature_origina
 
 
 def collect_feature(all_leads, archive, now):
-    published = {story["url"] for edition in archive for story in edition["stories"]}
+    published = {url for edition in archive for story in edition["stories"]
+                 for url in [story["url"], *(s.get("url") for s in story.get("sources", []))]}
     recent = [story["title"] for edition in archive[:30] for story in edition["stories"]][:100]
     available = [row for row in all_leads if row["url"] not in published and
                  now - timedelta(hours=6) < timestamp(row["published"]) <= now]
