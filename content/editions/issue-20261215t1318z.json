@@ -1,0 +1,208 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261215t1318z",
+  "windowStart": "2026-12-15T13:14:00+00:00",
+  "windowEnd": "2026-12-15T13:18:00+00:00",
+  "publishedAt": "2026-12-15T13:18:55+00:00",
+  "label": "12月15日 21:18",
+  "counts": {"S": 0, "A": 2, "B": 0, "C": 0},
+  "total": 2,
+  "story_ids": [
+    "france-meta-ad-verification-antitrust-fine-20261215",
+    "australia-iv-wellness-infusion-safety-alert-20261215"
+  ],
+  "stories": [
+    {
+      "id": "france-meta-ad-verification-antitrust-fine-20261215",
+      "level": "A",
+      "channel": "人工智能与软件",
+      "region": "法国／欧盟",
+      "title": "法国竞争管理局因广告验证准入限制对Meta罚款2.75亿欧元",
+      "summary": "法国竞争管理局12月15日公布决定，认定Meta在法国社交媒体展示广告市场滥用支配地位，以不透明、歧视性的条件限制独立广告验证机构接入相关数据，并罚款2.75亿欧元。决定同时要求Meta公布摘要并建立客观、透明、非歧视性的准入安排。该决定针对法国市场和特定合作计划，不等于欧盟范围内的统一处罚；Meta表示失望，并将在收到决定后评估选项。",
+      "source": "法国竞争管理局、路透社、France 24",
+      "url": "https://www.autoritedelaconcurrence.fr/en/press-release/online-advertising-autorite-fines-meta-eu275-million-abusive-practices-against",
+      "reported": "2026-12-15",
+      "reportedAt": "2026-12-15T12:14:56Z",
+      "event": "法国竞争管理局公布针对Meta广告验证合作准入做法的反垄断决定",
+      "topic": {"id": "meta-ad-verification-antitrust", "label": "平台广告验证与竞争监管"},
+      "eventIdentity": {
+        "subject": "Meta在法国社交媒体展示广告市场的独立广告验证合作准入",
+        "action": "法国竞争管理局认定滥用支配地位并处以2.75亿欧元罚款",
+        "date": "2026-12-15",
+        "sourceUrl": "https://www.autoritedelaconcurrence.fr/en/press-release/online-advertising-autorite-fines-meta-eu275-million-abusive-practices-against"
+      },
+      "updateId": "france-autorite-meta-275m-ad-verification-20261215",
+      "status": "法国竞争管理局已经公布处罚与整改命令；完整法文决定尚待发布，Meta表示将评估后续选项。",
+      "update": "监管机构把2023年的临时措施推进为实体决定，确认Meta近六年的合作准入做法损害独立验证机构和广告主，并把罚款、公开决定和公平准入要求一并落地。",
+      "watch": "Meta是否上诉或申请中止执行；完整决定对相关市场、行为期间和罚款计算的说明；Meta新的验证合作准入标准与实际接入情况；法国及欧盟其他数字广告案件是否引用本案。",
+      "impactScope": "处罚由法国竞争管理局作出，直接适用于其认定的法国社交媒体展示广告市场及Meta广告验证合作安排。管理局估计该市场2025年规模为41.8亿欧元，并称Meta份额超过60%；这些是监管机构的市场界定和估计，不应外推为Meta在所有数字广告或全球市场的份额。",
+      "impact": "独立广告验证机构需要平台数据来衡量广告可见度、机器人流量和品牌安全。若平台自行决定哪些验证机构可以接入，广告主可能难以独立核验投放质量，验证市场也可能向少数获准机构集中。本案把透明、客观、非歧视准入从临时要求推进为正式竞争执法结果。",
+      "background": "法国企业Adloox于2022年投诉Meta。竞争管理局2023年先发布临时措施，要求Meta调整邀请制合作安排；监管机构称Meta随后接纳Adloox并修改标准，但实体调查仍认定此前及调整后的部分条件构成滥用。广告验证包括可见度测量、无效流量识别和品牌安全检查。",
+      "why": "2.75亿欧元罚款、正式滥用支配地位认定及强制公平准入要求将直接影响大型平台广告数据开放与独立审计，具有跨平台和欧洲数字监管示范意义，达到A级。",
+      "evidence": "法国竞争管理局新闻稿明确列出市场界定、行为性质、罚款金额、公开决定及准入整改要求。路透社独立报道核对了2.75亿欧元罚款、约60%市场份额、近六年行为期间、Meta回应以及2023年临时措施后的调整；France 24所报金额与行为概要一致。",
+      "frontPage": {"scope": "international", "reason": "正式反垄断处罚要求大型平台向独立广告验证机构提供公平准入，影响数字广告透明度与平台数据开放。", "material": true, "systemic": true},
+      "glossary": [
+        {"term": "广告验证", "aliases": ["Ad verification"], "definition": "由平台或独立机构核查广告是否真实可见、是否遭遇机器人或无效流量，以及是否出现在不适宜内容旁的技术与服务。", "url": "https://en.wikipedia.org/wiki/Ad_verification"},
+        {"term": "滥用支配地位", "aliases": ["Abuse of dominance"], "definition": "具有市场支配地位的企业利用其力量排除、限制竞争或对交易相对方施加不公平条件的竞争法概念；是否构成滥用须结合具体市场和行为认定。", "url": "https://en.wikipedia.org/wiki/Abuse_of_dominance"}
+      ],
+      "photo": {
+        "kind": "reference-photo",
+        "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Flag_of_France.svg",
+        "width": 750,
+        "height": 500,
+        "alt": "法国国旗",
+        "label": "资料图 · 法国国旗（非执法决定发布现场）",
+        "credit": "Public domain／Wikimedia Commons",
+        "license": "公有领域",
+        "licenseUrl": "https://commons.wikimedia.org/wiki/File:Flag_of_France.svg",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Flag_of_France.svg",
+        "sourceUrl": "https://www.autoritedelaconcurrence.fr/en/press-release/online-advertising-autorite-fines-meta-eu275-million-abusive-practices-against"
+      },
+      "sources": [
+        {"name": "法国竞争管理局｜处罚决定新闻稿", "url": "https://www.autoritedelaconcurrence.fr/en/press-release/online-advertising-autorite-fines-meta-eu275-million-abusive-practices-against"},
+        {"name": "路透社｜罚款、市场与Meta回应独立报道", "url": "https://www.reuters.com/legal/litigation/french-competition-watchdog-fines-meta-275-million-abusing-position-online-ad-2026-12-15/"},
+        {"name": "France 24｜处罚发布报道", "url": "https://www.france24.com/en/business/20261215-meta-fined-275-million-euros-french-watchdog-social-media-advertising-practices"}
+      ],
+      "contextSources": {
+        "background": ["https://www.autoritedelaconcurrence.fr/en/press-release/online-advertising-autorite-fines-meta-eu275-million-abusive-practices-against"],
+        "why": ["https://www.autoritedelaconcurrence.fr/en/press-release/online-advertising-autorite-fines-meta-eu275-million-abusive-practices-against", "https://www.reuters.com/legal/litigation/french-competition-watchdog-fines-meta-275-million-abusing-position-online-ad-2026-12-15/"],
+        "impactScope": ["https://www.autoritedelaconcurrence.fr/en/press-release/online-advertising-autorite-fines-meta-eu275-million-abusive-practices-against", "https://www.reuters.com/legal/litigation/french-competition-watchdog-fines-meta-275-million-abusing-position-online-ad-2026-12-15/"],
+        "impact": ["https://www.autoritedelaconcurrence.fr/en/press-release/online-advertising-autorite-fines-meta-eu275-million-abusive-practices-against"],
+        "evidence": ["https://www.autoritedelaconcurrence.fr/en/press-release/online-advertising-autorite-fines-meta-eu275-million-abusive-practices-against", "https://www.reuters.com/legal/litigation/french-competition-watchdog-fines-meta-275-million-abusing-position-online-ad-2026-12-15/", "https://www.france24.com/en/business/20261215-meta-fined-275-million-euros-french-watchdog-social-media-advertising-practices"]
+      },
+      "sections": [
+        {
+          "title": "监管机构确认滥用并处以2.75亿欧元罚款",
+          "paragraphs": [
+            "法国竞争管理局12月15日公布决定，认定Meta在法国社交媒体展示广告市场具有支配地位，并以不公平准入条件和对Adloox的歧视性拒绝损害独立广告验证机构及广告主。管理局处以2.75亿欧元罚款，并要求Meta在指定媒体公布决定摘要。",
+            "管理局称，Meta在法国社交媒体展示广告市场的份额超过60%，该市场2025年规模约41.8亿欧元。罚款反映了监管机构对行为故意性、持续时间和经济规模的判断；这套市场份额只适用于本案界定，不能等同于Meta在所有在线广告市场的份额。"
+          ],
+          "sourceUrls": ["https://www.autoritedelaconcurrence.fr/en/press-release/online-advertising-autorite-fines-meta-eu275-million-abusive-practices-against", "https://www.reuters.com/legal/litigation/french-competition-watchdog-fines-meta-275-million-abusing-position-online-ad-2026-12-15/"]
+        },
+        {
+          "title": "争议核心是第三方能否独立核验平台广告",
+          "paragraphs": [
+            "广告验证机构通过平台数据判断广告是否被真实用户看到、是否存在机器人和无效流量，以及广告是否与仇恨、色情等不适宜内容相邻。独立机构若无法接入主要平台，就难以向广告主提供覆盖完整投放渠道的统一核验。",
+            "Adloox于2022年投诉Meta。法国竞争管理局2023年采取临时措施后，Meta修改合作准入标准并接纳Adloox；但管理局称实体调查仍确认Meta的相关做法持续近六年，调整后的部分条件仍不公平。"
+          ],
+          "sourceUrls": ["https://www.autoritedelaconcurrence.fr/en/press-release/online-advertising-autorite-fines-meta-eu275-million-abusive-practices-against", "https://www.reuters.com/legal/litigation/french-competition-watchdog-fines-meta-275-million-abusing-position-online-ad-2026-12-15/"]
+        },
+        {
+          "title": "决定将进入整改和可能的司法复核阶段",
+          "paragraphs": [
+            "监管机构要求Meta建立客观、透明、非歧视性的合作准入安排，并在Adloox符合条件时提供接入。完整法文决定尚待公开，具体执行期限、监督方式和罚款计算仍需以全文为准。",
+            "Meta对路透社表示对决定感到失望，将在收到决定后评估所有选项。后续需要观察Meta是否上诉、是否申请中止执行，以及新的准入标准能否让更多独立验证机构实际获得必要数据。"
+          ],
+          "sourceUrls": ["https://www.autoritedelaconcurrence.fr/en/press-release/online-advertising-autorite-fines-meta-eu275-million-abusive-practices-against", "https://www.reuters.com/legal/litigation/french-competition-watchdog-fines-meta-275-million-abusing-position-online-ad-2026-12-15/"]
+        }
+      ],
+      "paragraphs": [
+        "法国竞争管理局12月15日公布决定，认定Meta在法国社交媒体展示广告市场具有支配地位，并以不公平准入条件和对Adloox的歧视性拒绝损害独立广告验证机构及广告主。管理局处以2.75亿欧元罚款，并要求Meta在指定媒体公布决定摘要。",
+        "管理局称，Meta在法国社交媒体展示广告市场的份额超过60%，该市场2025年规模约41.8亿欧元。罚款反映了监管机构对行为故意性、持续时间和经济规模的判断；这套市场份额只适用于本案界定，不能等同于Meta在所有在线广告市场的份额。",
+        "广告验证机构通过平台数据判断广告是否被真实用户看到、是否存在机器人和无效流量，以及广告是否与仇恨、色情等不适宜内容相邻。独立机构若无法接入主要平台，就难以向广告主提供覆盖完整投放渠道的统一核验。",
+        "Adloox于2022年投诉Meta。法国竞争管理局2023年采取临时措施后，Meta修改合作准入标准并接纳Adloox；但管理局称实体调查仍确认Meta的相关做法持续近六年，调整后的部分条件仍不公平。",
+        "监管机构要求Meta建立客观、透明、非歧视性的合作准入安排，并在Adloox符合条件时提供接入。完整法文决定尚待公开，具体执行期限、监督方式和罚款计算仍需以全文为准。",
+        "Meta对路透社表示对决定感到失望，将在收到决定后评估所有选项。后续需要观察Meta是否上诉、是否申请中止执行，以及新的准入标准能否让更多独立验证机构实际获得必要数据。"
+      ],
+      "crossWindow": true
+    },
+    {
+      "id": "australia-iv-wellness-infusion-safety-alert-20261215",
+      "level": "A",
+      "channel": "社会、文化与公共政策",
+      "region": "澳大利亚",
+      "title": "澳大利亚监管机构警告未获批静脉“健康输液”，至少6人住院",
+      "summary": "澳大利亚治疗用品管理局与卫生执业者监管局12月15日联合发布全国安全警报：新南威尔士州和维多利亚州已有至少6人在接受药房复配的静脉“健康输液”后重病住院，初步报告涉及未获批的谷胱甘肽和维生素制剂，且输液在医疗机构外实施。调查仍在进行，尚未确定全部病例来自同一产品、药房或操作者，也未公布最终致病原因。",
+      "source": "澳大利亚治疗用品管理局、澳大利亚卫生执业者监管局、ABC News、The Guardian",
+      "url": "https://www.tga.gov.au/safety/safety-monitoring-and-information/safety-alerts/national-regulators-warn-health-risks-iv-wellness-infusions",
+      "reported": "2026-12-15",
+      "reportedAt": "2026-12-15T11:22:03Z",
+      "event": "澳大利亚国家药品与卫生执业监管机构发布静脉健康输液安全警报",
+      "topic": {"id": "iv-wellness-infusion-safety", "label": "复配静脉输液安全"},
+      "eventIdentity": {
+        "subject": "含未获批谷胱甘肽和维生素的复配静脉健康输液",
+        "action": "澳大利亚两家国家监管机构确认住院报告并发布安全警报",
+        "date": "2026-12-15",
+        "sourceUrl": "https://www.tga.gov.au/safety/safety-monitoring-and-information/safety-alerts/national-regulators-warn-health-risks-iv-wellness-infusions"
+      },
+      "updateId": "australia-tga-ahpra-iv-wellness-alert-20261215",
+      "status": "国家监管机构已发布警报并与州、领地卫生部门调查；病例数、具体产品链和最终原因尚未确定。",
+      "update": "监管机构首次把新南威尔士州和维多利亚州至少6起严重住院报告关联到药房复配、在医疗机构外实施的静脉健康输液，并明确指出相关制剂未列入澳大利亚治疗用品登记。",
+      "watch": "是否发现新增病例；涉事药房、批次、经营者和成分是否被确认；实验室是否检出内毒素或其他污染；是否启动产品召回、执业限制或刑事与行政执法；消费者和从业者指引是否更新。",
+      "impactScope": "目前确认的是两个州至少6人住院和国家级安全警报。监管机构尚未说明病例是否来自同一供应链，也未认定所有谷胱甘肽、维生素输液或所有药房复配制剂均有同一风险；警报针对缺乏获批、安全质量评估和明确临床适应证的“健康”用途。",
+      "impact": "静脉给药绕过胃肠道并直接进入血流，污染、剂量错误或严重反应可能迅速造成全身性伤害。国家警报可能促使诊所、药房和从业者停止相关高流量商业模式，核查供应链并加强知情同意、临床适应证和不良事件报告。",
+      "background": "澳大利亚治疗用品登记中的产品通常需接受安全、质量和有效性评估；药房复配用于个别临床需求时可处于不同监管路径，但这不意味着其已被TGA预先评估。美国2026年也报告过复配谷胱甘肽注射后的疾病，调查指向细菌内毒素，但澳大利亚案件尚未公布相同结论。",
+      "why": "跨两个州的严重住院事件触发国家药品和卫生执业监管机构联合警报，涉及直接静脉给药、未获批制剂和可能扩大的病例范围，达到A级公共卫生风险。",
+      "evidence": "TGA与Ahpra联合声明确认住院、两个州、初步成分、医疗机构外实施和持续调查。ABC News独立报道给出至少6人的数量并核对监管机构说法；The Guardian分别采访监管和从业者，核心事实与官方警报一致。官方材料只把内毒素列为美国类似事件的可能原因，未把它认定为澳大利亚病例原因。",
+      "frontPage": {"scope": "national", "reason": "至少6起严重住院触发国家级联合安全警报，直接涉及未获批复配制剂与静脉给药风险。", "material": true, "systemic": true},
+      "glossary": [
+        {"term": "药房复配", "aliases": ["Pharmacy compounding"], "definition": "药房为特定患者临床需要配制、混合或改变药物成分的过程；复配制剂通常不等同于已经完成标准上市审批的成品药。", "url": "https://en.wikipedia.org/wiki/Compounding"},
+        {"term": "谷胱甘肽", "aliases": ["Glutathione"], "definition": "人体内天然存在的抗氧化分子，也被用于部分医疗或保健产品；静脉使用的适应证、证据和监管状态因国家与产品而异。", "url": "https://en.wikipedia.org/wiki/Glutathione"},
+        {"term": "内毒素", "aliases": ["Endotoxin"], "definition": "某些细菌外膜成分进入血流后可引发发热、低血压等严重全身反应；本次澳大利亚事件尚未确认由内毒素导致。", "url": "https://en.wikipedia.org/wiki/Lipopolysaccharide"}
+      ],
+      "photo": {
+        "kind": "reference-photo",
+        "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Flag_of_Australia.svg",
+        "width": 750,
+        "height": 500,
+        "alt": "澳大利亚国旗",
+        "label": "资料图 · 澳大利亚国旗（非涉事诊所或输液产品）",
+        "credit": "Public domain／Wikimedia Commons",
+        "license": "公有领域",
+        "licenseUrl": "https://commons.wikimedia.org/wiki/File:Flag_of_Australia.svg",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Flag_of_Australia.svg",
+        "sourceUrl": "https://www.tga.gov.au/safety/safety-monitoring-and-information/safety-alerts/national-regulators-warn-health-risks-iv-wellness-infusions"
+      },
+      "sources": [
+        {"name": "澳大利亚TGA与Ahpra｜联合安全警报", "url": "https://www.tga.gov.au/safety/safety-monitoring-and-information/safety-alerts/national-regulators-warn-health-risks-iv-wellness-infusions"},
+        {"name": "ABC News｜住院人数与调查范围独立报道", "url": "https://www.abc.net.au/news/2026-12-15/australians-in-hospital-after-iv-wellness-infusions/107504118"},
+        {"name": "The Guardian｜监管与行业回应", "url": "https://www.theguardian.com/australia-news/2026/dec/15/australian-health-authorities-safety-warning-hospitalisations-iv-wellness-infusions"}
+      ],
+      "contextSources": {
+        "background": ["https://www.tga.gov.au/safety/safety-monitoring-and-information/safety-alerts/national-regulators-warn-health-risks-iv-wellness-infusions"],
+        "why": ["https://www.tga.gov.au/safety/safety-monitoring-and-information/safety-alerts/national-regulators-warn-health-risks-iv-wellness-infusions", "https://www.abc.net.au/news/2026-12-15/australians-in-hospital-after-iv-wellness-infusions/107504118"],
+        "impactScope": ["https://www.tga.gov.au/safety/safety-monitoring-and-information/safety-alerts/national-regulators-warn-health-risks-iv-wellness-infusions"],
+        "impact": ["https://www.tga.gov.au/safety/safety-monitoring-and-information/safety-alerts/national-regulators-warn-health-risks-iv-wellness-infusions", "https://www.theguardian.com/australia-news/2026/dec/15/australian-health-authorities-safety-warning-hospitalisations-iv-wellness-infusions"],
+        "evidence": ["https://www.tga.gov.au/safety/safety-monitoring-and-information/safety-alerts/national-regulators-warn-health-risks-iv-wellness-infusions", "https://www.abc.net.au/news/2026-12-15/australians-in-hospital-after-iv-wellness-infusions/107504118", "https://www.theguardian.com/australia-news/2026/dec/15/australian-health-authorities-safety-warning-hospitalisations-iv-wellness-infusions"]
+      },
+      "sections": [
+        {
+          "title": "至少6人住院，监管机构发布全国安全警报",
+          "paragraphs": [
+            "澳大利亚治疗用品管理局和卫生执业者监管局12月15日联合表示，新南威尔士州和维多利亚州已有至少6人在接受复配静脉“健康输液”后严重不适并住院。监管机构正与各州和领地卫生部门调查，提醒后续还可能发现更多病例。",
+            "初步报告称，输液含未获批谷胱甘肽和维生素，制剂由药房复配，并在医疗机构外实施。TGA表示这些产品未列入澳大利亚治疗用品登记，因而未由其在供应前评估安全、质量和有效性。"
+          ],
+          "sourceUrls": ["https://www.tga.gov.au/safety/safety-monitoring-and-information/safety-alerts/national-regulators-warn-health-risks-iv-wellness-infusions", "https://www.abc.net.au/news/2026-12-15/australians-in-hospital-after-iv-wellness-infusions/107504118"]
+        },
+        {
+          "title": "直接静脉给药放大污染与严重反应风险",
+          "paragraphs": [
+            "静脉输液属于侵入性操作，可能引起感染和严重反应。监管机构提示，接触细菌内毒素后可能出现发热、寒战、肌肉酸痛、头痛、恶心、眩晕和低血压；出现晕厥、虚脱或呼吸困难应立即求助急救。",
+            "官方材料援引美国2026年复配谷胱甘肽注射相关事件，称高水平内毒素是当地调查的可能原因。但澳大利亚调查尚未公布实验室结论，不能据此断言本批病例由相同污染物导致。"
+          ],
+          "sourceUrls": ["https://www.tga.gov.au/safety/safety-monitoring-and-information/safety-alerts/national-regulators-warn-health-risks-iv-wellness-infusions"]
+        },
+        {
+          "title": "调查将聚焦产品链、复配药房和执业责任",
+          "paragraphs": [
+            "Ahpra表示，处方、复配和供应应有清晰临床需要、适当评估和知情同意；未获批或复配药物会给从业者增加说明和安全义务。监管机构正在识别可能危及患者的执业人员。",
+            "现阶段尚不清楚病例是否来自同一药房、批次或经营者，也没有全国召回决定。后续风险判断应以州卫生部门调查、产品检验、执业处置和TGA更新为准，避免把少数病例扩大为对所有静脉治疗的笼统结论。"
+          ],
+          "sourceUrls": ["https://www.tga.gov.au/safety/safety-monitoring-and-information/safety-alerts/national-regulators-warn-health-risks-iv-wellness-infusions", "https://www.theguardian.com/australia-news/2026/dec/15/australian-health-authorities-safety-warning-hospitalisations-iv-wellness-infusions"]
+        }
+      ],
+      "paragraphs": [
+        "澳大利亚治疗用品管理局和卫生执业者监管局12月15日联合表示，新南威尔士州和维多利亚州已有至少6人在接受复配静脉“健康输液”后严重不适并住院。监管机构正与各州和领地卫生部门调查，提醒后续还可能发现更多病例。",
+        "初步报告称，输液含未获批谷胱甘肽和维生素，制剂由药房复配，并在医疗机构外实施。TGA表示这些产品未列入澳大利亚治疗用品登记，因而未由其在供应前评估安全、质量和有效性。",
+        "静脉输液属于侵入性操作，可能引起感染和严重反应。监管机构提示，接触细菌内毒素后可能出现发热、寒战、肌肉酸痛、头痛、恶心、眩晕和低血压；出现晕厥、虚脱或呼吸困难应立即求助急救。",
+        "官方材料援引美国2026年复配谷胱甘肽注射相关事件，称高水平内毒素是当地调查的可能原因。但澳大利亚调查尚未公布实验室结论，不能据此断言本批病例由相同污染物导致。",
+        "Ahpra表示，处方、复配和供应应有清晰临床需要、适当评估和知情同意；未获批或复配药物会给从业者增加说明和安全义务。监管机构正在识别可能危及患者的执业人员。",
+        "现阶段尚不清楚病例是否来自同一药房、批次或经营者，也没有全国召回决定。后续风险判断应以州卫生部门调查、产品检验、执业处置和TGA更新为准，避免把少数病例扩大为对所有静脉治疗的笼统结论。"
+      ],
+      "crossWindow": true
+    }
+  ],
+  "crossWindowCount": 2,
+  "coverage": {"status": "partial", "watermarkAdvanced": false},
+  "end": {"schema": "END_NEWS_V2", "total": 2}
+}
