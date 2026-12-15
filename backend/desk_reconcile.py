@@ -21,6 +21,36 @@ def public_bytes(path):
         return response.read()
 
 
+def history_receipt(editions, public):
+    windows = sorted(editions, key=lambda item: timestamp(item["windowEnd"]))
+    previous = None
+    seen = set()
+    duplicates, overlaps, gaps, pending, conflicts = [], [], [], [], []
+    for issue in windows:
+        issue_id = issue["id"]
+        actual = public.get(issue_id)
+        if actual is None:
+            pending.append(issue_id)
+        elif actual != issue:
+            conflicts.append(issue_id)
+        for story in issue["story_ids"]:
+            if story in seen:
+                duplicates.append(story)
+            seen.add(story)
+        start, end = timestamp(issue["windowStart"]), timestamp(issue["windowEnd"])
+        if previous:
+            prev_id, prev_end = previous
+            if start < prev_end:
+                overlaps.append([prev_id, issue_id])
+            elif start > prev_end:
+                gaps.append({"after": prev_id, "before": issue_id, "seconds": int((start - prev_end).total_seconds())})
+        if not previous or end > previous[1]:
+            previous = issue_id, end
+    return {"expectedIssues": len(windows), "exactPublicIssues": len(windows) - len(pending) - len(conflicts),
+            "awaitingPublic": pending, "conflictingIssues": conflicts, "duplicateStoryIds": sorted(set(duplicates)),
+            "overlappingWindows": overlaps, "uncoveredWindows": gaps}
+
+
 def archive_receipt(root, head, *, read=public_bytes):
     manifest = json.loads(read("reader-release.json"))
     if manifest["commit"] != head:
@@ -28,10 +58,14 @@ def archive_receipt(root, head, *, read=public_bytes):
     body = read("news-data.json")
     if sha256(body).hexdigest() != manifest["sha256"]["news-data.json"]:
         raise ValueError("The public news archive does not match the deployed manifest")
-    local = [json.loads(path.read_bytes()) for path in sorted(root.glob("issue-*.json"))[-3:]]
+    last_files = sorted(root.glob("issue-*.json"))
+    local = [json.loads(path.read_bytes()) for path in last_files[-3:]]
     if not local:
         raise ValueError("No local news editions")
     public = {row["id"]: row for row in json.loads(body)["editions"]}
+    since = timestamp(local[-1]["windowEnd"]) - timedelta(hours=48)
+    prefix = since.strftime("issue-%Y%m%dt%H%Mz")
+    history = [json.loads(path.read_bytes()) for path in last_files if path.stem >= prefix]
     recent = []
     for item in local:
         validate(item)
@@ -57,7 +91,8 @@ def archive_receipt(root, head, *, read=public_bytes):
         recent.append({"issue": item["id"], "windowStart": item["windowStart"], "windowEnd": item["windowEnd"],
                        "stories": item["total"], "missingCovers": missing,
                        "verifiedDetail": sample["id"], "verifiedLocalCover": checked_image})
-    return {"status": "online", "main": head, "pages": manifest["commit"], "recentIssues": recent}
+    return {"status": "online", "main": head, "pages": manifest["commit"], "recentIssues": recent,
+            "historyAudit": history_receipt(history, public)}
 
 
 class Reconcile:
@@ -138,8 +173,13 @@ class Reconcile:
         batch_files = {item["path"] for item in tree if item["type"] == "blob"}
         missing = signals - batch_files
         recovered = self.legacy_batches(missing, since)
+        floor = min((int(name.removesuffix(".json")) for name in signals), default=None)
+        unsignalled = sorted(name for name in batch_files - signals if floor is not None
+                             and name.endswith(".json") and name.removesuffix(".json").isdigit()
+                             and int(name.removesuffix(".json")) >= floor)
         return {"signalsObserved": len(signals), "missingBatches": sorted(missing - recovered.keys()),
                 "legacyBatches": recovered,
+                "batchesWithoutObservedSignal": unsignalled if len(comments) < 100 else None,
                 "coverage": "first_100_comments" if len(comments) == 100 else "rolling_72h",
                 "editorialAcknowledgement": "external_task"}
 
