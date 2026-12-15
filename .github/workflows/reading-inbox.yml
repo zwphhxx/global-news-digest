@@ -2,7 +2,7 @@ name: Reading desk
 on:
   push:
     branches: [main]
-    paths: [.github/workflows/reading-inbox.yml, backend/ordinary_desk.py]
+    paths: [.github/workflows/reading-inbox.yml, backend/ordinary_desk.py, backend/feature_desk.py]
   schedule:
     - cron: '6,21,36,51 * * * *'
     - cron: '38 21 * * *'
@@ -363,6 +363,7 @@ jobs:
         if: success() && !inputs.test_signal && hashFiles('desk/inbox.json') != '' && vars.GND_ORDINARY_PAUSED != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
+          GND_A_EDITORIAL_ENABLED: ${{ vars.GND_A_EDITORIAL_ENABLED }}
           GND_DESK_PROVIDER: ${{ vars.GND_DESK_PROVIDER || 'kimi' }}
           GND_KIMI_REGION: ${{ vars.GND_KIMI_REGION }}
           GND_KIMI_API_KEY: ${{ (vars.GND_DESK_PROVIDER || 'kimi') == 'kimi' && secrets.GND_KIMI_API_KEY || '' }}

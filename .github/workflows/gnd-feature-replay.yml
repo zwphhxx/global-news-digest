@@ -1,0 +1,73 @@
+name: GND feature replay
+on:
+  workflow_dispatch:
+  push:
+    branches: [codex/gnd-quota-round2]
+    paths: ['backend/feature_desk.py', '.github/workflows/gnd-feature-replay.yml']
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Compare recent real batches without publishing or triggering review
+        env:
+          GND_DESK_PROVIDER: kimi
+          GND_KIMI_API_KEY: ${{ secrets.GND_KIMI_API_KEY }}
+          GND_KIMI_REGION: ${{ vars.GND_KIMI_REGION }}
+          GND_KIMI_CALL_LIMIT: '6'
+        run: |
+          git fetch --depth=1 origin refs/heads/gnd-major-review
+          python3 - <<'PY'
+          import json
+          import subprocess
+          from pathlib import Path
+          from backend.edition_validation import validate_features
+          from backend.feature_desk import pairs, draft_story
+
+          def git(*args):
+              return subprocess.check_output(["git", *args], text=True)
+
+          recent = sorted(git("ls-tree", "--name-only", "FETCH_HEAD:batches").splitlines())[-12:]
+          batches = [json.loads(git("show", "FETCH_HEAD:batches/" + file)) for file in recent]
+          batches = [batch for batch in batches if not batch.get("test")]
+          rows = {row["id"]: row for batch in batches for row in batch["leads"]}
+          archive = [json.loads(path.read_bytes()) for path in
+                     sorted(Path("content/editions").glob("*.json"), reverse=True)[:50]]
+          candidates = list(pairs(rows.values()))
+          qualified = 0
+          for primary, independent in candidates:
+              recent_titles = [story["title"] for edition in archive if edition["publishedAt"] < primary["published"]
+                               for story in edition["stories"]][:100]
+              try:
+                  story = draft_story(primary, independent, recent_titles)
+                  if story:
+                      validate_features({"stories": [story]})
+                      qualified += 1
+              except (OSError, ValueError, KeyError, TypeError, RuntimeError) as error:
+                  print("Feature deferred", type(error).__name__)
+          print("FEATURE_REPLAY", json.dumps(dict(batches=len(batches), leads=len(rows),
+                                                paired=len(candidates), qualified=qualified)))
+          frozen_pair = (
+              {"id": "webb-wasp39b", "reviewPriority": "A", "published": "2022-08-25T12:00:00Z",
+               "title": "Webb detects carbon dioxide in exoplanet atmosphere",
+               "url": "https://science.nasa.gov/missions/webb/nasas-webb-detects-carbon-dioxide-in-exoplanet-atmosphere/"},
+              {"id": "guardian-wasp39b", "published": "2022-08-25T12:00:00Z",
+               "title": "James Webb telescope spotted carbon dioxide in exoplanet atmosphere",
+               "url": "https://www.theguardian.com/science/2022/aug/25/webb-telescope-zooms-in-on-planet-beyond-our-solar-system"},
+          )
+          fixed = list(pairs(frozen_pair))
+          assert len(fixed) == 1
+          try:
+              feature = draft_story(*fixed[0], [])
+              if feature:
+                  validate_features({"stories": [feature]})
+              print("FEATURE_SOURCE_REPLAY", json.dumps(dict(paired=1, qualified=int(bool(feature)))))
+          except (OSError, ValueError, KeyError, TypeError, RuntimeError) as error:
+              print("FEATURE_SOURCE_REPLAY", json.dumps(dict(paired=1, qualified=0, failure=type(error).__name__,
+                                                             httpStatus=getattr(error, "code", None))))
+          PY

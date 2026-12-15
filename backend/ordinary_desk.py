@@ -28,10 +28,12 @@ def read(path):
 class Direct(HTTPRedirectHandler):
     def redirect_request(self, *args):
         return None
-def article(lead):
+def article(lead, *, allowed_hosts=()):
     url = lead['url']
     origin = urlsplit(url)
-    if origin.scheme!='https' or origin.username or origin.password or origin.port or origin.hostname not in {urlsplit(u).hostname for u in FEEDS.values()} | {'www.bbc.com','www.bbc.co.uk','www.channelnewsasia.com','www.france24.com','phys.org','www.theverge.com'}:
+    trusted = {urlsplit(u).hostname for u in FEEDS.values()} | set(allowed_hosts)
+    trusted.update({'www.bbc.com','www.bbc.co.uk','www.channelnewsasia.com','www.france24.com','phys.org','www.theverge.com'})
+    if origin.scheme!='https' or origin.username or origin.password or origin.port or origin.hostname not in trusted:
         return ''
     with build_opener(Direct).open(Request(url,headers={'User-Agent':'GlobalNewsDigest/1.0'}),timeout=6) as res:
         html = res.read(1800000).decode('utf8','ignore')
@@ -176,6 +178,26 @@ def publisher_busy():
     return any(run['status'] != 'completed' for run in runs)
 
 
+def add_feature(edition, leads, archive, start, now):
+    from .feature_desk import collect_feature
+
+    try:
+        feature = collect_feature(leads, sorted(archive, key=lambda row: row["windowEnd"], reverse=True), now)
+        if not feature:
+            return edition
+        feature["crossWindow"] = timestamp(feature["reportedAt"]) <= start
+        total = edition["total"] + 1
+        extended = {**edition, "stories": [*edition["stories"], feature],
+                    "story_ids": [*edition["story_ids"], feature["id"]],
+                    "counts": {**edition["counts"], "A": edition["counts"]["A"] + 1},
+                    "total": total, "end": {**edition["end"], "total": total}}
+        validate(extended, archive, now=now)
+        return extended
+    except (OSError, TypeError, KeyError, ValueError, RuntimeError) as error:
+        print("Feature deferred; ordinary edition retained", type(error).__name__, flush=True)
+        return edition
+
+
 def main():
     now = datetime.now(timezone.utc)
     archive = [read(p) for p in Path('content/editions').glob('issue-*.json')]
@@ -192,6 +214,9 @@ def main():
     print('GND_EDITORIAL ' + json.dumps({'lane': 'ordinary', 'candidates': len(leads),
           'eligible': len(sources), 'qualified': int(edition is not None),
           'issue': edition['id'] if edition else None}, ensure_ascii=False), flush=True)
+    if (edition and os.getenv("GND_A_EDITORIAL_ENABLED") == "true"
+            and os.getenv("GND_DESK_PROVIDER") == "kimi"):
+        edition = add_feature(edition, leads, archive, start, now)
     if not edition:
         return
     tree = gh_api('git/trees/main:content/editions')['tree']
