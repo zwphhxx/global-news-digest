@@ -67,6 +67,14 @@ class SourceFirst(unittest.TestCase):
         with patch.object(route, "ask", return_value=dict(draft, published="2026-12-09")):
             self.assertIsNone(route.company_event(doc))
 
+    def test_publication_evidence_accepts_dotted_month_without_relaxing_the_date(self):
+        url = "https://www.sojitz.com/en/news/article/20261211.html"
+        event = {"published": "2026-12-11", "publicationTimeSource": url,
+                 "sources": [{"role": "primary", "url": url}], "dateLine": "Dec. 11, 2026"}
+        cited = {company_reports.safe_document(url)}
+        self.assertTrue(company_reports.dated_primary(event, cited))
+        self.assertFalse(company_reports.dated_primary(dict(event, dateLine="Dec. 12, 2026"), cited))
+
     def test_official_newsroom_date_is_usable_without_inventing_an_hour(self):
         start = datetime(2026, 12, 11, 16, tzinfo=timezone.utc)
         end = start.replace(hour=17)
