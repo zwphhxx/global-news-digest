@@ -34,6 +34,18 @@ def fetch_article(row):
         return ""
 
 
+CHECKS = {
+    "figures": r"数字|人数|金额|单位|币种|数量|比例|figures?|amount",
+    "effective_date": r"日期|时间|生效|实施|date|timing",
+    "official_text": r"官方|正式|原文|公告|监管|政府|official",
+    "independence": r"独立|交叉|第二|independent",
+}
+
+
+def check_hint(question):
+    return next((name for name, pattern in CHECKS.items() if re.search(pattern, question, re.I)), "new_fact")
+
+
 def receipt(rows):
     """Expose dispositions in the public repository without exporting review drafts."""
     result = []
@@ -42,6 +54,7 @@ def receipt(rows):
         entry = {key: value for key, value in row.items() if key != "draft"}
         entry["draftPrepared"] = bool(draft)
         if draft:
+            entry["check"] = check_hint(draft["nextCheck"])
             entry["draftSha256"] = sha256(json.dumps(draft, sort_keys=True).encode()).hexdigest()
         result.append(entry)
     return result

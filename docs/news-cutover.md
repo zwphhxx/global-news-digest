@@ -18,3 +18,14 @@
 影子期普通观察和实际转审各自每小时最多核验一次。实际转审使用标记 `reviewDispatch` 且与信号同一 Actions 运行的回执；同小时观察回执不能充当该批证据。
 
 Kimi 每次执行的可选调用上限由 `GND_KIMI_LIMIT_OBSERVE`、`GND_KIMI_LIMIT_ORDINARY`、`GND_KIMI_LIMIT_COMPANIES`、`GND_KIMI_LIMIT_VOICES` 和 `GND_KIMI_LIMIT_COVERS` 控制。各变量留空时沿用既有次数限制。先看真实采编成功率和阶段用量再设上限。新稿与历史补图的上限分别由 `GND_MAX_NEW_IMAGES` 与 `GND_MAX_IMAGES` 管理。`model-usage` 工件保存实际 API 计数和来源工作流；没有提供计量的响应保留空值。
+
+### Compact handoff
+
+Read batches/<numeric-run-id>.json from the validated gnd-major-review branch.
+The rolling seen ledger remains in major-review.json. compare and checkByIndex
+use zero-based lead indices and are optional search hints only. Check each
+source independently. Missing hints never mean absence of risk. GND_BRIEF
+reports byte counts, not subscription tokens. The editorial-gaps artifact
+includes brief.json alongside gaps.json. Neither proves complete coverage.
+Rollback by reverting this change. Existing and compact archives both retain
+test, batch and leads. No routing flag or webhook migration is needed.

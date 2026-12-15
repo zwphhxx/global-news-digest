@@ -205,18 +205,23 @@ jobs:
           import json
           from datetime import datetime
           from pathlib import Path
-          from backend.editorial_gaps import gap_summary
+          from backend.editorial_gaps import gap_summary, gap_brief
+          import os
           from backend.source_radar import FEEDS
 
           path = Path('outbox/reading/inbox.json')
           report = json.loads(path.read_text())
           gaps = gap_summary(report, FEEDS, datetime.fromisoformat(report['asOf']))
+          brief = gap_brief(gaps, os.environ['GITHUB_RUN_ID'])
+          path.with_name('brief.json').write_text(json.dumps(brief, ensure_ascii=False, separators=(',', ':')))
           path.with_name('gaps.json').write_text(json.dumps(gaps, ensure_ascii=False))
           PY
       - uses: actions/upload-artifact@v4
         with:
           name: editorial-gaps-${{ github.run_id }}-${{ github.run_attempt }}
-          path: outbox/reading/gaps.json
+          path: |
+            outbox/reading/gaps.json
+            outbox/reading/brief.json
           retention-days: 7
           if-no-files-found: error
 
@@ -283,7 +288,7 @@ jobs:
           name: editorial-inbox-${{ github.run_id }}-${{ github.run_attempt }}
           path: desk
       - uses: actions/download-artifact@v4
-        if: github.event_name == 'workflow_dispatch' && vars.GND_MAJOR_FILTER_ENABLED == 'true' && !inputs.test_signal
+        if: github.event_name == 'workflow_dispatch' && !inputs.test_signal && vars.GND_EDITORIAL_SHADOW_DISABLED != 'true'
         continue-on-error: true
         with:
           name: editorial-shadow-${{ github.run_id }}-${{ github.run_attempt }}
@@ -300,6 +305,7 @@ jobs:
           from pathlib import Path
           from backend.major_filter import ROUTE_URGENT
           from backend.review_routing import partition
+          from backend.review_brief import compact
           inbox = json.loads(Path('desk/inbox.json').read_text())
           leads = inbox['candidates']
           test = os.getenv('TEST_SIGNAL') == 'true'
@@ -331,11 +337,13 @@ jobs:
           recent_batches = recent_archives(Path('batches')) if not test else []
           new = [] if test else select_new(rows, seen, recent_batches, editions)
           routine = []
-          if new and os.getenv('FILTER_ENABLED') == 'true':
+          shadow = {}
+          if new:
               try:
                   shadow = json.loads(Path('desk/shadow/editorial-shadow.json').read_text())
               except (OSError, ValueError):
                   shadow = {}
+          if new and os.getenv('FILTER_ENABLED') == 'true':
               new, routine = partition(new, shadow, run_id=os.environ['GITHUB_RUN_ID'], as_of=inbox['asOf'])
           print(f'Major review candidates={len(rows)} referred={len(new)} routine={len(routine)}')
           if not new and not test:
@@ -346,7 +354,13 @@ jobs:
               path.write_text(json.dumps(data,ensure_ascii=False,indent=2))
               batch_path = Path('batches') / (data['batch']+'.json')
               batch_path.parent.mkdir(exist_ok=True)
-              batch_path.write_text(path.read_text())
+              if batch_path.exists():
+                  raise SystemExit('Batch already exists')
+              packet = compact(data, shadow, inbox['asOf'])
+              batch_path.write_text(packet)
+              print('GND_BRIEF', json.dumps(dict(batch=data['batch'], candidates=len(rows),
+                    referred=len(new), routine=len(routine), stateBytes=path.stat().st_size,
+                    packetBytes=batch_path.stat().st_size, hints=len(json.loads(packet).get('checkByIndex', {})))))
               git('add',str(path),str(batch_path))
               git('-c','user.name=github-actions[bot]','-c','user.email=41898282+github-actions[bot]@users.noreply.github.com','commit','-m','Queue editorial review')
               git('push',base,'HEAD:refs/heads/'+branch)

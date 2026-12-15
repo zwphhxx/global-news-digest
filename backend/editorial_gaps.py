@@ -64,3 +64,14 @@ def gap_summary(report, expected_feeds, now):
             if row.get("reviewPriority") in ("S", "A", "unrated")
         ],
     }
+
+
+def gap_brief(gaps, run_id):
+    """Index only. Successful feed retrieval is never proof of editorial coverage."""
+    return dict(runId=run_id, asOf=gaps["asOf"], expected=gaps["expectedFeedCount"],
+                priorityCount=len(gaps["priorityLeadIds"]), failedOrUnchecked=gaps["gaps"],
+                reviewScopes={group: [name for name, scope in scopes.items()
+                                      if not scope["feeds"] or any(status != "metadata_checked"
+                                                                  for status in scope["feeds"].values())]
+                              for group, scopes in gaps["sourceScopes"].items()},
+                independentReviewRequired=True)
