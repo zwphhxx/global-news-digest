@@ -1,5 +1,12 @@
 name: Ordinary news replay
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+  push:
+    branches: [codex/gnd-coverage-aware-desk]
+    paths:
+      - '.github/workflows/ordinary-news-replay.yml'
+      - 'backend/ordinary_desk.py'
+      - 'backend/ordinary_replay.py'
 permissions:
   contents: read
 jobs:
@@ -10,9 +17,12 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Compare triage and ordinary draft review without publishing
+      - name: Check triage and ordinary draft review without publishing
         env:
-          DESK_KEY: ${{ secrets.GND_OPENAI_API_KEY }}
+          DESK_KEY: ${{ github.event_name == 'workflow_dispatch' && secrets.GND_OPENAI_API_KEY || '' }}
           GND_KIMI_API_KEY: ${{ secrets.GND_KIMI_API_KEY }}
           GND_KIMI_REGION: ${{ vars.GND_KIMI_REGION }}
-        run: python3 -m backend.ordinary_replay
+        run: |
+          args=()
+          if [[ "$GITHUB_EVENT_NAME" == push ]]; then args+=(--kimi-only); fi
+          python3 -m backend.ordinary_replay "${args[@]}"

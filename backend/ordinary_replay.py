@@ -1,4 +1,5 @@
 """Read one archived ordinary source and replay it without publishing."""
+import argparse
 from datetime import datetime, timezone, timedelta
 import json
 import os
@@ -13,6 +14,9 @@ NSF_URL = 'https://www.nsf.gov/geo/updates/nsf-invests-projects-secure-american-
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--kimi-only', action='store_true')
+    args = parser.parse_args()
     with urlopen(Request(NSF_URL, headers={'User-Agent': 'GlobalNewsDigest/1.0'}), timeout=15) as response:
         html = response.read(1000000).decode('utf8', 'replace')
     paragraphs = [clean(text) for text in re.findall(r'(?is)<p\b[^>]*>(.*?)</p>', html)]
@@ -42,7 +46,7 @@ def main():
     groups = {}
     leads = [(dict(title=titles[0][2], feed='NSF', url=NSF_URL, id='nsf-replay',
                    reviewPriority='B', published='2026-12-11T18:00:00Z'), detail)]
-    for provider in ('openai', 'kimi'):
+    for provider in ('kimi',) if args.kimi_only else ('openai', 'kimi'):
         os.environ['GND_DESK_PROVIDER'] = provider
         try:
             grades = request_text(payload, os.environ.get('DESK_KEY'), 'triage')
@@ -52,6 +56,8 @@ def main():
         except (ValueError, OSError, RuntimeError) as exc:
             groups[provider] = {'error': type(exc).__name__, 'accepted_count': 0}
         print('ORDINARY_REPLAY ' + json.dumps({'provider': provider, **groups[provider]}, ensure_ascii=False), flush=True)
+    if args.kimi_only and groups['kimi']['accepted_count'] != 1:
+        raise SystemExit('Kimi did not return an accepted ordinary replay draft')
 
 
 if __name__ == '__main__':
