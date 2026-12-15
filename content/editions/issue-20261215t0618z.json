@@ -1,0 +1,320 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261215t0618z",
+  "windowStart": "2026-12-15T06:14:00+00:00",
+  "windowEnd": "2026-12-15T06:18:00+00:00",
+  "publishedAt": "2026-12-15T06:19:05+00:00",
+  "label": "12月15日 14:18",
+  "counts": {
+    "S": 1,
+    "A": 1,
+    "B": 0,
+    "C": 0
+  },
+  "total": 2,
+  "story_ids": [
+    "ecuador-national-emergency-el-nino-rains-20261213",
+    "un-ukraine-civilian-harm-jun-nov-2026"
+  ],
+  "stories": [
+    {
+      "id": "ecuador-national-emergency-el-nino-rains-20261213",
+      "level": "S",
+      "channel": "环境与气候",
+      "region": "拉美",
+      "title": "厄瓜多尔因厄尔尼诺雨灾宣布全国紧急状态90天，死亡人数升至63人",
+      "summary": "厄瓜多尔国家风险管理秘书处12月13日宣布全国紧急状态90天，覆盖全部24个省。主管机构截至12月14日的情况报告记录，自8月29日以来已有3,103起雨灾事件，63人死亡、82人受伤，241,794人受到影响。紧急状态持续至2027年3月13日；政府称将动用约9.8亿美元应急融资。统计为持续更新的全国累计口径，不等于所有地区同时处于同等灾情。",
+      "source": "厄瓜多尔国家风险管理秘书处、路透社、El Universo、Euronews",
+      "url": "https://www.gestionderiesgos.gob.ec/wp-content/uploads/2026/12/SitRep_No_145_Lluvias_29082026_al_14122026_15h30.pdf",
+      "reported": "2026-12-14",
+      "reportedAt": "2026-12-15T02:52:16Z",
+      "event": "厄瓜多尔将持续厄尔尼诺雨灾升级为全国90天紧急状态",
+      "topic": {
+        "id": "ecuador-el-nino-2026",
+        "label": "厄瓜多尔极端天气"
+      },
+      "eventIdentity": {
+        "subject": "厄瓜多尔2026年厄尔尼诺相关持续降雨灾害",
+        "action": "国家风险管理秘书处宣布全国紧急状态90天",
+        "date": "2026-12-13",
+        "sourceUrl": "https://www.gestionderiesgos.gob.ec/wp-content/uploads/2026/12/SitRep_No_145_Lluvias_29082026_al_14122026_15h30.pdf"
+      },
+      "updateId": "ecuador-national-emergency-90-days-20261213",
+      "status": "全国紧急状态已生效，计划持续至2027年3月13日；主管机构仍在更新伤亡、住房、道路和农业损失。",
+      "update": "此前已刊的全国雨灾累计数据从56人死亡、约19.9万人受影响，升级为全国紧急状态；最新官方累计升至63人死亡、82人受伤、241,794人受影响。",
+      "watch": "死亡和失踪人数是否继续上调；约9.8亿美元应急融资的具体项目与提款进度；沿海及低洼省份疏散、道路和农业损失；紧急状态是否延长或缩小范围。",
+      "impactScope": "90天紧急状态覆盖全国，但灾情强度在各省并不相同。241,794人为主管机构自8月29日以来的累计受影响人数，不代表同一时点的流离失所人口。约9.8亿美元是政府宣布可动用的应急融资规模，不等于已经全部支出或最终经济损失。",
+      "impact": "全国紧急状态为跨省调配救援、基础设施抢修和应急融资提供制度依据。持续洪水和滑坡已影响居民、住房、道路及农业，后续风险取决于降雨持续时间、河流水位和地方执行能力。",
+      "background": "厄瓜多尔自2026年8月29日起以红色警报追踪持续降雨。12月10日主管机构累计口径为56人死亡、76人受伤、199,077人受影响；本次全国紧急状态和更新数字构成实质进展。",
+      "why": "这是灾情从跨省累计损失升级到全国紧急状态的制度性变化，并伴随死亡人数、受影响人口和应急融资规模上调，影响范围覆盖全国24省。",
+      "evidence": "厄瓜多尔国家风险管理秘书处第145号情况报告列出SNGR-447-2026号决议、90天全国紧急状态及截至12月14日15时30分的全国累计数据。路透社独立报道紧急状态和约9.8亿美元应急融资；El Universo与Euronews分别核对决议、伤亡和受影响范围。",
+      "frontPage": {
+        "scope": "international",
+        "reason": "全国紧急状态覆盖24省，持续雨灾已造成数十人死亡和逾24万人受影响。",
+        "material": true,
+        "systemic": true
+      },
+      "glossary": [
+        {
+          "term": "紧急状态",
+          "aliases": [
+            "国家紧急状态"
+          ],
+          "definition": "政府在战争、灾害或严重公共危机期间依法启用特别权力和资源调配机制的状态。",
+          "url": "https://zh.wikipedia.org/wiki/%E7%B7%8A%E6%80%A5%E7%8B%80%E6%85%8B"
+        },
+        {
+          "term": "厄尔尼诺",
+          "aliases": [
+            "圣婴现象",
+            "El Niño"
+          ],
+          "definition": "赤道中东太平洋海温异常偏高并改变大气环流的一种周期性海气现象，可显著影响不同地区的降雨和温度。",
+          "url": "https://zh.wikipedia.org/wiki/%E8%81%96%E5%AC%B0%E7%8F%BE%E8%B1%A1"
+        }
+      ],
+      "photo": {
+        "kind": "reference-photo",
+        "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Heavy_rainfall_triggers_floods_across_western_Ecuador_%28Copernicus_2026-11-19%29.webp",
+        "width": 4960,
+        "height": 3507,
+        "alt": "欧洲哥白尼哨兵二号卫星显示厄瓜多尔西部巴巴奥约周边大范围洪水",
+        "label": "资料图 · 2026年11月厄瓜多尔西部洪水卫星图（非12月14日现场）",
+        "credit": "European Union, Copernicus Sentinel-2 imagery",
+        "license": "Copernicus Sentinel数据使用条款，需署名",
+        "licenseUrl": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32013R1159",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Heavy_rainfall_triggers_floods_across_western_Ecuador_(Copernicus_2026-11-19).webp",
+        "sourceUrl": "https://eu-space.europa.eu/sites/default/files/2026-11/20261118_Floods%20Ecuador.webp"
+      },
+      "sources": [
+        {
+          "name": "厄瓜多尔国家风险管理秘书处｜第145号全国雨灾情况报告",
+          "url": "https://www.gestionderiesgos.gob.ec/wp-content/uploads/2026/12/SitRep_No_145_Lluvias_29082026_al_14122026_15h30.pdf"
+        },
+        {
+          "name": "路透社｜厄瓜多尔和秘鲁宣布90天紧急状态",
+          "url": "https://www.streetinsider.com/Reuters/Ecuador%2C%2BPeru%2Bdeclare%2B90-day%2Bemergencies%2Bover%2BEl%2BNi%C3%B1o/27469920.html"
+        },
+        {
+          "name": "El Universo｜厄瓜多尔全国紧急状态决议",
+          "url": "https://www.eluniverso.com/comunidad/ecuador/coe-declara-la-emergencia-nacional-por-90-dias-a-causa-de-las-afectaciones-provocadas-por-las-lluvias-asociadas-al-fenomeno-de-el-nino-nota/"
+        },
+        {
+          "name": "Euronews｜伤亡、受影响人口与应急融资",
+          "url": "https://www.euronews.com/2026/12/14/ecuador-declares-90-day-national-emergency-over-el-nino-related-storm-damage"
+        }
+      ],
+      "contextSources": {
+        "background": [
+          "https://www.gestionderiesgos.gob.ec/wp-content/uploads/2026/12/SitRep_No_145_Lluvias_29082026_al_14122026_15h30.pdf",
+          "https://www.eluniverso.com/comunidad/ecuador/coe-declara-la-emergencia-nacional-por-90-dias-a-causa-de-las-afectaciones-provocadas-por-las-lluvias-asociadas-al-fenomeno-de-el-nino-nota/"
+        ],
+        "why": [
+          "https://www.gestionderiesgos.gob.ec/wp-content/uploads/2026/12/SitRep_No_145_Lluvias_29082026_al_14122026_15h30.pdf",
+          "https://www.streetinsider.com/Reuters/Ecuador%2C%2BPeru%2Bdeclare%2B90-day%2Bemergencies%2Bover%2BEl%2BNi%C3%B1o/27469920.html"
+        ],
+        "impactScope": [
+          "https://www.gestionderiesgos.gob.ec/wp-content/uploads/2026/12/SitRep_No_145_Lluvias_29082026_al_14122026_15h30.pdf",
+          "https://www.euronews.com/2026/12/14/ecuador-declares-90-day-national-emergency-over-el-nino-related-storm-damage"
+        ],
+        "impact": [
+          "https://www.streetinsider.com/Reuters/Ecuador%2C%2BPeru%2Bdeclare%2B90-day%2Bemergencies%2Bover%2BEl%2BNi%C3%B1o/27469920.html",
+          "https://www.eluniverso.com/comunidad/ecuador/coe-declara-la-emergencia-nacional-por-90-dias-a-causa-de-las-afectaciones-provocadas-por-las-lluvias-asociadas-al-fenomeno-de-el-nino-nota/"
+        ],
+        "evidence": [
+          "https://www.gestionderiesgos.gob.ec/wp-content/uploads/2026/12/SitRep_No_145_Lluvias_29082026_al_14122026_15h30.pdf",
+          "https://www.streetinsider.com/Reuters/Ecuador%2C%2BPeru%2Bdeclare%2B90-day%2Bemergencies%2Bover%2BEl%2BNi%C3%B1o/27469920.html",
+          "https://www.eluniverso.com/comunidad/ecuador/coe-declara-la-emergencia-nacional-por-90-dias-a-causa-de-las-afectaciones-provocadas-por-las-lluvias-asociadas-al-fenomeno-de-el-nino-nota/",
+          "https://www.euronews.com/2026/12/14/ecuador-declares-90-day-national-emergency-over-el-nino-related-storm-damage"
+        ]
+      },
+      "sections": [
+        {
+          "title": "全国紧急状态持续90天，最新官方累计63人死亡",
+          "paragraphs": [
+            "厄瓜多尔国家风险管理秘书处第145号情况报告显示，政府依据SNGR-447-2026号决议宣布全国紧急状态90天，期限从12月13日至2027年3月13日。措施覆盖全部24个省，用于协调救援、抢修和资源调配。",
+            "报告截至12月14日15时30分记录，自8月29日以来全国发生3,103起雨灾事件，累计63人死亡、82人受伤，241,794人受到影响。统计覆盖191个县和697个教区，仍可能随地方核报更新。"
+          ],
+          "sourceUrls": [
+            "https://www.gestionderiesgos.gob.ec/wp-content/uploads/2026/12/SitRep_No_145_Lluvias_29082026_al_14122026_15h30.pdf",
+            "https://www.eluniverso.com/comunidad/ecuador/coe-declara-la-emergencia-nacional-por-90-dias-a-causa-de-las-afectaciones-provocadas-por-las-lluvias-asociadas-al-fenomeno-de-el-nino-nota/"
+          ]
+        },
+        {
+          "title": "应急融资约9.8亿美元，但不等于已发生损失",
+          "paragraphs": [
+            "路透社和Euronews报道，厄瓜多尔政府表示可动用约9.8亿美元应急融资，以支持灾后重建、道路修复和地方响应。融资额度、已提款金额和最终用途仍需以后续预算及项目文件核实。",
+            "与12月10日已刊的56人死亡、199,077人受影响相比，本次不仅上调累计损失，还启动全国紧急状态。这是同一长期灾情的制度性新阶段，而不是另一起独立灾害。"
+          ],
+          "sourceUrls": [
+            "https://www.streetinsider.com/Reuters/Ecuador%2C%2BPeru%2Bdeclare%2B90-day%2Bemergencies%2Bover%2BEl%2BNi%C3%B1o/27469920.html",
+            "https://www.euronews.com/2026/12/14/ecuador-declares-90-day-national-emergency-over-el-nino-related-storm-damage",
+            "https://www.gestionderiesgos.gob.ec/wp-content/uploads/2026/12/SitRep_No_145_Lluvias_29082026_al_14122026_15h30.pdf"
+          ]
+        }
+      ],
+      "paragraphs": [
+        "厄瓜多尔国家风险管理秘书处第145号情况报告显示，政府依据SNGR-447-2026号决议宣布全国紧急状态90天，期限从12月13日至2027年3月13日。措施覆盖全部24个省，用于协调救援、抢修和资源调配。",
+        "报告截至12月14日15时30分记录，自8月29日以来全国发生3,103起雨灾事件，累计63人死亡、82人受伤，241,794人受到影响。统计覆盖191个县和697个教区，仍可能随地方核报更新。",
+        "路透社和Euronews报道，厄瓜多尔政府表示可动用约9.8亿美元应急融资，以支持灾后重建、道路修复和地方响应。融资额度、已提款金额和最终用途仍需以后续预算及项目文件核实。",
+        "与12月10日已刊的56人死亡、199,077人受影响相比，本次不仅上调累计损失，还启动全国紧急状态。这是同一长期灾情的制度性新阶段，而不是另一起独立灾害。"
+      ],
+      "crossWindow": true
+    },
+    {
+      "id": "un-ukraine-civilian-harm-jun-nov-2026",
+      "level": "A",
+      "channel": "战争与安全",
+      "region": "欧洲",
+      "title": "联合国报告：乌政府控制区半年平民伤亡同比增76%，为2022年以来同期最高",
+      "summary": "联合国人权监测团12月9日发布报告称，2026年6月至11月，乌克兰政府控制区至少2,087名平民死亡、12,390人受伤，同比增加76%，六个月每月伤亡均高于2022年以来对应月份。联合国同时记录俄罗斯占领区至少108人死亡、274人受伤，但因进入受限，实际数字可能更高。该报告是经核实的最低统计，不代表战争全部平民伤亡。",
+      "source": "联合国人权事务高级专员办事处、联合国乌克兰办事处、Kyiv Independent、Le Monde",
+      "url": "https://ukraine.ohchr.org/en/Report-on-the-human-rights-situation-in-Ukraine-1-June-2026-to-30-November-2026",
+      "reported": "2026-12-09",
+      "reportedAt": "2026-12-15T02:56:40Z",
+      "event": "联合国发布2026年6月至11月乌克兰人权与平民伤亡阶段报告",
+      "topic": {
+        "id": "russia-ukraine-war",
+        "label": "俄乌战争"
+      },
+      "eventIdentity": {
+        "subject": "联合国乌克兰人权监测团2026年6月至11月阶段报告",
+        "action": "发布经核实的平民伤亡和国际人道法影响评估",
+        "date": "2026-12-09",
+        "sourceUrl": "https://ukraine.ohchr.org/en/Report-on-the-human-rights-situation-in-Ukraine-1-June-2026-to-30-November-2026"
+      },
+      "updateId": "ohchr-ukraine-civilian-harm-jun-nov-report-20261209",
+      "status": "报告覆盖期截至11月30日；联合国后续月度核实和12月事件尚未计入本报告总数。",
+      "update": "联合国首次汇总2026年6月至11月的经核实平民伤亡，并确认政府控制区同比增加76%、为2022年以来同期最高。",
+      "watch": "联合国12月月度伤亡更新；冬季能源基础设施受损对民生的持续影响；占领区受害数字能否获得独立核实；交战双方是否调查涉嫌违法攻击。",
+      "impactScope": "2,087人死亡、12,390人受伤是联合国在政府控制区核实的最低数字；占领区另有至少108人死亡、274人受伤。由于战场、占领区和失联人员核实受限，不能将这些数字视为战争全部实际伤亡，也不能据报告自动归责每一起事件。",
+      "impact": "平民伤亡连续六个月高于此前对应月份，显示远程武器、无人机和基础设施攻击对人口中心的风险上升。对能源和交通系统的破坏还可能在冬季放大停电、供暖和医疗服务压力。",
+      "background": "联合国人权监测团自2014年起记录乌克兰人权状况，并自2022年全面战争升级后持续核实平民伤亡。其方法要求以可核实的地点、时间和受害者信息计入，因此公开总数通常被视为下限。",
+      "why": "报告把零散袭击汇总为半年度趋势，显示政府控制区平民伤亡同比显著上升，并将能源、拘押、占领区和国际人道法影响置于同一证据框架。",
+      "evidence": "联合国人权事务高级专员办事处正式报告及新闻稿给出覆盖期、2,087人死亡、12,390人受伤和同比增加76%的数据，并说明占领区核实受限。Kyiv Independent独立报道核心数字和趋势；Le Monde在相关战况报道中引用该报告，形成外部交叉核验。",
+      "frontPage": {
+        "scope": "international",
+        "reason": "联合国核实的半年平民伤亡达到2022年以来同期最高，涉及战争升级和国际人道法风险。",
+        "material": true,
+        "systemic": true
+      },
+      "glossary": [
+        {
+          "term": "联合国人权事务高级专员办事处",
+          "aliases": [
+            "OHCHR",
+            "联合国人权高专办"
+          ],
+          "definition": "联合国负责促进和保护人权、支持监测调查及向成员国提供人权专业工作的机构。",
+          "url": "https://zh.wikipedia.org/wiki/%E8%81%AF%E5%90%88%E5%9C%8B%E4%BA%BA%E6%AC%8A%E4%BA%8B%E5%8B%99%E9%AB%98%E7%B4%9A%E5%B0%88%E5%93%A1%E8%BE%A6%E4%BA%8B%E8%99%95"
+        },
+        {
+          "term": "国际人道法",
+          "aliases": [
+            "武装冲突法"
+          ],
+          "definition": "在武装冲突中限制作战手段并保护未参与或不再参与敌对行动人员的一套国际法规则。",
+          "url": "https://zh.wikipedia.org/wiki/%E5%9B%BD%E9%99%85%E4%BA%BA%E9%81%93%E6%B3%95"
+        }
+      ],
+      "photo": {
+        "kind": "reference-photo",
+        "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Car_in_Sloviansk_after_Russian_attack%2C_2026-09-24_%2801%29.webp",
+        "width": 1820,
+        "height": 1365,
+        "alt": "2026年9月24日俄罗斯FPV无人机袭击后，乌克兰斯洛维扬斯克一辆平民车辆起火受损",
+        "label": "资料图 · 2026年9月斯洛维扬斯克平民车辆遇袭（报告覆盖期内，非报告发布现场）",
+        "credit": "State Emergency Service of Ukraine／Wikimedia Commons",
+        "license": "CC BY 4.0，原图",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Car_in_Sloviansk_after_Russian_attack,_2026-09-24_(01).webp",
+        "sourceUrl": "https://dn.dsns.gov.ua/news/nadzvicaini-podiyi/sloviansk-vnaslidok-ataki-fpv-drona-zagorivsia-avtomobil"
+      },
+      "sources": [
+        {
+          "name": "联合国人权高专办｜2026年6月至11月乌克兰人权报告",
+          "url": "https://ukraine.ohchr.org/en/Report-on-the-human-rights-situation-in-Ukraine-1-June-2026-to-30-November-2026"
+        },
+        {
+          "name": "联合国乌克兰办事处｜平民伤亡为2022年以来同期最高",
+          "url": "https://ukraine.un.org/en/327337-ukraine-civilian-harm-highest-2022-new-un-human-rights-report-finds"
+        },
+        {
+          "name": "联合国报告PDF｜第45期阶段报告",
+          "url": "https://ukraine.un.org/sites/default/files/2026-12/2026-12-09%20OHCHR%2045th%20periodic%20report%20on%20Ukraine%20ENG.pdf"
+        },
+        {
+          "name": "Kyiv Independent｜平民伤亡同比增加76%",
+          "url": "https://kyivindependent.com/civilian-casualties-in-ukrainian-controlled-territory-rose-76-year-on-year-from-june-to-november-un-says/"
+        },
+        {
+          "name": "Le Monde｜乌克兰防空与联合国伤亡报告",
+          "url": "https://www.lemonde.fr/en/international/article/2026/12/13/ukraine-s-air-defense-struggles-to-keep-up-with-russia-s-rapid-cycle-of-innovation_6802600_4.html"
+        }
+      ],
+      "contextSources": {
+        "background": [
+          "https://ukraine.ohchr.org/en/Report-on-the-human-rights-situation-in-Ukraine-1-June-2026-to-30-November-2026",
+          "https://ukraine.un.org/sites/default/files/2026-12/2026-12-09%20OHCHR%2045th%20periodic%20report%20on%20Ukraine%20ENG.pdf"
+        ],
+        "why": [
+          "https://ukraine.un.org/en/327337-ukraine-civilian-harm-highest-2022-new-un-human-rights-report-finds",
+          "https://kyivindependent.com/civilian-casualties-in-ukrainian-controlled-territory-rose-76-year-on-year-from-june-to-november-un-says/"
+        ],
+        "impactScope": [
+          "https://ukraine.un.org/sites/default/files/2026-12/2026-12-09%20OHCHR%2045th%20periodic%20report%20on%20Ukraine%20ENG.pdf",
+          "https://ukraine.ohchr.org/en/Report-on-the-human-rights-situation-in-Ukraine-1-June-2026-to-30-November-2026"
+        ],
+        "impact": [
+          "https://ukraine.un.org/en/327337-ukraine-civilian-harm-highest-2022-new-un-human-rights-report-finds",
+          "https://www.lemonde.fr/en/international/article/2026/12/13/ukraine-s-air-defense-struggles-to-keep-up-with-russia-s-rapid-cycle-of-innovation_6802600_4.html"
+        ],
+        "evidence": [
+          "https://ukraine.ohchr.org/en/Report-on-the-human-rights-situation-in-Ukraine-1-June-2026-to-30-November-2026",
+          "https://ukraine.un.org/en/327337-ukraine-civilian-harm-highest-2022-new-un-human-rights-report-finds",
+          "https://ukraine.un.org/sites/default/files/2026-12/2026-12-09%20OHCHR%2045th%20periodic%20report%20on%20Ukraine%20ENG.pdf",
+          "https://kyivindependent.com/civilian-casualties-in-ukrainian-controlled-territory-rose-76-year-on-year-from-june-to-november-un-says/",
+          "https://www.lemonde.fr/en/international/article/2026/12/13/ukraine-s-air-defense-struggles-to-keep-up-with-russia-s-rapid-cycle-of-innovation_6802600_4.html"
+        ]
+      },
+      "sections": [
+        {
+          "title": "政府控制区半年至少2,087人死亡、12,390人受伤",
+          "paragraphs": [
+            "联合国人权监测团报告称，2026年6月1日至11月30日，乌克兰政府控制区至少2,087名平民死亡、12,390人受伤，较2025年同期增加76%。六个月每月的伤亡均高于2022年至2025年的对应月份，7月为2022年3月以来单月最高。",
+            "报告还在俄罗斯占领区核实至少108名平民死亡、274人受伤。联合国说明，占领区和高强度战区进入受限，许多案件无法及时交叉核实，因此公开数字是最低值。"
+          ],
+          "sourceUrls": [
+            "https://ukraine.ohchr.org/en/Report-on-the-human-rights-situation-in-Ukraine-1-June-2026-to-30-November-2026",
+            "https://ukraine.un.org/sites/default/files/2026-12/2026-12-09%20OHCHR%2045th%20periodic%20report%20on%20Ukraine%20ENG.pdf",
+            "https://kyivindependent.com/civilian-casualties-in-ukrainian-controlled-territory-rose-76-year-on-year-from-june-to-november-un-says/"
+          ]
+        },
+        {
+          "title": "远程武器与能源攻击扩大冬季民生风险",
+          "paragraphs": [
+            "联合国把伤亡上升与在人口密集区使用远程武器和短程无人机的增加联系起来，并记录能源、交通和民用设施受损。报告同时审视拘押、战俘和占领区治理等人权问题。",
+            "报告指出，经济目标本身不构成合法军事目标；具体攻击是否合法仍须结合军事目标、区分原则、比例原则和预防措施逐案判断。现有报告不能把全部伤亡自动归责于某一方，也没有覆盖12月的新事件。"
+          ],
+          "sourceUrls": [
+            "https://ukraine.un.org/en/327337-ukraine-civilian-harm-highest-2022-new-un-human-rights-report-finds",
+            "https://ukraine.un.org/sites/default/files/2026-12/2026-12-09%20OHCHR%2045th%20periodic%20report%20on%20Ukraine%20ENG.pdf",
+            "https://www.lemonde.fr/en/international/article/2026/12/13/ukraine-s-air-defense-struggles-to-keep-up-with-russia-s-rapid-cycle-of-innovation_6802600_4.html"
+          ]
+        }
+      ],
+      "paragraphs": [
+        "联合国人权监测团报告称，2026年6月1日至11月30日，乌克兰政府控制区至少2,087名平民死亡、12,390人受伤，较2025年同期增加76%。六个月每月的伤亡均高于2022年至2025年的对应月份，7月为2022年3月以来单月最高。",
+        "报告还在俄罗斯占领区核实至少108名平民死亡、274人受伤。联合国说明，占领区和高强度战区进入受限，许多案件无法及时交叉核实，因此公开数字是最低值。",
+        "联合国把伤亡上升与在人口密集区使用远程武器和短程无人机的增加联系起来，并记录能源、交通和民用设施受损。报告同时审视拘押、战俘和占领区治理等人权问题。",
+        "报告指出，经济目标本身不构成合法军事目标；具体攻击是否合法仍须结合军事目标、区分原则、比例原则和预防措施逐案判断。现有报告不能把全部伤亡自动归责于某一方，也没有覆盖12月的新事件。"
+      ],
+      "crossWindow": true
+    }
+  ],
+  "crossWindowCount": 2,
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 2
+  }
+}
