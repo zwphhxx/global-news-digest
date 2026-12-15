@@ -1,0 +1,209 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261215t1119z",
+  "windowStart": "2026-12-15T11:00:00+00:00",
+  "windowEnd": "2026-12-15T11:19:00+00:00",
+  "publishedAt": "2026-12-15T11:19:14+00:00",
+  "label": "12月15日 19:19",
+  "counts": {"S": 0, "A": 2, "B": 0, "C": 0},
+  "total": 2,
+  "story_ids": [
+    "eu-tesla-assisted-driving-approval-20261215",
+    "spain-redsys-card-data-incident-20261215"
+  ],
+  "stories": [
+    {
+      "id": "eu-tesla-assisted-driving-approval-20261215",
+      "level": "A",
+      "channel": "科技与产业",
+      "region": "欧洲",
+      "title": "欧盟成员国支持特斯拉辅助驾驶全欧审批，落地仍待欧委会公布决定",
+      "summary": "欧盟成员国12月15日在机动车技术委员会程序中支持荷兰为Tesla Assisted Driving授予全欧有效批准。路透社称，该决定为特斯拉把系统从已采用的约十个成员国扩展至欧盟其余市场扫清关键监管障碍；但软件正式推送仍须等待欧盟委员会公布批准。该系统能够辅助转向、加速和制动，驾驶员仍须持续注意并承担驾驶责任，不能称为自动驾驶或无人驾驶获批。",
+      "source": "欧盟委员会机动车技术委员会、荷兰道路交通管理局、路透社",
+      "url": "https://ec.europa.eu/transparency/comitology-register/screen/documents/119538/1/consult?lang=en",
+      "reported": "2026-12-15",
+      "reportedAt": "2026-12-15T10:38:12Z",
+      "event": "欧盟成员国支持荷兰为Tesla Assisted Driving授予全欧有效批准",
+      "topic": {"id": "eu-assisted-driving-regulation", "label": "欧洲辅助驾驶监管"},
+      "eventIdentity": {
+        "subject": "Tesla Assisted Driving",
+        "action": "欧盟成员国在TCMV程序中支持荷兰授予全欧有效批准",
+        "date": "2026-12-15",
+        "sourceUrl": "https://ec.europa.eu/transparency/comitology-register/screen/documents/119538/1/consult?lang=en"
+      },
+      "updateId": "tesla-assisted-driving-eu-member-state-backing-20261215",
+      "status": "成员国层面的关键表决已经完成。荷兰RDW可据此推进全欧有效批准，但欧盟委员会尚需公开最终决定，特斯拉也要自行确定各市场的软件推送节奏。",
+      "update": "此前RDW已完成技术评估并在少数成员国采用的体系内批准更新；本次新增进展是欧盟成员国支持全欧适用，使监管范围可能从约十个成员国扩展至整个欧盟。",
+      "watch": "欧盟委员会何时公布实施决定；RDW最终批准文件及适用车型、硬件版本和条件；特斯拉各成员国推送时间；驾驶员监督、限速及误用防范要求是否继续调整；事故与监管机构的后续安全评估。",
+      "impactScope": "这不是无人驾驶、机器人出租车或驾驶员脱离责任的批准。系统仍属于受监督的驾驶辅助功能，驾驶员必须注意路况并对车辆负责。成员国支持也不等于软件已在所有国家立即可用；最终发布、车型条件、订阅安排和推送时间仍取决于欧盟委员会、RDW和特斯拉后续步骤。",
+      "impact": "批准可显著扩大特斯拉在欧盟销售受监督辅助驾驶订阅和软件升级的市场范围，并为依据欧盟框架法规第39条审查未被现行规则完全覆盖的创新功能提供重要案例。对竞争对手而言，它可能提高欧盟高级辅助驾驶功能的合规可预期性，但不会自动适用于其他厂商或其他系统。",
+      "background": "荷兰RDW是特斯拉此次审批的型式批准机关。由于Tesla Assisted Driving包含现行技术法规未完全覆盖的创新，程序依据欧盟框架法规2018/858第39条进行，需要欧盟层面的技术委员会审议。RDW此前已在道路和试验场测试系统，并要求加强驾驶员注意提醒、限制速度偏差及在高速情况下保持手握方向盘。",
+      "why": "该决定改变了特斯拉辅助驾驶在欧盟的可销售地域与监管状态，涉及跨成员国车辆型式批准、软件订阅和道路安全，因此达到A级。其重要性来自监管范围扩大，而非技术已经达到无人驾驶。",
+      "evidence": "欧盟委员会公开的12月15日机动车技术委员会议程列有Tesla Assisted Driving相关实施决定；RDW在11月3日和16日的官方说明确认其已完成技术评估、系统仍是驾驶辅助且全欧程序当时尚在进行。路透社12月15日独立报道成员国已支持该申请，并说明荷兰监管机构可授予全欧有效批准，特斯拉称将在欧委会公布批准后开始推送。",
+      "frontPage": {"scope": "international", "reason": "欧盟成员国支持跨全欧的辅助驾驶批准，直接影响车辆软件、订阅市场及欧盟创新型式批准实践。", "material": true, "systemic": false},
+      "glossary": [
+        {"term": "高级驾驶辅助系统", "aliases": ["ADAS", "Advanced driver-assistance system"], "definition": "利用传感器和软件辅助驾驶员完成转向、制动、加速或预警等任务的车辆系统；其自动化程度和驾驶员责任取决于具体功能与法规。", "url": "https://zh.wikipedia.org/wiki/%E9%AB%98%E7%BA%A7%E9%A9%BE%E9%A9%B6%E8%BE%85%E5%8A%A9%E7%B3%BB%E7%BB%9F"},
+        {"term": "车辆型式批准", "aliases": ["Type approval"], "definition": "主管机关确认某一车型或系统满足适用技术与安全要求，从而允许其在相应市场销售或使用的监管程序。", "url": "https://en.wikipedia.org/wiki/Type_approval"}
+      ],
+      "photo": {
+        "kind": "reference-photo",
+        "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Flag_of_Europe.svg",
+        "width": 810,
+        "height": 540,
+        "alt": "欧盟旗帜",
+        "label": "资料图 · 欧盟旗帜（非特斯拉测试现场）",
+        "credit": "Council of Europe／Wikimedia Commons",
+        "license": "可自由使用并须遵守欧盟标志使用规则",
+        "licenseUrl": "https://commons.wikimedia.org/wiki/File:Flag_of_Europe.svg",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Flag_of_Europe.svg",
+        "sourceUrl": "https://ec.europa.eu/transparency/comitology-register/screen/documents/119538/1/consult?lang=en"
+      },
+      "sources": [
+        {"name": "欧盟委员会｜12月15日机动车技术委员会会议议程", "url": "https://ec.europa.eu/transparency/comitology-register/screen/documents/119538/1/consult?lang=en"},
+        {"name": "荷兰RDW｜11月16日系统更新与全欧审批说明", "url": "https://www.rdw.nl/en/news/2026/tesla-driver-assistance-system-receives-update"},
+        {"name": "荷兰RDW｜11月3日批准变更及驾驶员责任说明", "url": "https://www.rdw.nl/en/news/2026/rdw-approves-changes-to-tesla-driver-assistance-system"},
+        {"name": "路透社｜欧盟成员国支持全欧批准", "url": "https://www.reuters.com/markets/europe/eu-countries-approve-tesla-assisted-driving-across-europe-2026-12-15/"}
+      ],
+      "contextSources": {
+        "background": ["https://www.rdw.nl/en/news/2026/tesla-driver-assistance-system-receives-update", "https://www.rdw.nl/en/news/2026/rdw-approves-changes-to-tesla-driver-assistance-system"],
+        "why": ["https://www.reuters.com/markets/europe/eu-countries-approve-tesla-assisted-driving-across-europe-2026-12-15/"],
+        "impactScope": ["https://www.rdw.nl/en/news/2026/rdw-approves-changes-to-tesla-driver-assistance-system", "https://www.reuters.com/markets/europe/eu-countries-approve-tesla-assisted-driving-across-europe-2026-12-15/"],
+        "impact": ["https://www.reuters.com/markets/europe/eu-countries-approve-tesla-assisted-driving-across-europe-2026-12-15/"],
+        "evidence": ["https://ec.europa.eu/transparency/comitology-register/screen/documents/119538/1/consult?lang=en", "https://www.rdw.nl/en/news/2026/tesla-driver-assistance-system-receives-update", "https://www.reuters.com/markets/europe/eu-countries-approve-tesla-assisted-driving-across-europe-2026-12-15/"]
+      },
+      "sections": [
+        {
+          "title": "成员国支持全欧适用，荷兰监管机构可推进最终批准",
+          "paragraphs": [
+            "欧盟成员国12月15日在机动车技术委员会程序中支持荷兰的申请。路透社报道，这一决定允许荷兰RDW为Tesla Assisted Driving授予在全欧盟有效的批准，使系统有望从此前采用的约十个成员国扩展至其余欧盟市场。",
+            "欧盟委员会公开议程确认当日会议审议相关实施决定。成员国支持是关键监管节点，但最终法律与产品落地还须等待欧盟委员会公布批准；特斯拉表示软件已准备好，将在该步骤完成后开始推送。"
+          ],
+          "sourceUrls": ["https://ec.europa.eu/transparency/comitology-register/screen/documents/119538/1/consult?lang=en", "https://www.reuters.com/markets/europe/eu-countries-approve-tesla-assisted-driving-across-europe-2026-12-15/"]
+        },
+        {
+          "title": "系统仍是受监督辅助驾驶，驾驶员责任没有转移",
+          "paragraphs": [
+            "该系统可辅助车辆转向、加速和制动，但驾驶员必须持续关注道路并承担驾驶责任。RDW明确表示，更名为Tesla Assisted Driving不改变功能性质，也不能据此把它描述为自动驾驶或无人驾驶。",
+            "RDW此前测试了道路和试验场表现，并要求更早的注意力警告、误用防范措施，以及在时速超过130公里时保持手握方向盘。成员国批准并未取消这些监督条件。"
+          ],
+          "sourceUrls": ["https://www.rdw.nl/en/news/2026/tesla-driver-assistance-system-receives-update", "https://www.rdw.nl/en/news/2026/rdw-approves-changes-to-tesla-driver-assistance-system"]
+        },
+        {
+          "title": "商业范围扩大，但推送节奏和安全表现仍需跟踪",
+          "paragraphs": [
+            "全欧批准将扩大特斯拉销售辅助驾驶订阅和软件升级的潜在市场，也为欧盟如何审查现有规则未完全覆盖的创新车辆功能提供案例。",
+            "实际影响仍取决于欧委会决定的公布时间、RDW最终文件、适用车型与硬件，以及特斯拉在各国的推送安排。后续事故数据、驾驶员误用与监管复核，才会决定该功能能否长期维持当前范围。"
+          ],
+          "sourceUrls": ["https://www.rdw.nl/en/news/2026/tesla-driver-assistance-system-receives-update", "https://www.reuters.com/markets/europe/eu-countries-approve-tesla-assisted-driving-across-europe-2026-12-15/"]
+        }
+      ],
+      "paragraphs": [
+        "欧盟成员国12月15日在机动车技术委员会程序中支持荷兰的申请。路透社报道，这一决定允许荷兰RDW为Tesla Assisted Driving授予在全欧盟有效的批准，使系统有望从此前采用的约十个成员国扩展至其余欧盟市场。",
+        "欧盟委员会公开议程确认当日会议审议相关实施决定。成员国支持是关键监管节点，但最终法律与产品落地还须等待欧盟委员会公布批准；特斯拉表示软件已准备好，将在该步骤完成后开始推送。",
+        "该系统可辅助车辆转向、加速和制动，但驾驶员必须持续关注道路并承担驾驶责任。RDW明确表示，更名为Tesla Assisted Driving不改变功能性质，也不能据此把它描述为自动驾驶或无人驾驶。",
+        "RDW此前测试了道路和试验场表现，并要求更早的注意力警告、误用防范措施，以及在时速超过130公里时保持手握方向盘。成员国批准并未取消这些监督条件。",
+        "全欧批准将扩大特斯拉销售辅助驾驶订阅和软件升级的潜在市场，也为欧盟如何审查现有规则未完全覆盖的创新车辆功能提供案例。",
+        "实际影响仍取决于欧委会决定的公布时间、RDW最终文件、适用车型与硬件，以及特斯拉在各国的推送安排。后续事故数据、驾驶员误用与监管复核，才会决定该功能能否长期维持当前范围。"
+      ],
+      "crossWindow": true
+    },
+    {
+      "id": "spain-redsys-card-data-incident-20261215",
+      "level": "A",
+      "channel": "科技与产业",
+      "region": "欧洲",
+      "title": "西班牙支付平台Redsys确认电商网关遭入侵，约50万张卡片数据可能外泄",
+      "summary": "西班牙支付基础设施运营商Redsys确认，11月30日发现并当天控制一宗局限于部分电商支付网关的安全事件。公司向EFE等媒体提供的信息称，约50万张在网页中手工输入的银行卡可能涉及卡号、有效期和CVV，占其处理卡片规模不足0.34%；线下刷卡、Bizum、已保存卡片以及Apple Pay、Samsung Pay不在所述范围。公司称截至12月14日未识别出相关欺诈交易，但持卡人通知、最终受影响清单及独立技术调查仍待确认。",
+      "source": "Redsys、RTVE／EFE、El País",
+      "url": "https://www.rtve.es/noticias/20261214/plataforma-pagos-redsys-reconoce-ciberataque-pasado-30-noviembre-pero-sin-danos-a-clientes/17357763.shtml",
+      "reported": "2026-12-15",
+      "reportedAt": "2026-12-14T22:45:00Z",
+      "event": "Redsys确认部分电商支付网关发生未经授权的信息提取事件",
+      "topic": {"id": "payment-infrastructure-cybersecurity", "label": "支付基础设施网络安全"},
+      "eventIdentity": {
+        "subject": "Redsys电商支付网关",
+        "action": "发现并控制可能导致银行卡数据未经授权提取的安全事件",
+        "date": "2026-11-30",
+        "sourceUrl": "https://www.rtve.es/noticias/20261214/plataforma-pagos-redsys-reconoce-ciberataque-pasado-30-noviembre-pero-sin-danos-a-clientes/17357763.shtml"
+      },
+      "updateId": "redsys-card-data-incident-disclosure-20261215",
+      "status": "事件已由Redsys公开确认并报告西班牙银行、数据保护和关键基础设施相关机构。公司称支付服务没有中断、尚未发现关联欺诈；银行是否及何时逐一通知受影响持卡人仍未公布。",
+      "update": "Redsys把此前外界流传的数百万张卡片估计收窄至约50万张，并限定为部分电商场景中手工输入的卡片；公司同时公布了被排除的支付场景和现阶段未发现欺诈的结论。",
+      "watch": "Redsys或监管机构公布的最终影响数量和技术调查；银行向持卡人的通知及换卡安排；是否出现与泄露数据相关的盗刷或钓鱼；西班牙数据保护局和关键基础设施机构的调查结论；第三方安全审计与整改。",
+      "impactScope": "约50万张、具体字段和0.34%的数字来自Redsys向EFE及媒体提供的信息，尚未见独立监管调查报告逐项确认。未发现欺诈不等于未来风险为零，也不等于数据没有外泄。公开信息明确排除线下支付、Bizum、已保存卡片和Apple Pay、Samsung Pay等场景，不能把事件写成西班牙全部银行卡或整个支付系统失守。",
+      "impact": "卡号、有效期和CVV若被组合使用，可增加网络盗刷和定向钓鱼风险；Redsys处于西班牙银行卡支付基础设施的关键位置，因此事件还可能带来银行换卡、加强认证、客户通知及监管合规成本。支付服务未中断且已启用额外反欺诈规则，限制了目前可确认的系统性影响。",
+      "background": "Redsys为西班牙银行体系提供银行卡支付处理和电商网关服务。电商场景中的手工输卡通常涉及卡号、有效期和安全码；双因素或强客户认证可以降低但不能完全消除数据被滥用的风险。CVV是卡片安全码，不是银行卡密码。",
+      "why": "事件涉及国家级支付基础设施和大量敏感支付凭证，即使当前没有确认欺诈或服务中断，潜在受影响卡片规模、监管通知义务和消费者风险仍达到A级。",
+      "evidence": "Redsys公开声明称其11月30日发现并当天中和一宗局限于少部分电商网关的安全事件，支付服务保持正常且尚未发现关联欺诈。RTVE／EFE和El País分别援引公司信息确认约50万张卡片、可能涉及卡号、有效期和CVV，并列明不受影响的支付方式；两家独立媒体同时指出该数字低于外界此前估计，最终范围仍需监管或技术调查验证。",
+      "frontPage": {"scope": "national", "reason": "国家级支付处理平台确认敏感银行卡数据事件，约50万张卡片可能受影响并触发多部门监管通报。", "material": true, "systemic": false},
+      "glossary": [
+        {"term": "银行卡安全码", "aliases": ["CVV", "Card verification value"], "definition": "印在银行卡上或由发卡机构生成、用于验证持卡人拥有实体卡片的一组安全数字，常用于无卡支付；它不同于银行卡密码。", "url": "https://en.wikipedia.org/wiki/Card_security_code"},
+        {"term": "网络钓鱼", "aliases": ["Phishing"], "definition": "攻击者冒充可信机构，通过邮件、短信、网站或通话诱使受害者交出账户、支付或验证码等敏感信息的欺诈方式。", "url": "https://zh.wikipedia.org/wiki/%E9%92%93%E9%B1%BC%E5%BC%8F%E6%94%BB%E5%87%BB"}
+      ],
+      "photo": {
+        "kind": "reference-photo",
+        "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Flag_of_Spain.svg",
+        "width": 750,
+        "height": 500,
+        "alt": "西班牙国旗",
+        "label": "资料图 · 西班牙国旗（非Redsys系统或事件现场）",
+        "credit": "Public domain／Wikimedia Commons",
+        "license": "公有领域",
+        "licenseUrl": "https://commons.wikimedia.org/wiki/File:Flag_of_Spain.svg",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Flag_of_Spain.svg",
+        "sourceUrl": "https://www.redsys.es/"
+      },
+      "sources": [
+        {"name": "Redsys｜公司网站与官方声明发布主体", "url": "https://www.redsys.es/"},
+        {"name": "RTVE／EFE｜公司确认、影响范围与处置", "url": "https://www.rtve.es/noticias/20261214/plataforma-pagos-redsys-reconoce-ciberataque-pasado-30-noviembre-pero-sin-danos-a-clientes/17357763.shtml"},
+        {"name": "El País｜独立报道与不同规模估计核对", "url": "https://elpais.com/economia/2026-12-14/redsys-reconoce-un-ciberataque-que-habria-comprometido-los-datos-de-hasta-tres-millones-de-tarjetas-bancarias.html"},
+        {"name": "Europa Press｜公司通报与监管通知", "url": "https://www.europapress.es/economia/finanzas-00340/noticia-redsys-reconoce-ciberataque-afecto-500000-tarjetas-bancarias-20261214231915.html"}
+      ],
+      "contextSources": {
+        "background": ["https://www.redsys.es/", "https://www.rtve.es/noticias/20261214/plataforma-pagos-redsys-reconoce-ciberataque-pasado-30-noviembre-pero-sin-danos-a-clientes/17357763.shtml"],
+        "why": ["https://www.rtve.es/noticias/20261214/plataforma-pagos-redsys-reconoce-ciberataque-pasado-30-noviembre-pero-sin-danos-a-clientes/17357763.shtml", "https://elpais.com/economia/2026-12-14/redsys-reconoce-un-ciberataque-que-habria-comprometido-los-datos-de-hasta-tres-millones-de-tarjetas-bancarias.html"],
+        "impactScope": ["https://www.rtve.es/noticias/20261214/plataforma-pagos-redsys-reconoce-ciberataque-pasado-30-noviembre-pero-sin-danos-a-clientes/17357763.shtml", "https://elpais.com/economia/2026-12-14/redsys-reconoce-un-ciberataque-que-habria-comprometido-los-datos-de-hasta-tres-millones-de-tarjetas-bancarias.html"],
+        "impact": ["https://www.rtve.es/noticias/20261214/plataforma-pagos-redsys-reconoce-ciberataque-pasado-30-noviembre-pero-sin-danos-a-clientes/17357763.shtml"],
+        "evidence": ["https://www.redsys.es/", "https://www.rtve.es/noticias/20261214/plataforma-pagos-redsys-reconoce-ciberataque-pasado-30-noviembre-pero-sin-danos-a-clientes/17357763.shtml", "https://elpais.com/economia/2026-12-14/redsys-reconoce-un-ciberataque-que-habria-comprometido-los-datos-de-hasta-tres-millones-de-tarjetas-bancarias.html", "https://www.europapress.es/economia/finanzas-00340/noticia-redsys-reconoce-ciberataque-afecto-500000-tarjetas-bancarias-20261214231915.html"]
+      },
+      "sections": [
+        {
+          "title": "事件限于部分电商网关，支付服务没有中断",
+          "paragraphs": [
+            "Redsys称，其安全监测在11月30日发现一宗局限于少部分电商支付网关的事件，存在信息被未经授权提取的可能。公司表示当天已中和事件、加强系统保护并向相关监管和安全机构通报。",
+            "公司称所有支付服务始终正常运行，截至12月14日没有识别出与该事件相关的欺诈交易。这个结论描述的是当前观测结果，并不排除后续发现或钓鱼活动。"
+          ],
+          "sourceUrls": ["https://www.redsys.es/", "https://www.rtve.es/noticias/20261214/plataforma-pagos-redsys-reconoce-ciberataque-pasado-30-noviembre-pero-sin-danos-a-clientes/17357763.shtml", "https://www.europapress.es/economia/finanzas-00340/noticia-redsys-reconoce-ciberataque-afecto-500000-tarjetas-bancarias-20261214231915.html"]
+        },
+        {
+          "title": "约50万张手工输入卡片可能涉及敏感字段，范围须谨慎表述",
+          "paragraphs": [
+            "RTVE／EFE与El País援引Redsys提供的信息称，约50万张卡片可能涉及卡号、有效期和CVV，但不含持卡人姓名；该数量不足平台处理卡片规模的0.34%。这是公司口径，尚待监管调查或独立技术报告验证。",
+            "所述范围仅包括在商户网页手工输入卡片数据的部分交易。线下刷卡、Bizum、已保存卡片，以及Apple Pay和Samsung Pay等数字钱包不在公司列明的影响范围内，因此不能把事件扩大为整个西班牙支付体系失守。"
+          ],
+          "sourceUrls": ["https://www.rtve.es/noticias/20261214/plataforma-pagos-redsys-reconoce-ciberataque-pasado-30-noviembre-pero-sin-danos-a-clientes/17357763.shtml", "https://elpais.com/economia/2026-12-14/redsys-reconoce-un-ciberataque-que-habria-comprometido-los-datos-de-hasta-tres-millones-de-tarjetas-bancarias.html"]
+        },
+        {
+          "title": "短期风险是盗刷与钓鱼，银行通知和最终调查仍待公布",
+          "paragraphs": [
+            "卡号、有效期和CVV组合可能被用于网络盗刷或作为钓鱼素材。Redsys称已对相关卡段增加反欺诈规则，包括要求移动端双重验证或拦截可疑交易。",
+            "是否逐一通知持卡人和是否换卡由相关银行处理，公开信息没有给出统一时间表。下一步应以银行通知、监管机构结论和实际欺诈监测为准，不应采用未经证实的更高卡片数量或所谓已造成巨额损失的说法。"
+          ],
+          "sourceUrls": ["https://www.rtve.es/noticias/20261214/plataforma-pagos-redsys-reconoce-ciberataque-pasado-30-noviembre-pero-sin-danos-a-clientes/17357763.shtml", "https://elpais.com/economia/2026-12-14/redsys-reconoce-un-ciberataque-que-habria-comprometido-los-datos-de-hasta-tres-millones-de-tarjetas-bancarias.html"]
+        }
+      ],
+      "paragraphs": [
+        "Redsys称，其安全监测在11月30日发现一宗局限于少部分电商支付网关的事件，存在信息被未经授权提取的可能。公司表示当天已中和事件、加强系统保护并向相关监管和安全机构通报。",
+        "公司称所有支付服务始终正常运行，截至12月14日没有识别出与该事件相关的欺诈交易。这个结论描述的是当前观测结果，并不排除后续发现或钓鱼活动。",
+        "RTVE／EFE与El País援引Redsys提供的信息称，约50万张卡片可能涉及卡号、有效期和CVV，但不含持卡人姓名；该数量不足平台处理卡片规模的0.34%。这是公司口径，尚待监管调查或独立技术报告验证。",
+        "所述范围仅包括在商户网页手工输入卡片数据的部分交易。线下刷卡、Bizum、已保存卡片，以及Apple Pay和Samsung Pay等数字钱包不在公司列明的影响范围内，因此不能把事件扩大为整个西班牙支付体系失守。",
+        "卡号、有效期和CVV组合可能被用于网络盗刷或作为钓鱼素材。Redsys称已对相关卡段增加反欺诈规则，包括要求移动端双重验证或拦截可疑交易。",
+        "是否逐一通知持卡人和是否换卡由相关银行处理，公开信息没有给出统一时间表。下一步应以银行通知、监管机构结论和实际欺诈监测为准，不应采用未经证实的更高卡片数量或所谓已造成巨额损失的说法。"
+      ],
+      "crossWindow": true
+    }
+  ],
+  "crossWindowCount": 2,
+  "coverage": {"status": "partial", "watermarkAdvanced": false},
+  "end": {"schema": "END_NEWS_V2", "total": 2}
+}
