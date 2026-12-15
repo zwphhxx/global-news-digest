@@ -208,7 +208,7 @@ def collect_feature(all_leads, archive, now, *, excluded_ids=()):
                  now - timedelta(hours=6) < timestamp(row["published"]) <= now]
     candidates = list(pairs(available))
     if (not candidates and now.minute < 18 and os.getenv("GITHUB_EVENT_NAME") == "schedule"
-            and os.getenv("GND_FEATURE_DISCOVERY_DISABLED") != "true"):
+            and os.getenv("GND_FEATURE_DISCOVERY_ENABLED") == "true"):
         found = discover_pair(available, now=now)
         if found and found[0]["url"] not in published and found[0]["id"] not in excluded_ids:
             candidates.append(found)

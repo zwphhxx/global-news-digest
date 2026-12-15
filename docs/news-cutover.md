@@ -13,7 +13,7 @@
 
 `GND_MAJOR_FILTER_ENABLED` 默认关闭。只有主流程达到覆盖、事件质量和发布门槛，且实际回放预计 Webhook 每天不超过 8 次时才启用筛选。出现漏报、错误免转审或持续积压时，关闭筛选并查原批次与受理记录。
 
-`GND_A_EDITORIAL_ENABLED` 默认关闭。试点只覆盖低风险科学和技术 A 级稿，需要一手原文、独立报道、两份逐字证据和第二轮审稿。先跑 GND feature replay，分别记录近期真实转审批次和固定的历史来源样本。上线前独立复核证据和站点详情。试点稿与普通稿共用云发布校验，遇证据不足或发布占用保留原转审。模型初稿、已冻结和已在正式站上线分别记录。
+P10 后 `GND_A_EDITORIAL_ENABLED` 留空或 true 启用，false 回退。只覆盖低风险科学和技术 A 级稿，需要一手原文、独立报道、两份逐字证据和第二轮审稿。先跑 GND feature replay，分别记录近期真实转审批次和固定的历史来源样本。上线前独立复核证据和站点详情。试点稿与普通稿共用云发布校验，遇证据不足或发布占用保留原转审。模型初稿、已冻结和已在正式站上线分别记录。
 
 影子期普通观察和实际转审各自每小时最多核验一次。实际转审使用标记 `reviewDispatch` 且与信号同一 Actions 运行的回执；同小时观察回执不能充当该批证据。
 
@@ -87,7 +87,7 @@ bounded Kimi web search for an exact first-party article to corroborate a
 nonurgent science/tech A lead. Only completed search-source URLs on the
 explicit allowlist and unambiguous original publication metadata within
 16 hours qualify. The same two-source draft and audit gate applies; found
-URLs or dates alone never qualify. Disable with GND_FEATURE_DISCOVERY_DISABLED=true.
+URLs or dates alone never qualify. The search fallback is opt-in via GND_FEATURE_DISCOVERY_ENABLED=true. The initial replay did not return a completed usable search-source set; keep it off until that path is verified.
 
 The separate data-only gnd-event-review-state ref retains up to 500 approved
 decisions for 24 hours. Reuse requires an identical lead including grade and

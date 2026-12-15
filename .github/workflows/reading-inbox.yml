@@ -456,7 +456,7 @@ jobs:
         if: success() && !inputs.test_signal && hashFiles('desk/inbox.json') != '' && vars.GND_ORDINARY_PAUSED != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
-          GND_FEATURE_DISCOVERY_DISABLED: ${{ vars.GND_FEATURE_DISCOVERY_DISABLED }}
+          GND_FEATURE_DISCOVERY_ENABLED: ${{ vars.GND_FEATURE_DISCOVERY_ENABLED }}
           GND_A_EDITORIAL_ENABLED: ${{ vars.GND_A_EDITORIAL_ENABLED }}
           GND_DESK_PROVIDER: ${{ vars.GND_DESK_PROVIDER || 'kimi' }}
           GND_KIMI_REGION: ${{ vars.GND_KIMI_REGION }}
