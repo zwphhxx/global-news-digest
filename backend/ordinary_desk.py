@@ -1,4 +1,5 @@
 """Validate and hand off an ordinary news edition to the cloud publisher."""
+from collections import Counter
 from datetime import datetime, timezone, timedelta
 import json
 import os
@@ -10,7 +11,14 @@ from urllib.request import build_opener, HTTPRedirectHandler, Request
 
 from .source_radar import FEEDS, official_entries, clean, canonical
 from .desk_model import request_text
+from .editorial_gaps import SCOPES
 from .edition_validation import validate, timestamp
+from .reading_context import topic_catalog
+
+CHANNEL_LABELS = dict(zip(SCOPES["分频道"], (
+    "国际政治与外交", "战争与国际安全", "宏观经济", "全球资本市场", "商业与企业", "人工智能与软件",
+    "半导体与先进制造", "能源与大宗商品", "科学与前沿技术", "医学与生命科学", "环境与气候", "社会、文化与公共政策",
+)))
 
 
 def read(path):
@@ -32,11 +40,39 @@ def article(lead):
     return ' '.join(p for p in paragraphs if len(p)>45)[:2400]
 
 
+def coverage_counts(archive, end):
+    counts = {group: Counter() for group in ("channels", "regions")}
+    for edition in archive:
+        if not end - timedelta(hours=24) <= timestamp(edition["windowEnd"]) <= end:
+            continue
+        for story in edition["stories"]:
+            if channel := story.get("channel"):
+                counts["channels"][channel] += 1
+            for region in re.split(r"[、，,／/]", story.get("region") or ""):
+                if region := region.strip():
+                    counts["regions"][region] += 1
+    return counts
+
+
+def feed_scopes(feed):
+    return {"channels": [CHANNEL_LABELS[key] for key, feeds in SCOPES["分频道"].items() if feed in feeds],
+            "regions": [key for key, feeds in SCOPES["分地区"].items() if feed in feeds]}
+
+
+def coverage_rank(leads, counts):
+    def priority(lead):
+        scopes = feed_scopes(lead.get("feed"))
+        return sum(bool(labels) and all(not counts[group][label] for label in labels)
+                   for group, labels in scopes.items())
+
+    return sorted(leads, key=priority, reverse=True)
+
+
 def gather_sources(leads, archive, end):
     known = {canonical(s['url']) for e in archive for s in e['stories']}
     sources = []
     feeds = {}
-    for lead in leads:
+    for lead in coverage_rank(leads, coverage_counts(archive, end)):
         if re.search(r'earthquake|tsunami|evacuat|outbreak|explosion|ceasefire|killed|emergency|央行|地震|紧急|伤亡|停火|爆炸',lead['title'],re.I):
             continue
         if lead.get('reviewPriority') not in ('B','C','unrated') or lead['url'] in known:
@@ -73,6 +109,8 @@ def write_edition(sources, archive, now, start):
     ordered = sorted(archive, key=lambda e: timestamp(e['windowEnd']), reverse=True)
     recent = [s['title'] for e in ordered if timestamp(e['windowEnd']) > now - timedelta(days=3)
               for s in e['stories']]
+    coverage = coverage_counts(archive, end)
+    topics = dict(list(topic_catalog().items())[:40])
     sources = list(sources)
     def ask(instructions, data):
         payload = dict(model='gpt-6-luna',store=False,reasoning={'effort':'none'},max_output_tokens=1400,
@@ -83,11 +121,12 @@ def write_edition(sources, archive, now, start):
     def fields(mapping):
         return dict(type='object',additionalProperties=False,properties=mapping,required=list(mapping))
     for _ in range(min(3, len(sources))):
-        schema = fields(dict(index=dict(type='integer'),**{k:dict(type='string') for k in ['title','summary','source','channel','region','quote']}))
-        evidence = [[l['title'],l['feed'],l['url'],detail] for l,detail in sources]
-        draft = ask('选择一条可独立核实且相对已刊有实质新增的普通新闻，index从0开始，证据不足、争议、高风险、投资建议、医疗、政治、伤亡、重大事件或摘要残缺填-1。以来源正文为准，不可引用网页导航和无关推荐，不写相对时间。只用给定原文，中文标题及80至150字中文简讯，优先选有完整正文、可量化、有明确主体和时间的客观进展，避免笼统推断、夸张和预言，准确归属，保留不确定性；source真实来源名，channel中文频道，region中文地区，quote为支持核心事实的连续原文。',dict(sources=evidence,archived=recent[:100]))
+        schema = fields(dict(index=dict(type='integer'),**{k:dict(type='string') for k in ['title','summary','source','channel','region','quote','topicId']}))
+        evidence = [[l['title'],l['feed'],l['url'],detail,feed_scopes(l['feed'])] for l,detail in sources]
+        draft = ask('选择一条可独立核实且相对已刊有实质新增的普通新闻，index从0开始，证据不足、争议、高风险、投资建议、医疗、政治、伤亡、重大事件或摘要残缺填-1。以来源正文为准，不可引用网页导航和无关推荐，不写相对时间。只用给定原文，中文标题及80至150字中文简讯，优先选有完整正文、可量化、有明确主体和时间的客观进展，避免笼统推断、夸张和预言，准确归属，保留不确定性；source真实来源名，channel用给定中文频道，region按事件地区归属。原文质量相当时优先过去24小时未刊频道和地区。feed 的范围只是查找线索，不能证明稿件归属。quote为支持核心事实的连续原文。只有原文明确支持同一事件时才填已有 topicId，否则填空字符串。',dict(sources=evidence,archived=recent[:100], coverage=coverage, channelNames=list(CHANNEL_LABELS.values()), topics=topics))
         i = draft.pop('index')
         quote = draft.pop('quote')
+        topic = draft.pop('topicId')
         if not 0 <= i < len(sources) or len(quote)<20 or quote not in sources[i][1] or not 60 <= len(draft['summary'].strip()) <= 200:
             print('No supported brief',i,len(quote),len(draft['summary']))
             if 0 <= i < len(sources):
@@ -95,8 +134,8 @@ def write_edition(sources, archive, now, start):
                 continue
             return None
         lead = sources[i][0]
-        schema = fields(dict(approved=dict(type='boolean'),reason=dict(type='string',enum=['ok','duplicate','evidence','attribution','risk','language'])))
-        review = ask('严审稿件。仅当来源身份正确、全部事实数字和因果有直接支持、中文通顺、非重复、无重大风险、没有遗漏关键限制且适合作普通公开简讯时批准。',dict(source=evidence[i],draft=draft,archive=recent[:100]))
+        schema = fields(dict(approved=dict(type='boolean'), linkTopic=dict(type='boolean'),reason=dict(type='string',enum=['ok','duplicate','evidence','attribution','risk','language'])))
+        review = ask('严审稿件。仅当来源身份正确、全部事实数字和因果有直接支持、中文通顺、非重复、无重大风险、没有遗漏关键限制且适合作普通公开简讯时批准。仅在原文明确涉及给定专题中的同一事件时才返回 linkTopic=true。',dict(source=evidence[i],draft=draft,archive=recent[:100],topic=topics.get(topic)))
         if not review['approved'] or review['reason'] != 'ok':
             print('Held for review',review['reason'],lead['feed'])
             sources.pop(i)
@@ -108,6 +147,8 @@ def write_edition(sources, archive, now, start):
     level = 'C' if lead['reviewPriority']=='C' else 'B'
     draft['crossWindow'] = timestamp(lead['published']) <= start
     draft.update(id='brief-'+lead['id'],level=level,url=lead['url'],sources=[dict(label=draft['source'],url=lead['url'])])
+    if topic in topics and review['linkTopic']:
+        draft.update(topic={"id": topic, "label": topics[topic]}, update=draft['summary'])
     edition = dict(schema='NEWS_V2',id=end.strftime('issue-%Y%m%dt%H%Mz'),windowStart=start.isoformat(),windowEnd=end.isoformat(),publishedAt=now.isoformat(),label=(end+timedelta(hours=8)).strftime('%m月%d日 %H:%M'),counts={g:int(g==level) for g in 'SABC'},total=1,story_ids=[draft['id']],stories=[draft],end=dict(schema='END_NEWS_V2',total=1))
     validate(edition, archive, now=now)
     return edition
@@ -148,6 +189,9 @@ def main():
     leads = read('../desk/inbox.json')['candidates']
     sources = gather_sources(leads, archive, now.replace(second=0, microsecond=0))
     edition = write_edition(sources, archive, now, start)
+    print('GND_EDITORIAL ' + json.dumps({'lane': 'ordinary', 'candidates': len(leads),
+          'eligible': len(sources), 'qualified': int(edition is not None),
+          'issue': edition['id'] if edition else None}, ensure_ascii=False), flush=True)
     if not edition:
         return
     tree = gh_api('git/trees/main:content/editions')['tree']
