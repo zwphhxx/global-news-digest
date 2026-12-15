@@ -175,8 +175,9 @@ jobs:
           FILTER_ENABLED: ${{ vars.GND_MAJOR_FILTER_ENABLED }}
         run: |
           args=()
-          if [[ "$FILTER_ENABLED" == true && "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
-            args+=(--routing)
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
+            args+=(--dispatch)
+            if [[ "$FILTER_ENABLED" == true ]]; then args+=(--routing); fi
           fi
           python3 -m backend.editorial_shadow --inbox outbox/reading/inbox.json \
             --state .reading-state/inbox.sqlite --out outbox/reading/editorial-shadow.json "${args[@]}"
@@ -297,13 +298,12 @@ jobs:
           python3 - <<'PY'
           import json, os, subprocess, sys
           from pathlib import Path
+          from backend.major_filter import ROUTE_URGENT
           from backend.review_routing import partition
           inbox = json.loads(Path('desk/inbox.json').read_text())
           leads = inbox['candidates']
           test = os.getenv('TEST_SIGNAL') == 'true'
-          import re
-          urgent = re.compile(r'earthquake|tsunami|evacuat|outbreak|explosion|ceasefire|killed|emergency|央行|地震|紧急|伤亡|停火|爆炸', re.I)
-          rows = [x for x in leads if x.get('reviewPriority') in ('S','A') or urgent.search(x['title'])]
+          rows = [x for x in leads if x.get('reviewPriority') in ('S','A') or ROUTE_URGENT.search(x['title'])]
           if not rows and not test:
               print('No major leads')
               exit()

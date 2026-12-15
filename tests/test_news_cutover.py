@@ -11,6 +11,9 @@ class NewsCutover(TestCase):
                                projectedWebhookRuns=int(i % 4 == 0)) for i in range(24)],
                 "independentReview": dict(evidenceUrl="https://example.org/coverage-report", knownS=["event"],
                                           publishedOrIndependentlyResolvedS=["event"], unresolvedHighRisk=[]),
+                "editorialQuality": dict(evidenceUrl="https://example.org/quality-report", materialFactErrors=[],
+                                         amountErrors=[], sourceIndependenceFailures=[], channelAndRegionalGaps=[],
+                                         unexplainedEditorialWindows=[], requiredImageFailures=[]),
                 "publication": dict(duplicateStoryIds=[], overlappingWindows=[], conflictingIssues=[], awaitingPublic=[]),
                 "openaiTextTokens": 2500, "rollbackVerified": True}
 
@@ -37,3 +40,8 @@ class NewsCutover(TestCase):
         result = evaluate(record)
         self.assertEqual(result["projectedChatgptRunsWithThreeScheduled"], 27)
         self.assertIn("webhook_reduction_unverified", result["blockers"])
+
+    def test_quality_failure_blocks_routing_even_if_signal_target_is_met(self):
+        record = self.record()
+        record["editorialQuality"]["amountErrors"].append("company story")
+        self.assertIn("editorial_quality_unverified", evaluate(record)["blockers"])
