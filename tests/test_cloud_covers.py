@@ -1,4 +1,5 @@
 from datetime import datetime, timezone
+import json
 import sys
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -7,7 +8,7 @@ from unittest.mock import Mock, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "backend"))
 import cloud_covers as covers
-from cloud_publish import cover_plan, render_selected_covers, report_usage
+from cloud_publish import cover_plan, public_status, readback_receipt, render_selected_covers, report_usage, wait_for_public
 
 
 class StubImage:
@@ -18,6 +19,29 @@ class StubImage:
 
 
 class CloudCovers(unittest.TestCase):
+    def test_public_readback_distinguishes_pending_edition_and_cover(self):
+        issue = {"id": "issue-20261211t0525z", "stories": []}
+        cover = {"editionId": issue["id"], "storyId": "story", "photo": {"url": "https://example.org/cover"}}
+        manifest = {"edition": issue, "covers": [cover], "check_media": []}
+        variants = [([], [], "awaiting_public"), ([dict(issue, stories=[{}])], [], "edition_conflict"),
+                    ([issue], [], "covers_pending"), ([issue], [cover], "online")]
+        for editions, photos, expected in variants:
+            with self.subTest(expected=expected), patch("cloud_publish.fetch", side_effect=[
+                    json.dumps({"editions": editions}), json.dumps({"photos": photos})]):
+                self.assertEqual(public_status(manifest), expected)
+
+    def test_delayed_pages_can_be_confirmed_without_resubmitting(self):
+        manifest = {"edition": {"id": "issue-20261211t0525z"}, "covers": [], "check_media": []}
+        with patch("cloud_publish.safe_public_status", side_effect=["awaiting_public", "online"]), patch(
+                "cloud_publish.time.sleep") as sleep:
+            self.assertEqual(wait_for_public(manifest, seconds=60), "online")
+        sleep.assert_called_once_with(18)
+        with patch("cloud_publish.safe_public_status", return_value="awaiting_public"):
+            status = wait_for_public(manifest, seconds=0)
+        result = readback_receipt(manifest, status, "a" * 40)
+        self.assertEqual((result["acceptedCommit"], result["issue"], result["status"]),
+                         ("a" * 40, "issue-20261211t0525z", "awaiting_public"))
+
     def test_usage_omits_prompts_and_responses(self):
         with patch("builtins.print") as log:
             report_usage("responses", {"model":"mini", "input":"private-prompt"},

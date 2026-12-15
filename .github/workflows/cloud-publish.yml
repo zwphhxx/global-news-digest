@@ -95,6 +95,7 @@ jobs:
           done
           exit 1
       - name: Request and verify public deployment
+        id: readback
         if: env.GND_PREVIEW != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
@@ -103,11 +104,23 @@ jobs:
           if [[ "$pending" == true ]]; then
             gh workflow run check.yml --repo "$GITHUB_REPOSITORY" --ref main
           fi
-          python backend/cloud_publish.py "$GITHUB_EVENT_PATH" "$RUNNER_TEMP/news-manifest.json" --verify
+          accepted=$(git rev-parse HEAD)
+          python backend/cloud_publish.py "$GITHUB_EVENT_PATH" "$RUNNER_TEMP/news-manifest.json" \
+            --verify --receipt "$RUNNER_TEMP/news-readback.json" --accepted-commit "$accepted"
+          echo "status=$(jq -r .status "$RUNNER_TEMP/news-readback.json")" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.readback.outcome != 'skipped' && env.GND_PREVIEW != 'true'
+        with:
+          name: cloud-news-readback-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/news-readback.json
+          if-no-files-found: ignore
+          retention-days: 30
       - name: Request the company scan after an internal news dispatch
         if: >-
           github.event_name == 'workflow_dispatch' && inputs.publish && inputs.edition_json != '' &&
-          steps.commit.outputs.candidate != '' && vars.GND_COMPANY_RECOVERY_ENABLED == 'true'
+          steps.commit.outputs.candidate != '' &&
+          (steps.readback.outputs.status == 'online' || steps.readback.outputs.status == 'covers_pending') &&
+          vars.GND_COMPANY_RECOVERY_ENABLED == 'true'
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
