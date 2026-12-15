@@ -5,6 +5,7 @@ from pathlib import Path
 import sys
 import unittest
 from unittest.mock import patch, Mock
+from urllib.error import HTTPError
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "backend"))
 try:
@@ -66,6 +67,14 @@ class SourceFirst(unittest.TestCase):
         with patch.object(route, "ask", return_value=dict(draft, published="2026-12-09")):
             self.assertIsNone(route.company_event(doc))
 
+    def test_publication_evidence_accepts_dotted_month_without_relaxing_the_date(self):
+        url = "https://www.sojitz.com/en/news/article/20261211.html"
+        event = {"published": "2026-12-11", "publicationTimeSource": url,
+                 "sources": [{"role": "primary", "url": url}], "dateLine": "Dec. 11, 2026"}
+        cited = {company_reports.safe_document(url)}
+        self.assertTrue(company_reports.dated_primary(event, cited))
+        self.assertFalse(company_reports.dated_primary(dict(event, dateLine="Dec. 12, 2026"), cited))
+
     def test_official_newsroom_date_is_usable_without_inventing_an_hour(self):
         start = datetime(2026, 12, 11, 16, tzinfo=timezone.utc)
         end = start.replace(hour=17)
@@ -97,6 +106,16 @@ class SourceFirst(unittest.TestCase):
         self.assertEqual(row["publishedAt"], "2026-12-08T21:38:52+00:00")
         self.assertTrue(row["url"].endswith("/000162828026077948/meta-20261203.htm"))
         self.assertTrue(row["acceptanceSource"].endswith("0001628280-26-077948-index.html"))
+
+    def test_edgar_access_denial_stops_further_requests_in_the_run(self):
+        start = datetime(2026, 12, 8, 21, tzinfo=timezone.utc)
+        end = start.replace(hour=22)
+        for status in (403, 429):
+            failure = HTTPError("https://data.sec.gov/submissions/CIK0000789019.json",
+                                status, "unavailable", {}, None)
+            with self.subTest(status=status), patch.object(intake, "fetch", side_effect=failure) as fetch:
+                self.assertEqual(intake.collect_edgar(start, end, set()), [])
+                fetch.assert_called_once()
 
     def test_uncovered_markets_and_exact_recovery_still_search(self):
         from datetime import datetime, timedelta, timezone
