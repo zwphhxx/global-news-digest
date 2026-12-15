@@ -29,3 +29,21 @@ reports byte counts, not subscription tokens. The editorial-gaps artifact
 includes brief.json alongside gaps.json. Neither proves complete coverage.
 Rollback by reverting this change. Existing and compact archives both retain
 test, batch and leads. No routing flag or webhook migration is needed.
+
+### Nonurgent review batching
+
+Hourly Kimi dispatch triage may explicitly identify a nonurgent A item using D.
+This is a scheduling hint only. The editorial grade stays A. A batch waits only
+if every remaining lead carries the fresh hint, none is revised or protected,
+and there are fewer than 20 leads. The next urgent batch flushes the entire
+queue immediately. Otherwise flush on the first hourly dispatch at least three
+hours after the oldest enqueue, even when there are no new leads. Scheduling
+delays can extend the wait. No daily cap applies.
+
+The data-only gnd-review-buffer ref stores pending.json. Subtract IDs already
+committed in major-review.json before interpreting it. No queue-only write
+touches #80. Inspect GND_BUFFER counts and compare delivered IDs with signals
+and editorial acknowledgements. A failed state write retains immediate dispatch.
+Set GND_REVIEW_BUFFER_DISABLED=true to restore normal grades and drain the
+queue at the next dispatch. Confirm all IDs accounted for before reverting.
+The separate routine exemption and A auto-publication flags remain unchanged.
