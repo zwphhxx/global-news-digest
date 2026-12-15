@@ -1,24 +1,51 @@
 {
   "test": false,
-  "batch": "49461182704",
+  "batch": "49469125314",
   "leads": [
     {
-      "feed": "bbc-business",
-      "url": "https://www.bbc.co.uk/news/articles/cm62pex2d7q0o?at_medium=RSS&at_campaign=rss",
-      "title": "US signs trade deals with Vietnam and India at G20",
-      "published": "2026-12-15T04:05:57+00:00",
+      "feed": "australia-news",
+      "url": "https://www.abc.net.au/news/2026-12-15/nsw-tafe-cyber-security-saga-unauthorised-information-accessed/107503112",
+      "title": "Breaking: TAFE NSW latest cyber security victim with information accessed",
+      "published": "2026-12-15T05:01:35+00:00",
       "revised": false,
-      "id": "4a816152430d7747",
+      "id": "919d4f8d8137dcdd",
+      "reviewPriority": "A"
+    },
+    {
+      "feed": "phys",
+      "url": "https://phys.org/news/2026-12-chemicals-abundant-la-homes-soil.html",
+      "title": "Forever chemicals abundant in L.A. homes, soil after 2025 wildfires",
+      "published": "2026-12-15T05:00:02+00:00",
+      "revised": false,
+      "id": "bd4e02b4d346d67b",
       "reviewPriority": "A"
     },
     {
       "feed": "cna",
-      "url": "https://www.channelnewsasia.com/singapore/economy-gdp-growth-q4-ai-bubble-burst-mas-6716571",
-      "title": "Economists raise Singapore’s 2026 growth forecast to 6%, flag AI bubble burst as key risk: MAS survey",
-      "published": "2026-12-15T04:00:04+00:00",
+      "url": "https://www.channelnewsasia.com/world/trump-says-turkiye-made-deal-get-rid-russian-s-400-missile-defences-6716071",
+      "title": "Trump says Türkiye made a deal to get rid of Russian S-400 missile defences",
+      "published": "2026-12-15T04:49:06+00:00",
       "revised": false,
-      "id": "0e638006e6506b4f",
+      "id": "3b50c1c597b968b6",
       "reviewPriority": "A"
+    },
+    {
+      "feed": "bbc-world",
+      "url": "https://www.bbc.co.uk/news/articles/c5y4jzjxy7wko?at_medium=RSS&at_campaign=rss",
+      "title": "Trump says 'it takes two to tango' to end war in Ukraine after Putin addresses G20",
+      "published": "2026-12-15T04:15:13+00:00",
+      "revised": false,
+      "id": "d177aaf9f4383fda",
+      "reviewPriority": "A"
+    },
+    {
+      "feed": "canada-news",
+      "url": "https://www.cbc.ca/news/canada/gluten-free-chicken-products-presidents-choice-recall-9.7461612?cmp=rss",
+      "title": "Gluten-free chicken strips, burgers and nuggets recalled due to undeclared wheat",
+      "published": "2026-12-14T23:25:00+00:00",
+      "revised": false,
+      "id": "7ec930685f211a1b",
+      "reviewPriority": "S"
     }
   ],
   "seen": [
@@ -206,6 +233,11 @@
     "0e2b7e87c541d1d0",
     "ee514e9ea85f4d03",
     "4a816152430d7747",
-    "0e638006e6506b4f"
+    "0e638006e6506b4f",
+    "919d4f8d8137dcdd",
+    "bd4e02b4d346d67b",
+    "3b50c1c597b968b6",
+    "d177aaf9f4383fda",
+    "7ec930685f211a1b"
   ]
 }
