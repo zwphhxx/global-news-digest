@@ -150,6 +150,11 @@ def collect_edgar(start, end, known, limit=2):
                 accepted.append({**row, "sourceSha256": digest, "excerpt": prefix + body[anchor:anchor + 6300]})
                 if len(accepted) >= limit:
                     return accepted
+        except HTTPError as error:
+            print("EDGAR issuer unavailable", issuer, "HTTP", error.code, flush=True)
+            if error.code in (403, 429):
+                print("EDGAR access suspended for this run; retain issuer originals", flush=True)
+                break
         except (OSError, KeyError, TypeError, ValueError, subprocess.SubprocessError) as error:
             print("EDGAR issuer unavailable", issuer, type(error).__name__, flush=True)
     print("EDGAR original filings captured", len(accepted), flush=True)
