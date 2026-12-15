@@ -78,7 +78,11 @@ def ask(fields, instructions, data):
                         None, "feature-draft" if fields is DRAFT else "feature-review")
 
 
-def draft_story(lead, independent, archive_titles, *, fetch=article, model=ask):
+def read_feature_original(row):
+    return article(row, allowed_hosts=PRIMARY.keys() | INDEPENDENT.keys())
+
+
+def draft_story(lead, independent, archive_titles, *, fetch=read_feature_original, model=ask):
     docs = []
     for row in (lead, independent):
         body = fetch(row)

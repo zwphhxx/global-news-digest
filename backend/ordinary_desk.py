@@ -28,10 +28,12 @@ def read(path):
 class Direct(HTTPRedirectHandler):
     def redirect_request(self, *args):
         return None
-def article(lead):
+def article(lead, *, allowed_hosts=()):
     url = lead['url']
     origin = urlsplit(url)
-    if origin.scheme!='https' or origin.username or origin.password or origin.port or origin.hostname not in {urlsplit(u).hostname for u in FEEDS.values()} | {'www.bbc.com','www.bbc.co.uk','www.channelnewsasia.com','www.france24.com','phys.org','www.theverge.com'}:
+    trusted = {urlsplit(u).hostname for u in FEEDS.values()} | set(allowed_hosts)
+    trusted.update({'www.bbc.com','www.bbc.co.uk','www.channelnewsasia.com','www.france24.com','phys.org','www.theverge.com'})
+    if origin.scheme!='https' or origin.username or origin.password or origin.port or origin.hostname not in trusted:
         return ''
     with build_opener(Direct).open(Request(url,headers={'User-Agent':'GlobalNewsDigest/1.0'}),timeout=6) as res:
         html = res.read(1800000).decode('utf8','ignore')

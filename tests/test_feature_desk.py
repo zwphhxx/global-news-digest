@@ -36,6 +36,5 @@ class FeatureDesk(unittest.TestCase):
         validate_features({"stories": [result]})
         verdict["independent"] = False
         self.assertIsNone(draft_story(self.primary, self.other, [], fetch=lambda _: source, model=model))
-        draft["secondaryQuote"] = "invented"
         draft["independentQuote"] = "fabricated source statement"
         self.assertIsNone(draft_story(self.primary, self.other, [], fetch=lambda _: source, model=model))
