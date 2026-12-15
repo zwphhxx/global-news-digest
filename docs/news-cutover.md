@@ -95,3 +95,48 @@ revision, identical newly fetched original-body digest, lack of risk flags,
 and for duplicate decisions the same publicly verified archived fact digest.
 No article text is stored there. Missing or malformed state causes a fresh
 review; shadow runs never write this state.
+
+### P11: incremental focus coalescing
+
+Starting 16 December Beijing time, the 16:00 and 23:00 incremental focus
+slots are included in the next regular numeric #80 dispatch. The same
+packet carries unresolved major leads and a GND_FOCUS_V1 focus request.
+If no major leads are ready, one focus-only packet is permitted. A focus
+request drains any buffered nonurgent leads into the same signal. The
+rolling focusSlots ledger is part of the atomic batch commit. A focus-only
+packet is valid with an empty leads array and test=false. The backup workflow
+checks at :28 and :58 in both slots, with the same concurrency group and
+PR contract. It sends only a still-missing slot, never a new signal for
+an already committed slot, and works even without a fresh inbox. The
+next regular dispatch catches missed slots until the 07:00 independent
+72-hour check. An unsignalled committed batch is an anomaly, not automatic
+permission to re-submit. Reconciliation and P12 report it.
+
+Feed availability and metadata do not prove independent coverage. Mainland
+policy, finance and public safety remain explicit gaps. No fully independent
+same-window coverage receipt exists yet, so the gate conservatively requests
+these incremental reviews and combines them with the major review when
+possible. A quiet slot still needs one independent gap check. Do not silently
+skip a slot solely because fewer candidates remain. After deployed route
+verification, keep only 07:00 as the ChatGPT scheduled task. Keep #80
+enabled and teach the existing major task to handle focus packets.
+Rollback together: restore 07:00/16:00/23:00 in ChatGPT, set
+GND_FOCUS_DISABLED=true (or revert P11) and retain all existing batches.
+The 07:00 independent sweep and ordinary hourly publishing never change.
+
+### P12: 72-hour measurement
+
+Initial fixed measurement window: Beijing 2026-12-16 01:00 through
+2026-12-19 01:00 (exclusive). GND 72-hour acceptance collects production
+Actions receipts, bot comments with exact numeric batches, observed
+provider usage and frozen/public issue comparisons every three hours.
+Artifacts are retained for 90 days. Closed hours and successful dispatch
+inboxes are separate from independently verified editorial coverage.
+Missing artifacts, unknown usage, failed reads and unobserved task receipts
+are not zero. OpenAI text, image generation and image analysis are separate;
+ChatGPT membership usage and actual task completion remain unmeasured by
+GitHub. The initial window is fixed; once complete the remaining scheduled runs retain
+the same final window for review, disable GND_ACCEPTANCE_DISABLED=true
+when the reporting is no longer needed. Manual review of known S events,
+editorial quality, independent source coverage, image completeness and
+account quota remains required before claiming acceptance.

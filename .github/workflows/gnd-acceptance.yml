@@ -1,0 +1,68 @@
+name: GND 72-hour acceptance
+on:
+  push:
+    branches: [main, gnd-p11-p12]
+    paths: [.github/workflows/gnd-acceptance.yml, backend/acceptance_monitor.py, backend/focus_review.py, .github/workflows/reading-inbox.yml]
+  schedule:
+    - cron: '47 */3 15-19 12 *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  pull-requests: read
+  actions: read
+concurrency:
+  group: gnd-acceptance-observe
+  cancel-in-progress: false
+jobs:
+  observe:
+    if: (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/gnd-p11-p12') && vars.GND_ACCEPTANCE_DISABLED != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/cache/restore@v4
+        with:
+          path: .acceptance-cache
+          key: gnd-acceptance-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: gnd-acceptance-v1-
+      - name: Collect actual production receipts and signals
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          args=()
+          if [[ "$GITHUB_REF" != refs/heads/main ]]; then
+            args+=(--start 2026-12-15T14:00:00Z --end 2026-12-15T16:00:00Z)
+          fi
+          python3 -m backend.acceptance_monitor --out acceptance/report.json "${args[@]}"
+      - name: Compare real historical focus slots without signaling
+        if: github.ref == 'refs/heads/gnd-p11-p12'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          from backend.acceptance_monitor import signal_records, timestamp, ZONE
+          from datetime import timedelta
+          import os, json
+          start=timestamp("2026-12-15T00:00:00Z")
+          end=timestamp("2026-12-15T16:00:00Z")
+          signals=signal_records(os.environ["GITHUB_REPOSITORY"],start,end)
+          results=[]
+          for local in ("2026-12-15T16:00:00+08:00","2026-12-15T23:00:00+08:00"):
+              t=timestamp(local)
+              matching=[s["batch"] for s in signals if s["kind"]=="major" and t<=timestamp(s["at"])<t+timedelta(minutes=35)]
+              results.append(dict(slot=local, eligibleExistingMajorSignals=matching, wouldMerge=bool(matching)))
+          print("FOCUS_HISTORICAL_REPLAY", json.dumps(results))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always() && hashFiles('acceptance/report.json') != ''
+        with:
+          name: gnd-acceptance-${{ github.run_id }}-${{ github.run_attempt }}
+          path: acceptance/report.json
+          retention-days: 90
+      - uses: actions/cache/save@v4
+        if: always() && hashFiles('.acceptance-cache/*.json') != '' && github.ref == 'refs/heads/main'
+        with:
+          path: .acceptance-cache
+          key: gnd-acceptance-v1-${{ github.run_id }}-${{ github.run_attempt }}
