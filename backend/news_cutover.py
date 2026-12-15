@@ -37,6 +37,12 @@ def evaluate(report):
     if missed is None or missed or independent.get("unresolvedHighRisk") != []:
         blockers.append("independent_major_coverage_unverified")
 
+    quality = report.get("editorialQuality") or {}
+    if not public_url(quality.get("evidenceUrl")) or any(quality.get(field) != [] for field in (
+            "materialFactErrors", "amountErrors", "sourceIndependenceFailures", "channelAndRegionalGaps",
+            "unexplainedEditorialWindows", "requiredImageFailures")):
+        blockers.append("editorial_quality_unverified")
+
     publication = report.get("publication") or {}
     if any(publication.get(field) != [] for field in
            ("duplicateStoryIds", "overlappingWindows", "conflictingIssues", "awaitingPublic")):

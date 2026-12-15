@@ -7,10 +7,11 @@ import re
 from .ordinary_desk import article
 from .desk_model import check_shape, kimi_response
 
-URGENT = re.compile(
-    r"earthquake|tsunami|evacuat|outbreak|explosion|ceasefire|killed|emergency|"
-    r"\bwar\b|missile|strike|casualt|fatal|hostage|terror|hurricane|wildfire|flood|"
-    r"央行|地震|紧急|伤亡|停火|爆炸|海啸|撤离|火灾|制裁|导弹|袭击|传染|洪水|遇难|死亡|叛乱", re.I)
+ROUTE_URGENT = re.compile(
+    r"earthquake|tsunami|evacuat|outbreak|explosion|ceasefire|killed|emergency|央行|地震|紧急|伤亡|停火|爆炸", re.I)
+URGENT = re.compile(ROUTE_URGENT.pattern +
+    r"|\bwar\b|missile|strike|casualt|fatal|hostage|terror|hurricane|wildfire|flood|"
+    r"海啸|撤离|火灾|制裁|导弹|袭击|传染|洪水|遇难|死亡|叛乱", re.I)
 DISPOSITIONS = ("routine_calendar", "routine_commentary", "refer")
 # Automated holds require a routine format in the title as well as the model's
 # sourced judgement. This excludes opinion about concrete developments by default.
