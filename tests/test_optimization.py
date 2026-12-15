@@ -8,7 +8,7 @@ from tempfile import TemporaryDirectory
 from unittest import TestCase
 from unittest.mock import patch
 
-from backend.desk_reconcile import Reconcile, archive_receipt
+from backend.desk_reconcile import Reconcile, archive_receipt, history_receipt
 from backend.editorial_shadow import observe
 from backend.editorial_gaps import gap_summary
 from backend.cloud_covers import response_json, caption_schema, CoverReviewUnavailable
@@ -96,6 +96,21 @@ class OptimizationChecks(TestCase):
             public["news-data.json"] = b"{}"
             with self.assertRaisesRegex(ValueError, "deployed manifest"):
                 archive_receipt(root, "main", read=public.__getitem__)
+
+    def test_history_receipt_distinguishes_pending_conflict_and_overlaps(self):
+        first = dict(id="first", windowStart="2026-12-14T12:00:00Z", windowEnd="2026-12-14T13:00:00Z",
+                     story_ids=["story-1"])
+        second = dict(id="second", windowStart="2026-12-14T12:55:00Z", windowEnd="2026-12-14T14:00:00Z",
+                      story_ids=["story-1"])
+        third = dict(id="third", windowStart="2026-12-14T14:05:00Z", windowEnd="2026-12-14T15:00:00Z",
+                     story_ids=["story-3"])
+        report = history_receipt([third, first, second], {"first": first, "second": dict(second, total=2)})
+        self.assertEqual(report["exactPublicIssues"], 1)
+        self.assertEqual(report["awaitingPublic"], ["third"])
+        self.assertEqual(report["conflictingIssues"], ["second"])
+        self.assertEqual(report["duplicateStoryIds"], ["story-1"])
+        self.assertEqual(report["overlappingWindows"], [["first", "second"]])
+        self.assertEqual(report["uncoveredWindows"][0]["seconds"], 300)
 
     def test_recovery_does_not_dispatch_over_an_existing_request(self):
         now = datetime(2026, 12, 14, 12, tzinfo=timezone.utc)
