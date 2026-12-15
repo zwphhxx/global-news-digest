@@ -81,6 +81,23 @@ class SourceFirst(unittest.TestCase):
             with self.assertRaises(ValueError):
                 intake.capture(item, start, end)
 
+    def test_edgar_selection_uses_acceptance_time_not_report_date(self):
+        start = datetime.fromisoformat("2026-12-08T21:00:00+00:00")
+        end = datetime.fromisoformat("2026-12-08T22:00:00+00:00")
+        meta = "0001326801"
+        accepted = "2026-12-08T21:38:52.000Z"
+        data = {"cik": meta, "filings": {"recent": {
+            "form": ["144", "8-K", "8-K", "8-K"],
+            "acceptanceDateTime": [accepted, accepted, accepted, "2026-12-08T20:59:59Z"],
+            "accessionNumber": ["0001628280-26-077948"] * 4,
+            "primaryDocument": ["ownership.htm", "meta-20261203.htm", "../wrong.htm", "older.htm"],
+            "reportDate": ["2026-12-03"] * 4}}}
+        with patch.object(intake, "fetch", return_value=(json.dumps(data).encode(), "application/json", "utf-8")):
+            row, = intake.edgar_candidates(meta, start, end)
+        self.assertEqual(row["publishedAt"], "2026-12-08T21:38:52+00:00")
+        self.assertTrue(row["url"].endswith("/000162828026077948/meta-20261203.htm"))
+        self.assertTrue(row["acceptanceSource"].endswith("0001628280-26-077948-index.html"))
+
     def test_uncovered_markets_and_exact_recovery_still_search(self):
         from datetime import datetime, timedelta, timezone
         end = datetime(2026, 12, 14, 1, tzinfo=timezone.utc)
