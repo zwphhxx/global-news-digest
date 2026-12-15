@@ -1,0 +1,72 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261215t0800z",
+  "label": "12月15日 16:00",
+  "windowStart": "2026-12-15T07:16:00+00:00",
+  "windowEnd": "2026-12-15T08:00:00+00:00",
+  "publishedAt": "2026-12-15T08:02:07+00:00",
+  "stories": [
+    {
+      "id": "canada-presidents-choice-chicken-wheat-recall-20261214",
+      "title": "加拿大召回三款标签未注明含小麦的冷冻鸡肉制品",
+      "level": "B",
+      "channel": "社会文化公共政策",
+      "region": "北美",
+      "source": "加拿大食品检验局",
+      "url": "https://recalls-rappels.canada.ca/en/alert-recall/president-s-choice-brand-gluten-free-chicken-strips-gluten-free-chicken-burgers-and",
+      "event": "2026-12-14",
+      "reported": "2026-12-14",
+      "crossWindow": true,
+      "summary": "加拿大食品检验局公告称，President’s Choice 三款标示无麸质的冷冻鸡肉制品因含未在标签标注的小麦，在加拿大全国召回。",
+      "update": "官方公告公布三款受影响产品的规格和最佳食用日期。",
+      "status": "截至公告发布，监管机构未收到食用后出现反应的报告，食品安全调查仍在进行。",
+      "evidence": "加拿大食品检验局召回编号RA-83113，召回由该局检测结果触发。CBC另报道全国销售范围及受影响品项。",
+      "sources": [
+        {
+          "name": "加拿大广播公司",
+          "url": "https://www.cbc.ca/news/canada/gluten-free-chicken-products-presidents-choice-recall-9.7461612"
+        }
+      ],
+      "sections": [
+        {
+          "title": "三款产品均为600克装",
+          "paragraphs": [
+            "受影响的是最佳食用日期为2027年5月22日的鸡柳、5月23日的鸡块，以及6月7日的鸡肉汉堡肉饼。三款产品均在加拿大全国销售。"
+          ],
+          "sourceUrls": [
+            "https://recalls-rappels.canada.ca/en/alert-recall/president-s-choice-brand-gluten-free-chicken-strips-gluten-free-chicken-burgers-and",
+            "https://www.cbc.ca/news/canada/gluten-free-chicken-products-presidents-choice-recall-9.7461612"
+          ]
+        },
+        {
+          "title": "监管机构建议退回或丢弃",
+          "paragraphs": [
+            "加拿大食品检验局建议消费者核对批次，将召回产品退回购买地点或丢弃。对小麦过敏或敏感、有乳糜泻或其他麸质相关疾病的人不应食用召回产品。"
+          ],
+          "sourceUrls": [
+            "https://recalls-rappels.canada.ca/en/alert-recall/president-s-choice-brand-gluten-free-chicken-strips-gluten-free-chicken-burgers-and"
+          ]
+        }
+      ]
+    }
+  ],
+  "story_ids": [
+    "canada-presidents-choice-chicken-wheat-recall-20261214"
+  ],
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 1,
+    "C": 0
+  },
+  "total": 1,
+  "crossWindowCount": 1,
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 1
+  },
+  "coverage": {
+    "status": "partial",
+    "watermarkAdvanced": false
+  }
+}
