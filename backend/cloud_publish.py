@@ -187,24 +187,53 @@ def fetch(path):
         return response.read()
 
 
-def pending_public(manifest, verify_bytes):
+def public_status(manifest):
     if manifest["edition"]:
         archive = json.loads(fetch("news-data.json"))
-        if manifest["edition"] not in archive["editions"]:
-            return True
+        expected = manifest["edition"]
+        actual = next((row for row in archive["editions"] if row["id"] == expected["id"]), None)
+        if actual is None:
+            return "awaiting_public"
+        if actual != expected:
+            return "edition_conflict"
     if not manifest["covers"]:
-        return False
+        return "online"
     overlay = {key(row): row for row in json.loads(fetch("news-photo-additions.json"))["photos"]}
     checked = {tuple(ident) for ident in manifest["check_media"]}
     for row in manifest["covers"]:
         if overlay.get(key(row)) != row:
-            return True
-        if verify_bytes and key(row) in checked:
+            return "covers_pending"
+        if key(row) in checked:
             url = row["photo"]["url"]
             stamp = LOCAL_MEDIA.fullmatch(url)
             if not stamp or not public_image_matches(url.lstrip("/"), stamp[1], fetch):
-                return True
-    return False
+                return "covers_pending"
+    return "online"
+
+
+def safe_public_status(manifest):
+    try:
+        return public_status(manifest)
+    except (OSError, ValueError, KeyError):
+        return "readback_unavailable"
+
+
+def wait_for_public(manifest, seconds=720):
+    deadline = time.monotonic() + seconds
+    while True:
+        status = safe_public_status(manifest)
+        remaining = deadline - time.monotonic()
+        if status == "online" or remaining <= 0:
+            return status
+        time.sleep(min(18, remaining))
+
+
+def readback_receipt(manifest, status, commit):
+    edition = manifest["edition"]
+    return {"schema": "GND_CLOUD_READBACK_V1", "runId": os.getenv("GITHUB_RUN_ID"),
+            "recordedAt": datetime.now(timezone.utc).isoformat(), "acceptedCommit": commit,
+            "issue": edition["id"] if edition else None, "status": status,
+            "expectedCoverRecords": len(manifest["covers"]), "expectedImageHashes": len(manifest["check_media"])}
 
 
 def main():
@@ -214,26 +243,25 @@ def main():
     parser.add_argument("--preview", action="store_true")
     parser.add_argument("--verify", action="store_true")
     parser.add_argument("--check-pending", action="store_true")
+    parser.add_argument("--receipt", type=Path)
+    parser.add_argument("--accepted-commit")
     args = parser.parse_args()
-    if args.check_pending or args.verify:
+    if args.check_pending:
+        print("false" if safe_public_status(read(args.manifest)) == "online" else "true")
+        return
+    if args.verify:
+        if args.receipt and not re.fullmatch(r"[a-f0-9]{40}", args.accepted_commit or ""):
+            parser.error("--receipt requires the accepted Git commit")
         manifest = read(args.manifest)
-        attempts = 20 if args.verify else 1
-        for attempt in range(attempts):
-            try:
-                if not pending_public(manifest, verify_bytes=True):
-                    if args.verify:
-                        print(f"Public readback verified: {len(manifest['covers'])} cover records, "
-                              f"{len(manifest['check_media'])} image hashes")
-                    else:
-                        print("false")
-                    return
-            except (OSError, ValueError, KeyError):
-                pass
-            if attempt + 1 < attempts:
-                time.sleep(15)
-        if args.verify:
-            raise SystemExit("Push accepted, public readback pending or mismatched")
-        print("true")
+        status = wait_for_public(manifest)
+        result = readback_receipt(manifest, status, args.accepted_commit)
+        if args.receipt:
+            write(args.receipt, result)
+        print("GND_CLOUD_READBACK " + json.dumps(result), flush=True)
+        if status == "edition_conflict" or (not args.receipt and status != "online"):
+            raise SystemExit(f"Public readback: {status}")
+        if status != "online":
+            print(f"::warning title=Public readback pending::{status}; follow the original commit")
         return
 
     inputs = read(args.event).get("inputs", {})
