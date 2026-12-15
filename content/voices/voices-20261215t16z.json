@@ -1,0 +1,573 @@
+{
+  "schema": "GLOBAL_VOICE_REPORT_V1",
+  "id": "voices-20261215t16z",
+  "editorialRulesVersion": "gnd-editorial-v1",
+  "windowStart": "2026-12-15T15:00:00+00:00",
+  "windowEnd": "2026-12-15T16:13:12+00:00",
+  "observedIds": [
+    "trend:FR:élève",
+    "trend:FR:corée du sud",
+    "trend:FR:serris",
+    "trend:FR:ol groupe",
+    "trend:FR:fleury-mérogis",
+    "trend:FR:fsd europe",
+    "trend:FR:mariage",
+    "trend:FR:erling haaland",
+    "trend:FR:avengers",
+    "trend:MX:contaminación atmosférica",
+    "trend:MX:tiempo de hoy",
+    "trend:CA:quinte news",
+    "trend:CA:india",
+    "trend:CA:weather montreal",
+    "trend:CA:kevin feige",
+    "trend:CA:gambling",
+    "trend:SG:corruption",
+    "trend:ZA:christian horner",
+    "trend:ZA:trent alexander-arnold",
+    "trend:AU:dune",
+    "https://news.ycombinator.com/item?id=50903429",
+    "https://blog.google/innovation-and-ai/technology/ai/ai-economy-atlas-december-2026/",
+    "https://blog.google/company-news/outreach-and-initiatives/google-org/georgia-forestry-foundation-mass-timber/",
+    "https://openai.com/index/meet-skydive",
+    "https://www.federalreserve.gov/newsevents/speech/bowman20261215a.htm",
+    "https://ec.europa.eu/commission/presscorner/detail/en/read_26_2832",
+    "https://ec.europa.eu/commission/presscorner/detail/en/statement_26_2830",
+    "https://science.nasa.gov/missions/hubble/hubble-reveals-the-darker-side-of-star-formation/",
+    "trend:baidu:花80元打车只送2瓶水暗藏猫腻",
+    "trend:baidu:武汉高三学生雪地里用饭卡雕冰姑娘",
+    "trend:baidu:a股再度上演大奇迹日",
+    "trend:baidu:g20会场上的这个细节 寓意十分深远",
+    "trend:baidu:暴雪大暴雪冻雨！进入最强时段",
+    "trend:baidu:《长安三万里2》备案立项 主角是杜甫",
+    "trend:baidu:26岁女演员意外离世 和井柏然有合作",
+    "trend:baidu:娘！娘！娘！地震夜一声声呼唤让人泪目",
+    "trend:baidu:何超琼许晋亨离婚18年后再同框",
+    "at://did:plc:zpgmsa7eo63jbc57nd5gbr2c/app.bsky.feed.post/3n4nbllvd7c2m",
+    "trend:US:regina king",
+    "trend:US:ppi data",
+    "trend:US:kodansha",
+    "trend:US:economic calendar",
+    "trend:US:wholesale inflation report",
+    "trend:US:bucky irving",
+    "trend:US:arresto",
+    "trend:US:doug wilson",
+    "trend:GB:antonio nusa",
+    "trend:JP:萩本欽一",
+    "trend:JP:ふたご座流星群 今日",
+    "trend:JP:感染",
+    "trend:JP:kingレイナ",
+    "trend:JP:就職活動",
+    "trend:JP:劇場版ハイキュー!! vs 小さな巨人",
+    "trend:JP:杉浦 太陽",
+    "trend:JP:黒田みゆ",
+    "trend:JP:ネルソン・ベラスケス",
+    "trend:JP:クオカード",
+    "trend:IN:chanmari fc vs gokulam kerala fc standings",
+    "trend:IN:यूपी पीसीएस",
+    "trend:IN:महिला आशिया चषक",
+    "trend:IN:కారు",
+    "trend:IN:1:1 bonus issue record date",
+    "trend:IN:மதுரை",
+    "trend:IN:मोहम्मद सिराज",
+    "trend:IN:கார்",
+    "trend:IN:కాకా",
+    "trend:IN:ppi data today",
+    "trend:BR:supermercado",
+    "trend:BR:defesa civil do estado de são paulo",
+    "trend:BR:otaviano costa",
+    "trend:BR:fernando carvalho",
+    "trend:BR:segunda parcela do decimo pode ser paga ate quando",
+    "trend:HK:李亞男",
+    "trend:HK:生日",
+    "trend:HK:ppi",
+    "trend:HK:木村拓哉",
+    "trend:HK:羅天宇",
+    "trend:HK:最後一部電梯",
+    "trend:TW:vice city",
+    "trend:TW:碰撞",
+    "trend:TW:馬 德",
+    "trend:TW:白喬茵",
+    "trend:TW:公務員",
+    "trend:TW:直播主",
+    "trend:DE:pflegegeld",
+    "trend:DE:bauer sucht frau news",
+    "trend:DE:fastenergy heizöl",
+    "trend:DE:the walking dead: dead city",
+    "trend:DE:wettervorhersage",
+    "trend:DE:verurteilung",
+    "trend:DE:justin lerma",
+    "trend:DE:victoria carl",
+    "trend:DE:betrug",
+    "trend:DE:moskau",
+    "trend:FR:courrier",
+    "trend:FR:jason tesson",
+    "trend:FR:ben affleck",
+    "trend:FR:bfm business",
+    "trend:FR:bangladesh",
+    "trend:FR:coupe de france féminine de football",
+    "trend:FR:el al",
+    "trend:FR:revenu de solidarité active",
+    "trend:FR:conduite autonome tesla europe",
+    "trend:FR:football",
+    "trend:MX:comercio",
+    "trend:MX:inteligencia artificial",
+    "trend:MX:martes de frescura walmart",
+    "trend:MX:openai",
+    "trend:CA:hermes toronto",
+    "trend:CA:nicola coughlan",
+    "trend:CA:canadian snowbirds us border rules",
+    "trend:CA:vico escorcia",
+    "trend:CA:forex factory",
+    "trend:CA:kevin o'leary",
+    "trend:SG:thailand foreign tourist entry fee",
+    "trend:SG:apple iphone duo",
+    "trend:SG:zhao zao er",
+    "trend:ZA:doomsday release date",
+    "trend:ZA:mothobi mvala",
+    "trend:ZA:south african social security agency",
+    "trend:ZA:liv golf",
+    "trend:ZA:16 december",
+    "trend:AU:esquire",
+    "trend:AU:dune 3",
+    "https://blog.google/innovation-and-ai/technology/ai/ai-science-research-december-2026/",
+    "https://science.nasa.gov/svs/multimedia-nasa-finds-new-structures-at-solar-systems-edge/",
+    "trend:US:australia",
+    "trend:JP:砂川リチャード",
+    "trend:JP:島田裕巳",
+    "trend:JP:小野田大臣",
+    "trend:JP:ドリスピ",
+    "trend:JP:ゴジラ 入場 特典 第 二 弾",
+    "trend:HK:honor",
+    "trend:TW:臺灣",
+    "trend:TW:停 水",
+    "trend:TW:高雄砍人",
+    "trend:TW:12/16天赦日",
+    "trend:KR:위대한",
+    "trend:KR:생계",
+    "trend:KR:김구라",
+    "trend:MX:al qadsiah",
+    "trend:MX:megacable",
+    "trend:MX:disney",
+    "trend:MX:el bebeto",
+    "trend:CA:bucky irving",
+    "trend:CA:15 décembre",
+    "trend:ZA:paseka mako",
+    "trend:ZA:mamelodi sundowns south american signing",
+    "trend:ZA:african union",
+    "https://news.ycombinator.com/item?id=50905672",
+    "https://openai.com/index/enterprise-ai-in-2027",
+    "https://ec.europa.eu/commission/presscorner/detail/en/speech_26_2841",
+    "https://ec.europa.eu/commission/presscorner/detail/en/speech_26_2839",
+    "https://ec.europa.eu/commission/presscorner/detail/en/mex_26_2836",
+    "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2833",
+    "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2807",
+    "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2827",
+    "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2771",
+    "https://ec.europa.eu/commission/presscorner/detail/en/qanda_26_2773",
+    "https://ec.europa.eu/commission/presscorner/detail/en/fs_26_2774",
+    "trend:baidu:习近平出席g20峰会第二阶段会议",
+    "trend:baidu:宇树科技：拟用35亿闲置资金理财",
+    "trend:baidu:消费税新政落地带来哪些变化",
+    "trend:baidu:新疆塔克拉玛干沙漠下雪了",
+    "trend:baidu:普京：俄罗斯已准备好实现和平",
+    "trend:baidu:六大行集体发声",
+    "trend:baidu:“中国最神秘的高铁”",
+    "trend:baidu:各方物资持续运抵会宁地震灾区",
+    "trend:baidu:2026年贺岁档票房破8亿元",
+    "trend:baidu:这些降雪天气相关信息都是假的",
+    "trend:baidu:水谷隼：炒股亏钱和孙颖莎拉球一样快",
+    "trend:baidu:上海市副市长卢山率团抵台",
+    "trend:baidu:中国足球值不值得投资？宋凯回应",
+    "trend:baidu:泰国将向外国游客收取旅游入境费",
+    "trend:baidu:两个张亮联手也难让麻辣烫更好卖",
+    "trend:baidu:武汉教育局：12月16日再停课一天",
+    "at://did:plc:zpgmsa7eo63jbc57nd5gbr2c/app.bsky.feed.post/3n4pb3xsqhc2l",
+    "trend:US:south carolina gamecocks football",
+    "trend:US:heidi klum avengers doomsday premiere",
+    "trend:US:sherrod brown",
+    "trend:US:superdrag",
+    "trend:US:avión",
+    "trend:US:canada",
+    "trend:GB:british airways new route launch",
+    "trend:GB:playstation plus january 2027 departures",
+    "trend:GB:palworld 1.1 update",
+    "trend:GB:bucky irving",
+    "trend:GB:kevin feige",
+    "trend:GB:ella rutherford",
+    "trend:GB:flight",
+    "trend:GB:ryan searle",
+    "trend:GB:landlords",
+    "trend:GB:portsmouth ferry port migrants concealed",
+    "trend:JP:白銀の城 最強",
+    "trend:JP:ウォーキングデッド",
+    "trend:JP:夜の音",
+    "trend:JP:天気予報 雪",
+    "trend:IN:ಬಜೆಟ್",
+    "trend:IN:brics",
+    "trend:IN:raipur",
+    "trend:IN:राजस्थान",
+    "trend:IN:ekta kapoor",
+    "trend:IN:இருசக்கர வாகனம்",
+    "trend:IN:16 december",
+    "trend:IN:जैक एडवर्ड्स",
+    "trend:IN:సాక్షి",
+    "trend:IN:ഗൗതം ഗംഭീര്",
+    "trend:BR:robert arboleda",
+    "trend:BR:woolworths",
+    "trend:BR:cine araujo",
+    "trend:BR:dne",
+    "trend:BR:malaga fc",
+    "trend:BR:al qadisiyah",
+    "trend:BR:meteorologia",
+    "trend:BR:do bronx",
+    "trend:BR:hyperos 4.1",
+    "trend:BR:josé antonio marina",
+    "trend:HK:六合彩 結果",
+    "trend:TW:美股最新走勢與ai網攻風險對道瓊費半的影響",
+    "trend:TW:高雄",
+    "trend:TW:指數型基金",
+    "trend:TW:五月天演唱會",
+    "trend:TW:紐約地鐵華裔廚師命案最新畫面與檢方起訴主嫌的相關進展",
+    "trend:DE:leroy sané",
+    "trend:DE:kertsch",
+    "trend:DE:straubing",
+    "trend:DE:martin sellner",
+    "trend:DE:luca vozar",
+    "trend:DE:victor osimhen",
+    "trend:DE:jorge mendes",
+    "trend:DE:stade",
+    "trend:DE:ab wann werden die tage wieder länger",
+    "trend:DE:einwanderung",
+    "trend:FR:mauricio pochettino",
+    "trend:FR:manifestation",
+    "trend:FR:fusion",
+    "trend:FR:yassir zabiri",
+    "trend:FR:fonction publique",
+    "trend:FR:le meilleur pâtissier 2026",
+    "trend:FR:vianex market",
+    "trend:FR:final four",
+    "trend:FR:vente sfr",
+    "trend:FR:el cordobes",
+    "trend:MX:copa del rey",
+    "trend:MX:al ahli",
+    "trend:MX:broxel",
+    "trend:CA:haïti",
+    "trend:CA:fortis",
+    "trend:CA:al-hazem vs al qadsiah",
+    "trend:CA:canada cyberattacks 2026",
+    "trend:CA:eviction",
+    "trend:CA:recalled chicken nuggets canada",
+    "trend:CA:prison escape",
+    "trend:CA:king movie",
+    "trend:ZA:kaizer chiefs ts galaxy preview",
+    "trend:ZA:saps intent to suspend officers",
+    "trend:ZA:amal clooney",
+    "trend:ZA:psg financial services systems offline",
+    "https://news.ycombinator.com/item?id=50903585",
+    "https://news.ycombinator.com/item?id=50906571",
+    "https://news.ycombinator.com/item?id=50905922",
+    "https://news.ycombinator.com/item?id=50906074"
+  ],
+  "coverage": {
+    "selectionVersion": 4,
+    "statements": 14,
+    "trends": 97,
+    "discussions": 6,
+    "sourcesRead": 38,
+    "sourcesTotal": 38,
+    "unavailable": [],
+    "sourceChecks": {
+      "un-sg": {
+        "status": "observed",
+        "observedAt": "2026-12-15T16:13:12+00:00",
+        "candidates": 0
+      },
+      "google": {
+        "status": "observed",
+        "observedAt": "2026-12-15T16:13:12+00:00",
+        "candidates": 6
+      },
+      "openai": {
+        "status": "observed",
+        "observedAt": "2026-12-15T16:13:12+00:00",
+        "candidates": 8
+      },
+      "fed": {
+        "status": "observed",
+        "observedAt": "2026-12-15T16:13:12+00:00",
+        "candidates": 1
+      },
+      "fed-policy": {
+        "status": "observed",
+        "observedAt": "2026-12-15T16:13:12+00:00",
+        "candidates": 0
+      },
+      "ecb": {
+        "status": "observed",
+        "observedAt": "2026-12-15T16:13:12+00:00",
+        "candidates": 0
+      },
+      "boj": {
+        "status": "observed",
+        "observedAt": "2026-12-15T16:13:12+00:00",
+        "candidates": 0
+      },
+      "statcan": {
+        "status": "observed",
+        "observedAt": "2026-12-15T16:13:12+00:00",
+        "candidates": 0
+      },
+      "un-geneva": {
+        "status": "observed",
+        "observedAt": "2026-12-15T16:13:12+00:00",
+        "candidates": 0
+      },
+      "eu": {
+        "status": "observed",
+        "observedAt": "2026-12-15T16:13:12+00:00",
+        "candidates": 10
+      },
+      "rbnz": {
+        "status": "observed",
+        "observedAt": "2026-12-15T16:13:12+00:00",
+        "candidates": 0
+      },
+      "unevoc": {
+        "status": "observed",
+        "observedAt": "2026-12-15T16:13:12+00:00",
+        "candidates": 0
+      },
+      "noaa": {
+        "status": "observed",
+        "observedAt": "2026-12-15T16:13:12+00:00",
+        "candidates": 0
+      },
+      "nasa": {
+        "status": "observed",
+        "observedAt": "2026-12-15T16:13:12+00:00",
+        "candidates": 10
+      },
+      "mfa": {
+        "status": "observed",
+        "observedAt": "2026-12-15T16:13:12+00:00",
+        "candidates": 1
+      },
+      "nbs": {
+        "status": "observed",
+        "observedAt": "2026-12-15T16:13:12+00:00",
+        "candidates": 4
+      },
+      "sse": {
+        "status": "observed",
+        "observedAt": "2026-12-15T16:13:12+00:00",
+        "candidates": 0
+      },
+      "trends-baidu": {
+        "status": "observed",
+        "observedAt": "2026-12-15T16:13:12+00:00",
+        "candidates": 19
+      },
+      "who": {
+        "status": "observed",
+        "observedAt": "2026-12-15T16:13:12+00:00",
+        "candidates": 0
+      },
+      "bsky-bruceandy.bsky.social": {
+        "status": "observed",
+        "observedAt": "2026-12-15T16:13:12+00:00",
+        "candidates": 3
+      },
+      "bsky-michaelstone.bsky.social": {
+        "status": "observed",
+        "observedAt": "2026-12-15T16:13:12+00:00",
+        "candidates": 1
+      },
+      "bsky-pkrugman.bsky.social": {
+        "status": "observed",
+        "observedAt": "2026-12-15T16:13:12+00:00",
+        "candidates": 0
+      },
+      "trends-US": {
+        "status": "observed",
+        "observedAt": "2026-12-15T16:13:12+00:00",
+        "candidates": 10
+      },
+      "trends-GB": {
+        "status": "observed",
+        "observedAt": "2026-12-15T16:13:12+00:00",
+        "candidates": 10
+      },
+      "trends-JP": {
+        "status": "observed",
+        "observedAt": "2026-12-15T16:13:12+00:00",
+        "candidates": 10
+      },
+      "trends-IN": {
+        "status": "observed",
+        "observedAt": "2026-12-15T16:13:12+00:00",
+        "candidates": 10
+      },
+      "trends-BR": {
+        "status": "observed",
+        "observedAt": "2026-12-15T16:13:12+00:00",
+        "candidates": 10
+      },
+      "trends-HK": {
+        "status": "observed",
+        "observedAt": "2026-12-15T16:13:12+00:00",
+        "candidates": 10
+      },
+      "trends-TW": {
+        "status": "observed",
+        "observedAt": "2026-12-15T16:13:12+00:00",
+        "candidates": 10
+      },
+      "trends-DE": {
+        "status": "observed",
+        "observedAt": "2026-12-15T16:13:12+00:00",
+        "candidates": 10
+      },
+      "trends-FR": {
+        "status": "observed",
+        "observedAt": "2026-12-15T16:13:12+00:00",
+        "candidates": 10
+      },
+      "trends-KR": {
+        "status": "observed",
+        "observedAt": "2026-12-15T16:13:12+00:00",
+        "candidates": 10
+      },
+      "trends-MX": {
+        "status": "observed",
+        "observedAt": "2026-12-15T16:13:12+00:00",
+        "candidates": 10
+      },
+      "trends-CA": {
+        "status": "observed",
+        "observedAt": "2026-12-15T16:13:12+00:00",
+        "candidates": 10
+      },
+      "trends-SG": {
+        "status": "observed",
+        "observedAt": "2026-12-15T16:13:12+00:00",
+        "candidates": 10
+      },
+      "trends-ZA": {
+        "status": "observed",
+        "observedAt": "2026-12-15T16:13:12+00:00",
+        "candidates": 10
+      },
+      "trends-AU": {
+        "status": "observed",
+        "observedAt": "2026-12-15T16:13:12+00:00",
+        "candidates": 10
+      },
+      "hn": {
+        "status": "observed",
+        "observedAt": "2026-12-15T16:13:12+00:00",
+        "candidates": 25
+      }
+    },
+    "followUps": 4,
+    "excludedNewsTopics": 1,
+    "mainlandSources": {
+      "国家统计局": {
+        "status": "ok",
+        "items": 4
+      },
+      "上海证券交易所": {
+        "status": "ok",
+        "items": 0
+      },
+      "百度热搜 · 中国大陆": {
+        "status": "ok",
+        "items": 19
+      }
+    },
+    "expandedLookback": true,
+    "shortlisted": 20,
+    "examined": 8,
+    "accepted": 2,
+    "searchRegions": []
+  },
+  "photo": null,
+  "sections": [
+    {
+      "kind": "statement",
+      "title": "我们从六千万人工智能互动中学到了三件事",
+      "paragraphs": [
+        "Google 官方博客在原文中写道，我们发布了我们ATLAS 2.0报告中的新发现，分析6000万个全球AI互动，以了解人们如何使用双子座等工具。"
+      ],
+      "sources": [
+        {
+          "label": "Google 官方博客",
+          "url": "https://blog.google/innovation-and-ai/technology/ai/ai-economy-atlas-december-2026/"
+        }
+      ],
+      "relatedNews": [],
+      "evidenceKeys": [
+        "227cf6297a7f94fcd2ed"
+      ],
+      "publicStatements": [
+        {
+          "key": "227cf6297a7f94fcd2ed",
+          "actor": "Google 官方博客",
+          "url": "https://blog.google/innovation-and-ai/technology/ai/ai-economy-atlas-december-2026/",
+          "sourcePublishedAt": "2026-12-15T14:00:00+00:00"
+        }
+      ],
+      "searchObservations": [],
+      "readingContext": {
+        "text": "报告还指出，联网条件而非用户需求是全球AI普及的最大障碍；人们一旦开始使用，往往会将其扩展到生活多个方面。该数据集覆盖151个国家及1500多个次国家级地区，近100个国家已进入“早期多数”采用阶段，即至少16%的成年人使用对话式AI。",
+        "sources": [
+          {
+            "url": "https://blog.google/innovation-and-ai/technology/ai/ai-economy-atlas-december-2026/",
+            "label": "Google 官方博客"
+          }
+        ]
+      },
+      "contentId": "voice--voices-20261215t16z-1",
+      "legacySection": 1
+    },
+    {
+      "kind": "statement",
+      "title": "执行副总统姆恩扎图关于《高质量就业法》的评论",
+      "paragraphs": [
+        "欧盟委员会公开表示，欧盟委员会演讲 斯特拉斯堡，2026年12月15日 工作世界已经改变，我们的规则必须跟上。"
+      ],
+      "sources": [
+        {
+          "label": "欧盟委员会",
+          "url": "https://ec.europa.eu/commission/presscorner/detail/en/speech_26_2839"
+        }
+      ],
+      "relatedNews": [],
+      "evidenceKeys": [
+        "cb60e73ffc27d3419058"
+      ],
+      "publicStatements": [
+        {
+          "key": "cb60e73ffc27d3419058",
+          "actor": "欧盟委员会",
+          "url": "https://ec.europa.eu/commission/presscorner/detail/en/speech_26_2839",
+          "sourcePublishedAt": "2026-12-15T15:27:59+00:00"
+        }
+      ],
+      "searchObservations": [],
+      "contentId": "voice--voices-20261215t16z-2",
+      "legacySection": 2
+    }
+  ],
+  "headline": "我们从六千万人工智能互动中学到了三件事",
+  "summary": "本期还关注「执行副总统姆恩扎图关于《高质量就业法》的评论」。",
+  "glossary": [
+    {
+      "term": "欧盟委员会",
+      "url": "https://zh.wikipedia.org/wiki/歐盟委員會",
+      "aliases": [
+        "欧盟执委会"
+      ],
+      "definition": "欧盟的执行机构，承担提出立法建议、执行政策及监督欧盟条约落实等职责。"
+    }
+  ]
+}
