@@ -1,0 +1,13 @@
+# 全球新闻降本验收
+
+生产降频前，使用 `python3 -m backend.news_cutover <验收记录.json>` 核对首次切换条件。输入应引用正式站、Actions 和重大事件独立核实回执。程序只做判断，不修改定时任务或发布任何内容。
+
+- `hours` 记录连续 24 小时。每项保存带时区的 `hour`、`coverageVerified` 和根据实际信号与回放推导的 `projectedWebhookRuns`。没跑、没信号和已核实无增量分别记录。两类任务使用各自回执，同一候选跨小时出现不能重复算成新的实际转审。
+- `independentReview` 保存 `evidenceUrl`、`knownS`、`publishedOrIndependentlyResolvedS` 和 `unresolvedHighRisk`。对实际 S 级事件用独立来源交叉核实。缺独立复核记录时，模型自评不能补齐这些字段。
+- `publication` 使用巡检回执中的 `duplicateStoryIds`、`overlappingWindows`、`conflictingIssues` 和 `awaitingPublic`。验收窗口的正式站须回读成功，缺图另行登记，旧窗口按原期号补查。
+- `openaiTextTokens` 汇总同一窗口的实际 OpenAI 文本和检索 Token。图像生成、图审、Kimi API 和 ChatGPT 账号额度单独统计。`measuredChatgptQuotaRatio` 只填有同口径实测基线的比例；任务次数和运行时长仅作工作量参考。
+- `rollbackVerified` 记录回退是否演练。切换后填写 `verifiedGrayHours`，满 48 小时且完成第 7 天复查，才可填写 `day7Reviewed`。
+
+保持重大新闻 Webhook 和原 `#80` 数字批次协议。`GND_MAJOR_FILTER_ENABLED` 默认关闭。只有主流程达到覆盖、事件质量和发布门槛，而且实际回放预计 Webhook 每天不超过 8 次时，才启用筛选并将 ChatGPT 重点采编调整到北京时间 07:00、16:00、23:00。07:00 回查 72 小时重大遗漏，其余两轮做增量和缺口复核，继续每周回看重大事件。遇到漏报、错误免转审或积压，先关闭筛选并恢复原每日 7 次排程，再查原批次与受理记录。
+
+Kimi 每次执行的可选调用上限由 `GND_KIMI_LIMIT_OBSERVE`、`GND_KIMI_LIMIT_ORDINARY`、`GND_KIMI_LIMIT_COMPANIES`、`GND_KIMI_LIMIT_VOICES` 和 `GND_KIMI_LIMIT_COVERS` 控制。各变量留空时沿用既有次数限制。先看真实采编成功率和阶段用量再设上限。新稿与历史补图的上限分别由 `GND_MAX_NEW_IMAGES` 与 `GND_MAX_IMAGES` 管理。`model-usage` 工件保存实际 API 计数和来源工作流；没有提供计量的响应保留空值。
