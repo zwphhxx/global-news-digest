@@ -1,0 +1,194 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261215t0919z",
+  "windowStart": "2026-12-15T09:14:00+00:00",
+  "windowEnd": "2026-12-15T09:19:00+00:00",
+  "publishedAt": "2026-12-15T09:19:13+00:00",
+  "label": "12月15日 17:19",
+  "counts": {
+    "S": 0,
+    "A": 1,
+    "B": 0,
+    "C": 0
+  },
+  "total": 1,
+  "story_ids": [
+    "uk-fca-abandons-motor-finance-redress-scheme-20261215"
+  ],
+  "stories": [
+    {
+      "id": "uk-fca-abandons-motor-finance-redress-scheme-20261215",
+      "level": "A",
+      "channel": "经济与金融",
+      "region": "欧洲",
+      "title": "英国FCA放弃统一汽车金融赔付方案，投诉改回贷款机构逐案处理",
+      "summary": "英国金融行为监管局12月15日表示，将不再抗辩针对汽车金融赔付方案的法律挑战，并认为重新推出全国统一方案的可能性很低。原方案预计涉及111家贷款机构，总成本最高约91亿英镑，其中赔付责任约75亿英镑、执行成本约16亿英镑。消费者的投诉和获赔权利没有因此消失，但处理将转向贷款机构正常投诉程序、金融申诉专员复核及监管机构与单家机构商定的赔付安排。",
+      "source": "英国金融行为监管局、路透社、卫报",
+      "url": "https://www.fca.org.uk/news/statements/fca-not-defend-motor-finance-scheme-legal-challenges-sets-out-no-scheme-plans",
+      "reported": "2026-12-15",
+      "reportedAt": "2026-12-15T07:11:19Z",
+      "event": "英国金融行为监管局停止抗辩汽车金融统一赔付方案的法律挑战，并转向逐机构处理投诉",
+      "topic": {
+        "id": "uk-motor-finance-redress",
+        "label": "英国汽车金融赔付"
+      },
+      "eventIdentity": {
+        "subject": "英国汽车金融消费者赔付方案",
+        "action": "FCA停止抗辩统一赔付方案并启动无统一方案的投诉处理过渡",
+        "date": "2026-12-15",
+        "sourceUrl": "https://www.fca.org.uk/news/statements/fca-not-defend-motor-finance-scheme-legal-challenges-sets-out-no-scheme-plans"
+      },
+      "updateId": "fca-withdraws-motor-finance-scheme-defense-20261215",
+      "status": "FCA已请求把诉讼暂停至2027年2月16日，以转入无统一方案的投诉处理；法院是否批准暂停、单家机构赔付安排和最终赔付节奏仍待确认。",
+      "update": "行业统一、具有约束力的赔付路径基本终止，监管处理改为贷款机构逐案回复、金融申诉专员复核及可能的单家机构自愿赔付要求。",
+      "watch": "法院是否批准暂停诉讼；FCA在2027年1月底前公布的后续安排；贷款机构与FCA是否形成公开的单家赔付计划；消费者投诉积压、赔付口径和机构拨备是否变化。",
+      "impactScope": "91亿英镑是原统一方案估计的最高总成本，不是已经支付的赔款；其中约75亿英镑为赔付责任（含利息）、约16亿英镑为执行成本。停止统一方案不等于取消个别消费者的投诉或获赔权利，也不意味着所有汽车贷款客户都会获赔。FCA称贷款机构已计提超过75亿英镑拨备，但拨备不等于最终现金支出。",
+      "impact": "改为逐机构和逐案处理后，赔付速度与口径可能分化，金融申诉专员面临大量案件的压力也可能上升。对Lloyds、Close Brothers、Barclays及汽车厂商金融部门而言，现有拨备和运营流程仍需保留，最终责任取决于投诉事实、法院判例和监管安排。",
+      "background": "FCA在2026年3月底建立统一赔付方案，拟处理汽车经销商与贷款机构佣金安排造成的不公平销售。方案随后受到贷款机构和汽车厂商的法律挑战。监管机构此前已披露赔付计算数据分类错误，本次又发现一项分类不一致，认为继续抗辩已不符合公共利益。",
+      "why": "该决定改变了英国规模较大的消费者金融赔付机制，涉及约111家贷款机构、数百万件投诉和最高约91亿英镑的原方案成本，也将影响银行拨备、投诉处理能力和消费者实际获赔时间。",
+      "evidence": "FCA正式声明确认停止抗辩、请求将诉讼暂停至2027年2月16日、重新推出统一方案的可能性很低，并说明正常投诉期限、金融申诉专员复核和单家机构赔付计划。FCA原政策文件给出最高91亿英镑总成本的构成。路透社与卫报独立报道监管转向、主要机构拨备和市场影响，核心程序事实与监管原文一致。",
+      "frontPage": {
+        "scope": "international",
+        "reason": "英国全国性消费者金融赔付机制发生根本调整，涉及111家贷款机构、数百万投诉和数十亿英镑潜在责任。",
+        "material": true,
+        "systemic": false
+      },
+      "glossary": [
+        {
+          "term": "英国金融行为监管局",
+          "aliases": [
+            "FCA",
+            "Financial Conduct Authority"
+          ],
+          "definition": "英国负责监管金融服务机构及金融市场行为的监管机构，独立于英国政府，并由受监管行业缴费提供经费。",
+          "url": "https://en.wikipedia.org/wiki/Financial_Conduct_Authority"
+        },
+        {
+          "term": "金融申诉专员服务",
+          "aliases": [
+            "Financial Ombudsman Service",
+            "FOS"
+          ],
+          "definition": "英国处理消费者与金融服务机构之间争议的独立公共机构，可在投诉未获机构妥善处理时作出公平合理的裁决。",
+          "url": "https://en.wikipedia.org/wiki/Financial_Ombudsman_Service"
+        }
+      ],
+      "photo": {
+        "kind": "reference-logo",
+        "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Financial_Conduct_Authority_logo.svg",
+        "width": 1024,
+        "height": 335,
+        "alt": "英国金融行为监管局标识",
+        "label": "资料图 · 英国金融行为监管局标识（非诉讼或投诉处理现场）",
+        "credit": "Financial Conduct Authority／Wikimedia Commons",
+        "license": "公有领域（简单几何与文字标识；商标权仍受保护）",
+        "licenseUrl": "https://commons.wikimedia.org/wiki/File:Financial_Conduct_Authority_logo.svg",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Financial_Conduct_Authority_logo.svg",
+        "sourceUrl": "https://www.fca.org.uk/"
+      },
+      "sources": [
+        {
+          "name": "英国金融行为监管局｜停止抗辩并转向无统一方案处理",
+          "url": "https://www.fca.org.uk/news/statements/fca-not-defend-motor-finance-scheme-legal-challenges-sets-out-no-scheme-plans"
+        },
+        {
+          "name": "英国金融行为监管局｜PS26/3汽车金融消费者赔付方案",
+          "url": "https://www.fca.org.uk/publications/policy-statements/ps26-3-motor-finance-consumer-redress-scheme"
+        },
+        {
+          "name": "英国金融行为监管局｜原方案成本估算PDF",
+          "url": "https://www.fca.org.uk/publication/policy/ps26-3.pdf#page=340"
+        },
+        {
+          "name": "路透社｜FCA放弃91亿英镑统一方案",
+          "url": "https://www.reuters.com/legal/litigation/uks-fca-says-it-will-not-defend-motor-finance-scheme-unlikely-launch-new-one-2026-12-15/"
+        },
+        {
+          "name": "卫报｜统一方案终止后的投诉与赔付路径",
+          "url": "https://www.theguardian.com/business/2026/dec/15/uk-motor-finance-compensation-scheme-ditched-fca"
+        }
+      ],
+      "contextSources": {
+        "background": [
+          "https://www.fca.org.uk/publications/policy-statements/ps26-3-motor-finance-consumer-redress-scheme",
+          "https://www.fca.org.uk/news/statements/fca-not-defend-motor-finance-scheme-legal-challenges-sets-out-no-scheme-plans"
+        ],
+        "why": [
+          "https://www.fca.org.uk/publication/policy/ps26-3.pdf#page=340",
+          "https://www.reuters.com/legal/litigation/uks-fca-says-it-will-not-defend-motor-finance-scheme-unlikely-launch-new-one-2026-12-15/"
+        ],
+        "impactScope": [
+          "https://www.fca.org.uk/news/statements/fca-not-defend-motor-finance-scheme-legal-challenges-sets-out-no-scheme-plans",
+          "https://www.fca.org.uk/publication/policy/ps26-3.pdf#page=340"
+        ],
+        "impact": [
+          "https://www.fca.org.uk/news/statements/fca-not-defend-motor-finance-scheme-legal-challenges-sets-out-no-scheme-plans",
+          "https://www.reuters.com/legal/litigation/uks-fca-says-it-will-not-defend-motor-finance-scheme-unlikely-launch-new-one-2026-12-15/",
+          "https://www.theguardian.com/business/2026/dec/15/uk-motor-finance-compensation-scheme-ditched-fca"
+        ],
+        "evidence": [
+          "https://www.fca.org.uk/news/statements/fca-not-defend-motor-finance-scheme-legal-challenges-sets-out-no-scheme-plans",
+          "https://www.fca.org.uk/publications/policy-statements/ps26-3-motor-finance-consumer-redress-scheme",
+          "https://www.fca.org.uk/publication/policy/ps26-3.pdf#page=340",
+          "https://www.reuters.com/legal/litigation/uks-fca-says-it-will-not-defend-motor-finance-scheme-unlikely-launch-new-one-2026-12-15/",
+          "https://www.theguardian.com/business/2026/dec/15/uk-motor-finance-compensation-scheme-ditched-fca"
+        ]
+      },
+      "sections": [
+        {
+          "title": "统一赔付方案基本终止，投诉回到机构逐案处理",
+          "paragraphs": [
+            "英国金融行为监管局12月15日宣布，不再为汽车金融消费者赔付方案应对法律挑战。监管机构称，准备诉讼答辩时又发现一项赔付数据分类不一致，虽然预计错误对个人平均赔付影响不大，但已削弱继续抗辩的基础。FCA已请求把诉讼暂停至2027年2月16日，以完成无统一方案的过渡。",
+            "诉讼结束后，贷款机构原则上须在正常投诉规则下处理案件：消费者通常应在八周内收到回复，不满意时可免费向金融申诉专员服务申请复核。FCA还将与单家贷款机构讨论具有约束力的自愿赔付安排，以减少处理口径分化和积压。"
+          ],
+          "sourceUrls": [
+            "https://www.fca.org.uk/news/statements/fca-not-defend-motor-finance-scheme-legal-challenges-sets-out-no-scheme-plans",
+            "https://www.reuters.com/legal/litigation/uks-fca-says-it-will-not-defend-motor-finance-scheme-unlikely-launch-new-one-2026-12-15/"
+          ]
+        },
+        {
+          "title": "91亿英镑是原方案最高总成本，不是已支付赔款",
+          "paragraphs": [
+            "FCA原政策文件估计，统一方案总成本最高约91亿英镑，包括约75亿英镑赔付责任（含利息）和约16亿英镑执行成本，涉及约111家贷款机构。FCA最新称，相关机构合计已计提超过75亿英镑拨备，并已建立处理大量投诉的能力。",
+            "这些数字不能等同于最终赔付额。个别消费者是否获赔、赔付比例和时间仍取决于佣金安排、销售是否不公平、法院判例、申诉专员裁决及监管机构与贷款机构达成的具体方案。"
+          ],
+          "sourceUrls": [
+            "https://www.fca.org.uk/publication/policy/ps26-3.pdf#page=340",
+            "https://www.fca.org.uk/news/statements/fca-not-defend-motor-finance-scheme-legal-challenges-sets-out-no-scheme-plans",
+            "https://www.theguardian.com/business/2026/dec/15/uk-motor-finance-compensation-scheme-ditched-fca"
+          ]
+        },
+        {
+          "title": "消费者权利保留，但速度与一致性面临新风险",
+          "paragraphs": [
+            "FCA明确表示，已投诉的消费者无需重复投诉；尚未投诉且对汽车金融合同有疑问的消费者，可直接向贷款机构免费投诉。监管机构仍要求企业联系可能应获赔但尚未投诉的人，并将在2027年1月底前进一步更新。",
+            "失去统一方案后，各机构处理速度和赔付口径可能出现差异，大量案件也可能增加金融申诉专员和司法复核压力。FCA同时强调，汽车金融市场仍正常运作，过去12个月贷款量同比增长7%，证券化市场也保持顺畅，因此现有证据不支持把本次制度调整写成行业流动性危机。"
+          ],
+          "sourceUrls": [
+            "https://www.fca.org.uk/news/statements/fca-not-defend-motor-finance-scheme-legal-challenges-sets-out-no-scheme-plans",
+            "https://www.reuters.com/legal/litigation/uks-fca-says-it-will-not-defend-motor-finance-scheme-unlikely-launch-new-one-2026-12-15/",
+            "https://www.theguardian.com/business/2026/dec/15/uk-motor-finance-compensation-scheme-ditched-fca"
+          ]
+        }
+      ],
+      "paragraphs": [
+        "英国金融行为监管局12月15日宣布，不再为汽车金融消费者赔付方案应对法律挑战。监管机构称，准备诉讼答辩时又发现一项赔付数据分类不一致，虽然预计错误对个人平均赔付影响不大，但已削弱继续抗辩的基础。FCA已请求把诉讼暂停至2027年2月16日，以完成无统一方案的过渡。",
+        "诉讼结束后，贷款机构原则上须在正常投诉规则下处理案件：消费者通常应在八周内收到回复，不满意时可免费向金融申诉专员服务申请复核。FCA还将与单家贷款机构讨论具有约束力的自愿赔付安排，以减少处理口径分化和积压。",
+        "FCA原政策文件估计，统一方案总成本最高约91亿英镑，包括约75亿英镑赔付责任（含利息）和约16亿英镑执行成本，涉及约111家贷款机构。FCA最新称，相关机构合计已计提超过75亿英镑拨备，并已建立处理大量投诉的能力。",
+        "这些数字不能等同于最终赔付额。个别消费者是否获赔、赔付比例和时间仍取决于佣金安排、销售是否不公平、法院判例、申诉专员裁决及监管机构与贷款机构达成的具体方案。",
+        "FCA明确表示，已投诉的消费者无需重复投诉；尚未投诉且对汽车金融合同有疑问的消费者，可直接向贷款机构免费投诉。监管机构仍要求企业联系可能应获赔但尚未投诉的人，并将在2027年1月底前进一步更新。",
+        "失去统一方案后，各机构处理速度和赔付口径可能出现差异，大量案件也可能增加金融申诉专员和司法复核压力。FCA同时强调，汽车金融市场仍正常运作，过去12个月贷款量同比增长7%，证券化市场也保持顺畅，因此现有证据不支持把本次制度调整写成行业流动性危机。"
+      ],
+      "crossWindow": true
+    }
+  ],
+  "crossWindowCount": 1,
+  "coverage": {
+    "status": "partial",
+    "watermarkAdvanced": false
+  },
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 1
+  }
+}
