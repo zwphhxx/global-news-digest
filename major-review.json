@@ -1,23 +1,32 @@
 {
   "test": false,
-  "batch": "49485921169",
+  "batch": "49495104359",
   "leads": [
     {
-      "feed": "australia-news",
-      "url": "https://www.abc.net.au/news/2026-12-15/indonesian-worker-killed-in-serbia-explosion/107498132",
-      "title": "How an explosion in Serbia highlights dangers for migrant labour",
-      "published": "2026-12-15T07:05:03+00:00",
+      "feed": "bbc-technology",
+      "url": "https://www.bbc.co.uk/news/articles/cm0ev0nq0e40o?at_medium=RSS&at_campaign=rss",
+      "title": "Dangerous AI incident could be weeks aways, warns PM",
+      "published": "2026-12-15T07:53:54+00:00",
       "revised": false,
-      "id": "fd35b212fad8bb48",
-      "reviewPriority": "B"
+      "id": "9908bd47c1758c7e",
+      "reviewPriority": "A"
     },
     {
-      "feed": "france24",
-      "url": "https://www.france24.com/en/americas/20261215-g20-leaders-to-tackle-ai-risks-ahead-of-trump-xi-dinner",
-      "title": "G20 leaders to tackle AI risks ahead of Trump-Xi dinner",
-      "published": "2026-12-15T04:09:29+00:00",
+      "feed": "bbc-world-asia",
+      "url": "https://www.bbc.co.uk/news/articles/cm2klej1zw49o?at_medium=RSS&at_campaign=rss",
+      "title": "Hope and anguish as Indian miners remain trapped since Sunday",
+      "published": "2026-12-15T07:53:41+00:00",
       "revised": false,
-      "id": "a2ba97a86238c7eb",
+      "id": "d8387917be5b5338",
+      "reviewPriority": "S"
+    },
+    {
+      "feed": "bbc-world",
+      "url": "https://www.bbc.co.uk/news/articles/c623jdlzrx2mo?at_medium=RSS&at_campaign=rss",
+      "title": "Ghana's controversial anti-LGBT bill heads to president for approval",
+      "published": "2026-12-15T07:53:08+00:00",
+      "revised": false,
+      "id": "e4e5140575e0bec1",
       "reviewPriority": "A"
     }
   ],
@@ -219,6 +228,9 @@
     "c3f69ad2ce50b584",
     "3e114da934e17aa8",
     "fd35b212fad8bb48",
-    "a2ba97a86238c7eb"
+    "a2ba97a86238c7eb",
+    "9908bd47c1758c7e",
+    "d8387917be5b5338",
+    "e4e5140575e0bec1"
   ]
 }
