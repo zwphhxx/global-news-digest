@@ -1,5 +1,6 @@
 """Validate and hand off an ordinary news edition to the cloud publisher."""
 from collections import Counter
+import base64
 from datetime import datetime, timezone, timedelta
 import json
 import os
@@ -28,7 +29,7 @@ def read(path):
 class Direct(HTTPRedirectHandler):
     def redirect_request(self, *args):
         return None
-def article(lead, *, allowed_hosts=()):
+def source_html(lead, *, allowed_hosts=(), complete=False):
     url = lead['url']
     origin = urlsplit(url)
     trusted = {urlsplit(u).hostname for u in FEEDS.values()} | set(allowed_hosts)
@@ -36,10 +37,56 @@ def article(lead, *, allowed_hosts=()):
     if origin.scheme!='https' or origin.username or origin.password or origin.port or origin.hostname not in trusted:
         return ''
     with build_opener(Direct).open(Request(url,headers={'User-Agent':'GlobalNewsDigest/1.0'}),timeout=6) as res:
-        html = res.read(1800000).decode('utf8','ignore')
+        raw = res.read(1800001)
+        if complete and len(raw) > 1800000:
+            return ''
+        html = raw[:1800000].decode('utf8','ignore')
+    return html
+
+
+def article_date(lead, *, allowed_hosts=()):
+    html = source_html(lead, allowed_hosts=allowed_hosts, complete=True)
+    # Require explicit publication metadata. DateModified alone is insufficient.
+    candidates = re.findall(r'(?i)"datePublished"\s*:\s*"([^"]+)"', html)
+    for meta in re.findall(r"(?is)<meta\b[^>]+>", html):
+        if re.search(r'(?i)(?:property|name)\s*=\s*["\'](?:article:published_time|datePublished)["\']', meta):
+            m = re.search(r'(?i)content\s*=\s*["\']([^"\']+)["\']', meta)
+            if m:
+                candidates.append(m.group(1))
+    dates = set()
+    for candidate in candidates:
+        try:
+            dates.add(timestamp(candidate).isoformat())
+        except (TypeError, ValueError):
+            continue
+    return next(iter(dates)) if len(dates) == 1 else None
+
+
+def article(lead, *, allowed_hosts=(), complete=False):
+    html = source_html(lead, allowed_hosts=allowed_hosts, complete=complete)
+    if complete:
+        # Refuse pages with no single article element or truncated extraction.
+        articles = re.findall(r'(?is)<article\b[^>]*>(.*?)</article>', html)
+        if len(articles) == 1:
+            html = articles[0]
+        elif not articles:
+            mains = re.findall(r"(?is)<main\b[^>]*>(.*?)</main>", html)
+            if len(mains) != 1:
+                return ''
+            html = mains[0]
+        else:
+            return ''
+        # Paragraph extraction cannot confirm facts in data tables or paywalls.
+        if re.search(r"(?is)<table\b|paywall|subscriber-only", html):
+            return ''
     text = re.sub(r'(?is)<(script|style|nav|footer|aside)\b.*?</\1>', '',html)
     paragraphs = [clean(p) for p in re.findall(r'(?is)<p\b[^>]*>(.*?)</p>',text)]
-    return ' '.join(p for p in paragraphs if len(p)>45)[:2400]
+    body = ' '.join(p for p in paragraphs if len(p) > (0 if complete else 45))
+    if complete:
+        if len(body) > 12000 or re.search(r'continue reading|subscribe to read|read the full|sign in to read', body, re.I):
+            return ''
+        return body
+    return body[:2400]
 
 
 def coverage_counts(archive, end):
@@ -178,14 +225,31 @@ def publisher_busy():
     return any(run['status'] != 'completed' for run in runs)
 
 
-def add_feature(edition, leads, archive, start, now):
+def prior_review_leads():
+    """Do not compete with any previously handed-off candidate."""
+    raw = gh_api("contents/major-review.json?ref=gnd-major-review")
+    data = json.loads(base64.b64decode(raw["content"]))
+    if not isinstance(data.get("seen"), list):
+        raise ValueError("Missing review ledger")
+    return set(data["seen"])
+
+
+def add_feature(edition, leads, archive, start, now, *, excluded_ids=()):
     from .feature_desk import collect_feature
 
+    original = edition
     try:
-        feature = collect_feature(leads, sorted(archive, key=lambda row: row["windowEnd"], reverse=True), now)
+        feature = collect_feature(leads, sorted(archive, key=lambda row: row["windowEnd"], reverse=True), now, excluded_ids=excluded_ids)
         if not feature:
             return edition
         feature["crossWindow"] = timestamp(feature["reportedAt"]) <= start
+        if edition is None:
+            end = now.replace(second=0, microsecond=0)
+            edition = dict(schema="NEWS_V2", id=end.strftime("issue-%Y%m%dt%H%Mz"),
+                           windowStart=start.isoformat(), windowEnd=end.isoformat(),
+                           publishedAt=now.isoformat(), label=(end+timedelta(hours=8)).strftime("%m月%d日 %H:%M"),
+                           counts={g: 0 for g in "SABC"}, total=0, story_ids=[], stories=[],
+                           end=dict(schema="END_NEWS_V2", total=0))
         total = edition["total"] + 1
         extended = {**edition, "stories": [*edition["stories"], feature],
                     "story_ids": [*edition["story_ids"], feature["id"]],
@@ -195,7 +259,7 @@ def add_feature(edition, leads, archive, start, now):
         return extended
     except (OSError, TypeError, KeyError, ValueError, RuntimeError) as error:
         print("Feature deferred; ordinary edition retained", type(error).__name__, flush=True)
-        return edition
+        return original
 
 
 def main():
@@ -214,11 +278,19 @@ def main():
     print('GND_EDITORIAL ' + json.dumps({'lane': 'ordinary', 'candidates': len(leads),
           'eligible': len(sources), 'qualified': int(edition is not None),
           'issue': edition['id'] if edition else None}, ensure_ascii=False), flush=True)
-    if (edition and os.getenv("GND_A_EDITORIAL_ENABLED") == "true"
-            and os.getenv("GND_DESK_PROVIDER") == "kimi"):
-        edition = add_feature(edition, leads, archive, start, now)
+    if (os.getenv("GND_A_EDITORIAL_ENABLED") != "false"
+            and os.getenv("GND_DESK_PROVIDER") == "kimi"
+            and os.getenv("GITHUB_EVENT_NAME") != "workflow_dispatch"):
+        try:
+            sent = prior_review_leads()
+            available = [lead for lead in leads if lead["id"] not in sent]
+            edition = add_feature(edition, available, archive, start, now, excluded_ids=sent)
+        except (ValueError, OSError, subprocess.SubprocessError, KeyError, TypeError) as error:
+            print("Feature waits for review ledger", type(error).__name__, flush=True)
     if not edition:
         return
+    print('GND_FEATURE', json.dumps(dict(qualified=sum(s['id'].startswith('feature-') for s in edition['stories']),
+          issue=edition['id'])), flush=True)
     tree = gh_api('git/trees/main:content/editions')['tree']
     if {f"{e['id']}.json" for e in archive} != {f['path'] for f in tree if f['path'].startswith('issue-')} or publisher_busy():
         print('Publication state changed; defer the edition')

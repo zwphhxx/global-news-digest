@@ -36,24 +36,24 @@ def plan(fresh, pending, seen, as_of, *, enabled=True):
     return [], dict(since=start.isoformat(), leads=rows)
 
 
-def read_buffer(remote):
+def read_buffer(remote, *, ref=REF, filename="pending.json"):
     def git(*args):
         return subprocess.check_output(["git", *args], text=True).strip()
-    if not git("ls-remote", "--heads", remote, REF):
+    if not git("ls-remote", "--heads", remote, ref):
         return "", {}
-    git("fetch", "--no-tags", remote, REF)
+    git("fetch", "--no-tags", remote, ref)
     parent = git("rev-parse", "FETCH_HEAD")
-    return parent, json.loads(git("show", parent + ":pending.json"))
+    return parent, json.loads(git("show", parent + ":" + filename))
 
 
-def save_buffer(remote, parent, state):
+def save_buffer(remote, parent, state, *, ref=REF, filename="pending.json"):
     # A separate data-only ref avoids PR events and contains no workflow files.
     def git(*args, data=None):
         return subprocess.check_output(["git", "-c", "user.name=github-actions[bot]",
             "-c", "user.email=41898282+github-actions[bot]@users.noreply.github.com", *args],
             input=data, text=True).strip()
     blob = git("hash-object", "-w", "--stdin", data=json.dumps(state, ensure_ascii=False))
-    tree = git("mktree", data=f"100644 blob {blob}\tpending.json\n")
+    tree = git("mktree", data=f"100644 blob {blob}\t{filename}\n")
     parents = ["-p", parent] if parent else []
     commit = git("commit-tree", tree, *parents, "-m", "Buffer nonurgent reviews")
-    git("push", remote, commit + ":" + REF)
+    git("push", remote, commit + ":" + ref)

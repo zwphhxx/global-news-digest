@@ -13,7 +13,7 @@
 
 `GND_MAJOR_FILTER_ENABLED` 默认关闭。只有主流程达到覆盖、事件质量和发布门槛，且实际回放预计 Webhook 每天不超过 8 次时才启用筛选。出现漏报、错误免转审或持续积压时，关闭筛选并查原批次与受理记录。
 
-`GND_A_EDITORIAL_ENABLED` 默认关闭。试点只覆盖低风险科学和技术 A 级稿，需要一手原文、独立报道、两份逐字证据和第二轮审稿。先跑 GND feature replay，分别记录近期真实转审批次和固定的历史来源样本。上线前独立复核证据和站点详情。试点稿与普通稿共用云发布校验，遇证据不足或发布占用保留原转审。模型初稿、已冻结和已在正式站上线分别记录。
+P10 后 `GND_A_EDITORIAL_ENABLED` 留空或 true 启用，false 回退。只覆盖低风险科学和技术 A 级稿，需要一手原文、独立报道、两份逐字证据和第二轮审稿。先跑 GND feature replay，分别记录近期真实转审批次和固定的历史来源样本。上线前独立复核证据和站点详情。试点稿与普通稿共用云发布校验，遇证据不足或发布占用保留原转审。模型初稿、已冻结和已在正式站上线分别记录。
 
 影子期普通观察和实际转审各自每小时最多核验一次。实际转审使用标记 `reviewDispatch` 且与信号同一 Actions 运行的回执；同小时观察回执不能充当该批证据。
 
@@ -47,3 +47,51 @@ and editorial acknowledgements. A failed state write retains immediate dispatch.
 Set GND_REVIEW_BUFFER_DISABLED=true to restore normal grades and drain the
 queue at the next dispatch. Confirm all IDs accounted for before reverting.
 The separate routine exemption and A auto-publication flags remain unchanged.
+
+### P8–P10: published fact index, second triage and A desk
+
+P8 reconstructs a 72-hour event/fact index from immutable editions, including
+story, event identity, sources, evidence, updates and fact fingerprints.
+Only records with identical publicly readable facts may justify a duplicate
+exemption. Sent candidates are not considered published. Revised metadata
+and newly promoted S leads bypass the old URL/title suppression.
+
+P9 uses at most two bounded Kimi calls per dispatch for comparison and
+independent second-pass audit, based on extracted original articles (no
+truncated excerpts for exemptions). A/B/C ordinary publishing and hourly
+capture are unchanged. A preliminary S can be exempted only for explicit
+routine format or a confirmed repeat of an independently sourced published S,
+with no urgent/risk indicators, revisions, new numerals or conflicting facts.
+Missing evidence, incomplete review, or disagreement refers as before.
+The event-review and model-usage artifacts record decisions and actual usage.
+Set GND_EVENT_REVIEW_SHADOW_ONLY=true for observation without routing;
+GND_EVENT_REVIEW_DISABLED=true disables the comparison. Clear either for its
+normal mode. Read the original archived batch and verified event index on audit.
+
+P10 expands the science/technology source pool and allows either side of a
+dual-source pair to carry A, excluding S and revisions. Complete source
+extraction, two original quotes, numerical check and second review remain
+mandatory. A validated feature can form its own issue without waiting for B/C.
+Only background editorial passes consider this lane; prior referred leads
+are excluded, and an unavailable review ledger disables feature publishing.
+GND_A_EDITORIAL_ENABLED=false disables the lane (revert to true to enable).
+All submissions use the frozen NEWS_V2 window, existing publication workflow
+and main-state conflict check. A manuscript without publication is not
+considered an independently resolved story.
+
+The GND P8-P10 replay workflow is read-only, uses genuine historical batches
+and records actual Kimi usage. Test and replay runs never signal #80.
+
+If a scheduled early-hour background pass has no feed pair, it may make one
+bounded Kimi web search for an exact first-party article to corroborate a
+nonurgent science/tech A lead. Only completed search-source URLs on the
+explicit allowlist and unambiguous original publication metadata within
+16 hours qualify. The same two-source draft and audit gate applies; found
+URLs or dates alone never qualify. The search fallback is opt-in via GND_FEATURE_DISCOVERY_ENABLED=true. The initial replay did not return a completed usable search-source set; keep it off until that path is verified.
+
+The separate data-only gnd-event-review-state ref retains up to 500 approved
+decisions for 24 hours. Reuse requires an identical lead including grade and
+revision, identical newly fetched original-body digest, lack of risk flags,
+and for duplicate decisions the same publicly verified archived fact digest.
+No article text is stored there. Missing or malformed state causes a fresh
+review; shadow runs never write this state.

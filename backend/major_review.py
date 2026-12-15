@@ -33,9 +33,11 @@ def select_new(leads, seen, previous_batches, editions):
                 published.add((url, stamp))
     previous = set()
     sent_ids = set(seen)
+    previous_grades = {}
     for batch in previous_batches:
         if not batch.get("test"):
             for row in batch.get("leads", []):
+                previous_grades.setdefault(row["id"], set()).add(row.get("reviewPriority"))
                 url, title = lead_identity(row)
                 if not (url and title):
                     continue
@@ -45,7 +47,9 @@ def select_new(leads, seen, previous_batches, editions):
                     continue
     selected = []
     for row in leads:
-        if row["id"] in sent_ids:
+        grades = previous_grades.get(row["id"], set())
+        upgraded = row.get("reviewPriority") == "S" and bool(grades) and "S" not in grades
+        if row["id"] in sent_ids and not upgraded:
             continue
         url, title = lead_identity(row)
         if not (url and title):
@@ -54,10 +58,12 @@ def select_new(leads, seen, previous_batches, editions):
             stamp = utc(row["published"])
         except (KeyError, TypeError, ValueError):
             continue
-        if (url, title) in published or (url, stamp) in published or (url, title, stamp) in previous:
+        if (not upgraded and ((url, title, stamp) in previous or
+                (not row.get("revised") and ((url, title) in published or (url, stamp) in published)))):
             continue
         selected.append(row)
         sent_ids.add(row["id"])
+        previous_grades.setdefault(row["id"], set()).add(row.get("reviewPriority"))
         previous.add((url, title, stamp))
     return selected
 
