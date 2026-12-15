@@ -1,0 +1,611 @@
+{
+  "schema": "GLOBAL_VOICE_REPORT_V1",
+  "id": "voices-20261215t22z",
+  "editorialRulesVersion": "gnd-editorial-v1",
+  "windowStart": "2026-12-15T21:13:08+00:00",
+  "windowEnd": "2026-12-15T22:17:37+00:00",
+  "observedIds": [
+    "trend:US:damian lillard",
+    "trend:IN:bologna vs palermo",
+    "trend:IN:aditya roy kapoor",
+    "trend:IN:antequera vs villarreal",
+    "trend:IN:al-ahli saudi fc vs al-ettifaq standings",
+    "trend:HK:曼城",
+    "trend:HK:皇家薩拉戈薩對巴塞隆納",
+    "trend:HK:曼城對巴拉福特",
+    "trend:HK:英聯盃",
+    "trend:KR:real zaragoza vs barcelona",
+    "trend:SG:man city",
+    "trend:SG:real zaragoza vs barcelona",
+    "trend:SG:man city vs bradford city",
+    "trend:ZA:fc cartagena vs sevilla",
+    "trend:ZA:port vale",
+    "trend:ZA:antequera vs villarreal",
+    "trend:ZA:al-ahli saudi fc vs al-ettifaq standings",
+    "trend:ZA:chippa united f.c. vs amazulu f.c. standings",
+    "trend:ZA:powerball results for today",
+    "trend:AU:man city",
+    "trend:AU:maeya sunsun",
+    "https://news.ycombinator.com/item?id=50909348",
+    "https://news.ycombinator.com/item?id=50909809",
+    "https://news.ycombinator.com/item?id=50909648",
+    "https://blog.google/innovation-and-ai/models-and-research/google-labs/introducing-lyria-4/",
+    "https://blog.google/innovation-and-ai/models-and-research/quantum-computing/first-research-projects-selected-repliqa/",
+    "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-4-accelerating-science/",
+    "https://openai.com/index/the-judgement-bubble",
+    "https://openai.com/index/dynamic-weird-machine-programming",
+    "https://www.federalreserve.gov/newsevents/speech/bowman20261215a.htm",
+    "https://ec.europa.eu/commission/presscorner/detail/en/speech_26_2828",
+    "https://www.noaa.gov/office-education/epp-msi/news/noaa-academic-partnership-program-honors-legacy-of-congressman-jos-e-serrano",
+    "trend:baidu:武汉市委组织部发布最新通知",
+    "trend:baidu:大国重器又刷新世界纪录",
+    "trend:baidu:因降雪滞留40余名司机收到泡面和热水",
+    "trend:baidu:ai应用覆盖全球九成以上职业",
+    "trend:baidu:小区百余个配电间遭贼 民警擒获盗团",
+    "trend:US:christian pulisic",
+    "trend:US:mackenzie scott",
+    "trend:US:rhonj season 15 trailer",
+    "trend:US:barron's nvidia share downgrade",
+    "trend:US:kayda and zach",
+    "trend:US:charleston shooting",
+    "trend:US:fa cup",
+    "trend:US:barcelona schedule",
+    "trend:GB:oscars shortlists",
+    "trend:GB:fc cartagena vs sevilla",
+    "trend:GB:tiempo mañana",
+    "trend:GB:chris evans",
+    "trend:GB:weather tomorrow",
+    "trend:GB:pogoda jutro",
+    "trend:GB:gabriel jesus",
+    "trend:GB:vremea de mâine",
+    "trend:GB:steve borthwick",
+    "trend:GB:rico lewis",
+    "trend:JP:みずがめ座",
+    "trend:JP:看護師",
+    "trend:JP:man city vs bradford city",
+    "trend:JP:二階堂ふみ",
+    "trend:JP:広島東洋カープ",
+    "trend:JP:ヘンリー王子",
+    "trend:JP:リーグ・アン",
+    "trend:JP:南鳥島",
+    "trend:JP:ロサンゼルス・ドジャース",
+    "trend:JP:nvidia",
+    "trend:IN:fa cup",
+    "trend:IN:temp",
+    "trend:IN:allan",
+    "trend:IN:lucknow weather",
+    "trend:IN:fc cartagena vs sevilla",
+    "trend:IN:muse",
+    "trend:BR:edwin luisi",
+    "trend:BR:cinesystem",
+    "trend:BR:previsão do tempo são gonçalo",
+    "trend:BR:villarreal",
+    "trend:BR:habitação",
+    "trend:BR:irmão do cantor bruno e marrone morreu",
+    "trend:BR:daniela beyruti",
+    "trend:BR:sada cruzeiro",
+    "trend:BR:manchester city x bradford city",
+    "trend:BR:sevilla",
+    "trend:TW:皇家薩拉戈薩 對 巴塞隆納",
+    "trend:TW:罔腰的婆婆",
+    "trend:TW:ai",
+    "trend:TW:曼城 對 巴拉福特",
+    "trend:DE:frauenhäuser sachsen anhalt",
+    "trend:DE:max riemelt",
+    "trend:DE:schönerlinder strasse",
+    "trend:DE:gabriel jesus",
+    "trend:DE:barca spiel",
+    "trend:DE:bucky irving",
+    "trend:DE:dinosaurier",
+    "trend:DE:netflix filme",
+    "trend:DE:lottozahlen eurojackpot",
+    "trend:DE:sören gonther",
+    "trend:FR:thanos",
+    "trend:FR:msb",
+    "trend:FR:sig strasbourg",
+    "trend:FR:gabriel jesus",
+    "trend:FR:karim adeyemi",
+    "trend:FR:kinepolis",
+    "trend:FR:zemmour",
+    "trend:FR:avenger",
+    "trend:FR:mathilde lisnard",
+    "trend:FR:retraités budget 2027",
+    "trend:KR:xrp 레저",
+    "trend:MX:real saragosse – barcelone",
+    "trend:MX:jesse bisiwu",
+    "trend:MX:barca vs",
+    "trend:MX:ofertas walmart martes de frescura",
+    "trend:MX:fcb",
+    "trend:MX:partidos de copa del rey",
+    "trend:MX:palermo vs",
+    "trend:MX:villarreal vs",
+    "trend:MX:city",
+    "trend:MX:primera federación",
+    "trend:CA:oscars shortlists",
+    "trend:CA:ekman-larsson trade rumors maple leafs",
+    "trend:CA:antequera club de fútbol – villarreal",
+    "trend:CA:barca",
+    "trend:CA:todd mccarthy",
+    "trend:CA:alexandre texier",
+    "trend:CA:bologna vs palermo",
+    "trend:CA:ريال سرقسطة ضد برشلونة",
+    "trend:CA:digital disruption checklist canada",
+    "trend:CA:us housing market mortgage rates",
+    "trend:ZA:allan",
+    "trend:ZA:sevilla",
+    "trend:ZA:real zaragoza vs fc barcelona lineups",
+    "trend:AU:barcelona fc",
+    "trend:AU:woolworths data breach recovery challenges",
+    "trend:AU:west indies vs pakistan",
+    "trend:AU:nicola coughlan",
+    "trend:AU:tattslotto division one winner darwin",
+    "trend:AU:bucky irving",
+    "trend:AU:fc barcelona",
+    "trend:AU:fa cup",
+    "https://news.ycombinator.com/item?id=50906571",
+    "https://news.ycombinator.com/item?id=50906074",
+    "https://news.ycombinator.com/item?id=50906767",
+    "https://news.ycombinator.com/item?id=50905666",
+    "https://news.ycombinator.com/item?id=50905886",
+    "https://news.ycombinator.com/item?id=50906148",
+    "https://news.ycombinator.com/item?id=50906969",
+    "https://news.ycombinator.com/item?id=50903585",
+    "https://news.ycombinator.com/item?id=50908817",
+    "https://news.ycombinator.com/item?id=50910147",
+    "https://news.ycombinator.com/item?id=50906326",
+    "https://news.ycombinator.com/item?id=50906936",
+    "https://news.ycombinator.com/item?id=50906026",
+    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
+    "https://openai.com/index/enterprise-ai-in-2027",
+    "https://openai.com/business/customer-stories/meesho-code-review-codex",
+    "https://ec.europa.eu/commission/presscorner/detail/en/speech_26_2841",
+    "https://ec.europa.eu/commission/presscorner/detail/en/mex_26_2836",
+    "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2833",
+    "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2807",
+    "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2827",
+    "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2771",
+    "https://ec.europa.eu/commission/presscorner/detail/en/qanda_26_2773",
+    "https://www.noaa.gov/stories/shell-ebrate-holidays-with-festive-fisheries-cards-ext",
+    "https://www.nasa.gov/news-release/nasa-sets-coverage-for-crew-13-dragon-space-station-relocation/",
+    "trend:baidu:每股仅剩1.02元 华谊兄弟股价创新低",
+    "at://did:plc:zpgmsa7eo63jbc57nd5gbr2c/app.bsky.feed.post/3n4pb3xsqhc2l",
+    "trend:US:siena basketball",
+    "trend:US:space exploration technologies corp.",
+    "trend:US:buddy johnson",
+    "trend:US:raccoon attack baby",
+    "trend:US:winter 2027 anime lineup",
+    "trend:US:cael sanderson",
+    "trend:US:olivia quinn",
+    "trend:US:keith ellison",
+    "trend:US:joe rittenhouse",
+    "trend:US:mary moriarty",
+    "trend:GB:david sullivan",
+    "trend:GB:josh widdicombe",
+    "trend:GB:damon heta",
+    "trend:GB:corrie spoilers",
+    "trend:GB:euro lottery results",
+    "trend:GB:tv license",
+    "trend:GB:manchester united football",
+    "trend:GB:antoine semenyo",
+    "trend:GB:明天的天氣",
+    "trend:GB:2027 oscars shortlists",
+    "trend:JP:佐野勇斗",
+    "trend:JP:バドミントン",
+    "trend:JP:東京エレクトロン 株価",
+    "trend:JP:j2リーグ",
+    "trend:JP:ドクターイエロー",
+    "trend:JP:長澤まさみ",
+    "trend:JP:板倉滉",
+    "trend:JP:古賀紗理那",
+    "trend:JP:佐野勇人",
+    "trend:JP:小島和哉",
+    "trend:IN:up",
+    "trend:BR:kayla harrison",
+    "trend:BR:condenado",
+    "trend:BR:denzel washington",
+    "trend:BR:villarreal x",
+    "trend:BR:piso farmacêutico",
+    "trend:BR:cinemark",
+    "trend:BR:willian gomes de siqueira",
+    "trend:BR:villareal",
+    "trend:BR:itub4",
+    "trend:BR:diego palacios",
+    "trend:HK:香港01",
+    "trend:TW:man city đấu với bradford",
+    "trend:TW:夜盤台股",
+    "trend:TW:美光財報",
+    "trend:TW:real zaragoza vs barcelona",
+    "trend:TW:7-11",
+    "trend:DE:damon heta",
+    "trend:DE:steven spielberg",
+    "trend:DE:dune 3",
+    "trend:DE:nord bei nordwest",
+    "trend:DE:die anstalt",
+    "trend:DE:börse aktuell",
+    "trend:DE:joão cancelo",
+    "trend:DE:bauer sucht frau wer ist noch zusammen",
+    "trend:DE:jim gottfridsson",
+    "trend:DE:marktwert",
+    "trend:FR:eric zemmour",
+    "trend:FR:tom holland",
+    "trend:FR:bein sports",
+    "trend:FR:walid regragui",
+    "trend:FR:josh brolin",
+    "trend:FR:euromillion 15 decembre 2026",
+    "trend:FR:classement usm alger – aso chlef",
+    "trend:FR:joão cancelo",
+    "trend:FR:rappel tortillas botulisme",
+    "trend:FR:black panther",
+    "trend:MX:gta 6 pc",
+    "trend:MX:mario marín torres",
+    "trend:MX:estadísticas de antequera club de fútbol contra villarreal club de fútbol",
+    "trend:MX:joão cancelo",
+    "trend:MX:tornado florida",
+    "trend:CA:dow jones industrial average",
+    "trend:CA:cream of onion soup",
+    "trend:CA:pluie verglaçante",
+    "trend:CA:épilation",
+    "trend:CA:subvention",
+    "trend:CA:gta 6 pc",
+    "trend:CA:matthew schaefer",
+    "trend:CA:new york knicks",
+    "trend:CA:joão cancelo",
+    "trend:CA:g20 summit lavrov backlash trump",
+    "trend:SG:manchester united f.c.",
+    "trend:ZA:orian goren",
+    "trend:AU:alex pretti",
+    "trend:AU:wired",
+    "trend:AU:bologna vs palermo",
+    "trend:AU:isaac heeney chad warner lawsuit",
+    "trend:AU:league cup",
+    "https://news.ycombinator.com/item?id=50910525",
+    "https://news.ycombinator.com/item?id=50910683",
+    "https://news.ycombinator.com/item?id=50907779",
+    "https://news.ycombinator.com/item?id=50910359",
+    "https://news.ycombinator.com/item?id=50908326",
+    "https://news.ycombinator.com/item?id=50905945",
+    "https://news.ycombinator.com/item?id=50905672",
+    "https://news.ycombinator.com/item?id=50905922",
+    "https://news.ycombinator.com/item?id=50907564",
+    "https://news.ycombinator.com/item?id=50910904"
+  ],
+  "coverage": {
+    "selectionVersion": 4,
+    "statements": 20,
+    "trends": 90,
+    "discussions": 23,
+    "sourcesRead": 37,
+    "sourcesTotal": 38,
+    "unavailable": [
+      "联合国秘书长"
+    ],
+    "sourceChecks": {
+      "un-sg": {
+        "status": "unavailable",
+        "observedAt": "2026-12-15T21:13:08+00:00",
+        "candidates": null
+      },
+      "google": {
+        "status": "observed",
+        "observedAt": "2026-12-15T22:17:37+00:00",
+        "candidates": 13
+      },
+      "openai": {
+        "status": "observed",
+        "observedAt": "2026-12-15T22:17:37+00:00",
+        "candidates": 11
+      },
+      "fed": {
+        "status": "observed",
+        "observedAt": "2026-12-15T22:17:37+00:00",
+        "candidates": 1
+      },
+      "fed-policy": {
+        "status": "observed",
+        "observedAt": "2026-12-15T22:17:37+00:00",
+        "candidates": 0
+      },
+      "ecb": {
+        "status": "observed",
+        "observedAt": "2026-12-15T22:17:37+00:00",
+        "candidates": 0
+      },
+      "boj": {
+        "status": "observed",
+        "observedAt": "2026-12-15T22:17:37+00:00",
+        "candidates": 0
+      },
+      "statcan": {
+        "status": "observed",
+        "observedAt": "2026-12-15T22:17:37+00:00",
+        "candidates": 0
+      },
+      "un-geneva": {
+        "status": "observed",
+        "observedAt": "2026-12-15T22:17:37+00:00",
+        "candidates": 0
+      },
+      "eu": {
+        "status": "observed",
+        "observedAt": "2026-12-15T22:17:37+00:00",
+        "candidates": 10
+      },
+      "rbnz": {
+        "status": "observed",
+        "observedAt": "2026-12-15T22:17:37+00:00",
+        "candidates": 0
+      },
+      "unevoc": {
+        "status": "observed",
+        "observedAt": "2026-12-15T22:17:37+00:00",
+        "candidates": 0
+      },
+      "noaa": {
+        "status": "observed",
+        "observedAt": "2026-12-15T22:17:37+00:00",
+        "candidates": 3
+      },
+      "nasa": {
+        "status": "observed",
+        "observedAt": "2026-12-15T22:17:37+00:00",
+        "candidates": 10
+      },
+      "mfa": {
+        "status": "observed",
+        "observedAt": "2026-12-15T22:17:37+00:00",
+        "candidates": 1
+      },
+      "nbs": {
+        "status": "observed",
+        "observedAt": "2026-12-15T22:17:37+00:00",
+        "candidates": 4
+      },
+      "sse": {
+        "status": "observed",
+        "observedAt": "2026-12-15T22:17:37+00:00",
+        "candidates": 0
+      },
+      "trends-baidu": {
+        "status": "observed",
+        "observedAt": "2026-12-15T22:17:37+00:00",
+        "candidates": 19
+      },
+      "who": {
+        "status": "observed",
+        "observedAt": "2026-12-15T22:17:37+00:00",
+        "candidates": 0
+      },
+      "bsky-bruceandy.bsky.social": {
+        "status": "observed",
+        "observedAt": "2026-12-15T22:17:37+00:00",
+        "candidates": 3
+      },
+      "bsky-michaelstone.bsky.social": {
+        "status": "observed",
+        "observedAt": "2026-12-15T22:17:37+00:00",
+        "candidates": 1
+      },
+      "bsky-pkrugman.bsky.social": {
+        "status": "observed",
+        "observedAt": "2026-12-15T22:17:37+00:00",
+        "candidates": 0
+      },
+      "trends-US": {
+        "status": "observed",
+        "observedAt": "2026-12-15T22:17:37+00:00",
+        "candidates": 10
+      },
+      "trends-GB": {
+        "status": "observed",
+        "observedAt": "2026-12-15T22:17:37+00:00",
+        "candidates": 10
+      },
+      "trends-JP": {
+        "status": "observed",
+        "observedAt": "2026-12-15T22:17:37+00:00",
+        "candidates": 10
+      },
+      "trends-IN": {
+        "status": "observed",
+        "observedAt": "2026-12-15T22:17:37+00:00",
+        "candidates": 10
+      },
+      "trends-BR": {
+        "status": "observed",
+        "observedAt": "2026-12-15T22:17:37+00:00",
+        "candidates": 10
+      },
+      "trends-HK": {
+        "status": "observed",
+        "observedAt": "2026-12-15T22:17:37+00:00",
+        "candidates": 10
+      },
+      "trends-TW": {
+        "status": "observed",
+        "observedAt": "2026-12-15T22:17:37+00:00",
+        "candidates": 10
+      },
+      "trends-DE": {
+        "status": "observed",
+        "observedAt": "2026-12-15T22:17:37+00:00",
+        "candidates": 10
+      },
+      "trends-FR": {
+        "status": "observed",
+        "observedAt": "2026-12-15T22:17:37+00:00",
+        "candidates": 10
+      },
+      "trends-KR": {
+        "status": "observed",
+        "observedAt": "2026-12-15T22:17:37+00:00",
+        "candidates": 10
+      },
+      "trends-MX": {
+        "status": "observed",
+        "observedAt": "2026-12-15T22:17:37+00:00",
+        "candidates": 10
+      },
+      "trends-CA": {
+        "status": "observed",
+        "observedAt": "2026-12-15T22:17:37+00:00",
+        "candidates": 10
+      },
+      "trends-SG": {
+        "status": "observed",
+        "observedAt": "2026-12-15T22:17:37+00:00",
+        "candidates": 10
+      },
+      "trends-ZA": {
+        "status": "observed",
+        "observedAt": "2026-12-15T22:17:37+00:00",
+        "candidates": 10
+      },
+      "trends-AU": {
+        "status": "observed",
+        "observedAt": "2026-12-15T22:17:37+00:00",
+        "candidates": 10
+      },
+      "hn": {
+        "status": "observed",
+        "observedAt": "2026-12-15T22:17:37+00:00",
+        "candidates": 24
+      }
+    },
+    "followUps": 9,
+    "excludedNewsTopics": 0,
+    "mainlandSources": {
+      "国家统计局": {
+        "status": "ok",
+        "items": 4
+      },
+      "上海证券交易所": {
+        "status": "ok",
+        "items": 0
+      },
+      "百度热搜 · 中国大陆": {
+        "status": "ok",
+        "items": 19
+      }
+    },
+    "expandedLookback": true,
+    "shortlisted": 21,
+    "examined": 9,
+    "accepted": 3,
+    "searchRegions": [],
+    "deskChecked": 10,
+    "deskAdded": 1,
+    "deskWithheld": {
+      "copy": 3,
+      "excerpt": 3,
+      "time": 1
+    }
+  },
+  "photo": null,
+  "sections": [
+    {
+      "kind": "statement",
+      "title": "双子座决定2：前沿决定模式",
+      "paragraphs": [
+        "Google 官方博客在原文中写道，双子座决定2是人工分析决定指数的前沿，上升了13个点，有本地文字，图像，音频，视频和PDF支持。"
+      ],
+      "sources": [
+        {
+          "label": "Google 官方博客",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/"
+        }
+      ],
+      "relatedNews": [],
+      "evidenceKeys": [
+        "e54bd6551c1bb53fdcbc"
+      ],
+      "publicStatements": [
+        {
+          "key": "e54bd6551c1bb53fdcbc",
+          "actor": "Google 官方博客",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
+          "sourcePublishedAt": "2026-12-15T21:00:00+00:00"
+        }
+      ],
+      "searchObservations": [],
+      "contentId": "voice--voices-20261215t22z-1",
+      "legacySection": 1
+    },
+    {
+      "kind": "statement",
+      "title": "NASA Sets Creats for Crew-13 Dragon Space Station 迁移空间站的覆盖范围",
+      "paragraphs": [
+        "NASA在原文中写道，编辑说明：2026年12月15日更新此建议，以校正国际空间站的龙港搬迁次数。"
+      ],
+      "sources": [
+        {
+          "label": "NASA",
+          "url": "https://www.nasa.gov/news-release/nasa-sets-coverage-for-crew-13-dragon-space-station-relocation/"
+        }
+      ],
+      "relatedNews": [],
+      "evidenceKeys": [
+        "19a4d25d6f62e8e2e8ac"
+      ],
+      "publicStatements": [
+        {
+          "key": "19a4d25d6f62e8e2e8ac",
+          "actor": "NASA",
+          "url": "https://www.nasa.gov/news-release/nasa-sets-coverage-for-crew-13-dragon-space-station-relocation/",
+          "sourcePublishedAt": "2026-12-15T18:21:41+00:00"
+        }
+      ],
+      "searchObservations": [],
+      "readingContext": {
+        "text": "通告还说明，端口迁移直播于6时开始，飞船定于6时20分脱离，由休斯敦和霍桑的飞行控制团队监控。这将是载人龙飞船第六次迁移端口；腾出和谐号前端口用于Starliner-1发射，该任务将验证技术性能与飞船重新设计。",
+        "sources": [
+          {
+            "url": "https://www.nasa.gov/news-release/nasa-sets-coverage-for-crew-13-dragon-space-station-relocation/",
+            "label": "NASA"
+          }
+        ]
+      },
+      "contentId": "voice--voices-20261215t22z-2",
+      "legacySection": 2
+    },
+    {
+      "kind": "statement",
+      "title": "在 SageMaker AI 优化器中监测、比较和改进模式与基因化的 AI 在线模型监测",
+      "paragraphs": [
+        "亚马逊云科技（机器翻译）提到，Amazon SageMaker AI在线模型监控每几分钟对一个质量条进行现场回答，没有地面真实的标签。"
+      ],
+      "sources": [
+        {
+          "label": "亚马逊云科技（机器翻译）",
+          "url": "https://aws.amazon.com/blogs/machine-learning/monitor-compare-and-improve-models-with-generative-ai-online-model-monitoring-in-sagemaker-ai-optimizer/"
+        }
+      ],
+      "relatedNews": [],
+      "evidenceKeys": [
+        "a33e37dc96df20319115"
+      ],
+      "publicStatements": [
+        {
+          "key": "a33e37dc96df20319115",
+          "actor": "亚马逊云科技",
+          "url": "https://aws.amazon.com/blogs/machine-learning/monitor-compare-and-improve-models-with-generative-ai-online-model-monitoring-in-sagemaker-ai-optimizer/",
+          "sourcePublishedAt": "2026-12-15T19:22:56+00:00"
+        }
+      ],
+      "searchObservations": [],
+      "sourcePublishedAt": "2026-12-15T19:22:56+00:00",
+      "importance": "C",
+      "sourceBrief": {
+        "feed": "aws-ml",
+        "title": "Monitor, compare, and improve models with generative AI online model monitoring in SageMaker AI optimizer",
+        "translated": true,
+        "checkedAt": "2026-12-15T22:17:37+00:00",
+        "fingerprint": "730c6b193d99f7deb05189e2ff776b89df9f32ecdbedd1a234b70cb8e217ae45"
+      },
+      "contentId": "voice--voices-20261215t22z-3",
+      "legacySection": 3
+    }
+  ],
+  "headline": "双子座决定2：前沿决定模式",
+  "summary": "本期还关注「NASA Sets Creats for Crew-13 Dragon Space Station 迁移空间站的覆盖范围」、「在 SageMaker AI 优化器中监测、比较和改进模式与基因化的 AI 在线模型监测」。",
+  "glossary": []
+}
