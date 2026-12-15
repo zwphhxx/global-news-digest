@@ -192,6 +192,19 @@ def main():
     print('GND_EDITORIAL ' + json.dumps({'lane': 'ordinary', 'candidates': len(leads),
           'eligible': len(sources), 'qualified': int(edition is not None),
           'issue': edition['id'] if edition else None}, ensure_ascii=False), flush=True)
+    if (edition and os.getenv("GND_A_EDITORIAL_ENABLED") == "true"
+            and os.getenv("GND_DESK_PROVIDER") == "kimi"):
+        from .feature_desk import collect_feature
+
+        feature = collect_feature(leads, sorted(archive, key=lambda row: row["windowEnd"], reverse=True), now)
+        if feature:
+            feature["crossWindow"] = timestamp(feature["reportedAt"]) <= start
+            edition["stories"].append(feature)
+            edition["story_ids"].append(feature["id"])
+            edition["counts"]["A"] += 1
+            edition["total"] += 1
+            edition["end"]["total"] += 1
+            validate(edition, archive, now=now)
     if not edition:
         return
     tree = gh_api('git/trees/main:content/editions')['tree']
