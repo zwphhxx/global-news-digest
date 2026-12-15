@@ -1,0 +1,659 @@
+{
+  "schema": "GLOBAL_VOICE_REPORT_V1",
+  "id": "voices-20261215t21z",
+  "editorialRulesVersion": "gnd-editorial-v1",
+  "windowStart": "2026-12-15T20:00:00+00:00",
+  "windowEnd": "2026-12-15T21:13:08+00:00",
+  "observedIds": [
+    "trend:GB:zamora vs betis",
+    "trend:GB:king charles unscripted speech remarks",
+    "trend:GB:jeffrey dean morgan",
+    "trend:IN:copa del rey",
+    "trend:IN:europa vs málaga",
+    "trend:KR:아틀레티코 마드리드",
+    "trend:MX:malaga vs",
+    "trend:MX:mercado de fichajes",
+    "trend:MX:europa - málaga",
+    "trend:MX:rosa icela rodríguez",
+    "trend:MX:fútbol chivas cruz azul",
+    "trend:MX:ufc rankings",
+    "trend:CA:zamora vs betis",
+    "trend:CA:ufc rankings",
+    "trend:ZA:kaizer chiefs vs ts galaxy today live",
+    "trend:AU:football scores",
+    "https://news.ycombinator.com/item?id=50907779",
+    "https://openai.com/index/enterprise-ai-in-2027",
+    "https://openai.com/business/customer-stories/meesho-code-review-codex",
+    "https://ec.europa.eu/commission/presscorner/detail/en/speech_26_2841",
+    "https://ec.europa.eu/commission/presscorner/detail/en/mex_26_2836",
+    "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2833",
+    "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2807",
+    "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2827",
+    "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2771",
+    "https://ec.europa.eu/commission/presscorner/detail/en/qanda_26_2773",
+    "https://www.nasa.gov/news-release/nasa-sets-coverage-for-crew-13-dragon-space-station-relocation/",
+    "https://www.nasa.gov/image-article/great-egret-at-nasa-kennedy/",
+    "trend:baidu:习近平出席g20峰会第二阶段会议",
+    "trend:baidu:宇树科技：拟用35亿闲置资金理财",
+    "trend:baidu:消费税新政落地带来哪些变化",
+    "trend:baidu:新疆塔克拉玛干沙漠下雪了",
+    "trend:baidu:普京：俄罗斯已准备好实现和平",
+    "trend:baidu:g20会场上的这个细节 寓意十分深远",
+    "trend:baidu:花80元打车只送2瓶水暗藏猫腻",
+    "trend:baidu:各方物资持续运抵会宁地震灾区",
+    "trend:baidu:2026年贺岁档票房破8亿元",
+    "trend:baidu:这些降雪天气相关信息都是假的",
+    "trend:baidu:六大行集体发声",
+    "trend:baidu:“羔羊绒里没羊绒”冬装到底怎么挑",
+    "trend:baidu:《复联5》口碑两极分化",
+    "trend:baidu:武汉教育局：12月16日再停课一天",
+    "trend:baidu:a股再度上演大奇迹日",
+    "trend:baidu:上海市副市长卢山率团抵台",
+    "trend:baidu:“中国最神秘的高铁”",
+    "trend:baidu:养老“钱袋子”多了哪些新实惠",
+    "at://did:plc:zpgmsa7eo63jbc57nd5gbr2c/app.bsky.feed.post/3n4pb3xsqhc2l",
+    "trend:US:tosh lupoi",
+    "trend:US:snow squall warning",
+    "trend:US:chad lowe",
+    "trend:US:oba femi",
+    "trend:US:snow squall",
+    "trend:US:sonny styles",
+    "trend:US:donald trump arch",
+    "trend:US:galleri cancer test",
+    "trend:GB:newbury",
+    "trend:GB:europa vs málaga",
+    "trend:GB:dune part 2",
+    "trend:GB:dani dyer strictly come dancing",
+    "trend:GB:fraud",
+    "trend:GB:playstation plus",
+    "trend:JP:朝日奈央",
+    "trend:JP:カロナール",
+    "trend:IN:loki",
+    "trend:IN:bigg boss 20 winner",
+    "trend:IN:thunderbolts",
+    "trend:IN:shimla temperature",
+    "trend:IN:16 december 2026",
+    "trend:IN:kashmir temperature",
+    "trend:IN:irfan pathan",
+    "trend:IN:darjeeling weather",
+    "trend:BR:zamora - real betis",
+    "trend:BR:fernanda torres",
+    "trend:BR:bombardier global 8000",
+    "trend:BR:mônica martelli",
+    "trend:BR:jair ventura",
+    "trend:BR:natus vincere",
+    "trend:BR:malaga cf",
+    "trend:BR:elie horn",
+    "trend:BR:lima duarte",
+    "trend:BR:el niño 2026-2027",
+    "trend:DE:charlie manby",
+    "trend:DE:gabriel zarrella",
+    "trend:DE:produktwarnung",
+    "trend:DE:darts wm heute",
+    "trend:DE:ce europa – málaga",
+    "trend:DE:epfenbach",
+    "trend:DE:esa",
+    "trend:DE:kevin warsh",
+    "trend:DE:das perfekte dinner heute",
+    "trend:DE:weidenberg",
+    "trend:FR:usm alger – aso chlef",
+    "trend:FR:strasbourg – galatasaray",
+    "trend:FR:remigration",
+    "trend:FR:pontivy",
+    "trend:FR:cléopâtre darleux",
+    "trend:FR:indemnité",
+    "trend:FR:nusa",
+    "trend:FR:clemence guetté",
+    "trend:FR:radio nova",
+    "trend:FR:pompe",
+    "trend:MX:diabetes ada 2027",
+    "trend:MX:fútbol cruz azul chivas",
+    "trend:MX:alan pulido",
+    "trend:MX:deuda",
+    "trend:CA:ice hockey",
+    "trend:CA:calgary weather",
+    "trend:CA:west indies vs pakistan",
+    "trend:CA:freezing rain",
+    "trend:ZA:chiefs game today",
+    "trend:ZA:europa vs málaga",
+    "trend:ZA:malaga fc",
+    "trend:ZA:chiefs",
+    "trend:ZA:orlando pirates richards bay preview",
+    "trend:ZA:omonia nicosia",
+    "trend:ZA:copa del rey",
+    "trend:ZA:betway premiership",
+    "trend:ZA:west indies vs pakistan",
+    "https://news.ycombinator.com/item?id=50905672",
+    "https://news.ycombinator.com/item?id=50907564",
+    "https://news.ycombinator.com/item?id=50908326",
+    "https://news.ycombinator.com/item?id=50907117",
+    "https://news.ycombinator.com/item?id=50905945",
+    "https://www.noaa.gov/stories/making-splash-2026s-most-popular-ocean-stories-videos-and-posts-ext",
+    "https://www.noaa.gov/stories/shell-ebrate-holidays-with-festive-fisheries-cards-ext",
+    "trend:US:knicks hornets karl-anthony towns trade",
+    "trend:US:damian lillard",
+    "trend:IN:bologna vs palermo",
+    "trend:IN:aditya roy kapoor",
+    "trend:IN:antequera vs villarreal",
+    "trend:IN:al-ahli saudi fc vs al-ettifaq standings",
+    "trend:HK:曼城",
+    "trend:HK:皇家薩拉戈薩對巴塞隆納",
+    "trend:HK:曼城對巴拉福特",
+    "trend:HK:英聯盃",
+    "trend:KR:real zaragoza vs barcelona",
+    "trend:SG:man city",
+    "trend:SG:real zaragoza vs barcelona",
+    "trend:SG:man city vs bradford city",
+    "trend:ZA:fc cartagena vs sevilla",
+    "trend:ZA:port vale",
+    "trend:ZA:antequera vs villarreal",
+    "trend:ZA:al-ahli saudi fc vs al-ettifaq standings",
+    "trend:ZA:chippa united f.c. vs amazulu f.c. standings",
+    "trend:ZA:powerball results for today",
+    "trend:AU:man city",
+    "trend:AU:maeya sunsun",
+    "https://news.ycombinator.com/item?id=50909348",
+    "https://news.ycombinator.com/item?id=50909809",
+    "https://news.ycombinator.com/item?id=50909648",
+    "https://blog.google/innovation-and-ai/models-and-research/google-labs/introducing-lyria-4/",
+    "https://blog.google/innovation-and-ai/models-and-research/quantum-computing/first-research-projects-selected-repliqa/",
+    "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-4-accelerating-science/",
+    "https://openai.com/index/the-judgement-bubble",
+    "https://openai.com/index/dynamic-weird-machine-programming",
+    "https://www.federalreserve.gov/newsevents/speech/bowman20261215a.htm",
+    "https://ec.europa.eu/commission/presscorner/detail/en/speech_26_2828",
+    "https://www.noaa.gov/office-education/epp-msi/news/noaa-academic-partnership-program-honors-legacy-of-congressman-jos-e-serrano",
+    "trend:baidu:武汉市委组织部发布最新通知",
+    "trend:baidu:大国重器又刷新世界纪录",
+    "trend:baidu:因降雪滞留40余名司机收到泡面和热水",
+    "trend:baidu:ai应用覆盖全球九成以上职业",
+    "trend:baidu:小区百余个配电间遭贼 民警擒获盗团",
+    "trend:US:christian pulisic",
+    "trend:US:mackenzie scott",
+    "trend:US:rhonj season 15 trailer",
+    "trend:US:barron's nvidia share downgrade",
+    "trend:US:kayda and zach",
+    "trend:US:charleston shooting",
+    "trend:US:fa cup",
+    "trend:US:barcelona schedule",
+    "trend:GB:oscars shortlists",
+    "trend:GB:fc cartagena vs sevilla",
+    "trend:GB:tiempo mañana",
+    "trend:GB:chris evans",
+    "trend:GB:weather tomorrow",
+    "trend:GB:pogoda jutro",
+    "trend:GB:gabriel jesus",
+    "trend:GB:vremea de mâine",
+    "trend:GB:steve borthwick",
+    "trend:GB:rico lewis",
+    "trend:JP:みずがめ座",
+    "trend:JP:看護師",
+    "trend:JP:man city vs bradford city",
+    "trend:JP:二階堂ふみ",
+    "trend:JP:広島東洋カープ",
+    "trend:JP:ヘンリー王子",
+    "trend:JP:リーグ・アン",
+    "trend:JP:南鳥島",
+    "trend:JP:ロサンゼルス・ドジャース",
+    "trend:JP:nvidia",
+    "trend:IN:fa cup",
+    "trend:IN:temp",
+    "trend:IN:allan",
+    "trend:IN:lucknow weather",
+    "trend:IN:fc cartagena vs sevilla",
+    "trend:IN:muse",
+    "trend:BR:edwin luisi",
+    "trend:BR:cinesystem",
+    "trend:BR:previsão do tempo são gonçalo",
+    "trend:BR:villarreal",
+    "trend:BR:habitação",
+    "trend:BR:irmão do cantor bruno e marrone morreu",
+    "trend:BR:daniela beyruti",
+    "trend:BR:sada cruzeiro",
+    "trend:BR:manchester city x bradford city",
+    "trend:BR:sevilla",
+    "trend:TW:皇家薩拉戈薩 對 巴塞隆納",
+    "trend:TW:罔腰的婆婆",
+    "trend:TW:ai",
+    "trend:TW:曼城 對 巴拉福特",
+    "trend:DE:frauenhäuser sachsen anhalt",
+    "trend:DE:max riemelt",
+    "trend:DE:schönerlinder strasse",
+    "trend:DE:gabriel jesus",
+    "trend:DE:barca spiel",
+    "trend:DE:bucky irving",
+    "trend:DE:dinosaurier",
+    "trend:DE:netflix filme",
+    "trend:DE:lottozahlen eurojackpot",
+    "trend:DE:sören gonther",
+    "trend:FR:thanos",
+    "trend:FR:msb",
+    "trend:FR:sig strasbourg",
+    "trend:FR:gabriel jesus",
+    "trend:FR:karim adeyemi",
+    "trend:FR:kinepolis",
+    "trend:FR:zemmour",
+    "trend:FR:avenger",
+    "trend:FR:mathilde lisnard",
+    "trend:FR:retraités budget 2027",
+    "trend:KR:xrp 레저",
+    "trend:MX:real saragosse – barcelone",
+    "trend:MX:jesse bisiwu",
+    "trend:MX:barca vs",
+    "trend:MX:ofertas walmart martes de frescura",
+    "trend:MX:fcb",
+    "trend:MX:partidos de copa del rey",
+    "trend:MX:palermo vs",
+    "trend:MX:villarreal vs",
+    "trend:MX:city",
+    "trend:MX:primera federación",
+    "trend:CA:oscars shortlists",
+    "trend:CA:ekman-larsson trade rumors maple leafs",
+    "trend:CA:antequera club de fútbol – villarreal",
+    "trend:CA:barca",
+    "trend:CA:todd mccarthy",
+    "trend:CA:alexandre texier",
+    "trend:CA:bologna vs palermo",
+    "trend:CA:ريال سرقسطة ضد برشلونة",
+    "trend:CA:digital disruption checklist canada",
+    "trend:CA:us housing market mortgage rates",
+    "trend:ZA:allan",
+    "trend:ZA:sevilla",
+    "trend:ZA:real zaragoza vs fc barcelona lineups",
+    "trend:AU:barcelona fc",
+    "trend:AU:woolworths data breach recovery challenges",
+    "trend:AU:west indies vs pakistan",
+    "trend:AU:nicola coughlan",
+    "trend:AU:tattslotto division one winner darwin",
+    "trend:AU:bucky irving",
+    "trend:AU:fc barcelona",
+    "trend:AU:fa cup",
+    "https://news.ycombinator.com/item?id=50906571",
+    "https://news.ycombinator.com/item?id=50906074",
+    "https://news.ycombinator.com/item?id=50906767",
+    "https://news.ycombinator.com/item?id=50905666",
+    "https://news.ycombinator.com/item?id=50905886",
+    "https://news.ycombinator.com/item?id=50906148",
+    "https://news.ycombinator.com/item?id=50906969",
+    "https://news.ycombinator.com/item?id=50903585",
+    "https://news.ycombinator.com/item?id=50908817",
+    "https://news.ycombinator.com/item?id=50910147",
+    "https://news.ycombinator.com/item?id=50906326",
+    "https://news.ycombinator.com/item?id=50906936",
+    "https://news.ycombinator.com/item?id=50906026"
+  ],
+  "coverage": {
+    "selectionVersion": 4,
+    "statements": 21,
+    "trends": 105,
+    "discussions": 22,
+    "sourcesRead": 38,
+    "sourcesTotal": 38,
+    "unavailable": [],
+    "sourceChecks": {
+      "un-sg": {
+        "status": "observed",
+        "observedAt": "2026-12-15T21:13:08+00:00",
+        "candidates": 0
+      },
+      "google": {
+        "status": "observed",
+        "observedAt": "2026-12-15T21:13:08+00:00",
+        "candidates": 12
+      },
+      "openai": {
+        "status": "observed",
+        "observedAt": "2026-12-15T21:13:08+00:00",
+        "candidates": 11
+      },
+      "fed": {
+        "status": "observed",
+        "observedAt": "2026-12-15T21:13:08+00:00",
+        "candidates": 1
+      },
+      "fed-policy": {
+        "status": "observed",
+        "observedAt": "2026-12-15T21:13:08+00:00",
+        "candidates": 0
+      },
+      "ecb": {
+        "status": "observed",
+        "observedAt": "2026-12-15T21:13:08+00:00",
+        "candidates": 0
+      },
+      "boj": {
+        "status": "observed",
+        "observedAt": "2026-12-15T21:13:08+00:00",
+        "candidates": 0
+      },
+      "statcan": {
+        "status": "observed",
+        "observedAt": "2026-12-15T21:13:08+00:00",
+        "candidates": 0
+      },
+      "un-geneva": {
+        "status": "observed",
+        "observedAt": "2026-12-15T21:13:08+00:00",
+        "candidates": 0
+      },
+      "eu": {
+        "status": "observed",
+        "observedAt": "2026-12-15T21:13:08+00:00",
+        "candidates": 10
+      },
+      "rbnz": {
+        "status": "observed",
+        "observedAt": "2026-12-15T21:13:08+00:00",
+        "candidates": 0
+      },
+      "unevoc": {
+        "status": "observed",
+        "observedAt": "2026-12-15T21:13:08+00:00",
+        "candidates": 0
+      },
+      "noaa": {
+        "status": "observed",
+        "observedAt": "2026-12-15T21:13:08+00:00",
+        "candidates": 3
+      },
+      "nasa": {
+        "status": "observed",
+        "observedAt": "2026-12-15T21:13:08+00:00",
+        "candidates": 10
+      },
+      "mfa": {
+        "status": "observed",
+        "observedAt": "2026-12-15T21:13:08+00:00",
+        "candidates": 1
+      },
+      "nbs": {
+        "status": "observed",
+        "observedAt": "2026-12-15T21:13:08+00:00",
+        "candidates": 4
+      },
+      "sse": {
+        "status": "observed",
+        "observedAt": "2026-12-15T21:13:08+00:00",
+        "candidates": 0
+      },
+      "trends-baidu": {
+        "status": "observed",
+        "observedAt": "2026-12-15T21:13:08+00:00",
+        "candidates": 19
+      },
+      "who": {
+        "status": "observed",
+        "observedAt": "2026-12-15T21:13:08+00:00",
+        "candidates": 0
+      },
+      "bsky-bruceandy.bsky.social": {
+        "status": "observed",
+        "observedAt": "2026-12-15T21:13:08+00:00",
+        "candidates": 3
+      },
+      "bsky-michaelstone.bsky.social": {
+        "status": "observed",
+        "observedAt": "2026-12-15T21:13:08+00:00",
+        "candidates": 1
+      },
+      "bsky-pkrugman.bsky.social": {
+        "status": "observed",
+        "observedAt": "2026-12-15T21:13:08+00:00",
+        "candidates": 0
+      },
+      "trends-US": {
+        "status": "observed",
+        "observedAt": "2026-12-15T21:13:08+00:00",
+        "candidates": 10
+      },
+      "trends-GB": {
+        "status": "observed",
+        "observedAt": "2026-12-15T21:13:08+00:00",
+        "candidates": 10
+      },
+      "trends-JP": {
+        "status": "observed",
+        "observedAt": "2026-12-15T21:13:08+00:00",
+        "candidates": 10
+      },
+      "trends-IN": {
+        "status": "observed",
+        "observedAt": "2026-12-15T21:13:08+00:00",
+        "candidates": 10
+      },
+      "trends-BR": {
+        "status": "observed",
+        "observedAt": "2026-12-15T21:13:08+00:00",
+        "candidates": 10
+      },
+      "trends-HK": {
+        "status": "observed",
+        "observedAt": "2026-12-15T21:13:08+00:00",
+        "candidates": 10
+      },
+      "trends-TW": {
+        "status": "observed",
+        "observedAt": "2026-12-15T21:13:08+00:00",
+        "candidates": 10
+      },
+      "trends-DE": {
+        "status": "observed",
+        "observedAt": "2026-12-15T21:13:08+00:00",
+        "candidates": 10
+      },
+      "trends-FR": {
+        "status": "observed",
+        "observedAt": "2026-12-15T21:13:08+00:00",
+        "candidates": 10
+      },
+      "trends-KR": {
+        "status": "observed",
+        "observedAt": "2026-12-15T21:13:08+00:00",
+        "candidates": 10
+      },
+      "trends-MX": {
+        "status": "observed",
+        "observedAt": "2026-12-15T21:13:08+00:00",
+        "candidates": 10
+      },
+      "trends-CA": {
+        "status": "observed",
+        "observedAt": "2026-12-15T21:13:08+00:00",
+        "candidates": 10
+      },
+      "trends-SG": {
+        "status": "observed",
+        "observedAt": "2026-12-15T21:13:08+00:00",
+        "candidates": 10
+      },
+      "trends-ZA": {
+        "status": "observed",
+        "observedAt": "2026-12-15T21:13:08+00:00",
+        "candidates": 10
+      },
+      "trends-AU": {
+        "status": "observed",
+        "observedAt": "2026-12-15T21:13:08+00:00",
+        "candidates": 10
+      },
+      "hn": {
+        "status": "observed",
+        "observedAt": "2026-12-15T21:13:08+00:00",
+        "candidates": 23
+      }
+    },
+    "followUps": 13,
+    "excludedNewsTopics": 0,
+    "mainlandSources": {
+      "国家统计局": {
+        "status": "ok",
+        "items": 4
+      },
+      "上海证券交易所": {
+        "status": "ok",
+        "items": 0
+      },
+      "百度热搜 · 中国大陆": {
+        "status": "ok",
+        "items": 19
+      }
+    },
+    "expandedLookback": true,
+    "shortlisted": 21,
+    "examined": 9,
+    "accepted": 4,
+    "searchRegions": [],
+    "deskChecked": 10,
+    "deskAdded": 1,
+    "deskWithheld": {
+      "copy": 2,
+      "excerpt": 4,
+      "time": 1
+    }
+  },
+  "photo": null,
+  "sections": [
+    {
+      "kind": "statement",
+      "title": "在 Google 流程音乐中引入 Lyria 4",
+      "paragraphs": [
+        "Google 官方博客在原文中写道，我们最新的音乐模式为Flow Music带来了更深层次的创意控制，并配有音频参考、干线编辑和旋律保留词曲翻译。"
+      ],
+      "sources": [
+        {
+          "label": "Google 官方博客",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/introducing-lyria-4/"
+        }
+      ],
+      "relatedNews": [],
+      "evidenceKeys": [
+        "9ee581f8e6f5c2a1630b"
+      ],
+      "publicStatements": [
+        {
+          "key": "9ee581f8e6f5c2a1630b",
+          "actor": "Google 官方博客",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/introducing-lyria-4/",
+          "sourcePublishedAt": "2026-12-15T18:00:00+00:00"
+        }
+      ],
+      "searchObservations": [],
+      "readingContext": {
+        "text": "该模型也可在 Gemini 和 YouTube 中体验。官方将其定位为工作室里的创作伙伴，可协助写歌词、改变音乐风格、调整单个乐器，并结合音乐理解、歌曲创作与音频生成，支持创作者跨多轮对话规划、制作和修改歌曲。",
+        "sources": [
+          {
+            "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/introducing-lyria-4/",
+            "label": "Google 官方博客"
+          }
+        ]
+      },
+      "contentId": "voice--voices-20261215t21z-1",
+      "legacySection": 1
+    },
+    {
+      "kind": "statement",
+      "title": "美国国家航空航天局肯尼迪分局的Egret",
+      "paragraphs": [
+        "NASA在原文中写道，2026年11月24日，一个伟大的埃格里特起飞，飞越梅里特岛野生动物保护区的湿地。"
+      ],
+      "sources": [
+        {
+          "label": "NASA",
+          "url": "https://www.nasa.gov/image-article/great-egret-at-nasa-kennedy/"
+        }
+      ],
+      "relatedNews": [],
+      "evidenceKeys": [
+        "088a49132a05cf8fa7c2"
+      ],
+      "publicStatements": [
+        {
+          "key": "088a49132a05cf8fa7c2",
+          "actor": "NASA",
+          "url": "https://www.nasa.gov/image-article/great-egret-at-nasa-kennedy/",
+          "sourcePublishedAt": "2026-12-15T16:32:13+00:00"
+        }
+      ],
+      "searchObservations": [],
+      "readingContext": {
+        "text": "原文补充，梅里特岛野生动物保护区与位于美国佛罗里达州的NASA肯尼迪航天中心接壤。这只能说明湿地与航天中心相邻；原文没有说白鹭属于NASA或航天中心，“肯尼迪分局”也不是原文表述。",
+        "sources": [
+          {
+            "url": "https://www.nasa.gov/image-article/great-egret-at-nasa-kennedy/",
+            "label": "NASA"
+          }
+        ]
+      },
+      "contentId": "voice--voices-20261215t21z-2",
+      "legacySection": 2
+    },
+    {
+      "kind": "statement",
+      "title": "诺阿学术伙伴关系方案纪念何塞·塞拉诺议员的遗产。",
+      "paragraphs": [
+        "美国国家海洋和大气管理局公开表示，NOAA学术合作计划尊崇国会议员何塞·E的遗产。"
+      ],
+      "sources": [
+        {
+          "label": "美国国家海洋和大气管理局",
+          "url": "https://www.noaa.gov/office-education/epp-msi/news/noaa-academic-partnership-program-honors-legacy-of-congressman-jos-e-serrano"
+        }
+      ],
+      "relatedNews": [],
+      "evidenceKeys": [
+        "d78c45ed43b56855a985"
+      ],
+      "publicStatements": [
+        {
+          "key": "d78c45ed43b56855a985",
+          "actor": "美国国家海洋和大气管理局",
+          "url": "https://www.noaa.gov/office-education/epp-msi/news/noaa-academic-partnership-program-honors-legacy-of-congressman-jos-e-serrano",
+          "sourcePublishedAt": "2026-12-15T13:12:56+00:00"
+        }
+      ],
+      "searchObservations": [],
+      "contentId": "voice--voices-20261215t21z-3",
+      "legacySection": 3
+    },
+    {
+      "kind": "statement",
+      "title": "在亚马逊的Bedrok Guardrails公司推出对新效果的支持 Amazon Bedrok Agent Core Policy 作者",
+      "paragraphs": [
+        "亚马逊云科技（机器翻译）提到，Amazon Bedrock Guardrails现在支持Agent Core Policy中的四种新效果：编辑输入，编辑输出，压制输出，中断输出。"
+      ],
+      "sources": [
+        {
+          "label": "亚马逊云科技（机器翻译）",
+          "url": "https://aws.amazon.com/blogs/machine-learning/introducing-support-for-new-effects-with-amazon-bedrock-guardrails-in-amazon-bedrock-agentcore-policy-authoring/"
+        }
+      ],
+      "relatedNews": [],
+      "evidenceKeys": [
+        "732557b478af2a8b3497"
+      ],
+      "publicStatements": [
+        {
+          "key": "732557b478af2a8b3497",
+          "actor": "亚马逊云科技",
+          "url": "https://aws.amazon.com/blogs/machine-learning/introducing-support-for-new-effects-with-amazon-bedrock-guardrails-in-amazon-bedrock-agentcore-policy-authoring/",
+          "sourcePublishedAt": "2026-12-15T19:38:01+00:00"
+        }
+      ],
+      "searchObservations": [],
+      "sourcePublishedAt": "2026-12-15T19:38:01+00:00",
+      "importance": "C",
+      "sourceBrief": {
+        "feed": "aws-ml",
+        "title": "Introducing support for new effects with Amazon Bedrock Guardrails in Amazon Bedrock AgentCore Policy authoring",
+        "translated": true,
+        "checkedAt": "2026-12-15T21:13:08+00:00",
+        "fingerprint": "b90d5da38b3843ebd0b94f658579939e423da9cc7e3fb081f02d63b9f8ae85b8"
+      },
+      "contentId": "voice--voices-20261215t21z-4",
+      "legacySection": 4
+    }
+  ],
+  "headline": "在 Google 流程音乐中引入 Lyria 4",
+  "summary": "本期还关注「美国国家航空航天局肯尼迪分局的Egret」、「诺阿学术伙伴关系方案纪念何塞·塞拉诺议员的遗产。」、「在亚马逊的Bedrok Guardrails公司推出对新效果的支持 Amazon Bedrok Agent Core Policy 作者」。",
+  "glossary": []
+}
