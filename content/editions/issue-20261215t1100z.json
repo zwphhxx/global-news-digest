@@ -1,0 +1,72 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261215t1100z",
+  "label": "12月15日 19:00",
+  "windowStart": "2026-12-15T10:17:00+00:00",
+  "windowEnd": "2026-12-15T11:00:00+00:00",
+  "publishedAt": "2026-12-15T11:00:04+00:00",
+  "stories": [
+    {
+      "id": "ecb-governing-council-three-appointments-opinion-20261214",
+      "title": "欧洲央行理事会对新行长及两名执委人选无异议",
+      "level": "B",
+      "channel": "宏观经济",
+      "region": "欧洲",
+      "source": "欧洲中央银行",
+      "url": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.pr261214_1~0cab69b29f.en.html",
+      "event": "2026-12-14",
+      "reported": "2026-12-14",
+      "crossWindow": true,
+      "summary": "欧洲央行理事会通过咨询意见，对巴勃罗·埃尔南德斯·德科斯出任行长，以及洛朗丝·布恩和马库斯·布伦纳迈尔加入执行委员会的人选无异议。",
+      "update": "欧洲央行理事会已完成自身的咨询意见。",
+      "status": "欧洲议会仍需发表意见，正式任命由欧洲理事会作出。",
+      "evidence": "欧洲央行原文确认咨询意见和拟就任日期；路透社此前报道了三名人选。",
+      "sources": [
+        {
+          "name": "路透社｜此前提名",
+          "url": "https://www.reuters.com/world/europe/spains-de-cos-set-be-nominated-by-eu-leaders-new-head-ecb-2026-11-26/"
+        }
+      ],
+      "sections": [
+        {
+          "title": "央行理事会通过咨询意见",
+          "paragraphs": [
+            "欧洲央行12月14日公布，理事会认为三位候选人符合欧盟条约规定的货币或银行业专业经验要求。德科斯现任国际清算银行总经理，布恩负责桑坦德在法国的企业与投资银行业务，布伦纳迈尔是普林斯顿大学经济学教授。"
+          ],
+          "sourceUrls": [
+            "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.pr261214_1~0cab69b29f.en.html",
+            "https://www.reuters.com/world/europe/spains-de-cos-set-be-nominated-by-eu-leaders-new-head-ecb-2026-11-26/"
+          ]
+        },
+        {
+          "title": "正式任命仍有后续程序",
+          "paragraphs": [
+            "在欧洲议会发表意见后，欧洲理事会作出任命。如获任命，布恩拟于2027年1月4日就任，德科斯拟于2月8日接替拉加德，布伦纳迈尔拟于6月1日就任。"
+          ],
+          "sourceUrls": [
+            "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.pr261214_1~0cab69b29f.en.html"
+          ]
+        }
+      ]
+    }
+  ],
+  "story_ids": [
+    "ecb-governing-council-three-appointments-opinion-20261214"
+  ],
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 1,
+    "C": 0
+  },
+  "total": 1,
+  "crossWindowCount": 1,
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 1
+  },
+  "coverage": {
+    "status": "partial",
+    "watermarkAdvanced": false
+  }
+}
