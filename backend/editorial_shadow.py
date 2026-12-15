@@ -7,18 +7,19 @@ from pathlib import Path
 import sqlite3
 
 from .editorial_gaps import gap_summary
-from .major_filter import DISPOSITIONS, URGENT, dispositions, receipt
+from .major_filter import DISPOSITIONS, URGENT, can_hold, dispositions, receipt
 from .major_review import recent_archives, select_new
 from .source_radar import FEEDS
 
 
-def observe(db, report, editions, *, assess=dispositions):
+def observe(db, report, editions, *, assess=dispositions, routing=False):
     now = datetime.fromisoformat(report["asOf"]).astimezone(timezone.utc)
     eligible = [row for row in report["candidates"]
                 if row.get("reviewPriority") in ("S", "A") or URGENT.search(row["title"])]
     rows = select_new(eligible, [], [], editions)
     result = gap_summary(report, FEEDS, now)
-    result.update(status="no_candidates", runId=os.getenv("GITHUB_RUN_ID"), candidateCount=len(rows), results=[])
+    result.update(status="no_candidates", runId=os.getenv("GITHUB_RUN_ID"), inboxAsOf=report["asOf"],
+                  candidateCount=len(rows), results=[])
     hour = now.strftime("%Y-%m-%dT%H")
     with db:
         db.execute("CREATE TABLE IF NOT EXISTS editorial_shadow(hour TEXT PRIMARY KEY)")
@@ -27,7 +28,7 @@ def observe(db, report, editions, *, assess=dispositions):
         started, = db.execute("SELECT started FROM editorial_shadow_window WHERE id=1").fetchone()
         stop = datetime.fromisoformat(started) + timedelta(hours=24)
         result.update(windowStart=started, windowEnd=stop.isoformat())
-        if now >= stop:
+        if now >= stop and not routing:
             return {**result, "status": "observation_ended"}
         if not rows:
             return result
@@ -40,7 +41,7 @@ def observe(db, report, editions, *, assess=dispositions):
     for item in assessed:
         original = originals[item["id"]]
         item.update(url=original["url"], published=original["published"], title=original["title"])
-    proposed = sum(row["decision"] in DISPOSITIONS[:2] for row in assessed)
+    proposed = sum(can_hold(originals[row["id"]], row) for row in assessed)
     examined = sum(row["decision"] in DISPOSITIONS for row in assessed)
     unavailable = sum(row["decision"] == "review_unavailable" for row in assessed)
     result.update(status="unavailable" if unavailable else "observed", examined=examined,
@@ -53,10 +54,11 @@ def main():
     parser.add_argument("--inbox", type=Path, required=True)
     parser.add_argument("--state", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--routing", action="store_true")
     args = parser.parse_args()
     report = json.loads(args.inbox.read_bytes())
     with sqlite3.connect(args.state) as db:
-        result = observe(db, report, recent_archives(Path("content/editions")))
+        result = observe(db, report, recent_archives(Path("content/editions")), routing=args.routing)
     args.out.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n")
     print("Editorial shadow", {key: result.get(key) for key in
                                ("status", "candidateCount", "examined", "wouldHold", "wouldAvoidWake")})

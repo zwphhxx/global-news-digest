@@ -49,13 +49,14 @@ class OptimizationChecks(TestCase):
 
     def test_shadow_counts_whole_batch_wakes_and_limits_hourly_calls(self):
         now = datetime(2026, 12, 14, 12, tzinfo=timezone.utc)
-        rows = [dict(id=str(i), title=f"Announcement {i}", url=f"https://example.com/{i}",
+        rows = [dict(id=str(i), title=f"Weekly agenda {i}", url=f"https://example.com/{i}",
                      published=now.isoformat(), reviewPriority="A") for i in range(2)]
         inbox = dict(asOf=now.isoformat(), candidates=rows)
         with sqlite3.connect(":memory:") as db:
             result = observe(db, inbox, [], assess=lambda rows: [
-                dict(id=rows[0]["id"], decision="routine_calendar"),
-                dict(id=rows[1]["id"], decision="refer"),
+                dict(id=rows[0]["id"], grade="A", decision="routine_calendar",
+                     excerptSha256="a" * 64, quoteSha256="b" * 64),
+                dict(id=rows[1]["id"], grade="A", decision="refer"),
             ])
             self.assertEqual(result["wouldHold"], 1)
             self.assertFalse(result["wouldAvoidWake"])

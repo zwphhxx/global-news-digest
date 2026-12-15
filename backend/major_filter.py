@@ -12,6 +12,12 @@ URGENT = re.compile(
     r"\bwar\b|missile|strike|casualt|fatal|hostage|terror|hurricane|wildfire|flood|"
     r"央行|地震|紧急|伤亡|停火|爆炸|海啸|撤离|火灾|制裁|导弹|袭击|传染|洪水|遇难|死亡|叛乱", re.I)
 DISPOSITIONS = ("routine_calendar", "routine_commentary", "refer")
+# Automated holds require a routine format in the title as well as the model's
+# sourced judgement. This excludes opinion about concrete developments by default.
+ROUTINE_FORMAT = {
+    "routine_calendar": re.compile(r"\b(?:events? calendar|weekly agenda|meeting schedule|diary dates)\b|日程安排|活动日历|例行议程", re.I),
+    "routine_commentary": re.compile(r"^(?:opinion|commentary|editorial)\s*[:：]|^评论[:：]", re.I),
+}
 RESULT = {"type": "object", "properties": {
     "index": {"type": "integer"}, "decision": {"type": "string", "enum": list(DISPOSITIONS)},
     "quote": {"type": "string"},
@@ -67,6 +73,7 @@ def assess(evidence):
 def dispositions(rows, *, fetch=fetch_article, classify=assess):
     reasons = {row["id"]: "protected" for row in rows}
     drafts = {}
+    quotes = {}
     eligible = [row for row in rows if row.get("reviewPriority") == "A" and not row.get("revised")
                 and not URGENT.search(row["title"])]
     evidence, eligible = [], eligible[:12]
@@ -88,6 +95,8 @@ def dispositions(rows, *, fetch=fetch_article, classify=assess):
                 eligible_to_hold = (result["decision"] in DISPOSITIONS[:2] and
                                     25 <= len(quote) <= 220 and quote in candidate["text"])
                 reasons[candidate["id"]] = result["decision"] if eligible_to_hold else "refer"
+                if eligible_to_hold:
+                    quotes[candidate["id"]] = sha256(quote.encode()).hexdigest()
                 draft, check = result.get("draft", "").strip(), result.get("nextCheck", "").strip()
                 if (result["decision"] == "refer" and 25 <= len(quote) <= 220 and quote in candidate["text"]
                         and 25 <= len(draft) <= 220 and 4 <= len(check) <= 120
@@ -99,6 +108,17 @@ def dispositions(rows, *, fetch=fetch_article, classify=assess):
             for candidate in evidence:
                 reasons[candidate["id"]] = "review_unavailable"
             drafts.clear()
+            quotes.clear()
     documents = {row["id"]: sha256(row["text"].encode()).hexdigest() for row in evidence}
     return [{"id": row["id"], "grade": row.get("reviewPriority"), "decision": reasons[row["id"]],
-             "excerptSha256": documents.get(row["id"]), "draft": drafts.get(row["id"])} for row in rows]
+             "excerptSha256": documents.get(row["id"]), "quoteSha256": quotes.get(row["id"]),
+             "draft": drafts.get(row["id"])} for row in rows]
+
+
+def can_hold(row, decision):
+    fmt = ROUTINE_FORMAT.get(decision.get("decision"))
+    return bool(fmt and row.get("reviewPriority") == decision.get("grade") == "A" and not row.get("revised")
+                and not URGENT.search(row["title"]) and fmt.search(row["title"])
+                and all(row[key] == decision.get(key) for key in ("id", "title", "url", "published"))
+                and all(isinstance(decision.get(key), str) and re.fullmatch(r"[a-f0-9]{64}", decision[key])
+                        for key in ("excerptSha256", "quoteSha256")))
