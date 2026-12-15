@@ -54,6 +54,11 @@ jobs:
               matching=[s["batch"] for s in signals if s["kind"]=="major" and t<=timestamp(s["at"])<t+timedelta(minutes=35)]
               results.append(dict(slot=local, eligibleExistingMajorSignals=matching, wouldMerge=bool(matching)))
           print("FOCUS_HISTORICAL_REPLAY", json.dumps(results))
+          replay=json.load(open("acceptance/report.json"))
+          assert not replay["observationErrors"], replay["observationErrors"]
+          assert replay["apiUsage"]["runsWithUsage"] > 0
+          assert replay["totalValidSignals"] > 0
+          assert replay["hoursWithSuccessfulDispatchInbox"] > 0
           PY
       - uses: actions/upload-artifact@v4
         if: always() && hashFiles('acceptance/report.json') != ''

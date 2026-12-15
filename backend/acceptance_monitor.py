@@ -36,14 +36,19 @@ def pages(repo, path):
     return gh_json("--paginate", "--slurp", f"repos/{repo}/{path}")
 
 
-def runs(repo, start, end):
+def runs(repo, start, end, errors):
     interval = (start - timedelta(hours=2)).isoformat() + ".." + end.isoformat()
     params = urlencode(dict(branch="main", created=interval, per_page=100))
     out = []
     for workflow in WORKFLOWS:
-        for page in pages(repo, f"actions/workflows/{workflow}/runs?{params}"):
-            for run in page["workflow_runs"]:
-                out.append(dict(run, lane=workflow))
+        if workflow == "gnd-focus-fallback.yml" and end <= START:
+            continue
+        try:
+            for page in pages(repo, f"actions/workflows/{workflow}/runs?{params}"):
+                for run in page["workflow_runs"]:
+                    out.append(dict(run, lane=workflow))
+        except (OSError, ValueError, KeyError, subprocess.SubprocessError) as exc:
+            errors.append(f"workflow_api:{workflow}:{type(exc).__name__}")
     return out
 
 
@@ -282,7 +287,7 @@ def main():
     else:
         repo = os.environ["GITHUB_REPOSITORY"]
         try:
-            workflow_runs = runs(repo,start,end)
+            workflow_runs = runs(repo,start,end,errors)
             with ThreadPoolExecutor(max_workers=5) as pool:
                 receipts = list(pool.map(lambda run:gather_run(repo,run,args.cache), workflow_runs))
         except (OSError, ValueError, KeyError, subprocess.SubprocessError) as exc:
