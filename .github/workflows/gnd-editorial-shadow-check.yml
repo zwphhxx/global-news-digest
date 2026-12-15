@@ -2,12 +2,13 @@ name: GND editorial shadow check
 on:
   workflow_dispatch:
   push:
-    branches: [codex/gnd-editorial-shadow]
+    branches: [codex/gnd-editorial-shadow, codex/gnd-major-routing-gate]
     paths:
       - '.github/workflows/gnd-editorial-shadow-check.yml'
       - 'backend/editorial_shadow.py'
       - 'backend/major_filter.py'
       - 'backend/desk_reconcile.py'
+      - 'backend/review_routing.py'
 permissions:
   contents: read
 jobs:
@@ -29,6 +30,7 @@ jobs:
           import subprocess
           from pathlib import Path
           from backend.major_filter import dispositions, DISPOSITIONS, receipt
+          from backend.review_routing import partition
 
           def git(*args):
               return subprocess.check_output(['git', *args], text=True)
@@ -42,16 +44,20 @@ jobs:
               if batch.get('test') or name != str(batch.get('batch')) + '.json' or not batch.get('leads'):
                   continue
               assessed = dispositions(batch['leads'])
-              held = [row for row in assessed if row['decision'] in DISPOSITIONS[:2]]
-              if not all(row['grade'] == 'A' and row['excerptSha256'] for row in held):
-                  raise SystemExit('Unsafe suppression proposal')
+              originals = {lead['id']: lead for lead in batch['leads']}
+              for row in assessed:
+                  row.update({key: originals[row['id']][key] for key in ('title', 'url', 'published')})
+              result = receipt(assessed)
+              _, held = partition(batch['leads'], dict(status='observed', runId=batch['batch'],
+                                                       inboxAsOf='replay', results=result),
+                                  run_id=batch['batch'], as_of='replay')
               totals['batches'] += 1
               totals['candidates'] += len(assessed)
               totals['examined'] += sum(row['decision'] in DISPOSITIONS for row in assessed)
               totals['wouldHold'] += len(held)
               totals['drafts'] += sum(row['draft'] is not None for row in assessed)
               totals['wouldAvoidWake'] += len(held) == len(assessed)
-              batches.append({'batch': batch['batch'], 'results': receipt(assessed)})
+              batches.append({'batch': batch['batch'], 'results': result, 'held': [row['id'] for row in held]})
               if totals['batches'] == 3:
                   break
           Path('shadow-replay.json').write_text(json.dumps(dict(totals=totals, batches=batches), ensure_ascii=False))

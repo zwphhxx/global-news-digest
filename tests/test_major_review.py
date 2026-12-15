@@ -1,6 +1,7 @@
 import unittest
 
 from backend.major_review import select_new
+from backend.review_routing import partition
 
 
 class MajorReview(unittest.TestCase):
@@ -18,3 +19,20 @@ class MajorReview(unittest.TestCase):
                 "url": "https://example.org/report"}
         archived = {"stories": [{"title": "地震通报", "url": lead["url"], "reportedAt": lead["published"]}]}
         self.assertEqual(select_new([lead], [], [], [archived]), [])
+
+    def test_gate_requires_bound_evidence_and_protects_material_updates(self):
+        stamp = "2026-12-14T12:30:00Z"
+        lead = {"id": "routine", "title": "Weekly agenda", "published": stamp,
+                "url": "https://example.org/agenda", "reviewPriority": "A"}
+        vote = {**lead, "grade": "A", "decision": "routine_calendar", "excerptSha256": "a" * 64,
+                "quoteSha256": "b" * 64}
+        result = {"status": "observed", "runId": "123", "inboxAsOf": stamp, "results": [vote]}
+        self.assertEqual(partition([lead], result, run_id="123", as_of=stamp), ([], [lead]))
+        rejected = [dict(lead, reviewPriority="S"), dict(lead, revised=True),
+                    dict(lead, title="Weekly agenda and earthquake response"),
+                    dict(lead, url="https://example.org/other"), dict(lead, title="A new law was adopted")]
+        for row in rejected:
+            with self.subTest(row=row):
+                self.assertEqual(partition([row], result, run_id="123", as_of=stamp), ([row], []))
+        self.assertEqual(partition([lead], result, run_id="124", as_of=stamp), ([lead], []))
+        self.assertEqual(partition([lead], dict(result, status="unavailable"), run_id="123", as_of=stamp), ([lead], []))

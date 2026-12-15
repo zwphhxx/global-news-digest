@@ -169,10 +169,14 @@ jobs:
         env:
           GND_KIMI_API_KEY: ${{ secrets.GND_KIMI_API_KEY }}
           GND_KIMI_REGION: ${{ vars.GND_KIMI_REGION }}
-        run: >-
-          python3 -m backend.editorial_shadow
-          --inbox outbox/reading/inbox.json --state .reading-state/inbox.sqlite
-          --out outbox/reading/editorial-shadow.json
+          FILTER_ENABLED: ${{ vars.GND_MAJOR_FILTER_ENABLED }}
+        run: |
+          args=()
+          if [[ "$FILTER_ENABLED" == true && "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
+            args+=(--routing)
+          fi
+          python3 -m backend.editorial_shadow --inbox outbox/reading/inbox.json \
+            --state .reading-state/inbox.sqlite --out outbox/reading/editorial-shadow.json "${args[@]}"
       - uses: actions/upload-artifact@v4
         if: hashFiles('outbox/reading/editorial-shadow.json') != ''
         with:
@@ -264,16 +268,25 @@ jobs:
         with:
           name: editorial-inbox-${{ github.run_id }}-${{ github.run_attempt }}
           path: desk
+      - uses: actions/download-artifact@v4
+        if: github.event_name == 'workflow_dispatch' && vars.GND_MAJOR_FILTER_ENABLED == 'true' && !inputs.test_signal
+        continue-on-error: true
+        with:
+          name: editorial-shadow-${{ github.run_id }}-${{ github.run_attempt }}
+          path: desk/shadow
       - name: Route serious leads to independent review
         if: github.event_name == 'workflow_dispatch'
         env:
           GH_TOKEN: ${{ github.token }}
           TEST_SIGNAL: ${{ inputs.test_signal }}
+          FILTER_ENABLED: ${{ vars.GND_MAJOR_FILTER_ENABLED }}
         run: |
           python3 - <<'PY'
           import json, os, subprocess, sys
           from pathlib import Path
-          leads = json.loads(Path('desk/inbox.json').read_text())['candidates']
+          from backend.review_routing import partition
+          inbox = json.loads(Path('desk/inbox.json').read_text())
+          leads = inbox['candidates']
           test = os.getenv('TEST_SIGNAL') == 'true'
           import re
           urgent = re.compile(r'earthquake|tsunami|evacuat|outbreak|explosion|ceasefire|killed|emergency|央行|地震|紧急|伤亡|停火|爆炸', re.I)
@@ -289,6 +302,9 @@ jobs:
               return subprocess.check_output(['gh', *args], text=True).strip()
           def git(*args):
               return subprocess.check_output(['git', *args], text=True).strip()
+          pr = json.loads(gh('pr','view','80','--json','state,headRefName,baseRefName,isDraft,isCrossRepository'))
+          if pr != dict(state='OPEN',headRefName=branch,baseRefName='main',isDraft=True,isCrossRepository=False):
+              raise SystemExit('Review PR unavailable')
           gh('auth','setup-git')
           base = 'https://github.com/' + os.environ['GITHUB_REPOSITORY'] + '.git'
           if git('ls-remote','--heads',base,'refs/heads/'+branch):
@@ -301,7 +317,14 @@ jobs:
           seen = previous.get('seen',[])
           recent_batches = recent_archives(Path('batches')) if not test else []
           new = [] if test else select_new(rows, seen, recent_batches, editions)
-          print(f'Major review candidates={len(rows)} new={len(new)}')
+          routine = []
+          if new and os.getenv('FILTER_ENABLED') == 'true':
+              try:
+                  shadow = json.loads(Path('desk/shadow/editorial-shadow.json').read_text())
+              except (OSError, ValueError):
+                  shadow = {}
+              new, routine = partition(new, shadow, run_id=os.environ['GITHUB_RUN_ID'], as_of=inbox['asOf'])
+          print(f'Major review candidates={len(rows)} referred={len(new)} routine={len(routine)}')
           if not new and not test:
               exit()
           if new or test:
@@ -314,9 +337,6 @@ jobs:
               git('add',str(path),str(batch_path))
               git('-c','user.name=github-actions[bot]','-c','user.email=41898282+github-actions[bot]@users.noreply.github.com','commit','-m','Queue editorial review')
               git('push',base,'HEAD:refs/heads/'+branch)
-          pr = json.loads(gh('pr','view','80','--json','state,headRefName,baseRefName,isDraft,isCrossRepository'))
-          if pr != dict(state='OPEN',headRefName=branch,baseRefName='main',isDraft=True,isCrossRepository=False):
-              raise SystemExit('Review PR unavailable')
           if new or test:
               print(gh('pr','comment','80','--body','GND_SIGNAL '+os.environ['GITHUB_RUN_ID']))
           PY
