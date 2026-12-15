@@ -1,0 +1,26 @@
+name: GND incremental focus backup
+on:
+  schedule:
+    - cron: '28,58 8,15 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+  actions: read
+concurrency:
+  group: gnd-reading-inbox
+  cancel-in-progress: false
+jobs:
+  focus:
+    if: github.ref == 'refs/heads/main' && github.run_attempt == 1 && vars.GND_FOCUS_DISABLED != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Queue missing focus slot only
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GND_FOCUS_DISABLED: ${{ vars.GND_FOCUS_DISABLED }}
+        run: python3 -m backend.focus_review

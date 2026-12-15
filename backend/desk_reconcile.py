@@ -155,7 +155,7 @@ class Reconcile:
             body = subprocess.check_output(["git", "show", f"{commit}:major-review.json"], timeout=10)
             batch = json.loads(body)
             filename = f'{batch.get("batch")}.json'
-            if filename in missing and (batch.get("test") is True or batch.get("leads")):
+            if filename in missing and (batch.get("test") is True or batch.get("leads") or batch.get("focus")):
                 recovered[filename] = "test" if batch.get("test") is True else "original_snapshot"
             if recovered.keys() == missing:
                 break
