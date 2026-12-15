@@ -60,21 +60,27 @@ def company_event(doc):
         'title（公司名开头）、paragraphs（2至4个中文段落，写新增事实、业务影响和待确认事项）、'
         'quote（从正文逐字复制连续一段英文证据，至少30至最多300字符。不能省略、改写或拼接）。'
         '数字和货币保留原文表达如 $74.36 billion，不得换算。区分签约和交割、预测与实现。'
+        '若提供 SEC acceptanceTime，它只说明监管系统收到公告的时刻，交易发生日及报告日期以正文为准。'
         '纯营销或评论不写。不要使用网址、Markdown、引文标记。', doc)
     if not isinstance(draft.get("paragraphs"), list) or draft.get("published", day.isoformat()) != day.isoformat():
         return None
     draft.update(published=day.isoformat(), dateLine=dateline)
     copy = "\n".join([draft["title"], *draft["paragraphs"]])
+    if doc.get("acceptanceTime") and "SEC filing acceptance:" in (draft.get("quote") or ""):
+        return None
     if not supported("company-original", raw, copy, draft.get("quote")):
         return None
+    sources = [{"url": doc["url"], "label": doc["issuer"], "role": "primary"}]
+    if acceptance_source := doc.get("acceptanceSource"):
+        sources.append({"url": acceptance_source, "label": "SEC EDGAR 受理记录", "role": "regulatory"})
     return {**{k: draft[k] for k in ("eventId", "title", "paragraphs", "published", "dateLine")},
             "publicationTimeSource": doc["url"], "searchTerms": [doc["issuer"]],
-            "sources": [{"url": doc["url"], "label": doc["issuer"], "role": "primary"}]}
+            "sources": sources}
 
 
 def originals(history, start, end, *, lookback=24, exact_time=False):
     from concurrent.futures import ThreadPoolExecutor
-    from company_source_intake import collect, FEEDS
+    from company_source_intake import collect, collect_edgar, FEEDS
     from company_reports import safe_document, dated_primary, make_sections
     seen = {safe_document(s["url"]) for r in history for row in r["sections"] for s in row["sources"]}
     with ThreadPoolExecutor(max_workers=4) as pool:
@@ -83,10 +89,13 @@ def originals(history, start, end, *, lookback=24, exact_time=False):
     rows = []
     if exact_time:
         docs = [doc for doc in docs if doc.get("dateSource") == doc["url"]]
+    if len(docs) < 3:
+        docs.extend(collect_edgar(start, end, seen | {safe_document(doc["url"]) for doc in docs},
+                                  limit=min(2, 3 - len(docs))))
     for d in docs[:3]:
         try:
             item = company_event(d)
-            keys = {safe_document(d["url"])}
+            keys = {safe_document(d["url"]), safe_document(d.get("acceptanceSource"))} - {""}
             if item and dated_primary(item, keys):
                 if exact_time:
                     # Catch-up requires a timestamp printed on the original itself.

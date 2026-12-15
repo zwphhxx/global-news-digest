@@ -33,6 +33,9 @@ FEEDS = (
 USER_AGENT = "GlobalNewsDigest evidence collection (https://github.com/zwphhxx/global-news-digest)"
 MAX_DOCUMENT = 5_000_000
 MAX_FEED = 500_000
+EDGAR_ISSUERS = {"0000789019": "Microsoft", "0001018724": "Amazon", "0001045810": "NVIDIA",
+                 "0001326801": "Meta Platforms", "0000909832": "Costco"}
+EDGAR_FORMS = {"8-K", "10-Q", "10-K", "6-K", "20-F"}
 FHB_LIST = "https://ir.fhb.com/news-releases"
 FHB_NEWSROOM = "https://www.fhb.com/en/about-us/newsroom"
 FHB_LINK = re.compile(
@@ -108,6 +111,49 @@ def read_original(url):
     else:
         raise ValueError("Unsupported original format")
     return normalized(body), sha256(raw).hexdigest(), timestamp
+
+
+def edgar_candidates(cik, start, end):
+    metadata_url = f"https://data.sec.gov/submissions/CIK{cik}.json"
+    raw, _, _ = fetch(metadata_url, MAX_DOCUMENT)
+    filing = json.loads(raw)
+    if str(filing["cik"]).zfill(10) != cik:
+        raise ValueError("EDGAR submission returned another issuer")
+    recent = filing["filings"]["recent"]
+    for form, stamp, accession, document in zip(*(recent[k][:40] for k in
+            ("form", "acceptanceDateTime", "accessionNumber", "primaryDocument"))):
+        if (form not in EDGAR_FORMS or not re.fullmatch(r"\d{10}-\d{2}-\d{6}", accession)
+                or not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_.-]*\.html?", document, re.I)):
+            continue
+        accepted = datetime.fromisoformat(stamp)
+        if accepted.tzinfo and start <= accepted < end:
+            archive = f"https://www.sec.gov/Archives/edgar/data/{int(cik)}/{accession.replace('-', '')}"
+            yield {"issuer": EDGAR_ISSUERS[cik], "url": f"{archive}/{document}",
+                   "acceptanceSource": f"{archive}/{accession}-index.html", "form": form,
+                   "publishedAt": accepted.isoformat(), "acceptanceTime": accepted.isoformat()}
+
+
+def collect_edgar(start, end, known, limit=2):
+    from company_reports import safe_document
+
+    accepted = []
+    for cik, issuer in EDGAR_ISSUERS.items():
+        try:
+            for row in edgar_candidates(cik, start, end):
+                if safe_document(row["url"]) in known:
+                    continue
+                body, digest, _ = read_original(row["url"])
+                anchor = body.casefold().find(issuer.casefold())
+                if anchor < 0 or len(body) < 300:
+                    continue
+                prefix = f'SEC filing acceptance: {row["acceptanceTime"]}. Form {row["form"]}. '
+                accepted.append({**row, "sourceSha256": digest, "excerpt": prefix + body[anchor:anchor + 6300]})
+                if len(accepted) >= limit:
+                    return accepted
+        except (OSError, KeyError, TypeError, ValueError, subprocess.SubprocessError) as error:
+            print("EDGAR issuer unavailable", issuer, type(error).__name__, flush=True)
+    print("EDGAR original filings captured", len(accepted), flush=True)
+    return accepted
 
 
 def candidates(feed, start, end):
