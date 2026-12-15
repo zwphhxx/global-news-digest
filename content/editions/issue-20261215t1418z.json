@@ -1,0 +1,179 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261215t1418z",
+  "windowStart": "2026-12-15T14:07:00+00:00",
+  "windowEnd": "2026-12-15T14:18:00+00:00",
+  "publishedAt": "2026-12-15T14:18:00+00:00",
+  "label": "12月15日 22:18",
+  "counts": {
+    "S": 1,
+    "A": 0,
+    "B": 0,
+    "C": 0
+  },
+  "total": 1,
+  "story_ids": [
+    "india-chinakuri-coal-mine-blast-rescue-20261215"
+  ],
+  "stories": [
+    {
+      "id": "india-chinakuri-coal-mine-blast-rescue-20261215",
+      "level": "S",
+      "channel": "社会、文化与公共政策",
+      "region": "印度",
+      "title": "印度西孟加拉邦煤矿爆炸后持续救援，约40至50余人恐仍被困",
+      "summary": "印度煤炭部称，西孟加拉邦库尔蒂附近Chinakuri 3号地下煤矿12月13日晚发生爆炸，初步估计约40人被困；12月15日的企业救援公报及独立报道则称，救援人员正向地下32层事故区域推进，但政府、企业官员对被困人数和死亡人数仍有约40人、51人或57人以及1至2人死亡等不同口径。通风恢复、甲烷等有害气体和远距离地下作业限制了推进速度，现阶段不宜采用单一伤亡数字。",
+      "source": "印度煤炭部、Associated Press、The Indian Express",
+      "url": "https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=2349197&lang=2&reg=48",
+      "reported": "2026-12-15",
+      "reportedAt": "2026-12-15T13:58:16Z",
+      "event": "西孟加拉邦Chinakuri 3号地下煤矿爆炸后的持续救援",
+      "topic": {
+        "id": "india-chinakuri-mine-blast",
+        "label": "印度Chinakuri煤矿爆炸与救援"
+      },
+      "eventIdentity": {
+        "subject": "印度西孟加拉邦库尔蒂Chinakuri 3号地下煤矿",
+        "action": "爆炸后多部门开展地下救援和恢复通风",
+        "date": "2026-12-13",
+        "sourceUrl": "https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=2349197&lang=2&reg=48"
+      },
+      "updateId": "india-chinakuri-rescue-progress-20261215-0600ist",
+      "status": "救援仍在进行，尚未确认所有被困人员位置和最终伤亡；官方及企业相关人员公开数字不一致。",
+      "update": "印度煤炭部动员空军、国家灾害响应部队和多家煤企专业救援队；12月15日晨间企业公报称，通风已推进至地下27层，救援目标区域位于32层，21支队伍曾进入矿井。",
+      "watch": "救援队是否抵达32层事故区域；被困、获救和死亡人数的统一官方确认；有害气体监测和救援人员伤情；爆炸原因、矿井运营主体与安全责任调查；是否启动停产、赔偿或刑事及行政程序。",
+      "impactScope": "目前可以确认的是地下矿井发生爆炸、中央与邦政府协调救援以及大量人员可能被困。煤炭部最初称约40人，后续报道援引不同官员给出51或57人，被确认死亡人数也有1人与2人两种说法；这些数字在统一名单公布前均属动态口径。",
+      "impact": "事故区域距入口超过2公里、地下约340米，且需要先恢复通风并降低甲烷和其他有害气体浓度，增加救援时间和二次伤害风险。若被困规模得到确认，这将成为印度近年来严重矿难之一，并可能引发对私营运营安排、通风系统和井下人员登记的系统性调查。",
+      "background": "Chinakuri 3号矿井位于国有东方煤田公司区域内，由私人矿山开发运营商负责运行。印度煤炭部称事故发生于12月13日晚；初步判断和媒体报道提到甲烷积聚，但最终起因尚未由事故调查确认。该矿1958年曾发生造成大量人员死亡的爆炸，历史记录不代表本次事故原因相同。",
+      "why": "数十人可能仍困在深层地下矿区，救援已持续超过一天并受到可燃、有害气体限制，属于正在发展的重大公共安全事件，达到S级。",
+      "evidence": "印度煤炭部原文确认事故地点、约40人的初步被困估计、空军与国家灾害响应部队等救援力量及专家委员会。Associated Press独立报道核对了救援推进、通风与有害气体限制，并明确指出各方伤亡数字冲突；The Indian Express依据现场和企业公报补充了地下距离、27层至32层的推进状态及救援人员不适送医情况。",
+      "frontPage": {
+        "scope": "international",
+        "reason": "数十人可能被困深层地下，救援受甲烷和通风条件限制，伤亡仍可能扩大。",
+        "material": true,
+        "systemic": true
+      },
+      "glossary": [
+        {
+          "term": "矿山救援",
+          "aliases": [
+            "Mine rescue"
+          ],
+          "definition": "在地下矿井发生爆炸、火灾、坍塌或有毒气体事故后，由受过专门训练的队伍实施通风、气体检测、搜救和撤离的应急行动。",
+          "url": "https://en.wikipedia.org/wiki/Mine_rescue"
+        },
+        {
+          "term": "甲烷",
+          "aliases": [
+            "Methane"
+          ],
+          "definition": "一种无色、易燃气体，可在煤层和地下矿井中积聚；达到一定浓度并遇到火源时可能爆炸，也会因挤占氧气增加窒息风险。",
+          "url": "https://en.wikipedia.org/wiki/Methane"
+        }
+      ],
+      "photo": {
+        "kind": "reference-photo",
+        "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Flag_of_India.svg",
+        "width": 750,
+        "height": 500,
+        "alt": "印度国旗",
+        "label": "资料图 · 印度国旗（非事故矿井现场）",
+        "credit": "Public domain／Wikimedia Commons",
+        "license": "公有领域",
+        "licenseUrl": "https://commons.wikimedia.org/wiki/File:Flag_of_India.svg",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Flag_of_India.svg",
+        "sourceUrl": "https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=2349197&lang=2&reg=48"
+      },
+      "sources": [
+        {
+          "name": "印度煤炭部｜Chinakuri 3号矿井爆炸救援通报",
+          "url": "https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=2349197&lang=2&reg=48"
+        },
+        {
+          "name": "Associated Press｜救援进展与伤亡口径冲突",
+          "url": "https://apnews.com/article/663ea8e596690cf77f04656b5598c39f"
+        },
+        {
+          "name": "The Indian Express｜地下救援与现场进展",
+          "url": "https://indianexpress.com/article/cities/kolkata/asansol-kulti-eastern-coalfields-poison-gas-methane-mine-57-trapped-11006198/lite/"
+        }
+      ],
+      "contextSources": {
+        "background": [
+          "https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=2349197&lang=2&reg=48",
+          "https://apnews.com/article/663ea8e596690cf77f04656b5598c39f"
+        ],
+        "why": [
+          "https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=2349197&lang=2&reg=48",
+          "https://apnews.com/article/663ea8e596690cf77f04656b5598c39f"
+        ],
+        "impactScope": [
+          "https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=2349197&lang=2&reg=48",
+          "https://apnews.com/article/663ea8e596690cf77f04656b5598c39f"
+        ],
+        "impact": [
+          "https://apnews.com/article/663ea8e596690cf77f04656b5598c39f",
+          "https://indianexpress.com/article/cities/kolkata/asansol-kulti-eastern-coalfields-poison-gas-methane-mine-57-trapped-11006198/lite/"
+        ],
+        "evidence": [
+          "https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=2349197&lang=2&reg=48",
+          "https://apnews.com/article/663ea8e596690cf77f04656b5598c39f",
+          "https://indianexpress.com/article/cities/kolkata/asansol-kulti-eastern-coalfields-poison-gas-methane-mine-57-trapped-11006198/lite/"
+        ]
+      },
+      "sections": [
+        {
+          "title": "救援继续向地下32层事故区域推进",
+          "paragraphs": [
+            "印度煤炭部称，西孟加拉邦库尔蒂附近Chinakuri 3号地下煤矿12月13日晚发生爆炸，初步估计约40名工人在井下。中央政府与邦政府协同开展救援，印度空军、国家灾害响应部队以及多家煤企专业救援队已被动员。",
+            "12月15日晨间企业救援公报称，通风已恢复至地下27层，救援人员还需抵达32层事故区域；从矿井入口计算已推进约1190米，事故区域距入口超过2公里、地下约340米。"
+          ],
+          "sourceUrls": [
+            "https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=2349197&lang=2&reg=48",
+            "https://indianexpress.com/article/cities/kolkata/asansol-kulti-eastern-coalfields-poison-gas-methane-mine-57-trapped-11006198/lite/"
+          ]
+        },
+        {
+          "title": "被困和死亡人数尚无统一口径",
+          "paragraphs": [
+            "煤炭部最初通报约40人可能在井下；Associated Press援引邦政府、东方煤田公司及其他官员时，分别出现57人或51人被困、1人或2人死亡的不同数字。差异可能来自人员登记、承包队伍名单和救援进展，但目前没有足够证据解释具体原因。",
+            "因此，现阶段只能确认数十人可能被困并已有死亡报告，不能把任一数字写成最终伤亡。最终人数应以统一名单、救援结果和调查机构公告为准。"
+          ],
+          "sourceUrls": [
+            "https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=2349197&lang=2&reg=48",
+            "https://apnews.com/article/663ea8e596690cf77f04656b5598c39f"
+          ]
+        },
+        {
+          "title": "有害气体和通风条件构成二次风险",
+          "paragraphs": [
+            "独立报道显示，爆炸破坏了主要通风系统，救援人员需要逐段恢复通风、检测空气并建立新鲜空气基地后才能继续深入。甲烷和其他有害气体既可能引发二次爆炸，也可能造成缺氧或中毒。",
+            "The Indian Express报道称，已有救援人员因井下环境不适被送医。后续除人员搜救外，还需核实爆炸原因、通风和气体监测记录、运营主体的安全责任，以及矿井承包人员登记是否完整。"
+          ],
+          "sourceUrls": [
+            "https://apnews.com/article/663ea8e596690cf77f04656b5598c39f",
+            "https://indianexpress.com/article/cities/kolkata/west-bengal-coal-mine-57-workers-trapped-rescuer-kulti-asansol-blast-11006102/"
+          ]
+        }
+      ],
+      "paragraphs": [
+        "印度煤炭部称，西孟加拉邦库尔蒂附近Chinakuri 3号地下煤矿12月13日晚发生爆炸，初步估计约40名工人在井下。中央政府与邦政府协同开展救援，印度空军、国家灾害响应部队以及多家煤企专业救援队已被动员。",
+        "12月15日晨间企业救援公报称，通风已恢复至地下27层，救援人员还需抵达32层事故区域；从矿井入口计算已推进约1190米，事故区域距入口超过2公里、地下约340米。",
+        "煤炭部最初通报约40人可能在井下；Associated Press援引邦政府、东方煤田公司及其他官员时，分别出现57人或51人被困、1人或2人死亡的不同数字。差异可能来自人员登记、承包队伍名单和救援进展，但目前没有足够证据解释具体原因。",
+        "因此，现阶段只能确认数十人可能被困并已有死亡报告，不能把任一数字写成最终伤亡。最终人数应以统一名单、救援结果和调查机构公告为准。",
+        "独立报道显示，爆炸破坏了主要通风系统，救援人员需要逐段恢复通风、检测空气并建立新鲜空气基地后才能继续深入。甲烷和其他有害气体既可能引发二次爆炸，也可能造成缺氧或中毒。",
+        "The Indian Express报道称，已有救援人员因井下环境不适被送医。后续除人员搜救外，还需核实爆炸原因、通风和气体监测记录、运营主体的安全责任，以及矿井承包人员登记是否完整。"
+      ],
+      "crossWindow": true
+    }
+  ],
+  "crossWindowCount": 1,
+  "coverage": {
+    "status": "partial",
+    "watermarkAdvanced": false
+  },
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 1
+  }
+}
