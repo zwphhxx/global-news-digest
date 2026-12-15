@@ -93,10 +93,10 @@ def assess(leads, index, *, read=fetch, judge=model, limit=8):
         return leads, list(receipt.values())
     # Include the published facts only for independently sourced records; bounded.
     shortlist = []
-    for record in list(records.values())[:50]:
-        brief = {k: record[k] for k in ("story", "title", "identity", "grade", "sources")}
-        brief["facts"] = {k: str(record["facts"].get(k, ""))[:800] for k in ("summary", "evidence")}
-        if len(json.dumps(shortlist + [brief], ensure_ascii=False)) > 22000:
+    for record in list(records.values())[:40]:
+        brief = {k: record[k] for k in ("story", "title", "identity", "grade")}
+        brief["facts"] = {k: str(record["facts"].get(k, ""))[:350] for k in ("summary", "evidence")}
+        if len(json.dumps(shortlist + [brief], ensure_ascii=False)) > 12000:
             break
         shortlist.append(brief)
     try:

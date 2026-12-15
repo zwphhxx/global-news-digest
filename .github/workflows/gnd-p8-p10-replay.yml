@@ -27,7 +27,7 @@ jobs:
           from pathlib import Path
           from backend.event_facts import index_editions
           from backend.event_review import assess, protected
-          from backend.feature_desk import pairs, draft_story
+          from backend.feature_desk import pairs, draft_story, read_feature_original, safe_text
           from backend.edition_validation import timestamp, validate_features
 
           def git(*args):
@@ -59,7 +59,11 @@ jobs:
           result["featureQualified"] = 0
           for primary, independent in list(pairs(rows.values()))[:1] + list(pairs(fixed)):
               try:
-                  story = draft_story(primary, independent, [])
+                  documents = [read_feature_original(row) for row in (primary, independent)]
+                  print("FEATURE_SOURCE_STATUS", json.dumps(dict(lengths=[len(d) for d in documents],
+                        safe=[safe_text(d) for d in documents])))
+                  story = draft_story(primary, independent, [], fetch=lambda row:
+                                      documents[0] if row == primary else documents[1])
                   if story:
                       validate_features({"stories":[story]})
                       result["featureQualified"] += 1

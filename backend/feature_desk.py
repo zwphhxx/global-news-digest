@@ -59,6 +59,8 @@ def pairs(leads):
             (len(terms & headline_terms(row["title"])), row)
             for row in secondary
             if (lead.get("reviewPriority") == "A" or row.get("reviewPriority") == "A")
+            and not (PRIMARY[urlsplit(lead["url"]).hostname] == "MIT" and
+                     INDEPENDENT[urlsplit(row["url"]).hostname] == "MIT Technology Review")
             and abs(timestamp(row["published"]) - timestamp(lead["published"])) <= timedelta(hours=16)
         ]
         if candidates:
@@ -143,7 +145,8 @@ def draft_story(lead, independent, archive_titles, *, fetch=read_feature_origina
 def collect_feature(all_leads, archive, now):
     published = {url for edition in archive for story in edition["stories"]
                  for url in [story["url"], *(s.get("url") for s in story.get("sources", []))]}
-    recent = [story["title"] for edition in archive[:30] for story in edition["stories"]][:100]
+    recent = [{key: story.get(key) for key in ("title", "summary", "eventIdentity")}
+              for edition in archive[:30] for story in edition["stories"]][:50]
     available = [row for row in all_leads if row["url"] not in published and
                  now - timedelta(hours=6) < timestamp(row["published"]) <= now]
     for lead, other in pairs(available):

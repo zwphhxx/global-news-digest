@@ -44,14 +44,23 @@ def article(lead, *, allowed_hosts=(), complete=False):
     if complete:
         # Refuse pages with no single article element or truncated extraction.
         articles = re.findall(r'(?is)<article\b[^>]*>(.*?)</article>', html)
-        if len(articles) != 1:
+        if len(articles) == 1:
+            html = articles[0]
+        elif not articles:
+            mains = re.findall(r"(?is)<main\b[^>]*>(.*?)</main>", html)
+            if len(mains) != 1:
+                return ''
+            html = mains[0]
+        else:
             return ''
-        html = articles[0]
+        # Paragraph extraction cannot confirm facts in data tables or paywalls.
+        if re.search(r"(?is)<table\b|paywall|subscriber-only", html):
+            return ''
     text = re.sub(r'(?is)<(script|style|nav|footer|aside)\b.*?</\1>', '',html)
     paragraphs = [clean(p) for p in re.findall(r'(?is)<p\b[^>]*>(.*?)</p>',text)]
     body = ' '.join(p for p in paragraphs if len(p) > (0 if complete else 45))
     if complete:
-        if len(body) > 8000 or re.search(r'continue reading|subscribe to read|read the full|sign in to read', body, re.I):
+        if len(body) > 12000 or re.search(r'continue reading|subscribe to read|read the full|sign in to read', body, re.I):
             return ''
         return body
     return body[:2400]

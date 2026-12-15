@@ -45,8 +45,8 @@ def overview(index):
 def online_facts(index, now, *, read=None):
     """Only identical facts read from the public archive qualify for exemption."""
     if read is None:
-        from .cloud_publish import fetch
-        read = fetch
+        from .desk_reconcile import public_bytes
+        read = public_bytes
     try:
         public = index_editions(json.loads(read("news-data.json"))["editions"], now)
         signatures = {r["sha256"] for r in public}
