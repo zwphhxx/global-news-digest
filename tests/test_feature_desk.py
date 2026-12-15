@@ -63,3 +63,18 @@ class FeatureDesk(unittest.TestCase):
             result = add_feature(None, [], [], now-timedelta(minutes=30), now)
             self.assertEqual(result["story_ids"], ["feature-1"])
             self.assertEqual(result["counts"], {"S":0, "A":1, "B":0, "C":0})
+
+    def test_discovery_requires_completed_search_and_dated_primary(self):
+        from backend.feature_desk import discover_pair
+        from backend.ordinary_desk import article_date
+        other = dict(self.other, title="Space telescope instrument completes science calibration",
+                     reviewPriority="A", revised=False)
+        url = self.primary["url"]
+        result = {"output":[{"type":"web_search_call","status":"completed","action":{
+            "sources":[{"url":"https://invalid.example/claim"},{"url":url}]}}]}
+        pair = discover_pair([other], search=lambda *_:result, get_date=lambda *a, **k:other["published"])
+        self.assertEqual(pair[0]["url"], url)
+        self.assertIsNone(discover_pair([other], search=lambda *_:result, get_date=lambda *a, **k:None))
+        with patch("backend.ordinary_desk.source_html", return_value=
+                   '<meta content="2026-12-15T12:00:00Z" property="article:published_time">'):
+            self.assertEqual(article_date({"url":url}), "2026-12-15T12:00:00+00:00")

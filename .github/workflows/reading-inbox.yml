@@ -285,7 +285,7 @@ jobs:
        github.event.schedule == '6,21,36,51 * * * *' ||
        (github.event_name == 'workflow_run' && github.event.workflow_run.name == 'Cloud news publisher'))
     runs-on: ubuntu-latest
-    timeout-minutes: 6
+    timeout-minutes: 10
     permissions:
       contents: write
       pull-requests: write
@@ -360,19 +360,22 @@ jobs:
           new = [] if test else select_new(rows, seen, recent_batches, editions)
           routine = []
           if new and os.getenv('EVENT_REVIEW_DISABLED') != 'true':
-              now = timestamp(inbox['asOf'])
-              facts = index_editions(editions, now)
-              public_facts = online_facts(facts, now)
-              proposed, decisions = assess(new, public_facts)
-              Path('desk/event-review.json').write_text(json.dumps(dict(
-                  batch=os.environ['GITHUB_RUN_ID'], asOf=inbox['asOf'],
-                  archiveCount=len(facts), publicCount=len(public_facts), decisions=decisions),
-                  ensure_ascii=False))
-              print('GND_EVENT_REVIEW', json.dumps(dict(index=len(facts), public=len(public_facts), considered=len(new),
-                    referred=len(proposed), covered=sum(d['result']=='covered' for d in decisions),
-                    routine=sum(d['result']=='routine' for d in decisions))))
-              if os.getenv('EVENT_REVIEW_SHADOW_ONLY') != 'true':
-                  new = proposed
+              try:
+                  now = timestamp(inbox['asOf'])
+                  facts = index_editions(editions, now)
+                  public_facts = online_facts(facts, now)
+                  proposed, decisions = assess(new, public_facts)
+                  Path('desk/event-review.json').write_text(json.dumps(dict(
+                      batch=os.environ['GITHUB_RUN_ID'], asOf=inbox['asOf'],
+                      archiveCount=len(facts), publicCount=len(public_facts), decisions=decisions),
+                      ensure_ascii=False))
+                  print('GND_EVENT_REVIEW', json.dumps(dict(index=len(facts), public=len(public_facts), considered=len(new),
+                        referred=len(proposed), covered=sum(d['result']=='covered' for d in decisions),
+                        routine=sum(d['result']=='routine' for d in decisions))))
+                  if os.getenv('EVENT_REVIEW_SHADOW_ONLY') != 'true':
+                      new = proposed
+              except (OSError, TypeError, ValueError, KeyError, RuntimeError, ImportError) as error:
+                  print("::warning::Event evidence unavailable; retaining all candidates " + type(error).__name__)
           shadow = {}
           if new:
               try:
@@ -440,6 +443,7 @@ jobs:
         if: success() && !inputs.test_signal && hashFiles('desk/inbox.json') != '' && vars.GND_ORDINARY_PAUSED != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
+          GND_FEATURE_DISCOVERY_DISABLED: ${{ vars.GND_FEATURE_DISCOVERY_DISABLED }}
           GND_A_EDITORIAL_ENABLED: ${{ vars.GND_A_EDITORIAL_ENABLED }}
           GND_DESK_PROVIDER: ${{ vars.GND_DESK_PROVIDER || 'kimi' }}
           GND_KIMI_REGION: ${{ vars.GND_KIMI_REGION }}

@@ -29,7 +29,7 @@ def read(path):
 class Direct(HTTPRedirectHandler):
     def redirect_request(self, *args):
         return None
-def article(lead, *, allowed_hosts=(), complete=False):
+def source_html(lead, *, allowed_hosts=(), complete=False):
     url = lead['url']
     origin = urlsplit(url)
     trusted = {urlsplit(u).hostname for u in FEEDS.values()} | set(allowed_hosts)
@@ -41,6 +41,29 @@ def article(lead, *, allowed_hosts=(), complete=False):
         if complete and len(raw) > 1800000:
             return ''
         html = raw[:1800000].decode('utf8','ignore')
+    return html
+
+
+def article_date(lead, *, allowed_hosts=()):
+    html = source_html(lead, allowed_hosts=allowed_hosts, complete=True)
+    # Require explicit publication metadata. DateModified alone is insufficient.
+    candidates = re.findall(r'(?i)"datePublished"\s*:\s*"([^"]+)"', html)
+    for meta in re.findall(r"(?is)<meta\b[^>]+>", html):
+        if re.search(r'(?i)(?:property|name)\s*=\s*["\'](?:article:published_time|datePublished)["\']', meta):
+            m = re.search(r'(?i)content\s*=\s*["\']([^"\']+)["\']', meta)
+            if m:
+                candidates.append(m.group(1))
+    dates = set()
+    for candidate in candidates:
+        try:
+            dates.add(timestamp(candidate).isoformat())
+        except (TypeError, ValueError):
+            continue
+    return next(iter(dates)) if len(dates) == 1 else None
+
+
+def article(lead, *, allowed_hosts=(), complete=False):
+    html = source_html(lead, allowed_hosts=allowed_hosts, complete=complete)
     if complete:
         # Refuse pages with no single article element or truncated extraction.
         articles = re.findall(r'(?is)<article\b[^>]*>(.*?)</article>', html)
@@ -211,12 +234,12 @@ def prior_review_leads():
     return set(data["seen"])
 
 
-def add_feature(edition, leads, archive, start, now):
+def add_feature(edition, leads, archive, start, now, *, excluded_ids=()):
     from .feature_desk import collect_feature
 
     original = edition
     try:
-        feature = collect_feature(leads, sorted(archive, key=lambda row: row["windowEnd"], reverse=True), now)
+        feature = collect_feature(leads, sorted(archive, key=lambda row: row["windowEnd"], reverse=True), now, excluded_ids=excluded_ids)
         if not feature:
             return edition
         feature["crossWindow"] = timestamp(feature["reportedAt"]) <= start
@@ -261,7 +284,7 @@ def main():
         try:
             sent = prior_review_leads()
             available = [lead for lead in leads if lead["id"] not in sent]
-            edition = add_feature(edition, available, archive, start, now)
+            edition = add_feature(edition, available, archive, start, now, excluded_ids=sent)
         except (ValueError, OSError, subprocess.SubprocessError, KeyError, TypeError) as error:
             print("Feature waits for review ledger", type(error).__name__, flush=True)
     if not edition:

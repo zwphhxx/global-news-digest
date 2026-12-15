@@ -81,3 +81,10 @@ considered an independently resolved story.
 
 The GND P8-P10 replay workflow is read-only, uses genuine historical batches
 and records actual Kimi usage. Test and replay runs never signal #80.
+
+If a scheduled early-hour background pass has no feed pair, it may make one
+bounded Kimi web search for an exact first-party article to corroborate a
+nonurgent science/tech A lead. Only completed search-source URLs on the
+explicit allowlist and unambiguous original publication metadata within
+16 hours qualify. The same two-source draft and audit gate applies; found
+URLs or dates alone never qualify. Disable with GND_FEATURE_DISCOVERY_DISABLED=true.

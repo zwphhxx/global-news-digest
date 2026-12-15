@@ -27,7 +27,7 @@ jobs:
           from pathlib import Path
           from backend.event_facts import index_editions
           from backend.event_review import assess, protected
-          from backend.feature_desk import pairs, draft_story, read_feature_original, safe_text
+          from backend.feature_desk import pairs, draft_story, read_feature_original, safe_text, discover_pair
           from backend.edition_validation import timestamp, validate_features
 
           def git(*args):
@@ -48,6 +48,8 @@ jobs:
               assert all(r in referred for r in b["leads"] if protected(r))
               result["examinedBatches"].append(dict(batch=b["batch"], before=len(b["leads"]),
                     after=len(referred), decisions=receipts))
+          discovered = discover_pair(list(rows.values()))
+          result["discoveredPair"] = bool(discovered)
           fixed = (
               {"id":"webb-wasp39b", "reviewPriority":"A","published":"2022-08-25T12:00:00Z",
                "title":"Webb detects carbon dioxide in exoplanet atmosphere",
@@ -57,7 +59,7 @@ jobs:
                "url":"https://www.theguardian.com/science/2022/aug/25/webb-telescope-zooms-in-on-planet-beyond-our-solar-system"},
           )
           result["featureQualified"] = 0
-          for primary, independent in list(pairs(rows.values()))[:1] + list(pairs(fixed)):
+          for primary, independent in list(pairs(rows.values()))[:1] + ([discovered] if discovered else []) + list(pairs(fixed)):
               try:
                   documents = [read_feature_original(row) for row in (primary, independent)]
                   print("FEATURE_SOURCE_STATUS", json.dumps(dict(lengths=[len(d) for d in documents],
