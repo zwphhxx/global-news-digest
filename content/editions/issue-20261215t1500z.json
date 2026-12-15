@@ -1,0 +1,72 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261215t1500z",
+  "label": "12月15日 23:00",
+  "windowStart": "2026-12-15T14:18:00+00:00",
+  "windowEnd": "2026-12-15T15:00:00+00:00",
+  "publishedAt": "2026-12-15T15:01:07+00:00",
+  "stories": [
+    {
+      "id": "jfk-ground-aircraft-tail-collision-20261215",
+      "title": "纽约肯尼迪机场两架客机在地面尾部相撞，3人轻伤",
+      "level": "B",
+      "channel": "社会文化公共政策",
+      "region": "北美",
+      "source": "英国广播公司",
+      "url": "https://www.bbc.co.uk/news/articles/cqvg20m52zm1o",
+      "event": "2026-12-15",
+      "reported": "2026-12-15",
+      "crossWindow": true,
+      "summary": "纽约肯尼迪国际机场两架客机在地面发生尾部碰撞，当地消防部门称3人轻伤。机场运行未受影响。",
+      "update": "机场管理方和消防部门确认碰撞及受伤人数。",
+      "status": "事故原因尚未确定。",
+      "evidence": "BBC与CBC分别报道机场、消防部门或航空公司的说法。",
+      "sources": [
+        {
+          "name": "加拿大广播公司",
+          "url": "https://www.cbc.ca/news/world/us-nyc-jfk-airport-collision-9.7461946"
+        }
+      ],
+      "sections": [
+        {
+          "title": "两架客机在航站楼停机坪附近相撞",
+          "paragraphs": [
+            "事故涉及奋进航空执飞的一架达美联运CRJ-900和以色列航空一架波音787。纽约消防部门表示，3名轻伤者均拒绝接受医疗处理。"
+          ],
+          "sourceUrls": [
+            "https://www.bbc.co.uk/news/articles/cqvg20m52zm1o",
+            "https://www.cbc.ca/news/world/us-nyc-jfk-airport-collision-9.7461946"
+          ]
+        },
+        {
+          "title": "航空公司称将配合调查",
+          "paragraphs": [
+            "达美航空说，初步信息显示，事故发生时一架飞机正在滑出，另一架正在被拖行。航空公司表示将配合有关部门厘清经过。"
+          ],
+          "sourceUrls": [
+            "https://www.cbc.ca/news/world/us-nyc-jfk-airport-collision-9.7461946"
+          ]
+        }
+      ]
+    }
+  ],
+  "story_ids": [
+    "jfk-ground-aircraft-tail-collision-20261215"
+  ],
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 1,
+    "C": 0
+  },
+  "total": 1,
+  "crossWindowCount": 1,
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 1
+  },
+  "coverage": {
+    "status": "partial",
+    "watermarkAdvanced": false
+  }
+}
