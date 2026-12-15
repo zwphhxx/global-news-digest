@@ -1,0 +1,41 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261215t1214z",
+  "windowStart": "2026-12-15T11:19:00+00:00",
+  "windowEnd": "2026-12-15T12:14:00+00:00",
+  "publishedAt": "2026-12-15T12:14:03.492477+00:00",
+  "label": "12月15日 20:14",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 1,
+    "C": 0
+  },
+  "total": 1,
+  "story_ids": [
+    "brief-49ed5ffadecc7592"
+  ],
+  "stories": [
+    {
+      "title": "Neuralwatt推出GPU功耗管理软件，实测服务器节电23.3%",
+      "summary": "美国初创公司Neuralwatt推出Optimize软件，每100毫秒调节GPU功耗，在AI请求不均衡时降低芯片运行速度，同时维持响应时限。公司称，与Mercury Computing及一家美国大型公用事业公司的实测中，整组服务器耗电减少23.3%，服务未变慢；其“推理容量翻倍”仍属公司估算。",
+      "source": "TechCrunch",
+      "channel": "人工智能与软件",
+      "region": "美国",
+      "crossWindow": false,
+      "id": "brief-49ed5ffadecc7592",
+      "level": "B",
+      "url": "https://techcrunch.com/2026/12/15/neuralwatt-says-it-can-double-inference-capacity-without-new-power-plants-heres-how/",
+      "sources": [
+        {
+          "label": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/15/neuralwatt-says-it-can-double-inference-capacity-without-new-power-plants-heres-how/"
+        }
+      ]
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 1
+  }
+}
