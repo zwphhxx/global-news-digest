@@ -1,0 +1,41 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261215t0114z",
+  "windowStart": "2026-12-15T00:17:00+00:00",
+  "windowEnd": "2026-12-15T01:14:00+00:00",
+  "publishedAt": "2026-12-15T01:14:16.488860+00:00",
+  "label": "12月15日 09:14",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 1,
+    "C": 0
+  },
+  "total": 1,
+  "story_ids": [
+    "brief-8a0fc4e927686a9a"
+  ],
+  "stories": [
+    {
+      "title": "三校团队评估以增益单元存储器替代SRAM进行大模型推理",
+      "summary": "南加州大学、斯坦福大学和耶鲁大学研究人员提出Let2Gain框架，评估在2.5D大模型推理加速器中以2T增益单元存储器替代SRAM缓存。论文称，纯增益单元缓存最高实现2.15倍推理能耗降低、2.83倍效率提升，但推理速度最多慢1.21倍；混合方案可在相同运行时间下实现最高2.2倍效率。",
+      "source": "Semiconductor Engineering",
+      "channel": "半导体与先进制造",
+      "region": "美国",
+      "crossWindow": true,
+      "id": "brief-8a0fc4e927686a9a",
+      "level": "B",
+      "url": "https://semiengineering.com/gain-cell-memory-for-energy-efficient-llm-inference-on-2-5d-chiplet-architectures-usc-stanford-yale/",
+      "sources": [
+        {
+          "label": "Semiconductor Engineering",
+          "url": "https://semiengineering.com/gain-cell-memory-for-energy-efficient-llm-inference-on-2-5d-chiplet-architectures-usc-stanford-yale/"
+        }
+      ]
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 1
+  }
+}
