@@ -1,0 +1,305 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261215t0017z",
+  "windowStart": "2026-12-15T00:14:00+00:00",
+  "windowEnd": "2026-12-15T00:17:00+00:00",
+  "publishedAt": "2026-12-15T00:17:50+00:00",
+  "label": "12月15日 08:17",
+  "counts": {
+    "S": 0,
+    "A": 2,
+    "B": 0,
+    "C": 0
+  },
+  "total": 2,
+  "story_ids": [
+    "us-judge-dismisses-comey-leak-case-20261214",
+    "venezuela-pardons-over-1000-political-conflict-cases-20261214"
+  ],
+  "stories": [
+    {
+      "id": "us-judge-dismisses-comey-leak-case-20261214",
+      "level": "A",
+      "channel": "政治与治理",
+      "region": "北美",
+      "title": "美国法官驳回司法部对科米的最新泄密案，认定起诉方式未能满足时效要求",
+      "summary": "美国联邦地区法官特雷弗·麦克法登12月14日驳回司法部以“刑事告知书”指控前联邦调查局局长詹姆斯·科米泄露国防信息的案件。法院认为，适用十年特别时效要求大陪审团提交起诉书，检方单方面提交的刑事告知书不能替代，因此现有文件不具备起诉效力。裁定没有审理泄密指控是否成立，也未禁止大陪审团继续调查或检方在时效允许范围内另行起诉。",
+      "source": "美国哥伦比亚特区联邦地区法院、路透社、美联社",
+      "url": "https://www.reuters.com/world/us-judge-dismisses-trump-dojs-latest-prosecution-ex-fbi-chief-comey-2026-12-14/",
+      "reported": "2026-12-14",
+      "reportedAt": "2026-12-14T20:43:34Z",
+      "event": "美国联邦法官驳回司法部针对詹姆斯·科米的最新泄密案",
+      "topic": {
+        "id": "us-justice-department-comey-prosecutions",
+        "label": "美国司法部对科米的刑事案件"
+      },
+      "updateId": "ddc-dismisses-comey-leak-information-20261214",
+      "status": "现有刑事告知书已被最终驳回并可上诉；司法部尚可上诉、继续大陪审团调查或尝试提出时效内的新起诉。",
+      "update": "法院认定刑事告知书不能触发相关国安罪名的十年延长时效，驳回司法部围绕2016年泄密指控提交的现有案件文件。",
+      "watch": "司法部是否提出上诉或取得大陪审团起诉书；检方是否主张存在更晚发生、仍在时效内的行为；北卡罗来纳州另一起威胁总统案的独立进展。",
+      "impactScope": "裁定针对本案现有起诉文件及其时效效力，不是对泄密事实真伪或科米是否有罪的实体判断。法院明确没有阻止大陪审团调查或时效内起诉，另一起涉及社交媒体图片的刑事案件也不受本裁定直接影响。",
+      "impact": "裁定使司法部依靠刑事告知书保留2016年指控的路径失效，显著收窄继续推进该案的空间，并对检方绕过大陪审团、以单方文件暂停时效的做法形成司法约束。",
+      "background": "司法部指称科米在2016年授权向媒体传递国防信息，并于2026年10月在十年节点附近提交刑事告知书。通常针对重罪的正式起诉须经大陪审团；检方则主张该文件足以保留追诉时间。",
+      "why": "案件涉及美国司法部对前高级执法官员的政治敏感起诉，也关系到国安案件中起诉书、刑事告知书和追诉时效的边界。",
+      "evidence": "哥伦比亚特区联邦地区法院案卷显示，United States v. Comey案号为1:26-cr-00229-TNM；12月14日的28页意见及最终命令驳回现有刑事告知书。路透社、美联社和CBS对裁定理由、非实体判断性质及后续仍可能存在的法律路径进行了相互独立的报道。",
+      "frontPage": {
+        "scope": "international",
+        "reason": "美国司法部针对前联邦调查局局长的高关注刑事案件被法院以时效和起诉方式为由驳回，涉及司法独立与政治敏感执法。",
+        "material": true,
+        "systemic": false
+      },
+      "glossary": [
+        {
+          "term": "刑事告知书",
+          "aliases": [
+            "criminal information",
+            "告知书"
+          ],
+          "definition": "美国刑事程序中由检方提交的正式指控文件；与大陪审团签发的起诉书不同，重罪案件通常只有在被告放弃大陪审团权利时才以告知书推进。",
+          "url": "https://en.wikipedia.org/wiki/Information_(formal_criminal_charge)"
+        },
+        {
+          "term": "追诉时效",
+          "aliases": [
+            "statute of limitations",
+            "时效"
+          ],
+          "definition": "法律规定国家须在一定期限内启动刑事追诉的制度；期限届满后，特定指控通常不能再按原路径提出。",
+          "url": "https://en.wikipedia.org/wiki/Statute_of_limitations"
+        }
+      ],
+      "photo": {
+        "kind": "reference-photo",
+        "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/James_Comey_official_portrait.jpg",
+        "width": 2400,
+        "height": 3000,
+        "alt": "詹姆斯·科米担任美国联邦调查局局长期间的官方肖像",
+        "label": "资料图 · 詹姆斯·科米官方肖像（非本次庭审现场）",
+        "credit": "美国联邦调查局／Wikimedia Commons",
+        "license": "公共领域（美国联邦政府作品）",
+        "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-USGov-FBI",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:James_Comey_official_portrait.jpg",
+        "sourceUrl": "https://www.fbi.gov/image-repository/directors/james-b-comey.jpg/view"
+      },
+      "sources": [
+        {
+          "name": "美国哥伦比亚特区联邦地区法院案卷镜像｜United States v. Comey",
+          "url": "https://www.plainsite.org/courts/district-of-columbia-district-court/usa-v-comey/73262titp/"
+        },
+        {
+          "name": "路透社｜法官驳回司法部对科米的最新起诉",
+          "url": "https://www.reuters.com/world/us-judge-dismisses-trump-dojs-latest-prosecution-ex-fbi-chief-comey-2026-12-14/"
+        },
+        {
+          "name": "美联社｜法官驳回科米泄密案",
+          "url": "https://apnews.com/article/82b662c2631bdd52ae4c3007cf546a98"
+        },
+        {
+          "name": "CBS｜28页裁定及后续法律边界",
+          "url": "https://www.cbsnews.com/news/judge-dismisses-doj-attempt-charge-james-comey/"
+        }
+      ],
+      "contextSources": {
+        "background": [
+          "https://www.reuters.com/world/us-judge-dismisses-trump-dojs-latest-prosecution-ex-fbi-chief-comey-2026-12-14/",
+          "https://apnews.com/article/82b662c2631bdd52ae4c3007cf546a98"
+        ],
+        "why": [
+          "https://www.reuters.com/world/us-judge-dismisses-trump-dojs-latest-prosecution-ex-fbi-chief-comey-2026-12-14/"
+        ],
+        "impactScope": [
+          "https://www.cbsnews.com/news/judge-dismisses-doj-attempt-charge-james-comey/",
+          "https://apnews.com/article/82b662c2631bdd52ae4c3007cf546a98"
+        ],
+        "impact": [
+          "https://www.reuters.com/world/us-judge-dismisses-trump-dojs-latest-prosecution-ex-fbi-chief-comey-2026-12-14/",
+          "https://www.cbsnews.com/news/judge-dismisses-doj-attempt-charge-james-comey/"
+        ],
+        "evidence": [
+          "https://www.plainsite.org/courts/district-of-columbia-district-court/usa-v-comey/73262titp/",
+          "https://www.reuters.com/world/us-judge-dismisses-trump-dojs-latest-prosecution-ex-fbi-chief-comey-2026-12-14/",
+          "https://apnews.com/article/82b662c2631bdd52ae4c3007cf546a98",
+          "https://www.cbsnews.com/news/judge-dismisses-doj-attempt-charge-james-comey/"
+        ]
+      },
+      "sections": [
+        {
+          "title": "法院认定刑事告知书不能替代大陪审团起诉书",
+          "paragraphs": [
+            "司法部指称科米在2016年担任联邦调查局局长期间授权向《纽约时报》记者传递国防信息。检方在2026年10月提交两项指控，但采用的是由检方单方面提交的刑事告知书，而不是由大陪审团签发的起诉书。",
+            "麦克法登在28页意见中认为，相关国安罪名的十年特别时效明确要求取得大陪审团起诉书，检方不能把刑事告知书等同于起诉书。法院因此把现有文件认定为不具备起诉效力，并以最终、可上诉命令予以驳回。"
+          ],
+          "sourceUrls": [
+            "https://www.plainsite.org/courts/district-of-columbia-district-court/usa-v-comey/73262titp/",
+            "https://www.reuters.com/world/us-judge-dismisses-trump-dojs-latest-prosecution-ex-fbi-chief-comey-2026-12-14/",
+            "https://apnews.com/article/82b662c2631bdd52ae4c3007cf546a98"
+          ]
+        },
+        {
+          "title": "裁定不处理泄密指控真伪，检方仍有有限后续路径",
+          "paragraphs": [
+            "法院没有判断科米是否泄露国防信息，也没有就其有罪或无罪作出裁判。司法部和科米均对实体指控持相反立场；现阶段可以确认的是检方选用的现有程序文件未通过时效审查。",
+            "裁定没有禁止大陪审团继续调查，也保留检方在时效允许情况下取得新起诉书的可能。司法部还可对本次命令上诉，但若继续围绕2016年行为追诉，须面对时效已经届满的核心障碍。"
+          ],
+          "sourceUrls": [
+            "https://www.cbsnews.com/news/judge-dismisses-doj-attempt-charge-james-comey/",
+            "https://www.reuters.com/world/us-judge-dismisses-trump-dojs-latest-prosecution-ex-fbi-chief-comey-2026-12-14/",
+            "https://apnews.com/article/82b662c2631bdd52ae4c3007cf546a98"
+          ]
+        }
+      ],
+      "paragraphs": [
+        "司法部指称科米在2016年担任联邦调查局局长期间授权向《纽约时报》记者传递国防信息。检方在2026年10月提交两项指控，但采用的是由检方单方面提交的刑事告知书，而不是由大陪审团签发的起诉书。",
+        "麦克法登在28页意见中认为，相关国安罪名的十年特别时效明确要求取得大陪审团起诉书，检方不能把刑事告知书等同于起诉书。法院因此把现有文件认定为不具备起诉效力，并以最终、可上诉命令予以驳回。",
+        "法院没有判断科米是否泄露国防信息，也没有就其有罪或无罪作出裁判。司法部和科米均对实体指控持相反立场；现阶段可以确认的是检方选用的现有程序文件未通过时效审查。",
+        "裁定没有禁止大陪审团继续调查，也保留检方在时效允许情况下取得新起诉书的可能。司法部还可对本次命令上诉，但若继续围绕2016年行为追诉，须面对时效已经届满的核心障碍。"
+      ],
+      "crossWindow": true
+    },
+    {
+      "id": "venezuela-pardons-over-1000-political-conflict-cases-20261214",
+      "level": "A",
+      "channel": "政治与治理",
+      "region": "拉丁美洲",
+      "title": "委内瑞拉宣布赦免逾千名涉政治冲突人员，其中逾300人目前在押",
+      "summary": "委内瑞拉代总统德尔西·罗德里格斯12月14日宣布签署总统赦免令，称将惠及逾1,000名因政治暴力和破坏稳定行为被起诉或定罪者，其中逾300人目前被羁押，其余人员处于预防性措施或替代刑罚安排之下。政府另称将通过和平与民主共处计划向逾200人提供其他措施。受益人名单、具体条件及释放执行进度尚未公开，因此不能把宣布的逾1,000人全部等同于已获释在押人员。",
+      "source": "委内瑞拉国家电视讲话、路透社、《国家报》、RTVE",
+      "url": "https://www.reuters.com/world/americas/venezuela-grants-amnesty-more-than-1000-detainees-2026-12-14/",
+      "reported": "2026-12-14",
+      "reportedAt": "2026-12-14T23:23:32Z",
+      "event": "委内瑞拉宣布总统赦免逾1,000名涉政治冲突人员",
+      "topic": {
+        "id": "venezuela-political-detainees-amnesty",
+        "label": "委内瑞拉政治羁押与赦免"
+      },
+      "updateId": "venezuela-presidential-pardon-over-1000-20261214",
+      "status": "总统已宣布签署赦免令；逾300名在押人员及其他受限制人员的名单、条件和实际执行情况仍待公开核实。",
+      "update": "政府首次给出本轮总统赦免规模：逾1,000人，其中逾300人目前在押，并另有逾200人将获得不同于赦免的附加措施。",
+      "watch": "赦免令全文及受益人名单；在押人员实际获释时间和人数；附加措施具体内容；反对派及人权组织对执行结果的逐人核实。",
+      "impactScope": "政府宣布的逾1,000人并非全部处于羁押状态，只有逾300人被明确称为目前在押；其余人员处于预防性措施或替代刑罚之下。另有逾200人的措施属于单列项目，不能与总统赦免人数简单相加为已获释人数。政府尚未公布名单，声明也不能替代实际释放核验。",
+      "impact": "如果赦免得到执行，将成为委内瑞拉近年来规模最大的政治冲突相关宽免措施之一，直接改变数百名在押人员及更多受司法限制者的处境，并可能影响政府、反对派与美国之间的关系正常化进程。",
+      "background": "委内瑞拉反对派和人权组织长期指控政府以拘押压制异议，政府则否认存在政治犯。罗德里格斯政府此前通过有限大赦和个案释放推进政治和解，但人权组织持续质疑执行速度、标准与透明度。",
+      "why": "本次措施同时涉及数百名在押人员的人身自由、逾千宗政治冲突相关司法处置，以及委内瑞拉政治和解与对外关系的后续走向。",
+      "evidence": "罗德里格斯在国家电视讲话中称已签署总统赦免令，并明确区分逾300名目前在押人员、其他受司法限制者和另行获得措施的逾200人。路透社、《国家报》和西班牙广播电视公司分别报道了同一讲话，并一致指出名单及具体执行条件尚未公布。",
+      "frontPage": {
+        "scope": "international",
+        "reason": "涉及逾千名政治冲突相关人员和数百名在押者的自由状态，可能改变委内瑞拉国内和解及对外关系进程。",
+        "material": true,
+        "systemic": false
+      },
+      "glossary": [
+        {
+          "term": "赦免",
+          "aliases": [
+            "总统赦免",
+            "pardon",
+            "indulto"
+          ],
+          "definition": "国家元首或依法获授权机关免除或减轻特定人员刑罚后果的措施，通常不等同于法院撤销原判或认定无罪。",
+          "url": "https://en.wikipedia.org/wiki/Pardon"
+        },
+        {
+          "term": "预防性措施",
+          "aliases": [
+            "medidas cautelares",
+            "司法限制措施"
+          ],
+          "definition": "法院在案件最终裁判前为保障程序、人员或证据而采取的临时限制安排，可能包括定期报到、限制出境等，并不必然意味着羁押。",
+          "url": "https://en.wikipedia.org/wiki/Pre-trial_detention"
+        }
+      ],
+      "photo": {
+        "kind": "reference-photo",
+        "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Delcy_Rodríguez_-_02_(19-01-2026)_(cropped_2).jpg",
+        "width": 1146,
+        "height": 1580,
+        "alt": "委内瑞拉代总统德尔西·罗德里格斯在米拉弗洛雷斯宫讲话",
+        "label": "资料图 · 德尔西·罗德里格斯2026年1月在米拉弗洛雷斯宫（非本次讲话现场）",
+        "credit": "委内瑞拉总统府／Wikimedia Commons",
+        "license": "公共领域（委内瑞拉政府作品）",
+        "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-VenezuelaGov",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Delcy_Rodríguez_-_02_(19-01-2026)_(cropped_2).jpg",
+        "sourceUrl": "https://prensapresidencialvenezuela.gob.ve/index.php/2026/01/19/reunion-de-trabajo-del-motor-industrias-basicas-y-mineria-lidera-la-presidenta-e-delcy-rodriguez-en-el-palacio-de-miraflores/"
+      },
+      "sources": [
+        {
+          "name": "国家电视讲话转述｜罗德里格斯宣布签署赦免令",
+          "url": "https://contrapunto.com/nacional/derechos-humanos/delcy-rodriguez-anuncio-indultos-para-mas-de-1-200-personas-vinculadas-con-el-conflicto-politico/"
+        },
+        {
+          "name": "路透社｜委内瑞拉宣布逾1,000人赦免",
+          "url": "https://www.reuters.com/world/americas/venezuela-grants-amnesty-more-than-1000-detainees-2026-12-14/"
+        },
+        {
+          "name": "《国家报》｜讲话原文与人数构成",
+          "url": "https://elpais.com/america/2026-12-14/delcy-rodriguez-anuncia-un-indulto-para-mas-de-1000-personas-vinculadas-al-conflicto-politico-en-venezuela.html"
+        },
+        {
+          "name": "西班牙广播电视公司｜赦免范围与执行边界",
+          "url": "https://www.rtve.es/noticias/20261215/delcy-rodriguez-autoriza-indultos-presos-politicos-venezuela/17357790.shtml"
+        }
+      ],
+      "contextSources": {
+        "background": [
+          "https://www.reuters.com/world/americas/venezuela-grants-amnesty-more-than-1000-detainees-2026-12-14/"
+        ],
+        "why": [
+          "https://www.reuters.com/world/americas/venezuela-grants-amnesty-more-than-1000-detainees-2026-12-14/",
+          "https://elpais.com/america/2026-12-14/delcy-rodriguez-anuncia-un-indulto-para-mas-de-1000-personas-vinculadas-al-conflicto-politico-en-venezuela.html"
+        ],
+        "impactScope": [
+          "https://www.reuters.com/world/americas/venezuela-grants-amnesty-more-than-1000-detainees-2026-12-14/",
+          "https://www.rtve.es/noticias/20261215/delcy-rodriguez-autoriza-indultos-presos-politicos-venezuela/17357790.shtml"
+        ],
+        "impact": [
+          "https://www.reuters.com/world/americas/venezuela-grants-amnesty-more-than-1000-detainees-2026-12-14/"
+        ],
+        "evidence": [
+          "https://contrapunto.com/nacional/derechos-humanos/delcy-rodriguez-anuncio-indultos-para-mas-de-1-200-personas-vinculadas-con-el-conflicto-politico/",
+          "https://www.reuters.com/world/americas/venezuela-grants-amnesty-more-than-1000-detainees-2026-12-14/",
+          "https://elpais.com/america/2026-12-14/delcy-rodriguez-anuncia-un-indulto-para-mas-de-1000-personas-vinculadas-al-conflicto-politico-en-venezuela.html",
+          "https://www.rtve.es/noticias/20261215/delcy-rodriguez-autoriza-indultos-presos-politicos-venezuela/17357790.shtml"
+        ]
+      },
+      "sections": [
+        {
+          "title": "赦免覆盖逾千人，但目前在押者仅占其中一部分",
+          "paragraphs": [
+            "罗德里格斯在全国广播电视讲话中称，已签署总统赦免令，适用于逾1,000名因政治暴力和破坏稳定行为被起诉或定罪者。她称其中逾300人目前被羁押，其余人员处于预防性措施或替代刑罚安排之下。",
+            "政府还宣布，和平与民主共处计划将向逾200人提供其他措施。该部分与总统赦免分列，政府所称约1,200人的总体覆盖不能直接理解为约1,200名在押人员获释。"
+          ],
+          "sourceUrls": [
+            "https://contrapunto.com/nacional/derechos-humanos/delcy-rodriguez-anuncio-indultos-para-mas-de-1-200-personas-vinculadas-con-el-conflicto-politico/",
+            "https://www.reuters.com/world/americas/venezuela-grants-amnesty-more-than-1000-detainees-2026-12-14/",
+            "https://elpais.com/america/2026-12-14/delcy-rodriguez-anuncia-un-indulto-para-mas-de-1000-personas-vinculadas-al-conflicto-politico-en-venezuela.html"
+          ]
+        },
+        {
+          "title": "名单与执行进度未公开，政治和解效果仍待逐人核验",
+          "paragraphs": [
+            "政府把本次措施称为该国历史上规模最大的赦免，并把它置于政治和解框架下。反对派和人权组织长期指控政府以拘押压制异议，政府则坚持相关人员因犯罪行为被关押。",
+            "截至宣布时，政府没有公布完整受益人名单、适用条件或逐人释放进度。因此本次可确认的是赦免令及政府公布的范围，不能据此断言逾300名在押者已经全部离开羁押场所。"
+          ],
+          "sourceUrls": [
+            "https://www.reuters.com/world/americas/venezuela-grants-amnesty-more-than-1000-detainees-2026-12-14/",
+            "https://elpais.com/america/2026-12-14/delcy-rodriguez-anuncia-un-indulto-para-mas-de-1000-personas-vinculadas-al-conflicto-politico-en-venezuela.html",
+            "https://www.rtve.es/noticias/20261215/delcy-rodriguez-autoriza-indultos-presos-politicos-venezuela/17357790.shtml"
+          ]
+        }
+      ],
+      "paragraphs": [
+        "罗德里格斯在全国广播电视讲话中称，已签署总统赦免令，适用于逾1,000名因政治暴力和破坏稳定行为被起诉或定罪者。她称其中逾300人目前被羁押，其余人员处于预防性措施或替代刑罚安排之下。",
+        "政府还宣布，和平与民主共处计划将向逾200人提供其他措施。该部分与总统赦免分列，政府所称约1,200人的总体覆盖不能直接理解为约1,200名在押人员获释。",
+        "政府把本次措施称为该国历史上规模最大的赦免，并把它置于政治和解框架下。反对派和人权组织长期指控政府以拘押压制异议，政府则坚持相关人员因犯罪行为被关押。",
+        "截至宣布时，政府没有公布完整受益人名单、适用条件或逐人释放进度。因此本次可确认的是赦免令及政府公布的范围，不能据此断言逾300名在押者已经全部离开羁押场所。"
+      ],
+      "crossWindow": true
+    }
+  ],
+  "crossWindowCount": 2,
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 2
+  }
+}
+
