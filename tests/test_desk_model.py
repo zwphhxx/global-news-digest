@@ -43,6 +43,12 @@ class DeskModelTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 desk.request_research("responses", {"tools": [{}]}, "", 10)
 
+    def test_kimi_call_budget_holds_before_sending(self):
+        with patch.dict(os.environ, {"GND_KIMI_CALL_LIMIT": "0"}), patch.object(desk, "build_opener") as opener:
+            with self.assertRaisesRegex(RuntimeError, "call budget exhausted"):
+                desk.request_text(self.payload, "unused", "triage")
+            opener.assert_not_called()
+
     def test_domestic_search_retains_source_request(self):
         request = {"tools": [{"type": "web_search", "search_context_size": "medium"}],
                    "tool_choice": "required", "max_tool_calls": 1,

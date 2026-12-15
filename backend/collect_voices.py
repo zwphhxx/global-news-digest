@@ -499,7 +499,7 @@ def replay_snapshot(data, previous):
 def limited_voice_research():
     """Share a single OpenAI supplement across all batches in this edition."""
     from cloud_publish import request_openai
-    from desk_model import request_research
+    from desk_model import kimi_budget_exhausted, request_research
     available = True
 
     def research(endpoint, payload, secret, timeout):
@@ -508,7 +508,7 @@ def limited_voice_research():
             return request_research(endpoint, payload, None, min(timeout, 50))
         except (OSError, RuntimeError, TypeError, ValueError, KeyError) as error:
             print(f"Voice Kimi search unavailable ({type(error).__name__})")
-        if not available or not secret:
+        if not available or not secret or kimi_budget_exhausted():
             return {"status": "incomplete"}
         scope = json.loads(payload["input"])
         reading = [row for row in scope["reading"] if row.get("editorialPriority")]

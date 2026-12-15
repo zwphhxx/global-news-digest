@@ -40,6 +40,9 @@ jobs:
     permissions:
       contents: write
       actions: write
+    env:
+      GND_KIMI_CALL_LIMIT: ${{ vars.GND_KIMI_LIMIT_COMPANIES }}
+      GND_MODEL_USAGE_FILE: gnd-model-usage.jsonl
     steps:
       - uses: actions/checkout@v4
         with:
@@ -95,3 +98,9 @@ jobs:
           python3 backend/company_publication.py --state "${RUNNER_TEMP}/company-publication-state" \
             --origin "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}.git" --trigger "$mode" \
             --window-start "$WINDOW_START" --window-end "$WINDOW_END" --photo-issue "$PHOTO_ISSUE"
+      - uses: actions/upload-artifact@v4
+        if: always() && hashFiles(env.GND_MODEL_USAGE_FILE) != ''
+        with:
+          name: model-usage-company-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ env.GND_MODEL_USAGE_FILE }}
+          retention-days: 30

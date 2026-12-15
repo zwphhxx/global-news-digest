@@ -8,7 +8,7 @@ from unittest.mock import Mock, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "backend"))
 import cloud_covers as covers
-from cloud_publish import cover_plan, public_status, readback_receipt, render_selected_covers, report_usage, wait_for_public
+from cloud_publish import cover_limit, cover_plan, public_status, readback_receipt, render_selected_covers, report_usage, wait_for_public
 
 
 class StubImage:
@@ -51,6 +51,17 @@ class CloudCovers(unittest.TestCase):
         self.assertNotIn("private", line)
         self.assertIn('"searches": 1', line)
         self.assertIn('"input_tokens": 20', line)
+
+    def test_new_and_recovery_cover_limits_are_separate(self):
+        with patch.dict("os.environ", {"GND_MAX_NEW_IMAGES": "5", "GND_MAX_IMAGES": "3"}):
+            self.assertEqual(cover_limit({"max_images": "12"}, True), 5)
+            self.assertEqual(cover_limit({}, False), 3)
+
+    def test_usage_distinguishes_openai_image_analysis_from_text_assessment(self):
+        with patch("cloud_publish.record") as write:
+            report_usage("responses", {"model": "mini", "input": [{"content": [{"type": "input_image"}]}]},
+                         {"usage": {"total_tokens": 40}})
+        self.assertEqual(write.call_args.kwargs["task"], "image-analysis")
 
     def test_cover_plan_queues_missing_cover_and_retains_valid_reference(self):
         issue = "issue-20261211t0525z"

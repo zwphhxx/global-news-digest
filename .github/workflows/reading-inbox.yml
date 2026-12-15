@@ -31,6 +31,9 @@ jobs:
         (github.event.workflow_run.event == 'schedule' || github.event.workflow_run.name == 'Cloud news publisher')))
     runs-on: ubuntu-latest
     timeout-minutes: 8
+    env:
+      GND_KIMI_CALL_LIMIT: ${{ vars.GND_KIMI_LIMIT_OBSERVE }}
+      GND_MODEL_USAGE_FILE: gnd-model-usage.jsonl
     steps:
       - uses: actions/checkout@v4
         with:
@@ -216,6 +219,13 @@ jobs:
           retention-days: 7
           if-no-files-found: error
 
+      - uses: actions/upload-artifact@v4
+        if: always() && hashFiles(env.GND_MODEL_USAGE_FILE) != ''
+        with:
+          name: model-usage-observe-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ env.GND_MODEL_USAGE_FILE }}
+          retention-days: 30
+
   reconcile:
     if: >-
       (github.event_name == 'workflow_dispatch' || github.event_name == 'schedule' || github.event_name == 'push') &&
@@ -259,6 +269,9 @@ jobs:
       contents: write
       pull-requests: write
       actions: write
+    env:
+      GND_KIMI_CALL_LIMIT: ${{ vars.GND_KIMI_LIMIT_ORDINARY }}
+      GND_MODEL_USAGE_FILE: gnd-model-usage.jsonl
     steps:
       - uses: actions/checkout@v4
         with:
@@ -356,3 +369,9 @@ jobs:
           DESK_KEY: ${{ (vars.GND_DESK_PROVIDER || 'kimi') != 'kimi' && secrets.GND_OPENAI_API_KEY || '' }}
         run: python3 -m backend.ordinary_desk
         working-directory: trusted
+      - uses: actions/upload-artifact@v4
+        if: always() && hashFiles('trusted/gnd-model-usage.jsonl') != ''
+        with:
+          name: model-usage-ordinary-${{ github.run_id }}-${{ github.run_attempt }}
+          path: trusted/gnd-model-usage.jsonl
+          retention-days: 30
