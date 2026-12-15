@@ -1,11 +1,13 @@
 """Source-grounded second triage. Ambiguity, revisions and urgent events fail open."""
 from concurrent.futures import ThreadPoolExecutor
 from hashlib import sha256
+from datetime import timedelta
 import json
 import re
 
 from .desk_model import kimi_response, check_shape
 from .event_facts import independent_record
+from .edition_validation import fingerprint, timestamp
 from .major_filter import URGENT, ROUTINE_FORMAT
 from .ordinary_desk import article
 from .review_buffer import RISK
@@ -78,19 +80,60 @@ def valid(vote, entry, records):
             and set(NUMBER.findall(body)) <= set(NUMBER.findall(facts)))
 
 
-def assess(leads, index, *, read=fetch, judge=model, limit=8):
+MEMO_REF = "refs/heads/gnd-event-review-state"
+
+
+def binding(row):
+    return fingerprint({k: row.get(k) for k in ("id","title","url","published","revised","reviewPriority")})
+
+
+def fresh_memo(value, now):
+    if not isinstance(value, dict) or now is None:
+        return False
+    try:
+        return timedelta(0) <= now - timestamp(value["checkedAt"]) < timedelta(hours=24)
+    except (KeyError, TypeError, ValueError):
+        return False
+
+
+def retain_memo(memo, decisions, now):
+    retained = {k:v for k,v in memo.items() if fresh_memo(v, now)}
+    retained.update((r["id"], r) for r in decisions
+                    if r["result"] in ("covered","routine") and fresh_memo(r, now))
+    return dict(list(sorted(retained.items(), key=lambda kv: kv[1]["checkedAt"]))[-500:])
+
+
+def reuse(row, body, memo, records, now):
+    if not isinstance(memo, dict) or not fresh_memo(memo, now):
+        return False
+    if memo.get("candidateSha256") != binding(row) or memo.get("bodySha256") != sha256(body.encode()).hexdigest():
+        return False
+    if memo.get("result") == "routine":
+        return any(r.search(row["title"]) for r in ROUTINE_FORMAT.values())
+    record = records.get(memo.get("story"))
+    return bool(memo.get("result") == "covered" and record and independent_record(record)
+                and record["sha256"] == memo.get("archiveSha256")
+                and (row.get("reviewPriority") != "S" or record["grade"] == "S"))
+
+
+def assess(leads, index, *, read=fetch, judge=model, limit=8, memo=None, now=None):
     records = {r["story"]: r for r in index if independent_record(r)}
     eligible = [r for r in leads if not protected(r)][:min(limit, 6)]
     receipt = {r["id"]: dict(id=r["id"], result="refer", reason="protected_or_unexamined") for r in leads}
     entries = []
+    memo = memo or {}
     with ThreadPoolExecutor(max_workers=6) as pool:
         for row, body in zip(eligible, pool.map(read, eligible)):
             receipt[row["id"]]["reason"] = "source_incomplete_or_risky"
             if (len(body) >= 500 and not protected(row, body)
                     and sum(len(e["body"]) for e in entries) + len(body) <= 21000):
-                entries.append(dict(index=len(entries), lead=row, body=body))
+                saved = memo.get(row["id"])
+                if reuse(row, body, saved, records, now):
+                    receipt[row["id"]] = {**saved, "reason": "unchanged_source_and_verified_facts"}
+                else:
+                    entries.append(dict(index=len(entries), lead=row, body=body))
     if not entries:
-        return leads, list(receipt.values())
+        return [r for r in leads if receipt[r["id"]]["result"] == "refer"], list(receipt.values())
     # Include the published facts only for independently sourced records; bounded.
     shortlist = []
     for record in list(records.values())[:40]:
@@ -124,6 +167,7 @@ def assess(leads, index, *, read=fetch, judge=model, limit=8):
                 r = receipt[e["lead"]["id"]]
                 r.update(result="covered" if check["decision"] == "duplicate" else "routine",
                          reason="two_source_grounded_votes", bodySha256=sha256(e["body"].encode()).hexdigest(),
+                         candidateSha256=binding(e["lead"]), checkedAt=now.isoformat() if now else None,
                          story=check["story"], archiveSha256=records.get(check["story"], {}).get("sha256"))
     except (OSError, ValueError, RuntimeError, KeyError, TypeError, IndexError) as exc:
         print("GND_EVENT_REVIEW unavailable", type(exc).__name__, flush=True)

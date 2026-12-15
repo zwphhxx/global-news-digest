@@ -328,7 +328,7 @@ jobs:
           from backend.review_brief import compact
           from backend.review_buffer import read_buffer, save_buffer, plan, RISK
           from backend.event_facts import index_editions, online_facts
-          from backend.event_review import assess
+          from backend.event_review import assess, MEMO_REF, retain_memo
           from backend.edition_validation import timestamp
           inbox = json.loads(Path('desk/inbox.json').read_text())
           leads = inbox['candidates']
@@ -364,7 +364,20 @@ jobs:
                   now = timestamp(inbox['asOf'])
                   facts = index_editions(editions, now)
                   public_facts = online_facts(facts, now)
-                  proposed, decisions = assess(new, public_facts)
+                  memo_parent, memo = '', {}
+                  try:
+                      memo_parent, memo = read_buffer(base, ref=MEMO_REF, filename='decisions.json')
+                      if not isinstance(memo, dict):
+                          memo = {}
+                  except (OSError, ValueError, subprocess.CalledProcessError):
+                      print('::warning::Event memo unavailable; fresh review')
+                  proposed, decisions = assess(new, public_facts, memo=memo, now=now)
+                  updated = retain_memo(memo, decisions, now)
+                  if updated != memo and os.getenv('EVENT_REVIEW_SHADOW_ONLY') != 'true':
+                      try:
+                          save_buffer(base, memo_parent, updated, ref=MEMO_REF, filename='decisions.json')
+                      except (OSError, ValueError, subprocess.CalledProcessError):
+                          print('::warning::Could not persist event memo; receipt retained')
                   Path('desk/event-review.json').write_text(json.dumps(dict(
                       batch=os.environ['GITHUB_RUN_ID'], asOf=inbox['asOf'],
                       archiveCount=len(facts), publicCount=len(public_facts), decisions=decisions),

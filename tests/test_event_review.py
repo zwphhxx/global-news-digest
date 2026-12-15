@@ -43,3 +43,19 @@ class EventReview(unittest.TestCase):
                                 judge=lambda *_a, **_kw:[routine])[0], [])
         self.assertEqual(assess([dict(row, title="New instrument calibration")], [],
                                 read=lambda _:BODY, judge=lambda *_a, **_kw:[routine])[0][0]["id"], "lead")
+
+    def test_memo_binds_source_grade_and_online_fact_hash(self):
+        from datetime import timedelta
+        from backend.event_review import retain_memo
+        ready, receipts = assess([LEAD], self.index, read=lambda _:BODY,
+                                 judge=lambda *_a, **_kw:[self.vote], now=NOW)
+        memo = retain_memo({}, receipts, NOW)
+        self.assertEqual(ready, [])
+        self.assertEqual(assess([LEAD], self.index, read=lambda _:BODY, memo=memo, now=NOW,
+                                judge=lambda *_a, **_kw:self.fail("Unchanged should reuse"))[0], [])
+        for row, body, index, now in [(LEAD, BODY+" changed", self.index, NOW),
+                                     (LEAD, BODY, [], NOW),
+                                     (LEAD, BODY, self.index, NOW+timedelta(hours=25)),
+                                     (dict(LEAD, reviewPriority="S"), BODY, self.index, NOW)]:
+            self.assertEqual(assess([row], index, read=lambda _:body, memo=memo, now=now,
+                                    judge=lambda *_a, **_kw:[])[0], [row])

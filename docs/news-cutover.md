@@ -88,3 +88,10 @@ nonurgent science/tech A lead. Only completed search-source URLs on the
 explicit allowlist and unambiguous original publication metadata within
 16 hours qualify. The same two-source draft and audit gate applies; found
 URLs or dates alone never qualify. Disable with GND_FEATURE_DISCOVERY_DISABLED=true.
+
+The separate data-only gnd-event-review-state ref retains up to 500 approved
+decisions for 24 hours. Reuse requires an identical lead including grade and
+revision, identical newly fetched original-body digest, lack of risk flags,
+and for duplicate decisions the same publicly verified archived fact digest.
+No article text is stored there. Missing or malformed state causes a fresh
+review; shadow runs never write this state.

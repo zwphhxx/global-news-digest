@@ -9,7 +9,7 @@ from .edition_validation import timestamp
 from .major_filter import URGENT
 from .review_buffer import RISK as URGENT_RISK
 from .ordinary_desk import article, article_date
-from .desk_model import request_text, request_research
+from .desk_model import request_text, kimi_response
 from hashlib import sha256
 
 PRIMARY = {
@@ -154,7 +154,11 @@ DISCOVERY_RISK = re.compile(r"policy|regulat|court|politic|market|shareholder|fu
                             r"driverless|self-driving|autonomous driving", re.I)
 
 
-def discover_pair(leads, *, search=request_research, get_date=article_date, now=None):
+def discover_search(_endpoint, payload, _key, timeout):
+    return kimi_response(payload, "feature-original-search", timeout=timeout)
+
+
+def discover_pair(leads, *, search=discover_search, get_date=article_date, now=None):
     """One bounded Kimi search for an allowlisted official original; verify page date."""
     candidate = next((r for r in leads if r.get("reviewPriority") == "A" and not r.get("revised")
                       and urlsplit(r["url"]).hostname in INDEPENDENT and safe_text(r["title"])
