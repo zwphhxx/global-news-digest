@@ -1,0 +1,72 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261215t0200z",
+  "label": "12月15日 10:00",
+  "windowStart": "2026-12-15T01:19:00+00:00",
+  "windowEnd": "2026-12-15T02:00:00+00:00",
+  "publishedAt": "2026-12-15T02:01:54+00:00",
+  "stories": [
+    {
+      "id": "queensland-midyear-budget-stamp-duty-20261215",
+      "title": "澳大利亚昆士兰州下调印花税收入预测25亿澳元",
+      "level": "B",
+      "channel": "宏观经济",
+      "region": "大洋洲",
+      "source": "澳大利亚广播公司",
+      "url": "https://www.abc.net.au/news/2026-12-15/qld-government-mid-year-economic-review/107500446",
+      "event": "2026-12-15",
+      "reported": "2026-12-15",
+      "crossWindow": true,
+      "summary": "昆士兰州中期财政评估将本财年印花税收入预测下调25亿澳元，财政赤字预计达78亿澳元，比6月预算预测扩大16亿澳元。",
+      "update": "房产交易减少后，州政府下调本财年印花税收入预测。",
+      "status": "赤字和收入数字均为预算预测。",
+      "evidence": "澳大利亚广播公司和澳大利亚金融评论报分别报道州财政评估。税制变化的影响为州财长的归因。",
+      "sources": [
+        {
+          "name": "澳大利亚金融评论报",
+          "url": "https://www.afr.com/politics/federal/queensland-takes-2-5b-budget-hit-blames-labor-s-tax-changes-20261215-p61mi5"
+        }
+      ],
+      "sections": [
+        {
+          "title": "房产交易减少，州政府下调收入预测",
+          "paragraphs": [
+            "澳大利亚广播公司报道，房产交易减少28%，州政府将本财年印花税收入预测下调25亿澳元。财政赤字预计达78亿澳元，比6月预算预测高16亿澳元。"
+          ],
+          "sourceUrls": [
+            "https://www.abc.net.au/news/2026-12-15/qld-government-mid-year-economic-review/107500446",
+            "https://www.afr.com/politics/federal/queensland-takes-2-5b-budget-hit-blames-labor-s-tax-changes-20261215-p61mi5"
+          ]
+        },
+        {
+          "title": "煤炭特许权使用费抵消部分影响",
+          "paragraphs": [
+            "澳大利亚广播公司报道，煤炭特许权使用费收入较预期高11亿澳元，部分抵消印花税收入减少的影响。州财长将房产交易下滑归因于联邦税制变化，现有报道未单独量化各项因素的贡献。"
+          ],
+          "sourceUrls": [
+            "https://www.abc.net.au/news/2026-12-15/qld-government-mid-year-economic-review/107500446"
+          ]
+        }
+      ]
+    }
+  ],
+  "story_ids": [
+    "queensland-midyear-budget-stamp-duty-20261215"
+  ],
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 1,
+    "C": 0
+  },
+  "total": 1,
+  "crossWindowCount": 1,
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 1
+  },
+  "coverage": {
+    "status": "partial",
+    "watermarkAdvanced": false
+  }
+}
