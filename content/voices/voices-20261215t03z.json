@@ -1,0 +1,584 @@
+{
+  "schema": "GLOBAL_VOICE_REPORT_V1",
+  "id": "voices-20261215t03z",
+  "editorialRulesVersion": "gnd-editorial-v1",
+  "windowStart": "2026-12-15T02:00:00+00:00",
+  "windowEnd": "2026-12-15T03:13:01+00:00",
+  "observedIds": [
+    "trend:AU:kraken",
+    "trend:AU:love island australia 2026",
+    "trend:AU:woolworths difficult few days warning",
+    "https://news.ycombinator.com/item?id=50895017",
+    "https://news.ycombinator.com/item?id=50889013",
+    "https://news.ycombinator.com/item?id=50896804",
+    "https://news.ycombinator.com/item?id=50894248",
+    "https://news.ycombinator.com/item?id=50894458",
+    "https://news.ycombinator.com/item?id=50889233",
+    "https://news.ycombinator.com/item?id=50894740",
+    "https://news.ycombinator.com/item?id=50891904",
+    "https://news.ycombinator.com/item?id=50891222",
+    "https://news.ycombinator.com/item?id=50897868",
+    "https://news.ycombinator.com/item?id=50892557",
+    "https://news.ycombinator.com/item?id=50891739",
+    "https://news.ycombinator.com/item?id=50892628",
+    "https://news.ycombinator.com/item?id=50890140",
+    "https://ec.europa.eu/commission/presscorner/detail/en/qanda_26_2821",
+    "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2820",
+    "trend:baidu:武汉暴雪",
+    "trend:baidu:甘肃会宁5.8级地震为何伤亡较重",
+    "trend:baidu:湖北多地停课",
+    "trend:baidu:特朗普送的“东道主礼物”曝光",
+    "trend:baidu:g20领导人晚宴特朗普亲自安排座次",
+    "trend:baidu:不是流感 这种病毒来势汹汹",
+    "trend:baidu:结婚四年发现“妻子”另有丈夫",
+    "trend:US:troy aikman",
+    "trend:US:monday night football where to watch",
+    "trend:US:trevor lawrence wife",
+    "trend:US:top 5 news",
+    "trend:US:immanuel quickley",
+    "trend:US:pittsburgh steelers schedule",
+    "trend:US:hawks vs suns",
+    "trend:US:fbi show",
+    "trend:US:raptors",
+    "trend:US:pat mcafee",
+    "trend:GB:celtics vs wizards",
+    "trend:GB:john cena classic",
+    "trend:GB:megan fox",
+    "trend:JP:g20 サミット",
+    "trend:JP:大東駿介",
+    "trend:JP:菅原由勢",
+    "trend:JP:所得税",
+    "trend:JP:coach",
+    "trend:JP:日本プロサッカーリーグ",
+    "trend:JP:バス旅 太川陽介",
+    "trend:JP:セルティックス 対 ウィザーズ",
+    "trend:JP:増田惠子",
+    "trend:JP:g20 集合 写真",
+    "trend:IN:grizzlies vs warriors",
+    "trend:IN:ಮಾನನಷ್ಟ",
+    "trend:IN:गया",
+    "trend:IN:முட்டை",
+    "trend:IN:परिसीमन आयोग",
+    "trend:IN:இந்தியன் பிரீமியர் லீக்",
+    "trend:IN:magic vs 76ers",
+    "trend:IN:स्मिता पाटील",
+    "trend:IN:रियलमी",
+    "trend:IN:skydive chatgpt",
+    "trend:BR:tata werneck",
+    "trend:BR:resultado da quina 7186",
+    "trend:BR:jaguars x steelers",
+    "trend:BR:o assassinato de jonbenét ramsey",
+    "trend:BR:lotofácil hoje",
+    "trend:BR:ademir quem ama cuida",
+    "trend:BR:rockets x knicks",
+    "trend:BR:mavericks x bucks",
+    "trend:BR:lotomania 3011",
+    "trend:BR:oscar 2027",
+    "trend:HK:apple tv",
+    "trend:HK:詐騙",
+    "trend:HK:沃伦·巴菲特",
+    "trend:TW:正達",
+    "trend:TW:獨行俠 對 公鹿",
+    "trend:TW:00919除息日",
+    "trend:TW:中華資安",
+    "trend:TW:火箭 對 尼克",
+    "trend:TW:公牛 對 熱火",
+    "trend:TW:gemini agent",
+    "trend:TW:誰來晚餐",
+    "trend:TW:營業額",
+    "trend:DE:canadiens – oilers",
+    "trend:DE:elektrische zahnseide esavea",
+    "trend:DE:vollmond dezember 2026",
+    "trend:DE:magic – 76ers",
+    "trend:FR:kick",
+    "trend:FR:magic – 76ers",
+    "trend:MX:liga mx femenil",
+    "trend:MX:rockets - knicks",
+    "trend:MX:scottie barnes",
+    "trend:MX:combustible",
+    "trend:MX:the walking dead",
+    "trend:MX:mavericks - bucks",
+    "trend:MX:anya taylor-joy",
+    "trend:MX:jaguars - steelers",
+    "trend:MX:bulls - heat",
+    "trend:CA:nate bittle",
+    "trend:CA:connor mcdavid",
+    "trend:CA:noah dobson",
+    "trend:CA:evan bouchard",
+    "trend:CA:denis villeneuve",
+    "trend:CA:elvis stojko",
+    "trend:CA:knicks vs rockets",
+    "trend:CA:bucks vs mavericks",
+    "trend:CA:mike babcock",
+    "trend:CA:princess",
+    "trend:SG:flight cancellation and delay",
+    "trend:ZA:nba",
+    "trend:ZA:hollywoodbet",
+    "trend:AU:mavericks vs bucks",
+    "trend:AU:rockets vs knicks",
+    "trend:AU:mtg commander banned cards",
+    "trend:AU:mojtaba khamenei rejects marja title",
+    "trend:AU:jaguars vs steelers",
+    "trend:AU:super netball",
+    "trend:AU:surfing",
+    "trend:AU:michael j fox",
+    "trend:AU:bulls vs heat",
+    "trend:AU:vladimir putin",
+    "https://news.ycombinator.com/item?id=50899093",
+    "https://news.ycombinator.com/item?id=50893169",
+    "https://news.ycombinator.com/item?id=50899404",
+    "https://news.ycombinator.com/item?id=50893962",
+    "https://news.ycombinator.com/item?id=50893491",
+    "https://news.ycombinator.com/item?id=50890747",
+    "https://news.ycombinator.com/item?id=50891230",
+    "https://news.ycombinator.com/item?id=50894420",
+    "https://www.stats.gov.cn/sj/zxfb/202612/t20261215_1966084.html",
+    "https://www.stats.gov.cn/sj/zxfb/202612/t20261215_1966083.html",
+    "https://www.stats.gov.cn/sj/zxfb/202612/t20261215_1966082.html",
+    "https://www.stats.gov.cn/sj/zxfb/202612/t20261215_1966081.html",
+    "trend:GB:bulls vs heat",
+    "trend:GB:anya taylor-joy",
+    "trend:GB:uk military",
+    "trend:HK:灰熊對勇士",
+    "trend:HK:apple arcade 香港",
+    "trend:DE:jaguars – steelers",
+    "trend:FR:lyon news",
+    "trend:KR:제주항공",
+    "trend:KR:소송",
+    "trend:KR:올림픽 경기 종목",
+    "trend:KR:황희두",
+    "trend:SG:magic vs 76ers",
+    "trend:ZA:hollywoodbets",
+    "trend:AU:australia central bank gold sale",
+    "trend:AU:jack bostock",
+    "trend:AU:data center",
+    "trend:AU:al jazeera english",
+    "https://news.ycombinator.com/item?id=50899849",
+    "https://news.ycombinator.com/item?id=50899866",
+    "https://openai.com/index/meet-skydive",
+    "https://ec.europa.eu/commission/presscorner/detail/en/read_26_2832",
+    "https://ec.europa.eu/commission/presscorner/detail/en/statement_26_2830",
+    "https://ec.europa.eu/commission/presscorner/detail/en/mex_26_2826",
+    "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2822",
+    "trend:baidu:习近平抵达海湖庄园 特朗普夫妇迎接",
+    "trend:baidu:战机飞越致敬 欢迎二十国集团领导人",
+    "trend:baidu:二线豪车指导价已失去参考价值",
+    "trend:baidu:两个最清澈的群体相遇了",
+    "trend:baidu:致敬风雪夜的守护者",
+    "trend:baidu:3主播散布医疗养生谣言被微信禁播",
+    "trend:baidu:又一产品翻车 有人用后肾功能异常",
+    "trend:baidu:王菲时隔23年空降新专辑",
+    "trend:baidu:特朗普：习主席深受大家尊敬 尤其是我",
+    "trend:baidu:古特雷斯：以沉重心情离开联合国",
+    "trend:baidu:男子自制空调房放羊一觉睡丢107只羊",
+    "trend:baidu:国家免费教你系统学ai了",
+    "at://did:plc:zpgmsa7eo63jbc57nd5gbr2c/app.bsky.feed.post/3n4nbllvd7c2m",
+    "trend:US:zilla fatu",
+    "trend:US:chris hemsworth",
+    "trend:US:chris evans",
+    "trend:US:only murders in london",
+    "trend:US:immigration",
+    "trend:US:karl anthony towns",
+    "trend:US:kevin feige",
+    "trend:US:kendal grey",
+    "trend:US:wren sinclair",
+    "trend:US:owen wilson",
+    "trend:GB:rockets vs knicks",
+    "trend:JP:カジサック 徳井",
+    "trend:JP:リュウジ",
+    "trend:JP:ビックリマン",
+    "trend:JP:首長",
+    "trend:JP:ホーネッツ 対 ラプターズ",
+    "trend:JP:フリアン・アルバレス",
+    "trend:JP:ジャズ 対 ウルブズ",
+    "trend:JP:ステフィン・カリー",
+    "trend:JP:ピストンズ 対 ネッツ",
+    "trend:JP:廣中璃梨佳",
+    "trend:IN:न्यूजीलैंड महिला बनाम बांग्लादेश महिला",
+    "trend:IN:തിരുവനന്തപുരം",
+    "trend:IN:jazz vs timberwolves",
+    "trend:IN:voter list up",
+    "trend:IN:റിലയന്സ് ഇന്ഡസ്ട്രീസ്",
+    "trend:IN:endorse",
+    "trend:IN:వడ్డీ రేటు",
+    "trend:IN:golden tiger kaziranga sighting",
+    "trend:IN:বিজয় হাজারে",
+    "trend:IN:प्ले स्टोर",
+    "trend:BR:confederação brasileira de futebol",
+    "trend:BR:lebron james",
+    "trend:BR:loki",
+    "trend:BR:anthony black",
+    "trend:BR:zagallo",
+    "trend:BR:frança",
+    "trend:BR:el nino",
+    "trend:BR:mikel brown jr.",
+    "trend:BR:record ao vivo",
+    "trend:BR:fiuk e andressa",
+    "trend:HK:grizzlies vs warriors",
+    "trend:TW:走私",
+    "trend:TW:汪志冰",
+    "trend:TW:加密貨幣",
+    "trend:TW:台東跨年",
+    "trend:TW:基隆10歲女童夜市獨自擺攤的最新後續與社會處介入狀況",
+    "trend:TW:湖人 對 鵜鶘",
+    "trend:TW:太陽 對 老鷹",
+    "trend:TW:美股晶片股重挫如何影響台股adr與台積電輝達股價",
+    "trend:TW:勇士",
+    "trend:TW:川普在g20峰會大讚台積電赴美投資與美中貿易關係最新發展",
+    "trend:DE:auslosung nations league",
+    "trend:FR:pleine lune decembre 2026",
+    "trend:KR:사위",
+    "trend:KR:북한이탈주민",
+    "trend:KR:관악구",
+    "trend:MX:hoy no circula 15 de diciembre 2026",
+    "trend:MX:cadillac en fórmula 1",
+    "trend:MX:robert downey jr",
+    "trend:MX:cormoran strike",
+    "trend:MX:en nombre de otro",
+    "trend:MX:bhayshul tuten",
+    "trend:MX:jakobi meyers",
+    "trend:MX:j.k. dobbins",
+    "trend:MX:raoni metuktire",
+    "trend:MX:suns - hawks",
+    "trend:CA:channing tatum",
+    "trend:CA:dobes",
+    "trend:CA:jakub dobeš",
+    "trend:CA:anthony black",
+    "trend:CA:sandy hook",
+    "trend:CA:kirby dach",
+    "trend:CA:bhayshul tuten",
+    "trend:CA:raptors score",
+    "trend:CA:jaylen warren",
+    "trend:CA:toronto maple leafs nhl",
+    "trend:SG:changi airport group stolen data",
+    "trend:SG:skydive",
+    "trend:ZA:jabu mahlangu carling knockout cup",
+    "trend:ZA:facebook login",
+    "trend:ZA:hollywood",
+    "trend:ZA:grizzlies vs warriors",
+    "trend:ZA:home",
+    "trend:ZA:magic vs 76ers",
+    "trend:AU:warren buffett fortune distribution",
+    "trend:AU:marcus stoinis",
+    "trend:AU:golden state warriors",
+    "trend:AU:lakers vs pelicans",
+    "trend:AU:cedric coward",
+    "trend:AU:suns vs hawks",
+    "https://news.ycombinator.com/item?id=50895419",
+    "https://news.ycombinator.com/item?id=50897197",
+    "https://news.ycombinator.com/item?id=50895210",
+    "https://news.ycombinator.com/item?id=50893397",
+    "https://news.ycombinator.com/item?id=50899414",
+    "https://news.ycombinator.com/item?id=50896194"
+  ],
+  "coverage": {
+    "selectionVersion": 4,
+    "statements": 12,
+    "trends": 103,
+    "discussions": 23,
+    "sourcesRead": 38,
+    "sourcesTotal": 38,
+    "unavailable": [],
+    "sourceChecks": {
+      "un-sg": {
+        "status": "observed",
+        "observedAt": "2026-12-15T03:13:01+00:00",
+        "candidates": 0
+      },
+      "google": {
+        "status": "observed",
+        "observedAt": "2026-12-15T03:13:01+00:00",
+        "candidates": 3
+      },
+      "openai": {
+        "status": "observed",
+        "observedAt": "2026-12-15T03:13:01+00:00",
+        "candidates": 7
+      },
+      "fed": {
+        "status": "observed",
+        "observedAt": "2026-12-15T03:13:01+00:00",
+        "candidates": 0
+      },
+      "fed-policy": {
+        "status": "observed",
+        "observedAt": "2026-12-15T03:13:01+00:00",
+        "candidates": 0
+      },
+      "ecb": {
+        "status": "observed",
+        "observedAt": "2026-12-15T03:13:01+00:00",
+        "candidates": 0
+      },
+      "boj": {
+        "status": "observed",
+        "observedAt": "2026-12-15T03:13:01+00:00",
+        "candidates": 0
+      },
+      "statcan": {
+        "status": "observed",
+        "observedAt": "2026-12-15T03:13:01+00:00",
+        "candidates": 0
+      },
+      "un-geneva": {
+        "status": "observed",
+        "observedAt": "2026-12-15T03:13:01+00:00",
+        "candidates": 0
+      },
+      "eu": {
+        "status": "observed",
+        "observedAt": "2026-12-15T03:13:01+00:00",
+        "candidates": 8
+      },
+      "rbnz": {
+        "status": "observed",
+        "observedAt": "2026-12-15T03:13:01+00:00",
+        "candidates": 0
+      },
+      "unevoc": {
+        "status": "observed",
+        "observedAt": "2026-12-15T03:13:01+00:00",
+        "candidates": 0
+      },
+      "noaa": {
+        "status": "observed",
+        "observedAt": "2026-12-15T03:13:01+00:00",
+        "candidates": 0
+      },
+      "nasa": {
+        "status": "observed",
+        "observedAt": "2026-12-15T03:13:01+00:00",
+        "candidates": 7
+      },
+      "mfa": {
+        "status": "observed",
+        "observedAt": "2026-12-15T03:13:01+00:00",
+        "candidates": 1
+      },
+      "nbs": {
+        "status": "observed",
+        "observedAt": "2026-12-15T03:13:01+00:00",
+        "candidates": 4
+      },
+      "sse": {
+        "status": "observed",
+        "observedAt": "2026-12-15T03:13:01+00:00",
+        "candidates": 1
+      },
+      "trends-baidu": {
+        "status": "observed",
+        "observedAt": "2026-12-15T03:13:01+00:00",
+        "candidates": 19
+      },
+      "who": {
+        "status": "observed",
+        "observedAt": "2026-12-15T03:13:01+00:00",
+        "candidates": 0
+      },
+      "bsky-bruceandy.bsky.social": {
+        "status": "observed",
+        "observedAt": "2026-12-15T03:13:01+00:00",
+        "candidates": 1
+      },
+      "bsky-michaelstone.bsky.social": {
+        "status": "observed",
+        "observedAt": "2026-12-15T03:13:01+00:00",
+        "candidates": 1
+      },
+      "bsky-pkrugman.bsky.social": {
+        "status": "observed",
+        "observedAt": "2026-12-15T03:13:01+00:00",
+        "candidates": 0
+      },
+      "trends-US": {
+        "status": "observed",
+        "observedAt": "2026-12-15T03:13:01+00:00",
+        "candidates": 10
+      },
+      "trends-GB": {
+        "status": "observed",
+        "observedAt": "2026-12-15T03:13:01+00:00",
+        "candidates": 10
+      },
+      "trends-JP": {
+        "status": "observed",
+        "observedAt": "2026-12-15T03:13:01+00:00",
+        "candidates": 10
+      },
+      "trends-IN": {
+        "status": "observed",
+        "observedAt": "2026-12-15T03:13:01+00:00",
+        "candidates": 10
+      },
+      "trends-BR": {
+        "status": "observed",
+        "observedAt": "2026-12-15T03:13:01+00:00",
+        "candidates": 10
+      },
+      "trends-HK": {
+        "status": "observed",
+        "observedAt": "2026-12-15T03:13:01+00:00",
+        "candidates": 10
+      },
+      "trends-TW": {
+        "status": "observed",
+        "observedAt": "2026-12-15T03:13:01+00:00",
+        "candidates": 10
+      },
+      "trends-DE": {
+        "status": "observed",
+        "observedAt": "2026-12-15T03:13:01+00:00",
+        "candidates": 10
+      },
+      "trends-FR": {
+        "status": "observed",
+        "observedAt": "2026-12-15T03:13:01+00:00",
+        "candidates": 10
+      },
+      "trends-KR": {
+        "status": "observed",
+        "observedAt": "2026-12-15T03:13:01+00:00",
+        "candidates": 10
+      },
+      "trends-MX": {
+        "status": "observed",
+        "observedAt": "2026-12-15T03:13:01+00:00",
+        "candidates": 10
+      },
+      "trends-CA": {
+        "status": "observed",
+        "observedAt": "2026-12-15T03:13:01+00:00",
+        "candidates": 10
+      },
+      "trends-SG": {
+        "status": "observed",
+        "observedAt": "2026-12-15T03:13:01+00:00",
+        "candidates": 10
+      },
+      "trends-ZA": {
+        "status": "observed",
+        "observedAt": "2026-12-15T03:13:01+00:00",
+        "candidates": 10
+      },
+      "trends-AU": {
+        "status": "observed",
+        "observedAt": "2026-12-15T03:13:01+00:00",
+        "candidates": 10
+      },
+      "hn": {
+        "status": "observed",
+        "observedAt": "2026-12-15T03:13:01+00:00",
+        "candidates": 29
+      }
+    },
+    "followUps": 10,
+    "excludedNewsTopics": 1,
+    "mainlandSources": {
+      "国家统计局": {
+        "status": "ok",
+        "items": 4
+      },
+      "上海证券交易所": {
+        "status": "ok",
+        "items": 1
+      },
+      "百度热搜 · 中国大陆": {
+        "status": "ok",
+        "items": 19
+      }
+    },
+    "expandedLookback": true,
+    "shortlisted": 21,
+    "examined": 9,
+    "accepted": 2,
+    "searchRegions": [],
+    "deskChecked": 9,
+    "deskAdded": 1,
+    "deskWithheld": {
+      "copy": 3,
+      "unavailable": 1,
+      "excerpt": 2,
+      "time": 1
+    }
+  },
+  "photo": null,
+  "sections": [
+    {
+      "kind": "statement",
+      "title": "2026年1—11月份全国固定资产投资基本情况",
+      "paragraphs": [
+        "国家统计局公开表示，1 — 11 月份，全国固定资产投资（不含农户） 395107 亿元，同比下降 8.9% （按可比口径计算，详见附注 7 ）。"
+      ],
+      "sources": [
+        {
+          "label": "国家统计局",
+          "url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261215_1966082.html"
+        }
+      ],
+      "relatedNews": [],
+      "evidenceKeys": [
+        "adf055d2ce507b0d74db"
+      ],
+      "publicStatements": [
+        {
+          "key": "adf055d2ce507b0d74db",
+          "actor": "国家统计局",
+          "url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261215_1966082.html",
+          "sourcePublishedAt": "2026-12-15T02:00:00+00:00"
+        }
+      ],
+      "searchObservations": [],
+      "contentId": "voice--voices-20261215t03z-1",
+      "legacySection": 1
+    },
+    {
+      "kind": "statement",
+      "title": "禁化武组织向安理会通报：叙利亚又发现两枚疑似化学炸弹",
+      "paragraphs": [
+        "据联合国新闻报道，全球化学武器监督机构负责人周一向安理会通报称，叙利亚当局又发现了两枚大型化学炸弹，其类型与2017年对汗谢洪镇致命沙林毒气袭击中所用的炸弹相同，并称赞此项工作是“多边主义付诸实践的成功范例”。"
+      ],
+      "sources": [
+        {
+          "label": "联合国新闻",
+          "url": "https://news.un.org/zh/story/2026/12/1143357"
+        }
+      ],
+      "relatedNews": [],
+      "evidenceKeys": [
+        "d5bc322bc3121672cc8f"
+      ],
+      "publicStatements": [
+        {
+          "key": "d5bc322bc3121672cc8f",
+          "actor": "联合国新闻",
+          "url": "https://news.un.org/zh/story/2026/12/1143357",
+          "sourcePublishedAt": "2026-12-14T22:55:49+00:00"
+        }
+      ],
+      "searchObservations": [],
+      "sourcePublishedAt": "2026-12-14T22:55:49+00:00",
+      "importance": "C",
+      "sourceBrief": {
+        "feed": "un-cn",
+        "title": "禁化武组织向安理会通报：叙利亚又发现两枚疑似化学炸弹",
+        "translated": false,
+        "checkedAt": "2026-12-15T03:13:01+00:00",
+        "fingerprint": "e7f7be7143d55fcab95befabdb4389fab8f66890baaf895d2b8f3d5c4b503b7d"
+      },
+      "contentId": "voice--voices-20261215t03z-2",
+      "legacySection": 2
+    }
+  ],
+  "headline": "2026年1—11月份全国固定资产投资基本情况",
+  "summary": "本期还关注「禁化武组织向安理会通报：叙利亚又发现两枚疑似化学炸弹」。",
+  "glossary": [
+    {
+      "term": "联合国安全理事会",
+      "url": "https://en.wikipedia.org/wiki/United_Nations_Security_Council",
+      "aliases": [
+        "安理会"
+      ],
+      "definition": "联合国负责维护国际和平与安全的机构，由五个常任成员和十个非常任成员组成。"
+    }
+  ]
+}
