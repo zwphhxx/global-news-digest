@@ -1,0 +1,208 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261215t1218z",
+  "windowStart": "2026-12-15T12:14:00+00:00",
+  "windowEnd": "2026-12-15T12:18:00+00:00",
+  "publishedAt": "2026-12-15T12:18:16+00:00",
+  "label": "12月15日 20:18",
+  "counts": {"S": 0, "A": 2, "B": 0, "C": 0},
+  "total": 2,
+  "story_ids": [
+    "latin-america-caribbean-child-homicide-unicef-20261215",
+    "australia-esafety-platform-csea-detection-gaps-20261215"
+  ],
+  "stories": [
+    {
+      "id": "latin-america-caribbean-child-homicide-unicef-20261215",
+      "level": "A",
+      "channel": "社会、文化与公共政策",
+      "region": "拉丁美洲和加勒比",
+      "title": "联合国儿童基金会：拉美和加勒比儿童凶杀率超过全球平均值3倍",
+      "summary": "联合国儿童基金会12月15日发布《暴力阴影下的童年》警报称，拉丁美洲和加勒比儿童及青少年凶杀率为每10万人7.1人，全球平均值为2.1人。区域比例采用世界卫生组织2000—2023年全球健康估计并按联合国儿童基金会地区划分重算；巴西、厄瓜多尔、哥斯达黎加和海地案例来自不同国家或联合国机制，定义与方法并不完全一致，不能直接横向排名。报告还把招募、性暴力、流离失所和教育中断列为同一武装暴力链条的风险。",
+      "source": "联合国儿童基金会、世界卫生组织、埃菲社、El País",
+      "url": "https://www.unicef.org/lac/en/press-releases/child-homicides-latin-america-and-caribbean-over-three-times-global-average",
+      "reported": "2026-12-15",
+      "reportedAt": "2026-12-15T10:00:00Z",
+      "event": "联合国儿童基金会发布拉丁美洲和加勒比儿童武装暴力警报",
+      "topic": {"id": "latin-america-child-violence", "label": "拉丁美洲儿童暴力风险"},
+      "eventIdentity": {
+        "subject": "拉丁美洲和加勒比儿童及青少年凶杀率",
+        "action": "联合国儿童基金会发布区域警报并公布世界卫生组织估计",
+        "date": "2026-12-15",
+        "sourceUrl": "https://www.unicef.org/lac/en/press-releases/child-homicides-latin-america-and-caribbean-over-three-times-global-average"
+      },
+      "updateId": "unicef-lac-child-alert-homicide-rate-20261215",
+      "status": "区域报告已经发布，核心比率及方法说明可以回读；各国最新年度数字仍须按各自定义、覆盖期和登记质量分别解释。",
+      "update": "新报告把儿童及青少年凶杀率量化为每10万人7.1人，超过全球平均值2.1人的3倍，并把凶杀、武装团体招募、性暴力、流离失所与学校安全放在同一地区性保护框架下。",
+      "watch": "各国是否发布可比口径的年龄、性别和地区拆分；巴西、厄瓜多尔、哥斯达黎加及海地数字的后续修订；政府是否增加社区预防、学校保护、受害者支持和脱离武装团体项目；世界卫生组织下一轮估计的方法变化。",
+      "impactScope": "7.1与2.1来自世界卫生组织2000—2023年全球健康估计，并由联合国儿童基金会按地区划分重算，代表基于截至2026年7月可得证据的可比估计，不等同于各成员国官方最终统计。报告列举的巴西、厄瓜多尔、哥斯达黎加和海地数字来自不同国家资料或联合国核实机制，定义、年份和覆盖范围不同，不能据此直接比较国家风险高低。",
+      "impact": "该报告把儿童致死暴力从个别治安事件提升为跨国公共政策与儿童保护问题，可能影响社会保护、学校安全、卫生服务、青年就业和国际援助资源配置。其系统性意义在于显示武装暴力不仅造成死亡，也通过招募、胁迫、性暴力和迁移削弱教育与社区治理。",
+      "background": "世界卫生组织全球健康估计会结合死亡登记、死因数据库和全球疾病负担研究，对登记不完整或死因不明确的国家进行调整，以提高跨国可比性。联合国儿童基金会的警报同时援引国家治安资料与联合国儿童与武装冲突监测机制，分别说明不同国家中的具体表现。",
+      "why": "核心指标显示一个覆盖多国的地区性儿童安全风险显著高于全球平均水平，并涉及有组织犯罪、武装团体、学校和基本公共服务，影响范围与政策含义达到A级。",
+      "evidence": "联合国儿童基金会新闻稿和完整报告均给出每10万人7.1人与全球2.1人的比率，并披露世界卫生组织估计、重算方法和国家数据不可直接比较的限制。埃菲社和El País分别独立报道了核心指标、巴西与厄瓜多尔等案例及有组织犯罪、贫困和国家保护能力等背景，未发现与官方报告相冲突的核心数字。",
+      "frontPage": {"scope": "international", "reason": "跨国儿童致死暴力指标显著高于全球平均水平，并牵动治安、教育、卫生与儿童保护政策。", "material": true, "systemic": true},
+      "glossary": [
+        {"term": "凶杀率", "aliases": ["Homicide rate"], "definition": "在一定时期和人口范围内，因他人故意行为导致死亡的人数相对于人口规模的比率，常以每10万人计；具体统计口径会随法律与数据体系而异。", "url": "https://en.wikipedia.org/wiki/List_of_countries_by_intentional_homicide_rate"},
+        {"term": "全球健康估计", "aliases": ["WHO Global Health Estimates"], "definition": "世界卫生组织整合死亡登记、死因资料和模型估算形成的跨国健康指标体系，用于在数据质量不同的国家之间提供较一致的比较基础。", "url": "https://en.wikipedia.org/wiki/World_Health_Organization"}
+      ],
+      "photo": {
+        "kind": "reference-photo",
+        "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Flag_of_the_United_Nations.svg",
+        "width": 750,
+        "height": 500,
+        "alt": "联合国旗帜",
+        "label": "资料图 · 联合国旗帜（非报告所述事件现场）",
+        "credit": "Public domain／Wikimedia Commons",
+        "license": "公有领域",
+        "licenseUrl": "https://commons.wikimedia.org/wiki/File:Flag_of_the_United_Nations.svg",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Flag_of_the_United_Nations.svg",
+        "sourceUrl": "https://www.unicef.org/lac/en/press-releases/child-homicides-latin-america-and-caribbean-over-three-times-global-average"
+      },
+      "sources": [
+        {"name": "联合国儿童基金会｜区域新闻稿与方法说明", "url": "https://www.unicef.org/lac/en/press-releases/child-homicides-latin-america-and-caribbean-over-three-times-global-average"},
+        {"name": "联合国儿童基金会｜《暴力阴影下的童年》完整报告", "url": "https://www.unicef.org/lac/media/55001/file/UNICEF%20Child%20Alert%20Infancia%20en%20Peligro%20violencia%20armada%20America%20Latina%20y%20el%20Caribe.pdf.pdf"},
+        {"name": "埃菲社｜地区指标与国家案例独立报道", "url": "https://efe.com/mundo/2026-12-15/homicidios-menores-latinoamerica-unicef/"},
+        {"name": "El País｜地区风险成因与国家案例", "url": "https://elpais.com/america-futura/2026-12-15/por-cada-nino-asesinado-en-el-mundo-hay-tres-mas-en-america-latina-y-el-caribe.html"}
+      ],
+      "contextSources": {
+        "background": ["https://www.unicef.org/lac/media/55001/file/UNICEF%20Child%20Alert%20Infancia%20en%20Peligro%20violencia%20armada%20America%20Latina%20y%20el%20Caribe.pdf.pdf"],
+        "why": ["https://www.unicef.org/lac/en/press-releases/child-homicides-latin-america-and-caribbean-over-three-times-global-average", "https://elpais.com/america-futura/2026-12-15/por-cada-nino-asesinado-en-el-mundo-hay-tres-mas-en-america-latina-y-el-caribe.html"],
+        "impactScope": ["https://www.unicef.org/lac/en/press-releases/child-homicides-latin-america-and-caribbean-over-three-times-global-average"],
+        "impact": ["https://www.unicef.org/lac/media/55001/file/UNICEF%20Child%20Alert%20Infancia%20en%20Peligro%20violencia%20armada%20America%20Latina%20y%20el%20Caribe.pdf.pdf", "https://efe.com/mundo/2026-12-15/homicidios-menores-latinoamerica-unicef/"],
+        "evidence": ["https://www.unicef.org/lac/en/press-releases/child-homicides-latin-america-and-caribbean-over-three-times-global-average", "https://efe.com/mundo/2026-12-15/homicidios-menores-latinoamerica-unicef/", "https://elpais.com/america-futura/2026-12-15/por-cada-nino-asesinado-en-el-mundo-hay-tres-mas-en-america-latina-y-el-caribe.html"]
+      },
+      "sections": [
+        {
+          "title": "区域凶杀率显著高于全球平均水平",
+          "paragraphs": [
+            "联合国儿童基金会12月15日发布警报称，拉丁美洲和加勒比儿童及青少年凶杀率为每10万人7.1人，全球平均值为2.1人。报告以世界卫生组织全球健康估计为基础，并按联合国儿童基金会地区划分重新计算。",
+            "报告列举巴西2025年有2079名17岁及以下儿童和青少年死于故意暴力、厄瓜多尔2021年至2025年儿童凶杀增加超过6倍、哥斯达黎加2025年约每周一名儿童或青少年被杀，以及海地联合国核实的339名儿童死亡。"
+          ],
+          "sourceUrls": ["https://www.unicef.org/lac/en/press-releases/child-homicides-latin-america-and-caribbean-over-three-times-global-average", "https://www.unicef.org/lac/media/55001/file/UNICEF%20Child%20Alert%20Infancia%20en%20Peligro%20violencia%20armada%20America%20Latina%20y%20el%20Caribe.pdf.pdf"]
+        },
+        {
+          "title": "数据可比性有限，国家数字不能直接排名",
+          "paragraphs": [
+            "区域比率使用世界卫生组织2000—2023年估计。世界卫生组织会对登记不完整、死因不明确或缺少完整死亡登记的国家采用调整和模型估算，因此它是为跨国比较形成的最佳估计，并非各成员国均已认可的官方最终数字。",
+            "巴西、厄瓜多尔和哥斯达黎加案例来自不同国家来源，海地数字来自联合国儿童与武装冲突核实机制。报告明确提示这些资料的定义与方法不同，不能把单项数字拼接成严格的国家排名。"
+          ],
+          "sourceUrls": ["https://www.unicef.org/lac/en/press-releases/child-homicides-latin-america-and-caribbean-over-three-times-global-average"]
+        },
+        {
+          "title": "风险不限于死亡，儿童保护系统面临连锁压力",
+          "paragraphs": [
+            "报告认为，武装团体和犯罪组织还会使儿童面临招募、胁迫、性剥削、流离失所和教育中断。男孩在许多环境中更容易遭受致命暴力，女孩则面临更高的性暴力与剥削风险。",
+            "联合国儿童基金会呼吁增加社区暴力预防、学校与基本服务保护、幸存者支持和帮助儿童脱离武装团体的长期项目。政策效果需要通过可比数据、地方实施和持续资金投入跟踪，而不能仅以一次报告发布判断。"
+          ],
+          "sourceUrls": ["https://www.unicef.org/lac/media/55001/file/UNICEF%20Child%20Alert%20Infancia%20en%20Peligro%20violencia%20armada%20America%20Latina%20y%20el%20Caribe.pdf.pdf", "https://efe.com/mundo/2026-12-15/homicidios-menores-latinoamerica-unicef/", "https://elpais.com/america-futura/2026-12-15/por-cada-nino-asesinado-en-el-mundo-hay-tres-mas-en-america-latina-y-el-caribe.html"]
+        }
+      ],
+      "paragraphs": [
+        "联合国儿童基金会12月15日发布警报称，拉丁美洲和加勒比儿童及青少年凶杀率为每10万人7.1人，全球平均值为2.1人。报告以世界卫生组织全球健康估计为基础，并按联合国儿童基金会地区划分重新计算。",
+        "报告列举巴西2025年有2079名17岁及以下儿童和青少年死于故意暴力、厄瓜多尔2021年至2025年儿童凶杀增加超过6倍、哥斯达黎加2025年约每周一名儿童或青少年被杀，以及海地联合国核实的339名儿童死亡。",
+        "区域比率使用世界卫生组织2000—2023年估计。世界卫生组织会对登记不完整、死因不明确或缺少完整死亡登记的国家采用调整和模型估算，因此它是为跨国比较形成的最佳估计，并非各成员国均已认可的官方最终数字。",
+        "巴西、厄瓜多尔和哥斯达黎加案例来自不同国家来源，海地数字来自联合国儿童与武装冲突核实机制。报告明确提示这些资料的定义与方法不同，不能把单项数字拼接成严格的国家排名。",
+        "报告认为，武装团体和犯罪组织还会使儿童面临招募、胁迫、性剥削、流离失所和教育中断。男孩在许多环境中更容易遭受致命暴力，女孩则面临更高的性暴力与剥削风险。",
+        "联合国儿童基金会呼吁增加社区暴力预防、学校与基本服务保护、幸存者支持和帮助儿童脱离武装团体的长期项目。政策效果需要通过可比数据、地方实施和持续资金投入跟踪，而不能仅以一次报告发布判断。"
+      ],
+      "crossWindow": true
+    },
+    {
+      "id": "australia-esafety-platform-csea-detection-gaps-20261215",
+      "level": "A",
+      "channel": "人工智能与软件",
+      "region": "澳大利亚／全球平台",
+      "title": "澳大利亚监管报告称大型平台对新型和实时儿童性虐待内容检测仍有缺口",
+      "summary": "澳大利亚电子安全专员办公室发布第四期、也是两年透明度计划的最后一期报告，称Apple、Discord、Google、Meta、Microsoft、Snap和WhatsApp在检测新生成、人工智能生成及视频通话中的实时儿童性剥削与虐待内容方面进展有限。报告覆盖2026年1月至6月，由监管机构汇总平台依据强制通知提交的信息；它反映指定服务与场景中的措施缺口，不等于所有平台完全没有审核，也不是对单家公司违法责任的最终裁决。",
+      "source": "澳大利亚电子安全专员办公室、路透社、Brisbane Times",
+      "url": "https://www.esafety.gov.au/industry/basic-online-safety-expectations/responses-child-sexual-exploitation-and-abuse-material-and-activity/findings-july-2024-to-june-2026-periodic/periodic-notice-report-4-a-snapshot-of-esafetys-findings",
+      "reported": "2026-12-15",
+      "reportedAt": "2026-12-15T11:06:56Z",
+      "event": "澳大利亚电子安全专员发布大型平台儿童性剥削与虐待内容透明度第四期报告",
+      "topic": {"id": "platform-child-safety-detection", "label": "平台儿童安全检测"},
+      "eventIdentity": {
+        "subject": "大型在线平台对新型及实时儿童性剥削与虐待内容的检测措施",
+        "action": "澳大利亚电子安全专员发布第四期透明度报告",
+        "date": "2026-12-15",
+        "sourceUrl": "https://www.esafety.gov.au/industry/basic-online-safety-expectations/responses-child-sexual-exploitation-and-abuse-material-and-activity/findings-july-2024-to-june-2026-periodic/periodic-notice-report-4-a-snapshot-of-esafetys-findings"
+      },
+      "updateId": "esafety-periodic-report-4-csea-detection-20261215",
+      "status": "两年四期透明度调查已经完成；监管机构表示所收集证据将用于后续合规、监管和澳大利亚数字注意义务的实施。",
+      "update": "第四期报告新增覆盖2026年1月至6月的平台措施，重点指出人工智能生成的新内容、此前未分类内容和视频通话实时虐待的主动检测部署仍不均衡，同时记录部分平台在举报、机器学习和已知内容识别方面的改善。",
+      "watch": "澳大利亚数字注意义务的实施细则与执法；平台是否把新内容、视频通话和端到端加密环境的安全技术扩展至更多服务；平台对报告结论的正式回应；后续罚款或整改命令是否基于独立调查作出；误报、隐私和人工复核保障。",
+      "impactScope": "报告覆盖2026年1月1日至6月30日，并依据Apple、Discord、Google、Meta、Microsoft、Snap和WhatsApp回应强制信息通知的材料形成。报告所说的“没有主动检测”通常指特定服务、内容类型或实时场景，并不等于平台完全不做用户举报、已知内容哈希匹配、账户行为分析或人工审核；报告本身也不是单项违法认定。",
+      "impact": "平台若无法在内容首次生成、首次分享或实时视频通话中发现虐待，受害儿童可能在执法机构或用户举报前继续暴露，人工智能生成内容还会削弱依赖已知哈希库的传统方案。监管报告可能推动大型平台增加安全工程投入、服务内举报、跨平台信号共享和具有人类监督的新型检测工具。",
+      "background": "澳大利亚电子安全专员2024年向八家服务商发出通知，要求其每半年报告一次对儿童性剥削与虐待、诱骗和性勒索的应对措施。已知内容可通过哈希数据库匹配，新生成或大幅修改的内容则需要不同技术；视频通话中的实时风险还涉及隐私、加密和服务设计约束。",
+      "why": "报告覆盖全球主要通信与社交平台，涉及人工智能生成内容、实时视频和儿童安全，并将直接进入澳大利亚后续监管与数字注意义务实施，影响范围和制度意义达到A级。",
+      "evidence": "澳大利亚电子安全专员的第四期页面明确列出报告期、受评平台、对新生成和实时内容检测进展有限的结论及各平台改善。路透社独立核对了Google、Microsoft、Meta、Discord、Snap和WhatsApp的具体服务缺口，Brisbane Times进一步报道平台在已知内容、举报和新内容主动检测之间的差异；三者对核心结论一致。",
+      "frontPage": {"scope": "international", "reason": "主要全球平台在人工智能生成和实时儿童性虐待内容检测上的制度性缺口，将进入澳大利亚后续合规与执法。", "material": true, "systemic": true},
+      "glossary": [
+        {"term": "儿童性剥削与虐待材料", "aliases": ["CSEA", "CSAM"], "definition": "记录、呈现或以数字方式生成儿童遭受性虐待或性剥削的图像、视频等材料；不同法域的法律定义和涵盖范围可能不同。", "url": "https://en.wikipedia.org/wiki/Child_sexual_abuse_material"},
+        {"term": "哈希匹配", "aliases": ["Hash matching"], "definition": "把文件转换为特征值并与已知样本数据库比较的识别方法，适合发现相同或相近的已知内容，但对全新生成或大幅修改的内容能力有限。", "url": "https://en.wikipedia.org/wiki/Perceptual_hashing"}
+      ],
+      "photo": {
+        "kind": "reference-photo",
+        "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Flag_of_Australia.svg",
+        "width": 750,
+        "height": 500,
+        "alt": "澳大利亚国旗",
+        "label": "资料图 · 澳大利亚国旗（非监管调查或平台现场）",
+        "credit": "Public domain／Wikimedia Commons",
+        "license": "公有领域",
+        "licenseUrl": "https://commons.wikimedia.org/wiki/File:Flag_of_Australia.svg",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Flag_of_Australia.svg",
+        "sourceUrl": "https://www.esafety.gov.au/industry/basic-online-safety-expectations/responses-child-sexual-exploitation-and-abuse-material-and-activity/findings-july-2024-to-june-2026-periodic/periodic-notice-report-4-a-snapshot-of-esafetys-findings"
+      },
+      "sources": [
+        {"name": "澳大利亚电子安全专员｜第四期透明度报告", "url": "https://www.esafety.gov.au/industry/basic-online-safety-expectations/responses-child-sexual-exploitation-and-abuse-material-and-activity/findings-july-2024-to-june-2026-periodic/periodic-notice-report-4-a-snapshot-of-esafetys-findings"},
+        {"name": "路透社｜大型平台检测缺口独立报道", "url": "https://www.reuters.com/legal/litigation/australia-says-big-tech-failing-tackle-ai-generated-child-sexual-abuse-material-2026-12-15/"},
+        {"name": "Brisbane Times｜服务场景与平台差异", "url": "https://www.brisbanetimes.com.au/national/deeply-concerning-ai-is-generating-child-abuse-material-and-big-tech-is-doing-little-to-stop-it-20261215-p61mkc.html"}
+      ],
+      "contextSources": {
+        "background": ["https://www.esafety.gov.au/industry/basic-online-safety-expectations/responses-child-sexual-exploitation-and-abuse-material-and-activity/findings-july-2024-to-june-2026-periodic/periodic-notice-report-4-a-snapshot-of-esafetys-findings"],
+        "why": ["https://www.esafety.gov.au/industry/basic-online-safety-expectations/responses-child-sexual-exploitation-and-abuse-material-and-activity/findings-july-2024-to-june-2026-periodic/periodic-notice-report-4-a-snapshot-of-esafetys-findings", "https://www.reuters.com/legal/litigation/australia-says-big-tech-failing-tackle-ai-generated-child-sexual-abuse-material-2026-12-15/"],
+        "impactScope": ["https://www.esafety.gov.au/industry/basic-online-safety-expectations/responses-child-sexual-exploitation-and-abuse-material-and-activity/findings-july-2024-to-june-2026-periodic/periodic-notice-report-4-a-snapshot-of-esafetys-findings", "https://www.brisbanetimes.com.au/national/deeply-concerning-ai-is-generating-child-abuse-material-and-big-tech-is-doing-little-to-stop-it-20261215-p61mkc.html"],
+        "impact": ["https://www.reuters.com/legal/litigation/australia-says-big-tech-failing-tackle-ai-generated-child-sexual-abuse-material-2026-12-15/", "https://www.brisbanetimes.com.au/national/deeply-concerning-ai-is-generating-child-abuse-material-and-big-tech-is-doing-little-to-stop-it-20261215-p61mkc.html"],
+        "evidence": ["https://www.esafety.gov.au/industry/basic-online-safety-expectations/responses-child-sexual-exploitation-and-abuse-material-and-activity/findings-july-2024-to-june-2026-periodic/periodic-notice-report-4-a-snapshot-of-esafetys-findings", "https://www.reuters.com/legal/litigation/australia-says-big-tech-failing-tackle-ai-generated-child-sexual-abuse-material-2026-12-15/", "https://www.brisbanetimes.com.au/national/deeply-concerning-ai-is-generating-child-abuse-material-and-big-tech-is-doing-little-to-stop-it-20261215-p61mkc.html"]
+      },
+      "sections": [
+        {
+          "title": "第四期报告确认新内容与实时场景的检测部署有限",
+          "paragraphs": [
+            "澳大利亚电子安全专员办公室称，第四期报告覆盖2026年1月至6月，是2024年启动的四期透明度计划最后一期。监管机构要求主要服务商报告其对儿童性剥削与虐待、诱骗和性勒索的防范措施。",
+            "报告认为，平台对新生成、此前未分类以及视频通话中实时虐待内容的主动检测部署仍然有限。人工智能生成内容可能绕过依赖已知样本数据库的传统匹配，实时场景则可能在举报或执法介入前持续造成伤害。"
+          ],
+          "sourceUrls": ["https://www.esafety.gov.au/industry/basic-online-safety-expectations/responses-child-sexual-exploitation-and-abuse-material-and-activity/findings-july-2024-to-june-2026-periodic/periodic-notice-report-4-a-snapshot-of-esafetys-findings"]
+        },
+        {
+          "title": "不同平台和服务的缺口不同，不能概括为完全不审核",
+          "paragraphs": [
+            "路透社援引报告称，Google在Gmail、Google Chat、Google Meet和Google Messages没有对全新相关材料进行主动检测；Microsoft在OneDrive、Outlook.com和Teams也没有主动检测新的虐待图像。Meta、Discord、Snap和WhatsApp在部分视频通话或实时场景存在检测缺口。",
+            "这些结论针对指定服务和技术类型。报告同时记录了已知内容哈希匹配、举报处理、机器学习和账户行为分析方面的改进，因此不能把“缺少某类主动检测”解释为平台完全没有内容安全措施，亦不能据此直接认定违法。"
+          ],
+          "sourceUrls": ["https://www.reuters.com/legal/litigation/australia-says-big-tech-failing-tackle-ai-generated-child-sexual-abuse-material-2026-12-15/", "https://www.brisbanetimes.com.au/national/deeply-concerning-ai-is-generating-child-abuse-material-and-big-tech-is-doing-little-to-stop-it-20261215-p61mkc.html"]
+        },
+        {
+          "title": "监管证据将进入数字注意义务实施，隐私与准确性仍须平衡",
+          "paragraphs": [
+            "电子安全专员表示，两年报告形成的证据将用于后续合规和监管，也将支持澳大利亚数字注意义务的实施。若后续规则要求平台主动降低有害内容风险，平台安全工程、举报和审查流程可能面临更明确的责任与罚则。",
+            "扩大检测仍需处理端到端加密、用户隐私、误报和人工复核等边界。后续判断应以实施细则、平台正式回应和具体执法决定为准，而不是把透明度报告本身当作已经完成的处罚或普遍适用的全球标准。"
+          ],
+          "sourceUrls": ["https://www.esafety.gov.au/industry/basic-online-safety-expectations/responses-child-sexual-exploitation-and-abuse-material-and-activity/findings-july-2024-to-june-2026-periodic/periodic-notice-report-4-a-snapshot-of-esafetys-findings", "https://www.reuters.com/legal/litigation/australia-says-big-tech-failing-tackle-ai-generated-child-sexual-abuse-material-2026-12-15/"]
+        }
+      ],
+      "paragraphs": [
+        "澳大利亚电子安全专员办公室称，第四期报告覆盖2026年1月至6月，是2024年启动的四期透明度计划最后一期。监管机构要求主要服务商报告其对儿童性剥削与虐待、诱骗和性勒索的防范措施。",
+        "报告认为，平台对新生成、此前未分类以及视频通话中实时虐待内容的主动检测部署仍然有限。人工智能生成内容可能绕过依赖已知样本数据库的传统匹配，实时场景则可能在举报或执法介入前持续造成伤害。",
+        "路透社援引报告称，Google在Gmail、Google Chat、Google Meet和Google Messages没有对全新相关材料进行主动检测；Microsoft在OneDrive、Outlook.com和Teams也没有主动检测新的虐待图像。Meta、Discord、Snap和WhatsApp在部分视频通话或实时场景存在检测缺口。",
+        "这些结论针对指定服务和技术类型。报告同时记录了已知内容哈希匹配、举报处理、机器学习和账户行为分析方面的改进，因此不能把“缺少某类主动检测”解释为平台完全没有内容安全措施，亦不能据此直接认定违法。",
+        "电子安全专员表示，两年报告形成的证据将用于后续合规和监管，也将支持澳大利亚数字注意义务的实施。若后续规则要求平台主动降低有害内容风险，平台安全工程、举报和审查流程可能面临更明确的责任与罚则。",
+        "扩大检测仍需处理端到端加密、用户隐私、误报和人工复核等边界。后续判断应以实施细则、平台正式回应和具体执法决定为准，而不是把透明度报告本身当作已经完成的处罚或普遍适用的全球标准。"
+      ],
+      "crossWindow": true
+    }
+  ],
+  "crossWindowCount": 2,
+  "coverage": {"status": "partial", "watermarkAdvanced": false},
+  "end": {"schema": "END_NEWS_V2", "total": 2}
+}
