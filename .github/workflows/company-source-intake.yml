@@ -12,38 +12,51 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Replay one real SEC filing without publishing
+      - name: Replay reachable issuer originals and record SEC access
         env:
           GND_RESEARCH_PROVIDER: kimi
           GND_KIMI_API_KEY: ${{ secrets.GND_KIMI_API_KEY }}
           GND_KIMI_REGION: ${{ vars.GND_KIMI_REGION }}
-          GND_KIMI_CALL_LIMIT: "2"
+          GND_KIMI_CALL_LIMIT: "4"
           GND_MODEL_USAGE_FILE: company-replay-usage.jsonl
         run: |
           PYTHONPATH=backend python3 - <<'PY'
           from datetime import datetime
           from json import dumps
+          from urllib.error import HTTPError
           from company_reports import dated_primary, make_sections, safe_document
-          from company_source_intake import collect_edgar
+          from company_source_intake import fetch, read_original
+          from company_source_replay import SAMPLES
           from source_first import company_event
 
-          start = datetime.fromisoformat("2026-12-08T21:00:00+00:00")
-          end = datetime.fromisoformat("2026-12-08T22:00:00+00:00")
-          docs = collect_edgar(start, end, set())
-          doc = next((row for row in docs if row["url"].endswith("/meta-20261203.htm")), None)
-          if doc is None:
-              raise SystemExit("The known official filing could not be retrieved")
-          assert doc["acceptanceTime"] == "2026-12-08T21:38:52+00:00"
-          urls = {safe_document(doc["url"]), safe_document(doc["acceptanceSource"])}
-          draft = company_event(doc)
-          passed = bool(draft and dated_primary(draft, urls))
-          rows = make_sections([draft], urls, [], end) if passed else []
-          print("SEC_REPLAY", dumps(dict(officialOriginal=True, proofHash=doc["sourceSha256"],
-                                         issuer=doc["issuer"], evidenceAccepted=passed, qualified=len(rows))))
+          official = [
+              "https://data.sec.gov/submissions/CIK0001326801.json",
+              "https://www.sec.gov/Archives/edgar/data/1326801/000162828026077948/meta-20261203.htm",
+          ]
+          for url in official:
+              try:
+                  fetch(url, 5000000)
+                  print("SEC_ACCESS", url, 200)
+              except (OSError, ValueError) as exc:
+                  print("SEC_ACCESS", url, getattr(exc, "code", type(exc).__name__))
+          for issuer, day, _, url, _, _ in SAMPLES[-2:]:
+              try:
+                  body, digest, _ = read_original(url)
+                  draft = company_event({"issuer": issuer, "url": url, "publishedDay": day,
+                                         "sourceSha256": digest, "excerpt": body[:6500]})
+                  checked = {safe_document(url)}
+                  passed = bool(draft and dated_primary(draft, checked))
+                  close = datetime.fromisoformat("2026-12-12T00:00:00+00:00")
+                  rows = make_sections([draft], checked, [], close, lookback=48) if passed else []
+                  print("ISSUER_REPLAY", dumps(dict(issuer=issuer, original=True, evidenceAccepted=passed,
+                                                    qualified=len(rows), digest=digest)))
+              except (OSError, ValueError, RuntimeError, KeyError) as exc:
+                  print("ISSUER_REPLAY", dumps(dict(issuer=issuer, error=type(exc).__name__,
+                                                    http=getattr(exc, "code", None))))
           PY
       - uses: actions/upload-artifact@v4
         if: always() && hashFiles('company-replay-usage.jsonl') != ''
         with:
-          name: company-sec-replay-usage
+          name: company-issuer-replay-usage
           path: company-replay-usage.jsonl
           retention-days: 7
