@@ -38,6 +38,9 @@ jobs:
       GND_IMAGE_MODEL: ${{ vars.GND_IMAGE_MODEL }}
       GND_VISION_MODEL: ${{ vars.GND_VISION_MODEL }}
       GND_MAX_IMAGES: ${{ vars.GND_MAX_IMAGES }}
+      GND_MAX_NEW_IMAGES: ${{ vars.GND_MAX_NEW_IMAGES }}
+      GND_KIMI_CALL_LIMIT: ${{ vars.GND_KIMI_LIMIT_COVERS }}
+      GND_MODEL_USAGE_FILE: gnd-model-usage.jsonl
       GND_PREVIEW: ${{ github.event_name == 'workflow_dispatch' && inputs.publish == false }}
     steps:
       - uses: actions/checkout@v4
@@ -151,3 +154,9 @@ jobs:
           name: cloud-news-recovery
           path: ${{ runner.temp }}/news-recovery
           retention-days: 7
+      - uses: actions/upload-artifact@v4
+        if: always() && hashFiles(env.GND_MODEL_USAGE_FILE) != ''
+        with:
+          name: model-usage-publisher-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ env.GND_MODEL_USAGE_FILE }}
+          retention-days: 30

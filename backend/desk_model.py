@@ -6,10 +6,17 @@ from urllib.error import HTTPError, URLError
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 if __package__:
+    from .model_usage import CallBudget, kimi_call_limit, record
     from .reading_brief import request_brief
 else:
+    from model_usage import CallBudget, kimi_call_limit, record
     from reading_brief import request_brief
 
+KIMI_CALLS = CallBudget()
+
+
+def kimi_budget_exhausted():
+    return KIMI_CALLS.exhausted(kimi_call_limit())
 
 class NoRedirect(HTTPRedirectHandler):
     def redirect_request(self, *args):
@@ -67,6 +74,8 @@ def kimi_response(payload, task, timeout=75):
         data["max_output_tokens"] = payload.get("max_output_tokens", 4096) if (task.startswith(("major-", "cover-")) or task == "daily-editorial-review") else 4096
     req = Request(f"https://{host}/coding/v1/responses", data=json.dumps(data).encode(),
                   headers={"Authorization": "Bearer " + key, "Content-Type": "application/json"})
+    if not KIMI_CALLS.reserve(kimi_call_limit()):
+        raise RuntimeError("Kimi call budget exhausted for this run")
     try:
         with build_opener(NoRedirect()).open(req, timeout=timeout) as response:
             result = json.load(response)
@@ -118,11 +127,7 @@ def request_text(payload, openai_key, task):
 
 
 def record_usage(result, task, provider):
-    usage = result.get("usage") or {}
-    counters = {k: usage[k] for k in ("input_tokens", "output_tokens", "total_tokens")
-                if type(usage.get(k)) is int}
-    print("GND_USAGE " + json.dumps(dict(provider=provider, task=task, model=result.get("model"),
-          run_id=os.getenv("GITHUB_RUN_ID"), run_attempt=os.getenv("GITHUB_RUN_ATTEMPT"), **counters)), flush=True)
+    counters = record(provider, result.get("model"), result.get("usage"), task=task, endpoint="responses")
     summary = os.getenv("GITHUB_STEP_SUMMARY")
     if summary:
         with open(summary, "a", encoding="utf-8") as out:

@@ -14,6 +14,7 @@ from urllib.request import Request, urlopen
 
 from edition_validation import ISSUE, LEVELS, ROOT, STORY, public_url, timestamp, validate
 from cloud_covers import GENERATED, render_covers
+from model_usage import record
 
 CONTENT = ROOT / "content"
 SITE = "https://zwphhxx.github.io/global-news-digest"
@@ -142,13 +143,18 @@ def report_usage(endpoint, payload, data):
     usage = data.get("usage") or {}
     if not isinstance(usage, dict):
         return
-    meter = {k: usage[k] for k in ("input_tokens", "output_tokens", "total_tokens")
-             if type(usage.get(k)) is int}
     rows = data.get("output")
     searches = sum(isinstance(row, dict) and row.get("type") == "web_search_call"
                    for row in rows) if isinstance(rows, list) else 0
-    print("GND_USAGE " + json.dumps(dict(model=payload.get("model"), endpoint=endpoint,
-          searches=searches, **meter), sort_keys=True), flush=True)
+    task = "text"
+    if endpoint == "images/generations":
+        task = "image-generation"
+    elif isinstance(messages := payload.get("input"), list) and any(
+            item.get("type") == "input_image" for message in messages if isinstance(message, dict)
+            for item in (message.get("content") or []) if isinstance(item, dict)):
+        task = "image-analysis"
+    record("openai", payload.get("model"), usage, endpoint=endpoint, searches=searches,
+           task=task)
 
 
 def request_openai(endpoint, payload, secret, timeout):
@@ -236,6 +242,16 @@ def readback_receipt(manifest, status, commit):
             "expectedCoverRecords": len(manifest["covers"]), "expectedImageHashes": len(manifest["check_media"])}
 
 
+def cover_limit(inputs, fresh_publication):
+    key, default = ("GND_MAX_NEW_IMAGES", 12) if fresh_publication else ("GND_MAX_IMAGES", 6)
+    configured = os.getenv(key)
+    cap = int(configured) if configured else 12
+    limit = int(inputs.get("max_images") or (cap if configured else default))
+    if not 1 <= cap <= 12 or not 1 <= limit <= 12:
+        raise ValueError("cover limits must be from 1 to 12")
+    return min(limit, cap)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("event", type=Path)
@@ -272,10 +288,7 @@ def main():
     # A new submission can attempt its whole issue up to the workflow limit.
     # The smaller hourly budget applies to recovery across the archive.
     fresh_publication = edition is not None or os.getenv("GITHUB_EVENT_NAME") == "push"
-    default_limit = "12" if fresh_publication else os.getenv("GND_MAX_IMAGES") or "6"
-    limit = int(inputs.get("max_images") or default_limit)
-    if not 1 <= limit <= 12:
-        raise ValueError("max_images must be from 1 to 12")
+    limit = cover_limit(inputs, fresh_publication)
     if edition:
         if target and target != edition["id"]:
             raise ValueError("Requested issue differs from frozen issue")
