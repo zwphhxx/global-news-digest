@@ -1,7 +1,10 @@
 import unittest
+from datetime import datetime, timezone
+from unittest.mock import patch
 
 from backend.edition_validation import validate_features
 from backend.feature_desk import DRAFT, draft_story, pairs
+from backend.ordinary_desk import add_feature
 
 
 class FeatureDesk(unittest.TestCase):
@@ -38,3 +41,9 @@ class FeatureDesk(unittest.TestCase):
         self.assertIsNone(draft_story(self.primary, self.other, [], fetch=lambda _: source, model=model))
         draft["independentQuote"] = "fabricated source statement"
         self.assertIsNone(draft_story(self.primary, self.other, [], fetch=lambda _: source, model=model))
+
+    def test_feature_failure_does_not_block_ordinary_publication(self):
+        now = datetime.now(timezone.utc)
+        edition = {"stories": [{"id": "brief-original"}]}
+        with patch("backend.feature_desk.collect_feature", side_effect=RuntimeError):
+            self.assertIs(add_feature(edition, [], [], now, now), edition)

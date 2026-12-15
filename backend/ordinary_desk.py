@@ -178,6 +178,26 @@ def publisher_busy():
     return any(run['status'] != 'completed' for run in runs)
 
 
+def add_feature(edition, leads, archive, start, now):
+    from .feature_desk import collect_feature
+
+    try:
+        feature = collect_feature(leads, sorted(archive, key=lambda row: row["windowEnd"], reverse=True), now)
+        if not feature:
+            return edition
+        feature["crossWindow"] = timestamp(feature["reportedAt"]) <= start
+        total = edition["total"] + 1
+        extended = {**edition, "stories": [*edition["stories"], feature],
+                    "story_ids": [*edition["story_ids"], feature["id"]],
+                    "counts": {**edition["counts"], "A": edition["counts"]["A"] + 1},
+                    "total": total, "end": {**edition["end"], "total": total}}
+        validate(extended, archive, now=now)
+        return extended
+    except (OSError, TypeError, KeyError, ValueError, RuntimeError) as error:
+        print("Feature deferred; ordinary edition retained", type(error).__name__, flush=True)
+        return edition
+
+
 def main():
     now = datetime.now(timezone.utc)
     archive = [read(p) for p in Path('content/editions').glob('issue-*.json')]
@@ -196,17 +216,7 @@ def main():
           'issue': edition['id'] if edition else None}, ensure_ascii=False), flush=True)
     if (edition and os.getenv("GND_A_EDITORIAL_ENABLED") == "true"
             and os.getenv("GND_DESK_PROVIDER") == "kimi"):
-        from .feature_desk import collect_feature
-
-        feature = collect_feature(leads, sorted(archive, key=lambda row: row["windowEnd"], reverse=True), now)
-        if feature:
-            feature["crossWindow"] = timestamp(feature["reportedAt"]) <= start
-            edition["stories"].append(feature)
-            edition["story_ids"].append(feature["id"])
-            edition["counts"]["A"] += 1
-            edition["total"] += 1
-            edition["end"]["total"] += 1
-            validate(edition, archive, now=now)
+        edition = add_feature(edition, leads, archive, start, now)
     if not edition:
         return
     tree = gh_api('git/trees/main:content/editions')['tree']
