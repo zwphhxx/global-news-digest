@@ -1,11 +1,7 @@
 name: Company source intake
 on:
   push:
-    branches: [codex/company-source-replay]
-    paths: [.github/workflows/company-source-intake.yml, backend/company_source_intake.py]
-  schedule:
-    - cron: '42 * * * *'
-  workflow_dispatch:
+    branches: [codex/gnd-company-sec-replay]
 permissions:
   contents: read
 jobs:
@@ -16,20 +12,38 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - run: command -v pdftotext || (sudo apt-get update && sudo apt-get install -y poppler-utils)
-      - name: Capture issuer originals and prepare Kimi review drafts
+      - name: Replay one real SEC filing without publishing
         env:
-          GND_DESK_PROVIDER: kimi
+          GND_RESEARCH_PROVIDER: kimi
           GND_KIMI_API_KEY: ${{ secrets.GND_KIMI_API_KEY }}
           GND_KIMI_REGION: ${{ vars.GND_KIMI_REGION }}
+          GND_KIMI_CALL_LIMIT: "2"
+          GND_MODEL_USAGE_FILE: company-replay-usage.jsonl
         run: |
-          hours=1
-          if [[ "$GITHUB_EVENT_NAME" == push ]]; then hours=72; fi
-          python3 backend/company_source_intake.py --hours "$hours" --draft
+          PYTHONPATH=backend python3 - <<'PY'
+          from datetime import datetime
+          from json import dumps
+          from company_reports import dated_primary, make_sections, safe_document
+          from company_source_intake import collect_edgar
+          from source_first import company_event
+
+          start = datetime.fromisoformat("2026-12-08T21:00:00+00:00")
+          end = datetime.fromisoformat("2026-12-08T22:00:00+00:00")
+          docs = collect_edgar(start, end, set())
+          doc = next((row for row in docs if row["url"].endswith("/meta-20261203.htm")), None)
+          if doc is None:
+              raise SystemExit("The known official filing could not be retrieved")
+          assert doc["acceptanceTime"] == "2026-12-08T21:38:52+00:00"
+          urls = {safe_document(doc["url"]), safe_document(doc["acceptanceSource"])}
+          draft = company_event(doc)
+          passed = bool(draft and dated_primary(draft, urls))
+          rows = make_sections([draft], urls, [], end) if passed else []
+          print("SEC_REPLAY", dumps(dict(officialOriginal=True, proofHash=doc["sourceSha256"],
+                                         issuer=doc["issuer"], evidenceAccepted=passed, qualified=len(rows))))
+          PY
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: always() && hashFiles('company-replay-usage.jsonl') != ''
         with:
-          name: company-disclosures-${{ github.run_id }}
-          path: |
-            company-disclosures.json
-            company-pilot-drafts.json
+          name: company-sec-replay-usage
+          path: company-replay-usage.jsonl
+          retention-days: 7
