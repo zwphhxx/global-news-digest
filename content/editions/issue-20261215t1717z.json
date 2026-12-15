@@ -1,0 +1,448 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261215t1717z",
+  "windowStart": "2026-12-15T17:13:00+00:00",
+  "windowEnd": "2026-12-15T17:17:00+00:00",
+  "publishedAt": "2026-12-15T17:17:05+00:00",
+  "label": "12月16日 01:17",
+  "counts": {
+    "S": 0,
+    "A": 3,
+    "B": 0,
+    "C": 0
+  },
+  "total": 3,
+  "story_ids": [
+    "russia-ukraine-pow-swap-first-500-20261215",
+    "germany-saxony-anhalt-remigration-office-20261215",
+    "venezuela-mass-pardon-releases-20261215"
+  ],
+  "stories": [
+    {
+      "id": "russia-ukraine-pow-swap-first-500-20261215",
+      "level": "A",
+      "channel": "战争、冲突与安全",
+      "region": "乌克兰、俄罗斯、白俄罗斯",
+      "title": "俄乌完成最大规模换俘首阶段，双方各释放500人",
+      "summary": "乌克兰战俘待遇协调总部12月15日确认，500名乌克兰军人已在第78次综合换俘的首阶段获释；俄罗斯国防部也称俄方500名军人返回。AP和路透社分别从乌克兰、俄罗斯及白俄罗斯边境安排核实了首阶段执行。双方计划继续完成后续阶段，但美方此前公布的各1702人、合计3404人是整个计划规模，并非首日已经完成的数量。",
+      "source": "乌克兰战俘待遇协调总部、AP、路透社",
+      "url": "https://koordshtab.gov.ua/posts/pershyy-etap-naymasshtabnishoho-obminu-500-oborontsiv-povertayutsya-dodomu-4084",
+      "reported": "2026-12-15",
+      "reportedAt": "2026-12-15T15:12:00Z",
+      "event": "俄乌最大规模换俘计划完成首批500人对500人交换",
+      "topic": {
+        "id": "russia-ukraine-prisoner-exchanges",
+        "label": "俄乌战俘交换"
+      },
+      "eventIdentity": {
+        "subject": "俄乌2026年12月大规模战俘交换",
+        "action": "首阶段双方各释放500名战俘",
+        "date": "2026-12-15",
+        "sourceUrl": "https://koordshtab.gov.ua/posts/pershyy-etap-naymasshtabnishoho-obminu-500-oborontsiv-povertayutsya-dodomu-4084"
+      },
+      "updateId": "russia-ukraine-pow-swap-first-stage-500-each-20261215",
+      "status": "首阶段500人对500人已经双方确认；后续阶段尚未完成，最终释放总数需等待12月16日及以后双方正式回执。",
+      "update": "此前报道仍停留在准备、抵达白俄罗斯或俄方单方宣布阶段；本次增量是乌克兰战俘待遇协调总部正式确认500名乌克兰军人回国，首阶段从计划转为已执行。",
+      "watch": "12月16日后续交换是否按计划完成；双方公布的最终人数是否达到各1702人；获释人员身份、健康状况与医疗安置；美国和阿联酋斡旋安排是否带来进一步人道交换。",
+      "impactScope": "已确认的事实仅覆盖首阶段双方各500人。美方所称各1702人是多阶段计划上限，仍可能因名单核验、健康状况、运输或安全安排调整；换俘本身也不代表停火或和平谈判取得突破。",
+      "impact": "1000名战俘在同日获释，是本轮谈判最明确的人道成果，并可能成为俄乌战争以来规模最大的完整换俘的一部分。对获释人员及家属影响直接，但对战场态势、领土争议和停火前景的影响有限。",
+      "background": "俄乌在阿布扎比三方会谈后继续谈判换俘，美国和阿联酋参与斡旋。美国总统特朗普此前称计划由双方各释放1702人；乌克兰协调总部称本次为第78次综合换俘，首批获释人员包括多军种官兵，部分人自2022年起被俘并存在严重伤病。",
+      "why": "首阶段已经执行并同时获得冲突双方及独立媒体确认，涉及1000名战俘和跨国斡旋，是大规模战争中的重要人道进展，达到A级；由于后续阶段仍未完成且没有改变战场安全态势，不升为S级。",
+      "evidence": "乌克兰协调总部原文确认首批500人回国、交换轮次、人员构成和后续阶段；AP确认双方各500人并引述乌克兰总统和俄罗斯国防部；路透社独立确认当日共交换1000人，并区分首日执行数与整个计划规模。",
+      "frontPage": {
+        "scope": "international",
+        "reason": "俄乌战争最大规模换俘计划进入实际执行，首日1000名战俘获释，但完整3404人计划尚待完成。",
+        "material": true,
+        "systemic": false
+      },
+      "glossary": [
+        {
+          "term": "战俘",
+          "aliases": [
+            "Prisoner of war",
+            "POW"
+          ],
+          "definition": "在国际性武装冲突中落入敌方权力之下、并依国际人道法享有特定身份和待遇保护的武装力量成员等人员。",
+          "url": "https://en.wikipedia.org/wiki/Prisoner_of_war"
+        },
+        {
+          "term": "《日内瓦第三公约》",
+          "aliases": [
+            "Third Geneva Convention"
+          ],
+          "definition": "1949年通过、专门规定战俘身份、拘押条件、医疗、通信及遣返等保护标准的国际公约。",
+          "url": "https://en.wikipedia.org/wiki/Third_Geneva_Convention"
+        }
+      ],
+      "sources": [
+        {
+          "name": "乌克兰战俘待遇协调总部｜首阶段500名军人回国",
+          "url": "https://koordshtab.gov.ua/posts/pershyy-etap-naymasshtabnishoho-obminu-500-oborontsiv-povertayutsya-dodomu-4084"
+        },
+        {
+          "name": "AP｜双方确认首阶段各释放500人",
+          "url": "https://apnews.com/article/80cd80e16240f05f9f13f17ba5768142"
+        },
+        {
+          "name": "路透社｜首日交换1000人及后续计划",
+          "url": "https://www.reuters.com/world/russia-ukraine-hold-major-pow-exchange-belarus-tuesday-wednesday-belta-reports-2026-12-15/"
+        }
+      ],
+      "contextSources": {
+        "background": [
+          "https://koordshtab.gov.ua/posts/pershyy-etap-naymasshtabnishoho-obminu-500-oborontsiv-povertayutsya-dodomu-4084",
+          "https://www.reuters.com/world/russia-ukraine-hold-major-pow-exchange-belarus-tuesday-wednesday-belta-reports-2026-12-15/"
+        ],
+        "why": [
+          "https://apnews.com/article/80cd80e16240f05f9f13f17ba5768142",
+          "https://www.reuters.com/world/russia-ukraine-hold-major-pow-exchange-belarus-tuesday-wednesday-belta-reports-2026-12-15/"
+        ],
+        "impactScope": [
+          "https://koordshtab.gov.ua/posts/pershyy-etap-naymasshtabnishoho-obminu-500-oborontsiv-povertayutsya-dodomu-4084",
+          "https://apnews.com/article/80cd80e16240f05f9f13f17ba5768142"
+        ],
+        "impact": [
+          "https://apnews.com/article/80cd80e16240f05f9f13f17ba5768142",
+          "https://www.reuters.com/world/russia-ukraine-hold-major-pow-exchange-belarus-tuesday-wednesday-belta-reports-2026-12-15/"
+        ],
+        "evidence": [
+          "https://koordshtab.gov.ua/posts/pershyy-etap-naymasshtabnishoho-obminu-500-oborontsiv-povertayutsya-dodomu-4084",
+          "https://apnews.com/article/80cd80e16240f05f9f13f17ba5768142",
+          "https://www.reuters.com/world/russia-ukraine-hold-major-pow-exchange-belarus-tuesday-wednesday-belta-reports-2026-12-15/"
+        ]
+      },
+      "sections": [
+        {
+          "title": "首阶段已经发生什么",
+          "paragraphs": [
+            "乌克兰战俘待遇协调总部称，首批500名乌克兰军人已从俄罗斯羁押中返回，这是第78次综合换俘，也是单次返回乌克兰军人人数最多的一次。获释人员来自陆军、海军、空降突击军、国土防卫、空军、国民警卫队和边防部门。",
+            "俄罗斯国防部称俄方也有500名军人获释。AP和路透社分别核实了双方声明及白俄罗斯边境安排，因此本次稿件采用“500人对500人已经完成”，不再沿用此前只有俄方消息时的待核表述。"
+          ]
+        },
+        {
+          "title": "3404人与首日1000人的区别",
+          "paragraphs": [
+            "特朗普此前公布的计划为双方各释放1702人、合计3404人，交换预计分阶段进行。这个数字代表整个计划，不是12月15日已释放人数；首日能够确认的是双方各500人。",
+            "后续阶段仍需完成名单、运输和健康核验。任何一方随后公布的累计数字都应与另一方正式回执及独立现场报道交叉核对，不能提前把计划数写成完成数。"
+          ]
+        },
+        {
+          "title": "影响边界与后续观察",
+          "paragraphs": [
+            "换俘直接改善被拘押人员及家属处境，也是美国和阿联酋斡旋取得的具体成果，但它属于人道安排，不等于俄乌已就领土、停火或安全保证达成一致。",
+            "下一观察点是第二阶段能否如期完成、最终人数是否达到各1702人，以及严重伤病人员能否获得持续医疗和康复支持。"
+          ]
+        }
+      ],
+      "paragraphs": [
+        "乌克兰战俘待遇协调总部确认，500名乌克兰军人已在最大规模换俘计划首阶段回国；俄罗斯方面确认500名俄军人员获释。",
+        "AP与路透社独立核实了双方声明。整个计划规模为双方各1702人，但首日完成数仅能确认各500人。",
+        "此次换俘是重要人道成果，但不代表停火或和平谈判取得突破，后续人数仍待双方正式回执。"
+      ],
+      "photo": {
+        "kind": "reference-photo",
+        "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Flag_of_Ukraine.svg",
+        "width": 900,
+        "height": 600,
+        "alt": "乌克兰国旗",
+        "label": "资料图 · 乌克兰国旗（非本次换俘现场）",
+        "credit": "Public domain／Wikimedia Commons",
+        "license": "公有领域",
+        "licenseUrl": "https://commons.wikimedia.org/wiki/File:Flag_of_Ukraine.svg",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Flag_of_Ukraine.svg",
+        "sourceUrl": "https://koordshtab.gov.ua/posts/pershyy-etap-naymasshtabnishoho-obminu-500-oborontsiv-povertayutsya-dodomu-4084"
+      },
+      "crossWindow": true
+    },
+    {
+      "id": "germany-saxony-anhalt-remigration-office-20261215",
+      "level": "A",
+      "channel": "政治、制度与社会",
+      "region": "欧洲",
+      "title": "德国萨克森-安哈尔特州长宣布设立“再迁移”协调机构",
+      "summary": "德国萨克森-安哈尔特州政府12月15日公布州长乌尔里希·西格蒙德的首次政府声明：州总理府将立即设立“再迁移”协调机构，跨部门研究取消非法移民激励、用尽现有法律工具并加快遣返负有离境义务者；同一声明也把吸引离州德国技术人员返回纳入该词。路透社核实，这是AfD首次执政德国州后的100天议程之一。州政府尚未公布机构权限、人员、预算和实施时间表，移民与庇护的核心规则仍主要受德国联邦法和欧盟法约束。",
+      "source": "萨克森-安哈尔特州政府、州长政府声明、路透社",
+      "url": "https://stk.sachsen-anhalt.de/staatskanzlei-und-ministerium-fuer-kultur/2026/12/15/siegmund-graeben-ueberwinden-eine-gute-zukunft-fuer-sachsenanhalt-gemeinsam-gestalten-703448",
+      "reported": "2026-12-15",
+      "reportedAt": "2026-12-15T12:16:00Z",
+      "event": "AfD州政府宣布在萨克森-安哈尔特州总理府设立再迁移协调机构",
+      "topic": {
+        "id": "germany-afd-state-government",
+        "label": "德国AfD州政府"
+      },
+      "eventIdentity": {
+        "subject": "萨克森-安哈尔特AfD州政府",
+        "action": "宣布设立再迁移协调机构",
+        "date": "2026-12-15",
+        "sourceUrl": "https://stk.sachsen-anhalt.de/staatskanzlei-und-ministerium-fuer-kultur/2026/12/15/siegmund-graeben-ueberwinden-eine-gute-zukunft-fuer-sachsenanhalt-gemeinsam-gestalten-703448"
+      },
+      "updateId": "saxony-anhalt-remigration-coordination-office-announced-20261215",
+      "status": "州长已在州议会政府声明中宣布立即设立协调机构；具体组织、预算、法定权限和首批措施尚未公开。",
+      "update": "AfD赢得州选举并组阁后，政策从竞选主张进入州政府正式议程；本次新增事实是州长在官方政府声明中明确宣布机构设置及跨部门任务。",
+      "watch": "州总理府是否发布组织令、负责人和预算；州政府能否在联邦与欧盟法律边界内落地加速遣返；州议会与司法审查；对庇护申请人工作义务、公共媒体和非政府组织资助的后续措施。",
+      "impactScope": "公告直接适用于人口约200万的萨克森-安哈尔特州，不等于德国联邦政府已经设立同类机构，也不改变欧盟共同庇护规则。州可以协调行政、警务和执行资源，但居留、庇护及遣返的核心法律框架主要由联邦法和欧盟法确定。",
+      "impact": "这是AfD首次执掌德国州政府后，把争议性移民政策写入政府机构安排的首批动作之一，可能成为其州级执政能力与法律边界的测试。实际影响取决于机构权限、资源、可执行案件数量以及法院与联邦部门的约束。",
+      "background": "AfD在2026年9月州选举中胜出，西格蒙德就任州长，但该党未获绝对多数。德国联邦制赋予州在警务、教育、文化和部分行政执行上的重要权限；移民与庇护法律则主要由联邦和欧盟层面决定。州长声明同时宣布庇护申请人工作义务、媒体条约和非政府组织资助等100天议程。",
+      "why": "该宣布把德国极右翼政党的核心移民口号转化为正式州政府组织安排，涉及宪法、联邦制和移民执行，具有跨地区示范与争议影响，达到A级；但机构尚未落地、权限受上位法约束，不升为S级。",
+      "evidence": "州政府新闻稿与政府声明PDF逐字确认将立即在州总理府设立协调机构，并列明加快遣返负有离境义务者、取消非法移民激励及吸引德国技术人员回流等目标；路透社独立确认该安排属于新州政府100天议程，并说明州权受联邦和欧盟移民法约束。",
+      "frontPage": {
+        "scope": "international",
+        "reason": "AfD首次州级执政把“再迁移”口号转化为政府机构安排，后续将检验德国联邦制和移民法边界。",
+        "material": true,
+        "systemic": true
+      },
+      "glossary": [
+        {
+          "term": "再迁移",
+          "aliases": [
+            "Remigration"
+          ],
+          "definition": "通常指从目的国返回原居地或此前迁出地的迁移；在欧洲当代政治语境中，该词也被部分极右翼力量用于主张让移民离境，具体含义需以政策文本和法律对象为准。",
+          "url": "https://en.wikipedia.org/wiki/Remigration"
+        },
+        {
+          "term": "德国联邦制",
+          "aliases": [
+            "Federalism in Germany"
+          ],
+          "definition": "德国由16个州组成，联邦与州分别承担立法和行政职责；州在教育、警务与文化等领域权力较大，但许多移民与庇护规则由联邦及欧盟层面规定。",
+          "url": "https://en.wikipedia.org/wiki/Federalism_in_Germany"
+        }
+      ],
+      "sources": [
+        {
+          "name": "萨克森-安哈尔特州政府｜州长首次政府声明",
+          "url": "https://stk.sachsen-anhalt.de/staatskanzlei-und-ministerium-fuer-kultur/2026/12/15/siegmund-graeben-ueberwinden-eine-gute-zukunft-fuer-sachsenanhalt-gemeinsam-gestalten-703448"
+        },
+        {
+          "name": "萨克森-安哈尔特州政府｜政府声明全文PDF",
+          "url": "https://sachsen-anhalt.de/api/media/12-15-Regierungserkla%CC%88rung-00005ca0.pdf?collection=document"
+        },
+        {
+          "name": "路透社｜AfD州长公布100天反移民议程",
+          "url": "https://www.marketscreener.com/news/new-german-far-right-state-premier-to-push-anti-migrant-agenda-in-first-100-days-ce7850ded081fe23"
+        },
+        {
+          "name": "爱尔兰RTÉ｜州政府设立再迁移机构",
+          "url": "https://www.rte.ie/news/2026/1215/1602973-germany-remigration/"
+        }
+      ],
+      "contextSources": {
+        "background": [
+          "https://www.marketscreener.com/news/new-german-far-right-state-premier-to-push-anti-migrant-agenda-in-first-100-days-ce7850ded081fe23",
+          "https://www.rte.ie/news/2026/1215/1602973-germany-remigration/"
+        ],
+        "why": [
+          "https://stk.sachsen-anhalt.de/staatskanzlei-und-ministerium-fuer-kultur/2026/12/15/siegmund-graeben-ueberwinden-eine-gute-zukunft-fuer-sachsenanhalt-gemeinsam-gestalten-703448",
+          "https://www.marketscreener.com/news/new-german-far-right-state-premier-to-push-anti-migrant-agenda-in-first-100-days-ce7850ded081fe23"
+        ],
+        "impactScope": [
+          "https://sachsen-anhalt.de/api/media/12-15-Regierungserkla%CC%88rung-00005ca0.pdf?collection=document",
+          "https://www.marketscreener.com/news/new-german-far-right-state-premier-to-push-anti-migrant-agenda-in-first-100-days-ce7850ded081fe23"
+        ],
+        "impact": [
+          "https://www.rte.ie/news/2026/1215/1602973-germany-remigration/",
+          "https://www.marketscreener.com/news/new-german-far-right-state-premier-to-push-anti-migrant-agenda-in-first-100-days-ce7850ded081fe23"
+        ],
+        "evidence": [
+          "https://stk.sachsen-anhalt.de/staatskanzlei-und-ministerium-fuer-kultur/2026/12/15/siegmund-graeben-ueberwinden-eine-gute-zukunft-fuer-sachsenanhalt-gemeinsam-gestalten-703448",
+          "https://sachsen-anhalt.de/api/media/12-15-Regierungserkla%CC%88rung-00005ca0.pdf?collection=document",
+          "https://www.marketscreener.com/news/new-german-far-right-state-premier-to-push-anti-migrant-agenda-in-first-100-days-ce7850ded081fe23"
+        ]
+      },
+      "sections": [
+        {
+          "title": "州政府宣布了什么",
+          "paragraphs": [
+            "西格蒙德在州议会首次政府声明中称，州政府将“立即”在州总理府设立“再迁移”协调机构。官方文本列出的任务包括跨部门取消对非法移民的错误激励、充分使用现有法律工具，并加快对负有离境义务人员的遣返。",
+            "同一段声明还把吸引离开萨克森-安哈尔特、在外寻找更好职业机会的德国技术人员回流称为“再迁移”。因此，稿件保留官方文本的双重用法，不把这一政治术语自动扩大解释为尚未公布的政策。"
+          ]
+        },
+        {
+          "title": "权限边界与可执行性",
+          "paragraphs": [
+            "德国州政府可以协调警务、行政执行和地方资源，但移民、居留和庇护的核心法律主要由联邦与欧盟规定。新机构尚未公布负责人、预算、组织令或案件目标，现阶段只能确认政府已宣布设立，不能写成已经大规模执行遣返。",
+            "AfD在州议会没有绝对多数，立法还需其他党派支持；行政措施也可能面临法院、联邦部门和欧盟法审查。州政府的首批具体命令与实际遣返数据，才是判断政策影响的关键。"
+          ]
+        },
+        {
+          "title": "为什么值得持续追踪",
+          "paragraphs": [
+            "这是AfD自2013年成立以来首次在德国州级执政后，将其核心移民主张转化为正式机构安排。它既是移民执行政策，也是观察该党从反对党转为执政党后如何使用州权的样本。",
+            "后续应分别跟踪组织设置、法律依据、预算投入、执行案件及司法结果，避免把政治口号、行政计划和已经发生的法律后果混为一谈。"
+          ]
+        }
+      ],
+      "paragraphs": [
+        "萨克森-安哈尔特州长宣布立即在州总理府设立“再迁移”协调机构，重点是跨部门加快对负有离境义务者的遣返。",
+        "官方文本也把吸引德国技术人员回流纳入该词，具体权限、预算和组织尚未公布。",
+        "移民与庇护的核心规则主要受德国联邦法和欧盟法约束，因此现阶段的确定事实是机构计划进入正式政府议程，而非政策已全面落地。"
+      ],
+      "photo": {
+        "kind": "reference-photo",
+        "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Flag_of_Germany.svg",
+        "width": 900,
+        "height": 600,
+        "alt": "德国国旗",
+        "label": "资料图 · 德国国旗（非州议会现场）",
+        "credit": "Public domain／Wikimedia Commons",
+        "license": "公有领域",
+        "licenseUrl": "https://commons.wikimedia.org/wiki/File:Flag_of_Germany.svg",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Flag_of_Germany.svg",
+        "sourceUrl": "https://stk.sachsen-anhalt.de/staatskanzlei-und-ministerium-fuer-kultur/2026/12/15/siegmund-graeben-ueberwinden-eine-gute-zukunft-fuer-sachsenanhalt-gemeinsam-gestalten-703448"
+      },
+      "crossWindow": true
+    },
+    {
+      "id": "venezuela-mass-pardon-releases-20261215",
+      "level": "A",
+      "channel": "政治、制度与社会",
+      "region": "拉丁美洲",
+      "title": "委内瑞拉宣布逾千人赦免，独立机构已核实148人获释",
+      "summary": "委内瑞拉政府12月14日宣布签署总统赦免令，称覆盖逾1,000名因政治暴力或“破坏稳定”案件被起诉或定罪者，其中逾300人在押，其余处于保释、预防性措施或替代刑罚；另有约200人可能通过其他司法措施受益。路透社12月15日引述法律援助组织Foro Penal称，截至当天上午已核实148人获释，仍有约178名政治犯在押。赦免正式公报名单尚未完整公开，因此“逾千人”是宣布覆盖范围，不等于已有逾千人出狱。",
+      "source": "委内瑞拉文化部、路透社、Foro Penal、EFE",
+      "url": "https://www.mincultura.gob.ve/noticias/presidenta-delcy-rodriguez-anuncia-firma-de-decreto-de-indulto-presidencial-que-beneficia-a-mas-de-mil-personas/",
+      "reported": "2026-12-15",
+      "reportedAt": "2026-12-14T23:34:57Z",
+      "event": "委内瑞拉签署大规模赦免令并启动实际释放",
+      "topic": {
+        "id": "venezuela-political-prisoners",
+        "label": "委内瑞拉政治犯与司法改革"
+      },
+      "eventIdentity": {
+        "subject": "委内瑞拉2026年12月总统赦免",
+        "action": "宣布覆盖逾千人并开始释放在押人员",
+        "date": "2026-12-14",
+        "sourceUrl": "https://www.mincultura.gob.ve/noticias/presidenta-delcy-rodriguez-anuncia-firma-de-decreto-de-indulto-presidencial-que-beneficia-a-mas-de-mil-personas/"
+      },
+      "updateId": "venezuela-pardon-first-148-verified-releases-20261215",
+      "status": "政府确认已签署覆盖逾千人的赦免令；Foro Penal截至12月15日上午核实148人获释。完整公报名单仍待公开和逐名核验。",
+      "update": "事件已从单纯宣布进入实际执行：独立法律援助机构核实超过140人获释，并有现场家属团聚报道；但公告覆盖人数与实际释放人数仍有显著差距。",
+      "watch": "政府公报中的完整名单与法定排除范围；实际获释人数和时间；仍在押人员、财产返还与公职禁令是否处理；是否出现新的政治拘押；美国与委内瑞拉政治改革谈判的后续。",
+      "impactScope": "逾1,000人是赦免令宣告覆盖的案件范围，其中只有逾300人被政府称为当时在押；其余多处于非监禁措施。独立机构当前核实的是148人获释，完整名单未公布，不能将逾千人等同于逾千名囚犯已经出狱。",
+      "impact": "对已获释者及家庭是直接的人身自由变化，也可能缓和委内瑞拉长期政治拘押争议并影响政治改革谈判。但长期效果取决于剩余案件处理、权利恢复、是否停止新增拘押以及司法独立改善。",
+      "background": "委内瑞拉政府把赦免解释为和解措施；反对派和人权组织长期称政府以拘押打压异议，政府则否认存在政治犯。Foro Penal称本轮获释后仍有约178名政治犯在押。此前的赦免或特赦安排曾因实际覆盖、权利恢复和随后新增拘押受到批评。",
+      "why": "官方签署大规模赦免令且独立机构已核实百余人实际获释，涉及人身自由、政治和解与国际关系，达到A级；但完整名单、最终执行数和长期制度影响仍未确定，不升为S级。",
+      "evidence": "委内瑞拉政府部门原文确认赦免令、逾千人覆盖范围及额外约200人措施；路透社引述Foro Penal逐案核实148人获释并报道现场团聚；EFE与DW分别确认首批释放和完整名单尚未公布。各来源一致显示宣布已进入执行，但数字口径不同，稿件分别呈现。",
+      "frontPage": {
+        "scope": "international",
+        "reason": "委内瑞拉大规模赦免已产生百余人实际获释，但官方覆盖数字与已核实执行数字需严格区分。",
+        "material": true,
+        "systemic": true
+      },
+      "glossary": [
+        {
+          "term": "总统赦免",
+          "aliases": [
+            "Presidential pardon",
+            "Indulto presidencial"
+          ],
+          "definition": "国家元首依宪法或法律免除特定个人全部或部分刑罚后果的权力；它通常不同于由立法机关通过、面向一类行为或人员的特赦。",
+          "url": "https://en.wikipedia.org/wiki/Pardon"
+        },
+        {
+          "term": "政治犯",
+          "aliases": [
+            "Political prisoner"
+          ],
+          "definition": "因政治活动、政治立场或与政治冲突相关原因而被拘押的人；不同政府和人权机构对具体个案是否属于政治犯常有分歧。",
+          "url": "https://en.wikipedia.org/wiki/Political_prisoner"
+        }
+      ],
+      "sources": [
+        {
+          "name": "委内瑞拉文化部｜政府宣布签署逾千人赦免令",
+          "url": "https://www.mincultura.gob.ve/noticias/presidenta-delcy-rodriguez-anuncia-firma-de-decreto-de-indulto-presidencial-que-beneficia-a-mas-de-mil-personas/"
+        },
+        {
+          "name": "路透社｜Foro Penal核实148人获释",
+          "url": "https://www.reuters.com/world/americas/more-than-140-prisoners-released-venezuela-since-presidential-pardon-rights-2026-12-15/"
+        },
+        {
+          "name": "EFE｜首批释放与数字口径",
+          "url": "https://efe.com/mundo/2026-12-15/indulto-venezuela-delcy-rodriguez/"
+        },
+        {
+          "name": "DW｜赦免宣布及开始释放",
+          "url": "https://www.dw.com/es/venezuela-comienzan-liberaciones-tras-anuncio-de-indulto-masivo/a-80225224"
+        }
+      ],
+      "contextSources": {
+        "background": [
+          "https://www.reuters.com/world/americas/more-than-140-prisoners-released-venezuela-since-presidential-pardon-rights-2026-12-15/",
+          "https://www.dw.com/es/venezuela-comienzan-liberaciones-tras-anuncio-de-indulto-masivo/a-80225224"
+        ],
+        "why": [
+          "https://www.mincultura.gob.ve/noticias/presidenta-delcy-rodriguez-anuncia-firma-de-decreto-de-indulto-presidencial-que-beneficia-a-mas-de-mil-personas/",
+          "https://www.reuters.com/world/americas/more-than-140-prisoners-released-venezuela-since-presidential-pardon-rights-2026-12-15/"
+        ],
+        "impactScope": [
+          "https://www.mincultura.gob.ve/noticias/presidenta-delcy-rodriguez-anuncia-firma-de-decreto-de-indulto-presidencial-que-beneficia-a-mas-de-mil-personas/",
+          "https://www.reuters.com/world/americas/more-than-140-prisoners-released-venezuela-since-presidential-pardon-rights-2026-12-15/",
+          "https://efe.com/mundo/2026-12-15/indulto-venezuela-delcy-rodriguez/"
+        ],
+        "impact": [
+          "https://www.reuters.com/world/americas/more-than-140-prisoners-released-venezuela-since-presidential-pardon-rights-2026-12-15/",
+          "https://www.dw.com/es/venezuela-comienzan-liberaciones-tras-anuncio-de-indulto-masivo/a-80225224"
+        ],
+        "evidence": [
+          "https://www.mincultura.gob.ve/noticias/presidenta-delcy-rodriguez-anuncia-firma-de-decreto-de-indulto-presidencial-que-beneficia-a-mas-de-mil-personas/",
+          "https://www.reuters.com/world/americas/more-than-140-prisoners-released-venezuela-since-presidential-pardon-rights-2026-12-15/",
+          "https://efe.com/mundo/2026-12-15/indulto-venezuela-delcy-rodriguez/"
+        ]
+      },
+      "sections": [
+        {
+          "title": "宣布覆盖多少人，实际释放多少人",
+          "paragraphs": [
+            "政府称赦免令覆盖逾1,000人，其中逾300人当时在押，其余处于预防性措施或替代刑罚；另有约200人可能通过司法改革和其他措施受益。这个口径描述法律措施的覆盖范围，不是同一时间从监狱释放的人数。",
+            "Foro Penal向路透社确认，截至12月15日上午已有148人实际获释，并称仍有约178名政治犯在押。其他人权组织的统计略有差异，反映释放仍在进行且名单需要逐案核对。"
+          ]
+        },
+        {
+          "title": "为什么完整名单仍然关键",
+          "paragraphs": [
+            "政府官员称受益者姓名将刊入官方公报，但截至本稿截止时，完整正式名单仍未可供逐名核验。没有名单，就无法确认每个案件适用的是总统赦免、替代措施、保释还是其他司法决定。",
+            "稿件因此只把政府宣布的逾千人写为“覆盖范围”，把独立机构逐案确认的148人写为“已核实获释”，并保留两者之间的执行缺口。"
+          ]
+        },
+        {
+          "title": "影响边界与后续观察",
+          "paragraphs": [
+            "获释直接改变当事人及家庭处境，也可能为政府与反对派的政治改革谈判提供空间。但赦免本身不等于司法独立、财产权、公职资格或案件记录已经全面恢复。",
+            "后续重点是完整公报名单、剩余在押人员、权利恢复以及是否停止新的政治拘押。只有持续执行且不存在“释放一批、再拘押一批”，才能判断这是否构成制度性转折。"
+          ]
+        }
+      ],
+      "paragraphs": [
+        "委内瑞拉政府宣布签署覆盖逾1,000人的总统赦免令，其中逾300人被称为当时在押。",
+        "独立法律援助组织Foro Penal截至12月15日上午核实148人获释，完整公报名单仍未公开。",
+        "稿件严格区分宣布覆盖人数与已经核实获释人数；长期影响仍取决于剩余案件、权利恢复和是否停止新增拘押。"
+      ],
+      "photo": {
+        "kind": "reference-photo",
+        "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Flag_of_Venezuela.svg",
+        "width": 900,
+        "height": 600,
+        "alt": "委内瑞拉国旗",
+        "label": "资料图 · 委内瑞拉国旗（非本次释放现场）",
+        "credit": "Public domain／Wikimedia Commons",
+        "license": "公有领域",
+        "licenseUrl": "https://commons.wikimedia.org/wiki/File:Flag_of_Venezuela.svg",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Flag_of_Venezuela.svg",
+        "sourceUrl": "https://www.mincultura.gob.ve/noticias/presidenta-delcy-rodriguez-anuncia-firma-de-decreto-de-indulto-presidencial-que-beneficia-a-mas-de-mil-personas/"
+      },
+      "crossWindow": true
+    }
+  ],
+  "crossWindowCount": 3,
+  "coverage": {
+    "status": "partial",
+    "watermarkAdvanced": false
+  },
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 3
+  }
+}
+
