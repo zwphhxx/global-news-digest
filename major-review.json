@@ -1,77 +1,59 @@
 {
   "test": false,
-  "batch": "49426887651",
+  "batch": "49436160885",
   "leads": [
     {
-      "feed": "australia-news",
-      "url": "https://www.abc.net.au/news/2026-12-15/qld-government-mid-year-economic-review/107500446",
-      "title": "Queensland stamp duty plummets by $2.5b",
-      "published": "2026-12-15T00:10:14+00:00",
+      "feed": "france24",
+      "url": "https://www.france24.com/en/americas/20261215-european-leaders-confront-putin-over-ukraine-war-at-g20-summit",
+      "title": "European leaders confront Putin over Ukraine war at G20 summit",
+      "published": "2026-12-15T00:55:58+00:00",
       "revised": false,
-      "id": "7a074f4baf1f894a",
+      "id": "e4180fab943a192b",
+      "reviewPriority": "S"
+    },
+    {
+      "feed": "bbc-health",
+      "url": "https://www.bbc.co.uk/news/articles/cqe87xknz10wo?at_medium=RSS&at_campaign=rss",
+      "title": "Social care failings enough to make blood boil, says government review",
+      "published": "2026-12-15T00:41:44+00:00",
+      "revised": false,
+      "id": "3c48a50806e0d1bf",
       "reviewPriority": "A"
     },
     {
       "feed": "france24",
-      "url": "https://www.france24.com/en/americas/20261214-us-judge-dismisses-latest-criminal-case-against-former-fbi-director-james-comey",
-      "title": "US judge dismisses latest criminal case against former FBI director James Comey",
-      "published": "2026-12-14T23:54:23+00:00",
+      "url": "https://www.france24.com/en/asia-pacific/20261215-north-korea-to-revise-nuclear-posture-over-threats-from-south-korea-and-japan",
+      "title": "North Korea to revise nuclear posture over threats from South Korea and Japan",
+      "published": "2026-12-15T00:30:51+00:00",
       "revised": false,
-      "id": "d3e24373d6e2f1d9",
+      "id": "577ec93bdac0f20f",
+      "reviewPriority": "S"
+    },
+    {
+      "feed": "canada-world",
+      "url": "https://www.cbc.ca/player/play/9.7461745?cmp=rss",
+      "title": "Russia's cyberwar on U.K. energy | About That",
+      "published": "2026-12-15T00:16:42+00:00",
+      "revised": false,
+      "id": "891e83c696ffa473",
       "reviewPriority": "A"
     },
     {
-      "feed": "cna",
-      "url": "https://www.channelnewsasia.com/world/us-china-tariffs-xi-trump-trade-talks-g20-summit-6715901",
-      "title": "Xi, Trump split on tariffs ahead of trade talks at G20 summit",
-      "published": "2026-12-14T23:49:00+00:00",
+      "feed": "verge",
+      "url": "https://www.theverge.com/policy/1056094/states-sue-cftc-block-federal-rule",
+      "title": "States sue to block federal rule allowing sports betting on prediction markets",
+      "published": "2026-12-14T23:29:12+00:00",
       "revised": false,
-      "id": "95fe63daf80c6bd0",
+      "id": "731fd40844240250",
       "reviewPriority": "A"
     },
     {
-      "feed": "france24-es",
-      "url": "https://www.france24.com/es/am%C3%A9rica-latina/20261214-delcy-rodr%C3%ADguez-anuncia-indultos-para-m%C3%A1s-de-1-000-detenidos-en-venezuela",
-      "title": "Delcy Rodríguez anuncia indultos para más de 1.000 detenidos en Venezuela",
-      "published": "2026-12-14T23:30:53+00:00",
+      "feed": "techcrunch",
+      "url": "https://techcrunch.com/2026/12/14/kodiak-ai-makes-the-leap-to-commercial-driverless-trucking-on-public-highways/",
+      "title": "Kodiak AI makes the leap to commercial driverless trucking on public highways",
+      "published": "2026-12-14T23:13:28+00:00",
       "revised": false,
-      "id": "4548947624eac33a",
-      "reviewPriority": "A"
-    },
-    {
-      "feed": "bbc-world-us_and_canada",
-      "url": "https://www.bbc.co.uk/news/articles/cq702ddk8w4xo?at_medium=RSS&at_campaign=rss",
-      "title": "US Supreme Court allows laws requiring schools to display the Ten Commandments",
-      "published": "2026-12-14T23:16:22+00:00",
-      "revised": false,
-      "id": "5e2b1ce09466ec21",
-      "reviewPriority": "A"
-    },
-    {
-      "feed": "bbc-world-asia",
-      "url": "https://www.bbc.co.uk/news/articles/cme3dn9gezvwo?at_medium=RSS&at_campaign=rss",
-      "title": "A schoolboy killed a girl, then was declared insane. Her mum is suing for answers",
-      "published": "2026-12-14T23:08:01+00:00",
-      "revised": false,
-      "id": "361218ba224152ec",
-      "reviewPriority": "C"
-    },
-    {
-      "feed": "france24-es",
-      "url": "https://www.france24.com/es/video/20261214-informe-desde-par%C3%ADs-lecornu-supera-mociones-de-censura-en-medio-de-la-disputa-por-el-presupuesto",
-      "title": "Informe desde París: Lecornu supera mociones de censura en medio de la disputa por el presupuesto",
-      "published": "2026-12-14T23:06:15+00:00",
-      "revised": false,
-      "id": "93222c47b9377644",
-      "reviewPriority": "A"
-    },
-    {
-      "feed": "canada-news",
-      "url": "https://www.cbc.ca/news/world/james-comey-charges-thrown-out-classified-info-leak-9.7461339?cmp=rss",
-      "title": "Federal judge throws out charges against James Comey related to alleged leak of classified information",
-      "published": "2026-12-14T21:18:27+00:00",
-      "revised": false,
-      "id": "4fc7848312a8c59c",
+      "id": "0e247d0967825f35",
       "reviewPriority": "A"
     }
   ],
@@ -243,6 +225,12 @@
     "5e2b1ce09466ec21",
     "361218ba224152ec",
     "93222c47b9377644",
-    "4fc7848312a8c59c"
+    "4fc7848312a8c59c",
+    "e4180fab943a192b",
+    "3c48a50806e0d1bf",
+    "577ec93bdac0f20f",
+    "891e83c696ffa473",
+    "731fd40844240250",
+    "0e247d0967825f35"
   ]
 }
