@@ -36,3 +36,12 @@ class MajorReview(unittest.TestCase):
                 self.assertEqual(partition([row], result, run_id="123", as_of=stamp), ([row], []))
         self.assertEqual(partition([lead], result, run_id="124", as_of=stamp), ([lead], []))
         self.assertEqual(partition([lead], dict(result, status="unavailable"), run_id="123", as_of=stamp), ([lead], []))
+
+    def test_revision_and_grade_upgrade(self):
+        lead = {"id": "first", "title": "Same headline", "published": "2026-12-15T10:00:00Z",
+                "url": "https://example.org/report", "reviewPriority": "A"}
+        self.assertEqual(select_new([dict(lead, reviewPriority="S")], ["first"], [{"leads": [lead]}], []),
+                         [dict(lead, reviewPriority="S")])
+        revised = dict(lead, id="new", revised=True, published="2026-12-15T11:00:00Z")
+        archived = {"stories": [dict(lead, reportedAt=lead["published"])]}
+        self.assertEqual(select_new([revised], [], [], [archived]), [revised])
