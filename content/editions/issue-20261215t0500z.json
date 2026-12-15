@@ -1,0 +1,73 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261215t0500z",
+  "label": "12月15日 13:00",
+  "windowStart": "2026-12-15T04:17:00+00:00",
+  "windowEnd": "2026-12-15T05:00:00+00:00",
+  "publishedAt": "2026-12-15T05:00:02+00:00",
+  "stories": [
+    {
+      "id": "singapore-mas-december-2026-forecaster-survey",
+      "title": "新加坡受访经济学家上调2026年经济增速预测至6%",
+      "level": "B",
+      "channel": "宏观经济",
+      "region": "东南亚",
+      "source": "亚洲新闻台",
+      "url": "https://www.channelnewsasia.com/singapore/economy-gdp-growth-q4-ai-bubble-burst-mas-6716571",
+      "event": "2026-12-15",
+      "reported": "2026-12-15",
+      "reportedAt": "2026-12-15T12:00:00+08:00",
+      "crossWindow": true,
+      "summary": "新加坡金融管理局12月调查显示，受访经济学家将2026年经济增长预测从5%上调至6%，将核心通胀预测从1.9%下调至1.7%。",
+      "update": "民间预测上调1个百分点，与政府11月公布的约6%预期接近。",
+      "status": "数据来自受访经济学家的预测，全年实际增速仍待公布。",
+      "evidence": "亚洲新闻台报道本轮调查。政府11月公告提供独立的官方预测口径与第三季度数据。",
+      "sources": [
+        {
+          "name": "新加坡能源、贸易及工业部",
+          "url": "https://www.meti.gov.sg/newsroom/meti-upgrades-gdp-growth-forecast-for-2026-to--around-6-0-per-cent--and-forecasts-gdp-growth-of--2-5-to-4-5-per-cent--for-2027/"
+        }
+      ],
+      "sections": [
+        {
+          "title": "第三季度实际增速超出上轮调查预期",
+          "paragraphs": [
+            "新加坡第三季度经济同比增长6.1%，高于上轮调查预期的4.6%。本轮受访者预计第四季度同比增长5.5%，2027年全年增长3.8%。"
+          ],
+          "sourceUrls": [
+            "https://www.channelnewsasia.com/singapore/economy-gdp-growth-q4-ai-bubble-burst-mas-6716571",
+            "https://www.meti.gov.sg/newsroom/meti-upgrades-gdp-growth-forecast-for-2026-to--around-6-0-per-cent--and-forecasts-gdp-growth-of--2-5-to-4-5-per-cent--for-2027/"
+          ]
+        },
+        {
+          "title": "核心通胀预测下调",
+          "paragraphs": [
+            "受访者把2026年核心通胀预测从1.9%下调至1.7%。调查中，68.8%的受访者把人工智能泡沫破裂及其对金融市场的外溢列为主要下行风险。"
+          ],
+          "sourceUrls": [
+            "https://www.channelnewsasia.com/singapore/economy-gdp-growth-q4-ai-bubble-burst-mas-6716571"
+          ]
+        }
+      ]
+    }
+  ],
+  "story_ids": [
+    "singapore-mas-december-2026-forecaster-survey"
+  ],
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 1,
+    "C": 0
+  },
+  "total": 1,
+  "crossWindowCount": 1,
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 1
+  },
+  "coverage": {
+    "status": "partial",
+    "watermarkAdvanced": false
+  }
+}
