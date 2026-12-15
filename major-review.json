@@ -1,32 +1,104 @@
 {
   "test": false,
-  "batch": "49495104359",
+  "batch": "49505196778",
   "leads": [
     {
-      "feed": "bbc-technology",
-      "url": "https://www.bbc.co.uk/news/articles/cm0ev0nq0e40o?at_medium=RSS&at_campaign=rss",
-      "title": "Dangerous AI incident could be weeks aways, warns PM",
-      "published": "2026-12-15T07:53:54+00:00",
+      "feed": "france24-es",
+      "url": "https://www.france24.com/es/asia-pac%C3%ADfico/20261215-corea-del-norte-revisar%C3%A1-su-estrategia-nuclear-ante-lo-que-considera-amenazas-de-ee-uu-y-sus-aliados",
+      "title": "Corea del Norte revisará su estrategia nuclear ante lo que considera amenazas de EE. UU. y sus aliados",
+      "published": "2026-12-15T09:08:36+00:00",
       "revised": false,
-      "id": "9908bd47c1758c7e",
+      "id": "929e3cc2716802e0",
+      "reviewPriority": "A"
+    },
+    {
+      "feed": "cna",
+      "url": "https://www.channelnewsasia.com/business/mazda-recalls-more-142000-us-vehicles-over-takata-air-bag-rupture-risk-nhtsa-says-6717326",
+      "title": "Mazda recalls more than 142,000 US vehicles over Takata air bag rupture risk, NHTSA says",
+      "published": "2026-12-15T09:06:22+00:00",
+      "revised": false,
+      "id": "0703cdb858550c44",
+      "reviewPriority": "A"
+    },
+    {
+      "feed": "cna",
+      "url": "https://www.channelnewsasia.com/east-asia/nvidia-halts-china-ai-chip-shipments-us-export-rulres-6716871",
+      "title": "Nvidia halts China shipments of several AI chips that meet US export rules, sources say",
+      "published": "2026-12-15T09:01:00+00:00",
+      "revised": false,
+      "id": "f62e48c514d609a6",
+      "reviewPriority": "A"
+    },
+    {
+      "feed": "guardian-money",
+      "url": "https://www.theguardian.com/business/2026/dec/15/uk-motor-finance-compensation-scheme-ditched-fca",
+      "title": "UK’s £9.1bn motor finance compensation scheme ditched by FCA",
+      "published": "2026-12-15T08:48:04+00:00",
+      "revised": false,
+      "id": "98acf55dfab3874a",
       "reviewPriority": "A"
     },
     {
       "feed": "bbc-world-asia",
-      "url": "https://www.bbc.co.uk/news/articles/cm2klej1zw49o?at_medium=RSS&at_campaign=rss",
-      "title": "Hope and anguish as Indian miners remain trapped since Sunday",
-      "published": "2026-12-15T07:53:41+00:00",
+      "url": "https://www.bbc.co.uk/news/articles/c6y80zv435k3o?at_medium=RSS&at_campaign=rss",
+      "title": "What's at stake as Trump and Xi meet for the fourth time this year?",
+      "published": "2026-12-15T08:47:52+00:00",
       "revised": false,
-      "id": "d8387917be5b5338",
-      "reviewPriority": "S"
+      "id": "04f749c4cfbb9f82",
+      "reviewPriority": "A"
     },
     {
-      "feed": "bbc-world",
-      "url": "https://www.bbc.co.uk/news/articles/c623jdlzrx2mo?at_medium=RSS&at_campaign=rss",
-      "title": "Ghana's controversial anti-LGBT bill heads to president for approval",
-      "published": "2026-12-15T07:53:08+00:00",
+      "feed": "australia-news",
+      "url": "https://www.abc.net.au/news/2026-12-15/coronial-findings-death-jessie-billy-ingham-flood-evacuation-ses/107501834",
+      "title": "Coroner finds SES failed to manage risks of flood evacuation that killed woman",
+      "published": "2026-12-15T08:42:47+00:00",
       "revised": false,
-      "id": "e4e5140575e0bec1",
+      "id": "6063b78aa0f33949",
+      "reviewPriority": "B"
+    },
+    {
+      "feed": "australia-news",
+      "url": "https://www.abc.net.au/news/2026-12-15/funeral-for-zac-gibson-killed-in-lockyer-valley-car-crash/107498150",
+      "title": "Funeral service for 'one in a million' teenager killed in Lockyer Valley crash",
+      "published": "2026-12-15T08:41:56+00:00",
+      "revised": false,
+      "id": "44f67cce079786f5",
+      "reviewPriority": "C"
+    },
+    {
+      "feed": "npr",
+      "url": "https://www.npr.org/2026/12/15/nx-s1-6079609/judge-dismisses-case-james-comey",
+      "title": "Judge dismisses classified leak case against ex-FBI director James Comey",
+      "published": "2026-12-15T08:38:01+00:00",
+      "revised": false,
+      "id": "d488dee4670095d8",
+      "reviewPriority": "A"
+    },
+    {
+      "feed": "bbc-technology",
+      "url": "https://www.bbc.co.uk/news/articles/cm0ev0nq0e40o?at_medium=RSS&at_campaign=rss",
+      "title": "Dangerous AI incident could be weeks away, warns PM",
+      "published": "2026-12-15T08:33:30+00:00",
+      "revised": true,
+      "id": "a62d2514c29d5a46",
+      "reviewPriority": "A"
+    },
+    {
+      "feed": "france24-es",
+      "url": "https://www.france24.com/es/ee-uu-y-canad%C3%A1/20261215-en-directo-la-inteligencia-artificial-y-el-comercio-dominar%C3%A1n-la-%C3%BAltima-jornada-del-g20",
+      "title": "En directo: la inteligencia artificial y el comercio dominarán la última jornada del G20",
+      "published": "2026-12-15T08:05:22+00:00",
+      "revised": false,
+      "id": "45929de19668e9af",
+      "reviewPriority": "A"
+    },
+    {
+      "feed": "guardian-education",
+      "url": "https://www.theguardian.com/society/2026/dec/15/burnham-ai-uk-public-services-economy-nhs-councils-schools-technology",
+      "title": "Burnham plans to embed AI across UK public services and economy",
+      "published": "2026-12-15T07:33:37+00:00",
+      "revised": false,
+      "id": "328397db9bcc8b05",
       "reviewPriority": "A"
     }
   ],
@@ -231,6 +303,17 @@
     "a2ba97a86238c7eb",
     "9908bd47c1758c7e",
     "d8387917be5b5338",
-    "e4e5140575e0bec1"
+    "e4e5140575e0bec1",
+    "929e3cc2716802e0",
+    "0703cdb858550c44",
+    "f62e48c514d609a6",
+    "98acf55dfab3874a",
+    "04f749c4cfbb9f82",
+    "6063b78aa0f33949",
+    "44f67cce079786f5",
+    "d488dee4670095d8",
+    "a62d2514c29d5a46",
+    "45929de19668e9af",
+    "328397db9bcc8b05"
   ]
 }
