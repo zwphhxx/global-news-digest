@@ -372,7 +372,7 @@ def dated_primary(event, cited):
         return True
     if nums == [day.day, day.month, day.year]:
         return True
-    return nums == [day.month, day.day, day.year] and bool(re.match(r"\s*[a-z]+\s+\d", quoted, re.I))
+    return nums == [day.month, day.day, day.year] and bool(re.match(r"\s*[a-z]+\.?\s+\d", quoted, re.I))
 
 
 def market_queries(end):
