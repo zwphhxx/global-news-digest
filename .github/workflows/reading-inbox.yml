@@ -312,6 +312,7 @@ jobs:
         if: github.event_name == 'workflow_dispatch'
         env:
           GH_TOKEN: ${{ github.token }}
+          FOCUS_DISABLED: ${{ vars.GND_FOCUS_DISABLED }}
           BUFFER_DISABLED: ${{ vars.GND_REVIEW_BUFFER_DISABLED }}
           TEST_SIGNAL: ${{ inputs.test_signal }}
           FILTER_ENABLED: ${{ vars.GND_MAJOR_FILTER_ENABLED }}
@@ -328,6 +329,7 @@ jobs:
           from backend.review_brief import compact
           from backend.review_buffer import read_buffer, save_buffer, plan, RISK
           from backend.event_facts import index_editions, online_facts
+          from backend.focus_review import request as focus_request, slot_ledger
           from backend.event_review import assess, MEMO_REF, retain_memo
           from backend.edition_validation import timestamp
           inbox = json.loads(Path('desk/inbox.json').read_text())
@@ -356,6 +358,8 @@ jobs:
           path = Path('major-review.json')
           previous = json.loads(path.read_text()) if path.exists() else {}
           seen = previous.get('seen',[])
+          focus_now = timestamp(inbox['asOf'])
+          focus = None if test or os.getenv('FOCUS_DISABLED') == 'true' else focus_request(focus_now, previous, inbox)
           recent_batches = recent_archives(Path('batches')) if not test else []
           new = [] if test else select_new(rows, seen, recent_batches, editions)
           routine = []
@@ -402,7 +406,7 @@ jobs:
               try:
                   parent, pending = read_buffer(base)
                   ready, deferred = plan(new, pending, seen, inbox['asOf'],
-                                        enabled=os.getenv('BUFFER_DISABLED') != 'true')
+                                        enabled=os.getenv('BUFFER_DISABLED') != 'true' and focus is None)
                   if deferred and deferred != pending:
                       save_buffer(base, parent, deferred)
                   elif not deferred and pending and not ready:
@@ -413,11 +417,14 @@ jobs:
               except (subprocess.CalledProcessError, OSError, ValueError, KeyError, TypeError) as exc:
                   print('::warning::Buffer unavailable; immediate review ' + type(exc).__name__)
           print(f'Major review candidates={len(rows)} referred={len(new)} routine={len(routine)}')
-          if not new and not test:
+          if not new and not test and not focus:
               exit()
-          if new or test:
+          if new or test or focus:
               data = dict(test=test, batch=os.environ['GITHUB_RUN_ID'], leads=new,
-                          seen=(seen+[x['id'] for x in new])[-1500:])
+                          seen=(seen+[x['id'] for x in new])[-1500:],
+                          focusSlots=slot_ledger(previous, focus, focus_now))
+              if focus:
+                  data['focus'] = focus
               path.write_text(json.dumps(data,ensure_ascii=False,indent=2))
               batch_path = Path('batches') / (data['batch']+'.json')
               batch_path.parent.mkdir(exist_ok=True)
@@ -431,8 +438,11 @@ jobs:
               git('add',str(path),str(batch_path))
               git('-c','user.name=github-actions[bot]','-c','user.email=41898282+github-actions[bot]@users.noreply.github.com','commit','-m','Queue editorial review')
               git('push',base,'HEAD:refs/heads/'+branch)
-          if new or test:
+          if new or test or focus:
               print(gh('pr','comment','80','--body','GND_SIGNAL '+os.environ['GITHUB_RUN_ID']))
+              if focus:
+                  print('GND_FOCUS', json.dumps(dict(slots=focus['slots'], batch=data['batch'],
+                        mode='combined' if new else 'focus_only')))
           PY
       - uses: actions/upload-artifact@v4
         if: always() && hashFiles('desk/event-review.json') != ''

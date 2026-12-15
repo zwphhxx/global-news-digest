@@ -15,6 +15,8 @@ def related(leads):
 
 def compact(data, shadow, as_of):
     packet = {k: data[k] for k in ("test", "batch", "leads")}
+    if not data["test"] and data.get("focus"):
+        packet["focus"] = data["focus"]
     if (not data["test"] and isinstance(shadow, dict) and shadow.get("status") == "observed"
             and shadow.get("runId") == data["batch"] and shadow.get("inboxAsOf") == as_of
             and isinstance(shadow.get("results"), list)):
