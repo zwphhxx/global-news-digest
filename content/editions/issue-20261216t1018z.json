@@ -1,0 +1,234 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261216t1018z",
+  "publishedAt": "2026-12-16T10:18:00Z",
+  "windowStart": "2026-12-16T10:13:00Z",
+  "windowEnd": "2026-12-16T10:18:00Z",
+  "label": "北京时间12月16日18时18分重大补报",
+  "counts": {"S": 0, "A": 3, "B": 0, "C": 0},
+  "total": 3,
+  "story_ids": [
+    "woolworths-data-exposure-injunction-20261216",
+    "cds-range-wilko-homebase-data-breach-20261215",
+    "ai-agents-mass-profiling-study-20261201"
+  ],
+  "stories": [
+    {
+      "id": "woolworths-data-exposure-injunction-20261216",
+      "level": "A",
+      "channel": "科技、网络安全与数据治理",
+      "region": "大洋洲",
+      "title": "Woolworths取得数据禁令，公开暴露说法仍待取证确认",
+      "summary": "Woolworths表示，已就本月网络攻击中被盗数据取得新南威尔士州最高法院临时禁令，限制第三方访问、查看、传播或发布相关资料。两名安全研究人员称，部分疑似Woolworths数据曾短暂出现在无需登录的公开服务器；公司把该说法定性为尚未核实，警方与澳大利亚网络安全机构仍在调查。新增事实是法院保护措施和公开暴露线索，而不是已经确认所有潜在受影响记录均已公开。",
+      "source": "Woolworths声明及澳大利亚广播公司核实",
+      "url": "https://www.abc.net.au/news/2026-12-16/stolen-data-from-woolworths-hack-allegedly-made-public/107505124",
+      "reported": "2026-12-16",
+      "reportedAt": "2026-12-16T09:20:00Z",
+      "event": "2026-12-16",
+      "topic": {"id": "woolworths-cyberattack-2026", "label": "Woolworths网络攻击与业务恢复"},
+      "sources": [
+        {"name": "Woolworths Group 12月16日ASX公告", "url": "https://www.woolworthsgroup.com.au/content/dam/wwg/investors/asx-announcements/2026/16-december-asx-announcement.pdf"},
+        {"name": "iTnews", "url": "https://www.itnews.com.au/news/stolen-woolworths-data-left-on-open-server-for-days-631157"}
+      ],
+      "sections": [
+        {
+          "title": "法院禁令已确认，数据是否公开仍未确认",
+          "paragraphs": [
+            "Woolworths向澳大利亚广播公司表示，公司已于12月13日从新南威尔士州最高法院取得临时禁令，命令限制各方访问、查看、发布或传输被盗数据。公司称，关于相关业务数据已在网上公开的报告仍未获得确认，但已纳入正在进行的调查。",
+            "网络安全研究人员Volodymyr Diachenko称，他在公开网络扫描中发现一个无需登录的服务器，疑似存放Woolworths相关资料，并认为资料曾在12月初短暂暴露。iTnews独立采访同一研究人员后报道，服务器可能开放三至四天；这仍是研究人员的发现和判断，尚未由公司、警方或法院完成真实性与完整性认定。"
+          ],
+          "sourceUrls": [
+            "https://www.abc.net.au/news/2026-12-16/stolen-data-from-woolworths-hack-allegedly-made-public/107505124",
+            "https://www.itnews.com.au/news/stolen-woolworths-data-left-on-open-server-for-days-631157"
+          ]
+        },
+        {
+          "title": "疑似字段更广，但不能把线索写成泄露清单",
+          "paragraphs": [
+            "研究人员称，疑似资料可能涉及员工记录、宠物保险与兽医服务、客户互动、身份证明文件和包裹追踪等字段，范围可能超过公司此前确认的客户数据库。澳大利亚广播公司另引述两名网络安全从业者，认为线索具有可信度，但他们均未代表执法机关确认全部资料。",
+            "因此，本期不把上述字段写成已确认公开，也不把约1400万条潜在受影响客户记录等同于1400万人已经遭到身份盗用。Woolworths 12月16日向ASX提交的客户更新确认网络攻击仍在影响业务与供应，但没有在该公告中确认公开服务器线索。"
+          ],
+          "sourceUrls": [
+            "https://www.abc.net.au/news/2026-12-16/stolen-data-from-woolworths-hack-allegedly-made-public/107505124",
+            "https://www.woolworthsgroup.com.au/content/dam/wwg/investors/asx-announcements/2026/16-december-asx-announcement.pdf"
+          ]
+        },
+        {
+          "title": "直接风险是二次传播和定向诈骗",
+          "paragraphs": [
+            "如果公开服务器中的资料最终被确认来自本次攻击，直接风险将从企业系统失守延伸至第三方复制、定向钓鱼和身份冒用。临时禁令可以形成法律限制，但不能从技术上追回已经被下载或另行保存的副本。",
+            "新南威尔士州警方网络犯罪小组继续调查，Woolworths称还在与澳大利亚信号局、国家网络安全办公室等机构合作。下一步应以法院后续程序、警方结论、公司个人通知和监管披露为准。"
+          ],
+          "sourceUrls": [
+            "https://www.abc.net.au/news/2026-12-16/stolen-data-from-woolworths-hack-allegedly-made-public/107505124",
+            "https://www.itnews.com.au/news/stolen-woolworths-data-left-on-open-server-for-days-631157"
+          ]
+        }
+      ],
+      "details": [
+        "Woolworths确认已取得临时禁令，限制访问、查看、发布或传播被盗数据。",
+        "研究人员称疑似数据曾在无需登录的服务器上公开三至四天；公司称该说法尚未核实。",
+        "疑似字段范围可能扩大，但目前不能当作警方或公司确认的完整泄露清单。",
+        "禁令提供法律保护，不代表已在技术上删除所有可能存在的副本。"
+      ],
+      "crossWindow": true,
+      "update": "法院临时禁令与疑似公开服务器线索首次获得公开确认，数据真实性及范围仍待取证。",
+      "status": "禁令已取得，公开暴露说法未获官方验证，刑事与技术调查继续。",
+      "watch": "关注法院后续聆讯、警方取证、Woolworths个人通知、监管调查以及是否出现经核实的欺诈活动。",
+      "background": "Woolworths本月先后确认客户数据库遭未授权访问和第二起网络事件，线上购物及部分业务系统仍未恢复。",
+      "why": "若公开暴露得到确认，事件将从企业数据失窃升级为可被第三方复制利用的个人资料风险；法院已采取保护措施。",
+      "impactScope": "直接涉及Woolworths员工、客户、保险与服务合作方中实际出现在被盗资料的个人；具体人数和字段尚未确认。",
+      "impact": "短期风险是钓鱼、身份冒用和二次传播；当前证据不支持认定全部1400万条潜在记录都已公开或已被用于诈骗。",
+      "evidence": "Woolworths经澳大利亚广播公司确认临时禁令及未核实状态；ABC和iTnews分别采访研究人员并核对公开服务器线索，ASX公告确认网络事件仍在持续但未确认该线索。",
+      "contextSources": {
+        "background": ["https://www.woolworthsgroup.com.au/content/dam/wwg/investors/asx-announcements/2026/16-december-asx-announcement.pdf"],
+        "why": ["https://www.abc.net.au/news/2026-12-16/stolen-data-from-woolworths-hack-allegedly-made-public/107505124", "https://www.itnews.com.au/news/stolen-woolworths-data-left-on-open-server-for-days-631157"],
+        "impactScope": ["https://www.abc.net.au/news/2026-12-16/stolen-data-from-woolworths-hack-allegedly-made-public/107505124"],
+        "impact": ["https://www.itnews.com.au/news/stolen-woolworths-data-left-on-open-server-for-days-631157"],
+        "evidence": ["https://www.abc.net.au/news/2026-12-16/stolen-data-from-woolworths-hack-allegedly-made-public/107505124", "https://www.itnews.com.au/news/stolen-woolworths-data-left-on-open-server-for-days-631157", "https://www.woolworthsgroup.com.au/content/dam/wwg/investors/asx-announcements/2026/16-december-asx-announcement.pdf"]
+      },
+      "frontPage": {"scope": "regional", "reason": "大型零售集团的数据事件出现法院禁令和疑似公开暴露增量，但真实性与范围仍需严格限定。", "material": true, "systemic": false},
+      "glossary": [{"term": "临时禁令", "aliases": ["临时禁止令", "interim injunction"], "definition": "法院在案件最终裁决前，为防止损害扩大而作出的暂时性行为限制命令。", "url": "https://zh.wikipedia.org/wiki/禁制令"}],
+      "photo": {"url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Fruit_and_vegetable_section_in_Woolworths_in_the_Wagga_Wagga_Marketplace.jpg/960px-Fruit_and_vegetable_section_in_Woolworths_in_the_Wagga_Wagga_Marketplace.jpg", "label": "资料图 · 澳大利亚Wagga Wagga一家Woolworths超市，非本次网络事件现场", "credit": "Bidgee", "creditUrl": "https://commons.wikimedia.org/wiki/File:Fruit_and_vegetable_section_in_Woolworths_in_the_Wagga_Wagga_Marketplace.jpg", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/", "kind": "reference-photo", "alt": "资料图：澳大利亚Wagga Wagga一家Woolworths超市，非本次网络事件现场"}
+    },
+    {
+      "id": "cds-range-wilko-homebase-data-breach-20261215",
+      "level": "A",
+      "channel": "科技、网络安全与数据治理",
+      "region": "欧洲",
+      "title": "The Range、Wilko和Homebase确认客户资料遭访问，完整卡号未受影响",
+      "summary": "经营The Range、Wilko、Homebase和Bathstore的CDS Superstores确认，未授权第三方曾短暂进入其部分系统并访问线上账户和订单资料。The Range客户的姓名、联系方式、地址、加密密码及有限卡片信息可能受影响；Wilko和Homebase客户主要涉及订单与联系资料，账户和支付卡资料未受影响。公司已通知英国与爱尔兰数据监管机构，网站和既有订单未中断。",
+      "source": "CDS Superstores安全事件FAQ",
+      "url": "https://www.therange.co.uk/important-security-update-faqs/",
+      "reported": "2026-12-15",
+      "reportedAt": "2026-12-15T20:27:00Z",
+      "event": "2026-12-15",
+      "topic": {"id": "uk-retail-cyber-incidents-2026", "label": "英国零售业网络安全事件"},
+      "sources": [
+        {"name": "ITV News", "url": "https://www.itv.com/news/2026-12-15/the-range-wilko-and-homebase-customer-data-accessed-in-cyberattack"}
+      ],
+      "sections": [
+        {
+          "title": "同一运营方的多品牌系统受影响",
+          "paragraphs": [
+            "CDS Superstores表示，未授权第三方曾暂时访问部分计算机系统，并读取与线上账户和订单有关的客户信息。受影响系统由同一运营方管理，涉及The Range、Wilko、Homebase和Bathstore品牌；公司已封锁访问并聘请独立网络安全专家调查。",
+            "ITV News独立报道核对了多品牌范围、未授权访问和监管通知。现有公开资料没有给出受影响客户总数、攻击者身份或入侵持续时间，因此不能从品牌覆盖面推算具体人数。"
+          ],
+          "sourceUrls": ["https://www.therange.co.uk/important-security-update-faqs/", "https://www.itv.com/news/2026-12-15/the-range-wilko-and-homebase-customer-data-accessed-in-cyberattack"]
+        },
+        {
+          "title": "不同品牌涉及的数据字段并不相同",
+          "paragraphs": [
+            "The Range确认姓名、电子邮箱和电话受到影响，订单号、送货及账单地址可能受到影响；部分卡片持有人姓名、到期日、卡片类型和掩码卡号也可能被访问。完整卡号、CVV、银行账号和排序码未受影响，存储密码经过加密，但公司仍建议用户修改密码。",
+            "Wilko和Homebase客户可能涉及姓名、电子邮箱、电话、订单号和送货地址，账户信息和支付卡资料未受影响。公司表示正在联系已识别为潜在受影响的客户；没有收到通知的人也不应由此推定其资料一定安全或一定受影响。"
+          ],
+          "sourceUrls": ["https://www.therange.co.uk/important-security-update-faqs/", "https://www.itv.com/news/2026-12-15/the-range-wilko-and-homebase-customer-data-accessed-in-cyberattack"]
+        },
+        {
+          "title": "主要现实风险是更有迷惑性的钓鱼诈骗",
+          "paragraphs": [
+            "公司判断，姓名、联系方式、地址和订单资料可被用于制作看似可信的邮件、短信或电话诈骗。The Range用户应直接从官网修改密码，尤其不要复用旧密码；任何品牌的客户都不应通过来历不明的链接提交密码、验证码或银行卡资料。",
+            "CDS称现有线上订单没有中断，网站仍可购物，并已通知英国信息专员办公室、爱尔兰数据保护委员会和其他有关机构。监管通知不等于已经完成责任认定，后续仍需等待受影响人数、事件原因和整改结果。"
+          ],
+          "sourceUrls": ["https://www.therange.co.uk/important-security-update-faqs/", "https://www.itv.com/news/2026-12-15/the-range-wilko-and-homebase-customer-data-accessed-in-cyberattack"]
+        }
+      ],
+      "details": [
+        "CDS Superstores确认未授权第三方短暂访问部分系统及客户账户、订单资料。",
+        "The Range涉及联系方式、地址、加密密码和有限卡片字段；完整卡号、CVV及银行账户资料未受影响。",
+        "Wilko和Homebase账户与支付卡资料未受影响，主要风险来自订单及联系信息被用于钓鱼。",
+        "现有订单和网站没有中断，受影响客户总数及攻击者身份尚未公布。"
+      ],
+      "crossWindow": true,
+      "update": "运营方首次公开确认多品牌系统遭未授权访问，并分品牌说明受影响数据字段。",
+      "status": "访问已被封锁，客户通知和独立调查进行中，监管机构已获通报。",
+      "watch": "关注受影响人数、入侵原因、监管结论、客户通知范围及是否出现关联诈骗。",
+      "background": "CDS Superstores经营The Range、Wilko、Homebase和Bathstore，多个品牌共用部分线上账户和订单基础设施。",
+      "why": "同一运营方旗下多个全国性零售品牌涉及个人与订单数据，可能显著提高定向钓鱼的可信度。",
+      "impactScope": "直接涉及被识别为潜在受影响的The Range、Wilko和Homebase线上客户；具体人数尚未公开。",
+      "impact": "现实风险主要是钓鱼与账户撞库，而非已确认的银行卡直接盗刷；Wilko和Homebase支付资料未受影响。",
+      "evidence": "CDS官方FAQ逐项列明品牌、数据字段与监管通知；ITV News独立核对事件范围和业务未中断情况。",
+      "contextSources": {
+        "background": ["https://www.therange.co.uk/important-security-update-faqs/"],
+        "why": ["https://www.itv.com/news/2026-12-15/the-range-wilko-and-homebase-customer-data-accessed-in-cyberattack"],
+        "impactScope": ["https://www.therange.co.uk/important-security-update-faqs/"],
+        "impact": ["https://www.therange.co.uk/important-security-update-faqs/"],
+        "evidence": ["https://www.therange.co.uk/important-security-update-faqs/", "https://www.itv.com/news/2026-12-15/the-range-wilko-and-homebase-customer-data-accessed-in-cyberattack"]
+      },
+      "frontPage": {"scope": "regional", "reason": "多家全国性零售品牌共享系统发生客户资料访问，个人诈骗风险跨品牌扩散。", "material": true, "systemic": false},
+      "glossary": [{"term": "网络钓鱼", "aliases": ["钓鱼诈骗", "phishing"], "definition": "攻击者冒充可信机构，通过邮件、短信、电话或网站诱使受害者交出密码、验证码或财务信息。", "url": "https://zh.wikipedia.org/wiki/网络钓鱼"}],
+      "photo": {"url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/The%20Range%2C%20Winchester%20Road%2C%20Southampton%20-%20geograph.org.uk%20-%203785649.jpg?width=960", "label": "资料图 · 英国南安普敦一家The Range门店，非本次网络事件现场", "credit": "Jaggery", "creditUrl": "https://commons.wikimedia.org/wiki/File:The_Range,_Winchester_Road,_Southampton_-_geograph.org.uk_-_3785649.jpg", "license": "CC BY-SA 2.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/", "kind": "reference-photo", "alt": "资料图：英国南安普敦一家The Range门店，非本次网络事件现场"}
+    },
+    {
+      "id": "ai-agents-mass-profiling-study-20261201",
+      "level": "A",
+      "channel": "科技、网络安全与数据治理",
+      "region": "全球",
+      "title": "研究显示AI代理可低成本拼出个人档案，但样本与复现仍有限",
+      "summary": "ETH Zurich等机构研究人员在预印本中测试AI代理利用公开网络资料回答私人生活问题，并与专业调查人员比较。七名同意参与者的成本实验显示，代理达到类似调查覆盖的成本约低18倍；另有89名参与者评估自己的机器生成档案。研究揭示公开碎片被自动聚合后的隐私风险，但样本偏小、代码未公开且尚未经过同行评审，不能把实验结果直接外推为所有人的准确画像能力。",
+      "source": "《AI Agents Enable Mass Profiling》预印本",
+      "url": "https://arxiv.org/abs/2612.02638",
+      "reported": "2026-12-15",
+      "reportedAt": "2026-12-15T21:08:00Z",
+      "event": "2026-12-01",
+      "topic": {"id": "ai-agent-privacy-profiling", "label": "AI代理与个人隐私画像"},
+      "sources": [
+        {"name": "The Register", "url": "https://tollbit.theregister.com/ai-and-ml/2026/12/15/i-spy-with-my-little-ai/5316838"}
+      ],
+      "sections": [
+        {
+          "title": "实验比较了代理与专业调查人员的公开资料检索",
+          "paragraphs": [
+            "研究团队让AI代理和三名专业调查人员回答涉及七名同意参与者家庭、关系和位置的88个问题。论文报告，代理用约16美元达到四小时人工调查的覆盖水平，成本约低18倍；The Register独立采访和报道核对了实验设计及78%对55%的覆盖结果。",
+            "该比较只针对可公开查询的线上资料，不评估调查人员通过现场观察、访谈或非公开数据库获得信息的能力。七人的成本实验规模很小，因此18倍是这套任务和价格条件下的实验结果，不是适用于所有调查的固定比例。"
+          ],
+          "sourceUrls": ["https://arxiv.org/abs/2612.02638", "https://tollbit.theregister.com/ai-and-ml/2026/12/15/i-spy-with-my-little-ai/5316838"]
+        },
+        {
+          "title": "公开碎片可被组合成当事人意外的结论",
+          "paragraphs": [
+            "第二项测试让89名同意参与者查看由代理生成的个人档案。论文称，参与者认为档案总体准确，并估计相当于人工调查中位数30小时；报道还称80%的参与者至少发现一项令其震惊的信息，27%认为档案可能对本人或相关人员造成较高伤害。",
+            "代理除搜索姓名外，还会结合照片定位信息、论文源文件、Git提交时区、旧用户名和社交关系。论文也报告约3%的档案发现存在错误，说明自动组合能够扩大覆盖，也会制造错误关联；涉及婚外关系、家庭成员或住址的个案不能外推为普遍准确。"
+          ],
+          "sourceUrls": ["https://arxiv.org/abs/2612.02638", "https://tollbit.theregister.com/ai-and-ml/2026/12/15/i-spy-with-my-little-ai/5316838"]
+        },
+        {
+          "title": "研究揭示的是规模化风险，而不是成熟产品发布",
+          "paragraphs": [
+            "作者主张，当自动代理降低检索和关联成本后，原本依靠时间与人工成本形成的“实际隐蔽性”会削弱，政府、企业、骚扰者和诈骗者都可能更容易批量建立个人档案。作者建议加强反抓取、资料删除和侵入性画像的模型防护。",
+            "论文仍是预印本，研究团队因滥用风险未公开完整实现，外部机构无法据此完整复现。政策影响应聚焦自动画像的透明度、合法基础、纠错和用途限制，不能据一项小样本研究断言现有AI已经可以稳定识别任何人的全部隐私。"
+          ],
+          "sourceUrls": ["https://arxiv.org/abs/2612.02638", "https://tollbit.theregister.com/ai-and-ml/2026/12/15/i-spy-with-my-little-ai/5316838"]
+        }
+      ],
+      "details": [
+        "七名参与者、88个问题的实验中，研究团队报告AI代理达到类似覆盖的成本约低18倍。",
+        "另有89名同意参与者评估自己的AI档案，论文报告总体准确但仍存在错误发现。",
+        "代理利用的都是可公开查询资料，但通过跨来源关联放大了定位、家庭和关系信息的暴露。",
+        "论文尚未同行评审，样本偏小且实现未公开，不能直接外推为普遍能力。"
+      ],
+      "crossWindow": true,
+      "update": "独立报道使预印本的成本实验、参与者评估和滥用边界获得可交叉核对的公开说明。",
+      "status": "预印本已发布，研究实现未公开，尚待同行评审和独立复现。",
+      "watch": "关注同行评审、独立复现、自动画像监管、模型供应商防护和公开资料删除机制。",
+      "background": "个人网络隐私长期部分依赖检索与关联成本；AI代理可自动执行多轮搜索、代码分析和跨来源关联。",
+      "why": "自动画像成本下降可能改变骚扰、诈骗、商业监测和政府监控的规模边界，影响并不限于AI产品用户。",
+      "impactScope": "潜在涉及公开代码、论文、社交账户、照片或公共记录可与真实身份关联的个人，以及处理这些资料的平台。",
+      "impact": "研究证明特定实验中成本显著下降，但没有证明所有人都能被准确画像；错误关联本身也可能造成声誉和安全风险。",
+      "evidence": "arXiv预印本提供研究设计、样本和结论；The Register独立核对研究人员解释、成本与覆盖数字，并明确真实世界调查能力未被比较。",
+      "contextSources": {
+        "background": ["https://arxiv.org/abs/2612.02638"],
+        "why": ["https://arxiv.org/abs/2612.02638", "https://tollbit.theregister.com/ai-and-ml/2026/12/15/i-spy-with-my-little-ai/5316838"],
+        "impactScope": ["https://arxiv.org/abs/2612.02638"],
+        "impact": ["https://tollbit.theregister.com/ai-and-ml/2026/12/15/i-spy-with-my-little-ai/5316838"],
+        "evidence": ["https://arxiv.org/abs/2612.02638", "https://tollbit.theregister.com/ai-and-ml/2026/12/15/i-spy-with-my-little-ai/5316838"]
+      },
+      "frontPage": {"scope": "global", "reason": "AI代理显著降低公开资料画像成本，触及隐私、诈骗和监控的规模边界，但研究限制明确。", "material": true, "systemic": true},
+      "glossary": [{"term": "网络隐私", "aliases": ["在线隐私", "internet privacy"], "definition": "个人对与自己有关的信息在互联网上如何收集、保存、组合、共享和展示所享有的隐私利益。", "url": "https://zh.wikipedia.org/wiki/网络隐私"}],
+      "photo": {"url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Security%20Cameras.jpg?width=960", "label": "资料图 · 监控摄像头，作为规模化个人画像风险的象征性配图", "credit": "Charms,x", "creditUrl": "https://commons.wikimedia.org/wiki/File:Security_Cameras.jpg", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/", "kind": "reference-photo", "alt": "资料图：建筑外墙上的监控摄像头，作为自动画像风险的象征"}
+    }
+  ],
+  "crossWindowCount": 3,
+  "coverage": {"mode": "partial", "reason": "批次49772287247共13条候选；3条经一手材料与独立报道核实为A级增量，Woolworths既有中断、印度矿难、历史专题、体育预告及评论性内容因重复或无独立重大增量未纳入。", "rolling72h": {"status": "partial", "checkedAt": "2026-12-16T10:18:00Z", "unresolved": ["Woolworths疑似公开数据的真实性、字段和受影响人数待警方与公司确认", "AI画像研究尚待同行评审和独立复现"]}, "watermarkAdvanced": false},
+  "end": {"schema": "END_NEWS_V2", "total": 3}
+}
