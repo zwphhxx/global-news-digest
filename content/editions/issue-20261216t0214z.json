@@ -1,0 +1,41 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261216t0214z",
+  "windowStart": "2026-12-16T01:16:00+00:00",
+  "windowEnd": "2026-12-16T02:14:00+00:00",
+  "publishedAt": "2026-12-16T02:14:09.924286+00:00",
+  "label": "12月16日 10:14",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 1,
+    "C": 0
+  },
+  "total": 1,
+  "story_ids": [
+    "brief-d4dadd5f468536c7"
+  ],
+  "stories": [
+    {
+      "title": "台湾发现迄今最古老咸水鳄化石，年代逾40万年",
+      "summary": "研究人员在台湾台南鉴定出一段咸水鳄右下颌骨化石。根据出土沉积层测年，其年代约为40万至80万年前，早于此前澳大利亚昆士兰约4.7万年前的纪录。研究者依据齿列确认种类，并估计该鳄体长约3米；这一发现将该物种已知分布向北延伸。",
+      "source": "New Scientist",
+      "channel": "科学与前沿技术",
+      "region": "台湾",
+      "crossWindow": true,
+      "id": "brief-d4dadd5f468536c7",
+      "level": "B",
+      "url": "https://www.newscientist.com/article/2604577-worlds-oldest-saltwater-crocodile-fossil-found-in-taiwan/",
+      "sources": [
+        {
+          "label": "New Scientist",
+          "url": "https://www.newscientist.com/article/2604577-worlds-oldest-saltwater-crocodile-fossil-found-in-taiwan/"
+        }
+      ]
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 1
+  }
+}
