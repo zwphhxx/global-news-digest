@@ -1,0 +1,298 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261216t1217z",
+  "publishedAt": "2026-12-16T12:17:00Z",
+  "windowStart": "2026-12-16T12:14:00Z",
+  "windowEnd": "2026-12-16T12:17:00Z",
+  "label": "北京时间12月16日20时17分重大补报",
+  "counts": {
+    "S": 0,
+    "A": 2,
+    "B": 0,
+    "C": 0
+  },
+  "total": 2,
+  "story_ids": [
+    "new-zealand-cyber-emergency-guidance-20261216",
+    "alex-pretti-ochoa-murder-charge-20261215"
+  ],
+  "stories": [
+    {
+      "id": "new-zealand-cyber-emergency-guidance-20261216",
+      "level": "A",
+      "channel": "科技与网络安全",
+      "region": "大洋洲",
+      "title": "新西兰首次发布网络紧急状态家庭准备指引",
+      "summary": "新西兰国家紧急事务管理局首次为大规模网络中断发布专项家庭准备指引，建议居民储备至少三天的食物、饮水和必要药品，并准备少量现金、备用银行账户、纸质联系人清单、充电宝或收音机以及离线医疗和保险资料。指引是在显著网络事件增多背景下发布的预防性建议，并不代表政府已发现具体、迫近的全国性攻击。",
+      "source": "新西兰国家紧急事务管理局",
+      "url": "https://getready.govt.nz/emergency/cyber",
+      "reported": "2026-12-16",
+      "reportedAt": "2026-12-16T12:08:01Z",
+      "event": "2026-12-16",
+      "topic": {
+        "id": "new-zealand-cyber-resilience-2026",
+        "label": "新西兰网络韧性与应急准备"
+      },
+      "sources": [
+        {
+          "name": "新西兰Get Ready网络应急指引",
+          "url": "https://getready.govt.nz/emergency/cyber"
+        },
+        {
+          "name": "ABC News独立报道",
+          "url": "https://www.abc.net.au/news/2026-12-16/nz-uk-advise-three-day-stockpile-after-cyber-attacks/107508894"
+        },
+        {
+          "name": "Guardian新西兰报道",
+          "url": "https://www.theguardian.com/world/2026/dec/16/new-zealanders-advised-to-stockpile-essentials-amid-wave-of-cyber-attacks"
+        }
+      ],
+      "sections": [
+        {
+          "title": "准备重点是支付、通信和医疗连续性",
+          "paragraphs": [
+            "官方指引要求家庭按至少三天无法稳定使用银行、通信、电力或数字身份服务来做准备，包括储备饮水、食物和药品，保留少量现金，并考虑在另一家银行开设备用账户。",
+            "居民还被建议写下重要电话号码，准备充电宝或电池收音机，把医疗、保险和关键账户资料保存为离线副本，并提前规划数字交通或导航服务失效后的出行方式。"
+          ],
+          "sourceUrls": [
+            "https://getready.govt.nz/emergency/cyber",
+            "https://www.abc.net.au/news/2026-12-16/nz-uk-advise-three-day-stockpile-after-cyber-attacks/107508894"
+          ]
+        },
+        {
+          "title": "这是首次专项指引，不是迫近攻击警报",
+          "paragraphs": [
+            "Guardian和ABC均把这份文件描述为新西兰首次针对网络紧急状态的全国性家庭准备建议。发布背景是近期网络攻击和重要数字服务中断事件增多，政府希望把网络中断纳入与地震、风暴类似的家庭应急规划。",
+            "官方页面没有宣布已识别某个具体攻击者、攻击时间或全国性停摆。三天物资是连续性准备下限，不应解读为政府要求恐慌性囤积，也不能据此认定银行、电网或通信网络即将停止服务。"
+          ],
+          "sourceUrls": [
+            "https://getready.govt.nz/emergency/cyber",
+            "https://www.theguardian.com/world/2026/dec/16/new-zealanders-advised-to-stockpile-essentials-amid-wave-of-cyber-attacks"
+          ]
+        },
+        {
+          "title": "政策影响覆盖全国，直接风险仍取决于实际中断",
+          "paragraphs": [
+            "这项政策的直接影响是推动家庭、银行、医疗机构和地方应急部门把数字服务失效纳入预案；对依赖电子支付、线上处方、云端资料和手机导航的人群意义更大。",
+            "现阶段可确认的是准备标准发生变化，而不是发生了新的全国性网络灾害。后续应关注政府是否披露具体威胁、关键基础设施是否出现实质中断，以及银行和通信运营商是否同步调整应急措施。"
+          ],
+          "sourceUrls": [
+            "https://getready.govt.nz/emergency/cyber",
+            "https://www.abc.net.au/news/2026-12-16/nz-uk-advise-three-day-stockpile-after-cyber-attacks/107508894"
+          ]
+        }
+      ],
+      "details": [
+        "建议家庭至少准备三天基本物资。",
+        "现金、备用银行账户和离线资料是新增重点。",
+        "指引面向全国，但未对应某个具体迫近攻击。",
+        "政策目的在于提升数字服务中断时的家庭连续性。"
+      ],
+      "crossWindow": true,
+      "update": "新西兰首次把网络紧急状态单列为全国性家庭准备场景，并给出三天物资、支付与离线资料清单。",
+      "status": "指引已公开实施，当前没有官方确认的全国性网络紧急状态。",
+      "watch": "关注关键基础设施具体中断、政府威胁通报以及银行和通信运营商的配套措施。",
+      "background": "高度数字化的支付、通信、医疗和交通服务在大规模网络攻击中可能同时失效，家庭准备的目标是维持短期基本生活。",
+      "why": "国家层面首次把网络中断纳入家庭应急准备，显示数字基础设施风险已进入常规公共安全规划。",
+      "impactScope": "适用于新西兰全国居民和依赖数字服务的机构；不代表所有家庭当前面临同等或迫近风险。",
+      "impact": "若发生大规模中断，电子支付、通信、医疗资料和交通导航可能受影响；当前影响主要是准备要求和公众风险认知变化。",
+      "evidence": "官方Get Ready页面列出具体准备措施；ABC与Guardian独立确认其为首次专项建议并说明攻击增多背景，三方均未提供迫近全国攻击的证据。",
+      "contextSources": {
+        "background": [
+          "https://getready.govt.nz/emergency/cyber"
+        ],
+        "why": [
+          "https://www.theguardian.com/world/2026/dec/16/new-zealanders-advised-to-stockpile-essentials-amid-wave-of-cyber-attacks"
+        ],
+        "impactScope": [
+          "https://getready.govt.nz/emergency/cyber"
+        ],
+        "impact": [
+          "https://www.abc.net.au/news/2026-12-16/nz-uk-advise-three-day-stockpile-after-cyber-attacks/107508894"
+        ],
+        "evidence": [
+          "https://getready.govt.nz/emergency/cyber",
+          "https://www.abc.net.au/news/2026-12-16/nz-uk-advise-three-day-stockpile-after-cyber-attacks/107508894",
+          "https://www.theguardian.com/world/2026/dec/16/new-zealanders-advised-to-stockpile-essentials-amid-wave-of-cyber-attacks"
+        ]
+      },
+      "frontPage": {
+        "scope": "national",
+        "reason": "首次全国性网络应急家庭准备指引改变了公共安全准备标准，但没有迫近攻击证据。",
+        "material": true,
+        "systemic": false
+      },
+      "glossary": [
+        {
+          "term": "网络攻击",
+          "aliases": [
+            "cyberattack"
+          ],
+          "definition": "以破坏、干扰、未经授权访问或控制计算机系统、网络或数据为目的的行动。",
+          "url": "https://zh.wikipedia.org/wiki/%E7%BD%91%E7%BB%9C%E6%94%BB%E5%87%BB"
+        }
+      ],
+      "photo": {
+        "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/EmergencyKit%20%2851799078467%29.jpg?width=960",
+        "label": "资料图 · 车辆应急物资示例，非新西兰官方清单",
+        "credit": "Oregon Department of Transportation",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:EmergencyKit_(51799078467).jpg",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "kind": "reference-photo",
+        "alt": "资料图：包含饮水、食物、保暖和照明用品的车辆应急物资，非新西兰官方清单"
+      }
+    },
+    {
+      "id": "alex-pretti-ochoa-murder-charge-20261215",
+      "level": "A",
+      "channel": "政治与司法",
+      "region": "美国",
+      "title": "美国边境巡逻人员因 Alex Pretti 枪击案被控二级谋杀",
+      "summary": "明尼苏达州亨内平县检方12月15日起诉美国边境巡逻人员 Jesus Ochoa，指控其在1月24日明尼阿波利斯移民执法抗议中枪击 Alex Pretti，罪名包括一项二级故意谋杀和一项重罪谋杀；法院已签发全国逮捕令。起诉书称 Pretti 中10枪，检方指控 Ochoa 开了其中8枪。以上均为刑事指控和起诉书中的事实主张，尚未经审判认定。",
+      "source": "亨内平县检察官办公室及法院起诉书",
+      "url": "https://www.hennepinattorney.org/news/news/2026/December/ochoa-charges",
+      "reported": "2026-12-15",
+      "reportedAt": "2026-12-16T09:09:36Z",
+      "event": "2026-12-15",
+      "topic": {
+        "id": "minneapolis-federal-immigration-shootings-2026",
+        "label": "明尼阿波利斯联邦移民执法枪击案"
+      },
+      "sources": [
+        {
+          "name": "亨内平县检察官办公室起诉公告",
+          "url": "https://www.hennepinattorney.org/news/news/2026/December/ochoa-charges"
+        },
+        {
+          "name": "Jesus Ochoa刑事起诉书",
+          "url": "https://www.ag.state.mn.us/Office/Communications/2026/docs/26A11669_Ochoa_Complaint.pdf"
+        },
+        {
+          "name": "美联社独立报道",
+          "url": "https://apnews.com/article/13f220fdaea462e9448726674133181d"
+        },
+        {
+          "name": "路透社独立报道",
+          "url": "https://www.investing.com/news/world-news/us-border-patrol-agent-charged-with-murder-in-alex-pretti-killing-5088137"
+        }
+      ],
+      "sections": [
+        {
+          "title": "州检方提出两项二级谋杀指控",
+          "paragraphs": [
+            "亨内平县检方起诉44岁的边境巡逻人员Jesus Ochoa，一项为二级故意谋杀、但不主张预谋，另一项为重罪谋杀。法院签发全国逮捕令，检方称其去向不明并担心其不会回应传票。",
+            "美联社和路透社独立确认起诉及逮捕令。每项二级谋杀指控最高可判40年，但法定最高刑不是预期判决；Ochoa尚未被定罪，并享有无罪推定和辩护权。"
+          ],
+          "sourceUrls": [
+            "https://www.hennepinattorney.org/news/news/2026/December/ochoa-charges",
+            "https://apnews.com/article/13f220fdaea462e9448726674133181d",
+            "https://www.investing.com/news/world-news/us-border-patrol-agent-charged-with-murder-in-alex-pretti-killing-5088137"
+          ]
+        },
+        {
+          "title": "起诉书把开枪过程细化到秒级",
+          "paragraphs": [
+            "起诉书称，37岁的退伍军人事务部重症监护护士Pretti在抗议现场被多人控制，一名执法人员已从其枪套中取走合法携带的手枪。检方根据执法记录仪和旁观者视频整理时间线，指控Ochoa在近距离向其开枪。",
+            "法医记录Pretti身体有10处枪伤，起诉书指控Ochoa开了其中8枪。Ochoa向联邦调查人员表示，现场混乱、视野受限，他听到有人喊“他有枪”，并看到Pretti向腰部方向动作；这些辩解和检方证据将在司法程序中接受检验。"
+          ],
+          "sourceUrls": [
+            "https://www.ag.state.mn.us/Office/Communications/2026/docs/26A11669_Ochoa_Complaint.pdf",
+            "https://apnews.com/article/13f220fdaea462e9448726674133181d"
+          ]
+        },
+        {
+          "title": "案件将检验州与联邦执法权限边界",
+          "paragraphs": [
+            "国土安全部称州方起诉带有政治动机，并主张联邦人员履职行为只能由联邦机关调查和起诉；司法部表示仍在调查。州检方则认为本案属于州刑事司法权限，并已就证据移交问题与联邦政府发生诉讼。",
+            "直接影响限于Ochoa的逮捕、引渡和审判，以及另一名开枪人员是否被起诉；案件也可能影响联邦移民执法人员在州内使用武力的问责方式。现阶段不能把起诉扩展为对整个边境巡逻机构或全部执法行动的司法定性。"
+          ],
+          "sourceUrls": [
+            "https://apnews.com/article/13f220fdaea462e9448726674133181d",
+            "https://www.hennepinattorney.org/news/news/2026/December/ochoa-charges"
+          ]
+        }
+      ],
+      "details": [
+        "检方提出二级故意谋杀和重罪谋杀两项指控。",
+        "法院已签发全国逮捕令。",
+        "起诉书称Pretti中10枪，Ochoa被指开8枪。",
+        "全部事实主张仍待法院审理。"
+      ],
+      "crossWindow": true,
+      "update": "州检方正式起诉一名联邦边境巡逻人员，并公开秒级时间线及全国逮捕令。",
+      "status": "案件已立案，Ochoa尚未被捕或出庭，另一名开枪人员是否被起诉仍未决定。",
+      "watch": "关注逮捕与引渡、首次出庭、管辖权争议、证据披露及另一名执法人员的起诉决定。",
+      "background": "Pretti于1月24日在明尼阿波利斯反对联邦移民执法行动的示威中被枪击身亡，州与联邦机关随后分别调查。",
+      "why": "联邦执法人员因执行移民执法任务中的致命用武被州检方指控谋杀，涉及重大公共问责与管辖权争议。",
+      "impactScope": "直接涉及被告、被害人家属、亨内平县与联邦执法机关；尚不能据此认定其他移民执法行动违法。",
+      "impact": "近期影响是逮捕、引渡和诉讼；更长期影响取决于法院对证据、正当防卫或履职抗辩及州联邦权限的裁判。",
+      "evidence": "检方公告与签署的刑事起诉书提供正式罪名和证据摘要，美联社与路透社独立核对起诉、逮捕令和各方回应；所有指控仍待审判。",
+      "contextSources": {
+        "background": [
+          "https://apnews.com/article/13f220fdaea462e9448726674133181d"
+        ],
+        "why": [
+          "https://www.hennepinattorney.org/news/news/2026/December/ochoa-charges"
+        ],
+        "impactScope": [
+          "https://www.ag.state.mn.us/Office/Communications/2026/docs/26A11669_Ochoa_Complaint.pdf"
+        ],
+        "impact": [
+          "https://apnews.com/article/13f220fdaea462e9448726674133181d"
+        ],
+        "evidence": [
+          "https://www.hennepinattorney.org/news/news/2026/December/ochoa-charges",
+          "https://www.ag.state.mn.us/Office/Communications/2026/docs/26A11669_Ochoa_Complaint.pdf",
+          "https://apnews.com/article/13f220fdaea462e9448726674133181d",
+          "https://www.investing.com/news/world-news/us-border-patrol-agent-charged-with-murder-in-alex-pretti-killing-5088137"
+        ]
+      },
+      "frontPage": {
+        "scope": "national",
+        "reason": "联邦执法人员在移民执法行动中被州检方指控谋杀，具有重大公共问责和管辖权影响。",
+        "material": true,
+        "systemic": true
+      },
+      "glossary": [
+        {
+          "term": "二级谋杀",
+          "aliases": [
+            "second-degree murder"
+          ],
+          "definition": "美国部分司法辖区对未达到一级谋杀构成条件、但仍具杀人故意或符合特定重罪条件的谋杀罪名；具体要件因州法而异。",
+          "url": "https://en.wikipedia.org/wiki/Murder_(United_States_law)#Degrees"
+        }
+      ],
+      "photo": {
+        "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Protesters%20carry%20USA%20flag%20as%20they%20march%20against%20ICE%20in%20Minneapolis.jpg?width=960",
+        "label": "资料图 · 2026年1月23日明尼阿波利斯反ICE示威，非枪击或起诉现场",
+        "credit": "Fibonacci Blue",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Protesters_carry_USA_flag_as_they_march_against_ICE_in_Minneapolis.jpg",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "kind": "reference-photo",
+        "alt": "资料图：明尼阿波利斯反ICE示威者举美国国旗游行，非枪击或起诉现场"
+      }
+    }
+  ],
+  "crossWindowCount": 2,
+  "coverage": {
+    "mode": "partial",
+    "reason": "批次49793738803共12条候选；新西兰首次网络应急家庭指引和Alex Pretti案正式起诉构成A级增量。西孟加拉奇纳库里煤矿18人死亡及约40人仍待确认已于issue-20261216t0517z刊发，本批报道未形成超出已刊事实的新增；美国数据中心燃气电厂研究亦已刊。基辅袭击已在前期报道、巴黎防空会谈尚无完成性结果；Jensen Huang相关报道的匿名归因与公开证词存在争议且无起诉结论，暂缓；其余为回顾、分析或例行机构议程。",
+    "rolling72h": {
+      "status": "partial",
+      "checkedAt": "2026-12-16T12:17:00Z",
+      "unresolved": [
+        "巴黎Freyja防空项目会谈尚未公布最终协议",
+        "Jensen Huang相关报道的完整证词、调查范围与法律结论仍待权威文件确认",
+        "Alex Pretti案被告尚未被捕或出庭，另一名开枪人员是否被起诉未定"
+      ]
+    },
+    "watermarkAdvanced": false
+  },
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 2
+  }
+}
