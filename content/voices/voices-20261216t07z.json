@@ -1,0 +1,602 @@
+{
+  "schema": "GLOBAL_VOICE_REPORT_V1",
+  "id": "voices-20261216t07z",
+  "editorialRulesVersion": "gnd-editorial-v1",
+  "windowStart": "2026-12-16T06:19:27+00:00",
+  "windowEnd": "2026-12-16T07:11:42+00:00",
+  "observedIds": [
+    "trend:FR:retraite",
+    "trend:FR:père",
+    "trend:FR:demain nous appartient",
+    "trend:FR:europe",
+    "trend:FR:boris vallaud",
+    "trend:FR:layvin kurzawa",
+    "trend:FR:rmc direct",
+    "trend:FR:trail blazers – nuggets",
+    "trend:FR:chèque énergie",
+    "trend:FR:haakon viii",
+    "trend:MX:demar derozan",
+    "trend:MX:gran cochisse fallecimiento",
+    "trend:MX:deni avdija",
+    "trend:MX:nikola jokić",
+    "trend:MX:ja morant",
+    "trend:MX:evander",
+    "trend:MX:doomsday cinepolis",
+    "trend:MX:vacuna",
+    "trend:MX:greta gerwig",
+    "trend:CA:damian lillard",
+    "trend:CA:jensen huang nvidia",
+    "trend:CA:alexander ovechkin",
+    "trend:CA:lotto max draw",
+    "trend:CA:jamal murray",
+    "trend:CA:virus",
+    "trend:SG:trail blazers vs nuggets",
+    "trend:SG:driving",
+    "trend:ZA:kourtney kardashian",
+    "trend:ZA:mauricio pochettino",
+    "trend:ZA:naas botha",
+    "trend:ZA:g20 summit south africa disinvited",
+    "trend:AU:unemployment",
+    "trend:AU:crime",
+    "trend:AU:cyber attacks nz",
+    "trend:AU:jack bird",
+    "trend:AU:universal store cyber breach",
+    "trend:AU:robert downey jr",
+    "https://news.ycombinator.com/item?id=50909348",
+    "https://news.ycombinator.com/item?id=50913660",
+    "https://news.ycombinator.com/item?id=50914988",
+    "https://news.ycombinator.com/item?id=50914597",
+    "https://news.ycombinator.com/item?id=50915069",
+    "https://openai.com/business/customer-stories/meesho-code-review-codex",
+    "https://ec.europa.eu/commission/presscorner/detail/en/speech_26_2841",
+    "https://ec.europa.eu/commission/presscorner/detail/en/mex_26_2836",
+    "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2833",
+    "https://www.noaa.gov/stories/shell-ebrate-holidays-with-festive-fisheries-cards-ext",
+    "trend:baidu:特朗普突然结束发言：要和习主席晚宴",
+    "trend:baidu:11月国民经济成绩单公布",
+    "trend:baidu:豆包回应“已整容”",
+    "trend:baidu:奶龙告了奶蛙",
+    "trend:baidu:经济发展不断上“新”",
+    "trend:baidu:“未央宫是后来堆的假遗址”系谣言",
+    "trend:baidu:特朗普：乌克兰永远不会加入北约",
+    "at://did:plc:zpgmsa7eo63jbc57nd5gbr2c/app.bsky.feed.post/3n4pb3xsqhc2l",
+    "trend:US:amber alert",
+    "trend:US:busy philipps",
+    "trend:US:tracy morgan",
+    "trend:US:영주권",
+    "trend:US:portos",
+    "trend:US:air traffic controller",
+    "trend:US:荣梓杉",
+    "trend:US:pluribus",
+    "trend:US:jake paul",
+    "trend:US:fitness",
+    "trend:GB:harry and meghan christmas card",
+    "trend:GB:weather manchester",
+    "trend:GB:david beckham man utd takeover",
+    "trend:GB:darts results",
+    "trend:GB:labour motor fuel tax increase",
+    "trend:GB:cormoran strike",
+    "trend:GB:sun news",
+    "trend:JP:家計",
+    "trend:JP:猫猫",
+    "trend:JP:安住 紳一郎",
+    "trend:JP:ウラジーミル プーチン",
+    "trend:JP:ロブチェン",
+    "trend:JP:サミュエル・グスタフソン",
+    "trend:JP:火星衛星探査計画",
+    "trend:JP:gre4n boyz マタウタイタイ",
+    "trend:JP:anan",
+    "trend:JP:大統領",
+    "trend:IN:vikalp tiwari",
+    "trend:IN:clat 2027 cutoff marks nlus",
+    "trend:IN:kavya maran",
+    "trend:IN:sci",
+    "trend:IN:rcb",
+    "trend:IN:કેરેટ",
+    "trend:IN:jio",
+    "trend:IN:పోలవరం",
+    "trend:IN:india vs sri lanka (dec 16, 2026) international cricket council pre match breakdown and analysis",
+    "trend:IN:आदिवासी",
+    "trend:BR:carlos alberto sbt",
+    "trend:BR:alos3",
+    "trend:HK:曹敏莉",
+    "trend:HK:老年",
+    "trend:HK:mcl",
+    "trend:TW:2409",
+    "trend:TW:德陽艦",
+    "trend:TW:cpo",
+    "trend:TW:6669",
+    "trend:TW:蔡康永",
+    "trend:TW:秘密戰爭",
+    "trend:DE:16",
+    "trend:DE:fussball",
+    "trend:DE:16. dezember",
+    "trend:DE:microsoft xbox game pass ultimate",
+    "trend:DE:sidney bauer sucht frau",
+    "trend:DE:gesundheitsreform",
+    "trend:DE:wdr 2",
+    "trend:DE:vereinigtes königreich",
+    "trend:DE:michael bay",
+    "trend:DE:stars – capitals",
+    "trend:FR:action",
+    "trend:FR:indemnité de licenciement",
+    "trend:FR:dette",
+    "trend:FR:colis",
+    "trend:FR:n'oubliez pas les paroles !",
+    "trend:FR:plouha",
+    "trend:FR:un si grand soleil",
+    "trend:FR:stade toulousain",
+    "trend:FR:mercedes grand prix",
+    "trend:FR:ligue 3",
+    "trend:MX:dof",
+    "trend:MX:temblor hoy",
+    "trend:MX:lotería nacional sorteo mayor 4040",
+    "trend:MX:jorge ruvalcaba",
+    "trend:MX:dune",
+    "trend:MX:avengers secret wars",
+    "trend:MX:jamal murray",
+    "trend:MX:lmp",
+    "trend:CA:salary",
+    "trend:CA:timothee chalamet",
+    "trend:CA:demar derozan",
+    "trend:CA:明天的天氣",
+    "trend:CA:esquire",
+    "trend:CA:nick suzuki",
+    "trend:SG:ipl auction 2027",
+    "trend:ZA:sa vs eng",
+    "trend:ZA:subsidy",
+    "trend:AU:bom",
+    "trend:AU:brisbane weather",
+    "trend:AU:ai cyber threats 2027",
+    "trend:AU:jamal murray",
+    "trend:AU:liam paro",
+    "trend:AU:robert scott stroke",
+    "trend:AU:o'rourke ruled out hamstring",
+    "trend:AU:jorge martín",
+    "trend:AU:private credit",
+    "https://news.ycombinator.com/item?id=50914594",
+    "https://www.federalreserve.gov/newsevents/speech/bowman20261215a.htm",
+    "https://science.nasa.gov/image-article/apod-2026-december-16-lbn-777-the-baby-eagle-nebula/",
+    "https://science.nasa.gov/earth/earth-observatory/aqua-satellite-eyes-punjab-fires/",
+    "https://www.sse.com.cn/aboutus/mediacenter/hotandd/c/c_20261216_10841002.shtml",
+    "trend:baidu:雪天有人点外卖存负罪感 外卖员回应",
+    "trend:baidu:第四套人民币贰角纸币上的姑娘是谁",
+    "trend:baidu:丈夫去世 153万被每笔49900分次取空",
+    "trend:baidu:60万的保时捷卖13万都没人要",
+    "trend:baidu:6月龄宝宝拥有海藻般的发丝",
+    "trend:baidu:特朗普称英伟达损害了经济",
+    "trend:baidu:最适合中国人体质的“帕梅拉”出现了",
+    "trend:baidu:吉林省委常委、统战部部长邱江被查",
+    "trend:US:ja morant",
+    "trend:US:car accident attorney",
+    "trend:US:复仇者联盟5",
+    "trend:US:wired",
+    "trend:US:alexa musser",
+    "trend:US:sidy cissoko",
+    "trend:US:countries",
+    "trend:US:donovan clingan",
+    "trend:GB:tiempo",
+    "trend:GB:david beckham manchester united takeover",
+    "trend:GB:gianpiero lambiase",
+    "trend:GB:weather",
+    "trend:GB:времето",
+    "trend:GB:clima",
+    "trend:GB:gta 6 dlc",
+    "trend:GB:new zealand",
+    "trend:JP:イム・ユンチャン",
+    "trend:JP:市川 團十郎",
+    "trend:JP:警視庁",
+    "trend:JP:ihi",
+    "trend:JP:muse windows",
+    "trend:JP:選手権",
+    "trend:JP:石原 さとみ",
+    "trend:JP:労働災害",
+    "trend:JP:五郎丸歩",
+    "trend:IN:ipl highest paid player",
+    "trend:IN:most expensive player in ipl",
+    "trend:IN:mumbai indians",
+    "trend:IN:പോലീസ്",
+    "trend:IN:ஒசூர்",
+    "trend:IN:నెట్ఫ్లిక్స్",
+    "trend:IN:shai hope",
+    "trend:IN:srh",
+    "trend:IN:nathan",
+    "trend:IN:फसल बीमा",
+    "trend:BR:enquetes a fazenda 18",
+    "trend:TW:黃仁勳 出軌",
+    "trend:TW:公路",
+    "trend:TW:週末強冷空氣南下最新天氣預報與各地氣溫變化",
+    "trend:TW:加州警方追回價值逾2億美元失竊輝達晶片並逮捕兩嫌的最新案情發展為何?",
+    "trend:TW:3036",
+    "trend:TW:裕 慶 金屬 股份 有限 公司",
+    "trend:TW:3006",
+    "trend:TW:2337",
+    "trend:TW:3481",
+    "trend:TW:1519",
+    "trend:DE:tom kaulitz",
+    "trend:DE:ross smith",
+    "trend:DE:doomsday kritik",
+    "trend:DE:wann werden die tage wieder länger",
+    "trend:DE:sinsheim",
+    "trend:DE:documenta kassel",
+    "trend:DE:denver nuggets",
+    "trend:FR:alstom",
+    "trend:FR:julie martinez clichy",
+    "trend:FR:vice city",
+    "trend:FR:champagne",
+    "trend:FR:holger rune",
+    "trend:FR:mamelodi sundowns",
+    "trend:FR:ars",
+    "trend:FR:2crsi",
+    "trend:FR:aymeric laporte",
+    "trend:FR:marathon",
+    "trend:MX:tobey maguire",
+    "trend:MX:007 first light amazon prime",
+    "trend:MX:sismo",
+    "trend:SG:chan brothers customer data leak",
+    "trend:ZA:traffic collision",
+    "trend:ZA:pierre-emerick aubameyang",
+    "trend:ZA:when is sundowns playing with psg",
+    "trend:AU:matheesha pathirana",
+    "trend:AU:sapol counterfeit notes eyre peninsula",
+    "https://news.ycombinator.com/item?id=50912948",
+    "https://news.ycombinator.com/item?id=50914441",
+    "https://news.ycombinator.com/item?id=50910525",
+    "https://news.ycombinator.com/item?id=50913048",
+    "https://news.ycombinator.com/item?id=50912733",
+    "https://news.ycombinator.com/item?id=50911359",
+    "https://news.ycombinator.com/item?id=50910904",
+    "https://news.ycombinator.com/item?id=50913292"
+  ],
+  "coverage": {
+    "selectionVersion": 4,
+    "statements": 11,
+    "trends": 80,
+    "discussions": 13,
+    "sourcesRead": 38,
+    "sourcesTotal": 38,
+    "unavailable": [],
+    "sourceChecks": {
+      "un-sg": {
+        "status": "observed",
+        "observedAt": "2026-12-16T07:11:42+00:00",
+        "candidates": 0
+      },
+      "google": {
+        "status": "observed",
+        "observedAt": "2026-12-16T07:11:42+00:00",
+        "candidates": 13
+      },
+      "openai": {
+        "status": "observed",
+        "observedAt": "2026-12-16T07:11:42+00:00",
+        "candidates": 8
+      },
+      "fed": {
+        "status": "observed",
+        "observedAt": "2026-12-16T07:11:42+00:00",
+        "candidates": 1
+      },
+      "fed-policy": {
+        "status": "observed",
+        "observedAt": "2026-12-16T07:11:42+00:00",
+        "candidates": 0
+      },
+      "ecb": {
+        "status": "observed",
+        "observedAt": "2026-12-16T07:11:42+00:00",
+        "candidates": 0
+      },
+      "boj": {
+        "status": "observed",
+        "observedAt": "2026-12-16T07:11:42+00:00",
+        "candidates": 0
+      },
+      "statcan": {
+        "status": "observed",
+        "observedAt": "2026-12-16T07:11:42+00:00",
+        "candidates": 0
+      },
+      "un-geneva": {
+        "status": "observed",
+        "observedAt": "2026-12-16T07:11:42+00:00",
+        "candidates": 0
+      },
+      "eu": {
+        "status": "observed",
+        "observedAt": "2026-12-16T07:11:42+00:00",
+        "candidates": 10
+      },
+      "rbnz": {
+        "status": "observed",
+        "observedAt": "2026-12-16T07:11:42+00:00",
+        "candidates": 0
+      },
+      "unevoc": {
+        "status": "observed",
+        "observedAt": "2026-12-16T07:11:42+00:00",
+        "candidates": 0
+      },
+      "noaa": {
+        "status": "observed",
+        "observedAt": "2026-12-16T07:11:42+00:00",
+        "candidates": 3
+      },
+      "nasa": {
+        "status": "observed",
+        "observedAt": "2026-12-16T07:11:42+00:00",
+        "candidates": 10
+      },
+      "mfa": {
+        "status": "observed",
+        "observedAt": "2026-12-16T07:11:42+00:00",
+        "candidates": 1
+      },
+      "nbs": {
+        "status": "observed",
+        "observedAt": "2026-12-16T07:11:42+00:00",
+        "candidates": 4
+      },
+      "sse": {
+        "status": "observed",
+        "observedAt": "2026-12-16T07:11:42+00:00",
+        "candidates": 1
+      },
+      "trends-baidu": {
+        "status": "observed",
+        "observedAt": "2026-12-16T07:11:42+00:00",
+        "candidates": 19
+      },
+      "who": {
+        "status": "observed",
+        "observedAt": "2026-12-16T07:11:42+00:00",
+        "candidates": 0
+      },
+      "bsky-bruceandy.bsky.social": {
+        "status": "observed",
+        "observedAt": "2026-12-16T07:11:42+00:00",
+        "candidates": 3
+      },
+      "bsky-michaelstone.bsky.social": {
+        "status": "observed",
+        "observedAt": "2026-12-16T07:11:42+00:00",
+        "candidates": 1
+      },
+      "bsky-pkrugman.bsky.social": {
+        "status": "observed",
+        "observedAt": "2026-12-16T07:11:42+00:00",
+        "candidates": 0
+      },
+      "trends-US": {
+        "status": "observed",
+        "observedAt": "2026-12-16T07:11:42+00:00",
+        "candidates": 10
+      },
+      "trends-GB": {
+        "status": "observed",
+        "observedAt": "2026-12-16T07:11:42+00:00",
+        "candidates": 10
+      },
+      "trends-JP": {
+        "status": "observed",
+        "observedAt": "2026-12-16T07:11:42+00:00",
+        "candidates": 10
+      },
+      "trends-IN": {
+        "status": "observed",
+        "observedAt": "2026-12-16T07:11:42+00:00",
+        "candidates": 10
+      },
+      "trends-BR": {
+        "status": "observed",
+        "observedAt": "2026-12-16T07:11:42+00:00",
+        "candidates": 10
+      },
+      "trends-HK": {
+        "status": "observed",
+        "observedAt": "2026-12-16T07:11:42+00:00",
+        "candidates": 10
+      },
+      "trends-TW": {
+        "status": "observed",
+        "observedAt": "2026-12-16T07:11:42+00:00",
+        "candidates": 10
+      },
+      "trends-DE": {
+        "status": "observed",
+        "observedAt": "2026-12-16T07:11:42+00:00",
+        "candidates": 10
+      },
+      "trends-FR": {
+        "status": "observed",
+        "observedAt": "2026-12-16T07:11:42+00:00",
+        "candidates": 10
+      },
+      "trends-KR": {
+        "status": "observed",
+        "observedAt": "2026-12-16T07:11:42+00:00",
+        "candidates": 10
+      },
+      "trends-MX": {
+        "status": "observed",
+        "observedAt": "2026-12-16T07:11:42+00:00",
+        "candidates": 10
+      },
+      "trends-CA": {
+        "status": "observed",
+        "observedAt": "2026-12-16T07:11:42+00:00",
+        "candidates": 10
+      },
+      "trends-SG": {
+        "status": "observed",
+        "observedAt": "2026-12-16T07:11:42+00:00",
+        "candidates": 10
+      },
+      "trends-ZA": {
+        "status": "observed",
+        "observedAt": "2026-12-16T07:11:42+00:00",
+        "candidates": 10
+      },
+      "trends-AU": {
+        "status": "observed",
+        "observedAt": "2026-12-16T07:11:42+00:00",
+        "candidates": 10
+      },
+      "hn": {
+        "status": "observed",
+        "observedAt": "2026-12-16T07:11:42+00:00",
+        "candidates": 26
+      }
+    },
+    "followUps": 7,
+    "excludedNewsTopics": 2,
+    "mainlandSources": {
+      "国家统计局": {
+        "status": "ok",
+        "items": 4
+      },
+      "上海证券交易所": {
+        "status": "ok",
+        "items": 1
+      },
+      "百度热搜 · 中国大陆": {
+        "status": "ok",
+        "items": 19
+      }
+    },
+    "expandedLookback": true,
+    "shortlisted": 21,
+    "examined": 9,
+    "accepted": 3,
+    "searchRegions": [],
+    "deskChecked": 10,
+    "deskAdded": 1,
+    "deskWithheld": {
+      "copy": 5,
+      "excerpt": 3
+    }
+  },
+  "photo": null,
+  "sections": [
+    {
+      "kind": "statement",
+      "title": "APOD： 2026年12月16日 – LBN 777：婴儿鹰星云",
+      "paragraphs": [
+        "NASA Science在原文中写道，每天都会呈现出我们迷人宇宙的不同形象或照片，以及一位专业天文学家撰写的简短解释。"
+      ],
+      "sources": [
+        {
+          "label": "NASA Science",
+          "url": "https://science.nasa.gov/image-article/apod-2026-december-16-lbn-777-the-baby-eagle-nebula/"
+        }
+      ],
+      "relatedNews": [],
+      "evidenceKeys": [
+        "4ce501fcf52cbff11cd2"
+      ],
+      "publicStatements": [
+        {
+          "key": "4ce501fcf52cbff11cd2",
+          "actor": "NASA",
+          "url": "https://science.nasa.gov/image-article/apod-2026-december-16-lbn-777-the-baby-eagle-nebula/",
+          "sourcePublishedAt": "2026-12-16T05:05:00+00:00"
+        }
+      ],
+      "searchObservations": [],
+      "readingContext": {
+        "text": "这段介绍将LBN 777称为婴儿鹰星云，也提到“秃鹫头星云”的别名。它虽较暗，却收录于Beverly Lynds的亮星云表；黄褐色辉光并非云气自身发出，而是星光被微小尘埃散射形成的反射星云。原文还借猎户座星云、煤袋星云等例子，说明人们从天穹辨认熟悉形象的习惯，如何把现代天文摄影与古老天空故事相连。",
+        "sources": [
+          {
+            "url": "https://science.nasa.gov/image-article/apod-2026-december-16-lbn-777-the-baby-eagle-nebula/",
+            "label": "NASA Science"
+          }
+        ]
+      },
+      "contentId": "voice--voices-20261216t07z-1",
+      "legacySection": 1
+    },
+    {
+      "kind": "statement",
+      "title": "上交所党委传达学习贯彻中央经济工作会议精神",
+      "paragraphs": [
+        "上海证券交易所公开表示，近日，上海证券交易所党委书记、理事长邱勇主持召开党委会议，深入学习中央经济工作会议精神，落实国务院常务会议和全国金融系统工作会议要求，传达学习证监会党委工作部署，研究贯彻落实举措。"
+      ],
+      "sources": [
+        {
+          "label": "上海证券交易所",
+          "url": "https://www.sse.com.cn/aboutus/mediacenter/hotandd/c/c_20261216_10841002.shtml"
+        }
+      ],
+      "relatedNews": [],
+      "evidenceKeys": [
+        "9d72f3b955372901891f"
+      ],
+      "publicStatements": [
+        {
+          "key": "9d72f3b955372901891f",
+          "actor": "上海证券交易所",
+          "url": "https://www.sse.com.cn/aboutus/mediacenter/hotandd/c/c_20261216_10841002.shtml",
+          "sourcePublishedAt": "2026-12-15T16:00:00+00:00"
+        }
+      ],
+      "searchObservations": [],
+      "contentId": "voice--voices-20261216t07z-2",
+      "legacySection": 2
+    },
+    {
+      "kind": "statement",
+      "title": "联合国呼吁加强青年参与和平进程 赋予青年实质性决策权",
+      "paragraphs": [
+        "据联合国新闻报道，他们呼吁各国加强青年参与、保护和资金支持，让青年成为建设和平的合作伙伴。"
+      ],
+      "sources": [
+        {
+          "label": "联合国新闻",
+          "url": "https://news.un.org/zh/story/2026/12/1143367"
+        }
+      ],
+      "relatedNews": [],
+      "evidenceKeys": [
+        "97b954fe053f06b9f293"
+      ],
+      "publicStatements": [
+        {
+          "key": "97b954fe053f06b9f293",
+          "actor": "联合国新闻",
+          "url": "https://news.un.org/zh/story/2026/12/1143367",
+          "sourcePublishedAt": "2026-12-15T21:27:59+00:00"
+        }
+      ],
+      "searchObservations": [],
+      "sourcePublishedAt": "2026-12-15T21:27:59+00:00",
+      "importance": "C",
+      "sourceBrief": {
+        "feed": "un-cn",
+        "title": "联合国呼吁加强青年参与和平进程 赋予青年实质性决策权",
+        "translated": false,
+        "checkedAt": "2026-12-16T07:11:42+00:00",
+        "fingerprint": "eec83b234591e70563dbcc65af2f84c432af155eedab19a4a0afd2723b5bb201"
+      },
+      "contentId": "voice--voices-20261216t07z-3",
+      "legacySection": 3
+    }
+  ],
+  "headline": "APOD： 2026年12月16日 – LBN 777：婴儿鹰星云",
+  "summary": "本期还关注「上交所党委传达学习贯彻中央经济工作会议精神」、「联合国呼吁加强青年参与和平进程 赋予青年实质性决策权」。",
+  "glossary": [
+    {
+      "term": "中央经济工作会议",
+      "url": "https://zh.wikipedia.org/wiki/中央经济工作会议",
+      "definition": "中国每年年末举行的经济政策会议，由中共中央和国务院召开，用于总结当年工作、研判形势并部署下一年经济工作。"
+    },
+    {
+      "term": "上海证券交易所",
+      "url": "https://en.wikipedia.org/wiki/Shanghai_Stock_Exchange",
+      "aliases": [
+        "上交所",
+        "SSE"
+      ],
+      "definition": "位于上海的证券交易所，提供股票、债券等挂牌和交易服务。"
+    }
+  ]
+}
