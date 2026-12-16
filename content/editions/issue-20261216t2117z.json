@@ -1,0 +1,349 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261216t2117z",
+  "publishedAt": "2026-12-16T21:17:35Z",
+  "windowStart": "2026-12-16T21:14:00Z",
+  "windowEnd": "2026-12-16T21:17:00Z",
+  "label": "12月17日 05:17",
+  "counts": {
+    "S": 0,
+    "A": 2,
+    "B": 0,
+    "C": 0
+  },
+  "total": 2,
+  "story_ids": [
+    "kenya-kilifi-anthrax-hippo-20261216",
+    "russia-ukraine-pow-exchange-completed-20261216"
+  ],
+  "stories": [
+    {
+      "id": "kenya-kilifi-anthrax-hippo-20261216",
+      "level": "A",
+      "channel": "公共卫生与医疗",
+      "region": "非洲",
+      "title": "肯尼亚Kilifi炭疽疫情致5人死亡，最新郡级口径称1,456人曾暴露",
+      "summary": "肯尼亚农业部12月14日报告及Kilifi郡卫生部门12月15日更新显示，Sabaki河沿岸居民处理并食用一头患病河马后发生炭疽疫情，已报告5人死亡。不同更新时点分别记录1,190至1,456名暴露者、134至156名有症状者；最新郡级口径称23人住院、2人已出院。Reuters、AP与AFP分别核对政府文件、实验室结果和现场处置，但死亡原因的尸检结论及部分血样结果仍待完成。",
+      "source": "肯尼亚农业部与Kilifi郡卫生部门文件，经Reuters、AP和AFP独立核对",
+      "url": "https://www.reuters.com/business/healthcare-pharmaceuticals/least-four-dead-kenya-after-eating-hippo-infected-with-anthrax-2026-12-16/",
+      "reported": "2026-12-16",
+      "reportedAt": "2026-12-16T08:30:23Z",
+      "event": "2026-12-13",
+      "topic": {
+        "id": "kenya-kilifi-anthrax-outbreak",
+        "label": "肯尼亚Kilifi炭疽疫情"
+      },
+      "eventIdentity": {
+        "subject": "肯尼亚Kilifi郡Sabaki河沿岸炭疽疫情",
+        "action": "政府确认5人死亡并扩大接触追踪、预防用药和动物移动限制",
+        "date": "2026-12-16",
+        "sourceUrl": "https://www.reuters.com/business/healthcare-pharmaceuticals/least-four-dead-kenya-after-eating-hippo-infected-with-anthrax-2026-12-16/"
+      },
+      "updateId": "official-five-deaths-exposure-range-20261216",
+      "sources": [
+        {
+          "name": "Reuters对肯尼亚农业部12月14日报告和郡级官员的核对",
+          "url": "https://www.reuters.com/business/healthcare-pharmaceuticals/least-four-dead-kenya-after-eating-hippo-infected-with-anthrax-2026-12-16/"
+        },
+        {
+          "name": "AP对Kilifi卫生与畜牧官员、患者和处置现场的独立报道",
+          "url": "https://apnews.com/article/80f24fb9fd6dc58757b5387993d0d1f9"
+        },
+        {
+          "name": "AFP收到的Kilifi郡卫生部门声明及官方文件",
+          "url": "https://www.afp.com/en/five-die-kenya-after-eating-anthrax-infected-hippo-meat"
+        },
+        {
+          "name": "农业部兽医服务局12月14日报告的数字与实验室状态",
+          "url": "https://www.thecitizen.co.tz/kenya/counties/kilifi/state-confirms-five-deaths-in-suspected-kilifi-anthrax-outbreak-11251902"
+        }
+      ],
+      "sections": [
+        {
+          "title": "一头患病河马被处理和分食后，5人于12月8日至13日陆续死亡",
+          "paragraphs": [
+            "肯尼亚农业部兽医服务局12月14日报告称，居民12月1日在Sabaki河浅水区发现一头患病河马，随后将其杀死并分食。首批患者12月7日就医，死亡病例分别出现在12月8日、9日、12日和13日，其中包括一名12岁儿童。Reuters称约200人直接食用河马肉，更多人可能因处理肉类、器具或接触相关环境而暴露。",
+            "Kilifi郡卫生官员Peter Mwarogo在12月15日更新中确认5人死亡、23人住院、2人出院。AP现场报道还记录了两处临时治疗点、入户筛查和对暴露者使用预防性抗生素；地方政府同时要求居民不要食用病死动物，并加强屠宰与肉品检验。"
+          ],
+          "sourceUrls": [
+            "https://www.reuters.com/business/healthcare-pharmaceuticals/least-four-dead-kenya-after-eating-hippo-infected-with-anthrax-2026-12-16/",
+            "https://apnews.com/article/80f24fb9fd6dc58757b5387993d0d1f9",
+            "https://www.afp.com/en/five-die-kenya-after-eating-anthrax-infected-hippo-meat"
+          ]
+        },
+        {
+          "title": "1,190与1,456是不同更新时点，不能把暴露、症状和住院人数相加",
+          "paragraphs": [
+            "农业部12月14日报告记录1,190名接触者、134名有症状者和26次住院；Kilifi郡次日更新经AFP转述为1,456人曾暴露、156人出现症状、23人仍住院且2人已出院。差异符合追踪范围扩大和住院状态变化，不能解释为同一时点的矛盾总数，也不能把所有暴露者都写成已感染。",
+            "实验室口径同样需要保留阶段差异：农业部报告称7份皮损拭子中5份检出炭疽杆菌，但16份有症状者血样及动物补充样本仍待结果；后续郡级官员称人和河马样本已确认炭疽。尸检仍用于确认5名死者的直接死因，因此本稿把事件称为已确认的炭疽疫情，但不把每名死者都写成已经完成实验室和法医双重确认。"
+          ],
+          "sourceUrls": [
+            "https://www.thecitizen.co.tz/kenya/counties/kilifi/state-confirms-five-deaths-in-suspected-kilifi-anthrax-outbreak-11251902",
+            "https://www.afp.com/en/five-die-kenya-after-eating-anthrax-infected-hippo-meat",
+            "https://apnews.com/article/80f24fb9fd6dc58757b5387993d0d1f9"
+          ]
+        },
+        {
+          "title": "风险集中在Sabaki河沿岸暴露链，现无证据表明出现全国性人际传播",
+          "paragraphs": [
+            "现有证据把主要风险指向Sabaki-Kikombetele、Burangi及邻近河岸社区中食用、切割或接触受污染动物和器具的人群。地方政府已开展预防用药、环境消毒、动物样本检测，并准备限制牲畜移动和在必要时启动大规模疫苗接种。",
+            "炭疽主要经感染动物、动物制品或环境孢子传播，通常不会像流感一样持续在人群中传播。当前资料没有显示肯尼亚其他地区出现同源大规模病例，也没有证据证明Sabaki河整条流域均受污染；风险边界仍取决于动物样本、环境评估和接触者随访。"
+          ],
+          "sourceUrls": [
+            "https://www.reuters.com/business/healthcare-pharmaceuticals/least-four-dead-kenya-after-eating-hippo-infected-with-anthrax-2026-12-16/",
+            "https://www.afp.com/en/five-die-kenya-after-eating-anthrax-infected-hippo-meat",
+            "https://apnews.com/article/80f24fb9fd6dc58757b5387993d0d1f9"
+          ]
+        }
+      ],
+      "details": [
+        "已报告5人死亡；最新郡级更新称23人住院、2人出院。",
+        "不同更新时点记录1,190至1,456名暴露者、134至156名有症状者。",
+        "官方已设治疗点、开展接触追踪和预防用药，并收紧动物移动与屠宰管理。",
+        "部分血样、动物样本和死亡尸检结论仍待完成。"
+      ],
+      "crossWindow": true,
+      "update": "肯尼亚政府和Kilifi郡把此前零散病例统一为5人死亡的炭疽疫情，并公布扩大后的暴露、症状和住院范围。",
+      "status": "疫情处置进行中；最新郡级数字为5人死亡、23人住院、2人出院，部分实验室和尸检结果待出。",
+      "watch": "关注死亡原因最终确认、血样和动物样本结果、牲畜及河水环境评估、暴露者发病曲线、检疫与疫苗接种范围。",
+      "background": "炭疽由炭疽杆菌引起，孢子可长期存在于土壤中；人通常因接触或食用受感染动物及其制品而患病。",
+      "why": "事件已造成多人死亡并涉及逾千名潜在暴露者，需要快速识别患者、预防用药、动物疫情控制和明确风险沟通。",
+      "impactScope": "直接影响Kilifi郡Sabaki河沿岸相关社区、接触者、当地畜牧与肉品流通；现无证据证明形成肯尼亚全国性人际传播。",
+      "impact": "短期压力集中在筛查、抗生素供应、接触追踪和动物检疫；中期取决于环境源头、牲畜感染范围与暴露者随访结果。",
+      "evidence": "农业部和郡级卫生部门文件构成事件一手口径，Reuters、AP和AFP分别核对官员、患者、实验室与处置现场。稿件按12月14日与15日区分1,190/1,456名暴露者、134/156名有症状者及26次住院/23人仍住院加2人出院，不合并不同截止日数字。",
+      "contextSources": {
+        "background": [
+          "https://www.afp.com/en/five-die-kenya-after-eating-anthrax-infected-hippo-meat"
+        ],
+        "why": [
+          "https://apnews.com/article/80f24fb9fd6dc58757b5387993d0d1f9"
+        ],
+        "impactScope": [
+          "https://www.reuters.com/business/healthcare-pharmaceuticals/least-four-dead-kenya-after-eating-hippo-infected-with-anthrax-2026-12-16/"
+        ],
+        "impact": [
+          "https://www.thecitizen.co.tz/kenya/counties/kilifi/state-confirms-five-deaths-in-suspected-kilifi-anthrax-outbreak-11251902"
+        ],
+        "evidence": [
+          "https://www.reuters.com/business/healthcare-pharmaceuticals/least-four-dead-kenya-after-eating-hippo-infected-with-anthrax-2026-12-16/",
+          "https://apnews.com/article/80f24fb9fd6dc58757b5387993d0d1f9",
+          "https://www.afp.com/en/five-die-kenya-after-eating-anthrax-infected-hippo-meat",
+          "https://www.thecitizen.co.tz/kenya/counties/kilifi/state-confirms-five-deaths-in-suspected-kilifi-anthrax-outbreak-11251902"
+        ]
+      },
+      "frontPage": {
+        "scope": "regional",
+        "reason": "5人死亡且逾千人进入暴露追踪，涉及人畜共患病、食品安全和社区公共卫生处置，达到A级。",
+        "material": true,
+        "systemic": false
+      },
+      "glossary": [
+        {
+          "term": "炭疽",
+          "aliases": [
+            "anthrax",
+            "炭疽病"
+          ],
+          "definition": "由炭疽杆菌引起的人畜共患传染病，常通过接触或食用受感染动物及其制品传播，可表现为皮肤、胃肠道或吸入性疾病。",
+          "url": "https://zh.wikipedia.org/wiki/%E7%82%AD%E7%96%BD"
+        },
+        {
+          "term": "暴露后预防",
+          "aliases": [
+            "post-exposure prophylaxis",
+            "PEP"
+          ],
+          "definition": "人在可能接触病原体后，于发病前采取药物、疫苗或其他措施以降低感染或重症风险的预防策略。",
+          "url": "https://en.wikipedia.org/wiki/Post-exposure_prophylaxis"
+        }
+      ],
+      "photo": {
+        "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Hippopotamus%20amphibius%20of%20Kenya%2001.jpg?width=1280",
+        "label": "资料图 · 肯尼亚马赛马拉的河马，非本次疫情涉及动物或现场",
+        "credit": "flightlog / Wikimedia Commons",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Hippopotamus_amphibius_of_Kenya_01.jpg",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "kind": "reference-photo",
+        "alt": "资料图：肯尼亚水域中的一头河马"
+      }
+    },
+    {
+      "id": "russia-ukraine-pow-exchange-completed-20261216",
+      "level": "A",
+      "channel": "战争与安全",
+      "region": "欧洲",
+      "title": "俄乌两阶段战俘交换完成，双方各有1,002人返回",
+      "summary": "乌克兰国防部确认12月16日第二阶段有502名乌军人员返回，加上前一日500人，两日共1,002人；AP报道俄罗斯方面同期也接回502人，两日总数同为1,002人，构成2022年全面战争以来最大规模战俘交换。部分获释乌方人员自2022年被俘，包括马里乌波尔和亚速钢铁厂守军。交换具有显著人道意义，但不等于停火协议或和平谈判取得同等幅度突破。",
+      "source": "乌克兰国防部公告及AP、Reuters、France 24独立报道",
+      "url": "https://mod.gov.ua/news/z-polonu-povernulysia-502-ukrainski-zakhysnyky-sered-nykh-oborontsi-azovstali",
+      "reported": "2026-12-16",
+      "reportedAt": "2026-12-16T14:12:00Z",
+      "event": "2026-12-16",
+      "topic": {
+        "id": "russia-ukraine-prisoner-exchanges",
+        "label": "俄乌战俘交换"
+      },
+      "eventIdentity": {
+        "subject": "俄乌2026年12月15日至16日两阶段战俘交换",
+        "action": "第二阶段完成并使双方两日各有1,002人返回",
+        "date": "2026-12-16",
+        "sourceUrl": "https://mod.gov.ua/news/z-polonu-povernulysia-502-ukrainski-zakhysnyky-sered-nykh-oborontsi-azovstali"
+      },
+      "updateId": "second-stage-completed-1002-each-20261216",
+      "sources": [
+        {
+          "name": "乌克兰国防部确认第二阶段502人返回",
+          "url": "https://mod.gov.ua/news/z-polonu-povernulysia-502-ukrainski-zakhysnyky-sered-nykh-oborontsi-azovstali"
+        },
+        {
+          "name": "乌克兰国防部确认第一阶段500人返回",
+          "url": "https://mod.gov.ua/en/news/pow-exchange-500-ukrainian-service-members-freed"
+        },
+        {
+          "name": "AP对双方各502人及两日各1,002人的独立报道",
+          "url": "https://www.local10.com/news/world/2026/12/16/russia-and-ukraine-conduct-their-biggest-prisoner-swap-of-the-war-as-us-envoys-watch/"
+        },
+        {
+          "name": "Reuters对俄罗斯谈判代表和交换规模的核对",
+          "url": "https://www.reuters.com/world/europe/more-than-1000-russian-pows-return-home-wednesday-moscows-chief-negotiator-says-2026-12-16/"
+        },
+        {
+          "name": "France 24对交换完成的本批报道",
+          "url": "https://www.france24.com/es/video/20261216-rusia-y-ucrania-realizan-el-mayor-intercambio-de-prisioneros-desde-2022"
+        }
+      ],
+      "sections": [
+        {
+          "title": "第二阶段各交换502人，两日累计双方各1,002人",
+          "paragraphs": [
+            "乌克兰国防部称，12月16日第二阶段有502名军人返回，涵盖陆军、空降突击部队、海军、无人系统部队、空军、国民警卫队和边防人员等；其中包括自2022年被俘的马里乌波尔及亚速钢铁厂守军。前一日第一阶段已有500名乌方人员返回。",
+            "AP报道俄罗斯和乌克兰在第二天各交换502人，使双方两日累计各1,002人，规模超过2022年以来此前单次或连续安排。Reuters此前援引俄方首席谈判代表称，超过1,000名俄方战俘将在第二天返回；俄方获释人员的完整名单和构成未在公开报道中逐项披露。"
+          ],
+          "sourceUrls": [
+            "https://mod.gov.ua/news/z-polonu-povernulysia-502-ukrainski-zakhysnyky-sered-nykh-oborontsi-azovstali",
+            "https://mod.gov.ua/en/news/pow-exchange-500-ukrainian-service-members-freed",
+            "https://www.local10.com/news/world/2026/12/16/russia-and-ukraine-conduct-their-biggest-prisoner-swap-of-the-war-as-us-envoys-watch/",
+            "https://www.reuters.com/world/europe/more-than-1000-russian-pows-return-home-wednesday-moscows-chief-negotiator-says-2026-12-16/"
+          ]
+        },
+        {
+          "title": "美国特使现场见证，交换源自此前谈判安排",
+          "paragraphs": [
+            "AP称美国特使在第二阶段现场见证，交换安排来自11月在阿布扎比举行的俄乌美相关会谈。乌克兰官员另称，双方初步讨论年底前再交换约700人的安排；这仍是计划，不应与已经完成的1,002人数字合并。",
+            "本轮交换把第一阶段的“待完成”状态变为两阶段均完成，是对本站此前500人稿件的实质更新。其外交意义在于冲突双方仍能就有限人道事项达成并执行安排，但目前公开材料没有显示该机制自动延伸为战场停火或全面政治协议。"
+          ],
+          "sourceUrls": [
+            "https://www.local10.com/news/world/2026/12/16/russia-and-ukraine-conduct-their-biggest-prisoner-swap-of-the-war-as-us-envoys-watch/",
+            "https://www.france24.com/es/video/20261216-rusia-y-ucrania-realizan-el-mayor-intercambio-de-prisioneros-desde-2022",
+            "https://www.president.gov.ua/en/news/zavtra-ochikuyemo-na-drugij-etap-obminu-zvernennya-prezident-107837"
+          ]
+        },
+        {
+          "title": "人道影响明确，但不能从交换规模推断停火临近",
+          "paragraphs": [
+            "对获释人员及家属而言，直接影响包括返乡、身份文件恢复、医疗检查、治疗和康复。部分人员被俘时间超过四年，身体和心理健康支持将持续一段时间；双方仍有多少战俘和被扣押平民，现有公开数字无法完整回答。",
+            "大规模交换证明谈判渠道在特定议题上有效，不代表军事行动已经减少，也不改变战俘待遇和遣返仍须遵守国际人道法的基本要求。后续需要分别观察计划中的第三阶段是否落实，以及停火、领土和安全保证等议题是否出现独立进展。"
+          ],
+          "sourceUrls": [
+            "https://mod.gov.ua/news/z-polonu-povernulysia-502-ukrainski-zakhysnyky-sered-nykh-oborontsi-azovstali",
+            "https://www.local10.com/news/world/2026/12/16/russia-and-ukraine-conduct-their-biggest-prisoner-swap-of-the-war-as-us-envoys-watch/",
+            "https://www.reuters.com/world/europe/more-than-1000-russian-pows-return-home-wednesday-moscows-chief-negotiator-says-2026-12-16/"
+          ]
+        }
+      ],
+      "details": [
+        "第二阶段双方各交换502人，两日累计双方各1,002人。",
+        "乌方获释者包括自2022年被俘的马里乌波尔和亚速钢铁厂守军。",
+        "这是2022年全面战争以来最大规模战俘交换。",
+        "年底前约700人的后续交换仍是初步计划，不属于已完成数字。"
+      ],
+      "crossWindow": true,
+      "update": "12月15日第一阶段各500人的安排已在12月16日完成第二阶段，累计双方各1,002人，本站此前的待完成状态已解除。",
+      "status": "两阶段交换已完成；获释人员进入医疗与康复流程，后续约700人交换仍待正式落实。",
+      "watch": "关注双方完整名单、健康与康复安排、年底前第三阶段是否执行、被扣押平民问题，以及人道沟通是否产生独立的停火进展。",
+      "background": "俄乌战争期间已多次进行战俘交换，但规模、名单和中介安排各不相同；本轮连续两日交换创2022年以来最大规模。",
+      "why": "一次性使双方各1,002人返回具有重大人道价值，也检验了在持续战争中有限谈判渠道的可执行性。",
+      "impactScope": "直接影响2,004名获释人员及其家属，并影响双方战俘管理与谈判机制；不能据此推断整个战场或和平进程同步转折。",
+      "impact": "短期重点是医疗、身份恢复和康复；中期取决于后续交换能否执行，以及该沟通渠道是否扩展到平民、停火或其他人道议题。",
+      "evidence": "乌克兰国防部直接确认两日分别500人和502人返回；AP独立确认第二天双方各502人及两日各1,002人的总量，Reuters核对俄方谈判代表的规模口径，France 24提供本批后续报道。已完成数字与拟议中的约700人第三阶段严格分开。",
+      "contextSources": {
+        "background": [
+          "https://www.local10.com/news/world/2026/12/16/russia-and-ukraine-conduct-their-biggest-prisoner-swap-of-the-war-as-us-envoys-watch/"
+        ],
+        "why": [
+          "https://mod.gov.ua/news/z-polonu-povernulysia-502-ukrainski-zakhysnyky-sered-nykh-oborontsi-azovstali"
+        ],
+        "impactScope": [
+          "https://www.reuters.com/world/europe/more-than-1000-russian-pows-return-home-wednesday-moscows-chief-negotiator-says-2026-12-16/"
+        ],
+        "impact": [
+          "https://mod.gov.ua/en/news/pow-exchange-500-ukrainian-service-members-freed"
+        ],
+        "evidence": [
+          "https://mod.gov.ua/news/z-polonu-povernulysia-502-ukrainski-zakhysnyky-sered-nykh-oborontsi-azovstali",
+          "https://mod.gov.ua/en/news/pow-exchange-500-ukrainian-service-members-freed",
+          "https://www.local10.com/news/world/2026/12/16/russia-and-ukraine-conduct-their-biggest-prisoner-swap-of-the-war-as-us-envoys-watch/",
+          "https://www.reuters.com/world/europe/more-than-1000-russian-pows-return-home-wednesday-moscows-chief-negotiator-says-2026-12-16/",
+          "https://www.france24.com/es/video/20261216-rusia-y-ucrania-realizan-el-mayor-intercambio-de-prisioneros-desde-2022"
+        ]
+      },
+      "frontPage": {
+        "scope": "international",
+        "reason": "双方各1,002人返回，创2022年以来最大规模，具有明确人道和有限外交意义，但未构成停火突破。",
+        "material": true,
+        "systemic": false
+      },
+      "glossary": [
+        {
+          "term": "战俘",
+          "aliases": [
+            "prisoner of war",
+            "POW"
+          ],
+          "definition": "在国际性武装冲突中落入敌方权力之下、依国际人道法享有特定身份和保护的作战人员等人员。",
+          "url": "https://zh.wikipedia.org/wiki/%E6%88%98%E4%BF%98"
+        },
+        {
+          "term": "亚速钢铁厂",
+          "aliases": [
+            "Azovstal",
+            "亚速钢铁厂守军"
+          ],
+          "definition": "位于乌克兰马里乌波尔的大型钢铁厂，2022年俄乌战争中曾是乌克兰守军长期抵抗和被围困的地点。",
+          "url": "https://zh.wikipedia.org/wiki/%E4%BA%9A%E9%80%9F%E9%92%A2%E9%93%81%E5%8E%82"
+        }
+      ],
+      "photo": {
+        "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Exchange%20of%20captured%20soldiers%20between%20Ukraine%20and%20Russia%2C%202026-06-05%20%2801%29.webp?width=1280",
+        "label": "资料图 · 2026年6月5日一次俄乌战俘交换中的乌方获释人员，非本轮交换现场",
+        "credit": "Ministry of Internal Affairs of Ukraine / Wikimedia Commons",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Exchange_of_captured_soldiers_between_Ukraine_and_Russia,_2026-06-05_(01).webp",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "kind": "reference-photo",
+        "alt": "资料图：此前一次俄乌战俘交换中返回乌克兰的人员"
+      }
+    }
+  ],
+  "crossWindowCount": 2,
+  "coverage": {
+    "mode": "partial",
+    "reason": "批次49906123305共13条候选。本稿收录肯尼亚Kilifi炭疽疫情和俄乌两阶段战俘交换完成两项A级实质增量。Woolworths数据禁令与网购中断已刊；联合国设施遇袭的4人死亡说法与联合国当前2人死亡、12人受伤的正式口径冲突，暂不升级；其余访谈、评论、产品与历史特写未形成独立S/A事件增量。",
+    "rolling72h": {
+      "status": "partial",
+      "checkedAt": "2026-12-16T21:17:00Z",
+      "unresolved": [
+        "UNDOF事件死亡人数仍存在联合国2人和BBC、以色列媒体4人的时点差异，待联合国或尼泊尔政府公布统一名单",
+        "Kilifi疫情12月14日与15日的暴露、症状和住院数字不同，部分血样、动物样本与尸检结果待完成",
+        "俄乌后续约700人的第三阶段交换仅为初步安排，尚未完成",
+        "Reading desk事件证据模块本批因ModuleNotFoundError回退为保留全部候选，本次已对入选项重新执行一手与独立来源核验"
+      ]
+    },
+    "watermarkAdvanced": false
+  },
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 2
+  }
+}
