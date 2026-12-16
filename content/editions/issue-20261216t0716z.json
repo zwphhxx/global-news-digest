@@ -1,0 +1,165 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261216t0716z",
+  "publishedAt": "2026-12-16T07:17:00Z",
+  "windowStart": "2026-12-16T07:14:00Z",
+  "windowEnd": "2026-12-16T07:16:00Z",
+  "label": "北京时间12月16日15时16分重大补报",
+  "counts": {
+    "S": 0,
+    "A": 1,
+    "B": 0,
+    "C": 0
+  },
+  "total": 1,
+  "story_ids": [
+    "woolworths-online-services-new-year-20261216"
+  ],
+  "stories": [
+    {
+      "id": "woolworths-online-services-new-year-20261216",
+      "level": "A",
+      "channel": "科技、网络安全与数据治理",
+      "region": "大洋洲",
+      "title": "Woolworths称网购服务新年前不会恢复，网络攻击影响继续外溢",
+      "summary": "澳大利亚零售集团Woolworths确认，遭遇网络攻击后关闭的Woolworths、BIG W及MILKRUN等线上服务，在2027年新年前不会恢复，之后也将按安全评估分阶段上线。澳大利亚和新西兰实体门店仍营业，但部分门店供货、线上订单、员工排班和供应商交付持续受影响；公司尚未给出全部系统恢复日期，也未披露攻击者身份。",
+      "source": "Woolworths Group网络事件更新",
+      "url": "https://www.woolworthsgroup.com.au/au/en/our-newsroom/media-releases/latest-news/2026/woolworths-group-cyber-incident-update.html",
+      "reported": "2026-12-16",
+      "reportedAt": "2026-12-16T06:26:59Z",
+      "event": "2026-12-16",
+      "topic": {
+        "id": "woolworths-cyberattack-2026",
+        "label": "Woolworths网络攻击与业务恢复"
+      },
+      "sources": [
+        {
+          "name": "路透社",
+          "url": "https://www.reuters.com/world/asia-pacific/australias-woolworths-delays-online-shopping-restart-until-2027-after-2026-12-16/"
+        },
+        {
+          "name": "澳大利亚广播公司",
+          "url": "https://www.abc.net.au/news/2026-12-15/woolworths-staff-and-stock-chaos/107500698"
+        },
+        {
+          "name": "Woolworths Group 12月14日ASX公告",
+          "url": "https://announcements.asx.com.au/asxpdf/20261214/pdf/077t1md67r9rgq.pdf"
+        }
+      ],
+      "sections": [
+        {
+          "title": "线上服务恢复被推迟至新年后",
+          "paragraphs": [
+            "Woolworths Group在最新客户更新中表示，因网络攻击而关闭的线上服务不会在2027年新年前恢复；确认安全后，相关服务将分阶段重新上线。受影响范围包括澳大利亚和新西兰的Woolworths网购、BIG W、MILKRUN以及部分Everyday Rewards线上功能，家庭配送和Direct to Boot仍不可用。",
+            "公司称，所有澳大利亚和新西兰实体门店仍然开放，顾客可在店内使用银行卡或现金，并已恢复在店内赚取和使用部分奖励积分。DoorDash可配送部分Woolworths及BIG W商品，但这不能等同于Woolworths自有网购服务恢复。路透社独立确认了新年后分阶段恢复的时间边界。"
+          ],
+          "sourceUrls": [
+            "https://www.woolworthsgroup.com.au/au/en/our-newsroom/media-releases/latest-news/2026/woolworths-group-cyber-incident-update.html",
+            "https://www.reuters.com/world/asia-pacific/australias-woolworths-delays-online-shopping-restart-until-2027-after-2026-12-16/"
+          ]
+        },
+        {
+          "title": "系统停摆已影响门店、员工和供应商",
+          "paragraphs": [
+            "Woolworths 12月14日向澳大利亚证券交易所披露，12月8日第二次事件发生后至12月13日，集团销售额约减少1.8亿澳元，其中澳大利亚食品业务约减少1.4亿澳元；电商和系统功能未恢复期间，销售和利润仍将继续受到影响。所有配送中心保持开放，但部分门店仍出现供应缺口。",
+            "澳大利亚广播公司采访员工和供应商后报道，部分门店需要人工核对库存，一些临时员工班次被取消，部分生鲜供应商的交付受阻。上述情况来自独立采访，说明影响并不限于网站无法访问；但不同州和门店受影响程度不一，不能据此断言全国实体门店已经停摆。"
+          ],
+          "sourceUrls": [
+            "https://announcements.asx.com.au/asxpdf/20261214/pdf/077t1md67r9rgq.pdf",
+            "https://www.abc.net.au/news/2026-12-15/woolworths-staff-and-stock-chaos/107500698"
+          ]
+        },
+        {
+          "title": "数据风险和攻击归因仍未查清",
+          "paragraphs": [
+            "公司此前确认，约1400万名澳大利亚会员和客户记录可能涉及姓名、出生日期、住址、电子邮箱、电话和Everyday Rewards卡号；信用卡资料、银行资料和密码不在已确认的受影响字段内。最新更新称刑事调查仍在进行，因此暂时无法提供更多攻击细节。",
+            "这次新增事实是线上服务至少延至新年后恢复，而不是出现了新的1400万条记录泄露。后续应分别核对系统恢复范围、独立取证结论、监管调查和实际诈骗报告；在官方或执法机关公布结论前，不应推定攻击者身份、数据已全部公开，或把潜在受影响记录等同于已发生身份盗用。"
+          ],
+          "sourceUrls": [
+            "https://www.woolworthsgroup.com.au/au/en/our-newsroom/media-releases/latest-news/2026/woolworths-group-cyber-incident-update.html",
+            "https://www.reuters.com/world/asia-pacific/australias-woolworths-delays-online-shopping-restart-until-2027-after-2026-12-16/"
+          ]
+        }
+      ],
+      "details": [
+        "Woolworths确认相关线上服务在2027年新年前不会恢复，之后按安全评估分阶段上线。",
+        "澳大利亚和新西兰实体门店继续营业，但线上订单、部分门店供货、员工排班和供应商交付仍受影响。",
+        "12月8日至13日集团销售额约减少1.8亿澳元，其中澳大利亚食品业务约减少1.4亿澳元。",
+        "攻击者身份、完整影响范围和全部系统恢复日期仍未公布。"
+      ],
+      "crossWindow": true,
+      "update": "公司首次把线上服务恢复下限明确推迟至2027年新年后，并称将分阶段恢复。",
+      "status": "实体门店继续营业，相关线上服务仍关闭，刑事调查和系统恢复持续进行。",
+      "watch": "关注线上服务分阶段恢复清单、ASX后续损失披露、澳新监管调查、独立取证结果及关联诈骗活动。",
+      "background": "Woolworths于12月4日确认客户数据库遭未授权访问，12月8日发现更多可疑活动后隔离系统并关闭电商和部分会员服务。",
+      "why": "澳大利亚最大零售网络之一的关键线上服务跨越圣诞购物期持续中断，并已出现可量化销售损失和供应链影响。",
+      "impactScope": "直接影响澳大利亚和新西兰的Woolworths、BIG W与MILKRUN线上顾客，以及相关门店员工、配送体系、供应商和约1400万条潜在受影响客户记录。",
+      "impact": "短期影响集中在线上购物中断、门店供应波动和经营损失；实体门店没有关闭，金融账户资料未被确认泄露，长期损失取决于恢复时间和调查结果。",
+      "evidence": "Woolworths最新原文确认线上服务至少延至新年后并分阶段恢复；12月14日ASX公告给出约1.8亿澳元销售影响；路透社独立确认时间边界，澳大利亚广播公司通过员工和供应商采访核实门店、排班和供应链影响。",
+      "contextSources": {
+        "background": [
+          "https://www.woolworthsgroup.com.au/au/en/our-newsroom/media-releases/latest-news/2026/woolworths-group-cyber-incident-update.html",
+          "https://announcements.asx.com.au/asxpdf/20261214/pdf/077t1md67r9rgq.pdf"
+        ],
+        "why": [
+          "https://www.reuters.com/world/asia-pacific/australias-woolworths-delays-online-shopping-restart-until-2027-after-2026-12-16/",
+          "https://announcements.asx.com.au/asxpdf/20261214/pdf/077t1md67r9rgq.pdf"
+        ],
+        "impactScope": [
+          "https://www.woolworthsgroup.com.au/au/en/our-newsroom/media-releases/latest-news/2026/woolworths-group-cyber-incident-update.html",
+          "https://www.abc.net.au/news/2026-12-15/woolworths-staff-and-stock-chaos/107500698"
+        ],
+        "impact": [
+          "https://announcements.asx.com.au/asxpdf/20261214/pdf/077t1md67r9rgq.pdf",
+          "https://www.reuters.com/world/asia-pacific/australias-woolworths-delays-online-shopping-restart-until-2027-after-2026-12-16/"
+        ],
+        "evidence": [
+          "https://www.woolworthsgroup.com.au/au/en/our-newsroom/media-releases/latest-news/2026/woolworths-group-cyber-incident-update.html",
+          "https://announcements.asx.com.au/asxpdf/20261214/pdf/077t1md67r9rgq.pdf",
+          "https://www.reuters.com/world/asia-pacific/australias-woolworths-delays-online-shopping-restart-until-2027-after-2026-12-16/",
+          "https://www.abc.net.au/news/2026-12-15/woolworths-staff-and-stock-chaos/107500698"
+        ]
+      },
+      "frontPage": {
+        "scope": "regional",
+        "reason": "主要零售集团关键线上服务跨越圣诞购物期持续中断，并造成明确经营和供应链影响。",
+        "material": true,
+        "systemic": false
+      },
+      "glossary": [
+        {
+          "term": "网络攻击",
+          "aliases": [
+            "cyberattack",
+            "网络安全事件"
+          ],
+          "definition": "通过未经授权的数字行为破坏、窃取、改变或阻断计算机系统、网络或数据的活动。",
+          "url": "https://zh.wikipedia.org/wiki/网络攻击"
+        }
+      ],
+      "photo": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Fruit_and_vegetable_section_in_Woolworths_in_the_Wagga_Wagga_Marketplace.jpg/960px-Fruit_and_vegetable_section_in_Woolworths_in_the_Wagga_Wagga_Marketplace.jpg",
+        "label": "资料图 · 澳大利亚Wagga Wagga一家Woolworths超市果蔬区，非本次网络事件现场",
+        "credit": "Bidgee",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Fruit_and_vegetable_section_in_Woolworths_in_the_Wagga_Wagga_Marketplace.jpg",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "date": "2013-03-24",
+        "kind": "reference-photo",
+        "alt": "资料图：澳大利亚Wagga Wagga一家Woolworths超市果蔬区，非本次网络事件现场",
+        "width": 960,
+        "height": 720
+      }
+    }
+  ],
+  "crossWindowCount": 1,
+  "coverage": {
+    "status": "partial",
+    "rolling72h": "partial",
+    "watermarkAdvanced": false
+  },
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 1
+  }
+}
