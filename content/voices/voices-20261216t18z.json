@@ -1,0 +1,570 @@
+{
+  "schema": "GLOBAL_VOICE_REPORT_V1",
+  "id": "voices-20261216t18z",
+  "editorialRulesVersion": "gnd-editorial-v1",
+  "windowStart": "2026-12-16T17:18:49+00:00",
+  "windowEnd": "2026-12-16T18:21:34+00:00",
+  "observedIds": [
+    "trend:FR:l'écho républicain",
+    "trend:FR:harry & meghan",
+    "trend:FR:impots budget 2027",
+    "trend:FR:al feiha – al-nassr fc",
+    "trend:MX:minneapolis",
+    "trend:MX:joaquín lópez-dóriga",
+    "trend:MX:psg vs. paris fc",
+    "trend:MX:al feiha - al-nassr",
+    "trend:MX:auditoría superior de la federación",
+    "trend:MX:laura zapata",
+    "trend:CA:games",
+    "trend:CA:anthrax",
+    "trend:CA:al-fayha vs al-nassr",
+    "trend:CA:dunith wellalage",
+    "trend:CA:peel police stolen property recovery",
+    "trend:SG:al-fayha vs al-nassr",
+    "trend:SG:psg vs mamelodi sundowns",
+    "trend:SG:dunith wellalage",
+    "trend:ZA:dazn",
+    "trend:ZA:qatar",
+    "trend:ZA:iran",
+    "trend:ZA:al-fayha vs al-nassr",
+    "trend:ZA:psg",
+    "trend:AU:psg vs mamelodi sundowns",
+    "https://news.ycombinator.com/item?id=50920167",
+    "https://news.ycombinator.com/item?id=50920909",
+    "https://news.ycombinator.com/item?id=50919046",
+    "https://news.ycombinator.com/item?id=50915069",
+    "https://news.ycombinator.com/item?id=50921426",
+    "https://blog.google/products-and-platforms/products/workspace/vids-25-videos-offer/",
+    "https://blog.google/products-and-platforms/products/education/ai-products-controls/",
+    "https://openai.com/business/customer-stories/brex-daybreak-security-reviews",
+    "https://www.federalreserve.gov/newsevents/speech/bowman20261216a.htm",
+    "https://ec.europa.eu/commission/presscorner/detail/en/ac_26_2856",
+    "https://ec.europa.eu/commission/presscorner/detail/en/mex_26_2853",
+    "https://ec.europa.eu/commission/presscorner/detail/en/speech_26_2850",
+    "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2848",
+    "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2691",
+    "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2690",
+    "https://www.nasa.gov/image-article/osiris-apex-sees-earth-from-a-distance/",
+    "https://science.nasa.gov/missions/osiris-apex/distant-view-of-earths-shining-oceans-aids-nasa-habitable-world-hunt/",
+    "trend:baidu:高市离开后墨西哥女总统表情亮了",
+    "trend:baidu:数读消费市场新动向",
+    "trend:baidu:看不见的六张网 托起热气腾腾的日子",
+    "trend:baidu:千万粉丝博主养的孟加拉白虎被带走",
+    "trend:baidu:72岁林青霞再获博士学位",
+    "trend:baidu:特朗普特意设晚宴 传递什么信号",
+    "trend:baidu:g20大合影一个细节背后",
+    "at://did:plc:zpgmsa7eo63jbc57nd5gbr2c/app.bsky.feed.post/3n4rupkrops22",
+    "trend:US:nancy mace",
+    "trend:US:anthony mackie",
+    "trend:US:psg",
+    "trend:US:geep wade",
+    "trend:US:travis kelce jason kelce parenting",
+    "trend:US:gemini titanium",
+    "trend:US:mann elementary",
+    "trend:US:cbc kids",
+    "trend:US:jeanine pirro",
+    "trend:US:saber interactive game awards leak",
+    "trend:GB:is tom holland in avengers doomsday",
+    "trend:GB:woolworths group",
+    "trend:GB:psg",
+    "trend:GB:watford f.c.",
+    "trend:GB:illegal dumping",
+    "trend:GB:military strike",
+    "trend:GB:williams 2027 livery reveal",
+    "trend:GB:dushmantha chameera",
+    "trend:GB:liverpool chelsea transfer target battle",
+    "trend:JP:psg",
+    "trend:JP:his",
+    "trend:JP:白銀の城 攻略",
+    "trend:JP:al-fayha vs al-nassr",
+    "trend:JP:三笘薫",
+    "trend:IN:ferran torres",
+    "trend:IN:sunil narine",
+    "trend:IN:al fateh sc vs al kholood standings",
+    "trend:IN:kolkata temperature",
+    "trend:IN:बिबट्या",
+    "trend:IN:விமான நிலையம்",
+    "trend:IN:heinrich klaasen",
+    "trend:IN:david miller",
+    "trend:IN:gemini titanium",
+    "trend:IN:avengers secret wars",
+    "trend:BR:gvvv x feyenoord",
+    "trend:BR:haonê thinar",
+    "trend:BR:exynos",
+    "trend:BR:ato conjunto rfb 15 2026",
+    "trend:BR:girona",
+    "trend:BR:vitor roque",
+    "trend:BR:classificações de al fateh x al kholood",
+    "trend:BR:warren zaïre-emery",
+    "trend:BR:lucas beraldo",
+    "trend:BR:arthur sales",
+    "trend:HK:費哈對艾納斯",
+    "trend:HK:psg",
+    "trend:TW:呂昱",
+    "trend:DE:gisa flake",
+    "trend:DE:gzsz",
+    "trend:DE:paul seixas",
+    "trend:DE:sat.1-frühstücksfernsehen",
+    "trend:DE:altersvorsorge",
+    "trend:DE:saudi professional league",
+    "trend:DE:forto",
+    "trend:DE:erfurt hauptbahnhof",
+    "trend:DE:hella",
+    "trend:DE:jan-christian dreesen",
+    "trend:FR:finlande",
+    "trend:FR:wayne rooney",
+    "trend:FR:asm clermont auvergne",
+    "trend:FR:pfk levski sofia",
+    "trend:FR:championnat d'arabie saoudite",
+    "trend:FR:famille royale",
+    "trend:FR:apolline",
+    "trend:FR:antony",
+    "trend:FR:marseille",
+    "trend:FR:2030",
+    "trend:MX:gvvv - feyenoord",
+    "trend:MX:liverpool vs bournemouth",
+    "trend:MX:napoli vs fiorentina",
+    "trend:MX:al nassr",
+    "trend:MX:miércoles de plaza la comer",
+    "trend:MX:paris",
+    "trend:MX:circuito exterior mexiquense",
+    "trend:MX:estadísticas de psg contra mamelodi sundowns",
+    "trend:MX:rocha moya",
+    "trend:MX:canelo álvarez",
+    "trend:CA:samuel montembeault",
+    "trend:CA:mohammed siraj",
+    "trend:CA:psg",
+    "trend:CA:guantánamo bay",
+    "trend:CA:l'ia pour tous",
+    "trend:CA:jim hiller responds mckenna usage",
+    "trend:CA:pamela smart",
+    "trend:CA:patrice roy",
+    "trend:SG:psg",
+    "trend:ZA:illegal entry",
+    "trend:ZA:n2",
+    "trend:ZA:mbappe",
+    "trend:ZA:2027 africa cup of nations",
+    "trend:ZA:live",
+    "trend:ZA:dunith wellalage",
+    "trend:ZA:mothobi mvala",
+    "trend:AU:stock market today",
+    "https://news.ycombinator.com/item?id=50921547",
+    "https://news.ycombinator.com/item?id=50921788",
+    "https://news.ycombinator.com/item?id=50918356",
+    "https://news.ycombinator.com/item?id=50921838",
+    "https://news.ycombinator.com/item?id=50916849",
+    "https://news.ycombinator.com/item?id=50918608",
+    "https://news.ycombinator.com/item?id=50922254",
+    "https://blog.google/innovation-and-ai/products/gemini-notebook/immersive-audio-overviews-gemini-notebook/",
+    "https://ec.europa.eu/commission/presscorner/detail/en/statement_26_2861",
+    "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2851",
+    "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2849",
+    "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2838",
+    "https://www.noaa.gov/stories/shell-ebrate-holidays-with-festive-fisheries-cards-ext",
+    "trend:baidu:武汉暴雪后又有暴雪",
+    "trend:baidu:“不要可怜孩子冷 可怜的是家长”",
+    "trend:baidu:哈尔滨冰雪奇缘来了海量艾莎公主",
+    "trend:baidu:红果免费模式 变味",
+    "trend:baidu:网传“河南濮阳地震”不实",
+    "trend:baidu:千禧年发型三件套杀疯了",
+    "trend:baidu:《复联5》观众看后直呼不该拍",
+    "trend:baidu:华谊兄弟股价跌破1元",
+    "trend:baidu:员工非休息时间开空调被罚100元",
+    "trend:baidu:高市早苗g20峰会6个鞠躬被批作秀",
+    "trend:baidu:刘德华朱丽蒨被偶遇",
+    "at://did:plc:zpgmsa7eo63jbc57nd5gbr2c/app.bsky.feed.post/3n4rr6k4lqc2z",
+    "at://did:plc:zpgmsa7eo63jbc57nd5gbr2c/app.bsky.feed.post/3n4rgic6fp22z",
+    "trend:US:reus fcr vs real sociedad",
+    "trend:US:cristiano ronaldo",
+    "trend:US:reus fcr - real sociedad",
+    "trend:US:al nassr",
+    "trend:US:aek athens",
+    "trend:US:gvvv - feyenoord",
+    "trend:US:dulles airport flights turbulence emergency",
+    "trend:US:girona - alavés",
+    "trend:US:lyondellbasell",
+    "trend:US:houston fire",
+    "trend:GB:reus fcr vs real sociedad",
+    "trend:GB:pickleball",
+    "trend:GB:harry meghan refused palace rooms",
+    "trend:GB:cristiano ronaldo",
+    "trend:GB:wimbledon",
+    "trend:GB:andrew skips royal family lunch",
+    "trend:GB:girona vs alavés",
+    "trend:GB:conor mcginn",
+    "trend:GB:when is secret wars coming out",
+    "trend:GB:nick cushing",
+    "trend:IN:ससुर बहू",
+    "trend:IN:నితిన్",
+    "trend:IN:ইন্ডিয়ান প্রিমিয়ার লিগ",
+    "trend:IN:ivan toney",
+    "trend:IN:quentin ndjantou",
+    "trend:IN:ఇడుపు కాయితం",
+    "trend:IN:reus fcr vs real sociedad",
+    "trend:IN:ronaldo total goals",
+    "trend:IN:al nassr",
+    "trend:IN:cristiano ronaldo",
+    "trend:BR:aek atenas",
+    "trend:BR:charlie cox",
+    "trend:BR:reus fcr x real sociedad",
+    "trend:BR:fisiculturismo",
+    "trend:BR:girona x alavés",
+    "trend:BR:zendaya tom holland",
+    "trend:BR:pg",
+    "trend:TW:請告訴我這週末入冬首波冷氣團的最新天氣預報與各地低溫資訊",
+    "trend:DE:lottozahlen 6 aus 49 von heute",
+    "trend:DE:saudi pro league",
+    "trend:DE:prange 2 man ist ja jetzt paar",
+    "trend:DE:lanxess arena",
+    "trend:DE:tim stützle",
+    "trend:DE:reus fcr – real sociedad",
+    "trend:DE:alexander dobrindt",
+    "trend:DE:fussball-weltmeisterschaft 2030",
+    "trend:DE:matthias killing",
+    "trend:DE:basteln",
+    "trend:FR:classement al feiha – al-nassr fc",
+    "trend:FR:castaldi",
+    "trend:FR:pérou",
+    "trend:FR:urban trail lille 2027",
+    "trend:FR:sanglier",
+    "trend:FR:paris match aujourd'hui",
+    "trend:FR:mère",
+    "trend:FR:benjamin castaldi",
+    "trend:FR:pierre palmade",
+    "trend:FR:forces armées françaises",
+    "trend:MX:posiciones de al feiha contra al-nassr",
+    "trend:MX:real sociedad",
+    "trend:MX:reus fcr vs. real sociedad",
+    "trend:MX:primera división de arabia saudita",
+    "trend:MX:mika godts",
+    "trend:MX:reus fcr - real sociedad",
+    "trend:MX:cristiano ronaldo",
+    "trend:MX:crystal palace vs sunderland",
+    "trend:MX:girona - alavés",
+    "trend:MX:estrictamente personal",
+    "trend:CA:al-fayha vs al-nassr standings",
+    "trend:CA:cristiano ronaldo",
+    "trend:CA:jon cooper",
+    "trend:CA:girona vs alavés",
+    "trend:CA:bill c-39",
+    "trend:CA:saudi pro league",
+    "trend:CA:jim hiller toronto maple leafs",
+    "trend:CA:collision",
+    "trend:SG:al nassr",
+    "trend:ZA:adebayo ogunlesi",
+    "trend:ZA:reus fcr vs real sociedad",
+    "trend:ZA:ndjantou",
+    "trend:ZA:cristiano ronaldo",
+    "trend:ZA:al fateh sc vs al kholood standings",
+    "trend:ZA:sports",
+    "trend:ZA:mika godts",
+    "trend:ZA:golden arrows",
+    "trend:ZA:aek athens",
+    "trend:ZA:paul gustard",
+    "trend:AU:al nassr",
+    "https://news.ycombinator.com/item?id=50921804",
+    "https://news.ycombinator.com/item?id=50919789",
+    "https://news.ycombinator.com/item?id=50917360",
+    "https://news.ycombinator.com/item?id=50923141",
+    "https://news.ycombinator.com/item?id=50923220",
+    "https://news.ycombinator.com/item?id=50923155",
+    "https://news.ycombinator.com/item?id=50922922",
+    "https://news.ycombinator.com/item?id=50917420",
+    "https://news.ycombinator.com/item?id=50922488"
+  ],
+  "coverage": {
+    "selectionVersion": 4,
+    "statements": 19,
+    "trends": 99,
+    "discussions": 18,
+    "sourcesRead": 37,
+    "sourcesTotal": 38,
+    "unavailable": [
+      "联合国日内瓦办事处"
+    ],
+    "sourceChecks": {
+      "un-sg": {
+        "status": "observed",
+        "observedAt": "2026-12-16T18:21:34+00:00",
+        "candidates": 0
+      },
+      "google": {
+        "status": "observed",
+        "observedAt": "2026-12-16T18:21:34+00:00",
+        "candidates": 14
+      },
+      "openai": {
+        "status": "observed",
+        "observedAt": "2026-12-16T18:21:34+00:00",
+        "candidates": 7
+      },
+      "fed": {
+        "status": "observed",
+        "observedAt": "2026-12-16T18:21:34+00:00",
+        "candidates": 2
+      },
+      "fed-policy": {
+        "status": "observed",
+        "observedAt": "2026-12-16T18:21:34+00:00",
+        "candidates": 0
+      },
+      "ecb": {
+        "status": "observed",
+        "observedAt": "2026-12-16T18:21:34+00:00",
+        "candidates": 0
+      },
+      "boj": {
+        "status": "observed",
+        "observedAt": "2026-12-16T18:21:34+00:00",
+        "candidates": 0
+      },
+      "statcan": {
+        "status": "observed",
+        "observedAt": "2026-12-16T18:21:34+00:00",
+        "candidates": 0
+      },
+      "un-geneva": {
+        "status": "unavailable",
+        "observedAt": "2026-12-16T17:18:49+00:00",
+        "candidates": null
+      },
+      "eu": {
+        "status": "observed",
+        "observedAt": "2026-12-16T18:21:34+00:00",
+        "candidates": 10
+      },
+      "rbnz": {
+        "status": "observed",
+        "observedAt": "2026-12-16T18:21:34+00:00",
+        "candidates": 0
+      },
+      "unevoc": {
+        "status": "observed",
+        "observedAt": "2026-12-16T18:21:34+00:00",
+        "candidates": 0
+      },
+      "noaa": {
+        "status": "observed",
+        "observedAt": "2026-12-16T18:21:34+00:00",
+        "candidates": 3
+      },
+      "nasa": {
+        "status": "observed",
+        "observedAt": "2026-12-16T18:21:34+00:00",
+        "candidates": 10
+      },
+      "mfa": {
+        "status": "observed",
+        "observedAt": "2026-12-16T18:21:34+00:00",
+        "candidates": 1
+      },
+      "nbs": {
+        "status": "observed",
+        "observedAt": "2026-12-16T18:21:34+00:00",
+        "candidates": 0
+      },
+      "sse": {
+        "status": "observed",
+        "observedAt": "2026-12-16T18:21:34+00:00",
+        "candidates": 1
+      },
+      "trends-baidu": {
+        "status": "observed",
+        "observedAt": "2026-12-16T18:21:34+00:00",
+        "candidates": 19
+      },
+      "who": {
+        "status": "observed",
+        "observedAt": "2026-12-16T18:21:34+00:00",
+        "candidates": 0
+      },
+      "bsky-bruceandy.bsky.social": {
+        "status": "observed",
+        "observedAt": "2026-12-16T18:21:34+00:00",
+        "candidates": 5
+      },
+      "bsky-michaelstone.bsky.social": {
+        "status": "observed",
+        "observedAt": "2026-12-16T18:21:34+00:00",
+        "candidates": 0
+      },
+      "bsky-pkrugman.bsky.social": {
+        "status": "observed",
+        "observedAt": "2026-12-16T18:21:34+00:00",
+        "candidates": 0
+      },
+      "trends-US": {
+        "status": "observed",
+        "observedAt": "2026-12-16T18:21:34+00:00",
+        "candidates": 10
+      },
+      "trends-GB": {
+        "status": "observed",
+        "observedAt": "2026-12-16T18:21:34+00:00",
+        "candidates": 10
+      },
+      "trends-JP": {
+        "status": "observed",
+        "observedAt": "2026-12-16T18:21:34+00:00",
+        "candidates": 10
+      },
+      "trends-IN": {
+        "status": "observed",
+        "observedAt": "2026-12-16T18:21:34+00:00",
+        "candidates": 10
+      },
+      "trends-BR": {
+        "status": "observed",
+        "observedAt": "2026-12-16T18:21:34+00:00",
+        "candidates": 10
+      },
+      "trends-HK": {
+        "status": "observed",
+        "observedAt": "2026-12-16T18:21:34+00:00",
+        "candidates": 10
+      },
+      "trends-TW": {
+        "status": "observed",
+        "observedAt": "2026-12-16T18:21:34+00:00",
+        "candidates": 10
+      },
+      "trends-DE": {
+        "status": "observed",
+        "observedAt": "2026-12-16T18:21:34+00:00",
+        "candidates": 10
+      },
+      "trends-FR": {
+        "status": "observed",
+        "observedAt": "2026-12-16T18:21:34+00:00",
+        "candidates": 10
+      },
+      "trends-KR": {
+        "status": "observed",
+        "observedAt": "2026-12-16T18:21:34+00:00",
+        "candidates": 10
+      },
+      "trends-MX": {
+        "status": "observed",
+        "observedAt": "2026-12-16T18:21:34+00:00",
+        "candidates": 10
+      },
+      "trends-CA": {
+        "status": "observed",
+        "observedAt": "2026-12-16T18:21:34+00:00",
+        "candidates": 10
+      },
+      "trends-SG": {
+        "status": "observed",
+        "observedAt": "2026-12-16T18:21:34+00:00",
+        "candidates": 10
+      },
+      "trends-ZA": {
+        "status": "observed",
+        "observedAt": "2026-12-16T18:21:34+00:00",
+        "candidates": 10
+      },
+      "trends-AU": {
+        "status": "observed",
+        "observedAt": "2026-12-16T18:21:34+00:00",
+        "candidates": 10
+      },
+      "hn": {
+        "status": "observed",
+        "observedAt": "2026-12-16T18:21:34+00:00",
+        "candidates": 24
+      }
+    },
+    "followUps": 13,
+    "excludedNewsTopics": 2,
+    "mainlandSources": {
+      "国家统计局": {
+        "status": "ok",
+        "items": 0
+      },
+      "上海证券交易所": {
+        "status": "ok",
+        "items": 1
+      },
+      "百度热搜 · 中国大陆": {
+        "status": "ok",
+        "items": 19
+      }
+    },
+    "expandedLookback": true,
+    "shortlisted": 20,
+    "examined": 8,
+    "accepted": 2,
+    "searchRegions": []
+  },
+  "photo": null,
+  "sections": [
+    {
+      "kind": "statement",
+      "title": "在双子座笔记本中让学习更多接触immersive音频概览。",
+      "paragraphs": [
+        "Google 官方博客在原文中写道，今天，我们用β语言介绍 immersive Audio Overviews，作为双子座笔记本最受欢迎的特征之一。"
+      ],
+      "sources": [
+        {
+          "label": "Google 官方博客",
+          "url": "https://blog.google/innovation-and-ai/products/gemini-notebook/immersive-audio-overviews-gemini-notebook/"
+        }
+      ],
+      "relatedNews": [],
+      "evidenceKeys": [
+        "00e1d22e483b0503e794"
+      ],
+      "publicStatements": [
+        {
+          "key": "00e1d22e483b0503e794",
+          "actor": "Google 官方博客",
+          "url": "https://blog.google/innovation-and-ai/products/gemini-notebook/immersive-audio-overviews-gemini-notebook/",
+          "sourcePublishedAt": "2026-12-16T17:00:00+00:00"
+        }
+      ],
+      "searchObservations": [],
+      "contentId": "voice--voices-20261216t18z-1",
+      "legacySection": 1
+    },
+    {
+      "kind": "statement",
+      "title": "地球光辉海洋的远视 NASA Habitable世界狩猎",
+      "paragraphs": [
+        "NASA Science在原文中写道，在遥远的行星上寻找可居住性迹象的科学家也许能够通过发现其液体表面反射的光线来发现地球外的海洋。"
+      ],
+      "sources": [
+        {
+          "label": "NASA Science",
+          "url": "https://science.nasa.gov/missions/osiris-apex/distant-view-of-earths-shining-oceans-aids-nasa-habitable-world-hunt/"
+        }
+      ],
+      "relatedNews": [],
+      "evidenceKeys": [
+        "9ff31f71733c0ebfa8c5"
+      ],
+      "publicStatements": [
+        {
+          "key": "9ff31f71733c0ebfa8c5",
+          "actor": "NASA",
+          "url": "https://science.nasa.gov/missions/osiris-apex/distant-view-of-earths-shining-oceans-aids-nasa-habitable-world-hunt/",
+          "sourcePublishedAt": "2026-12-16T16:00:54+00:00"
+        }
+      ],
+      "searchObservations": [],
+      "readingContext": {
+        "text": "相关成果发表于2026年12月16日的《自然》。OSIRIS-APEX观测时，地球位于太阳与航天器之间，仅呈月牙形，这一照明角度利于远距离捕捉海洋反光。新数据还包含既往航天器未记录的角度和波长，可填补模型空白，并结合植被、海冰和云盖的季节变化，完善宜居世界天文台的观测预期。",
+        "sources": [
+          {
+            "url": "https://science.nasa.gov/missions/osiris-apex/distant-view-of-earths-shining-oceans-aids-nasa-habitable-world-hunt/",
+            "label": "NASA Science"
+          }
+        ]
+      },
+      "contentId": "voice--voices-20261216t18z-2",
+      "legacySection": 2
+    }
+  ],
+  "headline": "在双子座笔记本中让学习更多接触immersive音频概览。",
+  "summary": "本期还关注「地球光辉海洋的远视 NASA Habitable世界狩猎」。",
+  "glossary": []
+}
