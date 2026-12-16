@@ -1,0 +1,462 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261216t1817z",
+  "publishedAt": "2026-12-16T18:17:36Z",
+  "windowStart": "2026-12-16T18:13:00Z",
+  "windowEnd": "2026-12-16T18:17:00Z",
+  "label": "北京时间12月17日02时17分重大补报",
+  "counts": {
+    "S": 0,
+    "A": 3,
+    "B": 0,
+    "C": 0
+  },
+  "total": 3,
+  "story_ids": [
+    "google-ftc-school-ai-controls-settlement-20261216",
+    "cuba-christmas-pardons-709-20261216",
+    "fervo-doe-cape-station-loan-20261216"
+  ],
+  "stories": [
+    {
+      "id": "google-ftc-school-ai-controls-settlement-20261216",
+      "level": "A",
+      "channel": "科技与监管",
+      "region": "北美与全球",
+      "title": "Google确认与FTC达成儿童AI安排，10亿美元金额仍待法院文件公开",
+      "summary": "Google 12月16日确认已与美国联邦贸易委员会达成安排：未来数月，学校管理员可让K-12学生使用不含AI概览、AI模式和Lens的搜索；家长也可通过Family Link获得相应控制。路透社援引一名FTC官员称Google将支付10亿美元，并解决向13岁以下用户推出Gemini时的家长同意和儿童数据指控；但截至截止时FTC公告、诉状、法院编号和拟议命令尚未公开，因此金额、法律指控及执行期限均按媒体引述而非终局文件表述。",
+      "source": "Google原始公告及路透社、美联社独立核对",
+      "url": "https://blog.google/products-and-platforms/products/education/ai-products-controls/",
+      "reported": "2026-12-16",
+      "reportedAt": "2026-12-16T17:29:30Z",
+      "event": "2026-12-16",
+      "topic": {
+        "id": "google-ai-schools-ftc-settlement",
+        "label": "Google校园AI与儿童隐私监管"
+      },
+      "sources": [
+        {
+          "name": "Google关于校园搜索和家庭控制安排的原始公告",
+          "url": "https://blog.google/products-and-platforms/products/education/ai-products-controls/"
+        },
+        {
+          "name": "路透社对10亿美元金额、FTC指控和拟提交法院安排的报道",
+          "url": "https://www.reuters.com/business/google-pay-1-billion-let-schools-opt-out-ai-mode-ftc-settlement-2026-12-16/"
+        },
+        {
+          "name": "美联社对学校控制、家长诉讼和Google回应的独立报道",
+          "url": "https://apnews.com/article/39f1e77e7fe235b8b00e10af06ef8b27"
+        }
+      ],
+      "sections": [
+        {
+          "title": "Google确认协议与控制功能，法律文件尚未同时公开",
+          "paragraphs": [
+            "Google在官方博客中明确表示，其后续产品调整来自与FTC达成的协议。未来数月，K-12学校管理员将可选择一种不含AI概览、AI模式和Lens的搜索体验，同时仍保留网页、图片、视频、新闻和图书等传统入口；家长将通过Family Link获得相应选择。",
+            "Google还称，Gemini在学校环境中默认关闭，管理员决定是否开启，并将继续提供AI功能提示与管理控制。该公告确认了协议存在和核心行为义务，但没有公布10亿美元付款、法院编号、同意令全文或具体执行日。"
+          ],
+          "sourceUrls": [
+            "https://blog.google/products-and-platforms/products/education/ai-products-controls/",
+            "https://apnews.com/article/39f1e77e7fe235b8b00e10af06ef8b27"
+          ]
+        },
+        {
+          "title": "10亿美元和儿童隐私指控来自媒体对FTC官员的引述",
+          "paragraphs": [
+            "路透社援引一名FTC官员称，Google同意支付10亿美元，并解决其在未获得家长同意情况下向13岁以下用户推出Gemini、以及违反儿童在线隐私保护规则的指控。路透社称拟议和解预计于12月16日提交法院；《华尔街日报》也独立报道相同金额。",
+            "截至本稿截止，FTC新闻稿列表没有出现该案，公开检索也未找到诉状、拟议命令或法院案号。因此稿件不把10亿美元写成已由法院批准或已支付，也不把监管指控写成Google承认违法。"
+          ],
+          "sourceUrls": [
+            "https://www.reuters.com/business/google-pay-1-billion-let-schools-opt-out-ai-mode-ftc-settlement-2026-12-16/",
+            "https://www.ftc.gov/news-events/news/press-releases"
+          ]
+        },
+        {
+          "title": "直接影响是学校和家长获得选择权，而非全面禁止教育AI",
+          "paragraphs": [
+            "直接受影响的是使用Google搜索、Workspace for Education、Gemini或Family Link的学校、学生和家庭。学校可把传统搜索与生成式AI入口分开，家长也能减少未成年人账户自动接触AI功能；这会增加管理员配置、家长通知和产品合规工作。",
+            "协议并不意味着Google停止向学校提供AI，也不证明所有校园AI产品已被认定违法。控制项何时覆盖各国、如何验证年龄与家长同意、10亿美元如何构成以及法院是否修改条款，仍需以正式文件和产品上线结果为准。"
+          ],
+          "sourceUrls": [
+            "https://blog.google/products-and-platforms/products/education/ai-products-controls/",
+            "https://apnews.com/article/39f1e77e7fe235b8b00e10af06ef8b27",
+            "https://www.reuters.com/business/google-pay-1-billion-let-schools-opt-out-ai-mode-ftc-settlement-2026-12-16/"
+          ]
+        }
+      ],
+      "details": [
+        "Google确认已与FTC达成安排，并将增加学校和家长控制。",
+        "学校可选择不含AI概览、AI模式和Lens的传统搜索体验。",
+        "路透社援引FTC官员称金额为10亿美元，但正式诉状和命令尚未公开。",
+        "协议约束产品和儿童账户使用，不等于全面禁止校园AI。"
+      ],
+      "crossWindow": true,
+      "update": "与上一批仅有匿名监管消息相比，Google已首次公开确认与FTC达成协议并说明学校、家长控制的具体产品安排。",
+      "status": "公司已确认协议和产品义务；10亿美元金额、法院案号、法律指控和执行细节待正式文件。",
+      "watch": "关注FTC新闻稿、法院诉状和拟议命令、付款构成、COPPA合规条款、全球上线时间及学校管理员实际控制范围。",
+      "background": "美国儿童在线隐私保护规则要求面向13岁以下儿童的在线服务在收集特定个人信息前取得可验证的家长同意。",
+      "why": "协议可能成为生成式AI进入学校账户时家长同意、默认设置和传统搜索选择权的重要监管先例。",
+      "impactScope": "直接影响Google教育产品、K-12学校管理员和家庭账户；不自动适用于其他AI公司，也不代表法院已经批准全部条款。",
+      "impact": "学校与家长将获得更细的AI开关，Google面临产品改造和儿童隐私合规成本；最终财务和法律影响取决于公开命令。",
+      "evidence": "Google原始公告确认FTC协议及产品控制；路透社独立报道金额和监管指控，美联社确认协议与学校控制。FTC正式文件尚未公开，因此金额和违法认定均保留引述限定。",
+      "contextSources": {
+        "background": [
+          "https://www.ftc.gov/legal-library/browse/rules/childrens-online-privacy-protection-rule-coppa"
+        ],
+        "why": [
+          "https://www.reuters.com/business/google-pay-1-billion-let-schools-opt-out-ai-mode-ftc-settlement-2026-12-16/"
+        ],
+        "impactScope": [
+          "https://blog.google/products-and-platforms/products/education/ai-products-controls/"
+        ],
+        "impact": [
+          "https://apnews.com/article/39f1e77e7fe235b8b00e10af06ef8b27"
+        ],
+        "evidence": [
+          "https://blog.google/products-and-platforms/products/education/ai-products-controls/",
+          "https://www.reuters.com/business/google-pay-1-billion-let-schools-opt-out-ai-mode-ftc-settlement-2026-12-16/",
+          "https://apnews.com/article/39f1e77e7fe235b8b00e10af06ef8b27"
+        ]
+      },
+      "frontPage": {
+        "scope": "international",
+        "reason": "大型教育平台首次公开确认与FTC就未成年人AI入口达成行为安排，可能影响校园AI默认设置与家长同意标准。",
+        "material": true,
+        "systemic": true
+      },
+      "glossary": [
+        {
+          "term": "美国联邦贸易委员会",
+          "aliases": [
+            "Federal Trade Commission",
+            "FTC"
+          ],
+          "definition": "美国负责消费者保护和反垄断执法的独立联邦机构。",
+          "url": "https://zh.wikipedia.org/wiki/%E8%81%94%E9%82%A6%E8%B4%B8%E6%98%93%E5%A7%94%E5%91%98%E4%BC%9A"
+        },
+        {
+          "term": "儿童在线隐私保护法",
+          "aliases": [
+            "Children's Online Privacy Protection Act",
+            "COPPA"
+          ],
+          "definition": "美国规范面向13岁以下儿童的在线服务收集个人信息及家长同意要求的联邦法律。",
+          "url": "https://en.wikipedia.org/wiki/Children%27s_Online_Privacy_Protection_Act"
+        }
+      ],
+      "photo": {
+        "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/4th%20grader%20using%20Samsung%20Chromebook.jpg?width=1280",
+        "label": "资料图 · 一名四年级学生使用Chromebook，非本次协议涉及的具体学校",
+        "credit": "Kevin Jarrett / Wikimedia Commons",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:4th_grader_using_Samsung_Chromebook.jpg",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "kind": "reference-photo",
+        "alt": "资料图：一名小学生使用Chromebook电脑"
+      }
+    },
+    {
+      "id": "cuba-christmas-pardons-709-20261216",
+      "level": "A",
+      "channel": "国际与人权",
+      "region": "拉丁美洲与加勒比",
+      "title": "古巴宣布圣诞节前赦免709人，名单与政治犯覆盖仍未公开",
+      "summary": "古巴政府12月15日晚宣布，将在服刑期满前赦免709名在押人员，并已向教廷和教皇良十四世通报。官方称这是2026年第三轮提前释放，选择考虑罪行性质、狱中表现、已服刑时间和健康状况。路透社称至少4人截至16日清晨已获释，但政府没有公布完整名单、释放时限和罪名构成，不能把709人全部写成已经获释，也不能认定其中政治犯比例。",
+      "source": "古巴国家通讯体系报道及路透社、美联社、埃菲社独立核对",
+      "url": "https://www.prensa-latina.cu/2026/12/15/gobierno-de-cuba-indulta-a-709-prisioneros/",
+      "reported": "2026-12-16",
+      "reportedAt": "2026-12-16T03:14:03Z",
+      "event": "2026-12-15",
+      "topic": {
+        "id": "cuba-prisoner-releases-2026",
+        "label": "古巴2026年赦免与提前释放"
+      },
+      "sources": [
+        {
+          "name": "古巴国家通讯社Prensa Latina对政府赦免决定的报道",
+          "url": "https://www.prensa-latina.cu/2026/12/15/gobierno-de-cuba-indulta-a-709-prisioneros/"
+        },
+        {
+          "name": "路透社对官方口径、首批获释和政治犯不确定性的报道",
+          "url": "https://www.reuters.com/world/americas/cuba-pardon-709-prisoners-before-christmas-2026-12-16/"
+        },
+        {
+          "name": "美联社对官方电视声明、人数及名单缺口的独立报道",
+          "url": "https://apnews.com/article/dbfeb219aa7e10fbcf750bce85f8728b"
+        },
+        {
+          "name": "埃菲社对政府原始声明和此前释放轮次的西语报道",
+          "url": "https://efe.com/mundo/2026-12-16/gobierno-cuba-indulto-709-presos-motivo-navidad/"
+        }
+      ],
+      "sections": [
+        {
+          "title": "政府承诺提前赦免709人，并把决定与圣诞节和梵蒂冈沟通相连",
+          "paragraphs": [
+            "古巴政府在国家电视新闻中宣布，将向709名被判刑人员给予总统赦免，使其可在刑期届满前离开监狱。Prensa Latina转述政府称，决定已告知教廷，并与古巴同教皇良十四世保持的沟通有关。",
+            "政府称个案评估考虑罪行性质、狱中良好表现、已服完的重要刑期部分和健康状况，并称这是2026年第三轮提前释放。官方还表示，自2011年以来已有逾1.1万人通过类似程序受益。"
+          ],
+          "sourceUrls": [
+            "https://www.prensa-latina.cu/2026/12/15/gobierno-de-cuba-indulta-a-709-prisioneros/",
+            "https://efe.com/mundo/2026-12-16/gobierno-cuba-indulto-709-presos-motivo-navidad/"
+          ]
+        },
+        {
+          "title": "完整名单和法律条件缺失，实际释放进度只能逐人核对",
+          "paragraphs": [
+            "美联社报道，官方声明没有说明释放的具体时限，也没有列出适用罪名。路透社称，截至16日清晨，公民权利组织Ciudadanía y Libertad至少核实4人获释，其中部分人被该组织视为因政治原因被关押。",
+            "民间组织和独立媒体随后报告更多个案，但名单尚未由政府逐项公布，也缺少每人的法律文件、剩余刑期和附带条件。因此，709是政府宣布的受益总数，而不是截至截止时已独立核验全部离开监狱的人数。"
+          ],
+          "sourceUrls": [
+            "https://www.reuters.com/world/americas/cuba-pardon-709-prisoners-before-christmas-2026-12-16/",
+            "https://apnews.com/article/dbfeb219aa7e10fbcf750bce85f8728b"
+          ]
+        },
+        {
+          "title": "影响边界取决于政治犯比例、法律状态和是否附带限制",
+          "paragraphs": [
+            "赦免将直接改变数百名在押人员及其家庭处境，也会影响古巴与教廷的人权沟通。若名单包含因2021年抗议等案件入狱者，政治影响会高于普通刑事案件的提前释放，但现有公开材料不足以计算这一比例。",
+            "本次宣布不等同于古巴已全面释放所有被权利组织认定的政治犯，也不证明获释者不再受缓刑、迁徙、报告或重新收监条件约束。判断实际影响需要等待名单、法院或行政文件及独立逐人核验。"
+          ],
+          "sourceUrls": [
+            "https://apnews.com/article/dbfeb219aa7e10fbcf750bce85f8728b",
+            "https://www.reuters.com/world/americas/cuba-pardon-709-prisoners-before-christmas-2026-12-16/",
+            "https://efe.com/mundo/2026-12-16/gobierno-cuba-indulto-709-presos-motivo-navidad/"
+          ]
+        }
+      ],
+      "details": [
+        "古巴政府宣布赦免709名在押人员，使其可在刑期届满前获释。",
+        "政府称选择考虑罪行、表现、已服刑时间和健康状况。",
+        "至少4人截至16日清晨获独立组织核实已获释。",
+        "完整名单、政治犯比例、释放时限和附带条件均未公开。"
+      ],
+      "crossWindow": true,
+      "update": "政府正式公布709人赦免总数，并出现首批可独立核对的实际获释个案。",
+      "status": "赦免决定已宣布并开始执行；完整名单、法律条件和全部释放进度待核。",
+      "watch": "关注政府名单、政治犯和2021年抗议案件覆盖、每人法律状态、附带限制、教廷回应及独立人权组织逐人核验。",
+      "background": "古巴政府2026年3月和4月已分别宣布释放51人和赦免2010人，本次为年内第三轮。",
+      "why": "一次性涉及709名在押人员，兼具公共安全、人权和梵蒂冈外交意义，但名单透明度决定其真实政治影响。",
+      "impactScope": "直接影响被列入名单者及家庭；不自动代表所有709人已经获释，也不能据此推定全部为政治犯或无附带条件。",
+      "impact": "短期重点是实际释放与身份核对；中期影响取决于政治案件覆盖、法律限制及政府是否公开可审计名单。",
+      "evidence": "古巴国家通讯体系确认709人和选择标准；路透社、美联社和埃菲社独立核对官方声明并记录名单与时限缺口。路透社仅确认首批至少4人，故不将宣布数等同于已完成释放数。",
+      "contextSources": {
+        "background": [
+          "https://efe.com/mundo/2026-12-16/gobierno-cuba-indulto-709-presos-motivo-navidad/"
+        ],
+        "why": [
+          "https://www.reuters.com/world/americas/cuba-pardon-709-prisoners-before-christmas-2026-12-16/"
+        ],
+        "impactScope": [
+          "https://apnews.com/article/dbfeb219aa7e10fbcf750bce85f8728b"
+        ],
+        "impact": [
+          "https://www.reuters.com/world/americas/cuba-pardon-709-prisoners-before-christmas-2026-12-16/"
+        ],
+        "evidence": [
+          "https://www.prensa-latina.cu/2026/12/15/gobierno-de-cuba-indulta-a-709-prisioneros/",
+          "https://www.reuters.com/world/americas/cuba-pardon-709-prisoners-before-christmas-2026-12-16/",
+          "https://apnews.com/article/dbfeb219aa7e10fbcf750bce85f8728b"
+        ]
+      },
+      "frontPage": {
+        "scope": "international",
+        "reason": "涉及709名在押人员的集中赦免已开始执行，并与教廷沟通相连，但名单透明度与政治案件覆盖仍是关键变量。",
+        "material": true,
+        "systemic": false
+      },
+      "glossary": [
+        {
+          "term": "赦免",
+          "aliases": [
+            "pardon",
+            "indulto"
+          ],
+          "definition": "国家依法律程序免除或减轻特定被判刑者刑罚后果的公权力行为，具体效果取决于各国法律。",
+          "url": "https://zh.wikipedia.org/wiki/%E7%89%B9%E8%B5%A6"
+        },
+        {
+          "term": "圣座",
+          "aliases": [
+            "Holy See",
+            "教廷"
+          ],
+          "definition": "罗马主教即教皇及其中央治理机构构成的国际法主体，与梵蒂冈城国相关但并非同一概念。",
+          "url": "https://zh.wikipedia.org/wiki/%E8%81%96%E5%BA%A7"
+        }
+      ],
+      "photo": {
+        "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Boniato%20Prison.jpg?width=1280",
+        "label": "资料图 · 古巴圣地亚哥附近Boniato监狱，非本次获释者所在设施",
+        "credit": "Greg0611 / Wikimedia Commons",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Boniato_Prison.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "kind": "reference-photo",
+        "alt": "资料图：古巴圣地亚哥附近的Boniato监狱建筑"
+      }
+    },
+    {
+      "id": "fervo-doe-cape-station-loan-20261216",
+      "level": "A",
+      "channel": "能源与气候",
+      "region": "北美",
+      "title": "美国能源部向Fervo提供最高48亿美元有条件贷款承诺，资金尚未交割",
+      "summary": "美国能源部12月16日向Fervo Energy的犹他州Cape Station增强型地热项目提供有条件贷款承诺：最多43亿美元用于合格项目成本，另有约5亿美元建设期资本化利息，合计最高48亿美元。资金拟支持已开工的400兆瓦阶段和可选600兆瓦扩建，最终约1吉瓦；SEC 8-K明确贷款仍需完成尽调、谈判并签署正式文件，条款可能变化，不能写成48亿美元已经拨付。",
+      "source": "美国能源部、Fervo SEC 8-K及路透社独立核对",
+      "url": "https://www.energy.gov/articles/energy-department-announces-43-billion-loan-fervo-energy-worlds-largest-enhanced",
+      "reported": "2026-12-16",
+      "reportedAt": "2026-12-16T17:17:00Z",
+      "event": "2026-12-16",
+      "topic": {
+        "id": "fervo-cape-station-geothermal",
+        "label": "Fervo Cape Station增强型地热项目"
+      },
+      "sources": [
+        {
+          "name": "美国能源部关于43亿美元合格项目成本贷款承诺的公告",
+          "url": "https://www.energy.gov/articles/energy-department-announces-43-billion-loan-fervo-energy-worlds-largest-enhanced"
+        },
+        {
+          "name": "Fervo向SEC提交的8-K及贷款主要条款",
+          "url": "https://www.sec.gov/Archives/edgar/data/1853868/000162828026079475/frvo-20261216.htm"
+        },
+        {
+          "name": "Fervo作为8-K附件提交的项目公告",
+          "url": "https://www.sec.gov/Archives/edgar/data/1853868/000162828026079475/exhibit991pressrelease1216.htm"
+        },
+        {
+          "name": "路透社对金额拆分、项目规模和附条件性质的独立报道",
+          "url": "https://www.reuters.com/business/energy/fervo-energy-gets-conditional-commitment-up-48-billion-loan-doe-2026-12-16/"
+        }
+      ],
+      "sections": [
+        {
+          "title": "43亿美元项目成本加5亿美元建设期利息，构成48亿美元上限",
+          "paragraphs": [
+            "美国能源部公告给出的核心承诺是：向Cape Station扩建的合格项目成本提供最高43亿美元贷款。Fervo在SEC 8-K中进一步披露，另有约5亿美元可用于建设期资本化利息，因此公司口径的总贷款规模上限为48亿美元。",
+            "两种数字并不冲突：43亿美元对应贷款覆盖的合格项目成本，约5亿美元是建设期利息安排。8-K还将400兆瓦阶段列为约19亿美元，将可选600兆瓦阶段列为约29亿美元。"
+          ],
+          "sourceUrls": [
+            "https://www.energy.gov/articles/energy-department-announces-43-billion-loan-fervo-energy-worlds-largest-enhanced",
+            "https://www.sec.gov/Archives/edgar/data/1853868/000162828026079475/frvo-20261216.htm"
+          ]
+        },
+        {
+          "title": "融资拟把已开工项目扩至1吉瓦，第二阶段仍需购电协议",
+          "paragraphs": [
+            "贷款拟支持Cape Station在犹他州Beaver County建设400兆瓦合同化阶段，并保留后续600兆瓦扩建，合计潜在装机约1吉瓦。能源部称该规模足以为约80万户美国家庭供电，并可能在建设和运营期支持约4000个岗位。",
+            "SEC文件显示，600兆瓦阶段需由公司在2027年9月30日前选择，且须签署经能源部认可的购电协议。400兆瓦阶段已有Google等客户的购电安排，但潜在1吉瓦不能等同于全部容量已开工、已签约或已投运。"
+          ],
+          "sourceUrls": [
+            "https://www.energy.gov/articles/energy-department-announces-43-billion-loan-fervo-energy-worlds-largest-enhanced",
+            "https://www.sec.gov/Archives/edgar/data/1853868/000162828026079475/frvo-20261216.htm",
+            "https://www.reuters.com/business/energy/fervo-energy-gets-conditional-commitment-up-48-billion-loan-doe-2026-12-16/"
+          ]
+        },
+        {
+          "title": "有条件承诺不是交割，项目仍受尽调、成本和地质风险约束",
+          "paragraphs": [
+            "Fervo在8-K中明确表示，贷款交割仍取决于惯常条件，包括完成尽职调查、谈判并签署最终文件；条款在财务关闭前可能变化，且不能保证贷款按披露条件或任何条件完成。资金按项目提款，并非承诺日一次性到账。",
+            "若完成交割，贷款可显著降低大型增强型地热项目的融资约束，并验证可全天候供电的地热路线。但直接影响仍限于Cape Station及相关供应链，不能据此推定1吉瓦全部建成、发电成本已达商业目标或增强型地热已在全行业规模化。"
+          ],
+          "sourceUrls": [
+            "https://www.sec.gov/Archives/edgar/data/1853868/000162828026079475/frvo-20261216.htm",
+            "https://www.reuters.com/business/energy/fervo-energy-gets-conditional-commitment-up-48-billion-loan-doe-2026-12-16/"
+          ]
+        }
+      ],
+      "details": [
+        "能源部承诺最高43亿美元用于合格项目成本。",
+        "另有约5亿美元建设期资本化利息，总上限48亿美元。",
+        "项目覆盖400兆瓦阶段和可选600兆瓦阶段，潜在总规模1吉瓦。",
+        "承诺仍有条件，贷款尚未完成正式文件签署和资金交割。"
+      ],
+      "crossWindow": true,
+      "update": "能源部、公司8-K和独立报道首次共同披露Cape Station潜在48亿美元融资的金额拆分、阶段安排和交割条件。",
+      "status": "有条件承诺已公布；尽调、正式文件、财务交割、提款和600兆瓦阶段选择仍待完成。",
+      "watch": "关注贷款正式关闭、最终利率与提款条件、400兆瓦建设进度、600兆瓦购电协议、成本超支担保和商业运营时间。",
+      "background": "增强型地热通过钻井、储层改造和循环流体利用地下热能，目标是提供不受风光波动影响的持续电力。",
+      "why": "潜在48亿美元融资是美国增强型地热迄今规模最大的项目融资承诺之一，并直接关联1吉瓦全天候清洁电源扩建。",
+      "impactScope": "直接影响Fervo、Cape Station、贷款参与方和相关购电客户；不等于贷款已拨付、全部容量已签约或技术风险已消除。",
+      "impact": "完成交割可降低1吉瓦项目资本成本并扩大地热供应链，但实际能源贡献取决于建设、井组表现、购电协议和最终融资条件。",
+      "evidence": "能源部给出43亿美元合格项目成本口径；SEC 8-K拆分约5亿美元资本化利息并列明交割条件；路透社独立确认48亿美元总上限和分期扩建。三方数字可相互解释，且均未表述资金已到账。",
+      "contextSources": {
+        "background": [
+          "https://en.wikipedia.org/wiki/Enhanced_geothermal_system"
+        ],
+        "why": [
+          "https://www.energy.gov/articles/energy-department-announces-43-billion-loan-fervo-energy-worlds-largest-enhanced"
+        ],
+        "impactScope": [
+          "https://www.sec.gov/Archives/edgar/data/1853868/000162828026079475/frvo-20261216.htm"
+        ],
+        "impact": [
+          "https://www.reuters.com/business/energy/fervo-energy-gets-conditional-commitment-up-48-billion-loan-doe-2026-12-16/"
+        ],
+        "evidence": [
+          "https://www.energy.gov/articles/energy-department-announces-43-billion-loan-fervo-energy-worlds-largest-enhanced",
+          "https://www.sec.gov/Archives/edgar/data/1853868/000162828026079475/frvo-20261216.htm",
+          "https://www.reuters.com/business/energy/fervo-energy-gets-conditional-commitment-up-48-billion-loan-doe-2026-12-16/"
+        ]
+      },
+      "frontPage": {
+        "scope": "international",
+        "reason": "最高48亿美元的有条件融资把增强型地热推进至1吉瓦项目规模，但是否交割仍取决于尽调和正式文件。",
+        "material": true,
+        "systemic": true
+      },
+      "glossary": [
+        {
+          "term": "增强型地热系统",
+          "aliases": [
+            "enhanced geothermal system",
+            "EGS"
+          ],
+          "definition": "通过工程方法改善地下岩层渗透性并循环流体，以提取热能用于发电的地热技术。",
+          "url": "https://en.wikipedia.org/wiki/Enhanced_geothermal_system"
+        },
+        {
+          "term": "资本化利息",
+          "aliases": [
+            "capitalized interest",
+            "interest during construction",
+            "IDC"
+          ],
+          "definition": "符合条件的建设期借款利息计入相关资产成本，而不是立即全部作为当期费用确认。",
+          "url": "https://en.wikipedia.org/wiki/Capitalized_interest"
+        }
+      ],
+      "photo": {
+        "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Fervo%20Cape%20Station.jpg?width=1280",
+        "label": "资料图 · 2025年Cape Station一期建设现场，非本次贷款签署或资金交割现场",
+        "credit": "Braddah n8 / Wikimedia Commons",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Fervo_Cape_Station.jpg",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "kind": "reference-photo",
+        "alt": "资料图：美国犹他州Cape Station增强型地热项目建设现场"
+      }
+    }
+  ],
+  "crossWindowCount": 3,
+  "coverage": {
+    "mode": "partial",
+    "reason": "批次49868831241共6条候选。普通稿已刊一条C级芬兰真菌调查且不重叠；联合国维和人员遇袭与欧印自贸协定已刊去重，欧洲混合战分析无独立新事件。本稿收录Google—FTC校园AI安排、古巴709人赦免和Fervo能源部有条件贷款三项A级增量。",
+    "rolling72h": {
+      "status": "partial",
+      "checkedAt": "2026-12-16T18:17:00Z",
+      "unresolved": [
+        "Google—FTC案正式诉状、法院编号、拟议命令和10亿美元付款构成尚待公开",
+        "古巴709人完整名单、政治犯比例、释放时限和附带条件待逐人核验",
+        "Fervo贷款最终文件、财务交割、提款和600兆瓦购电协议待完成",
+        "媒体称UNDOF死亡人数可能升至3人，但联合国和路透社截至截止仍维持2死12伤，暂不修订已刊稿"
+      ]
+    },
+    "watermarkAdvanced": false
+  },
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 3
+  }
+}
