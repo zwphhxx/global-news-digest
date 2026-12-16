@@ -1,0 +1,439 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261216t1617z",
+  "publishedAt": "2026-12-16T16:18:00Z",
+  "windowStart": "2026-12-16T16:13:00Z",
+  "windowEnd": "2026-12-16T16:17:00Z",
+  "label": "北京时间12月17日00时17分重大补报",
+  "counts": {
+    "S": 0,
+    "A": 3,
+    "B": 0,
+    "C": 0
+  },
+  "total": 3,
+  "story_ids": [
+    "lanthanum-scandium-hydride-superconductivity-20261216",
+    "eu-india-fta-signing-20261216",
+    "north-korea-crypto-theft-2026-trm"
+  ],
+  "stories": [
+    {
+      "id": "lanthanum-scandium-hydride-superconductivity-20261216",
+      "level": "A",
+      "channel": "科学与前沿技术",
+      "region": "全球",
+      "title": "三支团队报告近冰点超导，约270 K纪录仍依赖极端高压",
+      "summary": "三支相互独立的研究团队12月16日在《自然》发表结果：含镧、钪和氢的高压氢化物在约270 K（约零下3摄氏度）出现零电阻等超导特征，部分样品的转变信号可达287 K。三组实验的一致性显著提高了结果可信度，但材料需要约200万个大气压，且尚未直接展示完整迈斯纳效应，不能写成常压室温超导或已具备电网应用条件。",
+      "source": "《自然》三篇论文及独立科学媒体核对",
+      "url": "https://doi.org/10.1038/s41586-026-11437-z",
+      "reported": "2026-12-16",
+      "reportedAt": "2026-12-16T16:00:00Z",
+      "event": "2026-12-16",
+      "topic": {
+        "id": "high-temperature-superconductivity",
+        "label": "高温超导材料进展"
+      },
+      "sources": [
+        {
+          "name": "Nature论文：镧钪氢化物实验之一",
+          "url": "https://doi.org/10.1038/s41586-026-11437-z"
+        },
+        {
+          "name": "Nature论文：镧钪氢化物实验之二",
+          "url": "https://doi.org/10.1038/s41586-026-11438-y"
+        },
+        {
+          "name": "Nature论文：自动化制样与复现实验",
+          "url": "https://doi.org/10.1038/s41586-026-11367-w"
+        },
+        {
+          "name": "Science News对三组实验、温度和证据边界的独立报道",
+          "url": "https://www.sciencenews.org/article/superconductor-zero-degrees-celsius"
+        },
+        {
+          "name": "New Scientist对三组论文和实验限制的独立报道",
+          "url": "https://www.newscientist.com/article/2604891-superconductor-discovered-that-works-at-highest-temperature-yet/"
+        }
+      ],
+      "sections": [
+        {
+          "title": "三组实验把可重复的零电阻信号推到近冰点",
+          "paragraphs": [
+            "三支团队分别合成含镧、钪和氢的微小样品，并在金刚石对顶砧中施加约200万个大气压。三项研究都观察到电阻在降温后骤降至零附近，综合估计的代表性转变温度约为270 K，即约零下3摄氏度；不同压力和制样条件下，结果大致分布在零下15摄氏度至零上12摄氏度。",
+            "各团队还检验了外加磁场对转变温度的压低作用；其中一组以氘替代氢后也观察到符合预期的同位素效应。第三组通过离子束加工和自动化转移改善制样复现率。这些相互独立的测量比单一实验的电阻下降更有说服力。"
+          ],
+          "sourceUrls": [
+            "https://doi.org/10.1038/s41586-026-11437-z",
+            "https://doi.org/10.1038/s41586-026-11438-y",
+            "https://doi.org/10.1038/s41586-026-11367-w",
+            "https://www.sciencenews.org/article/superconductor-zero-degrees-celsius"
+          ]
+        },
+        {
+          "title": "纪录温度不等于常压室温超导",
+          "paragraphs": [
+            "材料只有在极端高压下稳定，压力约为大气压的200万倍，因此现阶段只能在金刚石对顶砧内的微小样品上测量。三组论文对材料具体晶体结构和最高转变温度仍有差异，其中约287 K的信号不是三组共同确认的统一纪录。",
+            "迈斯纳效应是超导体排斥内部磁场的经典证据，三组实验尚未在这一极端条件下直接完整展示该效应。现有证据支持把结果称为高压近冰点超导的重要进展，但不足以宣告可工程化的室温超导，更不能据此估算输电损耗已经可以消除。"
+          ],
+          "sourceUrls": [
+            "https://www.newscientist.com/article/2604891-superconductor-discovered-that-works-at-highest-temperature-yet/",
+            "https://www.sciencenews.org/article/superconductor-zero-degrees-celsius"
+          ]
+        },
+        {
+          "title": "意义在于重复性和材料设计路径",
+          "paragraphs": [
+            "该结果把此前约250 K的高压氢化物纪录提高到约270 K，并与2024年关于向镧氢体系加入钪可提升转变温度的理论预测相呼应。多团队同日给出相近结果，也回应了超导领域近年多起高调结果撤稿后对独立复现的要求。",
+            "直接影响限于高压凝聚态物理和氢化物材料研究。下一步关键是确认晶体结构、元素比例和磁性证据，并尝试降低合成或工作压力；在压力大幅下降前，电网、磁悬浮、量子器件和医疗磁体都不构成本次结果的近期应用。"
+          ],
+          "sourceUrls": [
+            "https://www.sciencenews.org/article/superconductor-zero-degrees-celsius",
+            "https://www.newscientist.com/article/2604891-superconductor-discovered-that-works-at-highest-temperature-yet/"
+          ]
+        }
+      ],
+      "details": [
+        "三支独立团队在《自然》同时发表实验结果。",
+        "代表性转变温度约270 K，部分样品信号更高。",
+        "材料需约200万个大气压，无法直接工程应用。",
+        "零电阻、磁场压低转变温度和同位素效应构成主要证据，完整迈斯纳效应仍缺。"
+      ],
+      "crossWindow": true,
+      "update": "三组独立实验把已报告的高压超导温度推进到近冰点，并提高了此前争议领域的可重复性。",
+      "status": "论文已经发表；晶体结构、最高转变温度及直接磁性证据仍需进一步复核。",
+      "watch": "关注独立实验室复现、迈斯纳效应测量、材料结构定相、长期稳定性以及降低工作压力的进展。",
+      "background": "高压富氢材料长期被认为可能实现高温超导，但极端压力、微小样品和若干撤稿事件使证据标准尤其严格。",
+      "why": "三组实验在同一材料体系得到相近结果，既提高超导温度纪录，也显著改善可重复性证据。",
+      "impactScope": "直接影响高压材料和凝聚态物理研究；尚不影响现有输电、交通、量子计算或医疗设备的工程方案。",
+      "impact": "为理论指导的氢化物设计和自动化高压制样提供新路线，但商业价值取决于能否把工作压力降低数个数量级。",
+      "evidence": "三篇Nature论文分别报告零电阻或接近零电阻、磁场依赖和制样复现；Science News与New Scientist独立核对三组结果，并明确极端压力、结构差异和未直接展示完整迈斯纳效应等限制。",
+      "contextSources": {
+        "background": ["https://www.sciencenews.org/article/superconductor-zero-degrees-celsius"],
+        "why": ["https://doi.org/10.1038/s41586-026-11367-w"],
+        "impactScope": ["https://www.newscientist.com/article/2604891-superconductor-discovered-that-works-at-highest-temperature-yet/"],
+        "impact": ["https://doi.org/10.1038/s41586-026-11438-y"],
+        "evidence": [
+          "https://doi.org/10.1038/s41586-026-11437-z",
+          "https://doi.org/10.1038/s41586-026-11438-y",
+          "https://doi.org/10.1038/s41586-026-11367-w"
+        ]
+      },
+      "frontPage": {
+        "scope": "international",
+        "reason": "三组独立实验把高压超导推进到近冰点，是材料科学的重要纪录，但暂无近期工程影响。",
+        "material": true,
+        "systemic": false
+      },
+      "glossary": [
+        {
+          "term": "超导现象",
+          "aliases": ["superconductivity", "超导"],
+          "definition": "某些材料在低于临界温度时电阻降为零并表现出排斥磁场等特性的物理现象。",
+          "url": "https://zh.wikipedia.org/wiki/%E8%B6%85%E5%AF%BC%E7%8E%B0%E8%B1%A1"
+        },
+        {
+          "term": "金刚石对顶砧",
+          "aliases": ["diamond anvil cell", "DAC"],
+          "definition": "利用两颗金刚石尖端压缩微小样品、产生极高静态压力的实验装置。",
+          "url": "https://en.wikipedia.org/wiki/Diamond_anvil_cell"
+        },
+        {
+          "term": "迈斯纳效应",
+          "aliases": ["Meissner effect"],
+          "definition": "超导材料进入超导态时把内部磁场排出的现象，是判断超导的重要证据。",
+          "url": "https://zh.wikipedia.org/wiki/%E8%BF%88%E6%96%AF%E7%BA%B3%E6%95%88%E5%BA%94"
+        }
+      ],
+      "photo": {
+        "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/DiamondAnvilCell%20001.jpg?width=1280",
+        "label": "资料图 · 金刚石对顶砧高压实验中的镧X射线衍射图，非本次样品",
+        "credit": "National Institute of Standards and Technology Digital Collections",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:DiamondAnvilCell_001.jpg",
+        "license": "Public Domain Mark 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "kind": "reference-photo",
+        "alt": "资料图：金刚石对顶砧高压实验中的镧X射线衍射图，非本次超导样品"
+      }
+    },
+    {
+      "id": "eu-india-fta-signing-20261216",
+      "level": "A",
+      "channel": "国际与外交",
+      "region": "欧洲与南亚",
+      "title": "欧盟与印度签署自贸协定，覆盖近20亿人口但尚待内部程序",
+      "summary": "欧盟与印度12月16日在布鲁塞尔签署自由贸易协定，结束近20年的反复谈判。协议拟覆盖每年约1800亿欧元的货物和服务贸易，完全或部分自由化印度96.6%、欧盟接近99%的进口贸易范围。签署不等于立即生效：欧盟议会同意、双方内部程序和相互通知仍待完成，印度官员预计可能在2027年年中实施。",
+      "source": "欧盟理事会、欧盟委员会和印度政府文件及路透社核对",
+      "url": "https://ec.europa.eu/commission/presscorner/detail/en/read_26_2859",
+      "reported": "2026-12-16",
+      "reportedAt": "2026-12-16T15:14:09Z",
+      "event": "2026-12-16",
+      "topic": {
+        "id": "eu-india-trade-partnership-2026",
+        "label": "欧盟—印度经贸与战略伙伴关系"
+      },
+      "sources": [
+        {
+          "name": "欧盟—印度领导人会议联合新闻稿",
+          "url": "https://ec.europa.eu/commission/presscorner/detail/en/read_26_2859"
+        },
+        {
+          "name": "欧盟理事会关于签署授权、暂行适用和后续程序的说明",
+          "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/09/eu-india-council-greenlights-signature-of-historic-free-trade-agreement/"
+        },
+        {
+          "name": "欧盟委员会协定章节摘要",
+          "url": "https://policy.trade.ec.europa.eu/eu-trade-relationships-country-and-region/countries-and-regions/india/eu-india-agreements/memo-eu-india-free-trade-agreement-chapter-chapter-summary_en"
+        },
+        {
+          "name": "印度政府联合成果通报",
+          "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2215335"
+        },
+        {
+          "name": "路透社对签署、实施时点和贸易规模的独立报道",
+          "url": "https://www.reuters.com/world/india/eu-india-sign-free-trade-agreement-2026-12-16/"
+        }
+      ],
+      "sections": [
+        {
+          "title": "签署把政治谈判结果转为待批准的法律文本",
+          "paragraphs": [
+            "欧盟委员会主席冯德莱恩、欧洲理事会主席科斯塔和印度总理莫迪出席12月16日领导人会议，双方正式签署自贸协定。谈判2007年启动、2013年暂停、2022年重启，并在2026年1月完成政治谈判。",
+            "欧盟理事会此前授权签署和在条件满足后的暂行适用。按照欧盟程序，文本仍须获得欧洲议会同意，随后由理事会作出缔结决定；双方完成各自内部程序并相互通知后，才可暂行适用或全面生效。"
+          ],
+          "sourceUrls": [
+            "https://ec.europa.eu/commission/presscorner/detail/en/read_26_2859",
+            "https://www.consilium.europa.eu/en/press/press-releases/2026/12/09/eu-india-council-greenlights-signature-of-historic-free-trade-agreement/",
+            "https://www.reuters.com/world/india/eu-india-sign-free-trade-agreement-2026-12-16/"
+          ]
+        },
+        {
+          "title": "关税覆盖广，但敏感行业和过渡期仍保留",
+          "paragraphs": [
+            "欧盟理事会称，印度将对当前欧盟进口贸易额的93%完全自由化，并对另外3.6%部分自由化；欧盟将完全自由化91.4%的印度进口，部分自由化后覆盖率接近99%。部分工业品、汽车和农食产品设置三年至十年的过渡期、配额或例外。",
+            "欧盟委员会预计关税自由化可使欧盟出口商每年节省约40亿欧元，并估计到2037年欧盟对印度出口可能增长54%。这些是政策模型和官方预期，不是已经实现的贸易增量；投资保护和地理标志协定仍在单独谈判。"
+          ],
+          "sourceUrls": [
+            "https://policy.trade.ec.europa.eu/eu-trade-relationships-country-and-region/countries-and-regions/india/eu-india-agreements/memo-eu-india-free-trade-agreement-chapter-chapter-summary_en",
+            "https://www.consilium.europa.eu/en/press/press-releases/2026/12/09/eu-india-council-greenlights-signature-of-historic-free-trade-agreement/"
+          ]
+        },
+        {
+          "title": "影响边界取决于批准、执行和企业利用率",
+          "paragraphs": [
+            "协议涉及约1800亿欧元年度双边货物和服务贸易，直接影响汽车、机械、电气设备、医药、化工、纺织、鞋类、渔业、葡萄酒和加工食品等行业的关税和市场准入。双方也把数字贸易、知识产权、劳工和环境承诺纳入文本。",
+            "短期内企业不能仅凭签署即按优惠税率清关。实际影响取决于批准时间、原产地规则、配额、分阶段降税和海关执行；协定也不意味着欧印在安全、对华政策或其他地缘政治议题上形成全面同盟。"
+          ],
+          "sourceUrls": [
+            "https://www.reuters.com/world/india/eu-india-sign-free-trade-agreement-2026-12-16/",
+            "https://policy.trade.ec.europa.eu/eu-trade-relationships-country-and-region/countries-and-regions/india/eu-india-agreements/memo-eu-india-free-trade-agreement-chapter-chapter-summary_en"
+          ]
+        }
+      ],
+      "details": [
+        "欧盟与印度12月16日在布鲁塞尔正式签署自贸协定。",
+        "协定覆盖约1800亿欧元年度双边货物和服务贸易。",
+        "自由化覆盖率为印度96.6%、欧盟接近99%，但含部分自由化和过渡期。",
+        "欧洲议会同意及双方内部程序尚待完成，优惠安排未立即生效。"
+      ],
+      "crossWindow": true,
+      "update": "欧盟与印度把1月达成的政治协议转为正式签署文本，进入批准和实施阶段。",
+      "status": "协定已经签署但尚未全面生效，欧盟议会及双方内部程序待完成。",
+      "watch": "关注欧洲议会表决、印度国内批准、暂行适用通知、原产地实施细则以及敏感行业配额。",
+      "background": "欧印自贸谈判始于2007年，经历十年暂停后于2022年重启，2026年1月完成谈判。",
+      "why": "协议覆盖近20亿人口和约1800亿欧元年度贸易，是双方迄今规模最大的贸易协定。",
+      "impactScope": "直接影响欧盟和印度间货物、服务与数字贸易规则；不自动涵盖仍在谈判的投资保护和地理标志安排。",
+      "impact": "生效后将广泛降低关税和准入壁垒，并推动供应链多元化；近期实际效果仍受批准、过渡期和企业利用率限制。",
+      "evidence": "欧盟领导人联合稿和理事会文件确认签署及后续程序，委员会章节摘要提供关税覆盖和行业边界；路透社独立确认现场签署并采访印度官员说明预计实施时点。",
+      "contextSources": {
+        "background": ["https://www.consilium.europa.eu/en/press/press-releases/2026/12/09/eu-india-council-greenlights-signature-of-historic-free-trade-agreement/"],
+        "why": ["https://www.reuters.com/world/india/eu-india-sign-free-trade-agreement-2026-12-16/"],
+        "impactScope": ["https://policy.trade.ec.europa.eu/eu-trade-relationships-country-and-region/countries-and-regions/india/eu-india-agreements/memo-eu-india-free-trade-agreement-chapter-chapter-summary_en"],
+        "impact": ["https://ec.europa.eu/commission/presscorner/detail/en/read_26_2859"],
+        "evidence": [
+          "https://ec.europa.eu/commission/presscorner/detail/en/read_26_2859",
+          "https://www.consilium.europa.eu/en/press/press-releases/2026/12/09/eu-india-council-greenlights-signature-of-historic-free-trade-agreement/",
+          "https://www.reuters.com/world/india/eu-india-sign-free-trade-agreement-2026-12-16/"
+        ]
+      },
+      "frontPage": {
+        "scope": "international",
+        "reason": "覆盖近20亿人口和广泛行业的欧印自贸协定正式签署，具有全球贸易多元化意义。",
+        "material": true,
+        "systemic": true
+      },
+      "glossary": [
+        {
+          "term": "自由贸易协定",
+          "aliases": ["free trade agreement", "FTA"],
+          "definition": "两个或多个经济体通过条约降低关税和其他贸易壁垒，并约定市场准入与相关规则的安排。",
+          "url": "https://zh.wikipedia.org/wiki/%E8%87%AA%E7%94%B1%E8%B4%B8%E6%98%93%E5%8D%8F%E5%AE%9A"
+        },
+        {
+          "term": "暂行适用",
+          "aliases": ["provisional application"],
+          "definition": "条约正式生效前，缔约方依约定先行适用部分或全部条款的国际法安排。",
+          "url": "https://en.wikipedia.org/wiki/Provisional_application_(treaty)"
+        }
+      ],
+      "photo": {
+        "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/The%20signing%20of%20the%20India%E2%80%93European%20Union%20Free%20Trade%20Agreement.jpg?width=1280",
+        "label": "资料图 · 2026年1月欧印领导人见证交换自贸协定文件，非12月16日布鲁塞尔正式签署现场",
+        "credit": "Prime Minister's Office, Government of India / Wikimedia Commons",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:The_signing_of_the_India%E2%80%93European_Union_Free_Trade_Agreement.jpg",
+        "license": "Government Open Data License - India",
+        "licenseUrl": "https://data.gov.in/government-open-data-license-india",
+        "kind": "reference-photo",
+        "alt": "资料图：2026年1月莫迪、科斯塔和冯德莱恩见证欧印文件交换"
+      }
+    },
+    {
+      "id": "north-korea-crypto-theft-2026-trm",
+      "level": "A",
+      "channel": "科技与网络安全",
+      "region": "朝鲜半岛与全球",
+      "title": "TRM称朝鲜关联黑客2026年窃取74.1亿美元，83%份额主要由币安大案推动",
+      "summary": "区块链情报公司TRM Labs按截至12月7日的数据估计，朝鲜关联黑客2026年窃取约74.1亿美元加密资产，占全球黑客盗窃金额83%，较2025年的18.2亿美元增长307%。数字主要由10月币安约63.6亿美元失窃案推动；剔除该案后约为10.5亿美元、占其余损失40%。这是归因公司的年度估算，不是司法机关对全部案件的最终认定。",
+      "source": "TRM Labs年度报告及联邦调查局、韩联社独立核对",
+      "url": "https://www.trmlabs.com/resources/blog/a-record-year-for-crypto-hacks-with-nearly-usd-9-billion-stolen",
+      "reported": "2026-12-16",
+      "reportedAt": "2026-12-16T16:03:47Z",
+      "event": "2026-12-16",
+      "topic": {
+        "id": "north-korea-crypto-cyber-operations",
+        "label": "朝鲜关联加密资产网络行动"
+      },
+      "sources": [
+        {
+          "name": "TRM Labs 2026年加密资产黑客损失报告",
+          "url": "https://www.trmlabs.com/resources/blog/a-record-year-for-crypto-hacks-with-nearly-usd-9-billion-stolen"
+        },
+        {
+          "name": "美国联邦调查局对币安案朝鲜归因的通报",
+          "url": "https://www.fbi.gov/news/press-releases/fbi-attributes-theft-of-6-billion-from-binance-to-north-korea"
+        },
+        {
+          "name": "韩联社对统计期、增幅和排除币安后口径的独立报道",
+          "url": "https://en.yna.co.kr/view/AEN20261216000200315"
+        },
+        {
+          "name": "TechCrunch批次原始线索",
+          "url": "https://techcrunch.com/2026/12/16/north-korean-hackers-stole-a-record-7-4-billion-in-cryptocurrency-in-2026/"
+        }
+      ],
+      "sections": [
+        {
+          "title": "年度纪录由一宗超大规模基础设施失陷主导",
+          "paragraphs": [
+            "TRM Labs称，2026年全球加密资产黑客损失接近90亿美元，其中朝鲜关联行动约74.1亿美元、占83%。与2025年18.2亿美元相比增幅为307%，但63.6亿美元来自10月币安失窃案，因此不能把增长率解释为每类攻击普遍扩大四倍。",
+            "剔除币安案后，TRM估计朝鲜关联损失约10.5亿美元，占其余全球损失40%。报告同时称，2026年9月至12月的月均攻击次数约为2025年月均水平四倍，即使排除币安仍有频率增量，但小额代码漏洞攻击增加与金额集中是两种不同趋势。"
+          ],
+          "sourceUrls": [
+            "https://www.trmlabs.com/resources/blog/a-record-year-for-crypto-hacks-with-nearly-usd-9-billion-stolen",
+            "https://en.yna.co.kr/view/AEN20261216000200315"
+          ]
+        },
+        {
+          "title": "币安案归因有官方支持，其余年度汇总仍属企业分析",
+          "paragraphs": [
+            "美国联邦调查局此前把币安约63.6亿美元失窃归因于朝鲜TraderTraitor行动。TRM称资金在约20分钟内从十条区块链转出，约27亿美元随后被冻结，攻击者仍控制部分无法由发行方冻结的比特币和以太币。",
+            "年度74.1亿美元口径由TRM按链上追踪和情报归因汇总，报告只具体列出朝鲜这一国家行为者，也没有公布对其他国家的可比拆分。除币安案外，各案归因强度不同，因此稿件保留“TRM估计”和“朝鲜关联”限定。"
+          ],
+          "sourceUrls": [
+            "https://www.fbi.gov/news/press-releases/fbi-attributes-theft-of-6-billion-from-binance-to-north-korea",
+            "https://www.trmlabs.com/resources/blog/a-record-year-for-crypto-hacks-with-nearly-usd-9-billion-stolen",
+            "https://en.yna.co.kr/view/AEN20261216000200315"
+          ]
+        },
+        {
+          "title": "风险集中在密钥、签名系统和人员身份",
+          "paragraphs": [
+            "TRM认为，2026年高额损失主要来自私钥、签名凭证和关键基础设施失陷，而非单纯智能合约漏洞。币安案显示，一次取得内部授权能力的入侵即可跨多链迅速转移巨额资金，冻结速度和跨机构协作直接影响可追回规模。",
+            "直接影响对象是交易所、稳定币发行方、跨链协议及掌握高权限凭证的员工和承包商。报告不证明所有加密资产用户面临同等风险，也不能据此认定74.1亿美元全部已转化为朝鲜政府可支配收入；追回、冻结、洗钱和最终用途仍需执法调查。"
+          ],
+          "sourceUrls": [
+            "https://www.trmlabs.com/resources/blog/a-record-year-for-crypto-hacks-with-nearly-usd-9-billion-stolen",
+            "https://www.fbi.gov/news/press-releases/fbi-attributes-theft-of-6-billion-from-binance-to-north-korea"
+          ]
+        }
+      ],
+      "details": [
+        "TRM按截至12月7日数据估计朝鲜关联损失74.1亿美元，占全球83%。",
+        "币安约63.6亿美元失窃案贡献绝大部分金额。",
+        "剔除币安后约为10.5亿美元，占其余全球损失40%。",
+        "币安案有FBI归因支持，完整年度总额仍是TRM分析口径。"
+      ],
+      "crossWindow": true,
+      "update": "TRM发布接近全年统计，把朝鲜关联盗窃规模提高到74.1亿美元并量化币安案对年度纪录的贡献。",
+      "status": "年度报告已发布，部分资产已冻结或追回；各案归因、剩余资金和最终用途仍在追踪。",
+      "watch": "关注币安案司法调查和追回进展、其他案件归因披露、稳定币冻结与跨链洗钱路径，以及2027年高权限系统防护。",
+      "background": "朝鲜关联团队长期通过交易所、跨链协议和虚假IT人员身份获取加密资产，所得用途受到美国和联合国制裁调查关注。",
+      "why": "年度损失创纪录并高度集中于单一基础设施失陷，暴露大型交易所密钥和签名系统的系统性风险。",
+      "impactScope": "直接影响加密资产平台、发行方和高权限运维体系；年度归因不能自动外推至所有未披露攻击或全部朝鲜国家机构。",
+      "impact": "交易所和托管机构将面临更高的硬件签名、多人审批、提款限额、员工身份核验和跨机构冻结要求。",
+      "evidence": "TRM给出统计截止日、年度总额、剔除币安后的口径和链上处置数据；FBI独立支持币安案的朝鲜归因，韩联社核对增幅与统计边界。其余案件仍以TRM归因为主，稿件未将其写成司法终局。",
+      "contextSources": {
+        "background": ["https://www.fbi.gov/news/press-releases/fbi-attributes-theft-of-6-billion-from-binance-to-north-korea"],
+        "why": ["https://www.trmlabs.com/resources/blog/a-record-year-for-crypto-hacks-with-nearly-usd-9-billion-stolen"],
+        "impactScope": ["https://en.yna.co.kr/view/AEN20261216000200315"],
+        "impact": ["https://www.trmlabs.com/resources/blog/a-record-year-for-crypto-hacks-with-nearly-usd-9-billion-stolen"],
+        "evidence": [
+          "https://www.trmlabs.com/resources/blog/a-record-year-for-crypto-hacks-with-nearly-usd-9-billion-stolen",
+          "https://www.fbi.gov/news/press-releases/fbi-attributes-theft-of-6-billion-from-binance-to-north-korea",
+          "https://en.yna.co.kr/view/AEN20261216000200315"
+        ]
+      },
+      "frontPage": {
+        "scope": "international",
+        "reason": "朝鲜关联盗窃创年度纪录并由一宗大型交易所基础设施失陷主导，具有制裁与金融网络安全影响。",
+        "material": true,
+        "systemic": true
+      },
+      "glossary": [
+        {
+          "term": "加密货币交易所",
+          "aliases": ["cryptocurrency exchange", "加密资产交易所"],
+          "definition": "为用户提供加密资产买卖、兑换和托管等服务的平台。",
+          "url": "https://zh.wikipedia.org/wiki/%E5%8A%A0%E5%AF%86%E8%B2%A8%E5%B9%A3%E4%BA%A4%E6%98%93%E6%89%80"
+        },
+        {
+          "term": "私钥",
+          "aliases": ["private key"],
+          "definition": "非对称密码系统中由持有人保密、用于签名或解密的密钥。",
+          "url": "https://zh.wikipedia.org/wiki/%E5%85%AC%E9%92%A5%E5%AF%86%E7%A0%81%E5%AD%A6"
+        }
+      ],
+      "photo": {
+        "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Bitcoin%202026.jpg?width=1280",
+        "label": "资料图 · 比特币实体纪念币，非本次失窃资产或涉案钱包",
+        "credit": "Wald-Burger8 / Wikimedia Commons",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Bitcoin_2026.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "kind": "reference-photo",
+        "alt": "资料图：比特币实体纪念币，非本次失窃资产或涉案钱包"
+      }
+    }
+  ],
+  "crossWindowCount": 3,
+  "coverage": {
+    "mode": "partial",
+    "reason": "批次49842908312共21条候选。普通稿仅刊发一条B级科学简讯，未覆盖本期三项A级增量；Meta青少年措施和Alex Pretti案已刊去重。Google与FTC十亿美元和解截至截止时仅有FTC官员匿名向路透社确认，正式诉状和和解文本尚未公开，列待核不刊。Jensen Huang线索仍缺可公开核验的权威文件。",
+    "rolling72h": {
+      "status": "partial",
+      "checkedAt": "2026-12-16T16:17:00Z",
+      "unresolved": [
+        "Google与FTC和解的正式诉状、法院编号、最终金额和可执行条款尚待公开",
+        "镧钪氢化物的晶体结构、完整迈斯纳效应和外部实验室复现待核",
+        "欧印自贸协定批准、暂行适用和实施日期待确认",
+        "朝鲜关联年度统计除币安案外仍主要依赖TRM归因",
+        "Jensen Huang相关保密证词和调查结论仍缺权威公开文件"
+      ]
+    },
+    "watermarkAdvanced": false
+  },
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 3
+  }
+}
