@@ -1,0 +1,41 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261216t1214z",
+  "windowStart": "2026-12-16T11:16:00+00:00",
+  "windowEnd": "2026-12-16T12:14:00+00:00",
+  "publishedAt": "2026-12-16T12:14:19.878334+00:00",
+  "label": "12月16日 20:14",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 1,
+    "C": 0
+  },
+  "total": 1,
+  "story_ids": [
+    "brief-523904be08cd528d"
+  ],
+  "stories": [
+    {
+      "title": "文件显示Meta或未达到2026年新增数据中心算力目标",
+      "summary": "据WIRED查阅的内部文件及员工采访，Meta今年新增数据中心算力上线目标为2.1吉瓦，10月中旬一度预计缺口847兆瓦，随后收窄至约300兆瓦。基础设施副总裁戴夫·布朗称，公司已完成目标的“绝大部分”，并满足自身年度计算需求。",
+      "source": "WIRED",
+      "channel": "人工智能与软件",
+      "region": "美国",
+      "crossWindow": false,
+      "id": "brief-523904be08cd528d",
+      "level": "B",
+      "url": "https://www.wired.com/story/meta-is-struggling-to-meet-its-own-data-center-targets/",
+      "sources": [
+        {
+          "label": "WIRED",
+          "url": "https://www.wired.com/story/meta-is-struggling-to-meet-its-own-data-center-targets/"
+        }
+      ]
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 1
+  }
+}
