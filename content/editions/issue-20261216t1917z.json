@@ -1,0 +1,477 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261216t1917z",
+  "publishedAt": "2026-12-16T19:17:30Z",
+  "windowStart": "2026-12-16T19:13:00Z",
+  "windowEnd": "2026-12-16T19:17:00Z",
+  "label": "北京时间12月17日03时17分重大补报",
+  "counts": {
+    "S": 0,
+    "A": 3,
+    "B": 0,
+    "C": 0
+  },
+  "total": 3,
+  "story_ids": [
+    "russia-ai-foreign-recruitment-network-20261215",
+    "csis-iran-tradecraft-toronto-shootings-20261216",
+    "canada-bill-c39-senate-passage-20261216"
+  ],
+  "stories": [
+    {
+      "id": "russia-ai-foreign-recruitment-network-20261215",
+      "level": "A",
+      "channel": "战争与安全",
+      "region": "欧洲、非洲与拉美",
+      "title": "三家平台披露俄军外籍招募网络使用AI工具，至少15人被记录抵俄",
+      "summary": "Anthropic、OpenAI和Meta披露并封禁一个以虚假非战斗岗位招募外国人赴俄参军的跨平台网络。Anthropic称其掌握的2026年9月记录显示约190人进入流程、至少61人办理签证、至少15人被记录抵达俄罗斯、1人被记录完成入伍；OpenAI对更长时期的另一口径为约70名声称已招募人员。两组数字对应不同期间和流程阶段，均来自平台调查而非政府逐人核验。路透社独立采访了平台和被点名的莫斯科软件公司，后者否认参与招募或欺骗活动。",
+      "source": "Anthropic与OpenAI原始调查及路透社独立核对",
+      "url": "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia",
+      "reported": "2026-12-15",
+      "reportedAt": "2026-12-15T17:30:25Z",
+      "event": "2026-12-15",
+      "topic": {
+        "id": "russia-foreign-military-recruitment",
+        "label": "俄罗斯外籍军事人员招募网络"
+      },
+      "eventIdentity": {
+        "subject": "Skala Technologies相关跨平台招募网络",
+        "action": "平台披露并中断虚假岗位招募外国人赴俄参军的活动",
+        "date": "2026-12-15",
+        "sourceUrl": "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia"
+      },
+      "updateId": "platform-disclosure-and-disruption-20261215",
+      "sources": [
+        {
+          "name": "Anthropic关于GTG-23003招募网络的原始调查",
+          "url": "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia"
+        },
+        {
+          "name": "OpenAI恶意使用案例索引及俄方欺骗性招募专题入口",
+          "url": "https://openai.com/index/disrupting-malicious-uses-of-ai/"
+        },
+        {
+          "name": "路透社对三家平台、Skala回应和人数口径的独立报道",
+          "url": "https://www.reuters.com/technology/russian-firm-used-ai-lure-foreign-men-fight-ukraine-ai-companies-say-2026-12-15/"
+        }
+      ],
+      "sections": [
+        {
+          "title": "虚假岗位把求职者导向俄军合同，AI主要承担后台和规模化工作",
+          "paragraphs": [
+            "Anthropic称，该网络以司机、水管工和技术员等非战斗岗位为诱饵，主要瞄准南部非洲等低收入地区的求职者，并承诺约1.5万美元一次性奖金和约2500美元月薪。其调查认为，招募方并无全额支付奖金的打算，抵俄人员最终会被导向俄军前线合同。",
+            "Claude被用于搭建和维护招募客户关系系统、起草多语种话术、规划绕行路线、制作工资和绩效表，并开发可读取位置、通话和短信的OneClickVisa应用。Meta向Anthropic提供的材料显示，Facebook、Instagram、Threads和WhatsApp承担广告、私信和引流环节；三家公司均称已封禁相关账户。"
+          ],
+          "sourceUrls": [
+            "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia",
+            "https://openai.com/index/disrupting-malicious-uses-of-ai/"
+          ]
+        },
+        {
+          "title": "190人、70人和15人不是同一统计量，实际入伍规模仍有限",
+          "paragraphs": [
+            "Anthropic的约190人是2026年9月进入其所见招募管线的人数，其中至少61人被处理签证、至少15人被记录抵俄、1人被记录完成入伍。OpenAI向路透社给出的约70人，是该网络自2025年以来声称招募的人数。两者期间、数据来源和流程阶段不同，不能相加，也不能把进入管线等同于入伍。",
+            "路透社称，Anthropic和OpenAI把活动归因于莫斯科注册的Skala Technologies，并认为该公司可能与更大的军事招募网络合作。Skala否认从事招募、雇佣兵或欺骗活动，称其仅提供软件且无法控制第三方用途；俄罗斯驻美使馆未回应路透社置评请求。"
+          ],
+          "sourceUrls": [
+            "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia",
+            "https://www.reuters.com/technology/russian-firm-used-ai-lure-foreign-men-fight-ukraine-ai-companies-say-2026-12-15/"
+          ]
+        },
+        {
+          "title": "风险在跨平台欺骗和人口贩运链条，不能据此推定AI直接自主招募",
+          "paragraphs": [
+            "事件显示，普通的广告、消息、支付、云托管和AI工具可被串成完整招募链，单个平台看到的请求可能看似日常，只有跨账户和跨平台关联后才能识别目的。对求职者的直接风险包括身份和护照信息收集、位置监控、银行账户控制，以及到达后工作性质被改变。",
+            "现有证据来自平台内部记录和媒体采访，不是俄罗斯政府文件或司法判决；它不能证明所有接触广告的人赴俄，也不能证明Claude、ChatGPT或Meta产品自主决定招募目标。后续需核验抵俄者身份、合同、资金流和Skala与军事机构的法律关系。"
+          ],
+          "sourceUrls": [
+            "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia",
+            "https://www.reuters.com/technology/russian-firm-used-ai-lure-foreign-men-fight-ukraine-ai-companies-say-2026-12-15/"
+          ]
+        }
+      ],
+      "details": [
+        "三家公司称已封禁与欺骗性外籍招募活动相关的账户。",
+        "Anthropic记录约190人进入2026年9月管线，至少15人抵俄、1人完成入伍。",
+        "OpenAI的约70人是自2025年以来网络自称招募的另一口径。",
+        "被点名公司否认参与招募或欺骗，政府和司法层面的逐人核验仍缺失。"
+      ],
+      "crossWindow": true,
+      "update": "三家平台首次以联合证据链披露同一跨平台招募网络的人员、软件、广告和旅行流程，并公布封禁措施。",
+      "status": "相关平台账户已被封禁；网络实际招募规模、抵俄人员处境及被点名公司的法律责任待独立核查。",
+      "watch": "关注抵俄人员逐人核验、Skala与俄军招募机构的合同和资金流、执法或制裁行动、平台复发账户及受害者救助。",
+      "background": "俄罗斯在乌克兰战争期间持续通过合同兵和外国人员补充兵力，非洲和拉美多国此前已出现以就业机会招募赴俄人员的报道。",
+      "why": "该案把生成式AI、社交平台、移动应用、支付和跨境旅行串成可规模化的军事招募链，对平台安全和人口贩运防范具有跨国影响。",
+      "impactScope": "直接影响被该网络接触或处理签证的求职者，以及提供模型、社交、消息和托管服务的平台；不等于所有外国赴俄人员均由该网络招募。",
+      "impact": "短期影响是账户和基础设施被中断、潜在受害者暴露；中期取决于各国能否识别招募广告、阻断旅行和支付路径并追究组织者责任。",
+      "evidence": "Anthropic提供账户、人员、CRM、应用和流程记录，OpenAI和Meta分别确认在自身平台发现并封禁相关活动；路透社独立采访平台与被点名公司并保留其否认。人数口径按各自期间和阶段分别呈现。",
+      "contextSources": {
+        "background": [
+          "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia"
+        ],
+        "why": [
+          "https://openai.com/index/disrupting-malicious-uses-of-ai/"
+        ],
+        "impactScope": [
+          "https://www.reuters.com/technology/russian-firm-used-ai-lure-foreign-men-fight-ukraine-ai-companies-say-2026-12-15/"
+        ],
+        "impact": [
+          "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia"
+        ],
+        "evidence": [
+          "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia",
+          "https://openai.com/index/disrupting-malicious-uses-of-ai/",
+          "https://www.reuters.com/technology/russian-firm-used-ai-lure-foreign-men-fight-ukraine-ai-companies-say-2026-12-15/"
+        ]
+      },
+      "frontPage": {
+        "scope": "international",
+        "reason": "跨平台AI与社交工具被用于欺骗性军事招募，已有人员被记录抵俄，兼具战争、人身安全和平台治理影响。",
+        "material": true,
+        "systemic": true
+      },
+      "glossary": [
+        {
+          "term": "人口贩运",
+          "aliases": [
+            "human trafficking",
+            "人口交易"
+          ],
+          "definition": "以暴力、欺骗、胁迫等方式招募、运送或控制人员并实施剥削的跨国或国内犯罪。",
+          "url": "https://zh.wikipedia.org/wiki/%E4%BA%BA%E5%8F%A3%E8%B4%A9%E8%BF%90"
+        },
+        {
+          "term": "客户关系管理系统",
+          "aliases": [
+            "CRM",
+            "customer relationship management"
+          ],
+          "definition": "用于记录和管理客户、线索及互动流程的信息系统；本案中被用于跟踪招募对象。",
+          "url": "https://en.wikipedia.org/wiki/Customer_relationship_management"
+        }
+      ],
+      "photo": {
+        "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Yaroslavl%20Military%20Recruitment%20Office%20001.JPG?width=1280",
+        "label": "资料图 · 俄罗斯雅罗斯拉夫尔一处军事招募办公室，非本案招募地点或涉事机构",
+        "credit": "Monedula / Wikimedia Commons",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Yaroslavl_Military_Recruitment_Office_001.JPG",
+        "license": "CC0 1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "kind": "reference-photo",
+        "alt": "资料图：俄罗斯雅罗斯拉夫尔一处军事招募办公室建筑"
+      }
+    },
+    {
+      "id": "csis-iran-tradecraft-toronto-shootings-20261216",
+      "level": "A",
+      "channel": "战争与安全",
+      "region": "北美与中东",
+      "title": "加拿大情报局称多伦多枪击呈现伊朗行动手法，司法归因尚未完成",
+      "summary": "加拿大安全情报局局长Dan Rogers在12月16日年度讲话中称，针对犹太教堂、犹太商户和美国驻多伦多总领馆的驾车枪击“呈现伊朗行动手法的特征”，调查仍在继续。多伦多警方已把总领馆枪击与两家犹太人经营的面包店枪击关联到同两名被告，但警方公告没有指控伊朗政府或情报机构，也没有公布指挥、资金或通信证据。因此，现阶段是情报机构的风险判断，不是法院确认的国家归因。",
+      "source": "加拿大安全情报局和多伦多警方原文及CBC、加拿大通讯社独立报道",
+      "url": "https://www.canada.ca/en/security-intelligence-service/news/2026/12/the-canadian-security-intelligence-service-directors-annual-speech.html",
+      "reported": "2026-12-16",
+      "reportedAt": "2026-12-16T18:40:44Z",
+      "event": "2026-12-16",
+      "topic": {
+        "id": "canada-iran-linked-threat-investigations",
+        "label": "加拿大涉伊朗跨国威胁调查"
+      },
+      "eventIdentity": {
+        "subject": "多伦多犹太机构、犹太商户及美国总领馆枪击系列",
+        "action": "CSIS公开评估其呈现伊朗行动手法特征",
+        "date": "2026-12-16",
+        "sourceUrl": "https://www.canada.ca/en/security-intelligence-service/news/2026/12/the-canadian-security-intelligence-service-directors-annual-speech.html"
+      },
+      "updateId": "csis-tradecraft-assessment-20261216",
+      "sources": [
+        {
+          "name": "加拿大安全情报局局长2026年度讲话",
+          "url": "https://www.canada.ca/en/security-intelligence-service/news/2026/12/the-canadian-security-intelligence-service-directors-annual-speech.html"
+        },
+        {
+          "name": "多伦多警方关于总领馆与两家犹太商户枪击关联的公告",
+          "url": "https://www.tps.ca/media-centre/news-releases/two-individuals-previously-charged-in-us-consula/"
+        },
+        {
+          "name": "CBC对CSIS判断和调查状态的独立报道",
+          "url": "https://www.cbc.ca/news/politics/iran-synagogue-consulate-shootings-9.7464235"
+        },
+        {
+          "name": "加拿大通讯社对年度讲话的独立报道",
+          "url": "https://lethbridgeherald.com/news/national-news/2026/12/16/cp-newsalert-csis-director-links-toronto-synagogue-u-s-consulate-shootings-to-iran/"
+        }
+      ],
+      "sections": [
+        {
+          "title": "CSIS首次公开提出伊朗行动手法判断，同时明确调查仍在继续",
+          "paragraphs": [
+            "Rogers在年度讲话中把多伦多针对犹太教堂、犹太商户和美国总领馆的驾车枪击列为加拿大面对的暴力型外国干预风险，称这些活动呈现伊朗行动手法的特征，并表示情报局正继续调查。",
+            "他同时称，CSIS与加拿大皇家骑警围绕伊朗相关调查的可执行情报共享和行动协调在2026年增加近40%，并提到一名涉嫌代表伊朗情报与国家安全部实施跨国镇压和致命行动的人员已被移出加拿大。讲话没有说该人员与多伦多枪击为同一案件。"
+          ],
+          "sourceUrls": [
+            "https://www.canada.ca/en/security-intelligence-service/news/2026/12/the-canadian-security-intelligence-service-directors-annual-speech.html",
+            "https://www.cbc.ca/news/politics/iran-synagogue-consulate-shootings-9.7464235"
+          ]
+        },
+        {
+          "title": "警方确认三处枪击的人事关联，但未提出国家指挥指控",
+          "paragraphs": [
+            "多伦多警方称，7月27日美国总领馆外墙遭枪击后被捕的一名20岁男子和一名15岁少年，后来又被控与7月26日针对两家犹太人经营面包店的枪击有关。三处事件均无人受伤，警方以枪支、赃物和攻击国际受保护场所等罪名起诉。",
+            "警方公告只说明同两名被告与三处枪击的证据关联，没有指控伊朗政府、伊朗情报机构或代理人下令，也未披露资金、通信、旅行或指挥链证据。对被告的指控尚待法院审理，未成年人身份依法受保护。"
+          ],
+          "sourceUrls": [
+            "https://www.tps.ca/media-centre/news-releases/two-individuals-previously-charged-in-us-consula/",
+            "https://www.cbc.ca/news/politics/iran-synagogue-consulate-shootings-9.7464235"
+          ]
+        },
+        {
+          "title": "公共安全意义在潜在跨国指挥，影响边界取决于可公开证据",
+          "paragraphs": [
+            "若后续证据证明存在境外指挥或资助，案件将从本地枪击升级为针对宗教社群和外交设施的跨国威胁，可能带来外交、安全审查和社区保护措施；CSIS公开表态本身已提高加拿大对相关模式的警戒。",
+            "“呈现行动手法特征”不是司法证明，也不能把所有反犹枪击归因于伊朗。现阶段应分别记录情报评估、警方刑事指控和法院认定，避免把可能的国家关联写成已经证实的指挥关系。"
+          ],
+          "sourceUrls": [
+            "https://www.canada.ca/en/security-intelligence-service/news/2026/12/the-canadian-security-intelligence-service-directors-annual-speech.html",
+            "https://www.tps.ca/media-centre/news-releases/two-individuals-previously-charged-in-us-consula/",
+            "https://lethbridgeherald.com/news/national-news/2026/12/16/cp-newsalert-csis-director-links-toronto-synagogue-u-s-consulate-shootings-to-iran/"
+          ]
+        }
+      ],
+      "details": [
+        "CSIS称相关枪击呈现伊朗行动手法特征，但调查仍在进行。",
+        "警方已把总领馆和两家犹太商户枪击关联到同两名被告。",
+        "三处事件均无人受伤，现有警方公告未指控伊朗国家实体。",
+        "情报评估、刑事指控和司法认定仍是三个不同证据层级。"
+      ],
+      "crossWindow": true,
+      "update": "加拿大安全情报局首次公开把该系列枪击与伊朗行动手法联系起来，形成高于既有警方人事关联的新情报判断。",
+      "status": "两名被告面临本地刑事指控；伊朗关联仍属CSIS调查判断，国家指挥链和司法归因未公开确认。",
+      "watch": "关注CSIS、皇家骑警和多伦多警方后续证据，检方是否增加恐怖主义或外国干预指控，以及法院对三处枪击关联的审理。",
+      "background": "加拿大近年持续警告外国情报机构在境内实施监视、威胁和跨国镇压，伊朗相关调查是其中一条重点线索。",
+      "why": "枪击对象包括宗教社群、犹太商户和美国外交设施；若存在境外指挥，将显著提高案件的国家安全与外交层级。",
+      "impactScope": "直接影响多伦多犹太社群、外交设施安保和涉伊朗调查；不构成对伊朗政府或全部被告行为的最终司法归因。",
+      "impact": "短期可能加强相关场所安保和情报共享；中期影响取决于能否公开证明资金、通信或指挥关系并形成可诉罪名。",
+      "evidence": "CSIS原始讲话提供情报判断，多伦多警方公告确认三处枪击和被告关联，CBC与加拿大通讯社独立报道该公开表态。警方原文没有国家归因，因此稿件保留调查和证据边界。",
+      "contextSources": {
+        "background": [
+          "https://www.canada.ca/en/security-intelligence-service/news/2026/12/the-canadian-security-intelligence-service-directors-annual-speech.html"
+        ],
+        "why": [
+          "https://www.tps.ca/media-centre/news-releases/two-individuals-previously-charged-in-us-consula/"
+        ],
+        "impactScope": [
+          "https://www.cbc.ca/news/politics/iran-synagogue-consulate-shootings-9.7464235"
+        ],
+        "impact": [
+          "https://www.canada.ca/en/security-intelligence-service/news/2026/12/the-canadian-security-intelligence-service-directors-annual-speech.html"
+        ],
+        "evidence": [
+          "https://www.canada.ca/en/security-intelligence-service/news/2026/12/the-canadian-security-intelligence-service-directors-annual-speech.html",
+          "https://www.tps.ca/media-centre/news-releases/two-individuals-previously-charged-in-us-consula/",
+          "https://www.cbc.ca/news/politics/iran-synagogue-consulate-shootings-9.7464235"
+        ]
+      },
+      "frontPage": {
+        "scope": "international",
+        "reason": "加拿大情报机构公开提出潜在伊朗行动手法，事件同时涉及犹太社群和美国外交设施，但归因仍待证据。",
+        "material": true,
+        "systemic": true
+      },
+      "glossary": [
+        {
+          "term": "加拿大安全情报局",
+          "aliases": [
+            "Canadian Security Intelligence Service",
+            "CSIS"
+          ],
+          "definition": "加拿大负责调查国家安全威胁并向政府提供情报的文职情报机构。",
+          "url": "https://zh.wikipedia.org/wiki/%E5%8A%A0%E6%8B%BF%E5%A4%A7%E5%AE%89%E5%85%A8%E6%83%85%E6%8A%A5%E5%B1%80"
+        },
+        {
+          "term": "行动手法",
+          "aliases": [
+            "tradecraft",
+            "情报行动手法"
+          ],
+          "definition": "情报或秘密行动中反复使用的技术、程序和行为模式；相似特征可形成线索，但不等同于最终归因。",
+          "url": "https://en.wikipedia.org/wiki/Tradecraft"
+        }
+      ],
+      "photo": {
+        "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/CSIS%20HQ.jpg?width=1280",
+        "label": "资料图 · 加拿大安全情报局渥太华总部，非本案调查或枪击现场",
+        "credit": "Poopalstoopal / Wikimedia Commons",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:CSIS_HQ.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "kind": "reference-photo",
+        "alt": "资料图：加拿大安全情报局位于渥太华的总部建筑"
+      }
+    },
+    {
+      "id": "canada-bill-c39-senate-passage-20261216",
+      "level": "A",
+      "channel": "政治与治理",
+      "region": "北美",
+      "title": "加拿大参议院通过C-39重大项目法案，尚待王室御准",
+      "summary": "加拿大参议院12月16日以58票赞成、21票反对、4票弃权通过《建设强大加拿大法案》C-39，未作修正，下一步为王室御准。法案涉及重大项目审查时限、核项目影响评估以及联邦集体劳动关系等多项制度调整。参议院委员会虽未修法，但提出原住民参与、项目劳工协议、中小企业采购和透明报告等实施建议；这些观察意见并非与法条同等的强制义务。",
+      "source": "加拿大议会原始记录及加拿大通讯社独立报道",
+      "url": "https://www.parl.ca/LegisInfo/en/bill/45-1/c-39",
+      "reported": "2026-12-16",
+      "reportedAt": "2026-12-16T17:45:43Z",
+      "event": "2026-12-16",
+      "topic": {
+        "id": "canada-building-strong-act-c39",
+        "label": "加拿大C-39重大项目与劳动关系改革"
+      },
+      "eventIdentity": {
+        "subject": "加拿大第45届议会C-39法案",
+        "action": "参议院三读通过且未修正",
+        "date": "2026-12-16",
+        "sourceUrl": "https://www.parl.ca/LegisInfo/en/bill/45-1/c-39"
+      },
+      "updateId": "senate-third-reading-passage-20261216",
+      "sources": [
+        {
+          "name": "加拿大议会C-39法案进度与法案文本入口",
+          "url": "https://www.parl.ca/LegisInfo/en/bill/45-1/c-39"
+        },
+        {
+          "name": "加拿大参议院委员会无修正报告及实施观察",
+          "url": "https://sencanada.ca/en/content/sen/chamber/451/journals/115jr_2026-12-15-e"
+        },
+        {
+          "name": "加拿大通讯社对参议院表决结果和待御准阶段的报道",
+          "url": "https://vancouver.citynews.ca/2026/12/16/senate-passes-major-projects-bill-c-39/"
+        }
+      ],
+      "sections": [
+        {
+          "title": "参议院58比21通过且未修正，法案进入御准前最后阶段",
+          "paragraphs": [
+            "加拿大通讯社报道，参议院以58票赞成、21票反对、4票弃权通过C-39，没有加入修正案。众议院已于12月3日完成三读，因此参议院不修正通过后无需送回众议院重新表决，法案下一正式步骤是王室御准。",
+            "法案被政府称为《建设强大加拿大法案》，目标是缩短重大项目审查和建设周期，并调整部分联邦劳动关系规则。通过不等于所有条款已经即时执行；具体生效日、配套规章和行政指引仍应以御准文本和政府公告为准。"
+          ],
+          "sourceUrls": [
+            "https://www.parl.ca/LegisInfo/en/bill/45-1/c-39",
+            "https://vancouver.citynews.ca/2026/12/16/senate-passes-major-projects-bill-c-39/"
+          ]
+        },
+        {
+          "title": "改革跨越项目评估和劳动关系，实际效果取决于执行规则",
+          "paragraphs": [
+            "议会资料显示，C-39包含强化经济的一揽子措施，其中包括由加拿大核安全委员会承担涉及其监管活动的指定项目影响评估，并对重大项目审查流程作出调整；法案还涉及联邦集体劳动关系和减少劳动中断的机制。",
+            "政府认为法案可提高大型基础设施、能源和资源项目的可预测性，反对者则质疑审议速度、行政裁量和劳工权利影响。参议院没有修改法条，意味着这些争议将转入规章制定、项目个案和后续司法审查。"
+          ],
+          "sourceUrls": [
+            "https://www.parl.ca/LegisInfo/en/bill/45-1/c-39",
+            "https://vancouver.citynews.ca/2026/12/16/senate-passes-major-projects-bill-c-39/"
+          ]
+        },
+        {
+          "title": "委员会观察强调原住民、劳工和中小企业，但不自动成为强制条款",
+          "paragraphs": [
+            "参议院特别委员会在无修正报告中建议，实施时为第一民族、因纽特人和梅蒂人提供能力建设资源，采用共同设计和股权参与，关注临时工营地对原住民女性的安全风险，并考虑把项目劳工协议纳入重大项目。",
+            "委员会还建议为中小企业保留采购机会并加强透明度、定期报告和问责。这些内容属于委员会观察而非已经写入法案的独立强制义务，政府是否采纳、如何量化和由谁监督仍需后续文件确认。"
+          ],
+          "sourceUrls": [
+            "https://sencanada.ca/en/content/sen/chamber/451/journals/115jr_2026-12-15-e",
+            "https://www.parl.ca/LegisInfo/en/bill/45-1/c-39"
+          ]
+        }
+      ],
+      "details": [
+        "参议院表决为58票赞成、21票反对、4票弃权。",
+        "法案未被参议院修正，下一步为王室御准。",
+        "法案同时涉及重大项目评估和联邦劳动关系。",
+        "委员会的原住民、劳工和中小企业建议属于观察意见，不等同于法定强制条款。"
+      ],
+      "crossWindow": true,
+      "update": "C-39完成参议院三读且未作修正，从议会审议阶段进入王室御准和实施准备阶段。",
+      "status": "众议院和参议院均已通过；王室御准、具体生效日、配套规章和实施指引待公布。",
+      "watch": "关注王室御准日期、分条生效安排、重大项目审查规则、核项目评估分工、劳动关系条款及原住民参与和报告机制。",
+      "background": "加拿大政府于2026年9月提出C-39，试图在基础设施和资源项目建设速度、联邦审查及劳动稳定之间建立新的制度安排。",
+      "why": "法案覆盖项目评估、核监管和联邦劳动关系，可能同时影响大型投资进度、社区参与和劳资谈判，属于全国性制度变更。",
+      "impactScope": "直接影响受联邦审查的重大项目、相关监管机构、联邦管辖雇主与工会；参议院委员会观察本身不自动创造可执行义务。",
+      "impact": "御准和生效后，项目审批与劳动中断处理可能更集中和加快，但时间节省、权利保障和投资效果须在规章及具体项目中检验。",
+      "evidence": "议会资料确认法案身份、文本和此前众议院通过；参议院委员会记录确认无修正报告及实施观察；加拿大通讯社独立报道最终表决数字和待御准阶段。",
+      "contextSources": {
+        "background": [
+          "https://www.parl.ca/LegisInfo/en/bill/45-1/c-39"
+        ],
+        "why": [
+          "https://vancouver.citynews.ca/2026/12/16/senate-passes-major-projects-bill-c-39/"
+        ],
+        "impactScope": [
+          "https://sencanada.ca/en/content/sen/chamber/451/journals/115jr_2026-12-15-e"
+        ],
+        "impact": [
+          "https://www.parl.ca/LegisInfo/en/bill/45-1/c-39"
+        ],
+        "evidence": [
+          "https://www.parl.ca/LegisInfo/en/bill/45-1/c-39",
+          "https://sencanada.ca/en/content/sen/chamber/451/journals/115jr_2026-12-15-e",
+          "https://vancouver.citynews.ca/2026/12/16/senate-passes-major-projects-bill-c-39/"
+        ]
+      },
+      "frontPage": {
+        "scope": "national",
+        "reason": "全国性重大项目和联邦劳动关系一揽子改革已完成议会表决，将影响大型投资与监管流程。",
+        "material": true,
+        "systemic": true
+      },
+      "glossary": [
+        {
+          "term": "王室御准",
+          "aliases": [
+            "royal assent",
+            "御准"
+          ],
+          "definition": "议会通过法案后由君主或其代表正式批准，使法案成为法律的宪制步骤。",
+          "url": "https://zh.wikipedia.org/wiki/%E7%9A%87%E5%AE%B6%E5%BE%A1%E5%87%86"
+        },
+        {
+          "term": "项目劳工协议",
+          "aliases": [
+            "Project Labour Agreement",
+            "PLA"
+          ],
+          "definition": "在大型建设项目开工前约定工资、工时、争议处理和用工规则的集体劳动安排。",
+          "url": "https://en.wikipedia.org/wiki/Project_Labor_Agreement"
+        }
+      ],
+      "photo": {
+        "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/The%20Senate%20of%20Canada%20Building%2C%20Ottawa%2C%20ON.jpg?width=1280",
+        "label": "资料图 · 加拿大参议院大楼，非本次表决现场",
+        "credit": "AsifaliWiki / Wikimedia Commons",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:The_Senate_of_Canada_Building,_Ottawa,_ON.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "kind": "reference-photo",
+        "alt": "资料图：位于渥太华的加拿大参议院大楼"
+      }
+    }
+  ],
+  "crossWindowCount": 3,
+  "coverage": {
+    "mode": "partial",
+    "reason": "批次49881458599共10条候选。欧印自贸协定签署已刊于issue-20261216t1617z；Alex Pretti案的二级谋杀起诉、全国逮捕令和被告行踪不明已刊于issue-20261215t2317z，本批无实质增量；本稿收录俄军外籍招募网络使用AI、CSIS对多伦多枪击的伊朗行动手法判断及加拿大C-39参议院通过三项A级增量。",
+    "rolling72h": {
+      "status": "partial",
+      "checkedAt": "2026-12-16T19:17:00Z",
+      "unresolved": [
+        "美国司法部遭AI辅助网络攻击目前主要来自Forbes，路透社无法独立核实且司法部和FBI未回应，暂不刊发",
+        "Meta扫描并销毁纸质图书的数字来自解封诉讼材料和媒体整理，尚未直接回读相关法院附件，待核",
+        "俄军外籍招募网络抵俄人员身份、实际入伍规模、资金流及Skala与军事机构关系待独立和司法核验",
+        "CSIS所称伊朗行动手法尚无公开指挥、资金或通信证据，警方与法院未完成国家归因",
+        "C-39王室御准、具体生效日、配套规章和实施指引待公布"
+      ]
+    },
+    "watermarkAdvanced": false
+  },
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 3
+  }
+}
