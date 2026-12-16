@@ -1,0 +1,552 @@
+{
+  "schema": "GLOBAL_VOICE_REPORT_V1",
+  "id": "voices-20261216t01z",
+  "editorialRulesVersion": "gnd-editorial-v1",
+  "windowStart": "2026-12-16T00:20:02+00:00",
+  "windowEnd": "2026-12-16T01:18:39+00:00",
+  "observedIds": [
+    "trend:DE:maik meuser",
+    "trend:DE:daniel radcliffe",
+    "trend:DE:mindestlohn 2027",
+    "trend:DE:markus lanz heute gäste zdf",
+    "trend:DE:peter wright",
+    "trend:DE:nvda",
+    "trend:DE:sandra maischberger",
+    "trend:DE:bovenschulte",
+    "trend:FR:vaccin",
+    "trend:FR:anya taylor-joy",
+    "trend:FR:nvda",
+    "trend:FR:seville fc",
+    "trend:FR:julien odoul",
+    "trend:FR:captain marvel",
+    "trend:FR:anne hathaway",
+    "trend:FR:endgame",
+    "trend:FR:kaja kallas",
+    "trend:FR:dune 3",
+    "trend:MX:martes y miércoles del campo",
+    "trend:MX:sydney sweeney",
+    "trend:MX:mariska hargitay",
+    "trend:MX:aeropuerto internacional john f kennedy",
+    "trend:MX:tim sweeney",
+    "trend:MX:cuando sale avengers doomsday en mexico",
+    "trend:MX:policía",
+    "trend:MX:vix index",
+    "trend:MX:promedio industrial dow jones",
+    "trend:MX:s&p 500",
+    "trend:CA:flames vs sabres",
+    "trend:CA:ncis",
+    "trend:CA:britney spears",
+    "trend:CA:olivia kim quinn",
+    "trend:CA:steve witkoff",
+    "trend:CA:noah dobson",
+    "trend:CA:bag tag",
+    "trend:CA:nascar",
+    "trend:CA:cody fajardo",
+    "trend:CA:fc cartagena vs sevilla",
+    "trend:SG:weather",
+    "trend:SG:曼城 - 布拉德福德",
+    "trend:ZA:powerball results 15 december 2026",
+    "trend:AU:bread",
+    "trend:AU:queen mary princess josephine engagement",
+    "trend:AU:oba femi",
+    "trend:AU:sydney",
+    "trend:AU:adelaide test",
+    "trend:AU:antequera vs villarreal",
+    "trend:AU:king charles unscripted speech remarks",
+    "https://news.ycombinator.com/item?id=50909348",
+    "https://news.ycombinator.com/item?id=50911482",
+    "https://news.ycombinator.com/item?id=50909809",
+    "https://openai.com/index/enterprise-ai-in-2027",
+    "https://openai.com/business/customer-stories/meesho-code-review-codex",
+    "https://ec.europa.eu/commission/presscorner/detail/en/speech_26_2841",
+    "https://ec.europa.eu/commission/presscorner/detail/en/mex_26_2836",
+    "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2833",
+    "https://www.noaa.gov/stories/shell-ebrate-holidays-with-festive-fisheries-cards-ext",
+    "trend:baidu:习近平同特朗普举行会晤",
+    "trend:baidu:特朗普迎候习近平主席",
+    "trend:baidu:新国标充电宝卖到400元",
+    "trend:baidu:马斯克不到24小时两次为中国发声",
+    "trend:baidu:浙江“贵妇羊驼”坐房车赴河北看病",
+    "trend:baidu:海底捞张勇任新职 年薪1000万元",
+    "trend:baidu:网红糖果竟是大麻新型毒品",
+    "trend:baidu:-30℃露天市场 商户一站就是一天",
+    "trend:baidu:武汉市委组织部发布最新通知",
+    "at://did:plc:zpgmsa7eo63jbc57nd5gbr2c/app.bsky.feed.post/3n4pb3xsqhc2l",
+    "trend:US:campbell vs duke",
+    "trend:US:bruins schedule",
+    "trend:US:high potential",
+    "trend:US:grand jury rejects james comey",
+    "trend:US:steam replay",
+    "trend:US:the marvels",
+    "trend:US:unc vs nc state",
+    "trend:US:trader joe's new branches 2027",
+    "trend:US:uconn men's basketball",
+    "trend:US:metacritic",
+    "trend:GB:denzel washington",
+    "trend:GB:mazz murray eastenders return cleo",
+    "trend:GB:fantastic four",
+    "trend:JP:津波",
+    "trend:JP:竜巻",
+    "trend:JP:災害",
+    "trend:JP:鈴木明子",
+    "trend:JP:皇位継承",
+    "trend:JP:熊谷正寿",
+    "trend:JP:浅香航大",
+    "trend:JP:レームダック",
+    "trend:JP:ラミン・ヤマル",
+    "trend:IN:ಕ್ರಿಕೆಟ್",
+    "trend:IN:రుతుపవనం",
+    "trend:IN:జియో",
+    "trend:IN:கவுதம் கம்பீர்",
+    "trend:IN:dow jones industrial average",
+    "trend:BR:lotofacil 3855",
+    "trend:BR:cavaliers x spurs",
+    "trend:BR:assinatura hbo max",
+    "trend:BR:galvão bueno",
+    "trend:BR:campeão",
+    "trend:BR:mcdonald's",
+    "trend:BR:árbitro",
+    "trend:BR:uci",
+    "trend:BR:xbox",
+    "trend:BR:guarani futebol clube",
+    "trend:TW:騎士 對 馬刺",
+    "trend:TW:台灣高鐵",
+    "trend:TW:英伟达",
+    "trend:TW:中國",
+    "trend:TW:暫停交易",
+    "trend:DE:heta darts",
+    "trend:DE:euro tl",
+    "trend:DE:melina bauer sucht frau 2026",
+    "trend:DE:rotten tomatoes",
+    "trend:FR:openai",
+    "trend:FR:rockstar games",
+    "trend:FR:nvidia rtx",
+    "trend:FR:sous-préfecture",
+    "trend:MX:cavaliers - spurs",
+    "trend:MX:donald trump",
+    "trend:MX:presupuesto",
+    "trend:CA:maple leafs vs wild",
+    "trend:CA:spurs vs cavaliers",
+    "trend:CA:jets vs blues",
+    "trend:CA:katy perry",
+    "trend:CA:james b. comey",
+    "trend:CA:heidi klum",
+    "trend:CA:narnia",
+    "trend:CA:kings vs red wings",
+    "trend:CA:chris henchy",
+    "trend:CA:lightning – penguins",
+    "trend:SG:dow jones industrial average",
+    "trend:SG:artificial intelligence",
+    "trend:SG:antequera vs villarreal",
+    "trend:AU:cavaliers vs spurs",
+    "trend:AU:australian property market",
+    "trend:AU:rba interest rate forecasts 2027",
+    "trend:AU:australia new zealand second test",
+    "trend:AU:lemme",
+    "trend:AU:benji marshall wests tigers news",
+    "trend:AU:christa pike",
+    "https://news.ycombinator.com/item?id=50906571",
+    "https://news.ycombinator.com/item?id=50905886",
+    "https://news.ycombinator.com/item?id=50906074",
+    "https://news.ycombinator.com/item?id=50905666",
+    "https://news.ycombinator.com/item?id=50906767",
+    "https://news.ycombinator.com/item?id=50906148",
+    "https://news.ycombinator.com/item?id=50906969",
+    "https://news.ycombinator.com/item?id=50906026",
+    "https://news.ycombinator.com/item?id=50906326",
+    "https://news.ycombinator.com/item?id=50907117",
+    "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-4-accelerating-science/",
+    "https://openai.com/index/the-judgement-bubble",
+    "https://www.federalreserve.gov/newsevents/speech/bowman20261215a.htm",
+    "https://www.nasa.gov/centers-and-facilities/johnson/making-an-impact-johnson-recognizes-fall-2026-interns-and-mentors/",
+    "trend:baidu:“豆包已整容”",
+    "trend:baidu:特朗普念多国领导人名字念到“力竭”",
+    "trend:baidu:霍启刚办讲座谈“红果短剧”",
+    "trend:baidu:高市被中国“稀土牌”打得快撑不住了",
+    "trend:US:drew carey",
+    "trend:US:top 5 news",
+    "trend:US:auburn basketball",
+    "trend:US:viola davis",
+    "trend:US:paul skenes",
+    "trend:US:wwe worlds collide 2026",
+    "trend:US:ben rice",
+    "trend:US:pittsburgh penguins",
+    "trend:US:uiw vs texas tech",
+    "trend:US:duke",
+    "trend:GB:ai anthropic",
+    "trend:GB:cavaliers vs spurs",
+    "trend:GB:meryl streep",
+    "trend:JP:証券市場",
+    "trend:JP:ウラジーミル・プーチン",
+    "trend:JP:nhkニュース",
+    "trend:JP:アレックス・ベシア",
+    "trend:JP:バスケットボール女子日本リーグ",
+    "trend:JP:三国競艇",
+    "trend:JP:地震 備え",
+    "trend:JP:ブルース・キャリントン",
+    "trend:JP:doomsday",
+    "trend:IN:बारिश",
+    "trend:IN:निवेशक",
+    "trend:IN:രാഹുല് ഗാന്ധി",
+    "trend:IN:சுப்மன் கில்",
+    "trend:IN:ഇന്ത്യന് പ്രീമിയര് ലീഗ്",
+    "trend:IN:सहमति",
+    "trend:IN:சான்றிதழ்",
+    "trend:IN:गाजियाबाद",
+    "trend:IN:brad smith borrowed time warning",
+    "trend:IN:ప్రజాశక్తి",
+    "trend:BR:once caldas",
+    "trend:BR:steven spielberg",
+    "trend:BR:thunderbolts",
+    "trend:BR:prefeitura municipal de duque de caxias",
+    "trend:BR:henry mosquera",
+    "trend:BR:nbb",
+    "trend:HK:郭嘉銓",
+    "trend:TW:伊恩‧克拉克",
+    "trend:TW:中华民国国防部",
+    "trend:TW:雷虎",
+    "trend:TW:板南線",
+    "trend:TW:卓 榮 泰",
+    "trend:TW:公職人員",
+    "trend:MX:15 de diciembre",
+    "trend:MX:empleado",
+    "trend:MX:haití",
+    "trend:MX:zendaya",
+    "trend:MX:copa colombia",
+    "trend:MX:anthropic",
+    "trend:CA:sam altman",
+    "trend:CA:quinn hughes",
+    "trend:CA:dune 3 rotten tomatoes",
+    "trend:CA:kings – red wings",
+    "trend:CA:canada world juniors jerseys",
+    "trend:CA:dollarama",
+    "trend:CA:us canada trade negotiations trump",
+    "trend:CA:jonathan huberdeau",
+    "trend:CA:money laundering",
+    "trend:CA:cyberattaque canada",
+    "trend:SG:cavaliers vs spurs",
+    "trend:SG:gambling",
+    "trend:SG:nvda stock",
+    "trend:AU:kieran foran",
+    "trend:AU:cineplex",
+    "trend:AU:dune part 3",
+    "trend:AU:bryce cotton clash trevor gleeson",
+    "https://news.ycombinator.com/item?id=50913048",
+    "https://news.ycombinator.com/item?id=50912948",
+    "https://news.ycombinator.com/item?id=50910525",
+    "https://news.ycombinator.com/item?id=50912733",
+    "https://news.ycombinator.com/item?id=50913292",
+    "https://news.ycombinator.com/item?id=50910904",
+    "https://news.ycombinator.com/item?id=50907779",
+    "https://news.ycombinator.com/item?id=50908326",
+    "https://news.ycombinator.com/item?id=50911359",
+    "https://news.ycombinator.com/item?id=50908817",
+    "https://news.ycombinator.com/item?id=50910359",
+    "https://news.ycombinator.com/item?id=50910683",
+    "https://news.ycombinator.com/item?id=50905672"
+  ],
+  "coverage": {
+    "selectionVersion": 4,
+    "statements": 11,
+    "trends": 72,
+    "discussions": 22,
+    "sourcesRead": 37,
+    "sourcesTotal": 38,
+    "unavailable": [
+      "联合国日内瓦办事处"
+    ],
+    "sourceChecks": {
+      "un-sg": {
+        "status": "observed",
+        "observedAt": "2026-12-16T01:18:39+00:00",
+        "candidates": 0
+      },
+      "google": {
+        "status": "observed",
+        "observedAt": "2026-12-16T01:18:39+00:00",
+        "candidates": 13
+      },
+      "openai": {
+        "status": "observed",
+        "observedAt": "2026-12-16T01:18:39+00:00",
+        "candidates": 8
+      },
+      "fed": {
+        "status": "observed",
+        "observedAt": "2026-12-16T01:18:39+00:00",
+        "candidates": 1
+      },
+      "fed-policy": {
+        "status": "observed",
+        "observedAt": "2026-12-16T01:18:39+00:00",
+        "candidates": 0
+      },
+      "ecb": {
+        "status": "observed",
+        "observedAt": "2026-12-16T01:18:39+00:00",
+        "candidates": 0
+      },
+      "boj": {
+        "status": "observed",
+        "observedAt": "2026-12-16T01:18:39+00:00",
+        "candidates": 0
+      },
+      "statcan": {
+        "status": "observed",
+        "observedAt": "2026-12-16T01:18:39+00:00",
+        "candidates": 0
+      },
+      "un-geneva": {
+        "status": "unavailable",
+        "observedAt": "2026-12-16T00:20:02+00:00",
+        "candidates": null
+      },
+      "eu": {
+        "status": "observed",
+        "observedAt": "2026-12-16T01:18:39+00:00",
+        "candidates": 10
+      },
+      "rbnz": {
+        "status": "observed",
+        "observedAt": "2026-12-16T01:18:39+00:00",
+        "candidates": 0
+      },
+      "unevoc": {
+        "status": "observed",
+        "observedAt": "2026-12-16T01:18:39+00:00",
+        "candidates": 0
+      },
+      "noaa": {
+        "status": "observed",
+        "observedAt": "2026-12-16T01:18:39+00:00",
+        "candidates": 3
+      },
+      "nasa": {
+        "status": "observed",
+        "observedAt": "2026-12-16T01:18:39+00:00",
+        "candidates": 10
+      },
+      "mfa": {
+        "status": "observed",
+        "observedAt": "2026-12-16T01:18:39+00:00",
+        "candidates": 1
+      },
+      "nbs": {
+        "status": "observed",
+        "observedAt": "2026-12-16T01:18:39+00:00",
+        "candidates": 4
+      },
+      "sse": {
+        "status": "observed",
+        "observedAt": "2026-12-16T01:18:39+00:00",
+        "candidates": 0
+      },
+      "trends-baidu": {
+        "status": "observed",
+        "observedAt": "2026-12-16T01:18:39+00:00",
+        "candidates": 19
+      },
+      "who": {
+        "status": "observed",
+        "observedAt": "2026-12-16T01:18:39+00:00",
+        "candidates": 0
+      },
+      "bsky-bruceandy.bsky.social": {
+        "status": "observed",
+        "observedAt": "2026-12-16T01:18:39+00:00",
+        "candidates": 3
+      },
+      "bsky-michaelstone.bsky.social": {
+        "status": "observed",
+        "observedAt": "2026-12-16T01:18:39+00:00",
+        "candidates": 1
+      },
+      "bsky-pkrugman.bsky.social": {
+        "status": "observed",
+        "observedAt": "2026-12-16T01:18:39+00:00",
+        "candidates": 0
+      },
+      "trends-US": {
+        "status": "observed",
+        "observedAt": "2026-12-16T01:18:39+00:00",
+        "candidates": 10
+      },
+      "trends-GB": {
+        "status": "observed",
+        "observedAt": "2026-12-16T01:18:39+00:00",
+        "candidates": 10
+      },
+      "trends-JP": {
+        "status": "observed",
+        "observedAt": "2026-12-16T01:18:39+00:00",
+        "candidates": 10
+      },
+      "trends-IN": {
+        "status": "observed",
+        "observedAt": "2026-12-16T01:18:39+00:00",
+        "candidates": 10
+      },
+      "trends-BR": {
+        "status": "observed",
+        "observedAt": "2026-12-16T01:18:39+00:00",
+        "candidates": 10
+      },
+      "trends-HK": {
+        "status": "observed",
+        "observedAt": "2026-12-16T01:18:39+00:00",
+        "candidates": 10
+      },
+      "trends-TW": {
+        "status": "observed",
+        "observedAt": "2026-12-16T01:18:39+00:00",
+        "candidates": 10
+      },
+      "trends-DE": {
+        "status": "observed",
+        "observedAt": "2026-12-16T01:18:39+00:00",
+        "candidates": 10
+      },
+      "trends-FR": {
+        "status": "observed",
+        "observedAt": "2026-12-16T01:18:39+00:00",
+        "candidates": 10
+      },
+      "trends-KR": {
+        "status": "observed",
+        "observedAt": "2026-12-16T01:18:39+00:00",
+        "candidates": 10
+      },
+      "trends-MX": {
+        "status": "observed",
+        "observedAt": "2026-12-16T01:18:39+00:00",
+        "candidates": 10
+      },
+      "trends-CA": {
+        "status": "observed",
+        "observedAt": "2026-12-16T01:18:39+00:00",
+        "candidates": 10
+      },
+      "trends-SG": {
+        "status": "observed",
+        "observedAt": "2026-12-16T01:18:39+00:00",
+        "candidates": 10
+      },
+      "trends-ZA": {
+        "status": "observed",
+        "observedAt": "2026-12-16T01:18:39+00:00",
+        "candidates": 10
+      },
+      "trends-AU": {
+        "status": "observed",
+        "observedAt": "2026-12-16T01:18:39+00:00",
+        "candidates": 10
+      },
+      "hn": {
+        "status": "observed",
+        "observedAt": "2026-12-16T01:18:39+00:00",
+        "candidates": 25
+      }
+    },
+    "followUps": 12,
+    "excludedNewsTopics": 1,
+    "mainlandSources": {
+      "国家统计局": {
+        "status": "ok",
+        "items": 4
+      },
+      "上海证券交易所": {
+        "status": "ok",
+        "items": 0
+      },
+      "百度热搜 · 中国大陆": {
+        "status": "ok",
+        "items": 19
+      }
+    },
+    "expandedLookback": true,
+    "shortlisted": 20,
+    "examined": 8,
+    "accepted": 2,
+    "searchRegions": []
+  },
+  "photo": null,
+  "sections": [
+    {
+      "kind": "statement",
+      "title": "产生影响：约翰逊认识到2026年秋季实习生和辅导员",
+      "paragraphs": [
+        "NASA在原文中写道，他提前完成了该项目，同时满足了所有技术要求，帮助将硬件推进到阿耳忒弥斯三世及以后的飞行认证。"
+      ],
+      "sources": [
+        {
+          "label": "NASA",
+          "url": "https://www.nasa.gov/centers-and-facilities/johnson/making-an-impact-johnson-recognizes-fall-2026-interns-and-mentors/"
+        }
+      ],
+      "relatedNews": [],
+      "evidenceKeys": [
+        "93508d9bf7595ce80d90"
+      ],
+      "publicStatements": [
+        {
+          "key": "93508d9bf7595ce80d90",
+          "actor": "NASA",
+          "url": "https://www.nasa.gov/centers-and-facilities/johnson/making-an-impact-johnson-recognizes-fall-2026-interns-and-mentors/",
+          "sourcePublishedAt": "2026-12-16T00:30:35+00:00"
+        }
+      ],
+      "searchObservations": [],
+      "readingContext": {
+        "text": "原文还补充了另一名参与者的工作：她调研材料，咨询制造商和一名领域专家，并向团队汇报结果；这些发现被用于阿耳忒弥斯计划多个团队和工作组的讨论。",
+        "sources": [
+          {
+            "url": "https://www.nasa.gov/centers-and-facilities/johnson/making-an-impact-johnson-recognizes-fall-2026-interns-and-mentors/",
+            "label": "NASA"
+          }
+        ]
+      },
+      "contentId": "voice--voices-20261216t01z-1",
+      "legacySection": 1
+    },
+    {
+      "kind": "statement",
+      "title": "判决泡沫",
+      "paragraphs": [
+        "OpenAI在原文中写道，作者们的笔记：这是我们系列关于下一个经济的第三篇论文。"
+      ],
+      "sources": [
+        {
+          "label": "OpenAI",
+          "url": "https://openai.com/index/the-judgement-bubble/"
+        }
+      ],
+      "relatedNews": [],
+      "evidenceKeys": [
+        "5f825057eed7a2dc9735"
+      ],
+      "publicStatements": [
+        {
+          "key": "5f825057eed7a2dc9735",
+          "actor": "OpenAI",
+          "url": "https://openai.com/index/the-judgement-bubble/",
+          "sourcePublishedAt": "2026-12-15T18:00:00+00:00"
+        }
+      ],
+      "searchObservations": [],
+      "readingContext": {
+        "text": "这段讨论针对的是：即便AI成为超级智能，在理性判断和建议质量上全面胜过个人，是否仍能把决策完全交给它。作者认为，决策外包存在经济限制，更好的判断并不必然意味着可以替代当事人的判断。",
+        "sources": [
+          {
+            "url": "https://openai.com/index/the-judgement-bubble/",
+            "label": "OpenAI"
+          }
+        ]
+      },
+      "contentId": "voice--voices-20261216t01z-2",
+      "legacySection": 2
+    }
+  ],
+  "headline": "产生影响：约翰逊认识到2026年秋季实习生和辅导员",
+  "summary": "本期还关注「判决泡沫」。",
+  "glossary": []
+}
