@@ -1,0 +1,41 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261216t1113z",
+  "windowStart": "2026-12-16T10:18:00+00:00",
+  "windowEnd": "2026-12-16T11:13:00+00:00",
+  "publishedAt": "2026-12-16T11:13:58.781399+00:00",
+  "label": "12月16日 19:13",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 1,
+    "C": 0
+  },
+  "total": 1,
+  "story_ids": [
+    "brief-879e498867b7e4cb"
+  ],
+  "stories": [
+    {
+      "title": "研究：美国拟为数据中心新建至少130座燃气电厂",
+      "summary": "环境完整性项目统计称，为满足人工智能数据中心用电，美国拟新增至少130座专用燃气电厂，新增发电需求最高达191吉瓦；电厂满负荷运行后每年或排放8.64亿吨温室气体，超过加拿大或德国2024年排放量。该数字为规划项目测算，并非既有排放。",
+      "source": "The Guardian",
+      "channel": "环境与气候",
+      "region": "美国",
+      "crossWindow": false,
+      "id": "brief-879e498867b7e4cb",
+      "level": "B",
+      "url": "https://www.theguardian.com/environment/2026/dec/16/us-datacenters-emissions-canada-germany",
+      "sources": [
+        {
+          "label": "The Guardian",
+          "url": "https://www.theguardian.com/environment/2026/dec/16/us-datacenters-emissions-canada-germany"
+        }
+      ]
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 1
+  }
+}
