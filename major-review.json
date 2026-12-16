@@ -1,33 +1,110 @@
 {
   "test": false,
-  "batch": "49750946540",
+  "batch": "49772287247",
   "leads": [
     {
-      "feed": "cna",
-      "url": "https://www.channelnewsasia.com/business/japans-nidec-files-half-year-report-auditor-withholds-opinion-6719961",
-      "title": "Japan's Nidec files half-year report; auditor withholds opinion",
-      "published": "2026-12-16T08:00:35+00:00",
+      "feed": "canada-business",
+      "url": "https://www.cbc.ca/news/business/housing-unaffordable-prices-dropping-9.7463053?cmp=rss",
+      "title": "Home prices are falling. So why is housing still so unaffordable?",
+      "published": "2026-12-16T09:00:00+00:00",
       "revised": false,
-      "id": "788a335908d81890",
-      "reviewPriority": "A"
+      "id": "2ed19a7740355af5",
+      "reviewPriority": "A",
+      "batchSafe": true
     },
     {
-      "feed": "newscientist",
-      "url": "https://www.newscientist.com/article/2593905-ai-has-completely-turned-mathematics-on-its-head/",
-      "title": "AI has completely turned mathematics on its head",
-      "published": "2026-12-16T08:00:00+00:00",
+      "feed": "australia-news",
+      "url": "https://www.abc.net.au/news/2026-12-16/aboriginal-land-rights-act-nt-50-years-land-councils/107503982",
+      "title": "A hard fight and a powerful legacy: 50 years of the NT Land Rights Act",
+      "published": "2026-12-16T08:10:31+00:00",
       "revised": false,
-      "id": "4aaeb36d2c9b074c",
+      "id": "f526081234568768",
+      "reviewPriority": "A",
+      "batchSafe": true
+    },
+    {
+      "feed": "guardian-money",
+      "url": "https://www.theguardian.com/technology/2026/dec/16/what-to-do-if-your-data-is-caught-in-a-hack",
+      "title": "Be suspicious and change passwords: what to do if your data is caught in a hack",
+      "published": "2026-12-16T08:00:33+00:00",
+      "revised": false,
+      "id": "b5ecbb2caab9ad07",
+      "reviewPriority": "A",
+      "batchSafe": true
+    },
+    {
+      "feed": "france24",
+      "url": "https://www.france24.com/en/tv-shows/sports/20261216-paris-sg-eye-intercontinental-cup-double-as-mamelodi-sundowns-dream-of-upset",
+      "title": "Paris-SG eye Intercontinental Cup double as Mamelodi Sundowns dream of upset",
+      "published": "2026-12-16T07:12:28+00:00",
+      "revised": false,
+      "id": "2270f5462297ebff",
       "reviewPriority": "A",
       "batchSafe": true
     },
     {
       "feed": "bbc-business",
-      "url": "https://www.bbc.co.uk/news/articles/cqgklvze1lp2o?at_medium=RSS&at_campaign=rss",
-      "title": "Government to propose £150 fee on all households to fund BBC",
-      "published": "2026-12-16T07:59:26+00:00",
-      "revised": true,
-      "id": "1987ba945ffef6d5",
+      "url": "https://www.bbc.co.uk/news/articles/c6gm30dg29rlo?at_medium=RSS&at_campaign=rss",
+      "title": "The Range, Wilko and Homebase warn customer data accessed in latest cyber breach",
+      "published": "2026-12-16T10:05:00+00:00",
+      "revised": false,
+      "id": "0a60c9a8ded32920",
+      "reviewPriority": "A"
+    },
+    {
+      "feed": "cna",
+      "url": "https://www.channelnewsasia.com/singapore/pm-wong-first-visit-canada-bilateral-6720096",
+      "title": "PM Wong to make first visit to Canada from Dec 16 to 17, framework on future bilateral ties expected",
+      "published": "2026-12-16T10:00:14+00:00",
+      "revised": false,
+      "id": "5811b895fe2165b6",
+      "reviewPriority": "A",
+      "batchSafe": true
+    },
+    {
+      "feed": "phys-tech",
+      "url": "https://techxplore.com/news/2026-12-global-oil-crisis-supercharging-ev.html",
+      "title": "The global oil crisis is supercharging the EV transition—it's national policy that's pumping the brakes",
+      "published": "2026-12-16T10:00:06+00:00",
+      "revised": false,
+      "id": "a195867d8ebdaf8a",
+      "reviewPriority": "A",
+      "batchSafe": true
+    },
+    {
+      "feed": "australia-news",
+      "url": "https://www.abc.net.au/news/2026-12-16/australian-helps-indian-mine-rescue-operatio/107508716",
+      "title": "Australian joins Indian coalmine disaster rescue operation",
+      "published": "2026-12-16T09:46:07+00:00",
+      "revised": false,
+      "id": "90bdd4b20e38bdb3",
+      "reviewPriority": "S"
+    },
+    {
+      "feed": "phys-tech",
+      "url": "https://techxplore.com/news/2026-12-australia-christmas-harvest-chaos-supermarket.html",
+      "title": "Australia's Christmas harvest in chaos after supermarket cyberattack",
+      "published": "2026-12-16T09:40:04+00:00",
+      "revised": false,
+      "id": "2eeb832fcfddf5c8",
+      "reviewPriority": "A"
+    },
+    {
+      "feed": "australia-news",
+      "url": "https://www.abc.net.au/news/2026-12-16/stolen-data-from-woolworths-hack-allegedly-made-public/107505124",
+      "title": "Breaking: Woolworths says it has emergency court order as stolen data allegedly shared online",
+      "published": "2026-12-16T09:20:41+00:00",
+      "revised": false,
+      "id": "60dd61408e3f3a82",
+      "reviewPriority": "S"
+    },
+    {
+      "feed": "canada-news",
+      "url": "https://www.cbc.ca/news/world/ai-agents-private-investigators-dossiers-9.7463245?cmp=rss",
+      "title": "AI agents can now dig up everything from your home address to your secret affair, researchers say",
+      "published": "2026-12-16T09:00:00+00:00",
+      "revised": false,
+      "id": "c7d1694e7c45de50",
       "reviewPriority": "A"
     },
     {
@@ -37,52 +114,17 @@
       "published": "2026-12-16T07:52:41+00:00",
       "revised": false,
       "id": "ae09bf97ec4ca621",
-      "reviewPriority": "A"
+      "reviewPriority": "S"
     },
     {
-      "feed": "bbc-technology",
-      "url": "https://www.bbc.co.uk/news/articles/c804w0xqr0dqo?at_medium=RSS&at_campaign=rss",
-      "title": "Australian retail giant Woolworths says hacked websites will be down until next year",
-      "published": "2026-12-16T07:42:40+00:00",
+      "feed": "ars",
+      "url": "https://arstechnica.com/gadgets/2026/12/wikipedia-publishers-hardware-costs-tripled-as-ai-data-centers-drive-up-prices/",
+      "title": "Wikipedia’s AI woes: Hardware demand triples costs, while scraping strains servers",
+      "published": "2026-12-15T18:49:20+00:00",
       "revised": false,
-      "id": "1d4bf704f89bfd59",
-      "reviewPriority": "A"
-    },
-    {
-      "feed": "guardian-environment",
-      "url": "https://www.theguardian.com/environment/2026/dec/16/mp-deeply-disturbed-uk-no-plan-for-food-supply-disruptions",
-      "title": "MPs ‘deeply disturbed’ UK’s has no plan for food supply disruptions",
-      "published": "2026-12-16T07:00:31+00:00",
-      "revised": false,
-      "id": "d4334bddf8b8410e",
-      "reviewPriority": "A"
-    },
-    {
-      "feed": "npr",
-      "url": "https://www.npr.org/2026/12/16/nx-s1-6080847/russia-ukraine-prisoner-swap",
-      "title": "Russia and Ukraine say they've exchanged 500 prisoners from each side",
-      "published": "2026-12-16T06:48:18+00:00",
-      "revised": false,
-      "id": "06fcf04ca7e7d9a9",
-      "reviewPriority": "A"
-    },
-    {
-      "feed": "guardian-technology",
-      "url": "https://www.theguardian.com/technology/2026/dec/16/cyber-attacks-uk-bank-accounts-andy-burnham-warning",
-      "title": "British PM Andy Burnham warns cyber-attacks could cut off access to bank accounts",
-      "published": "2026-12-16T06:02:47+00:00",
-      "revised": false,
-      "id": "8dc1441169ad8661",
-      "reviewPriority": "A"
-    },
-    {
-      "feed": "phys-tech",
-      "url": "https://techxplore.com/news/2026-12-eu-unveils-boost-recycling-strategic.html",
-      "title": "EU unveils rules to boost recycling of strategic materials",
-      "published": "2026-12-15T20:40:03+00:00",
-      "revised": false,
-      "id": "c3701ffbe17cad22",
-      "reviewPriority": "A"
+      "id": "aa74797187b444ee",
+      "reviewPriority": "A",
+      "batchSafe": true
     }
   ],
   "seen": [
@@ -572,69 +614,22 @@
     "d4334bddf8b8410e",
     "06fcf04ca7e7d9a9",
     "8dc1441169ad8661",
-    "c3701ffbe17cad22"
+    "c3701ffbe17cad22",
+    "2ed19a7740355af5",
+    "f526081234568768",
+    "b5ecbb2caab9ad07",
+    "2270f5462297ebff",
+    "0a60c9a8ded32920",
+    "5811b895fe2165b6",
+    "a195867d8ebdaf8a",
+    "90bdd4b20e38bdb3",
+    "2eeb832fcfddf5c8",
+    "60dd61408e3f3a82",
+    "c7d1694e7c45de50",
+    "ae09bf97ec4ca621",
+    "aa74797187b444ee"
   ],
   "focusSlots": [
     "2026-12-16T16:00:00+08:00"
-  ],
-  "focus": {
-    "schema": "GND_FOCUS_V1",
-    "slots": [
-      "2026-12-16T16:00:00+08:00"
-    ],
-    "plannedFrom": "2026-12-16T07:00:00+08:00",
-    "asOf": "2026-12-16T08:12:44.780438+00:00",
-    "inboxAsOf": "2026-12-16T08:12:44.780438+00:00",
-    "reasons": [
-      "independent_incremental_check_required",
-      "source_coverage_gaps"
-    ],
-    "scopes": {
-      "分频道": [
-        "国际外交",
-        "战争安全",
-        "宏观",
-        "资本市场",
-        "商业企业",
-        "AI与软件",
-        "半导体与先进制造",
-        "能源与商品",
-        "科学前沿",
-        "医学与生命科学",
-        "环境与气候",
-        "社会与公共政策"
-      ],
-      "分地区": [
-        "全球",
-        "中国",
-        "北美",
-        "欧洲",
-        "日韩",
-        "东南亚",
-        "南亚",
-        "中东",
-        "非洲",
-        "拉美",
-        "大洋洲"
-      ],
-      "中国大陆三线": [
-        "政策",
-        "财经",
-        "民生与公共安全"
-      ]
-    },
-    "uncoveredScopes": {
-      "分频道": [],
-      "分地区": [],
-      "中国大陆三线": [
-        "政策",
-        "财经",
-        "民生与公共安全"
-      ]
-    },
-    "failedFeeds": {},
-    "priorityCount": 25,
-    "fallback": false,
-    "independentCoverageVerified": false
-  }
+  ]
 }
