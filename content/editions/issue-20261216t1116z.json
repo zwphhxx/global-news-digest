@@ -1,0 +1,288 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261216t1116z",
+  "publishedAt": "2026-12-16T11:17:00Z",
+  "windowStart": "2026-12-16T11:13:00Z",
+  "windowEnd": "2026-12-16T11:16:00Z",
+  "label": "北京时间12月16日19时16分重大补报",
+  "counts": {
+    "S": 1,
+    "A": 1,
+    "B": 0,
+    "C": 0
+  },
+  "total": 2,
+  "story_ids": [
+    "yemen-western-escalation-displacement-400000-20261211",
+    "jerusalem-anti-arab-riot-police-task-force-20261216"
+  ],
+  "stories": [
+    {
+      "id": "yemen-western-escalation-displacement-400000-20261211",
+      "level": "S",
+      "channel": "冲突与人道危机",
+      "region": "中东",
+      "title": "也门西部战事致逾40万人流离失所，塔伊兹援助通道收窄",
+      "summary": "国际移民组织12月11日表示，也门西部战事升级以来已有逾40万人流离失所，11月单月新增77,163人；塔伊兹、拉赫季和荷台达是主要迁出地。IOM 12月8日快照记录的累计值为398,224人，较后续新闻稿略低，属于统计截止日与后续修订差异。联合国儿童基金会和美联社分别确认大规模迁移、医疗与援助通道受压，但具体伤亡仍受交战方信息和统计覆盖限制。",
+      "source": "国际移民组织位移追踪矩阵",
+      "url": "https://yemen.un.org/en/327584-iom-yemen-yemen-displacement-tops-400000-humanitarian-access-narrows",
+      "reported": "2026-12-11",
+      "reportedAt": "2026-12-11T12:00:00Z",
+      "event": "2026-12-11",
+      "topic": {
+        "id": "yemen-western-escalation-2026",
+        "label": "也门西部战事与人道危机"
+      },
+      "sources": [
+        {
+          "name": "IOM也门位移快照（12月8日）",
+          "url": "https://dtm.iom.int/reports/yemen-displacement-snapshot-8-december-2026?close=true"
+        },
+        {
+          "name": "UNICEF也门人道局势更新第3期",
+          "url": "https://www.unicef.org/yemen/media/12821/file/UNICEF%20YCO%20Flash%20Update_-_November_December%202026%20.pdf.pdf"
+        },
+        {
+          "name": "美联社也门战事报道",
+          "url": "https://apnews.com/article/f03f37209ff8d72b30ebb10b2fc0210a"
+        }
+      ],
+      "sections": [
+        {
+          "title": "逾40万是滚动统计，不是单日逃离人数",
+          "paragraphs": [
+            "IOM 12月11日新闻稿称，自也门西部敌对行动升级以来，已有逾40万人被迫离开住所；其中11月新增77,163人，不少家庭经历重复迁移。主要迁出地为塔伊兹、拉赫季和荷台达，新闻稿给出的占比分别为61%、27%和11%。",
+            "IOM位移追踪矩阵12月8日快照记录，自6月升级以来累计398,224人流离失所，其中8月1日至12月8日为397,168人。UNICEF截至11月29日记录约37.8万人。三组数字的统计截止日不同，后续新闻稿以“逾40万”概括最新规模，不能把差额写成同一时点的相互矛盾。"
+          ],
+          "sourceUrls": [
+            "https://yemen.un.org/en/327584-iom-yemen-yemen-displacement-tops-400000-humanitarian-access-narrows",
+            "https://dtm.iom.int/reports/yemen-displacement-snapshot-8-december-2026?close=true",
+            "https://www.unicef.org/yemen/media/12821/file/UNICEF%20YCO%20Flash%20Update_-_November_December%202026%20.pdf.pdf"
+          ]
+        },
+        {
+          "title": "塔伊兹和拉赫季承受最直接的接纳与通行压力",
+          "paragraphs": [
+            "IOM称，塔伊兹通往外部的关键道路关闭，替代路线不安全，援助和商业物资运输受限；食品、燃料和水价上涨。拉赫季拉斯阿拉和图尔巴哈周边战事近期加剧，更多家庭向图班及亚丁方向迁移，接纳点与医疗服务承压。",
+            "UNICEF报告称，塔伊兹、拉赫季和亚丁接纳了约87%的新增流离失所人口；塔伊兹供水仅能覆盖约一成需求。美联社独立报道确认也门战事重新升级、已有数百人死亡和大规模迁移，但没有独立核定IOM全部户级记录。"
+          ],
+          "sourceUrls": [
+            "https://yemen.un.org/en/327584-iom-yemen-yemen-displacement-tops-400000-humanitarian-access-narrows",
+            "https://www.unicef.org/yemen/media/12821/file/UNICEF%20YCO%20Flash%20Update_-_November_December%202026%20.pdf.pdf",
+            "https://apnews.com/article/f03f37209ff8d72b30ebb10b2fc0210a"
+          ]
+        },
+        {
+          "title": "援助能力下降是当前影响边界",
+          "paragraphs": [
+            "也门全国约2,230万人需要人道援助和保护，1,830万人面临严重粮食不安全。IOM称需要4,500万美元维持和扩大紧急响应；联合国此前披露，2026年也门人道响应计划获得的资金不足所需21.6亿美元的四分之一。",
+            "这些全国性需求不能全部归因于本轮战事；本轮可直接确认的增量是西部地区逾40万人的迁移、道路受限和接纳地服务进一步紧张。后续应以IOM更新快照、可核验的平民伤亡、道路恢复及资金到位情况为准。"
+          ],
+          "sourceUrls": [
+            "https://yemen.un.org/en/327584-iom-yemen-yemen-displacement-tops-400000-humanitarian-access-narrows",
+            "https://yemen.un.org/en/326913-joint-statement-humanitarian-organizations"
+          ]
+        }
+      ],
+      "details": [
+        "IOM最新公开口径为逾40万人流离失所，11月单月新增77,163人。",
+        "12月8日DTM快照为398,224人，差异来自统计截止日与滚动修订。",
+        "塔伊兹、拉赫季和亚丁承受主要迁移与服务压力，塔伊兹援助通道明显受限。",
+        "全国人道需求规模更大，但不能全部归因于本轮西部战事。"
+      ],
+      "crossWindow": true,
+      "update": "IOM把本轮西部战事造成的累计流离失所规模上调至逾40万人，并披露11月增量和地区分布。",
+      "status": "迁移仍在继续，塔伊兹通行受限，拉赫季接纳地承压，援助资金明显不足。",
+      "watch": "关注IOM后续位移快照、塔伊兹道路和供应恢复、拉赫季新增迁移、可独立核验的平民伤亡及援助资金到位。",
+      "background": "也门长期内战已造成约520万人处于境内流离失所状态；本稿的逾40万人仅指2026年西部战事升级后的新增迁移。",
+      "why": "数十万人在数月内迁移并集中涌入基础服务薄弱地区，已形成跨省人道与公共卫生风险。",
+      "impactScope": "直接涉及自6月以来因西部战事迁移的人群，重点在塔伊兹、拉赫季、亚丁和荷台达；不等同于也门全部既有流离失所人口。",
+      "impact": "短期风险包括住所、食物、饮水、燃料和医疗不足，以及援助路线中断；现有数据不能精确代表未被DTM覆盖的人群。",
+      "evidence": "IOM新闻稿和DTM快照给出不同截止日的位移数字，UNICEF报告交叉确认地区分布与服务缺口；美联社独立确认战事与人道后果，但未独立复核全部位移记录。",
+      "contextSources": {
+        "background": [
+          "https://www.unhcr.org/sites/default/files/docs/default/2026-11/mid-year-trends-report-2026.pdf"
+        ],
+        "why": [
+          "https://yemen.un.org/en/327584-iom-yemen-yemen-displacement-tops-400000-humanitarian-access-narrows",
+          "https://www.unicef.org/yemen/media/12821/file/UNICEF%20YCO%20Flash%20Update_-_November_December%202026%20.pdf.pdf"
+        ],
+        "impactScope": [
+          "https://dtm.iom.int/reports/yemen-displacement-snapshot-8-december-2026?close=true"
+        ],
+        "impact": [
+          "https://www.unicef.org/yemen/media/12821/file/UNICEF%20YCO%20Flash%20Update_-_November_December%202026%20.pdf.pdf"
+        ],
+        "evidence": [
+          "https://yemen.un.org/en/327584-iom-yemen-yemen-displacement-tops-400000-humanitarian-access-narrows",
+          "https://dtm.iom.int/reports/yemen-displacement-snapshot-8-december-2026?close=true",
+          "https://apnews.com/article/f03f37209ff8d72b30ebb10b2fc0210a"
+        ]
+      },
+      "frontPage": {
+        "scope": "global",
+        "reason": "逾40万人新增流离失所且援助通道收窄，构成跨地区重大人道与公共安全事件。",
+        "material": true,
+        "systemic": true
+      },
+      "glossary": [
+        {
+          "term": "境内流离失所者",
+          "aliases": [
+            "国内流离失所者",
+            "IDP"
+          ],
+          "definition": "因冲突、暴力或灾害被迫离开住所，但没有跨越国际边界的人。",
+          "url": "https://zh.wikipedia.org/wiki/%E5%9B%BD%E5%86%85%E6%B5%81%E7%A6%BB%E5%A4%B1%E6%89%80%E8%80%85"
+        }
+      ],
+      "photo": {
+        "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/City%20of%20Taiz%2C%20Yemen.jpg?width=960",
+        "label": "资料图 · 也门塔伊兹市区，非本轮迁移现场",
+        "credit": "Rod Waddington",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:City_of_Taiz,_Yemen.jpg",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+        "kind": "reference-photo",
+        "alt": "资料图：也门塔伊兹市区建筑与山地景观，非本轮迁移现场"
+      }
+    },
+    {
+      "id": "jerusalem-anti-arab-riot-police-task-force-20261216",
+      "level": "A",
+      "channel": "政治与社会",
+      "region": "中东",
+      "title": "耶路撒冷反政府示威者袭击阿拉伯司机，警方成立专案组",
+      "summary": "12月15日晚，反对以色列新政府的示威者在耶路撒冷入口封路，并攻击被识别为阿拉伯人的司机和车辆。总理加迪·艾森科特称事件具有种族主义性质并越过红线；警方12月16日表示已拘留4人，并成立专案组分析影像和证词、追查袭击警察与平民者。早间国际报道只提到1人因袭警被捕，后续本地警方通报把拘留人数更新为4人。",
+      "source": "以色列警方通报及独立报道",
+      "url": "https://www.euronews.com/2026/12/16/israels-pm-gadi-eisenkot-vows-crackdown-on-racist-violence-against-arab-citizens",
+      "reported": "2026-12-16",
+      "reportedAt": "2026-12-16T08:01:00Z",
+      "event": "2026-12-15",
+      "topic": {
+        "id": "israel-post-election-protests-2026",
+        "label": "以色列新政府与反政府示威"
+      },
+      "sources": [
+        {
+          "name": "The Times of Israel现场与警方更新",
+          "url": "https://www.timesofisrael.com/liveblog-december-16-2026/"
+        }
+      ],
+      "sections": [
+        {
+          "title": "封路抗议升级为针对平民的暴力",
+          "paragraphs": [
+            "欧洲新闻台综合报道和以色列本地媒体均称，示威者12月15日晚在耶路撒冷入口封锁道路、向路人投掷物品，并围堵或攻击被认作阿拉伯人的司机；现场还出现“阿拉伯人去死”等口号。报道另提到12月12日特拉维夫示威也发生针对阿拉伯司机的威胁。",
+            "现有公开资料能确认车辆受损、司机遭袭和警方使用水炮清路，但没有可靠证据显示本次事件造成死亡或大规模重伤。本稿因此按A级社会与政治暴力事件处理，不把政治人物的定性扩展为已完成司法认定。"
+          ],
+          "sourceUrls": [
+            "https://www.euronews.com/2026/12/16/israels-pm-gadi-eisenkot-vows-crackdown-on-racist-violence-against-arab-citizens",
+            "https://www.timesofisrael.com/liveblog-december-16-2026/"
+          ]
+        },
+        {
+          "title": "警方后续通报把拘留人数更新为4人",
+          "paragraphs": [
+            "欧洲新闻台在北京时间12月16日16时01分发布的报道引述警方称，1人因袭击警察被捕。The Times of Israel随后引述警方更新称，4名因袭击警察和平民被拘留者将接受延押听证，专案组将分析录像和证词，识别并起诉其他涉事者。",
+            "这两个数字不是同一截止时点。当前可确认的是至少4人被拘留，不能据此推断4人均已被正式起诉或定罪；案件仍处于身份识别、讯问和延押程序。"
+          ],
+          "sourceUrls": [
+            "https://www.euronews.com/2026/12/16/israels-pm-gadi-eisenkot-vows-crackdown-on-racist-violence-against-arab-citizens",
+            "https://www.timesofisrael.com/liveblog-december-16-2026/"
+          ]
+        },
+        {
+          "title": "政府强硬表态不等于暴力风险已经解除",
+          "paragraphs": [
+            "艾森科特称耶路撒冷的种族主义事件越过红线，公共安全部长亚伊尔·戈兰表示将动用法律和行动手段制止暴力。警方成立专案组说明执法已从现场清障转向事后识别与追责。",
+            "直接风险集中在阿拉伯公民、经过示威路段的司机和平民，以及警察与公共交通秩序。后续观察重点是是否出现更多经核实的袭击、伤亡、逮捕与起诉，以及抗议组织者和政治人物是否采取实际降温措施。"
+          ],
+          "sourceUrls": [
+            "https://www.euronews.com/2026/12/16/israels-pm-gadi-eisenkot-vows-crackdown-on-racist-violence-against-arab-citizens",
+            "https://www.timesofisrael.com/liveblog-december-16-2026/"
+          ]
+        }
+      ],
+      "details": [
+        "示威者在耶路撒冷入口封路，并袭击被识别为阿拉伯人的司机和车辆。",
+        "警方使用水炮清路，后续通报称4人被拘留并成立专案组。",
+        "国际报道中的1人被捕是较早时点，不能与后续4人数字混作矛盾。",
+        "目前没有可靠证据显示本次事件造成死亡或大规模重伤。"
+      ],
+      "crossWindow": true,
+      "update": "警方把拘留人数更新为4人并成立专案组，政府公开承认示威中出现针对阿拉伯公民的种族主义暴力。",
+      "status": "现场道路已恢复，4名被拘留者进入延押程序，警方继续识别其他涉事者。",
+      "watch": "关注新增伤亡、逮捕和正式起诉，以及后续示威是否继续针对阿拉伯公民和公共道路。",
+      "background": "新政府依赖阿拉伯政党支持组阁，前总理内塔尼亚胡阵营质疑其合法性并号召大规模抗议。",
+      "why": "政治抗议转化为按族群识别并袭击平民，会同时放大公共安全、族群关系和政治稳定风险。",
+      "impactScope": "直接涉及耶路撒冷和特拉维夫示威路段的阿拉伯公民、司机、路人及执勤警察；没有证据支持扩大为全国性持续骚乱。",
+      "impact": "短期风险是模仿性袭击、道路中断和族群紧张升级；政府表态和专案调查尚不能证明风险已经解除。",
+      "evidence": "欧洲新闻台记录总理与警方较早口径；The Times of Israel依据警方更新确认4人被拘留、专案组成立和针对阿拉伯司机的袭击，两者时间差解释了拘留数字变化。",
+      "contextSources": {
+        "background": [
+          "https://www.euronews.com/2026/12/16/israels-pm-gadi-eisenkot-vows-crackdown-on-racist-violence-against-arab-citizens"
+        ],
+        "why": [
+          "https://www.euronews.com/2026/12/16/israels-pm-gadi-eisenkot-vows-crackdown-on-racist-violence-against-arab-citizens",
+          "https://www.timesofisrael.com/liveblog-december-16-2026/"
+        ],
+        "impactScope": [
+          "https://www.timesofisrael.com/liveblog-december-16-2026/"
+        ],
+        "impact": [
+          "https://www.timesofisrael.com/liveblog-december-16-2026/"
+        ],
+        "evidence": [
+          "https://www.euronews.com/2026/12/16/israels-pm-gadi-eisenkot-vows-crackdown-on-racist-violence-against-arab-citizens",
+          "https://www.timesofisrael.com/liveblog-december-16-2026/"
+        ]
+      },
+      "frontPage": {
+        "scope": "regional",
+        "reason": "反政府示威出现针对阿拉伯平民的暴力并触发专项调查，但尚无大规模伤亡证据。",
+        "material": true,
+        "systemic": false
+      },
+      "glossary": [
+        {
+          "term": "阿拉伯裔以色列人",
+          "aliases": [
+            "以色列阿拉伯人",
+            "Arab citizens of Israel"
+          ],
+          "definition": "拥有以色列国籍、主要以阿拉伯语为母语的群体，包括穆斯林、基督徒、德鲁兹人等不同社群。",
+          "url": "https://zh.wikipedia.org/wiki/%E4%BB%A5%E8%89%B2%E5%88%97%E9%98%BF%E6%8B%89%E4%BC%AF%E4%BA%BA"
+        }
+      ],
+      "photo": {
+        "url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/Against%20Netanyahu%201.jpg?width=960",
+        "label": "资料图 · 2024年耶路撒冷总理办公室附近的反内塔尼亚胡示威，非本次事件现场",
+        "credit": "David Shay",
+        "creditUrl": "https://commons.wikimedia.org/wiki/File:Against_Netanyahu_1.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "kind": "reference-photo",
+        "alt": "资料图：耶路撒冷总理办公室附近的抗议人群，非本次事件现场"
+      }
+    }
+  ],
+  "crossWindowCount": 2,
+  "coverage": {
+    "mode": "partial",
+    "reason": "批次49783172522共8条候选；也门流离失所与耶路撒冷针对阿拉伯平民的暴力构成S/A级增量。基辅袭击及换俘已刊，澳大利亚线上报案渠道暂停因替代渠道可用且未确认数据泄露降级，访谈和分析类候选未形成重大硬新闻增量。",
+    "rolling72h": {
+      "status": "partial",
+      "checkedAt": "2026-12-16T11:16:00Z",
+      "unresolved": [
+        "也门流离失所数字仍随IOM滚动统计修订，部分地区可能未被完整覆盖",
+        "耶路撒冷示威的其他涉事者身份、伤情与起诉结果仍待警方和法院确认"
+      ]
+    },
+    "watermarkAdvanced": false
+  },
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 2
+  }
+}
