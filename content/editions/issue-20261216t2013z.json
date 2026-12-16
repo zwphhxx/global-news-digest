@@ -1,0 +1,41 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261216t2013z",
+  "windowStart": "2026-12-16T19:17:00+00:00",
+  "windowEnd": "2026-12-16T20:13:00+00:00",
+  "publishedAt": "2026-12-16T20:13:51.840938+00:00",
+  "label": "12月17日 04:13",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 1,
+    "C": 0
+  },
+  "total": 1,
+  "story_ids": [
+    "brief-649cda9eb100c242"
+  ],
+  "stories": [
+    {
+      "title": "加拿大第三季度人口仅增0.1%，为同期第二低增速",
+      "summary": "加拿大统计局估算，截至10月1日全国人口为41,859,936人，较7月1日增加61,529人，第三季度增长0.1%，为1946年有可比数据以来同期第二低。非永久居民同期减少至2,712,591人，新移民则增至127,889人。",
+      "source": "CBC News",
+      "channel": "宏观经济",
+      "region": "北美",
+      "crossWindow": false,
+      "id": "brief-649cda9eb100c242",
+      "level": "B",
+      "url": "https://www.cbc.ca/news/business/canada-population-growth-second-slowest-9.7464244?cmp=rss",
+      "sources": [
+        {
+          "label": "CBC News",
+          "url": "https://www.cbc.ca/news/business/canada-population-growth-second-slowest-9.7464244?cmp=rss"
+        }
+      ]
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 1
+  }
+}
