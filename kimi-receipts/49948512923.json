@@ -1,13 +1,43 @@
 {
   "batch": "49948512923",
   "leads": {
-    "9a3c9d978e4c275f": {},
-    "9959c467125c959a": {},
-    "0314d2290c952ccc": {},
-    "4d3b1eb9cb4a73b9": {},
-    "4bc8e724831b16af": {},
-    "1d58e3d292d38c55": {}
+    "9a3c9d978e4c275f": {
+      "attempts": 1,
+      "nextAt": "2026-12-17T04:34:51.533322+00:00",
+      "status": "retry",
+      "reason": "search_no_completed_sources"
+    },
+    "9959c467125c959a": {
+      "attempts": 1,
+      "nextAt": "2026-12-17T04:34:51.533322+00:00",
+      "status": "held_insufficient_evidence",
+      "reason": "cross_source_or_editorial_gate"
+    },
+    "0314d2290c952ccc": {
+      "attempts": 1,
+      "nextAt": "2026-12-17T04:34:51.533322+00:00",
+      "status": "retry",
+      "reason": "search_no_completed_sources"
+    },
+    "4d3b1eb9cb4a73b9": {
+      "attempts": 1,
+      "nextAt": "2026-12-17T04:34:51.533322+00:00",
+      "status": "retry",
+      "reason": "search_no_completed_sources"
+    },
+    "4bc8e724831b16af": {
+      "attempts": 1,
+      "nextAt": "2026-12-17T04:34:51.533322+00:00",
+      "status": "retry",
+      "reason": "search_no_completed_sources"
+    },
+    "1d58e3d292d38c55": {
+      "attempts": 1,
+      "nextAt": "2026-12-17T04:34:51.533322+00:00",
+      "status": "retry",
+      "reason": "search_no_completed_sources"
+    }
   },
   "focus": {},
-  "checkedAt": "2026-12-17T02:24:40.194183+00:00"
+  "checkedAt": "2026-12-17T04:04:51.533322+00:00"
 }
