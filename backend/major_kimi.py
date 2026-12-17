@@ -86,25 +86,82 @@ def read_original(url):
         return None
 
 
-def verify(lead, archive, now, *, discover=search, fetch=read_original, model=ask):
-    h = host(lead['url'])
-    urls = discover({'lead': lead['title'], 'date':lead['published'], 'origin':lead['url'],
-                    'find':'actual new fact, original statement and independent corroboration; locate articles, not homepages'},
-                    'major-search')
-    docs = []
-    for url in list(dict.fromkeys(url for url in [lead['url'], *urls] if host(url)))[:10]:
+STOP_WORDS = frozenset("about says said report reports confirms after under could would hours today first related this with from will their amid what that news over into all new year press release updates statement according".split())
+
+
+def title_terms(title):
+    result = {term for term in re.findall(r"[^\W_]{4,}",title.casefold()) if term not in STOP_WORDS}
+    for run in re.findall(r"[\u3400-\u9fff]{3,}",title):
+        result.discard(run)
+        result.update(run[i:i+3] for i in range(len(run)-2))
+    return result
+
+
+def matching_inbox(lead, rows):
+    """High-precision discovery only; title agreement never qualifies a story."""
+    terms = title_terms(lead["title"])
+    lead_time = timestamp(lead["published"])
+    ranked = []
+    for row in rows:
+        try:
+            url = row["url"]
+            domain = host(url)
+            token_set = title_terms(row["title"])
+            overlap = len(terms & token_set)
+            if not domain or url == lead["url"] or overlap < 3 or overlap*2 < min(len(terms),len(token_set)):
+                continue
+            gap = abs(timestamp(row["published"])-lead_time)
+            if gap <= timedelta(hours=24):
+                ranked.append((-overlap,gap,url,domain))
+        except (KeyError,TypeError,ValueError,AttributeError):
+            continue
+    chosen, seen = [], set()
+    for _,_,url,domain in sorted(ranked):
+        if domain not in seen:
+            seen.add(domain)
+            chosen.append(url)
+        if len(chosen) == 5:
+            break
+    return chosen
+
+
+def originals(urls, now, fetch, already=None):
+    result, seen = [], set()
+    cache = already if already is not None else {}
+    for url in list(dict.fromkeys(url for url in urls if host(url)))[:10]:
         domain = host(url)
-        if not domain or sum(d['domain'] == domain for d in docs) >= 1:
+        primary = domain in OFFICIAL
+        if domain in seen or sum((doc['domain'] in OFFICIAL) == primary for doc in result) >= 3:
             continue
-        if sum((d['domain'] in OFFICIAL) == (domain in OFFICIAL) for d in docs) >= 3:
-            continue
-        evidence = fetch(url)
+        if url not in cache:
+            cache[url] = fetch(url)
+        evidence = cache[url]
         if not evidence or not now-timedelta(days=4) <= timestamp(evidence[1]) <= now:
             continue
-        docs.append(dict(url=url, domain=domain, role='official' if domain in OFFICIAL else 'independent',
-                         body=evidence[0], date=evidence[1]))
-    if {d['role'] for d in docs} != {'official','independent'}:
-        return None
+        seen.add(domain)
+        result.append(dict(url=url, domain=domain, role='official' if primary else 'independent',
+                           body=evidence[0], date=evidence[1]))
+    return result
+
+
+def distinct_roles(docs):
+    return {d['role'] for d in docs} == {'official','independent'}
+
+
+def verify(lead, archive, now, *, inbox=(), discover=search, fetch=read_original, model=ask):
+    cache = {}
+    lined_up = matching_inbox(lead, inbox) if inbox else []
+    choices = [lead['url'],*lined_up]
+    docs = originals(choices, now, fetch, cache) if lined_up else []
+    if distinct_roles(docs):
+        print("GND_KIMI_DISCOVERY vetted_feed_pair_originals", flush=True)
+    else:
+        urls = discover({'lead': lead['title'], 'date':lead['published'], 'origin':lead['url'],
+                        'find':'actual new fact, original statement and independent corroboration; locate articles, not homepages'},
+                        'major-search')
+        docs = originals([lead['url'],*urls,*lined_up], now, fetch, cache)
+        if not distinct_roles(docs):
+            return None
     recent = [{'title': s['title'], 'summary': s['summary'], 'eventIdentity': s.get('eventIdentity')}
               for e in archive[:60] for s in e['stories'] if s['level'] in 'SA'][:100]
     topics = topic_catalog()

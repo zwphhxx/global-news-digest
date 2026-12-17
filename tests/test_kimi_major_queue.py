@@ -87,3 +87,39 @@ class TestMajorQueue(TestCase):
             discover=lambda *_:[A,B,'https://evil.example/'],
             fetch=lambda url:(QUOTE,DAY) if url==A else (SECOND,(NOW-timedelta(hours=8)).isoformat())))
         self.assertEqual({r['url'] for r in rows},{A})
+
+    def test_vetted_same_batch_pair_bypasses_search_but_not_editorial_review(self):
+        from backend.major_kimi import matching_inbox
+        vetted = dict(LEAD,url=A,published=(NOW-timedelta(minutes=3)).isoformat())
+        stale = dict(vetted,published=(NOW-timedelta(hours=25)).isoformat())
+        self.assertEqual(matching_inbox(LEAD,[stale,dict(vetted,url="https://evil.example/")]),[])
+        self.assertEqual(matching_inbox(LEAD,[vetted]),[A])
+        def fetch(url):
+            return ((QUOTE if url==A else SECOND),DAY)
+        calls=[]
+        def no_search(*_):
+            self.fail("Search must not be called after reading a vetted pair")
+        def draft(fields,*_):
+            calls.append(fields)
+            return DRAFT if 'official' in fields else dict(REVIEW,independent=False)
+        with patch('backend.major_kimi.topic_catalog',return_value={}):
+            self.assertIsNone(verify(LEAD,[],NOW,inbox=[vetted],discover=no_search,fetch=fetch,model=draft))
+        self.assertEqual(len(calls),2)
+
+    def test_artifact_only_from_same_repo_main_reading_workflow(self):
+        from backend.kimi_queue import reading_candidates
+        repo='owner/repo'; batch='49939085773'
+        path='.github/workflows/reading-inbox.yml'
+        job=dict(id=int(batch),status='completed',head_branch='main',path=path,head_repository={'full_name':repo})
+        artifact=dict(name=f'editorial-inbox-{batch}-1',expired=False,size_in_bytes=800)
+        row=dict(LEAD)
+        def download(*args):
+            (Path(args[-1])/'inbox.json').write_text(json.dumps(dict(asOf=DAY,candidates=[row])))
+        with patch("backend.kimi_queue.gh_api",side_effect=[job,{'artifacts':[artifact]}]), \
+             patch("backend.kimi_queue.run",side_effect=download) as gh:
+            self.assertEqual(reading_candidates(batch,DAY,repo),[row])
+            self.assertEqual(gh.call_count,1)
+        for invalid in [dict(job,head_branch='pr'),dict(job,path='different'),dict(job,head_repository={'full_name':'fork/repo'})]:
+            with patch("backend.kimi_queue.gh_api",return_value=invalid), patch("backend.kimi_queue.run") as gh:
+                self.assertEqual(reading_candidates(batch,DAY,repo),[])
+                gh.assert_not_called()

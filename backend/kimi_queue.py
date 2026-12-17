@@ -2,6 +2,7 @@
 import json
 import os
 from pathlib import Path
+from tempfile import TemporaryDirectory
 import re
 import subprocess
 from datetime import datetime, timedelta, timezone
@@ -92,6 +93,38 @@ def submit(frozen):
         text=True,check=True,timeout=30)
 
 
+def reading_candidates(batch, lead_time, repo):
+    """Read only the exact, completed main-branch Reading-desk inbox artifact."""
+    if not isinstance(batch,str) or not re.fullmatch(r"[0-9]{5,20}",batch):
+        return []
+    try:
+        job = gh_api(f"actions/runs/{batch}")
+        if (str(job.get("id")) != batch or job.get("status") != "completed"
+            or job.get("head_branch") != "main"
+            or job.get("path") != ".github/workflows/reading-inbox.yml"
+            or job.get("head_repository",{}).get("full_name") != repo):
+            return []
+        name = f"editorial-inbox-{batch}-1"
+        artifacts = gh_api(f"actions/runs/{batch}/artifacts?per_page=40").get("artifacts",[])
+        candidates = [row for row in artifacts if row.get("name") == name
+                      and row.get("expired") is False
+                      and 0 < row.get("size_in_bytes",0) <= 1_000_000]
+        if len(candidates) != 1:
+            return []
+        with TemporaryDirectory() as tmp:
+            run("gh","run","download",batch,"--repo",repo,"--name",name,"--dir",tmp)
+            file = Path(tmp)/"inbox.json"
+            if file.is_symlink() or not file.is_file() or file.stat().st_size > 1_000_000:
+                return []
+            data = json.loads(file.read_bytes())
+        if abs(timestamp(data["asOf"])-timestamp(lead_time)) > timedelta(days=2):
+            return []
+        rows = data["candidates"]
+        return [row for row in rows[:100] if valid_lead(row)]
+    except (*FAILURES,subprocess.SubprocessError):
+        return []
+
+
 def failure_code(error):
     return error.code if isinstance(error, DiscoveryError) else type(error).__name__
 
@@ -121,6 +154,7 @@ def main():
     except FAILURES:
         public = {}
     took=0
+    inbox_cache={}
     busy = publisher_busy()
     stats=dict(packets=len(backlog),attempted=0,supported=0,published=0,newPublished=0,
                duplicate=0,pending=0,retry=0,needsReview=0,invalid=0,focusSearchesFinished=0)
@@ -189,7 +223,9 @@ def main():
             state['attempts']=state.get('attempts',0)+1
             state['nextAt']=(now+timedelta(minutes=30*state['attempts'])).isoformat()
             try:
-                story=verify(row,archive,now)
+                if batch not in inbox_cache:
+                    inbox_cache[batch]=reading_candidates(batch,row['published'],os.environ['GITHUB_REPOSITORY'])
+                story=verify(row,archive,now,inbox=[*inbox_cache[batch],*rows.values()])
                 if not story:
                     state.update(status='held_insufficient_evidence',reason='cross_source_or_editorial_gate')
                     continue
