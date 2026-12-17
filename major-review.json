@@ -1,191 +1,15 @@
 {
   "test": false,
-  "batch": "50123159552",
+  "batch": "50130359006",
   "leads": [
     {
-      "feed": "canada-business",
-      "url": "https://www.cbc.ca/news/canada/montreal/transat-fuel-costs-9.7465717?cmp=rss",
-      "title": "Transat casts doubt on its survival after posting $358M annual loss",
-      "published": "2026-12-17T18:04:20+00:00",
+      "feed": "france24-es",
+      "url": "https://www.france24.com/es/video/20261217-congreso-de-argentina-suspende-las-primarias-de-2027-en-una-reforma-electoral-impulsada-por-milei",
+      "title": "Congreso de Argentina suspende las primarias de 2027 en una reforma electoral impulsada por Milei",
+      "published": "2026-12-17T17:55:32+00:00",
       "revised": false,
-      "id": "342bdec509377a18",
+      "id": "9f4c3f0ac9cda7ab",
       "reviewPriority": "A"
-    },
-    {
-      "feed": "canada-news",
-      "url": "https://www.cbc.ca/news/politics/hoekstra-carney-trump-tariffs-january-threat-9.7465697?cmp=rss",
-      "title": "Canada should take Trump's Jan. 1 tariff threat on autos 'very seriously': U.S. ambassador",
-      "published": "2026-12-17T17:50:17+00:00",
-      "revised": false,
-      "id": "0dcaa09d08fbc579",
-      "reviewPriority": "A"
-    },
-    {
-      "feed": "bbc-world-us_and_canada",
-      "url": "https://www.bbc.co.uk/news/videos/cm4gnnwg22qvo?at_medium=RSS&at_campaign=rss",
-      "title": "Here's what's next for Trump after the House overrides his Epstein veto",
-      "published": "2026-12-17T17:48:48+00:00",
-      "revised": false,
-      "id": "18b1e4aefbec8e71",
-      "reviewPriority": "A",
-      "batchSafe": true
-    },
-    {
-      "feed": "bbc-world",
-      "url": "https://www.bbc.co.uk/news/articles/cqx2eegnde7zo?at_medium=RSS&at_campaign=rss",
-      "title": "Nigeria hit by nationwide blackouts after power grid collapse",
-      "published": "2026-12-17T17:46:04+00:00",
-      "revised": true,
-      "id": "4ba62b908da092e8",
-      "reviewPriority": "S"
-    },
-    {
-      "feed": "cna",
-      "url": "https://www.channelnewsasia.com/business/exclusive-us-state-department-takes-some-systems-offline-following-potential-security-incident-internal-memo-shows-6723776",
-      "title": "Exclusive-US State Department takes some systems offline following 'potential security incident,' internal memo shows",
-      "published": "2026-12-17T17:32:15+00:00",
-      "revised": false,
-      "id": "e43582edceccd25e",
-      "reviewPriority": "A"
-    },
-    {
-      "feed": "google",
-      "url": "https://blog.google/products-and-platforms/platforms/google-play/2026-wrapped/",
-      "title": "Google Play introduced more ways to reach, build, and grow in 2026.",
-      "published": "2026-12-17T17:00:00+00:00",
-      "revised": false,
-      "id": "928a1ed3c9815343",
-      "reviewPriority": "A",
-      "batchSafe": true
-    },
-    {
-      "feed": "openai",
-      "url": "https://openai.com/index/global-post-election-report",
-      "title": "Global post-election report",
-      "published": "2026-12-17T17:00:00+00:00",
-      "revised": false,
-      "id": "87588e29dd0215bb",
-      "reviewPriority": "A",
-      "batchSafe": true
-    },
-    {
-      "feed": "bbc-science_and_environment",
-      "url": "https://www.bbc.co.uk/sounds/play/w3ct978r?at_medium=RSS&at_campaign=rss",
-      "title": "BBC Inside Science",
-      "published": "2026-12-17T17:00:00+00:00",
-      "revised": false,
-      "id": "97507544ee099f83",
-      "reviewPriority": "A",
-      "batchSafe": true
-    },
-    {
-      "feed": "wired",
-      "url": "https://www.wired.com/story/anthropic-wants-to-solve-biology-it-needs-scientists-help/",
-      "title": "Anthropic Wants to Solve Biology. It Needs Scientists’ Help",
-      "published": "2026-12-17T17:00:00+00:00",
-      "revised": false,
-      "id": "2c7b0626cba381ef",
-      "reviewPriority": "A",
-      "batchSafe": true
-    },
-    {
-      "feed": "aws-ml",
-      "url": "https://aws.amazon.com/blogs/machine-learning/where-to-split-large-models-across-gpu-nodes-part-1-training/",
-      "title": "Where to split large models across GPU nodes, Part 1: Training",
-      "published": "2026-12-17T16:07:20+00:00",
-      "revised": false,
-      "id": "ac09c0cdcee745b2",
-      "reviewPriority": "A",
-      "batchSafe": true
-    },
-    {
-      "feed": "aws-ml",
-      "url": "https://aws.amazon.com/blogs/machine-learning/where-to-split-large-models-across-gpu-nodes-part-2-inference/",
-      "title": "Where to split large models across GPU nodes, Part 2: Inference",
-      "published": "2026-12-17T16:07:06+00:00",
-      "revised": false,
-      "id": "41b3cfc5604a7ac8",
-      "reviewPriority": "A",
-      "batchSafe": true
-    },
-    {
-      "feed": "aws-ml",
-      "url": "https://aws.amazon.com/blogs/machine-learning/from-baseline-to-best-model-customizing-and-hosting-models-with-sagemaker-ai-optimizer/",
-      "title": "From baseline to best model: Customizing and hosting models with SageMaker AI optimizer",
-      "published": "2026-12-17T16:02:12+00:00",
-      "revised": false,
-      "id": "77bfa96f58260a9b",
-      "reviewPriority": "A",
-      "batchSafe": true
-    },
-    {
-      "feed": "arm",
-      "url": "https://newsroom.arm.com/blog/sovereign-ai-chip-design",
-      "title": "Chip design is the foundation of sovereign AI",
-      "published": "2026-12-17T16:00:00+00:00",
-      "revised": false,
-      "id": "7572f40c254c5186",
-      "reviewPriority": "A",
-      "batchSafe": true
-    },
-    {
-      "feed": "science-news",
-      "url": "https://www.sciencenews.org/article/ai-conference-report-neurips-anxious",
-      "title": "Excitement and career anxiety were mixed at a major AI conference",
-      "published": "2026-12-17T16:00:00+00:00",
-      "revised": false,
-      "id": "5fbe768faa45c91d",
-      "reviewPriority": "A",
-      "batchSafe": true
-    },
-    {
-      "feed": "guardian-technology",
-      "url": "https://www.theguardian.com/games/2026/dec/18/ai-coding-video-game-clones-flooding-gaming-market-roblox-steam",
-      "title": "‘It’s a little bit scary’: AI clones are flooding the gaming market – and developers can’t keep up",
-      "published": "2026-12-17T14:00:42+00:00",
-      "revised": false,
-      "id": "4dd5fee7e31aee35",
-      "reviewPriority": "A",
-      "batchSafe": true
-    },
-    {
-      "feed": "science-news",
-      "url": "https://www.sciencenews.org/article/stellar-engine-galactic-getaway-space",
-      "title": "For a galactic getaway, build a stellar engine",
-      "published": "2026-12-17T14:00:00+00:00",
-      "revised": false,
-      "id": "e5d281cf01583c64",
-      "reviewPriority": "A",
-      "batchSafe": true
-    },
-    {
-      "feed": "un-cn",
-      "url": "https://news.un.org/feed/view/zh/story/2026/12/1143375",
-      "title": "也门：人权高专警告塔伊兹被围困平民面临灾难性困境",
-      "published": "2026-12-17T12:00:00+00:00",
-      "revised": false,
-      "id": "f6ea5f66e6dae07c",
-      "reviewPriority": "A"
-    },
-    {
-      "feed": "npr",
-      "url": "https://www.npr.org/2026/12/17/nx-s1-5996691/2027-resolutions-happiness-mindset-robert-waldinger",
-      "title": "How to stop trying to fix yourself and unlock contentment",
-      "published": "2026-12-17T12:00:00+00:00",
-      "revised": false,
-      "id": "69e9622e039f1eb5",
-      "reviewPriority": "A",
-      "batchSafe": true
-    },
-    {
-      "feed": "wired",
-      "url": "https://www.wired.com/story/meet-the-nigerian-creators-posting-fake-celebrity-ai-gossip-for-rage-clicks/",
-      "title": "Meet the Nigerian Creators Posting Fake Celebrity AI Gossip for Rage Clicks",
-      "published": "2026-12-17T11:45:00+00:00",
-      "revised": false,
-      "id": "3160046465e66bd8",
-      "reviewPriority": "A",
-      "batchSafe": true
     }
   ],
   "seen": [
@@ -1045,7 +869,8 @@
     "e5d281cf01583c64",
     "f6ea5f66e6dae07c",
     "69e9622e039f1eb5",
-    "3160046465e66bd8"
+    "3160046465e66bd8",
+    "9f4c3f0ac9cda7ab"
   ],
   "focusSlots": [
     "2026-12-16T16:00:00+08:00",
