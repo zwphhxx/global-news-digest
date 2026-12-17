@@ -290,3 +290,48 @@ class TestMajorQueue(TestCase):
             errors=mismatches(copy,[dict(body='November: 4.8%')])
         self.assertEqual([e['category'] for e in errors],['date','money','percent'])
         self.assertNotIn('7654321',log.getvalue())
+
+class TestIndependentNewsrooms(TestCase):
+    def run_pair(self,title='Flooding shuts down local roads',domain='www.theguardian.com',
+                 shared=False,wire=False,conflict=False,claim='城区道路积水，通行受阻',approval=True):
+        from backend.major_kimi import PAIR_DRAFT,PAIR_REVIEW
+        other='https://'+domain+'/report'
+        left=QUOTE+' '+ ' '.join('river'+str(i) for i in range(90))
+        right=SECOND+' '+ ' '.join('town'+str(i) for i in range(90))
+        if shared:
+            right=SECOND+' '+left
+        if wire:
+            right='(Reuters) '+right
+        copy={k:v for k,v in DRAFT.items() if k in PAIR_DRAFT}
+        copy.update(title=claim,firstQuote=QUOTE,secondQuote=SECOND,subject='街道积水',action='通行受阻',
+            summary='当地记者在不同街区观察到路面积水，现场车辆已绕行，部分道路通行受阻。')
+        def model(fields,*args):
+            if fields==PAIR_DRAFT:
+                return copy
+            self.assertEqual(fields,PAIR_REVIEW)
+            self.assertIn('据BBC和',args[1]['draft']['summary'])
+            return dict({k:True for k in fields},noConflict=not conflict,separateEvidence=approval)
+        with patch('backend.major_kimi.topic_catalog',return_value={}):
+            return verify(dict(LEAD,title=title),[],NOW,discover=lambda *_:[other],
+                          fetch=lambda url:(left if url==B else right,DAY),model=model)
+
+    def test_observed_incident_discloses_both_outlets(self):
+        s=self.run_pair()
+        self.assertEqual(s['source'],'BBC')
+        self.assertEqual(len(s['sources']),2)
+        self.assertIn('据BBC和',s['summary'])
+        prior=[dict(windowStart=(NOW-timedelta(hours=1)).isoformat(),
+                    windowEnd=(NOW-timedelta(minutes=5)).isoformat(),story_ids=[],stories=[],id='prior')]
+        self.assertEqual(edition([s],prior,NOW)['counts']['A'],1)
+
+    def test_rejects_unrelated_or_official_required_topics(self):
+        for title in ('Flood policy announced','Bank earnings after flooding',
+                      'Flood deaths confirmed','Court ruling on outages','Election disruption',
+                      'Google agrees FTC settlement','Quarterly results','Hospital treatment'):
+            self.assertIsNone(self.run_pair(title=title))
+
+    def test_rejects_same_newsroom_wires_copies_and_conflicts(self):
+        for kwargs in [dict(domain='www.bbc.co.uk'),dict(wire=True),dict(shared=True),
+                       dict(conflict=True),dict(approval=False),dict(claim='洪水造成3人受伤'),
+                       dict(claim='预计供应中断'),dict(claim='黑客攻击导致供电中断')]:
+            self.assertIsNone(self.run_pair(**kwargs))

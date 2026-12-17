@@ -312,12 +312,19 @@ def discovery_pool(now):
 def ranked_links(lead, pool):
     # A match only permits a read. It never satisfies a publication gate.
     terms = title_terms(lead['title'])
+    incident = incident_allowed(lead)
+    if incident:
+        terms |= title_terms(re.sub(r'[-_/]', ' ',urlsplit(lead['url']).path))
     ranked = []
     for row in pool:
         url = row['url']
         if not host(url) or url==lead['url']:
             continue
-        overlap = terms & title_terms(row['title'])
+        other_terms = title_terms(row['title'])
+        if incident:
+            other_terms |= title_terms(re.sub(r'[-_/]', ' ',urlsplit(url).path))
+            other_terms -= {'world','news','articles','business','international','article'}
+        overlap = terms & other_terms
         gap = abs(timestamp(lead['published'])-timestamp(row['published']))
         if len(overlap)>=2 and gap<=timedelta(hours=36):
             ranked.append((-len(overlap),gap,url))
@@ -474,6 +481,72 @@ def correct_copy(draft, docs, model):
     return dict(draft,**corrected)
 
 
+# The fallback is for observable incidents only. The primary lane always wins.
+DESKS = {
+    'www.bbc.com':'BBC','www.bbc.co.uk':'BBC','www.reuters.com':'Reuters',
+    'apnews.com':'AP','www.abc.net.au':'ABC','www.theguardian.com':'Guardian',
+    'www.cbc.ca':'CBC','www.channelnewsasia.com':'CNA','www.npr.org':'NPR',
+    'www.aljazeera.com':'Al Jazeera','www.france24.com':'France 24',
+    'www.dw.com':'DW','www3.nhk.or.jp':'NHK','www.ctvnews.ca':'CTV',
+}
+INCIDENT = re.compile(r'\b(?:earthquakes?|wildfires?|floods?|flooding|blackouts?|outages?|'
+                      r'evacuations?|landslides?|hurricanes?|typhoons?|derailments?|'
+                      r'disruptions?|shortages?|empty shelves|gaps on shelves|flight cancellations?)\b'
+                      r'|地震|山火|洪水|停电|断网|中断|货架空缺|航班取消',re.I)
+RESTRICTED = re.compile(r'\b(?:polic(?:y|ies)|bills?|laws?|regulat\w*|votes?|orders?|'
+                        r'earnings|revenue|profit|shares?|stocks?|prices?|interest rates?|'
+                        r'financial|results|forecasts?|announces?|advises?|sanctions?|'
+                        r'indict\w*|lawsuit|court|trial|military|missiles?|casualties|'
+                        r'killed|deaths?|fatalities|injuries|fraud|election\w*)\b'
+                        r'|政策|法案|监管|财报|利润|营收|股价|制裁|刑事|判决|伤亡|死亡|选举',re.I)
+UNSAFE_COPY = re.compile(r'\d|[%$¥€]|黑客|袭击|攻击|幕后|归因|嫌疑|责任|死伤|受伤|遇难|罹难|'
+                         r'指控|感染|治疗|建议|预警|预计|预测|将会|可能|有望|恐将|命令|宣布|批准|执法|统计|裁定|亏损|因果|导致|所致')
+SYNDICATED = re.compile(r'\b(?:via|by|source:|reporting by|according to|reported by|with files from)\s*'
+                         r'(?:the )?(?:associated press|reuters|afp|ap\b|agence france.presse)|'
+                         r'\((?:Reuters|AP|AFP)\)|转载自|转引自',re.I)
+PAIR_DRAFT = {**{k:v for k,v in DRAFT.items() if k not in
+              ('official','independent','officialQuote','independentQuote')},
+              'firstQuote':S,'secondQuote':S}
+PAIR_REVIEW = dict(REVIEW, sameIncident=B, primaryReportingBoth=B, separateEvidence=B,
+                   noConflict=B, observableOnly=B, noOfficialRequired=B, attributed=B)
+
+
+def incident_allowed(lead):
+    title = lead.get('title','')
+    return bool(host(lead.get('url')) in DESKS and INCIDENT.search(title)
+                and not RESTRICTED.search(title) and not lead.get('revised'))
+
+
+def media_pair(lead, docs):
+    if not incident_allowed(lead) or any(d['role']=='official' for d in docs):
+        return []
+    source = next((d for d in docs if d['url']==lead['url']),None)
+    if not source or SYNDICATED.search(source['body']):
+        return []
+
+    def shingles(body):
+        words = re.findall(r'\w+', body.casefold())
+        return {tuple(words[i:i+5]) for i in range(len(words)-4)}
+
+    left = shingles(source['body'])
+    for other in docs:
+        if (other['domain'] not in DESKS or DESKS[other['domain']]==DESKS[source['domain']]
+            or SYNDICATED.search(other['body'])
+            or abs(timestamp(source['date'])-timestamp(other['date']))>timedelta(hours=24)):
+            continue
+        right = shingles(other['body'])
+        size = min(len(left),len(right))
+        if size>=30 and len(left & right)<0.20*size:
+            return [source,other]
+    return []
+
+
+PAIR_RULE = ('仅限两家媒体独立现场采证的同一突发事件。只写两文共同证实的可观察现象，'
+             '必须明确写据两家媒体报道。不得陈述原因、责任、具体数字、伤亡、医疗或安全建议、'
+             '政策、法律、官方决定、财务数据或预测。不得用同一通讯社、同一通稿、同一声明、'
+             '同一目击者或相互转述充当两份证据。证据链不明、时间地点或事实冲突均拒稿。')
+
+
 def verify(lead, archive, now, *, inbox=(), discover=search, fetch=read_original, model=ask, reasons=None):
     def reject(code):
         if reasons is not None:
@@ -488,8 +561,9 @@ def verify(lead, archive, now, *, inbox=(), discover=search, fetch=read_original
         docs, choices = collect_pair(lead,choices,now,cache)
     else:
         docs = originals(choices, now, fetch, cache) if lined_up else []
-    if distinct_roles(docs):
-        print("GND_KIMI_DISCOVERY vetted_feed_pair_originals", flush=True)
+    pair = media_pair(lead,docs)
+    if distinct_roles(docs) or pair:
+        print('GND_KIMI_DISCOVERY', 'media_pair' if pair else 'vetted_feed_pair_originals',flush=True)
     else:
         h = host(lead['url'])
         query = {'lead':lead['title'], 'date':lead['published'], 'origin':lead['url'],
@@ -498,6 +572,8 @@ def verify(lead, archive, now, *, inbox=(), discover=search, fetch=read_original
         if lead.get('_attempt',1)>1:
             query['find'] = ('Find independent original coverage by Reuters, AP, BBC or CNA' if h in OFFICIAL
                              else 'Search for the issuing institution press release or regulator decision')
+        if incident_allowed(lead):
+            query['find']='Find first-party records and separate on-site reporting by different newsrooms, excluding syndicated copies.'
         if discover is search and lead.get('_attempt')==2 and lead.get('_prior') in {
                 'search_no_completed_sources','search_token_cap_no_sources','no_readable_originals'}:
             # Don't pay to repeat a failed web search on unchanged evidence.
@@ -512,12 +588,16 @@ def verify(lead, archive, now, *, inbox=(), discover=search, fetch=read_original
                 urls = []
         if urls or not docs:
             docs = originals([lead['url'],*urls,*choices], now, fetch, cache)
-        if not distinct_roles(docs):
+        pair = media_pair(lead,docs)
+        if not distinct_roles(docs) and not pair:
             if discover is search:
                 roles = {d['role'] for d in docs}
                 raise DiscoveryError('no_readable_originals' if not roles else
                                      'missing_official' if 'official' not in roles else 'missing_independent')
             return reject("original_pair_missing")
+    if pair:
+        docs = pair
+        print('GND_DUAL_MEDIA candidate',flush=True)
     recent = bounded_history(lead,archive)
     topics = topic_catalog()
     annotated = []
@@ -536,10 +616,11 @@ def verify(lead, archive, now, *, inbox=(), discover=search, fetch=read_original
         annotated.append(dict(doc,index=index,body=''.join(pieces)+marked[end:]))
     context = dict(lead=lead, originals=annotated, sourceNumbers=original_numbers(docs), recent=recent, topics=dict(list(topics.items())[:50]),
                    channels=list(CHANNELS.values()))
-    draft = model(DRAFT, '只写重大且有实质新增、可由官方原文和独立报道交叉核实的 A/S 新闻。'
-        '官方是与事件相符的第一方；独立报道必须有独立采证，不能只转述官方通稿。'
-        '无法证实、重复、只有预告或投机内容、材料不完整都填 ok=false；不得把消息当结论。'
-        'official/independent 为 originals 的零起始索引，必须对应 role。officialQuote 和 independentQuote 分别填该文中直接证明核心事实的段落编号如 Q2，不能翻译或改写。summary、fact、context、limits 各25至520字。'
+    guide = (PAIR_RULE+'必须有重大实质新增，否则 ok=false。firstQuote 和 secondQuote 分别填原文0、1的直接采证段落编号如 Q2。'
+             if pair else '只写重大且有实质新增、可由官方原文和独立报道交叉核实的 A/S 新闻。官方须为第一方；独立报道不能只转述官方通稿。'
+             'official/independent 为 originals 的零起始索引，必须对应 role。officialQuote 和 independentQuote 分别填直接证明事实的段落编号如 Q2。')
+    draft = model(PAIR_DRAFT if pair else DRAFT, guide+
+        '无法证实、重复、只有预告或投机内容、材料不完整都填 ok=false；不得把消息当结论。summary、fact、context、limits 各25至520字。'
         '标题及正文只用原文可逐字复核的数字，sourceNumbers 是原文数字清单，不得引用正文没有的年份、日期、段落号；若英文月份为单词，保留对应英文月份原词。保持小数点、千分位和计量口径；不得照抄引文编号或自行换算金额。'
         '中文 fact、context、limits 分别写核实事实、证据支持的背景、适用范围及不确定性。'
         '不能填充、猜测、写操作性暴力细节、武器型号、实际袭击战术或具体攻击时间。'
@@ -547,20 +628,30 @@ def verify(lead, archive, now, *, inbox=(), discover=search, fetch=read_original
         '选已有条目；term 可空，只标记需解释且确实出现在正文中的术语，勿自行生成定义。', context, 'major-draft')
     if not draft['ok'] or draft['level'] not in ('S','A') or draft['channel'] not in CHANNELS.values():
         return reject('draft_rejected_or_classification')
-    a, b = (draft[k] for k in ('official','independent'))
+    a,b = (0,1) if pair else (draft['official'],draft['independent'])
     if not (0 <= a < len(docs) and 0 <= b < len(docs)):
         return reject('source_index_invalid')
     first, second = docs[a], docs[b]
-    draft = dict(draft,officialQuote=quote_text(draft['officialQuote'],first),
-                 independentQuote=quote_text(draft['independentQuote'],second))
-    if (first['role'] != 'official' or second['role'] != 'independent' or
-        first['body'] == second['body'] or any(
-            not 25 <= len(draft[q].strip()) <= 240 or draft[q].strip() not in d['body']
-            for q,d in [('officialQuote',first),('independentQuote',second)])):
+    keys = ('firstQuote','secondQuote') if pair else ('officialQuote','independentQuote')
+    draft = dict(draft)
+    for key,doc in zip(keys,(first,second)):
+        draft[key] = quote_text(draft[key],doc)
+    if ((not pair and first['role']!='official') or second['role']!='independent' or
+        first['body']==second['body'] or any(not 25<=len(draft[k].strip())<=240
+            or draft[k].strip() not in d['body'] for k,d in zip(keys,(first,second)))):
         return reject('source_roles_independence_or_quote')
+    if pair:
+        copy = ' '.join(draft[k] for k in (*COPY_KEYS,'subject','action'))
+        if (RESTRICTED.search(copy) or UNSAFE_COPY.search(copy) or
+            draft[keys[0]].strip() in second['body'] or draft[keys[1]].strip() in first['body']):
+            return reject('media_claim_or_shared_evidence')
+        raw_summary = draft['summary']
+        if len(raw_summary.strip())<25:
+            return reject('draft_length_invalid')
+        draft['summary'] = f"据{MEDIA[first['domain']]}和{MEDIA[second['domain']]}报道，"+draft['summary']
     chosen = [first,second]
     fields = [draft[k].strip() for k in COPY_KEYS]
-    if not supported_numbers(fields, chosen) and model is ask:
+    if not pair and not supported_numbers(fields, chosen) and model is ask:
         from .desk_model import KIMI_CALLS, kimi_call_limit
         cap = kimi_call_limit()
         if cap is None or KIMI_CALLS.count+2 <= cap:
@@ -579,15 +670,17 @@ def verify(lead, archive, now, *, inbox=(), discover=search, fetch=read_original
         return reject('event_date_invalid')
     if not (now-timedelta(days=4)).date() <= date <= (now+timedelta(days=1)).date():
         return reject('event_date_outside_window')
-    if not supported_numbers(fields,chosen):
+    numeric_fields = [fields[0],raw_summary,*fields[2:]] if pair else fields
+    if not supported_numbers(numeric_fields,chosen):
         mismatches(draft,chosen)
         return reject('unsupported_numeral')
-    review = model(REVIEW, '逐句独立审稿。标题、正文、数字量纲、发生日期、主体、术语、背景、范围'
+    checks = PAIR_REVIEW if pair else REVIEW
+    review = model(checks, (PAIR_RULE+'逐项确认两篇均有各自独立采访或直接观察。无法确认则 primaryReportingBoth 或 separateEvidence 为 false。' if pair else '')+'逐句独立审稿。标题、正文、数字量纲、发生日期、主体、术语、背景、范围'
         '及限定条件均须能由给定原文证实；检查原文日期、同事件且独立采证、不重复、确有新事实且够 A/S。'
         '不得引用原材中的攻击做法或敏感个人信息。两段引文必须直接支持核心事实。逐项核对金额与币种、百分比、数量级和单位，改写遗漏关键限定或与原文不符时必须拒绝。任一疑点相应字段填 false。',
-        dict(originals=chosen,draft=draft,recent=recent), 'major-review')
-    if set(review)!=set(REVIEW) or not all(review.get(k) is True for k in REVIEW):
-        print('GND_SECOND_REVIEW_FAILED',','.join(k for k in REVIEW if review.get(k) is not True),flush=True)
+        dict(originals=chosen,draft=draft,recent=recent,leadTitle=lead['title']), 'major-review')
+    if set(review)!=set(checks) or not all(review.get(k) is True for k in checks):
+        print('GND_SECOND_REVIEW_FAILED',','.join(k for k in checks if review.get(k) is not True),flush=True)
         return reject('second_review_not_approved')
     title, summary, fact, context, limits, region = fields
     identity = dict(subject=draft['subject'].strip(), action=draft['action'].strip(),
@@ -596,10 +689,12 @@ def verify(lead, archive, now, *, inbox=(), discover=search, fetch=read_original
         return reject('event_identity_invalid')
     story = dict(id='major-'+sha256(identity['sourceUrl'].encode()).hexdigest()[:20],
         title=title,summary=summary,evidence=fact,background=context,impactScope=limits,
-        channel=draft['channel'],region=region,level=draft['level'],source=OFFICIAL[first['domain']],
+        channel=draft['channel'],region=region,level=draft['level'],source=HOSTS[first['domain']],
         url=first['url'],reportedAt=first['date'],event=str(date),eventIdentity=identity,
         sources=[dict(label=HOSTS[d['domain']],url=d['url']) for d in chosen],
         sections=[dict(title='新增事实',paragraphs=[fact]),dict(title='背景与边界',paragraphs=[context,limits])])
+    if pair:
+        print('GND_DUAL_MEDIA approved',flush=True)
     if draft['topicId'] in topics:
         story.update(topic=dict(id=draft['topicId'],label=topics[draft['topicId']]), update=fact)
     term = draft['term'].strip()

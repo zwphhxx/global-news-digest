@@ -161,3 +161,9 @@ source URLs, same-body copies, unseen numbers and conflicting archive windows
 are rejected. Queue receipts and per-run usage artifacts distinguish model usage,
 attempted and corroborated leads, retry status and actual public publication.
 A held lead is never downgraded automatically to ordinary publication.
+
+### 突发事件双媒体复核
+
+优先采用官方原文和独立报道。缺少可读官方原文时，仅对自然灾害、停电、交通和供应中断等现场可观察事实开放双媒体复核。原始线索须在受信媒体名单中，两篇正文必须来自不同编辑部，发布时间相差不超过 24 小时。排除通讯社转载、高度重合正文、共用引文或单一声明。两段逐字证据和第二轮逐项审稿均通过后，在摘要中列明两家来源。来源不明或有矛盾时保留待核。
+
+该路径不接受修订稿、预测、政策、财报、法律结论、伤亡、具体数字、责任归属、医疗或安全建议。此类报道仍需相应的一手证据。日志 GND_DUAL_MEDIA candidate 和 approved 分别记录候选及通过审稿，不能代替发布及公网回读回执。运行仍受原有模型调用预算、重试及单次交稿限制。
