@@ -1,0 +1,47 @@
+name: Replay two public major verification sources
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/gnd-major-two-source-replay.yml'
+permissions:
+  contents: read
+jobs:
+  replay:
+    if: github.head_ref == 'gnd-kimi-vetted-inbox-pairs-20261217'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Read exact public originals without Kimi or publishing
+        run: |
+          python3 -B - <<'PY'
+          from backend.ordinary_desk import article, article_date, source_html
+          from backend.major_kimi import HOSTS
+          from concurrent.futures import ThreadPoolExecutor
+          import json
+          pairs = {
+              'tsmc_official': 'https://pr.tsmc.com/english/news/3364',
+              'tsmc_media': 'https://www.channelnewsasia.com/business/tsmc-confirms-new-226-billion-factory-in-texas-6721661',
+              'abs_official': 'https://www.abs.gov.au/media-centre/media-releases/unemployment-rate-falls-48',
+              'abs_media': 'https://www.abc.net.au/news/2026-12-17/unemployment-rate-australia-november-2026/107510572',
+          }
+          def read(entry):
+              name, url = entry
+              try:
+                  row = {'url': url}
+                  html = source_html(row, allowed_hosts=HOSTS, complete=True)
+                  text = article(row, allowed_hosts=HOSTS, complete=True)
+                  date = article_date(row, allowed_hosts=HOSTS)
+                  return name, {'htmlChars': len(html), 'bodyChars':len(text),'date':date,
+                    'hasDatePublished': 'datePublished' in html, 'hasArticle': '<article' in html,
+                    'hasMain': '<main' in html}
+              except (ValueError, OSError) as e:
+                  return name, {'error':type(e).__name__,'http':getattr(e,'code',None)}
+          with ThreadPoolExecutor(max_workers=4) as pool:
+              print('GND_PAIR_REPLAY '+json.dumps(dict(pool.map(read,pairs.items()))))
+          PY
