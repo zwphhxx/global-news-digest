@@ -1,0 +1,41 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261217t1213z",
+  "windowStart": "2026-12-17T11:13:00+00:00",
+  "windowEnd": "2026-12-17T12:13:00+00:00",
+  "publishedAt": "2026-12-17T12:13:53.454545+00:00",
+  "label": "12月17日 20:13",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 0,
+    "C": 1
+  },
+  "total": 1,
+  "story_ids": [
+    "brief-bfc8abf56421fc8f"
+  ],
+  "stories": [
+    {
+      "title": "日本NIMS扩展NIMO软件，引入大模型辅助材料实验",
+      "summary": "日本国立材料科学研究所团队扩展NIMO软件系列，以大语言模型结合研究目标、既往结果和文字评价提出候选实验条件；新增桌面版支持免编程记录结果，控制版可将自然语言指令转为实验流程，相关论文已在线发表于《Digital Discovery》。",
+      "source": "Phys.org",
+      "channel": "科学与前沿技术",
+      "region": "日本",
+      "crossWindow": false,
+      "id": "brief-bfc8abf56421fc8f",
+      "level": "C",
+      "url": "https://phys.org/news/2026-12-nimo-series-ai-accessible-materials.html",
+      "sources": [
+        {
+          "label": "Phys.org",
+          "url": "https://phys.org/news/2026-12-nimo-series-ai-accessible-materials.html"
+        }
+      ]
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 1
+  }
+}
