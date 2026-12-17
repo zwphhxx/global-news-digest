@@ -1,0 +1,41 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261217t1113z",
+  "windowStart": "2026-12-17T10:13:00+00:00",
+  "windowEnd": "2026-12-17T11:13:00+00:00",
+  "publishedAt": "2026-12-17T11:13:51.141436+00:00",
+  "label": "12月17日 19:13",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 1,
+    "C": 0
+  },
+  "total": 1,
+  "story_ids": [
+    "brief-3ce403ae8552918b"
+  ],
+  "stories": [
+    {
+      "title": "荷兰监管机构称AI辅助网络攻击导致的数据泄露激增",
+      "summary": "荷兰数据保护局12月17日表示，目前每周收到逾500起数据泄露报告，而2025年全年为2500起。该机构称，犯罪分子正利用人工智能更快、更大规模地攻击机构，并举例称上月一起涉及AI代理的攻击窃取了近300万人的个人记录。当局敦促企业优先保障数字安全、限制个人数据收集储存，并部署预警和响应方案。",
+      "source": "CNA",
+      "channel": "人工智能与软件",
+      "region": "欧洲",
+      "crossWindow": false,
+      "id": "brief-3ce403ae8552918b",
+      "level": "B",
+      "url": "https://www.channelnewsasia.com/business/dutch-watchdog-sees-big-increase-in-ai-assisted-cyberattacks-6722906",
+      "sources": [
+        {
+          "label": "CNA",
+          "url": "https://www.channelnewsasia.com/business/dutch-watchdog-sees-big-increase-in-ai-assisted-cyberattacks-6722906"
+        }
+      ]
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 1
+  }
+}
