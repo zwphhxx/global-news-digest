@@ -13,7 +13,7 @@ on:
   workflow_dispatch:
     inputs:
       test_signal:
-        description: Send a review-only test event
+        description: Queue a review-only test packet (no webhook or publication)
         type: boolean
         default: false
 permissions:
@@ -308,8 +308,8 @@ jobs:
         with:
           name: editorial-shadow-${{ github.run_id }}-${{ github.run_attempt }}
           path: desk/shadow
-      - name: Route serious leads to independent review
-        if: github.event_name == 'workflow_dispatch'
+      - name: Queue serious leads for the Kimi review consumer
+        if: github.event_name == 'workflow_dispatch' || github.event.schedule == '6,21,36,51 * * * *'
         env:
           GH_TOKEN: ${{ github.token }}
           FOCUS_DISABLED: ${{ vars.GND_FOCUS_DISABLED }}
@@ -439,7 +439,7 @@ jobs:
               git('-c','user.name=github-actions[bot]','-c','user.email=41898282+github-actions[bot]@users.noreply.github.com','commit','-m','Queue editorial review')
               git('push',base,'HEAD:refs/heads/'+branch)
           if new or test or focus:
-              print(gh('pr','comment','80','--body','GND_SIGNAL '+os.environ['GITHUB_RUN_ID']))
+              print('GND_KIMI_QUEUED', os.environ['GITHUB_RUN_ID'])
               if focus:
                   print('GND_FOCUS', json.dumps(dict(slots=focus['slots'], batch=data['batch'],
                         mode='combined' if new else 'focus_only')))

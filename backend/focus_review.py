@@ -136,7 +136,7 @@ def fallback(now=None):
     git("-c", "user.name=github-actions[bot]", "-c", "user.email=41898282+github-actions[bot]@users.noreply.github.com",
         "commit", "-m", "Queue incremental focus review")
     git("push", base, "HEAD:refs/heads/"+BRANCH)
-    print(gh("pr", "comment", "80", "--body", "GND_SIGNAL " + data["batch"]))
+    print("GND_KIMI_QUEUED", data["batch"])
     print("GND_FOCUS", json.dumps(dict(slots=focus["slots"], batch=data["batch"], mode="fallback")))
 
 

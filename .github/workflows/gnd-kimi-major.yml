@@ -1,0 +1,58 @@
+name: Kimi major news verification
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/gnd-kimi-major.yml
+      - backend/kimi_queue.py
+      - backend/major_kimi.py
+  workflow_run:
+    workflows: [Reading desk, GND incremental focus backup]
+    types: [completed]
+    branches: [main]
+  schedule:
+    - cron: '17,47 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: gnd-kimi-major-review-consumer
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      (github.event_name == 'workflow_run' && github.event.workflow_run.head_repository.full_name == github.repository) ||
+      (github.event_name != 'workflow_run' && github.ref == 'refs/heads/main')
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    permissions:
+      contents: write
+      actions: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GND_KIMI_API_KEY: ${{ secrets.GND_KIMI_API_KEY }}
+      GND_KIMI_REGION: cn
+      GND_DESK_PROVIDER: kimi
+      GND_KIMI_CALL_LIMIT: '10'
+      GND_MODEL_USAGE_FILE: gnd-kimi-major-usage.jsonl
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify pending events and dispatch only validated editions
+        run: python3 -m backend.kimi_queue
+      - uses: actions/upload-artifact@v4
+        if: always() && hashFiles(env.GND_MODEL_USAGE_FILE) != ''
+        with:
+          name: model-usage-kimi-major-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ env.GND_MODEL_USAGE_FILE }}
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: always() && hashFiles('gnd-kimi-major-queue.json') != ''
+        with:
+          name: kimi-major-queue-${{ github.run_id }}-${{ github.run_attempt }}
+          path: gnd-kimi-major-queue.json
+          retention-days: 30

@@ -140,3 +140,24 @@ the same final window for review, disable GND_ACCEPTANCE_DISABLED=true
 when the reporting is no longer needed. Manual review of known S events,
 editorial quality, independent source coverage, image completeness and
 account quota remains required before claiming acceptance.
+
+### Kimi major-verification cutover
+
+The 07:00 independent review is unchanged. The Reading and focus-batch producers
+still persist the existing queue, but do not post PR #80 comments. Kimi major
+verification reads new packets and the three known cutover backlog packets, uses
+the existing domestic `k3.1-pro` credential and calls the model only for due
+work. It records per-packet dispositions in `gnd-kimi-major-receipts:kimi-receipts/`.
+The 16:00 and 23:00 sweeps search for fresh leads in three regional groups;
+search completion is not evidence of complete global coverage.
+
+No material is accepted from search snippets. A dated original on the official
+allowlist, distinct published independent reporting, verbatim evidence and a
+second approval are necessary. Unsupported or conflicting reports stay held,
+with bounded retries; after the retry cap they still need review. Approved
+editions enter the normal cloud publisher and cover checks. A submitted edition
+is not marked published until both the frozen archive and Pages agree. Unsafe
+source URLs, same-body copies, unseen numbers and conflicting archive windows
+are rejected. Queue receipts and per-run usage artifacts distinguish model usage,
+attempted and corroborated leads, retry status and actual public publication.
+A held lead is never downgraded automatically to ordinary publication.
