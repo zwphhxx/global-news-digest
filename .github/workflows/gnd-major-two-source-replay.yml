@@ -23,7 +23,7 @@ jobs:
           from backend.ordinary_desk import article, article_date, source_html
           from backend.major_kimi import HOSTS
           from concurrent.futures import ThreadPoolExecutor
-          import json
+          import json, re
           pairs = {
               'tsmc_official': 'https://pr.tsmc.com/english/news/3364',
               'tsmc_media': 'https://www.channelnewsasia.com/business/tsmc-confirms-new-226-billion-factory-in-texas-6721661',
@@ -37,6 +37,15 @@ jobs:
                   html = source_html(row, allowed_hosts=HOSTS, complete=True)
                   text = article(row, allowed_hosts=HOSTS, complete=True)
                   date = article_date(row, allowed_hosts=HOSTS)
+                  if name.startswith('abs_'):
+                      chunks = []
+                      for pattern in [r'.{0,160}The seasonally adjusted unemployment rate fell.{0,25}',
+                                      r'.{0,160}Australia.s unemployment rate has declined.{0,25}',
+                                      r'<time\b[^>]*>', r'<article\b[^>]*>', r'<main\b[^>]*>',
+                                      r'<meta\b[^>]*(?:publish|dcterms|created|release)[^>]*>',
+                                      r'<(?:div|section)\b[^>]*(?:article-body|ArticleBody|release-date|release-time|article-content|rich-text)[^>]*>']:
+                          chunks.extend(re.findall(pattern, html, re.I)[:4])
+                      print('GND_PAIR_LAYOUT '+json.dumps({name:{'tags':chunks,'dateMarkup':[m.group(0)[:260] for m in re.finditer(r'.{0,150}17/12/2026.{0,94}',html)][:3]}}))
                   return name, {'htmlChars': len(html), 'bodyChars':len(text),'date':date,
                     'hasDatePublished': 'datePublished' in html, 'hasArticle': '<article' in html,
                     'hasMain': '<main' in html}
