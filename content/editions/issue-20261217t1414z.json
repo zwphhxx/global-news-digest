@@ -1,0 +1,41 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261217t1414z",
+  "windowStart": "2026-12-17T13:13:00+00:00",
+  "windowEnd": "2026-12-17T14:14:00+00:00",
+  "publishedAt": "2026-12-17T14:14:10.238131+00:00",
+  "label": "12月17日 22:14",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 1,
+    "C": 0
+  },
+  "total": 1,
+  "story_ids": [
+    "brief-abe57cef2fc379aa"
+  ],
+  "stories": [
+    {
+      "title": "全球海运柴油流量在10月和11月回升",
+      "summary": "美国能源信息署数据显示，全球海运柴油流量在10月和11月回升。此前中东与俄罗斯供应受阻，使3月至9月流量较2025年同期低11%；受两地炼厂柴油产出下降影响，6月全球柴油出口降至年内最低水平。",
+      "source": "美国能源信息署",
+      "channel": "能源与大宗商品",
+      "region": "全球",
+      "crossWindow": false,
+      "id": "brief-abe57cef2fc379aa",
+      "level": "B",
+      "url": "https://www.eia.gov/todayinenergy/detail.php?id=68624",
+      "sources": [
+        {
+          "label": "美国能源信息署",
+          "url": "https://www.eia.gov/todayinenergy/detail.php?id=68624"
+        }
+      ]
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 1
+  }
+}
