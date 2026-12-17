@@ -33,24 +33,27 @@
       "copyVersion": 2
     },
     "d4aecd9e7e233768": {
-      "attempts": 1,
-      "nextAt": "2026-12-17T04:30:28.556513+00:00",
+      "attempts": 2,
+      "nextAt": "2026-12-17T05:31:00.254616+00:00",
       "status": "retry",
-      "reason": "search_no_completed_sources"
+      "reason": "missing_official",
+      "copyVersion": 2
     },
     "3f72ea331858e659": {
-      "attempts": 1,
-      "nextAt": "2026-12-17T04:30:28.556513+00:00",
+      "attempts": 2,
+      "nextAt": "2026-12-17T05:31:00.254616+00:00",
       "status": "retry",
-      "reason": "missing_official"
+      "reason": "missing_official",
+      "copyVersion": 2
     },
     "10275e25b81e7628": {
-      "attempts": 1,
-      "nextAt": "2026-12-17T04:30:28.556513+00:00",
+      "attempts": 2,
+      "nextAt": "2026-12-17T05:31:00.254616+00:00",
       "status": "retry",
-      "reason": "search_no_completed_sources"
+      "reason": "no_readable_originals",
+      "copyVersion": 2
     }
   },
   "focus": {},
-  "checkedAt": "2026-12-17T04:23:49.521469+00:00"
+  "checkedAt": "2026-12-17T04:31:00.254616+00:00"
 }
