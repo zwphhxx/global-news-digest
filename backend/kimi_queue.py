@@ -11,7 +11,7 @@ from .desk_reconcile import public_bytes
 from .desk_model import DiscoveryError, KIMI_CALLS, kimi_call_limit
 from .edition_validation import timestamp
 from .focus_review import BRANCH
-from .major_kimi import discovery_pool, ranked_links, OFFICIAL, MEDIA, edition, verify, search, host, read_original, FAILURES
+from .major_kimi import INDEXES, discovery_pool, ranked_links, OFFICIAL, MEDIA, edition, verify, search, host, read_original, FAILURES
 from .ordinary_desk import publisher_busy, gh_api
 
 RECEIPT_BRANCH = "gnd-kimi-major-receipts"
@@ -182,6 +182,16 @@ def summarize(states, now):
                 reasons=reasons)
 
 
+def legacy_copy_retry(row,state):
+    # One early retry for index-backed drafts held before exact copy checks.
+    # This consumes an existing attempt, never resetting the lifetime limit.
+    return (state.get('reason')=='cross_source_or_editorial_gate'
+            and state.get('status')=='held_insufficient_evidence'
+            and state.get('attempts')==1 and not state.get('storyId')
+            and not state.get('dispatchAt') and not state.get('copyVersion')
+            and any(re.search(rule[0],row.get('title',''),re.I) for rule in INDEXES))
+
+
 def plan(backlog, root, now):
     work = []
     for batch, packet in backlog:
@@ -189,8 +199,8 @@ def plan(backlog, root, now):
         receipt = json.loads(path.read_bytes()) if path.exists() else dict(batch=batch,leads={},focus={})
         def priority(row):
             state = receipt['leads'].get(row.get('id'),{})
-            due = not state.get('storyId') and pending_item(state,now)
-            return (not due, row.get('reviewPriority')!='S', state.get('attempts',0))
+            due = not state.get('storyId') and (pending_item(state,now) or legacy_copy_retry(row,state))
+            return (not due, row.get('reviewPriority')!='S', not legacy_copy_retry(row,state),state.get('attempts',0))
         packet['leads'] = sorted(packet.get('leads',[]),key=priority)
         focus = receipt['focus']
         sweep = packet.get('focus') and focus.get('status')!='searched_sources_only' and pending_item(focus,now)
@@ -278,7 +288,7 @@ def main():
                 if state.get('dispatchAt') and now-timestamp(state['dispatchAt']) >= timedelta(minutes=40):
                     state.update(status='dispatch_outcome_unknown',reason='publisher_receipt_required')
                 continue
-            if not pending_item(state,now):
+            if not pending_item(state,now) and not legacy_copy_retry(row,state):
                 continue
             if took>=6 or busy or dispatched or not capacity():
                 continue
@@ -296,11 +306,14 @@ def main():
             try:
                 if batch not in inbox_cache:
                     inbox_cache[batch]=reading_candidates(batch,row['published'],os.environ['GITHUB_REPOSITORY'])
+                reasons=[]
+                state['copyVersion']=2
                 story=verify(dict(row,_attempt=state['attempts'],_prior=state.get('reason')),archive,now,
-                             inbox=[*inbox_cache[batch],*rows.values()])
+                             inbox=[*inbox_cache[batch],*rows.values()],reasons=reasons)
                 if not story:
-                    state.update(status='held_insufficient_evidence',reason='cross_source_or_editorial_gate')
+                    state.update(status='held_insufficient_evidence',reason=reasons[-1] if reasons else 'cross_source_or_editorial_gate')
                     continue
+                state.pop('reason',None)
                 stats['supported']+=1
                 if publisher_busy() or {p['path'] for p in gh_api('git/trees/main:content/editions')['tree']
                                            if p['path'].startswith('issue-')} != {e['id']+'.json' for e in archive}:
