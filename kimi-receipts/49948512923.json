@@ -8,10 +8,11 @@
       "reason": "search_no_completed_sources"
     },
     "9959c467125c959a": {
-      "attempts": 1,
-      "nextAt": "2026-12-17T04:34:51.533322+00:00",
+      "attempts": 2,
+      "nextAt": "2026-12-17T05:19:18.909335+00:00",
       "status": "held_insufficient_evidence",
-      "reason": "cross_source_or_editorial_gate"
+      "reason": "unsupported_numeral",
+      "copyVersion": 2
     },
     "0314d2290c952ccc": {
       "attempts": 1,
@@ -39,5 +40,5 @@
     }
   },
   "focus": {},
-  "checkedAt": "2026-12-17T04:04:51.533322+00:00"
+  "checkedAt": "2026-12-17T04:19:18.909335+00:00"
 }
