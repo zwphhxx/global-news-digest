@@ -1,78 +1,51 @@
 {
   "test": false,
-  "batch": "50097793823",
+  "batch": "50110766099",
   "leads": [
+    {
+      "feed": "australia-news",
+      "url": "https://www.abc.net.au/news/2026-12-18/burnham-plans-to-abolish-house-of-lords/107514810",
+      "title": "UK PM Andy Burnham unveils plan to abolish unelected House of Lords",
+      "published": "2026-12-17T17:00:04+00:00",
+      "revised": false,
+      "id": "7e6b0d4c96cb12fd",
+      "reviewPriority": "A"
+    },
+    {
+      "feed": "france24-es",
+      "url": "https://www.france24.com/es/ee-uu-y-canad%C3%A1/20261217-proyecto-de-ley-sobre-el-caso-epstein-la-c%C3%A1mara-de-representantes-logra-anular-el-veto-de-trump",
+      "title": "Proyecto de ley sobre el caso Epstein: la Cámara de Representantes logra anular el veto de Trump",
+      "published": "2026-12-17T16:49:26+00:00",
+      "revised": false,
+      "id": "e6b841ccd93cd516",
+      "reviewPriority": "S"
+    },
     {
       "feed": "canada-news",
       "url": "https://www.cbc.ca/news/world/us-congress-veto-override-votes-epstein-9.7465463?cmp=rss",
-      "title": "House of Representatives overrides Trump veto on new Jeffrey Epstein bill",
-      "published": "2026-12-17T16:05:33+00:00",
-      "revised": false,
-      "id": "447d82ed34c596aa",
+      "title": "House of Representatives overrides Trump veto on new Epstein bill",
+      "published": "2026-12-17T16:42:54+00:00",
+      "revised": true,
+      "id": "fd634b667d34af7f",
       "reviewPriority": "S"
     },
     {
-      "feed": "france24",
-      "url": "https://www.france24.com/en/video/20261217-uganda-arrests-ex-army-chief-and-opposition-leader-muntu-army-says",
-      "title": "Uganda arrests ex-army chief and opposition leader Muntu, army says",
-      "published": "2026-12-17T15:53:31+00:00",
+      "feed": "cna",
+      "url": "https://www.channelnewsasia.com/business/us-house-votes-overwhelmingly-approve-chinese-car-ban-6723621",
+      "title": "US House votes overwhelmingly to approve Chinese car ban",
+      "published": "2026-12-17T16:37:24+00:00",
       "revised": false,
-      "id": "af7dc66e557fee25",
+      "id": "a07482efef8d2c5c",
       "reviewPriority": "A"
     },
     {
-      "feed": "france24",
-      "url": "https://www.france24.com/en/americas/20261217-us-to-indict-alice-huang-chinese-businesswoman-in-nvidia-scandal-commerce-secretary-says",
-      "title": "US to indict Alice Huang, Chinese businesswoman in Nvidia scandal, commerce secretary says",
-      "published": "2026-12-17T15:53:04+00:00",
+      "feed": "bbc-business",
+      "url": "https://www.bbc.co.uk/news/articles/c6g7llryv48ko?at_medium=RSS&at_campaign=rss",
+      "title": "US lawmakers vote to ban Chinese vehicle sales until 2042",
+      "published": "2026-12-17T16:30:26+00:00",
       "revised": false,
-      "id": "68693d71eb392d94",
+      "id": "70d5ea88ccbce607",
       "reviewPriority": "A"
-    },
-    {
-      "feed": "australia-news",
-      "url": "https://www.abc.net.au/news/2026-12-18/epstein-vote-override-veto/107514596",
-      "title": "Trump refuses to back down over Epstein bill as Congress mounts rare challenge",
-      "published": "2026-12-17T15:49:13+00:00",
-      "revised": false,
-      "id": "152150ca00a3469d",
-      "reviewPriority": "A"
-    },
-    {
-      "feed": "bbc-world-us_and_canada",
-      "url": "https://www.bbc.co.uk/news/articles/cq4gnn299rddo?at_medium=RSS&at_campaign=rss",
-      "title": "US population sees sharp decline in growth as more leave country than enter",
-      "published": "2026-12-17T15:42:49+00:00",
-      "revised": false,
-      "id": "ab7d001fe145e408",
-      "reviewPriority": "A"
-    },
-    {
-      "feed": "techcrunch",
-      "url": "https://techcrunch.com/2026/12/17/tiktok-fined-2b-by-eu-over-harmful-impact-of-its-addictive-design/",
-      "title": "TikTok fined $2B by EU over harmful impact of its ‘addictive design’",
-      "published": "2026-12-17T15:14:50+00:00",
-      "revised": false,
-      "id": "a5e8f55f1cbfff9d",
-      "reviewPriority": "A"
-    },
-    {
-      "feed": "eu",
-      "url": "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2877",
-      "title": "Commission announces tentative allocation of remaining €12.7 billion under SAFE",
-      "published": "2026-12-17T14:35:50+00:00",
-      "revised": false,
-      "id": "93c39d13077ef614",
-      "reviewPriority": "A"
-    },
-    {
-      "feed": "canada-news",
-      "url": "https://www.cbc.ca/news/world/uk-parliament-house-of-lords-burnham-9.7465237?cmp=rss",
-      "title": "U.K. will abolish Parliament's unelected 700-year-old House of Lords: prime minister",
-      "published": "2026-12-17T14:17:15+00:00",
-      "revised": false,
-      "id": "08f06124f95d0253",
-      "reviewPriority": "S"
     }
   ],
   "seen": [
@@ -908,7 +881,12 @@
     "ab7d001fe145e408",
     "a5e8f55f1cbfff9d",
     "93c39d13077ef614",
-    "08f06124f95d0253"
+    "08f06124f95d0253",
+    "7e6b0d4c96cb12fd",
+    "e6b841ccd93cd516",
+    "fd634b667d34af7f",
+    "a07482efef8d2c5c",
+    "70d5ea88ccbce607"
   ],
   "focusSlots": [
     "2026-12-16T16:00:00+08:00",
