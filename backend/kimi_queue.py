@@ -8,7 +8,7 @@ import subprocess
 from datetime import datetime, timedelta, timezone
 
 from .desk_reconcile import public_bytes
-from .desk_model import DiscoveryError
+from .desk_model import DiscoveryError, KIMI_CALLS, kimi_call_limit
 from .edition_validation import timestamp
 from .focus_review import BRANCH
 from .major_kimi import edition, verify, search, host, read_original, FAILURES
@@ -126,7 +126,57 @@ def reading_candidates(batch, lead_time, repo):
 
 
 def failure_code(error):
+    if isinstance(error, json.JSONDecodeError):
+        return 'invalid_json'
+    if isinstance(error,ValueError) and str(error)=='Incomplete Kimi response':
+        return 'incomplete_model_response'
     return error.code if isinstance(error, DiscoveryError) else type(error).__name__
+
+
+def capacity():
+    # Reserve one search, one draft and one independent review.
+    limit = kimi_call_limit()
+    return limit is None or KIMI_CALLS.count + 3 <= limit
+
+
+def summarize(states, now):
+    counts = dict(pending=0, retry=0, needsReview=0, published=0, duplicate=0)
+    reasons = {}
+    for state in states:
+        status = state.get('status')
+        if status in TERMINAL:
+            key = 'published' if status == 'published' else 'duplicate'
+        elif status == 'dispatch_outcome_unknown':
+            key = 'needsReview'
+        elif state.get('storyId') or pending_item(state, now):
+            key = 'pending'
+        elif state.get('attempts',0)>=3:
+            key = 'needsReview'
+        else:
+            key = 'retry'
+        counts[key] += 1
+        if status not in TERMINAL:
+            reason = state.get('reason') or status or 'not_attempted'
+            reasons[reason] = reasons.get(reason,0)+1
+    return dict(counts, unresolved=sum(counts[k] for k in ('pending','retry','needsReview')),
+                reasons=reasons)
+
+
+def plan(backlog, root, now):
+    work = []
+    for batch, packet in backlog:
+        path = root/'kimi-receipts'/f'{batch}.json'
+        receipt = json.loads(path.read_bytes()) if path.exists() else dict(batch=batch,leads={},focus={})
+        def priority(row):
+            state = receipt['leads'].get(row.get('id'),{})
+            due = not state.get('storyId') and pending_item(state,now)
+            return (not due, row.get('reviewPriority')!='S', state.get('attempts',0))
+        packet['leads'] = sorted(packet.get('leads',[]),key=priority)
+        focus = receipt['focus']
+        sweep = packet.get('focus') and focus.get('status')!='searched_sources_only' and pending_item(focus,now)
+        rank = (-1,) if sweep else min((priority(r) for r in packet['leads']),default=(2,))
+        work.append((rank,batch,packet,receipt))
+    return sorted(work,key=lambda entry:entry[0])
 
 
 def main():
@@ -154,13 +204,13 @@ def main():
     except FAILURES:
         public = {}
     took=0
-    inbox_cache={}
     busy = publisher_busy()
     stats=dict(packets=len(backlog),attempted=0,supported=0,published=0,newPublished=0,
                duplicate=0,pending=0,retry=0,needsReview=0,invalid=0,focusSearchesFinished=0)
-    for batch, packet in backlog[-1:] + backlog[:-1]:
-        path = root/'kimi-receipts'/f'{batch}.json'
-        receipt = json.loads(path.read_bytes()) if path.exists() else dict(batch=batch,leads={},focus={})
+    inbox_cache = {}
+    states = []
+    dispatched = False
+    for _,batch,packet,receipt in plan(backlog,root,now):
         leads = receipt['leads']
         focus = receipt['focus']
         before = json.dumps(receipt,sort_keys=True)
@@ -178,20 +228,18 @@ def main():
         for row in sorted(rows.values(),key=lambda r:r.get('reviewPriority')!='S'):
             row.setdefault('reviewPriority','unrated')
             state = leads.setdefault(row['id'],{})
+            states.append(state)
             iid = state.get('storyId')
             if iid and iid in public and iid in archive_lookup and public[iid] == archive_lookup[iid]:
                 stats['newPublished']+=int(state.get('status')!='published')
                 state.update(status='published', issue=public[iid]['id'],
                              delaySeconds=max(0,int((timestamp(public[iid]['publishedAt'])-timestamp(row['published'])).total_seconds())))
-                stats['published']+=1
                 continue
             if iid and iid in archive_lookup:
                 state['status']='awaiting_public_readback'
-                stats['pending']+=1
                 continue
             if iid and iid in public:
                 state['status']='awaiting_archive_confirmation'
-                stats['pending']+=1
                 continue
             if iid:
                 # Dispatch may have been accepted even if the client timed out
@@ -199,23 +247,16 @@ def main():
                 # alone; an operator can reconcile against the publisher runs.
                 if state.get('dispatchAt') and now-timestamp(state['dispatchAt']) >= timedelta(minutes=40):
                     state.update(status='dispatch_outcome_unknown',reason='publisher_receipt_required')
-                    stats['needsReview']+=1
-                else:
-                    stats['pending']+=1
                 continue
             if not pending_item(state,now):
-                if state.get('status') not in TERMINAL:
-                    stats['needsReview' if state.get('attempts',0)>=3 else 'retry']+=1
                 continue
-            stats['pending']+=1
-            if took>=2 or busy:
+            if took>=6 or busy or dispatched or not capacity():
                 continue
             # Never approve a headline-only match or use a pending publisher edition as evidence.
             if any(row['url'] in [s['url'], *(a['url'] for a in s.get('sources',[]))]
                     for e in archive if e['story_ids'] and e['stories'][0]['id'] in public
                     and e == public[e['stories'][0]['id']] for s in e['stories'] if s['level'] in 'SA'):
                 if not row.get('revised'):
-                    stats['duplicate']+=1
                     state.update(status='already_public', source=row['url'])
                     continue
             took+=1
@@ -225,7 +266,8 @@ def main():
             try:
                 if batch not in inbox_cache:
                     inbox_cache[batch]=reading_candidates(batch,row['published'],os.environ['GITHUB_REPOSITORY'])
-                story=verify(row,archive,now,inbox=[*inbox_cache[batch],*rows.values()])
+                story=verify(dict(row,_attempt=state['attempts']),archive,now,
+                             inbox=[*inbox_cache[batch],*rows.values()])
                 if not story:
                     state.update(status='held_insufficient_evidence',reason='cross_source_or_editorial_gate')
                     continue
@@ -240,13 +282,15 @@ def main():
                 save(root,batch,receipt)
                 submit(frozen)
                 state['status']='awaiting_public_readback'
-                took=2  # reserve one publication per invocation
+                dispatched=True  # reserve one publication per invocation
             except (*FAILURES,subprocess.SubprocessError) as error:
                 state.update(status='retry',reason=failure_code(error))
         stats['invalid']+=len(packet.get('leads',[]))-sum(bool(valid_lead(r)) for r in packet.get('leads',[]))
         if json.dumps(receipt,sort_keys=True)!=before:
             receipt['checkedAt']=now.isoformat()
             save(root,batch,receipt)
+    stats.update(summarize(states,now))
+    stats.update(modelCalls=KIMI_CALLS.count, publisherBusy=bool(busy))
     stats['verificationRate'] = stats['supported']/stats['attempted'] if stats['attempted'] else None
     report = Path('gnd-kimi-major-queue.json')
     report.write_text(json.dumps(stats,indent=2)+'\n')
