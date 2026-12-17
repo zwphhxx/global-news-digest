@@ -278,3 +278,15 @@ class TestMajorQueue(TestCase):
         self.assertTrue(legacy_copy_retry(row,state))
         for change in [dict(storyId='x'),dict(dispatchAt=DAY),dict(copyVersion=2),dict(attempts=3)]:
             self.assertFalse(legacy_copy_retry(row,dict(state,**change)))
+
+    def test_unsupported_types_and_values_are_not_logged(self):
+        from backend.major_kimi import mismatches,COPY_KEYS
+        from contextlib import redirect_stdout
+        from io import StringIO
+        copy={key:'' for key in COPY_KEYS}
+        copy.update(title='11月',summary='7654321美元，4.8%，5.3%')
+        log=StringIO()
+        with redirect_stdout(log):
+            errors=mismatches(copy,[dict(body='November: 4.8%')])
+        self.assertEqual([e['category'] for e in errors],['date','money','percent'])
+        self.assertNotIn('7654321',log.getvalue())
