@@ -11,7 +11,7 @@ from .desk_reconcile import public_bytes
 from .desk_model import DiscoveryError, KIMI_CALLS, kimi_call_limit
 from .edition_validation import timestamp
 from .focus_review import BRANCH
-from .major_kimi import edition, verify, search, host, read_original, FAILURES
+from .major_kimi import discovery_pool, ranked_links, OFFICIAL, MEDIA, edition, verify, search, host, read_original, FAILURES
 from .ordinary_desk import publisher_busy, gh_api
 
 RECEIPT_BRANCH = "gnd-kimi-major-receipts"
@@ -64,27 +64,47 @@ def pending_item(row, now):
     return not row.get('nextAt') or timestamp(row['nextAt'])<=now
 
 
-def focus_leads(packet, now, *, discover=search, fetch=read_original):
+def focus_leads(packet, now, *, discover=search, fetch=read_original, missing=None):
     focus = packet['focus']
-    # One search per regional group. Discovery is not an assertion of exhaustive coverage.
-    for group in ('Asia Pacific and Chinese-language','Europe and Americas','Africa and Middle East'):
-        urls = discover({'region':group,'from':focus['plannedFrom'],'to':focus['asOf'],
-            'gaps':focus.get('uncoveredScopes',{}),
-            'request':'Search for only genuinely major new events across all desks; original and corroboration. Ignore old events.'},
-            'major-focus-search')
-        if not urls:
-            raise ValueError('Focus search returned no completed results')
-    # Re-verify the actual source candidates separately. Focus URLs are never published from snippets.
+    start = timestamp(focus['plannedFrom'])
+    end = min(now,timestamp(focus['asOf']))
+    seen = set()
+    groups = ('Asia Pacific and Chinese-language','Europe and Americas','Africa and Middle East')
+    gaps = missing if missing is not None else []
+    for group in groups:
+        try:
+            urls = discover({'region':group,'from':focus['plannedFrom'],'to':focus['asOf'],
+                'gaps':focus.get('uncoveredScopes',{}),
+                'request':'Search for only genuinely major new events across all desks; original and corroboration. Ignore old events.'},
+                'major-focus-search')
+        except FAILURES:
+            urls = []
+        usable = False
         for url in urls[:12]:
-            if not host(url):
+            if not host(url) or url in seen:
                 continue
+            seen.add(url)
             found = fetch(url)
-            if not found or not timestamp(focus['plannedFrom'])<=timestamp(found[1])<=now:
+            if not found or not start<=timestamp(found[1])<=end:
                 continue
-            body = found[0]
+            usable = True
             from hashlib import sha256
             yield dict(id='focus-'+sha256(url.encode()).hexdigest()[:16],url=url,
-                       title=body[:170],published=found[1],reviewPriority='A')
+                       title=found[0][:170],published=found[1],reviewPriority='A')
+        if not usable:
+            gaps.append(group)
+    # Feed pairs are recovery leads, never evidence of completed regional coverage.
+    if gaps and discover is search:
+        pool = discovery_pool(now)
+        known = seen | {row.get('url') for row in packet.get('leads',[])}
+        for row in pool:
+            if (row['url'] in known or host(row['url']) not in OFFICIAL or
+                    not start<=timestamp(row['published'])<=end):
+                continue
+            if any(host(u) in MEDIA for u in ranked_links(row,pool)):
+                from hashlib import sha256
+                yield dict(row,id='focus-'+sha256(row['url'].encode()).hexdigest()[:16],
+                           reviewPriority='A')
 
 
 def submit(frozen):
@@ -217,9 +237,19 @@ def main():
         if packet.get('focus') and took < 1 and focus.get('status') != 'searched_sources_only' and pending_item(focus,now):
             focus['attempts'] = focus.get('attempts',0)+1
             try:
-                focus['leads'] = list({r['id']:r for r in focus_leads(packet,now)}.values())[:12]
-                focus['status'] = 'searched_sources_only'
-                stats['focusSearchesFinished']+=1
+                gaps = []
+                retained = {r['id']:r for r in focus.get('leads',[])}
+                for item in focus_leads(packet,now,missing=gaps):
+                    retained.setdefault(item['id'],item)
+                focus['leads'] = list(retained.values())[:12]
+                focus['missingRegions'] = gaps
+                if gaps:
+                    focus.update(status='retry',reason='partial_region_sources',
+                                 nextAt=(now+timedelta(minutes=35)).isoformat())
+                else:
+                    focus['status'] = 'searched_sources_only'
+                    focus.pop('reason',None)
+                    stats['focusSearchesFinished']+=1
                 focus['slots'] = packet['focus']['slots']
             except FAILURES as error:
                 focus.update(status='retry', reason=failure_code(error),nextAt=(now+timedelta(minutes=35)).isoformat())
@@ -266,7 +296,7 @@ def main():
             try:
                 if batch not in inbox_cache:
                     inbox_cache[batch]=reading_candidates(batch,row['published'],os.environ['GITHUB_REPOSITORY'])
-                story=verify(dict(row,_attempt=state['attempts']),archive,now,
+                story=verify(dict(row,_attempt=state['attempts'],_prior=state.get('reason')),archive,now,
                              inbox=[*inbox_cache[batch],*rows.values()])
                 if not story:
                     state.update(status='held_insufficient_evidence',reason='cross_source_or_editorial_gate')

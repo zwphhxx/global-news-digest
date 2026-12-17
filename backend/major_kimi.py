@@ -14,10 +14,20 @@ from .edition_validation import timestamp, validate
 from .feature_desk import PRIMARY, INDEPENDENT
 from .ordinary_desk import CHANNEL_LABELS as CHANNELS, article, article_date
 from .reading_context import topic_catalog
-from .source_radar import canonical
+from .source_radar import canonical, pull, FEEDS
+from concurrent.futures import ThreadPoolExecutor
 from .major_public_layout import read_public_layout
 
 OFFICIAL = PRIMARY | {
+    'www.europarl.europa.eu': '欧洲议会', 'www.eia.gov': '美国能源信息署',
+    'www.census.gov': '美国人口普查局', 'www.ungeneva.org': '联合国日内瓦办事处',
+    'blog.google': 'Google', 'www.rbnz.govt.nz': '新西兰储备银行',
+    'www.justice.gov': '美国司法部', 'www.uscis.gov': '美国公民及移民服务局',
+    'www.gov.uk': '英国政府', 'www.legislation.gov.uk': '英国立法数据库',
+    'www.ucl.ac.uk': '伦敦大学学院', 'www.imperial.ac.uk': '伦敦帝国理工学院',
+    'www.unsw.edu.au': '新南威尔士大学', 'www.sydney.edu.au': '悉尼大学',
+    'www.monash.edu': '莫纳什大学', 'www.oecd.org': '经合组织',
+    'www.csis-scrs.gc.ca': '加拿大安全情报局', 'www.rcmp-grc.gc.ca': '加拿大皇家骑警',
     'www.dhs.gov': '美国国土安全部',
     'www.ftc.gov': '美国联邦贸易委员会', 'www.eac.gov': '美国选举援助委员会',
     'www.nhsbt.nhs.uk': '英国国民保健署血液与移植中心',
@@ -43,6 +53,8 @@ OFFICIAL = PRIMARY | {
     'www.tsmc.com': '台积电', 'pr.tsmc.com': '台积电', 'investor.tsmc.com': '台积电',
 }
 MEDIA = INDEPENDENT | {
+    'www.newscientist.com': 'New Scientist', 'www.science.org': 'Science',
+    'www.ctvnews.ca': 'CTV News', 'globalnews.ca': 'Global News',
     'www.reuters.com': 'Reuters', 'apnews.com': 'Associated Press',
     'www.channelnewsasia.com': 'CNA', 'www.france24.com': 'France 24',
     'www.abc.net.au': 'ABC Australia', 'www3.nhk.or.jp': 'NHK',
@@ -88,6 +100,7 @@ class OriginalLinks(HTMLParser):
                 self.urls.append(url)
 
 
+@lru_cache(maxsize=48)
 def linked_originals(url):
     domain = host(url)
     if not domain:
@@ -142,6 +155,7 @@ def ask(fields, instruction, value, task):
         input=json.dumps(value, ensure_ascii=False), text={'format': {'schema':schema}}), None, task)
 
 
+@lru_cache(maxsize=96)
 def read_original(url):
     if not host(url):
         return None
@@ -272,6 +286,95 @@ def matching_inbox(lead, rows):
     return chosen
 
 
+# Only configured RSS feeds, never a URL from an article or the model.
+RADAR = ("fed-policy ecb boj eu eu-news un-sg un-geneva UN-Asia noaa sec eia "
+         "nist nsf nasa google wto mit-news australia-news canada-news "
+         "bbc-world bbc-business bbc-health cna guardian-business guardian-science "
+         "guardian-environment france24 npr").split()
+
+
+@lru_cache(maxsize=1)
+def discovery_pool(now):
+    names = [name for name in RADAR if name in FEEDS]
+    with ThreadPoolExecutor(max_workers=8) as workers:
+        results = list(workers.map(lambda name: pull(name,now), names))
+    pool = {}
+    for _,rows,error in results:
+        if error:
+            continue
+        for url,feed,stamp,title in rows:
+            if host(url) and timestamp(stamp)<=now:
+                pool[url] = dict(url=url,title=title,published=stamp,feed=feed)
+    print('GND_SOURCE_POOL',len(pool),'failed_feeds',sum(bool(x[2]) for x in results),flush=True)
+    return tuple(pool.values())
+
+
+def ranked_links(lead, pool):
+    # A match only permits a read. It never satisfies a publication gate.
+    terms = title_terms(lead['title'])
+    ranked = []
+    for row in pool:
+        url = row['url']
+        if not host(url) or url==lead['url']:
+            continue
+        overlap = terms & title_terms(row['title'])
+        gap = abs(timestamp(lead['published'])-timestamp(row['published']))
+        if len(overlap)>=2 and gap<=timedelta(hours=36):
+            ranked.append((-len(overlap),gap,url))
+    return [url for _,_,url in sorted(ranked)[:4]]
+
+
+def collect_pair(lead, choices, now, cache):
+    urls = list(dict.fromkeys(choices))
+    def read():
+        # Try both roles even when the first ten links all have one role.
+        ordered = [u for group in (OFFICIAL,MEDIA) for u in
+                   [v for v in urls if host(v) in group][:5]]
+        return originals(ordered,now,read_original,cache)
+    docs = read()
+    if distinct_roles(docs):
+        return docs,urls
+    urls.extend(release_candidates(lead))
+    docs = read()
+    if distinct_roles(docs):
+        return docs,urls
+    urls.extend(ranked_links(lead,discovery_pool(now)))
+    docs = read()
+    if not distinct_roles(docs):
+        # An independent article may cite the issuer even when it is
+        # unavailable through search. Follow only one hop to approved sites.
+        for url in list(dict.fromkeys(urls))[:3]:
+            linked = linked_originals(url)
+            if linked:
+                urls.extend(linked)
+                docs = read()
+                if distinct_roles(docs):
+                    break
+    return docs,urls
+
+
+def passages(body):
+    # Keep exact slices, including punctuation. Never repair invented quotes.
+    parts = []
+    for sentence in re.split(r'(?<=[.!?。！？])\s+',body):
+        while len(sentence)>240:
+            split = sentence.rfind(' ',100,220)
+            split = split if split>0 else 210
+            parts.append(sentence[:split].strip())
+            sentence = sentence[split:].strip()
+        if len(sentence.strip())>=25:
+            parts.append(sentence.strip())
+    return parts
+
+
+def quote_text(value, doc):
+    if re.fullmatch(r'Q[0-9]{1,4}',value):
+        index = int(value[1:])
+        options = passages(doc['body'])
+        return options[index] if index<len(options) else ''
+    return value
+
+
 def originals(urls, now, fetch, already=None):
     result, seen = [], set()
     cache = already if already is not None else {}
@@ -328,12 +431,10 @@ def verify(lead, archive, now, *, inbox=(), discover=search, fetch=read_original
     cache = {}
     lined_up = matching_inbox(lead, inbox) if inbox else []
     choices = [lead['url'],*lined_up]
-    docs = originals(choices, now, fetch, cache) if lined_up else []
-    if not distinct_roles(docs) and fetch is read_original:
-        candidates = release_candidates(lead)
-        if candidates:
-            print("GND_KIMI_DISCOVERY official_index_candidates",len(candidates),flush=True)
-            docs = originals([*choices,*candidates],now,fetch,cache)
+    if fetch is read_original and discover is search:
+        docs, choices = collect_pair(lead,choices,now,cache)
+    else:
+        docs = originals(choices, now, fetch, cache) if lined_up else []
     if distinct_roles(docs):
         print("GND_KIMI_DISCOVERY vetted_feed_pair_originals", flush=True)
     else:
@@ -344,18 +445,20 @@ def verify(lead, archive, now, *, inbox=(), discover=search, fetch=read_original
         if lead.get('_attempt',1)>1:
             query['find'] = ('Find independent original coverage by Reuters, AP, BBC or CNA' if h in OFFICIAL
                              else 'Search for the issuing institution press release or regulator decision')
-        try:
-            urls = discover(query,'major-search')
-        except DiscoveryError as exc:
-            if discover is not search or exc.code not in ('search_no_completed_sources','search_token_cap_no_sources'):
-                raise
-            urls = linked_originals(lead['url'])
-            if not urls:
-                raise
+        if discover is search and lead.get('_attempt')==2 and lead.get('_prior') in {
+                'search_no_completed_sources','search_token_cap_no_sources','no_readable_originals'}:
+            # Don't pay to repeat a failed web search on unchanged evidence.
+            urls = []
         else:
-            if discover is search and h and not any(host(u) in (MEDIA if h in OFFICIAL else OFFICIAL) for u in urls):
-                urls = linked_originals(lead['url']) + urls
-        docs = originals([lead['url'],*urls,*lined_up], now, fetch, cache)
+            try:
+                urls = discover(query,'major-search')
+            except DiscoveryError as exc:
+                if discover is not search or exc.code not in ('search_no_completed_sources','search_token_cap_no_sources'):
+                    raise
+                print('GND_SOURCE_SEARCH',exc.code,flush=True)
+                urls = []
+        if urls or not docs:
+            docs = originals([lead['url'],*urls,*choices], now, fetch, cache)
         if not distinct_roles(docs):
             if discover is search:
                 roles = {d['role'] for d in docs}
@@ -364,12 +467,26 @@ def verify(lead, archive, now, *, inbox=(), discover=search, fetch=read_original
             return hold("original_pair_missing")
     recent = bounded_history(lead,archive)
     topics = topic_catalog()
-    context = dict(lead=lead, originals=docs, recent=recent, topics=dict(list(topics.items())[:50]),
+    annotated = []
+    for index,doc in enumerate(docs):
+        segments = passages(doc['body'])
+        # Keep full text including short sentences. Labels are only pointers.
+        marked = doc['body']
+        end = 0
+        pieces = []
+        for n,fragment in enumerate(segments):
+            pos = marked.find(fragment,end)
+            if pos<0:
+                continue
+            pieces.extend((marked[end:pos],f'[Q{n}]',fragment))
+            end = pos+len(fragment)
+        annotated.append(dict(doc,index=index,body=''.join(pieces)+marked[end:]))
+    context = dict(lead=lead, originals=annotated, recent=recent, topics=dict(list(topics.items())[:50]),
                    channels=list(CHANNELS.values()))
     draft = model(DRAFT, '只写重大且有实质新增、可由官方原文和独立报道交叉核实的 A/S 新闻。'
         '官方是与事件相符的第一方；独立报道必须有独立采证，不能只转述官方通稿。'
         '无法证实、重复、只有预告或投机内容、材料不完整都填 ok=false；不得把消息当结论。'
-        'official/independent 为 originals 的零起始索引，分别摘连续原文 quote。'
+        'official/independent 为 originals 的零起始索引，必须对应 role。officialQuote 和 independentQuote 分别填该文中直接证明核心事实的段落编号如 Q2，不能翻译或改写。summary、fact、context、limits 各25至520字。'
         '中文 fact、context、limits 分别写核实事实、证据支持的背景、适用范围及不确定性。'
         '不能填充、猜测、写操作性暴力细节、武器型号、实际袭击战术或具体攻击时间。'
         'channel 用给定名；eventDate 为事实发生日期 YYYY-MM-DD；topicId 可空但同一事实链优先'
@@ -380,6 +497,8 @@ def verify(lead, archive, now, *, inbox=(), discover=search, fetch=read_original
     if not (0 <= a < len(docs) and 0 <= b < len(docs)):
         return hold('source_index_invalid')
     first, second = docs[a], docs[b]
+    draft = dict(draft,officialQuote=quote_text(draft['officialQuote'],first),
+                 independentQuote=quote_text(draft['independentQuote'],second))
     if (first['role'] != 'official' or second['role'] != 'independent' or
         first['body'] == second['body'] or any(
             not 25 <= len(draft[q].strip()) <= 240 or draft[q].strip() not in d['body']
@@ -400,10 +519,12 @@ def verify(lead, archive, now, *, inbox=(), discover=search, fetch=read_original
     nums = lambda v: set(re.findall(r'\d+(?:[.,]\d+)*',v))
     if not nums(' '.join(fields)) <= nums(' '.join(d['body'] for d in chosen)):
         return hold('unsupported_numeral')
-    if not all(model(REVIEW, '逐句独立审稿。标题、正文、数字量纲、发生日期、主体、术语、背景、范围'
+    review = model(REVIEW, '逐句独立审稿。标题、正文、数字量纲、发生日期、主体、术语、背景、范围'
         '及限定条件均须能由给定原文证实；检查原文日期、同事件且独立采证、不重复、确有新事实且够 A/S。'
-        '不得引用原材中的攻击做法或敏感个人信息。任一疑点相应字段填 false。',
-        dict(originals=chosen,draft=draft,recent=recent), 'major-review').values()):
+        '不得引用原材中的攻击做法或敏感个人信息。两段引文必须直接支持核心事实。任一疑点相应字段填 false。',
+        dict(originals=chosen,draft=draft,recent=recent), 'major-review')
+    if set(review)!=set(REVIEW) or not all(review.get(k) is True for k in REVIEW):
+        print('GND_SECOND_REVIEW_FAILED',','.join(k for k in REVIEW if review.get(k) is not True),flush=True)
         return hold('second_review_not_approved')
     title, summary, fact, context, limits, region = fields
     identity = dict(subject=draft['subject'].strip(), action=draft['action'].strip(),

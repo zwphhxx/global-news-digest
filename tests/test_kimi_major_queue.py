@@ -200,3 +200,47 @@ class TestMajorQueue(TestCase):
             self.assertEqual(release_candidates(LEAD),[])
             self.assertEqual(release_candidates(dict(lead,url='https://evil.test/article')),[])
             self.assertEqual(fetch.call_count,1)
+
+    def test_exact_quote_references(self):
+        self.assertTrue(self.story(draft=dict(DRAFT,officialQuote='Q0',independentQuote='Q0')))
+        self.assertIsNone(self.story(draft=dict(DRAFT,officialQuote='Q99')))
+        self.assertIsNone(self.story(approval={'supported':True}))
+        from backend.major_kimi import passages
+        body=' '.join(['Exact text with a long set of words']*16)
+        self.assertTrue(all(25<=len(v)<=240 and v in body for v in passages(body)))
+
+    def test_feed_match_time_and_trust(self):
+        from backend.major_kimi import ranked_links
+        rows=[dict(LEAD,url=A),dict(LEAD,url='https://evil.test/x'),
+              dict(LEAD,url='https://www.nasa.gov/old',published=(NOW-timedelta(days=2)).isoformat())]
+        self.assertEqual(ranked_links(LEAD,rows),[A])
+
+    def test_independent_feed_to_official_link(self):
+        from backend.major_kimi import collect_pair
+        other='https://www.theguardian.com/survey'
+        def fetch(u):
+            return (QUOTE if u==A else SECOND,DAY)
+        with patch('backend.major_kimi.read_original',side_effect=fetch),patch(
+                'backend.major_kimi.discovery_pool',return_value=[dict(LEAD,url=other)]),patch(
+                'backend.major_kimi.linked_originals',side_effect=lambda u:[A] if u==other else []):
+            docs,_=collect_pair(LEAD,[B],NOW,{})
+            self.assertEqual({d['role'] for d in docs},{'official','independent'})
+
+    def test_no_feed_lookup_when_pair_ready(self):
+        from backend.major_kimi import collect_pair
+        with patch('backend.major_kimi.discovery_pool') as pool,patch(
+                'backend.major_kimi.read_original',return_value=(QUOTE,DAY)):
+            collect_pair(LEAD,[A,B],NOW,{})
+            pool.assert_not_called()
+
+    def test_focus_partial_failure_keeps_good_region_and_excludes_future(self):
+        gaps=[]
+        packet={'focus':dict(plannedFrom=(NOW-timedelta(hours=1)).isoformat(),asOf=DAY)}
+        def discover(q,task):
+            if q['region'].startswith('Asia'):
+                raise ValueError('missing')
+            return [A,B]
+        rows=list(focus_leads(packet,NOW+timedelta(hours=1),missing=gaps,discover=discover,
+             fetch=lambda u:(QUOTE, DAY if u==A else (NOW+timedelta(minutes=1)).isoformat())))
+        self.assertEqual([r['url'] for r in rows],[A])
+        self.assertEqual(len(gaps),2)
