@@ -6,7 +6,8 @@ from html.parser import HTMLParser
 from .ordinary_desk import source_html
 from datetime import datetime, timedelta, timezone
 from hashlib import sha256
-from urllib.parse import urlsplit
+from urllib.parse import urlsplit, urljoin
+from functools import lru_cache
 
 from .desk_model import DiscoveryError, completed_search_urls, kimi_response, request_text
 from .edition_validation import timestamp, validate
@@ -17,6 +18,7 @@ from .source_radar import canonical
 from .major_public_layout import read_public_layout
 
 OFFICIAL = PRIMARY | {
+    'www.dhs.gov': '美国国土安全部',
     'www.ftc.gov': '美国联邦贸易委员会', 'www.eac.gov': '美国选举援助委员会',
     'www.nhsbt.nhs.uk': '英国国民保健署血液与移植中心',
     'www.blood.co.uk': 'NHS Blood and Transplant', 'www.england.nhs.uk': 'NHS England',
@@ -166,6 +168,82 @@ def title_terms(title):
     return result
 
 
+# Each entry restricts both index and article location. Index text is never evidence.
+INDEXES = (
+    (r'unemployment|labour force', 'https://www.abs.gov.au/media-centre/media-releases',
+     '/media-centre/media-releases/', ('unemployment','labour-force')),
+    (r'blood stocks|blood shortage', 'https://www.nhsbt.nhs.uk/news/',
+     '/news/', ('blood','donors')),
+    (r'\bFTC\b', 'https://www.ftc.gov/news-events/news/press-releases',
+     '/news-events/news/press-releases/', ('google','alphabet')),
+    (r'\bTSMC\b', 'https://pr.tsmc.com/english/news',
+     '/english/news/', ('texas','factory')),
+    (r'coral reefs', 'https://www.noaa.gov/news',
+     '/news/', ('bleaching','coral')),
+    (r'deportation protection', 'https://www.dhs.gov/news',
+     '/news/', ('sudan','temporary-protected-status')),
+)
+
+
+class ReleaseIndex(HTMLParser):
+    def __init__(self, index, prefix):
+        super().__init__()
+        self.index, self.prefix = index, prefix
+        self.links = {}
+        self.current = None
+
+    def handle_starttag(self, tag, attrs):
+        if tag != 'a':
+            return
+        self.current = None
+        href = dict(attrs).get('href')
+        if not href or len(href)>2048 or len(self.links)>=400:
+            return
+        try:
+            url = urljoin(self.index, href)
+            path = urlsplit(url).path
+        except ValueError:
+            return
+        if (host(url) == host(self.index) and path.startswith(self.prefix)
+                and path[len(self.prefix):].strip('/') and not re.search(r'[?#%]',url)):
+            self.current = url
+            self.links[url] = path[len(self.prefix):].replace('-', ' ')
+
+    def handle_data(self, data):
+        if self.current:
+            self.links[self.current] = (self.links[self.current]+' '+data)[:600]
+
+    def handle_endtag(self, tag):
+        if tag=='a':
+            self.current = None
+
+
+@lru_cache(maxsize=12)
+def release_links(index, prefix):
+    parser = ReleaseIndex(index,prefix)
+    try:
+        parser.feed(source_html({'url':index},allowed_hosts=OFFICIAL,complete=True))
+        parser.close()
+    except FAILURES:
+        return {}
+    return parser.links
+
+
+def release_candidates(lead):
+    title = lead['title']
+    if host(lead['url']) not in MEDIA:
+        return []
+    for pattern,index,prefix,keywords in INDEXES:
+        if not re.search(pattern,title,re.I):
+            continue
+        hits = []
+        for url,label in release_links(index,prefix).items():
+            if any(word.replace('-', ' ') in label.casefold() for word in keywords):
+                hits.append((len(title_terms(title) & title_terms(label)),url))
+        return [url for _,url in sorted(hits,key=lambda item:-item[0])[:2]]
+    return []
+
+
 def matching_inbox(lead, rows):
     """High-precision discovery only; title agreement never qualifies a story."""
     terms = title_terms(lead["title"])
@@ -251,6 +329,11 @@ def verify(lead, archive, now, *, inbox=(), discover=search, fetch=read_original
     lined_up = matching_inbox(lead, inbox) if inbox else []
     choices = [lead['url'],*lined_up]
     docs = originals(choices, now, fetch, cache) if lined_up else []
+    if not distinct_roles(docs) and fetch is read_original:
+        candidates = release_candidates(lead)
+        if candidates:
+            print("GND_KIMI_DISCOVERY official_index_candidates",len(candidates),flush=True)
+            docs = originals([*choices,*candidates],now,fetch,cache)
     if distinct_roles(docs):
         print("GND_KIMI_DISCOVERY vetted_feed_pair_originals", flush=True)
     else:

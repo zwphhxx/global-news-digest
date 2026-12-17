@@ -184,3 +184,19 @@ class TestMajorQueue(TestCase):
         with redirect_stdout(log):
             self.assertIsNone(self.story(draft=dict(DRAFT,officialQuote="PRIVATE-RAW-CONTENT utterance that is absent")))
         self.assertEqual(log.getvalue().strip(),"GND_KIMI_MAJOR_HOLD source_roles_independence_or_quote")
+
+    def test_release_index_scope_and_matching(self):
+        from backend.major_kimi import release_candidates,release_links
+        release_links.cache_clear()
+        self.addCleanup(release_links.cache_clear)
+        lead=dict(LEAD,title="Unemployment declines in November")
+        html="""<a href="/media-centre/media-releases/unemployment-rate">November</a>
+        <a href="//evil.test/media-centre/media-releases/unemployment">November</a>
+        <a href="/other/unemployment">November</a>
+        <a href="/media-centre/media-releases/other">CPI</a>"""
+        with patch('backend.major_kimi.source_html',return_value=html) as fetch:
+            self.assertEqual(release_candidates(lead),[
+                'https://www.abs.gov.au/media-centre/media-releases/unemployment-rate'])
+            self.assertEqual(release_candidates(LEAD),[])
+            self.assertEqual(release_candidates(dict(lead,url='https://evil.test/article')),[])
+            self.assertEqual(fetch.call_count,1)
