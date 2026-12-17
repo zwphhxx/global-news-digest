@@ -1,7 +1,13 @@
 {
   "batch": "49998624060",
   "leads": {
-    "0180bf83c74d06aa": {},
+    "0180bf83c74d06aa": {
+      "attempts": 1,
+      "nextAt": "2026-12-17T09:10:07.193328+00:00",
+      "copyVersion": 2,
+      "status": "retry",
+      "reason": "no_readable_originals"
+    },
     "878232fffff20559": {},
     "d0ecc2c8f228fc2d": {},
     "8884c3b0b4f66bf4": {},
@@ -11,5 +17,5 @@
     "db93e722d1f2b014": {}
   },
   "focus": {},
-  "checkedAt": "2026-12-17T07:14:24.634565+00:00"
+  "checkedAt": "2026-12-17T08:40:07.193328+00:00"
 }
