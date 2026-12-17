@@ -87,3 +87,34 @@ class TestMajorQueue(TestCase):
             discover=lambda *_:[A,B,'https://evil.example/'],
             fetch=lambda url:(QUOTE,DAY) if url==A else (SECOND,(NOW-timedelta(hours=8)).isoformat())))
         self.assertEqual({r['url'] for r in rows},{A})
+
+    def test_post_run_counts(self):
+        from backend.kimi_queue import summarize
+        counts=summarize([{},dict(attempts=1,nextAt=(NOW+timedelta(minutes=1)).isoformat()),
+                          dict(attempts=3),dict(status='already_public'),dict(status='published'),
+                          dict(storyId='x',attempts=3)],NOW)
+        self.assertEqual([counts[k] for k in ('pending','retry','needsReview','unresolved')],[2,1,1,4])
+
+    def test_links_only_discover(self):
+        from backend.major_kimi import linked_originals,search
+        with patch('backend.major_kimi.source_html',return_value=
+                   '<a href="https://www.ftc.gov/news/report">x</a><a href="https://www.ftc.gov@evil.com/a">y</a>'):
+            self.assertEqual(linked_originals(B),['https://www.ftc.gov/news/report'])
+        data={'output':[dict(type='message',content=[dict(type='output_text',annotations=[
+            dict(type='url_citation',url=A),dict(type='url_citation',url='https://evil.com/x')])])]}
+        with patch('backend.major_kimi.kimi_response',return_value=data):
+            with self.assertRaises(ValueError):
+                search({},'major-search')
+            data['output'].append(dict(type='web_search_call',status='completed'))
+            self.assertEqual(search({},'major-search'),[A])
+
+    def test_budget_and_order(self):
+        from backend.kimi_queue import capacity,plan
+        with patch('backend.kimi_queue.kimi_call_limit',return_value=10),patch('backend.kimi_queue.KIMI_CALLS') as calls:
+            calls.count=8
+            self.assertFalse(capacity())
+            calls.count=7
+            self.assertTrue(capacity())
+        with TemporaryDirectory() as tmp:
+            packets=[('1',dict(leads=[LEAD])),('2',dict(leads=[dict(LEAD,reviewPriority='S')]))]
+            self.assertEqual(plan(packets,Path(tmp),NOW)[0][1],'2')
