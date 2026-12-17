@@ -244,3 +244,37 @@ class TestMajorQueue(TestCase):
              fetch=lambda u:(QUOTE, DAY if u==A else (NOW+timedelta(minutes=1)).isoformat())))
         self.assertEqual([r['url'] for r in rows],[A])
         self.assertEqual(len(gaps),2)
+
+    def test_copy_repair_cannot_replace_evidence(self):
+        from backend.major_kimi import correct_copy,COPY_KEYS,supported_numbers
+        docs=[dict(body='A total of 3.5 million.'),dict(body='The sum was 3.5 million.')]
+        self.assertFalse(supported_numbers(['35 million'],docs))
+        self.assertTrue(supported_numbers(['3.5 million'],docs))
+        copy={key:DRAFT[key] for key in COPY_KEYS}
+        self.assertIsNone(correct_copy(DRAFT,docs,lambda *_:dict(copy,official=0)))
+        result=correct_copy(DRAFT,docs,lambda *_:dict(copy,summary='3.5 million'))
+        self.assertEqual(result['officialQuote'],DRAFT['officialQuote'])
+        self.assertEqual(result['eventDate'],DRAFT['eventDate'])
+
+    def test_corrected_copy_still_requires_approval(self):
+        from backend.major_kimi import COPY_KEYS,ask
+        def fake(payload,secret,task):
+            if task=='major-draft':
+                return dict(DRAFT,fact=DRAFT['fact']+'567万元')
+            if task=='major-copy-repair':
+                return {key:DRAFT[key] for key in COPY_KEYS}
+            return dict(REVIEW,independent=False)
+        with patch('backend.major_kimi.request_text',side_effect=fake) as request,patch(
+                'backend.major_kimi.topic_catalog',return_value={}):
+            self.assertIsNone(verify(LEAD,[],NOW,discover=lambda *_:[A],
+                fetch=lambda u:(QUOTE if u==A else SECOND,DAY),model=ask))
+            self.assertEqual([c.args[2] for c in request.call_args_list],
+                             ['major-draft','major-copy-repair','major-review'])
+
+    def test_legacy_correction_never_replays_a_dispatch(self):
+        from backend.kimi_queue import legacy_copy_retry
+        row=dict(LEAD,title='FTC decision')
+        state=dict(reason='cross_source_or_editorial_gate',attempts=1,status='held_insufficient_evidence')
+        self.assertTrue(legacy_copy_retry(row,state))
+        for change in [dict(storyId='x'),dict(dispatchAt=DAY),dict(copyVersion=2),dict(attempts=3)]:
+            self.assertFalse(legacy_copy_retry(row,dict(state,**change)))
