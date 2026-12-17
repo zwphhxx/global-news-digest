@@ -9,8 +9,9 @@ from urllib.parse import urlsplit
 from .desk_model import DiscoveryError, completed_search_urls, kimi_response, request_text
 from .edition_validation import timestamp, validate
 from .feature_desk import PRIMARY, INDEPENDENT
-from .ordinary_desk import CHANNEL_LABELS as CHANNELS, article, article_date
+from .ordinary_desk import CHANNEL_LABELS as CHANNELS, article, article_date, source_html
 from .reading_context import topic_catalog
+from .major_public_layout import read_public_layout
 
 OFFICIAL = PRIMARY | {
     'www.federalreserve.gov': '美联储', 'www.bankofengland.co.uk': '英格兰银行',
@@ -79,6 +80,9 @@ def read_original(url):
         return None
     row = {'url': url}
     try:
+        if url.startswith(("https://www.abs.gov.au/media-centre/media-releases/", "https://www.abc.net.au/news/")):
+            html = source_html(row, allowed_hosts=HOSTS, complete=True)
+            return read_public_layout(url, html, date_reader=lambda r:article_date(r,allowed_hosts=HOSTS))
         body = article(row, allowed_hosts=HOSTS, complete=True)
         date = article_date(row, allowed_hosts=HOSTS) if len(body) >= 450 else None
         return (body, date) if date else None

@@ -21,7 +21,7 @@ jobs:
         run: |
           python3 -B - <<'PY'
           from backend.ordinary_desk import article, article_date, source_html
-          from backend.major_kimi import HOSTS
+          from backend.major_kimi import HOSTS, read_original
           from concurrent.futures import ThreadPoolExecutor
           import json, re
           pairs = {
@@ -34,21 +34,8 @@ jobs:
               name, url = entry
               try:
                   row = {'url': url}
-                  html = source_html(row, allowed_hosts=HOSTS, complete=True)
-                  text = article(row, allowed_hosts=HOSTS, complete=True)
-                  date = article_date(row, allowed_hosts=HOSTS)
-                  if name.startswith('abs_'):
-                      chunks = []
-                      for pattern in [r'.{0,160}The seasonally adjusted unemployment rate fell.{0,25}',
-                                      r'.{0,160}Australia.s unemployment rate has declined.{0,25}',
-                                      r'<time\b[^>]*>', r'<article\b[^>]*>', r'<main\b[^>]*>',
-                                      r'<meta\b[^>]*(?:publish|dcterms|created|release)[^>]*>',
-                                      r'<(?:div|section)\b[^>]*(?:article-body|ArticleBody|release-date|release-time|article-content|rich-text)[^>]*>']:
-                          chunks.extend(re.findall(pattern, html, re.I)[:4])
-                      print('GND_PAIR_LAYOUT '+json.dumps({name:{'tags':chunks,'dateMarkup':[m.group(0)[:260] for m in re.finditer(r'.{0,150}17/12/2026.{0,94}',html)][:3]}}))
-                  return name, {'htmlChars': len(html), 'bodyChars':len(text),'date':date,
-                    'hasDatePublished': 'datePublished' in html, 'hasArticle': '<article' in html,
-                    'hasMain': '<main' in html}
+                  result = read_original(url)
+                  return name, {'adapterBodyChars': len(result[0]) if result else 0,'adapterDate':result[1] if result else None,'coreCue':('4.8' in result[0]) if result else False}
               except (ValueError, OSError) as e:
                   return name, {'error':type(e).__name__,'http':getattr(e,'code',None)}
           with ThreadPoolExecutor(max_workers=4) as pool:
