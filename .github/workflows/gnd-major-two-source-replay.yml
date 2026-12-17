@@ -17,27 +17,38 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Read exact public originals without Kimi or publishing
+      - name: Check one exact ABS and ABC pair with no publishing
+        env:
+          GND_KIMI_API_KEY: ${{ secrets.GND_KIMI_API_KEY }}
+          GND_KIMI_REGION: cn
+          GND_DESK_PROVIDER: kimi
+          GND_KIMI_CALL_LIMIT: '10'
         run: |
           python3 -B - <<'PY'
-          from backend.ordinary_desk import article, article_date, source_html
-          from backend.major_kimi import HOSTS, read_original
-          from concurrent.futures import ThreadPoolExecutor
-          import json, re
-          pairs = {
-              'tsmc_official': 'https://pr.tsmc.com/english/news/3364',
-              'tsmc_media': 'https://www.channelnewsasia.com/business/tsmc-confirms-new-226-billion-factory-in-texas-6721661',
-              'abs_official': 'https://www.abs.gov.au/media-centre/media-releases/unemployment-rate-falls-48',
-              'abs_media': 'https://www.abc.net.au/news/2026-12-17/unemployment-rate-australia-november-2026/107510572',
-          }
-          def read(entry):
-              name, url = entry
-              try:
-                  row = {'url': url}
-                  result = read_original(url)
-                  return name, {'adapterBodyChars': len(result[0]) if result else 0,'adapterDate':result[1] if result else None,'coreCue':('4.8' in result[0]) if result else False}
-              except (ValueError, OSError) as e:
-                  return name, {'error':type(e).__name__,'http':getattr(e,'code',None)}
-          with ThreadPoolExecutor(max_workers=4) as pool:
-              print('GND_PAIR_REPLAY '+json.dumps(dict(pool.map(read,pairs.items()))))
+          from backend.major_kimi import verify, read_original, ask
+          from datetime import datetime, timezone
+          from pathlib import Path
+          import json
+          lead=dict(id='9959c467125c959a',feed='australia-news',title='Breaking: Unemployment declines slightly to 4.8pc in November as part-time jobs increase',url='https://www.abc.net.au/news/2026-12-17/unemployment-rate-australia-november-2026/107510572',published='2026-12-17T00:49:42+00:00',reviewPriority='A',revised=False)
+          official=dict(id='abs-20261217-v1',title=lead['title'],url='https://www.abs.gov.au/media-centre/media-releases/unemployment-rate-falls-48',published='2026-12-17T00:30:00+00:00')
+          archive=sorted((json.loads(p.read_bytes()) for p in Path('content/editions').glob('issue-*.json')),
+                         key=lambda e:e['windowEnd'],reverse=True)
+          calls=[]
+          def no_search(*_):
+              raise RuntimeError("expected_vetted_pair_only")
+          def observe_model(fields,instructions,data,task):
+              value=ask(fields,instructions,data,task)
+              info=dict(task=task)
+              if task=='major-draft':
+                  info['draftOK']=value['ok']
+              elif task=='major-review':
+                  info['gates']={key:value[key] for key in ('supported','independent','novel','newFact','severity')}
+              calls.append(info)
+              return value
+          try:
+              story=verify(lead,archive,datetime.now(timezone.utc),inbox=[official],discover=no_search,model=observe_model)
+              outcome={'approved':bool(story),'grade':story.get('level') if story else None,'modelStages':calls}
+          except (TypeError, ValueError, RuntimeError, KeyError, OSError) as error:
+              outcome={'approved':False,'errorType':type(error).__name__,'modelStages':calls}
+          print('GND_PAIR_CANARY '+json.dumps(outcome))
           PY
