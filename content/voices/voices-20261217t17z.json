@@ -1,0 +1,595 @@
+{
+  "schema": "GLOBAL_VOICE_REPORT_V1",
+  "id": "voices-20261217t17z",
+  "editorialRulesVersion": "gnd-editorial-v1",
+  "windowStart": "2026-12-17T16:00:00+00:00",
+  "windowEnd": "2026-12-17T17:13:15+00:00",
+  "observedIds": [
+    "trend:ZA:harry brook",
+    "trend:AU:florence pugh",
+    "trend:AU:avengers doomsday post credit scene",
+    "trend:AU:secret wars cast",
+    "https://news.ycombinator.com/item?id=50935626",
+    "https://blog.google/products-and-platforms/products/education/ai-products-controls/",
+    "https://ec.europa.eu/commission/presscorner/detail/en/fs_26_2872",
+    "https://ec.europa.eu/commission/presscorner/detail/en/fs_26_2871",
+    "https://ec.europa.eu/commission/presscorner/detail/en/fs_26_2870",
+    "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2869",
+    "https://ec.europa.eu/commission/presscorner/detail/en/qanda_26_2868",
+    "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2867",
+    "https://ec.europa.eu/commission/presscorner/detail/en/jp_26_2862",
+    "trend:baidu:2027年的立春除夕春节连一块了",
+    "trend:baidu:劲牌全员涨薪6千元 每周工作4天半",
+    "trend:baidu:对濒死猪肉事件必须一查到底",
+    "trend:baidu:自称捐款100万实际捐0.1元男子被拘",
+    "trend:baidu:a股再现奇葩炒作",
+    "trend:baidu:“鸭脖大王”急了 花2.6亿买鸡",
+    "trend:baidu:“甘肃定西发生5.8级地震”不实",
+    "trend:baidu:中国留学生死亡数月 已高度木乃伊化",
+    "trend:baidu:美股纳指高开1.8% 英伟达大涨超6%",
+    "trend:baidu:“电脑能修就不换”",
+    "trend:baidu:考研当天多地大到暴雪",
+    "trend:baidu:大衣哥称已查清抹黑自己的人员",
+    "trend:US:mark warner",
+    "trend:US:lsu tigers football",
+    "trend:US:nvidia stock price today",
+    "trend:US:jack reed",
+    "trend:US:knoxville weather",
+    "trend:US:al-riyadh vs al-ittihad",
+    "trend:US:wolf stock",
+    "trend:US:disney",
+    "trend:US:troy aikman joe buck feud",
+    "trend:US:hauss hejny",
+    "trend:GB:fred vasseur farewell ferrari",
+    "trend:GB:rangers news",
+    "trend:GB:howard lutnick",
+    "trend:GB:stray kids skz-replay 2026 pt.2",
+    "trend:GB:php",
+    "trend:JP:山本裕典",
+    "trend:JP:高知医療センター",
+    "trend:JP:ダウ90000",
+    "trend:JP:就職活動",
+    "trend:JP:今日の月",
+    "trend:JP:ユーロ円",
+    "trend:JP:いのち の 党",
+    "trend:JP:dune 3",
+    "trend:JP:ターコイズステークス",
+    "trend:JP:zara 閉店",
+    "trend:IN:faf du plessis",
+    "trend:IN:tom curran rcb",
+    "trend:IN:sri lanka cricket match",
+    "trend:IN:তারেক রহমান",
+    "trend:IN:gta online",
+    "trend:IN:यूक्रेन",
+    "trend:IN:എച്ച്ഡിഎഫ്സി ബാങ്ക്",
+    "trend:IN:bengaluru fc vs east bengal fc lineups",
+    "trend:IN:धुरंधर: द रिवेंज",
+    "trend:IN:dc vs mie",
+    "trend:BR:zé lucas",
+    "trend:BR:antônio fagundes",
+    "trend:BR:lucas pavanato",
+    "trend:BR:agência nacional de saúde suplementar",
+    "trend:BR:cauan baptistella",
+    "trend:BR:coolritiba",
+    "trend:BR:stray kids skz-replay 2026 pt.2",
+    "trend:BR:al-riyadh x al-ittihad",
+    "trend:BR:assembleia legislativa do estado do rio de janeiro",
+    "trend:HK:工资",
+    "trend:HK:六合彩",
+    "trend:HK:袁文傑",
+    "trend:TW:friday影音",
+    "trend:TW:土地銀行紓困貸款",
+    "trend:TW:日本熊本「大眾蟹酒場」拒收台灣等四地旅客的原因與最新爭議",
+    "trend:TW:赤峰街",
+    "trend:TW:microsoft",
+    "trend:DE:friedrich merz",
+    "trend:DE:marco antonelli",
+    "trend:DE:sturm der liebe vorschau",
+    "trend:DE:rodrygo",
+    "trend:DE:pflegegeld",
+    "trend:DE:niemcy",
+    "trend:DE:erkrath",
+    "trend:DE:königin silvia",
+    "trend:DE:heinersreuth",
+    "trend:DE:samsung handy aldi",
+    "trend:FR:fire point",
+    "trend:FR:pauline van baarle",
+    "trend:FR:pollution de l'eau",
+    "trend:FR:ardian",
+    "trend:FR:huître",
+    "trend:FR:condoléances",
+    "trend:FR:héritier",
+    "trend:FR:aeroport international de la guardia",
+    "trend:MX:disney",
+    "trend:MX:al ittihad",
+    "trend:MX:gaël monfils",
+    "trend:MX:al riyadh - al ittihad",
+    "trend:MX:enrique iglesias",
+    "trend:MX:sam altman",
+    "trend:MX:musica navideña",
+    "trend:CA:windsor weather",
+    "trend:CA:이서진",
+    "trend:CA:stratospheric warming forecast january 2027",
+    "trend:CA:lily collins",
+    "trend:CA:jason kelce",
+    "trend:SG:anwar ibrahim",
+    "trend:ZA:qarabag vs kapaz",
+    "trend:ZA:qarabag",
+    "trend:ZA:charles iii",
+    "trend:ZA:nsfas funding shortfall 2027",
+    "trend:ZA:south africa national soccer team",
+    "trend:ZA:al-riyadh vs al-ittihad",
+    "https://news.ycombinator.com/item?id=50936183",
+    "https://news.ycombinator.com/item?id=50936130",
+    "https://news.ycombinator.com/item?id=50933107",
+    "https://news.ycombinator.com/item?id=50936068",
+    "https://news.ycombinator.com/item?id=50936177",
+    "https://news.ycombinator.com/item?id=50935927",
+    "https://news.ycombinator.com/item?id=50936494",
+    "trend:GB:paul ince",
+    "trend:GB:supreme",
+    "trend:GB:rajiv menon kc contempt proceedings",
+    "trend:JP:マイクロン株価",
+    "trend:JP:ロト6当選番号速報",
+    "trend:IN:bigg boss 20 voting",
+    "trend:IN:एचटीईटी",
+    "trend:IN:लियाम लिविंगस्टोन",
+    "trend:BR:graduação",
+    "trend:BR:a fazenda 18",
+    "trend:BR:rafael santos borré",
+    "trend:HK:冬至",
+    "trend:TW:高鐵訂票",
+    "trend:MX:edenred",
+    "trend:MX:juan brunetta",
+    "trend:MX:bebé",
+    "trend:MX:escudería",
+    "trend:MX:querétaro",
+    "trend:CA:francis ouellette",
+    "trend:CA:philadelphia phillies",
+    "trend:ZA:stadio",
+    "trend:ZA:fernando da cruz",
+    "trend:ZA:al-hilal vs abha",
+    "trend:ZA:mohamed simakan",
+    "trend:ZA:cheslin kolbe",
+    "trend:AU:cyber attacks",
+    "https://news.ycombinator.com/item?id=50937717",
+    "https://news.ycombinator.com/item?id=50937027",
+    "https://news.ycombinator.com/item?id=50937281",
+    "https://blog.google/products-and-platforms/platforms/google-play/2026-wrapped/",
+    "https://blog.google/company-news/outreach-and-initiatives/google-org/research-activation-fund/",
+    "https://blog.google/products-and-platforms/products/search/google-finance-ios-app/",
+    "https://ec.europa.eu/commission/presscorner/detail/en/statement_26_2879",
+    "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2877",
+    "https://ec.europa.eu/commission/presscorner/detail/en/statement_26_2876",
+    "https://ec.europa.eu/commission/presscorner/detail/en/mex_26_2873",
+    "https://www.nasa.gov/general/nasa-updates-exploration-architecture-to-align-with-space-policy/",
+    "trend:baidu:为世界经济开辟更广阔的发展空间",
+    "trend:baidu:执行悬赏令上淘宝了",
+    "trend:baidu:初代网红大美宣布与高迪正式离婚",
+    "trend:baidu:孙颖莎回应发烧作战止步32强",
+    "trend:baidu:霍启刚接棒霍震霆任香港奥委会会长",
+    "trend:baidu:tiktok回应欧盟委员会罚款19.1亿欧元",
+    "trend:baidu:1岁东北虎破冰下水泡起冷水澡",
+    "trend:baidu:五粮液原董事长李曙光获刑14年",
+    "trend:US:connected vehicle security act 2026",
+    "trend:US:camila morrone",
+    "trend:US:bears playoff tickets",
+    "trend:US:buffalo bills dell pettus signing",
+    "trend:US:senator cramer",
+    "trend:US:senator moreno",
+    "trend:US:south park",
+    "trend:US:whoopi goldberg",
+    "trend:US:estados unidos",
+    "trend:US:senator kim",
+    "trend:GB:scott parker squad selection west ham",
+    "trend:GB:death",
+    "trend:GB:british transport police",
+    "trend:GB:bunting",
+    "trend:GB:the chase mark labbett",
+    "trend:GB:aston villa cash boost fifa",
+    "trend:GB:archie brown",
+    "trend:JP:濃霧",
+    "trend:JP:富川悠太",
+    "trend:IN:vikalp tiwari cricketer",
+    "trend:IN:മദ്രാസ് ഹൈക്കോടതി",
+    "trend:IN:sunny deol",
+    "trend:IN:nicholas pooran",
+    "trend:IN:fabrizio romano",
+    "trend:IN:upcoming marvel movies",
+    "trend:IN:asansol",
+    "trend:BR:jornalista morreu",
+    "trend:BR:tony salles",
+    "trend:BR:adoção",
+    "trend:BR:alan patrick",
+    "trend:BR:al hilal",
+    "trend:BR:epic",
+    "trend:BR:america de cali",
+    "trend:DE:parkhaus",
+    "trend:DE:gerwyn price",
+    "trend:DE:tossi",
+    "trend:DE:berlin",
+    "trend:DE:mannheim",
+    "trend:DE:1. fc magdeburg",
+    "trend:DE:brisant adventskalender 2026",
+    "trend:DE:pyrotechnik",
+    "trend:DE:omar marmoush",
+    "trend:DE:sögel",
+    "trend:FR:lycée chaptal",
+    "trend:FR:incendies film",
+    "trend:FR:hamza la douane",
+    "trend:FR:cany-barville",
+    "trend:FR:elisabeth de belgique",
+    "trend:FR:confiscation",
+    "trend:FR:saint-laurent-du-var",
+    "trend:FR:serge moati",
+    "trend:FR:directeur sportif",
+    "trend:FR:rénovation",
+    "trend:MX:ajax vs getafe",
+    "trend:MX:real avila",
+    "trend:MX:al hilal",
+    "trend:MX:ramon juarez",
+    "trend:MX:dof",
+    "trend:CA:nhl all star game",
+    "trend:CA:micron stock",
+    "trend:CA:judite sousa",
+    "trend:CA:al-hilal vs abha",
+    "trend:CA:nhl all star voting",
+    "trend:CA:moderna",
+    "trend:CA:house of lords",
+    "trend:CA:nancy mace",
+    "trend:SG:marvel avengers doomsday",
+    "trend:ZA:donald trump",
+    "trend:ZA:canada",
+    "https://news.ycombinator.com/item?id=50936753",
+    "https://news.ycombinator.com/item?id=50937919",
+    "https://news.ycombinator.com/item?id=50938459",
+    "https://news.ycombinator.com/item?id=50938432",
+    "https://news.ycombinator.com/item?id=50938286",
+    "https://news.ycombinator.com/item?id=50932698"
+  ],
+  "coverage": {
+    "selectionVersion": 4,
+    "statements": 15,
+    "trends": 77,
+    "discussions": 16,
+    "sourcesRead": 38,
+    "sourcesTotal": 38,
+    "unavailable": [],
+    "sourceChecks": {
+      "un-sg": {
+        "status": "observed",
+        "observedAt": "2026-12-17T17:13:15+00:00",
+        "candidates": 0
+      },
+      "google": {
+        "status": "observed",
+        "observedAt": "2026-12-17T17:13:15+00:00",
+        "candidates": 19
+      },
+      "openai": {
+        "status": "observed",
+        "observedAt": "2026-12-17T17:13:15+00:00",
+        "candidates": 5
+      },
+      "fed": {
+        "status": "observed",
+        "observedAt": "2026-12-17T17:13:15+00:00",
+        "candidates": 1
+      },
+      "fed-policy": {
+        "status": "observed",
+        "observedAt": "2026-12-17T17:13:15+00:00",
+        "candidates": 0
+      },
+      "ecb": {
+        "status": "observed",
+        "observedAt": "2026-12-17T17:13:15+00:00",
+        "candidates": 0
+      },
+      "boj": {
+        "status": "observed",
+        "observedAt": "2026-12-17T17:13:15+00:00",
+        "candidates": 0
+      },
+      "statcan": {
+        "status": "observed",
+        "observedAt": "2026-12-17T17:13:15+00:00",
+        "candidates": 0
+      },
+      "un-geneva": {
+        "status": "observed",
+        "observedAt": "2026-12-17T17:13:15+00:00",
+        "candidates": 0
+      },
+      "eu": {
+        "status": "observed",
+        "observedAt": "2026-12-17T17:13:15+00:00",
+        "candidates": 10
+      },
+      "rbnz": {
+        "status": "observed",
+        "observedAt": "2026-12-17T17:13:15+00:00",
+        "candidates": 0
+      },
+      "unevoc": {
+        "status": "observed",
+        "observedAt": "2026-12-17T17:13:15+00:00",
+        "candidates": 0
+      },
+      "noaa": {
+        "status": "observed",
+        "observedAt": "2026-12-17T17:13:15+00:00",
+        "candidates": 2
+      },
+      "nasa": {
+        "status": "observed",
+        "observedAt": "2026-12-17T17:13:15+00:00",
+        "candidates": 10
+      },
+      "mfa": {
+        "status": "observed",
+        "observedAt": "2026-12-17T17:13:15+00:00",
+        "candidates": 1
+      },
+      "nbs": {
+        "status": "observed",
+        "observedAt": "2026-12-17T17:13:15+00:00",
+        "candidates": 0
+      },
+      "sse": {
+        "status": "observed",
+        "observedAt": "2026-12-17T17:13:15+00:00",
+        "candidates": 0
+      },
+      "trends-baidu": {
+        "status": "observed",
+        "observedAt": "2026-12-17T17:13:15+00:00",
+        "candidates": 19
+      },
+      "who": {
+        "status": "observed",
+        "observedAt": "2026-12-17T17:13:15+00:00",
+        "candidates": 0
+      },
+      "bsky-bruceandy.bsky.social": {
+        "status": "observed",
+        "observedAt": "2026-12-17T17:13:15+00:00",
+        "candidates": 3
+      },
+      "bsky-michaelstone.bsky.social": {
+        "status": "observed",
+        "observedAt": "2026-12-17T17:13:15+00:00",
+        "candidates": 0
+      },
+      "bsky-pkrugman.bsky.social": {
+        "status": "observed",
+        "observedAt": "2026-12-17T17:13:15+00:00",
+        "candidates": 0
+      },
+      "trends-US": {
+        "status": "observed",
+        "observedAt": "2026-12-17T17:13:15+00:00",
+        "candidates": 10
+      },
+      "trends-GB": {
+        "status": "observed",
+        "observedAt": "2026-12-17T17:13:15+00:00",
+        "candidates": 10
+      },
+      "trends-JP": {
+        "status": "observed",
+        "observedAt": "2026-12-17T17:13:15+00:00",
+        "candidates": 10
+      },
+      "trends-IN": {
+        "status": "observed",
+        "observedAt": "2026-12-17T17:13:15+00:00",
+        "candidates": 10
+      },
+      "trends-BR": {
+        "status": "observed",
+        "observedAt": "2026-12-17T17:13:15+00:00",
+        "candidates": 10
+      },
+      "trends-HK": {
+        "status": "observed",
+        "observedAt": "2026-12-17T17:13:15+00:00",
+        "candidates": 10
+      },
+      "trends-TW": {
+        "status": "observed",
+        "observedAt": "2026-12-17T17:13:15+00:00",
+        "candidates": 10
+      },
+      "trends-DE": {
+        "status": "observed",
+        "observedAt": "2026-12-17T17:13:15+00:00",
+        "candidates": 10
+      },
+      "trends-FR": {
+        "status": "observed",
+        "observedAt": "2026-12-17T17:13:15+00:00",
+        "candidates": 10
+      },
+      "trends-KR": {
+        "status": "observed",
+        "observedAt": "2026-12-17T17:13:15+00:00",
+        "candidates": 10
+      },
+      "trends-MX": {
+        "status": "observed",
+        "observedAt": "2026-12-17T17:13:15+00:00",
+        "candidates": 10
+      },
+      "trends-CA": {
+        "status": "observed",
+        "observedAt": "2026-12-17T17:13:15+00:00",
+        "candidates": 10
+      },
+      "trends-SG": {
+        "status": "observed",
+        "observedAt": "2026-12-17T17:13:15+00:00",
+        "candidates": 10
+      },
+      "trends-ZA": {
+        "status": "observed",
+        "observedAt": "2026-12-17T17:13:15+00:00",
+        "candidates": 10
+      },
+      "trends-AU": {
+        "status": "observed",
+        "observedAt": "2026-12-17T17:13:15+00:00",
+        "candidates": 10
+      },
+      "hn": {
+        "status": "observed",
+        "observedAt": "2026-12-17T17:13:15+00:00",
+        "candidates": 26
+      }
+    },
+    "followUps": 14,
+    "excludedNewsTopics": 0,
+    "mainlandSources": {
+      "国家统计局": {
+        "status": "ok",
+        "items": 0
+      },
+      "上海证券交易所": {
+        "status": "ok",
+        "items": 0
+      },
+      "百度热搜 · 中国大陆": {
+        "status": "ok",
+        "items": 19
+      }
+    },
+    "expandedLookback": true,
+    "shortlisted": 21,
+    "examined": 9,
+    "accepted": 3,
+    "searchRegions": [],
+    "deskChecked": 6,
+    "deskAdded": 1,
+    "deskWithheld": {
+      "copy": 1,
+      "excerpt": 2
+    }
+  },
+  "photo": null,
+  "sections": [
+    {
+      "kind": "statement",
+      "title": "帮助科学家验证人工智能产生的想法的新基金",
+      "paragraphs": [
+        "Google 官方博客在原文中写道，Google.org和Google DeepMind正在将前沿AI代理商配对，并提供资金支持9个研究团队将大胆的想法转化为现实世界的科学发现。"
+      ],
+      "sources": [
+        {
+          "label": "Google 官方博客",
+          "url": "https://blog.google/company-news/outreach-and-initiatives/google-org/research-activation-fund/"
+        }
+      ],
+      "relatedNews": [],
+      "evidenceKeys": [
+        "fd27b0cec5fc53e7ce7b"
+      ],
+      "publicStatements": [
+        {
+          "key": "fd27b0cec5fc53e7ce7b",
+          "actor": "Google 官方博客",
+          "url": "https://blog.google/company-news/outreach-and-initiatives/google-org/research-activation-fund/",
+          "sourcePublishedAt": "2026-12-17T17:00:00+00:00"
+        }
+      ],
+      "searchObservations": [],
+      "readingContext": {
+        "text": "这项基金针对人工智能提出假设后，实体实验验证往往成本高、耗时长且风险大的瓶颈，向入选科研机构提供资金、算力和先进模型，支持癌症风险、作物病害及无需冷藏疫苗等全球健康与可持续发展研究。",
+        "sources": [
+          {
+            "url": "https://blog.google/company-news/outreach-and-initiatives/google-org/research-activation-fund/",
+            "label": "Google 官方博客"
+          }
+        ]
+      },
+      "contentId": "voice--voices-20261217t17z-1",
+      "legacySection": 1
+    },
+    {
+      "kind": "statement",
+      "title": "NASA 更新探索架构使其与空间政策相一致",
+      "paragraphs": [
+        "NASA在原文中写道，美国航天局星期四发布了关键文件，使美国航天局的人类探索结构与国家空间政策优先事项相一致。"
+      ],
+      "sources": [
+        {
+          "label": "NASA",
+          "url": "https://www.nasa.gov/general/nasa-updates-exploration-architecture-to-align-with-space-policy/"
+        }
+      ],
+      "relatedNews": [],
+      "evidenceKeys": [
+        "9d6341ea0302c8fc611b"
+      ],
+      "publicStatements": [
+        {
+          "key": "9d6341ea0302c8fc611b",
+          "actor": "NASA",
+          "url": "https://www.nasa.gov/general/nasa-updates-exploration-architecture-to-align-with-space-policy/",
+          "sourcePublishedAt": "2026-12-17T16:52:46+00:00"
+        }
+      ],
+      "searchObservations": [],
+      "readingContext": {
+        "text": "这些文件对NASA此前的“从月球到火星”架构定义文件进行了完善和替代，说明月球基地各实施阶段的明确目标、成功标准及运行愿景；火星卷首次正式记录了载人探索火星的部分要素。NASA还发布两份载人深空探测科学目标白皮书，其中首份列出《NASA月球与火星探索目标》的拟议修改，供全球科学界审议。",
+        "sources": [
+          {
+            "url": "https://www.nasa.gov/general/nasa-updates-exploration-architecture-to-align-with-space-policy/",
+            "label": "NASA"
+          }
+        ]
+      },
+      "contentId": "voice--voices-20261217t17z-2",
+      "legacySection": 2
+    },
+    {
+      "kind": "statement",
+      "title": "在GPU节点上将大型模型分割到何处， 第2部分：推论",
+      "paragraphs": [
+        "亚马逊云科技（机器翻译）提到，服务一个跨GPU节点的大模型，在每个符上都暴露出网络。"
+      ],
+      "sources": [
+        {
+          "label": "亚马逊云科技（机器翻译）",
+          "url": "https://aws.amazon.com/blogs/machine-learning/where-to-split-large-models-across-gpu-nodes-part-2-inference/"
+        }
+      ],
+      "relatedNews": [],
+      "evidenceKeys": [
+        "04a0be20b6ccb9477d55"
+      ],
+      "publicStatements": [
+        {
+          "key": "04a0be20b6ccb9477d55",
+          "actor": "亚马逊云科技",
+          "url": "https://aws.amazon.com/blogs/machine-learning/where-to-split-large-models-across-gpu-nodes-part-2-inference/",
+          "sourcePublishedAt": "2026-12-17T16:07:06+00:00"
+        }
+      ],
+      "searchObservations": [],
+      "sourcePublishedAt": "2026-12-17T16:07:06+00:00",
+      "importance": "C",
+      "sourceBrief": {
+        "feed": "aws-ml",
+        "title": "Where to split large models across GPU nodes, Part 2: Inference",
+        "translated": true,
+        "checkedAt": "2026-12-17T17:13:15+00:00",
+        "fingerprint": "d345fe3eb7ee5761d50ac53d90052cb4a469b91e88c49c49f95fe940aaa16397"
+      },
+      "contentId": "voice--voices-20261217t17z-3",
+      "legacySection": 3
+    }
+  ],
+  "headline": "帮助科学家验证人工智能产生的想法的新基金",
+  "summary": "本期还关注「NASA 更新探索架构使其与空间政策相一致」、「在GPU节点上将大型模型分割到何处， 第2部分：推论」。",
+  "glossary": []
+}
