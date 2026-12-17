@@ -2,36 +2,41 @@
   "batch": "49957299518",
   "leads": {
     "a29c27d7c5e0773f": {
-      "attempts": 1,
-      "nextAt": "2026-12-17T02:54:40.194183+00:00",
-      "status": "held_insufficient_evidence",
-      "reason": "cross_source_or_editorial_gate"
+      "attempts": 2,
+      "nextAt": "2026-12-17T05:19:18.909335+00:00",
+      "status": "retry",
+      "reason": "missing_official",
+      "copyVersion": 2
     },
     "3a7c5c37c7628f4b": {
-      "attempts": 1,
-      "nextAt": "2026-12-17T02:54:40.194183+00:00",
-      "status": "held_insufficient_evidence",
-      "reason": "cross_source_or_editorial_gate"
+      "attempts": 2,
+      "nextAt": "2026-12-17T05:19:18.909335+00:00",
+      "status": "retry",
+      "reason": "no_readable_originals",
+      "copyVersion": 2
     },
     "a8208dbd8f5cd110": {
-      "attempts": 1,
-      "nextAt": "2026-12-17T02:55:55.202954+00:00",
-      "status": "held_insufficient_evidence",
-      "reason": "cross_source_or_editorial_gate"
+      "attempts": 2,
+      "nextAt": "2026-12-17T05:19:18.909335+00:00",
+      "status": "retry",
+      "reason": "missing_official",
+      "copyVersion": 2
     },
     "fca2122bb5d9c996": {
-      "attempts": 1,
-      "nextAt": "2026-12-17T02:55:55.202954+00:00",
+      "attempts": 2,
+      "nextAt": "2026-12-17T05:19:18.909335+00:00",
       "status": "retry",
-      "reason": "ValueError"
+      "reason": "missing_official",
+      "copyVersion": 2
     },
     "7f780a67ce132549": {
-      "attempts": 1,
-      "nextAt": "2026-12-17T03:06:39.798594+00:00",
+      "attempts": 2,
+      "nextAt": "2026-12-17T05:19:18.909335+00:00",
       "status": "retry",
-      "reason": "ValueError"
+      "reason": "missing_official",
+      "copyVersion": 2
     }
   },
   "focus": {},
-  "checkedAt": "2026-12-17T02:36:39.798594+00:00"
+  "checkedAt": "2026-12-17T04:19:18.909335+00:00"
 }
