@@ -70,3 +70,28 @@ class DeskModelTests(unittest.TestCase):
     def test_false_string_is_not_approval(self):
         with self.assertRaises(ValueError):
             desk.check_shape("false", {"type": "boolean"})
+
+    def test_discovery_can_use_only_completed_sources_after_explicit_token_cap(self):
+        payload = {"tools": [{"type": "web_search"}], "max_output_tokens": 1100}
+        event = {"type": "web_search_call", "status": "completed",
+                 "action": {"sources": [{"url": "https://www.un.org/news/article"}]}}
+        result = {"status": "incomplete", "incomplete_details": {"reason": "max_output_tokens"},
+                  "output": [event, {"type": "message", "content": [
+                      {"type": "output_text", "text": "https://ignored.example/bogus"}]}]}
+        with patch.object(desk, "build_opener") as opener, patch.object(desk.KIMI_CALLS, "reserve", return_value=True):
+            send = opener.return_value.open
+            send.return_value.__enter__.return_value.read.return_value = json.dumps(result)
+            with self.assertRaises(ValueError):
+                desk.kimi_response(payload, "research")
+            accepted = desk.kimi_response(payload, "major-search", discovery_only=True)
+            self.assertEqual(desk.completed_search_urls(accepted), ["https://www.un.org/news/article"])
+            self.assertEqual(json.loads(send.call_args.args[0].data)["max_output_tokens"], 1100)
+            event["status"] = "in_progress"
+            send.return_value.__enter__.return_value.read.return_value = json.dumps(result)
+            with self.assertRaisesRegex(desk.DiscoveryError, "search_token_cap_no_sources"):
+                desk.kimi_response(payload, "major-search", discovery_only=True)
+            event["status"] = "completed"
+            result["incomplete_details"]["reason"] = "content_filter"
+            send.return_value.__enter__.return_value.read.return_value = json.dumps(result)
+            with self.assertRaisesRegex(desk.DiscoveryError, "search_provider_incomplete"):
+                desk.kimi_response(payload, "major-search", discovery_only=True)

@@ -7,6 +7,7 @@ import subprocess
 from datetime import datetime, timedelta, timezone
 
 from .desk_reconcile import public_bytes
+from .desk_model import DiscoveryError
 from .edition_validation import timestamp
 from .focus_review import BRANCH
 from .major_kimi import edition, verify, search, host, read_original, FAILURES
@@ -91,6 +92,10 @@ def submit(frozen):
         text=True,check=True,timeout=30)
 
 
+def failure_code(error):
+    return error.code if isinstance(error, DiscoveryError) else type(error).__name__
+
+
 def main():
     assert os.environ.get('GND_DESK_PROVIDER')=='kimi' and os.environ.get('GND_KIMI_REGION')=='cn'
     now = datetime.now(timezone.utc)
@@ -133,7 +138,7 @@ def main():
                 stats['focusSearchesFinished']+=1
                 focus['slots'] = packet['focus']['slots']
             except FAILURES as error:
-                focus.update(status='retry', reason=type(error).__name__,nextAt=(now+timedelta(minutes=35)).isoformat())
+                focus.update(status='retry', reason=failure_code(error),nextAt=(now+timedelta(minutes=35)).isoformat())
             took+=1
         rows = {r['id']:r for r in [*packet.get('leads',[]),*focus.get('leads',[])] if valid_lead(r)}
         for row in sorted(rows.values(),key=lambda r:r.get('reviewPriority')!='S'):
@@ -201,7 +206,7 @@ def main():
                 state['status']='awaiting_public_readback'
                 took=2  # reserve one publication per invocation
             except (*FAILURES,subprocess.SubprocessError) as error:
-                state.update(status='retry',reason=type(error).__name__)
+                state.update(status='retry',reason=failure_code(error))
         stats['invalid']+=len(packet.get('leads',[]))-sum(bool(valid_lead(r)) for r in packet.get('leads',[]))
         if json.dumps(receipt,sort_keys=True)!=before:
             receipt['checkedAt']=now.isoformat()

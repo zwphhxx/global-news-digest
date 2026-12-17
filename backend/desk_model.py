@@ -58,7 +58,37 @@ def rejection_category(error):
     return "unknown"
 
 
-def kimi_response(payload, task, timeout=75):
+class DiscoveryError(ValueError):
+    """Machine-readable major-search failure; emits no response body."""
+    def __init__(self, code):
+        super().__init__(code)
+        self.code = code
+
+
+def completed_search_urls(result):
+    urls = []
+    for event in result.get("output") or []:
+        if not isinstance(event, dict) or event.get("type") != "web_search_call" or event.get("status") != "completed":
+            continue
+        action = event.get("action")
+        if not isinstance(action, dict):
+            continue
+        for source in action.get("sources") or []:
+            if not isinstance(source, dict):
+                continue
+            url = source.get("url")
+            if not isinstance(url, str) or len(url) > 2048:
+                continue
+            try:
+                parts = urlsplit(url)
+                if parts.scheme == "https" and parts.hostname and not parts.username and not parts.password:
+                    urls.append(url)
+            except ValueError:
+                continue
+    return list(dict.fromkeys(urls))
+
+
+def kimi_response(payload, task, timeout=75, *, discovery_only=False):
     key = os.environ.get("GND_KIMI_API_KEY")
     if not key:
         raise ValueError("GND_KIMI_API_KEY missing")
@@ -86,7 +116,15 @@ def kimi_response(payload, task, timeout=75):
 
     record_usage(result, task, "kimi")
     if result.get("status") != "completed":
-        raise ValueError("Incomplete Kimi response")
+        if not discovery_only:
+            raise ValueError("Incomplete Kimi response")
+        detail = result.get("incomplete_details")
+        capped = (result.get("status") == "incomplete" and isinstance(detail, dict)
+                  and detail.get("reason") == "max_output_tokens")
+        if capped and completed_search_urls(result):
+            print("GND_KIMI_DISCOVERY truncated_final_text_completed_search_sources", flush=True)
+        else:
+            raise DiscoveryError("search_token_cap_no_sources" if capped else "search_provider_incomplete")
     return result
 
 
