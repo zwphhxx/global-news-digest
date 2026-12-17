@@ -1,14 +1,126 @@
 {
   "test": false,
-  "batch": "50130359006",
+  "batch": "50135286149",
   "leads": [
     {
-      "feed": "france24-es",
-      "url": "https://www.france24.com/es/video/20261217-congreso-de-argentina-suspende-las-primarias-de-2027-en-una-reforma-electoral-impulsada-por-milei",
-      "title": "Congreso de Argentina suspende las primarias de 2027 en una reforma electoral impulsada por Milei",
-      "published": "2026-12-17T17:55:32+00:00",
+      "feed": "npr",
+      "url": "https://www.npr.org/2026/12/17/nx-s1-6083878/donald-trump-jeffrey-epstein-transparency",
+      "title": "Congress overwhelmingly overrides Trump veto and passes second Epstein bill into law",
+      "published": "2026-12-17T19:04:18+00:00",
       "revised": false,
-      "id": "9f4c3f0ac9cda7ab",
+      "id": "743fa629a6e7d525",
+      "reviewPriority": "S"
+    },
+    {
+      "feed": "wired",
+      "url": "https://www.wired.com/story/congress-quietly-bans-chinese-car-sales-from-the-us-for-at-least-15-years/",
+      "title": "Congress Quietly Bans Chinese Car Sales from the US for at Least 15 Years",
+      "published": "2026-12-17T19:02:36+00:00",
+      "revised": false,
+      "id": "14c5bebb027ef425",
+      "reviewPriority": "A"
+    },
+    {
+      "feed": "france24-es",
+      "url": "https://www.france24.com/es/am%C3%A9rica-latina/20261217-al-menos-13-muertos-y-cuatro-desaparecidos-por-un-deslizamiento-de-tierra-en-per%C3%BA",
+      "title": "Al menos 13 muertos y cuatro desaparecidos por un deslizamiento de tierra en Perú",
+      "published": "2026-12-17T18:57:01+00:00",
+      "revised": false,
+      "id": "8a43e7c7c83d0b9b",
+      "reviewPriority": "S"
+    },
+    {
+      "feed": "verge",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1058449/openai-gpt-astra-surveillance-machine",
+      "title": "People are going viral turning GPT-6.3 Astra into a surveillance machine",
+      "published": "2026-12-17T18:53:08+00:00",
+      "revised": false,
+      "id": "5b22c12081187622",
+      "reviewPriority": "A"
+    },
+    {
+      "feed": "france24",
+      "url": "https://www.france24.com/en/americas/20261217-us-house-has-enough-votes-to-override-trump-veto-of-epstein-bill",
+      "title": "🔴 US Senate and House defy Trump with vote to override veto of Epstein transparency bill",
+      "published": "2026-12-17T18:49:19+00:00",
+      "revised": true,
+      "id": "d223b39e9a116c02",
+      "reviewPriority": "S"
+    },
+    {
+      "feed": "ars",
+      "url": "https://arstechnica.com/tech-policy/2026/12/tiktok-fined-2-billion-largest-yet-under-strict-eu-tech-law/",
+      "title": "TikTok fined $2 billion—largest yet under strict EU tech law",
+      "published": "2026-12-17T18:46:25+00:00",
+      "revised": false,
+      "id": "f22d05d4be80f1e0",
+      "reviewPriority": "A"
+    },
+    {
+      "feed": "australia-news",
+      "url": "https://www.abc.net.au/news/2026-12-18/baby-born-in-gaza-after-mother-s-death-in-critical-condition/107511100",
+      "title": "Baby delivered in Gaza after mother's death remains in critical condition",
+      "published": "2026-12-17T18:39:28+00:00",
+      "revised": false,
+      "id": "9757d8446a98afe6",
+      "reviewPriority": "A"
+    },
+    {
+      "feed": "cna",
+      "url": "https://www.channelnewsasia.com/world/in-extraordinary-act-defiance-republican-congress-moves-quickly-override-trump-epstein-veto-6723771",
+      "title": "In extraordinary act of defiance, Republican Congress moves quickly to override Trump Epstein veto",
+      "published": "2026-12-17T18:35:00+00:00",
+      "revised": false,
+      "id": "59c1762ce92593d3",
+      "reviewPriority": "S"
+    },
+    {
+      "feed": "bbc-world",
+      "url": "https://www.bbc.co.uk/news/articles/c6n4kkwwvyl3o?at_medium=RSS&at_campaign=rss",
+      "title": "Analysis: Trump faces fresh Republican fury as Epstein backlash erupts again",
+      "published": "2026-12-17T18:26:09+00:00",
+      "revised": false,
+      "id": "10e7ff2737fac42d",
+      "reviewPriority": "A",
+      "batchSafe": true
+    },
+    {
+      "feed": "bbc-world-us_and_canada",
+      "url": "https://www.bbc.co.uk/news/videos/c8r4ggdnvep4o?at_medium=RSS&at_campaign=rss",
+      "title": "Watch: Republicans and Democrats slam Trump's Epstein veto",
+      "published": "2026-12-17T18:19:16+00:00",
+      "revised": false,
+      "id": "97e08221b9c6ddab",
+      "reviewPriority": "A",
+      "batchSafe": true
+    },
+    {
+      "feed": "eu",
+      "url": "https://ec.europa.eu/commission/presscorner/detail/en/statement_26_2879",
+      "title": "Statement by Executive Vice-President Virkkunen and Commissioners Brunner and Šuica ahead of International Migrants Day",
+      "published": "2026-12-17T16:50:01+00:00",
+      "revised": false,
+      "id": "f27ef0e3089f0e5a",
+      "reviewPriority": "A",
+      "batchSafe": true
+    },
+    {
+      "feed": "eu",
+      "url": "https://ec.europa.eu/commission/presscorner/detail/en/statement_26_2876",
+      "title": "Statement by President von der Leyen with Serbian Acting President Aleksandar Čupić",
+      "published": "2026-12-17T14:28:23+00:00",
+      "revised": false,
+      "id": "6774824ee9227282",
+      "reviewPriority": "A",
+      "batchSafe": true
+    },
+    {
+      "feed": "ecb",
+      "url": "https://www.ecb.europa.eu//press/press_conference/monetary-policy-statement/2026/html/ecb.is261217~6ec8abb070.en.html",
+      "title": "Christine Lagarde, Boris Vujčić: Monetary policy statement",
+      "published": "2026-12-17T14:00:00+00:00",
+      "revised": false,
+      "id": "15e8520af5cd8c4c",
       "reviewPriority": "A"
     }
   ],
@@ -870,7 +982,20 @@
     "f6ea5f66e6dae07c",
     "69e9622e039f1eb5",
     "3160046465e66bd8",
-    "9f4c3f0ac9cda7ab"
+    "9f4c3f0ac9cda7ab",
+    "743fa629a6e7d525",
+    "14c5bebb027ef425",
+    "8a43e7c7c83d0b9b",
+    "5b22c12081187622",
+    "d223b39e9a116c02",
+    "f22d05d4be80f1e0",
+    "9757d8446a98afe6",
+    "59c1762ce92593d3",
+    "10e7ff2737fac42d",
+    "97e08221b9c6ddab",
+    "f27ef0e3089f0e5a",
+    "6774824ee9227282",
+    "15e8520af5cd8c4c"
   ],
   "focusSlots": [
     "2026-12-16T16:00:00+08:00",
