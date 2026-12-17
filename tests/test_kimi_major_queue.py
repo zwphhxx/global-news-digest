@@ -123,3 +123,31 @@ class TestMajorQueue(TestCase):
             with patch("backend.kimi_queue.gh_api",return_value=invalid), patch("backend.kimi_queue.run") as gh:
                 self.assertEqual(reading_candidates(batch,DAY,repo),[])
                 gh.assert_not_called()
+
+    def test_history_keeps_review_universe_without_unrelated_summaries(self):
+        from backend.major_kimi import bounded_history, duplicate_original
+        selected = [
+            dict(id=str(i),title="Unrelated regional bulletin",summary="x"*1800,
+                 level="A",reportedAt=DAY,url=f'https://www.bbc.com/example/{i}',
+                 eventIdentity={'subject':str(i)}) for i in range(99)]
+        selected += [dict(selected[0],id="match",title=LEAD["title"])]
+        archive = [dict(stories=selected)] + [dict(stories=[])]*61
+        archive[-1]["stories"] = [dict(level="B",url=LEAD["url"],sources=[])]
+        recent = bounded_history(LEAD,archive)
+        self.assertEqual(len(recent),100)
+        self.assertEqual([r["id"] for r in recent if "summary" in r],["match"])
+        self.assertEqual(recent[-1]["reportedAt"],DAY)
+        self.assertTrue(all("eventIdentity" in r for r in recent))
+        self.assertTrue(duplicate_original(LEAD,archive))
+        self.assertFalse(duplicate_original(dict(LEAD,revised=True),archive))
+        with patch("backend.major_kimi.search") as discover:
+            self.assertIsNone(verify(LEAD,archive,NOW,discover=discover))
+            discover.assert_not_called()
+
+    def test_hold_reason_has_no_content(self):
+        from io import StringIO
+        from contextlib import redirect_stdout
+        log=StringIO()
+        with redirect_stdout(log):
+            self.assertIsNone(self.story(draft=dict(DRAFT,officialQuote="PRIVATE-RAW-CONTENT utterance that is absent")))
+        self.assertEqual(log.getvalue().strip(),"GND_KIMI_MAJOR_HOLD source_roles_independence_or_quote")

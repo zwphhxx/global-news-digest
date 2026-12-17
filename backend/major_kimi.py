@@ -11,6 +11,7 @@ from .edition_validation import timestamp, validate
 from .feature_desk import PRIMARY, INDEPENDENT
 from .ordinary_desk import CHANNEL_LABELS as CHANNELS, article, article_date, source_html
 from .reading_context import topic_catalog
+from .source_radar import canonical
 from .major_public_layout import read_public_layout
 
 OFFICIAL = PRIMARY | {
@@ -152,7 +153,36 @@ def distinct_roles(docs):
     return {d['role'] for d in docs} == {'official','independent'}
 
 
+def duplicate_original(lead, archive):
+    if lead.get("revised"):
+        return False
+    origin = canonical(lead["url"])
+    return bool(origin and any(canonical(url) == origin
+        for edition in archive for story in edition.get("stories",[])
+        for url in [story.get("url",""),*(d.get("url","") for d in story.get("sources") or [])]))
+
+
+def bounded_history(lead, archive):
+    """Preserve prior review universe; add summaries only for relevant titles."""
+    selected = [s for e in archive[:60] for s in e["stories"] if s["level"] in ("S","A")][:100]
+    tokens = title_terms(lead["title"])
+    matched = sorted(range(len(selected)),key=lambda i:(
+        -len(tokens & title_terms(selected[i]["title"])), i))
+    detailed = {i for i in matched[:8] if tokens & title_terms(selected[i]["title"])}
+    return [dict(id=s.get("id"),title=s["title"],reportedAt=s.get("reportedAt"),
+                 eventIdentity=s.get("eventIdentity"),
+                 **({"summary": s["summary"][:340]} if i in detailed else {}))
+            for i,s in enumerate(selected)]
+
+
+def hold(code):
+    print("GND_KIMI_MAJOR_HOLD " + code, flush=True)
+    return None
+
+
 def verify(lead, archive, now, *, inbox=(), discover=search, fetch=read_original, model=ask):
+    if duplicate_original(lead,archive):
+        return hold("duplicate_exact_origin")
     cache = {}
     lined_up = matching_inbox(lead, inbox) if inbox else []
     choices = [lead['url'],*lined_up]
@@ -165,9 +195,8 @@ def verify(lead, archive, now, *, inbox=(), discover=search, fetch=read_original
                         'major-search')
         docs = originals([lead['url'],*urls,*lined_up], now, fetch, cache)
         if not distinct_roles(docs):
-            return None
-    recent = [{'title': s['title'], 'summary': s['summary'], 'eventIdentity': s.get('eventIdentity')}
-              for e in archive[:60] for s in e['stories'] if s['level'] in 'SA'][:100]
+            return hold("original_pair_missing")
+    recent = bounded_history(lead,archive)
     topics = topic_catalog()
     context = dict(lead=lead, originals=docs, recent=recent, topics=dict(list(topics.items())[:50]),
                    channels=list(CHANNELS.values()))
@@ -180,38 +209,41 @@ def verify(lead, archive, now, *, inbox=(), discover=search, fetch=read_original
         'channel 用给定名；eventDate 为事实发生日期 YYYY-MM-DD；topicId 可空但同一事实链优先'
         '选已有条目；term 可空，只标记需解释且确实出现在正文中的术语，勿自行生成定义。', context, 'major-draft')
     if not draft['ok'] or draft['level'] not in ('S','A') or draft['channel'] not in CHANNELS.values():
-        return None
+        return hold('draft_rejected_or_classification')
     a, b = (draft[k] for k in ('official','independent'))
     if not (0 <= a < len(docs) and 0 <= b < len(docs)):
-        return None
+        return hold('source_index_invalid')
     first, second = docs[a], docs[b]
     if (first['role'] != 'official' or second['role'] != 'independent' or
         first['body'] == second['body'] or any(
             not 25 <= len(draft[q].strip()) <= 240 or draft[q].strip() not in d['body']
             for q,d in [('officialQuote',first),('independentQuote',second)])):
-        return None
+        return hold('source_roles_independence_or_quote')
     fields = [draft[k].strip() for k in ('title','summary','fact','context','limits','region')]
     if len(set(fields)) != len(fields) or any(not v or re.search(r'https?://|[<>]',v) for v in fields):
-        return None
+        return hold('draft_field_invalid')
     if any(not 25 <= len(v) <= 520 for v in fields[1:5]):
-        return None
-    date = datetime.strptime(draft['eventDate'], '%Y-%m-%d').date()
+        return hold('draft_length_invalid')
+    try:
+        date = datetime.strptime(draft['eventDate'], '%Y-%m-%d').date()
+    except ValueError:
+        return hold('event_date_invalid')
     if not (now-timedelta(days=4)).date() <= date <= (now+timedelta(days=1)).date():
-        return None
+        return hold('event_date_outside_window')
     chosen = [first,second]
     nums = lambda v: set(re.findall(r'\d+(?:[.,]\d+)*',v))
     if not nums(' '.join(fields)) <= nums(' '.join(d['body'] for d in chosen)):
-        return None
+        return hold('unsupported_numeral')
     if not all(model(REVIEW, '逐句独立审稿。标题、正文、数字量纲、发生日期、主体、术语、背景、范围'
         '及限定条件均须能由给定原文证实；检查原文日期、同事件且独立采证、不重复、确有新事实且够 A/S。'
         '不得引用原材中的攻击做法或敏感个人信息。任一疑点相应字段填 false。',
         dict(originals=chosen,draft=draft,recent=recent), 'major-review').values()):
-        return None
+        return hold('second_review_not_approved')
     title, summary, fact, context, limits, region = fields
     identity = dict(subject=draft['subject'].strip(), action=draft['action'].strip(),
                     date=str(date), sourceUrl=first['url'])
     if not identity['subject'] or not identity['action']:
-        return None
+        return hold('event_identity_invalid')
     story = dict(id='major-'+sha256(identity['sourceUrl'].encode()).hexdigest()[:20],
         title=title,summary=summary,evidence=fact,background=context,impactScope=limits,
         channel=draft['channel'],region=region,level=draft['level'],source=OFFICIAL[first['domain']],
