@@ -13,10 +13,20 @@
       "status": "held_insufficient_evidence",
       "reason": "cross_source_or_editorial_gate"
     },
-    "a8208dbd8f5cd110": {},
-    "fca2122bb5d9c996": {},
+    "a8208dbd8f5cd110": {
+      "attempts": 1,
+      "nextAt": "2026-12-17T02:55:55.202954+00:00",
+      "status": "held_insufficient_evidence",
+      "reason": "cross_source_or_editorial_gate"
+    },
+    "fca2122bb5d9c996": {
+      "attempts": 1,
+      "nextAt": "2026-12-17T02:55:55.202954+00:00",
+      "status": "retry",
+      "reason": "ValueError"
+    },
     "7f780a67ce132549": {}
   },
   "focus": {},
-  "checkedAt": "2026-12-17T02:24:40.194183+00:00"
+  "checkedAt": "2026-12-17T02:25:55.202954+00:00"
 }
