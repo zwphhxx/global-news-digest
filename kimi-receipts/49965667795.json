@@ -1,11 +1,21 @@
 {
   "batch": "49965667795",
   "leads": {
-    "ca4985435aca53cd": {},
-    "d5ee78fe4f4371b6": {},
+    "ca4985435aca53cd": {
+      "attempts": 1,
+      "nextAt": "2026-12-17T03:53:58.082732+00:00",
+      "status": "retry",
+      "reason": "search_no_completed_sources"
+    },
+    "d5ee78fe4f4371b6": {
+      "attempts": 1,
+      "nextAt": "2026-12-17T03:53:58.082732+00:00",
+      "status": "retry",
+      "reason": "search_no_completed_sources"
+    },
     "d5915ef4532004bb": {},
     "511237dd3721b973": {}
   },
   "focus": {},
-  "checkedAt": "2026-12-17T03:14:54.442658+00:00"
+  "checkedAt": "2026-12-17T03:23:58.082732+00:00"
 }
