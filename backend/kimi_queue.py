@@ -1,0 +1,216 @@
+"""Durable Kimi major-news consumer. Queue coordinates and receipts contain no secrets."""
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+from datetime import datetime, timedelta, timezone
+
+from .desk_reconcile import public_bytes
+from .edition_validation import timestamp
+from .focus_review import BRANCH
+from .major_kimi import edition, verify, search, host, read_original, FAILURES
+from .ordinary_desk import publisher_busy, gh_api
+
+RECEIPT_BRANCH = "gnd-kimi-major-receipts"
+
+FLOOR = 49939085773  # first backlog packet after the last known completed ChatGPT pass
+TERMINAL = {'published', 'already_public'}
+
+
+def run(*args, **kw):
+    return subprocess.check_output(args, text=True, timeout=25, **kw).strip()
+
+
+def save(root, name, data):
+    path = root / 'kimi-receipts' / f'{name}.json'
+    path.parent.mkdir(exist_ok=True)
+    path.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
+    run('git','-C',str(root),'add',str(path.relative_to(root)))
+    if run('git','-C',str(root),'status','--porcelain',str(path.relative_to(root))):
+        run('git','-C',str(root),'-c','user.name=github-actions[bot]','-c',
+            'user.email=41898282+github-actions[bot]@users.noreply.github.com','commit','-m','Record Kimi major review disposition')
+        run('git','-C',str(root),'push','origin',f'HEAD:refs/heads/{RECEIPT_BRANCH}')
+
+
+def packets(root):
+    for path in sorted((root/'batches').glob('*.json'), key=lambda p:(len(p.stem),p.stem)):
+        if not path.stem.isdigit() or int(path.stem)<FLOOR:
+            continue
+        packet = json.loads(path.read_bytes())
+        if packet.get('test') is not False or str(packet.get('batch')) != path.stem:
+            continue
+        yield path.stem, packet
+
+
+def valid_lead(row):
+    try:
+        return (isinstance(row['title'],str) and 5 <= len(row['title']) <= 500
+                and re.fullmatch(r'[a-zA-Z0-9-]{8,100}',row['id']) and
+                timestamp(row['published']) and url_scheme(row['url']))
+    except (KeyError,ValueError,TypeError):
+        return False
+
+
+def url_scheme(url):
+    return isinstance(url,str) and url.startswith('https://')
+
+
+def pending_item(row, now):
+    if row.get('status') in TERMINAL or row.get('attempts',0)>=3:
+        return False
+    return not row.get('nextAt') or timestamp(row['nextAt'])<=now
+
+
+def focus_leads(packet, now, *, discover=search, fetch=read_original):
+    focus = packet['focus']
+    # One search per regional group. Discovery is not an assertion of exhaustive coverage.
+    for group in ('Asia Pacific and Chinese-language','Europe and Americas','Africa and Middle East'):
+        urls = discover({'region':group,'from':focus['plannedFrom'],'to':focus['asOf'],
+            'gaps':focus.get('uncoveredScopes',{}),
+            'request':'Search for only genuinely major new events across all desks; original and corroboration. Ignore old events.'},
+            'major-focus-search')
+        if not urls:
+            raise ValueError('Focus search returned no completed results')
+    # Re-verify the actual source candidates separately. Focus URLs are never published from snippets.
+        for url in urls[:12]:
+            if not host(url):
+                continue
+            found = fetch(url)
+            if not found or not timestamp(focus['plannedFrom'])<=timestamp(found[1])<=now:
+                continue
+            body = found[0]
+            from hashlib import sha256
+            yield dict(id='focus-'+sha256(url.encode()).hexdigest()[:16],url=url,
+                       title=body[:170],published=found[1],reviewPriority='A')
+
+
+def submit(frozen):
+    subprocess.run(['gh','workflow','run','cloud-publish.yml','--ref','main','--json'],
+        input=json.dumps(dict(edition_json=json.dumps(frozen,ensure_ascii=False),publish='true')),
+        text=True,check=True,timeout=30)
+
+
+def main():
+    assert os.environ.get('GND_DESK_PROVIDER')=='kimi' and os.environ.get('GND_KIMI_REGION')=='cn'
+    now = datetime.now(timezone.utc)
+    if not os.environ.get('GND_KIMI_API_KEY'):
+        raise ValueError('Production Kimi credential not available')
+    root = Path(os.environ.get('RUNNER_TEMP','/tmp'))/'major-kimi-queue'
+    run('gh','auth','setup-git')
+    run('git','fetch','--depth=1','origin',BRANCH)
+    queue = root.with_name('major-kimi-inputs')
+    run('git','worktree','add','--detach',str(queue),'FETCH_HEAD')
+    if run('git','ls-remote','--heads','origin',RECEIPT_BRANCH):
+        run('git','fetch','--depth=1','origin',RECEIPT_BRANCH)
+    run('git','worktree','add','--detach',str(root),'FETCH_HEAD')
+    archive = sorted((json.loads(p.read_bytes()) for p in Path('content/editions').glob('issue-*.json')),
+                     key=lambda q:q['windowEnd'],reverse=True)
+    backlog = list(packets(queue))
+    if not backlog:
+        print('GND_KIMI_QUEUE '+json.dumps(dict(packets=0,attempted=0,status='idle')))
+        return
+    archive_lookup = {t['id']:e for e in archive for t in e['stories']}
+    try:
+        public = {t['id']:e for e in json.loads(public_bytes('news-data.json'))['editions'] for t in e['stories']}
+    except FAILURES:
+        public = {}
+    took=0
+    busy = publisher_busy()
+    stats=dict(packets=len(backlog),attempted=0,supported=0,published=0,newPublished=0,
+               duplicate=0,pending=0,retry=0,needsReview=0,invalid=0,focusSearchesFinished=0)
+    for batch, packet in backlog[-1:] + backlog[:-1]:
+        path = root/'kimi-receipts'/f'{batch}.json'
+        receipt = json.loads(path.read_bytes()) if path.exists() else dict(batch=batch,leads={},focus={})
+        leads = receipt['leads']
+        focus = receipt['focus']
+        before = json.dumps(receipt,sort_keys=True)
+        if packet.get('focus') and took < 1 and focus.get('status') != 'searched_sources_only' and pending_item(focus,now):
+            focus['attempts'] = focus.get('attempts',0)+1
+            try:
+                focus['leads'] = list({r['id']:r for r in focus_leads(packet,now)}.values())[:12]
+                focus['status'] = 'searched_sources_only'
+                stats['focusSearchesFinished']+=1
+                focus['slots'] = packet['focus']['slots']
+            except FAILURES as error:
+                focus.update(status='retry', reason=type(error).__name__,nextAt=(now+timedelta(minutes=35)).isoformat())
+            took+=1
+        rows = {r['id']:r for r in [*packet.get('leads',[]),*focus.get('leads',[])] if valid_lead(r)}
+        for row in sorted(rows.values(),key=lambda r:r.get('reviewPriority')!='S'):
+            row.setdefault('reviewPriority','unrated')
+            state = leads.setdefault(row['id'],{})
+            iid = state.get('storyId')
+            if iid and iid in public and iid in archive_lookup and public[iid] == archive_lookup[iid]:
+                stats['newPublished']+=int(state.get('status')!='published')
+                state.update(status='published', issue=public[iid]['id'],
+                             delaySeconds=max(0,int((timestamp(public[iid]['publishedAt'])-timestamp(row['published'])).total_seconds())))
+                stats['published']+=1
+                continue
+            if iid and iid in archive_lookup:
+                state['status']='awaiting_public_readback'
+                stats['pending']+=1
+                continue
+            if iid and iid in public:
+                state['status']='awaiting_archive_confirmation'
+                stats['pending']+=1
+                continue
+            if iid:
+                # Dispatch may have been accepted even if the client timed out
+                # or the worker died. Never submit a second edition on absence
+                # alone; an operator can reconcile against the publisher runs.
+                if state.get('dispatchAt') and now-timestamp(state['dispatchAt']) >= timedelta(minutes=40):
+                    state.update(status='dispatch_outcome_unknown',reason='publisher_receipt_required')
+                    stats['needsReview']+=1
+                else:
+                    stats['pending']+=1
+                continue
+            if not pending_item(state,now):
+                if state.get('status') not in TERMINAL:
+                    stats['needsReview' if state.get('attempts',0)>=3 else 'retry']+=1
+                continue
+            stats['pending']+=1
+            if took>=2 or busy:
+                continue
+            # Never approve a headline-only match or use a pending publisher edition as evidence.
+            if any(row['url'] in [s['url'], *(a['url'] for a in s.get('sources',[]))]
+                    for e in archive if e['story_ids'] and e['stories'][0]['id'] in public
+                    and e == public[e['stories'][0]['id']] for s in e['stories'] if s['level'] in 'SA'):
+                if not row.get('revised'):
+                    stats['duplicate']+=1
+                    state.update(status='already_public', source=row['url'])
+                    continue
+            took+=1
+            stats['attempted']+=1
+            state['attempts']=state.get('attempts',0)+1
+            state['nextAt']=(now+timedelta(minutes=30*state['attempts'])).isoformat()
+            try:
+                story=verify(row,archive,now)
+                if not story:
+                    state.update(status='held_insufficient_evidence',reason='cross_source_or_editorial_gate')
+                    continue
+                stats['supported']+=1
+                if publisher_busy() or {p['path'] for p in gh_api('git/trees/main:content/editions')['tree']
+                                           if p['path'].startswith('issue-')} != {e['id']+'.json' for e in archive}:
+                    state.update(status='retry',reason='archive_advanced')
+                    continue
+                frozen=edition([story],archive,datetime.now(timezone.utc))
+                # Save pending identity before dispatch; a crash cannot claim success or lose the batch.
+                state.update(status='dispatch_pending',storyId=story['id'],issue=frozen['id'], dispatchAt=now.isoformat())
+                save(root,batch,receipt)
+                submit(frozen)
+                state['status']='awaiting_public_readback'
+                took=2  # reserve one publication per invocation
+            except (*FAILURES,subprocess.SubprocessError) as error:
+                state.update(status='retry',reason=type(error).__name__)
+        stats['invalid']+=len(packet.get('leads',[]))-sum(bool(valid_lead(r)) for r in packet.get('leads',[]))
+        if json.dumps(receipt,sort_keys=True)!=before:
+            receipt['checkedAt']=now.isoformat()
+            save(root,batch,receipt)
+    stats['verificationRate'] = stats['supported']/stats['attempted'] if stats['attempted'] else None
+    report = Path('gnd-kimi-major-queue.json')
+    report.write_text(json.dumps(stats,indent=2)+'\n')
+    print('GND_KIMI_QUEUE '+json.dumps(stats),flush=True)
+
+
+if __name__ == '__main__':
+    main()

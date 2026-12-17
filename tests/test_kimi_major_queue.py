@@ -1,0 +1,89 @@
+import json
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest import TestCase
+from unittest.mock import patch
+
+from backend.kimi_queue import packets, pending_item, focus_leads
+from backend.major_kimi import verify, edition, host, CHANNELS
+
+NOW = datetime(2026, 12, 17, 2, 10, tzinfo=timezone.utc)
+DAY = NOW.isoformat()
+A = 'https://www.nasa.gov/example'
+B = 'https://www.bbc.com/example'
+LEAD = dict(id='abcdefgh', title='Independent confirmation of an orbital survey', url=B, published=DAY)
+QUOTE = 'A complete verbatim sentence is present here.'
+SECOND = 'A different article independently describes the same result.'
+DRAFT = dict(ok=True, official=1, independent=0, level='A',
+    title='虚构演练：轨道观测项目公布初步结果',
+    summary='这是虚构集成测试用的中文摘要，用于验证新闻核实和稿件发布门槛的接口是否按设计执行。',
+    fact='这是虚构事实段落，两个模拟来源的原文均提供了与同一观测项目相互印证的详细信息。',
+    context='这是虚构背景段落，用于展示为什么原件中的项目归属和对照报道必须逐条保持一致。',
+    limits='这是虚构限制段落，避免将模拟来源说明和历史数据误当作能够对外发布的真实结论。',
+    region='全球', channel=next(iter(CHANNELS.values())), officialQuote=QUOTE, independentQuote=SECOND,
+    subject='虚构轨道观测项目', action='公布初步结果', eventDate='2026-12-17',
+    topicId='', term='轨道观测')
+REVIEW = dict(supported=True, independent=True, novel=True, newFact=True, severity=True)
+
+class TestMajorQueue(TestCase):
+    def story(self, draft=None, approval=None, search=None, fetch=None):
+        def default_fetch(url):
+            return ((QUOTE if url == A else SECOND), DAY)
+        with patch('backend.major_kimi.topic_catalog',return_value={}):
+            return verify(LEAD,[],NOW,discover=search or (lambda *_:[A]),
+                          fetch=fetch or default_fetch,
+                          model=lambda fields,*_: (draft if draft is not None else DRAFT)
+                          if 'official' in fields else (approval if approval is not None else REVIEW))
+
+    def test_two_origins_and_review(self):
+        s=self.story()
+        self.assertEqual(s['url'],A)
+        self.assertEqual([d['url'] for d in s['sources']],[A,B])
+        self.assertEqual(s['eventIdentity']['date'],'2026-12-17')
+        self.assertNotIn('glossary',s)
+        prior = [dict(windowStart=(NOW-timedelta(hours=1)).isoformat(),
+                      windowEnd=(NOW-timedelta(minutes=5)).isoformat(),story_ids=[],stories=[],id="prior")]
+        self.assertEqual(edition([s],prior,NOW)['counts']['A'],1)
+        with self.assertRaises(ValueError):
+            edition([s],[dict(prior[0],windowEnd=(NOW+timedelta(minutes=1)).isoformat())],NOW)
+
+    def test_source_gate(self):
+        self.assertIsNone(self.story(search=lambda *_:[]))
+        self.assertIsNone(self.story(fetch=lambda _:(QUOTE,DAY)))
+        self.assertIsNone(self.story(draft=dict(DRAFT,official=0,independent=1)))
+        self.assertIsNone(self.story(draft=dict(DRAFT,officialQuote='Invented quotation that was absent')))
+        self.assertIsNone(self.story(draft=dict(DRAFT,summary=DRAFT['summary']+'无依据金额567万元')))
+        self.assertIsNone(self.story(draft=dict(DRAFT,eventDate='2026-01-01')))
+        self.assertIsNone(self.story(approval=dict(REVIEW,independent=False)))
+        self.assertIsNone(self.story(approval=dict(REVIEW,novel=False)))
+
+    def test_urls_and_source_selection(self):
+        seen=[]
+        def fetch(url):
+            seen.append(url)
+            return ((QUOTE if url==A else SECOND),DAY)
+        self.assertIsNotNone(self.story(search=lambda *_:[
+            'http://127.0.0.1/', 'https://www.nasa.gov@127.0.0.1/', 'https://www.nasa.gov:8080/', A],
+            fetch=fetch))
+        self.assertEqual(seen,[B,A])
+        self.assertIsNone(host('https://www.nasa.gov.rewriter.example/'))
+
+    def test_durable_floor_and_test_packets(self):
+        with TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            (root/'batches').mkdir()
+            for ident,test in [('49929061912',False),('49939085773',False),('49940000001',True)]:
+                (root/'batches'/f'{ident}.json').write_text(json.dumps(dict(batch=ident,test=test,leads=[])))
+            self.assertEqual([k for k,_ in packets(root)],['49939085773'])
+        self.assertTrue(pending_item({},NOW))
+        self.assertFalse(pending_item({'status':'published'},NOW))
+        self.assertFalse(pending_item({'attempts':3},NOW))
+        self.assertFalse(pending_item({'nextAt':(NOW+timedelta(seconds=1)).isoformat()},NOW))
+
+    def test_focus_does_not_admit_old_or_unreadable_articles(self):
+        cutoff=(NOW-timedelta(minutes=5)).isoformat()
+        rows=list(focus_leads({'focus':{'plannedFrom':cutoff,'asOf':DAY}},NOW,
+            discover=lambda *_:[A,B,'https://evil.example/'],
+            fetch=lambda url:(QUOTE,DAY) if url==A else (SECOND,(NOW-timedelta(hours=8)).isoformat())))
+        self.assertEqual({r['url'] for r in rows},{A})
