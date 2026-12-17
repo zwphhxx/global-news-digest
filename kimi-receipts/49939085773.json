@@ -7,8 +7,18 @@
       "status": "retry",
       "reason": "ValueError"
     },
-    "114a49a936f6a3de": {},
-    "e87818b5cbad5932": {},
+    "114a49a936f6a3de": {
+      "attempts": 1,
+      "nextAt": "2026-12-17T03:10:56.231055+00:00",
+      "status": "held_insufficient_evidence",
+      "reason": "cross_source_or_editorial_gate"
+    },
+    "e87818b5cbad5932": {
+      "attempts": 1,
+      "nextAt": "2026-12-17T03:10:56.231055+00:00",
+      "status": "retry",
+      "reason": "ValueError"
+    },
     "1ef46fc0cf9ed150": {},
     "ddcb365aeb545a0e": {},
     "d4aecd9e7e233768": {},
@@ -16,5 +26,5 @@
     "10275e25b81e7628": {}
   },
   "focus": {},
-  "checkedAt": "2026-12-17T02:36:39.798594+00:00"
+  "checkedAt": "2026-12-17T02:40:56.231055+00:00"
 }
