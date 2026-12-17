@@ -425,9 +425,36 @@ def hold(code):
     return None
 
 
-def verify(lead, archive, now, *, inbox=(), discover=search, fetch=read_original, model=ask):
+COPY_KEYS = ('title','summary','fact','context','limits','region')
+
+
+def supported_numbers(fields, docs):
+    def tokens(text):
+        return set(re.findall(r'\d+(?:[.,]\d+)*',text))
+    return tokens(' '.join(fields)) <= tokens(' '.join(doc['body'] for doc in docs))
+
+
+def correct_copy(draft, docs, model):
+    # Only the public copy may change. Preserve the original evidence pointers,
+    # classification and identity, and send the result through full review.
+    corrected = model({key:S for key in COPY_KEYS},
+        '原稿有原文未出现的数字。仅根据所附两篇原文、两段引文重写中文报道。'
+        '保留关键金额、币种、数量、统计口径和单位的真实含义，数字保持原文形式，'
+        '不得擅自换算或补充日期。若无法忠实表达，所有字段留空。'
+        'summary、fact、context、limits 各25至520字，六字段彼此不同。',
+        dict(originals=docs,draft=draft),'major-copy-repair')
+    if set(corrected)!=set(COPY_KEYS) or any(not isinstance(v,str) for v in corrected.values()):
+        return None
+    return dict(draft,**corrected)
+
+
+def verify(lead, archive, now, *, inbox=(), discover=search, fetch=read_original, model=ask, reasons=None):
+    def reject(code):
+        if reasons is not None:
+            reasons.append(code)
+        return hold(code)
     if duplicate_original(lead,archive):
-        return hold("duplicate_exact_origin")
+        return reject("duplicate_exact_origin")
     cache = {}
     lined_up = matching_inbox(lead, inbox) if inbox else []
     choices = [lead['url'],*lined_up]
@@ -464,7 +491,7 @@ def verify(lead, archive, now, *, inbox=(), discover=search, fetch=read_original
                 roles = {d['role'] for d in docs}
                 raise DiscoveryError('no_readable_originals' if not roles else
                                      'missing_official' if 'official' not in roles else 'missing_independent')
-            return hold("original_pair_missing")
+            return reject("original_pair_missing")
     recent = bounded_history(lead,archive)
     topics = topic_catalog()
     annotated = []
@@ -487,15 +514,16 @@ def verify(lead, archive, now, *, inbox=(), discover=search, fetch=read_original
         '官方是与事件相符的第一方；独立报道必须有独立采证，不能只转述官方通稿。'
         '无法证实、重复、只有预告或投机内容、材料不完整都填 ok=false；不得把消息当结论。'
         'official/independent 为 originals 的零起始索引，必须对应 role。officialQuote 和 independentQuote 分别填该文中直接证明核心事实的段落编号如 Q2，不能翻译或改写。summary、fact、context、limits 各25至520字。'
+        '标题及正文只用原文可逐字复核的数字，保持小数点、千分位和计量口径；不得照抄引文编号或自行换算金额。'
         '中文 fact、context、limits 分别写核实事实、证据支持的背景、适用范围及不确定性。'
         '不能填充、猜测、写操作性暴力细节、武器型号、实际袭击战术或具体攻击时间。'
         'channel 用给定名；eventDate 为事实发生日期 YYYY-MM-DD；topicId 可空但同一事实链优先'
         '选已有条目；term 可空，只标记需解释且确实出现在正文中的术语，勿自行生成定义。', context, 'major-draft')
     if not draft['ok'] or draft['level'] not in ('S','A') or draft['channel'] not in CHANNELS.values():
-        return hold('draft_rejected_or_classification')
+        return reject('draft_rejected_or_classification')
     a, b = (draft[k] for k in ('official','independent'))
     if not (0 <= a < len(docs) and 0 <= b < len(docs)):
-        return hold('source_index_invalid')
+        return reject('source_index_invalid')
     first, second = docs[a], docs[b]
     draft = dict(draft,officialQuote=quote_text(draft['officialQuote'],first),
                  independentQuote=quote_text(draft['independentQuote'],second))
@@ -503,34 +531,42 @@ def verify(lead, archive, now, *, inbox=(), discover=search, fetch=read_original
         first['body'] == second['body'] or any(
             not 25 <= len(draft[q].strip()) <= 240 or draft[q].strip() not in d['body']
             for q,d in [('officialQuote',first),('independentQuote',second)])):
-        return hold('source_roles_independence_or_quote')
-    fields = [draft[k].strip() for k in ('title','summary','fact','context','limits','region')]
+        return reject('source_roles_independence_or_quote')
+    chosen = [first,second]
+    fields = [draft[k].strip() for k in COPY_KEYS]
+    if not supported_numbers(fields, chosen) and model is ask:
+        from .desk_model import KIMI_CALLS, kimi_call_limit
+        cap = kimi_call_limit()
+        if cap is None or KIMI_CALLS.count+2 <= cap:
+            print('GND_COPY_REPAIR numeral',flush=True)
+            draft = correct_copy(draft,chosen,model)
+            if not draft:
+                return reject('copy_repair_failed')
+            fields = [draft[k].strip() for k in COPY_KEYS]
     if len(set(fields)) != len(fields) or any(not v or re.search(r'https?://|[<>]',v) for v in fields):
-        return hold('draft_field_invalid')
+        return reject('draft_field_invalid')
     if any(not 25 <= len(v) <= 520 for v in fields[1:5]):
-        return hold('draft_length_invalid')
+        return reject('draft_length_invalid')
     try:
         date = datetime.strptime(draft['eventDate'], '%Y-%m-%d').date()
     except ValueError:
-        return hold('event_date_invalid')
+        return reject('event_date_invalid')
     if not (now-timedelta(days=4)).date() <= date <= (now+timedelta(days=1)).date():
-        return hold('event_date_outside_window')
-    chosen = [first,second]
-    nums = lambda v: set(re.findall(r'\d+(?:[.,]\d+)*',v))
-    if not nums(' '.join(fields)) <= nums(' '.join(d['body'] for d in chosen)):
-        return hold('unsupported_numeral')
+        return reject('event_date_outside_window')
+    if not supported_numbers(fields,chosen):
+        return reject('unsupported_numeral')
     review = model(REVIEW, '逐句独立审稿。标题、正文、数字量纲、发生日期、主体、术语、背景、范围'
         '及限定条件均须能由给定原文证实；检查原文日期、同事件且独立采证、不重复、确有新事实且够 A/S。'
-        '不得引用原材中的攻击做法或敏感个人信息。两段引文必须直接支持核心事实。任一疑点相应字段填 false。',
+        '不得引用原材中的攻击做法或敏感个人信息。两段引文必须直接支持核心事实。逐项核对金额与币种、百分比、数量级和单位，改写遗漏关键限定或与原文不符时必须拒绝。任一疑点相应字段填 false。',
         dict(originals=chosen,draft=draft,recent=recent), 'major-review')
     if set(review)!=set(REVIEW) or not all(review.get(k) is True for k in REVIEW):
         print('GND_SECOND_REVIEW_FAILED',','.join(k for k in REVIEW if review.get(k) is not True),flush=True)
-        return hold('second_review_not_approved')
+        return reject('second_review_not_approved')
     title, summary, fact, context, limits, region = fields
     identity = dict(subject=draft['subject'].strip(), action=draft['action'].strip(),
                     date=str(date), sourceUrl=first['url'])
     if not identity['subject'] or not identity['action']:
-        return hold('event_identity_invalid')
+        return reject('event_identity_invalid')
     story = dict(id='major-'+sha256(identity['sourceUrl'].encode()).hexdigest()[:20],
         title=title,summary=summary,evidence=fact,background=context,impactScope=limits,
         channel=draft['channel'],region=region,level=draft['level'],source=OFFICIAL[first['domain']],
