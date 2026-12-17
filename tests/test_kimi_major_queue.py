@@ -87,3 +87,67 @@ class TestMajorQueue(TestCase):
             discover=lambda *_:[A,B,'https://evil.example/'],
             fetch=lambda url:(QUOTE,DAY) if url==A else (SECOND,(NOW-timedelta(hours=8)).isoformat())))
         self.assertEqual({r['url'] for r in rows},{A})
+
+    def test_vetted_same_batch_pair_bypasses_search_but_not_editorial_review(self):
+        from backend.major_kimi import matching_inbox
+        vetted = dict(LEAD,url=A,published=(NOW-timedelta(minutes=3)).isoformat())
+        stale = dict(vetted,published=(NOW-timedelta(hours=25)).isoformat())
+        self.assertEqual(matching_inbox(LEAD,[stale,dict(vetted,url="https://evil.example/")]),[])
+        self.assertEqual(matching_inbox(LEAD,[vetted]),[A])
+        def fetch(url):
+            return ((QUOTE if url==A else SECOND),DAY)
+        calls=[]
+        def no_search(*_):
+            self.fail("Search must not be called after reading a vetted pair")
+        def draft(fields,*_):
+            calls.append(fields)
+            return DRAFT if 'official' in fields else dict(REVIEW,independent=False)
+        with patch('backend.major_kimi.topic_catalog',return_value={}):
+            self.assertIsNone(verify(LEAD,[],NOW,inbox=[vetted],discover=no_search,fetch=fetch,model=draft))
+        self.assertEqual(len(calls),2)
+
+    def test_artifact_only_from_same_repo_main_reading_workflow(self):
+        from backend.kimi_queue import reading_candidates
+        repo='owner/repo'; batch='49939085773'
+        path='.github/workflows/reading-inbox.yml'
+        job=dict(id=int(batch),status='completed',head_branch='main',path=path,head_repository={'full_name':repo})
+        artifact=dict(name=f'editorial-inbox-{batch}-1',expired=False,size_in_bytes=800)
+        row=dict(LEAD)
+        def download(*args):
+            (Path(args[-1])/'inbox.json').write_text(json.dumps(dict(asOf=DAY,candidates=[row])))
+        with patch("backend.kimi_queue.gh_api",side_effect=[job,{'artifacts':[artifact]}]), \
+             patch("backend.kimi_queue.run",side_effect=download) as gh:
+            self.assertEqual(reading_candidates(batch,DAY,repo),[row])
+            self.assertEqual(gh.call_count,1)
+        for invalid in [dict(job,head_branch='pr'),dict(job,path='different'),dict(job,head_repository={'full_name':'fork/repo'})]:
+            with patch("backend.kimi_queue.gh_api",return_value=invalid), patch("backend.kimi_queue.run") as gh:
+                self.assertEqual(reading_candidates(batch,DAY,repo),[])
+                gh.assert_not_called()
+
+    def test_history_keeps_review_universe_without_unrelated_summaries(self):
+        from backend.major_kimi import bounded_history, duplicate_original
+        selected = [
+            dict(id=str(i),title="Unrelated regional bulletin",summary="x"*1800,
+                 level="A",reportedAt=DAY,url=f'https://www.bbc.com/example/{i}',
+                 eventIdentity={'subject':str(i)}) for i in range(99)]
+        selected += [dict(selected[0],id="match",title=LEAD["title"])]
+        archive = [dict(stories=selected)] + [dict(stories=[])]*61
+        archive[-1]["stories"] = [dict(level="B",url=LEAD["url"],sources=[])]
+        recent = bounded_history(LEAD,archive)
+        self.assertEqual(len(recent),100)
+        self.assertEqual([r["id"] for r in recent if "summary" in r],["match"])
+        self.assertEqual(recent[-1]["reportedAt"],DAY)
+        self.assertTrue(all("eventIdentity" in r for r in recent))
+        self.assertTrue(duplicate_original(LEAD,archive))
+        self.assertFalse(duplicate_original(dict(LEAD,revised=True),archive))
+        with patch("backend.major_kimi.search") as discover:
+            self.assertIsNone(verify(LEAD,archive,NOW,discover=discover))
+            discover.assert_not_called()
+
+    def test_hold_reason_has_no_content(self):
+        from io import StringIO
+        from contextlib import redirect_stdout
+        log=StringIO()
+        with redirect_stdout(log):
+            self.assertIsNone(self.story(draft=dict(DRAFT,officialQuote="PRIVATE-RAW-CONTENT utterance that is absent")))
+        self.assertEqual(log.getvalue().strip(),"GND_KIMI_MAJOR_HOLD source_roles_independence_or_quote")
