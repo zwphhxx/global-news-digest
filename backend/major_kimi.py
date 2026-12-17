@@ -428,21 +428,47 @@ def hold(code):
 COPY_KEYS = ('title','summary','fact','context','limits','region')
 
 
+NUMBER = re.compile(r'\d+(?:[.,]\d+)*')
+
+
+def original_numbers(docs):
+    return sorted(set(NUMBER.findall(' '.join(doc['body'] for doc in docs))))
+
+
+def mismatches(copy,docs):
+    permitted = set(original_numbers(docs))
+    missing = []
+    for field in COPY_KEYS:
+        text = copy[field]
+        for m in NUMBER.finditer(text):
+            if m.group() in permitted:
+                continue
+            suffix = text[m.end():m.end()+3]
+            prefix = text[max(0,m.start()-1):m.start()]
+            category = ('date' if re.match('年|月|日|号',suffix) else
+                        'percent' if re.match('%|％|个百分',suffix) else
+                        'money' if re.match('亿美元|万元|美元|亿元|欧元|英镑',suffix)
+                        or prefix in ('$', '€', '£', '¥') else 'other')
+            missing.append(dict(field=field,number=m.group(),category=category))
+    if missing:
+        print('GND_NUMBER_MISMATCH',sorted({m['field']+'_'+m['category'] for m in missing}),flush=True)
+    return missing
+
+
 def supported_numbers(fields, docs):
-    def tokens(text):
-        return set(re.findall(r'\d+(?:[.,]\d+)*',text))
-    return tokens(' '.join(fields)) <= tokens(' '.join(doc['body'] for doc in docs))
+    return set(NUMBER.findall(' '.join(fields))) <= set(original_numbers(docs))
 
 
 def correct_copy(draft, docs, model):
     # Only the public copy may change. Preserve the original evidence pointers,
     # classification and identity, and send the result through full review.
     corrected = model({key:S for key in COPY_KEYS},
-        '原稿有原文未出现的数字。仅根据所附两篇原文、两段引文重写中文报道。'
+        'unsupported 逐项列出错误字段和数字，须逐一纠正，禁止挪用其他事实的数字、将阿拉伯数字改成汉字逃避核对。原稿有原文未出现的数字。仅根据所附两篇原文、两段引文重写中文报道。'
         '保留关键金额、币种、数量、统计口径和单位的真实含义，数字保持原文形式，'
         '不得擅自换算或补充日期。若无法忠实表达，所有字段留空。'
         'summary、fact、context、limits 各25至520字，六字段彼此不同。',
-        dict(originals=docs,draft=draft),'major-copy-repair')
+        dict(originals=docs,draft=draft,unsupported=mismatches(draft,docs),
+             sourceNumbers=original_numbers(docs)),'major-copy-repair')
     if set(corrected)!=set(COPY_KEYS) or any(not isinstance(v,str) for v in corrected.values()):
         return None
     return dict(draft,**corrected)
@@ -508,13 +534,13 @@ def verify(lead, archive, now, *, inbox=(), discover=search, fetch=read_original
             pieces.extend((marked[end:pos],f'[Q{n}]',fragment))
             end = pos+len(fragment)
         annotated.append(dict(doc,index=index,body=''.join(pieces)+marked[end:]))
-    context = dict(lead=lead, originals=annotated, recent=recent, topics=dict(list(topics.items())[:50]),
+    context = dict(lead=lead, originals=annotated, sourceNumbers=original_numbers(docs), recent=recent, topics=dict(list(topics.items())[:50]),
                    channels=list(CHANNELS.values()))
     draft = model(DRAFT, '只写重大且有实质新增、可由官方原文和独立报道交叉核实的 A/S 新闻。'
         '官方是与事件相符的第一方；独立报道必须有独立采证，不能只转述官方通稿。'
         '无法证实、重复、只有预告或投机内容、材料不完整都填 ok=false；不得把消息当结论。'
         'official/independent 为 originals 的零起始索引，必须对应 role。officialQuote 和 independentQuote 分别填该文中直接证明核心事实的段落编号如 Q2，不能翻译或改写。summary、fact、context、limits 各25至520字。'
-        '标题及正文只用原文可逐字复核的数字，保持小数点、千分位和计量口径；不得照抄引文编号或自行换算金额。'
+        '标题及正文只用原文可逐字复核的数字，sourceNumbers 是原文数字清单，不得引用正文没有的年份、日期、段落号；若英文月份为单词，保留对应英文月份原词。保持小数点、千分位和计量口径；不得照抄引文编号或自行换算金额。'
         '中文 fact、context、limits 分别写核实事实、证据支持的背景、适用范围及不确定性。'
         '不能填充、猜测、写操作性暴力细节、武器型号、实际袭击战术或具体攻击时间。'
         'channel 用给定名；eventDate 为事实发生日期 YYYY-MM-DD；topicId 可空但同一事实链优先'
@@ -554,6 +580,7 @@ def verify(lead, archive, now, *, inbox=(), discover=search, fetch=read_original
     if not (now-timedelta(days=4)).date() <= date <= (now+timedelta(days=1)).date():
         return reject('event_date_outside_window')
     if not supported_numbers(fields,chosen):
+        mismatches(draft,chosen)
         return reject('unsupported_numeral')
     review = model(REVIEW, '逐句独立审稿。标题、正文、数字量纲、发生日期、主体、术语、背景、范围'
         '及限定条件均须能由给定原文证实；检查原文日期、同事件且独立采证、不重复、确有新事实且够 A/S。'
