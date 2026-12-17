@@ -42,7 +42,7 @@ I = {"type": "integer"}
 DRAFT = dict(ok=B, official=I, independent=I, **{k:S for k in (
     'level', 'title', 'summary', 'fact', 'context', 'limits', 'region', 'channel',
     'officialQuote', 'independentQuote', 'subject', 'action', 'eventDate',
-    'topicId', 'term', 'definition',
+    'topicId', 'term',
 )})
 REVIEW = dict(supported=B, independent=B, novel=B, newFact=B, severity=B)
 FAILURES = (KeyError, TypeError, ValueError, OSError, RuntimeError)
@@ -117,7 +117,7 @@ def verify(lead, archive, now, *, discover=search, fetch=read_original, model=as
         '中文 fact、context、limits 分别写核实事实、证据支持的背景、适用范围及不确定性。'
         '不能填充、猜测、写操作性暴力细节、武器型号、实际袭击战术或具体攻击时间。'
         'channel 用给定名；eventDate 为事实发生日期 YYYY-MM-DD；topicId 可空但同一事实链优先'
-        '选已有条目；term/definition 可均空，有阅读障碍的术语用一句平实定义。', context, 'major-draft')
+        '选已有条目；term 可空，只标记需解释且确实出现在正文中的术语，勿自行生成定义。', context, 'major-draft')
     if not draft['ok'] or draft['level'] not in ('S','A') or draft['channel'] not in CHANNELS.values():
         return None
     a, b = (draft[k] for k in ('official','independent'))
@@ -159,8 +159,18 @@ def verify(lead, archive, now, *, discover=search, fetch=read_original, model=as
         sections=[dict(title='新增事实',paragraphs=[fact]),dict(title='背景与边界',paragraphs=[context,limits])])
     if draft['topicId'] in topics:
         story.update(topic=dict(id=draft['topicId'],label=topics[draft['topicId']]), update=fact)
-    if draft['term'].strip() and draft['definition'].strip():
-        story['glossary'] = [dict(term=draft['term'].strip(),definition=draft['definition'].strip(),url=first['url'])]
+    term = draft['term'].strip()
+    if term and term in (title+' '+summary):
+        # Reuse only newsroom-reviewed glossary entries. Do not attach a model
+        # definition to an unrelated original or guess a Wikipedia URL.
+        for prior in (g for old in archive for record in old.get('stories',[])
+                      for g in record.get('glossary',[]) if g.get('term') == term):
+            url = prior.get('url','')
+            p = urlsplit(url)
+            if (p.scheme == 'https' and p.netloc in ('zh.wikipedia.org','en.wikipedia.org')
+                    and p.path.startswith('/wiki/') and prior.get('definition')):
+                story['glossary'] = [prior]
+                break
     return story
 
 

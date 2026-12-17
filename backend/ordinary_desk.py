@@ -273,7 +273,14 @@ def main():
         print('Publication in progress; defer this editorial pass')
         return
     leads = read('../desk/inbox.json')['candidates']
-    sources = gather_sources(leads, archive, now.replace(second=0, microsecond=0))
+    try:
+        sent = prior_review_leads()
+    except (ValueError, OSError, subprocess.SubprocessError, KeyError, TypeError):
+        sent = None
+    # Never use the ordinary lane as a fallback for a held major candidate.
+    ordinary = [lead for lead in leads if (lead['id'] not in sent if sent is not None
+                                          else lead.get('reviewPriority') in ('B','C'))]
+    sources = gather_sources(ordinary, archive, now.replace(second=0, microsecond=0))
     edition = write_edition(sources, archive, now, start)
     print('GND_EDITORIAL ' + json.dumps({'lane': 'ordinary', 'candidates': len(leads),
           'eligible': len(sources), 'qualified': int(edition is not None),
@@ -282,7 +289,8 @@ def main():
             and os.getenv("GND_DESK_PROVIDER") == "kimi"
             and os.getenv("GITHUB_EVENT_NAME") != "workflow_dispatch"):
         try:
-            sent = prior_review_leads()
+            if sent is None:
+                raise ValueError('Major receipt ledger unavailable')
             available = [lead for lead in leads if lead["id"] not in sent]
             edition = add_feature(edition, available, archive, start, now, excluded_ids=sent)
         except (ValueError, OSError, subprocess.SubprocessError, KeyError, TypeError) as error:

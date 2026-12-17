@@ -23,7 +23,7 @@ DRAFT = dict(ok=True, official=1, independent=0, level='A',
     limits='这是虚构限制段落，避免将模拟来源说明和历史数据误当作能够对外发布的真实结论。',
     region='全球', channel=next(iter(CHANNELS.values())), officialQuote=QUOTE, independentQuote=SECOND,
     subject='虚构轨道观测项目', action='公布初步结果', eventDate='2026-12-17',
-    topicId='', term='轨道观测', definition='从轨道上的测量装置取得观测资料')
+    topicId='', term='轨道观测')
 REVIEW = dict(supported=True, independent=True, novel=True, newFact=True, severity=True)
 
 class TestMajorQueue(TestCase):
@@ -41,7 +41,7 @@ class TestMajorQueue(TestCase):
         self.assertEqual(s['url'],A)
         self.assertEqual([d['url'] for d in s['sources']],[A,B])
         self.assertEqual(s['eventIdentity']['date'],'2026-12-17')
-        self.assertEqual(s['glossary'][0]['term'],'轨道观测')
+        self.assertNotIn('glossary',s)
         prior = [dict(windowStart=(NOW-timedelta(hours=1)).isoformat(),
                       windowEnd=(NOW-timedelta(minutes=5)).isoformat(),story_ids=[],stories=[],id="prior")]
         self.assertEqual(edition([s],prior,NOW)['counts']['A'],1)

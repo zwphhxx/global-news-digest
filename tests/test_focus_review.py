@@ -53,4 +53,5 @@ class FocusReview(unittest.TestCase):
                 self.assertEqual(json.loads(Path("major-review.json").read_text())["seen"],["candidate"])
                 fallback(t)
                 comments=[c for c in gh.call_args_list if c.args[:2]==("pr","comment")]
-                self.assertEqual(len(comments),1)
+                self.assertEqual(len(comments),0)
+                self.assertEqual(sum(c.args[0] == "push" for c in git.call_args_list),1)

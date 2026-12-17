@@ -154,6 +154,16 @@ def main():
                 state['status']='awaiting_archive_confirmation'
                 stats['pending']+=1
                 continue
+            if iid:
+                # Dispatch may have been accepted even if the client timed out
+                # or the worker died. Never submit a second edition on absence
+                # alone; an operator can reconcile against the publisher runs.
+                if state.get('dispatchAt') and now-timestamp(state['dispatchAt']) >= timedelta(minutes=40):
+                    state.update(status='dispatch_outcome_unknown',reason='publisher_receipt_required')
+                    stats['needsReview']+=1
+                else:
+                    stats['pending']+=1
+                continue
             if not pending_item(state,now):
                 if state.get('status') not in TERMINAL:
                     stats['needsReview' if state.get('attempts',0)>=3 else 'retry']+=1
@@ -185,7 +195,7 @@ def main():
                     continue
                 frozen=edition([story],archive,datetime.now(timezone.utc))
                 # Save pending identity before dispatch; a crash cannot claim success or lose the batch.
-                state.update(status='dispatch_pending',storyId=story['id'],issue=frozen['id'])
+                state.update(status='dispatch_pending',storyId=story['id'],issue=frozen['id'], dispatchAt=now.isoformat())
                 save(root,batch,receipt)
                 submit(frozen)
                 state['status']='awaiting_public_readback'
