@@ -6,52 +6,69 @@
       "nextAt": "2026-12-18T04:44:40.136726+00:00",
       "copyVersion": 2,
       "status": "retry",
-      "reason": "no_readable_originals"
+      "reason": "no_readable_originals",
+      "lane": "priority",
+      "tier": "T1"
     },
     "83caa31613e21d65": {
       "attempts": 1,
       "nextAt": "2026-12-17T06:44:27.272681+00:00",
       "copyVersion": 2,
       "status": "retry",
-      "reason": "missing_official"
+      "reason": "missing_official",
+      "lane": "priority",
+      "tier": "T1"
     },
     "dafb4b16be36cda8": {
       "attempts": 1,
       "nextAt": "2026-12-17T06:44:27.272681+00:00",
       "copyVersion": 2,
       "status": "retry",
-      "reason": "missing_official"
+      "reason": "missing_official",
+      "lane": "priority",
+      "tier": "T1"
     },
     "1d62149ad2ce4da3": {
       "attempts": 1,
       "nextAt": "2026-12-17T06:44:27.272681+00:00",
       "copyVersion": 2,
       "status": "retry",
-      "reason": "missing_official"
+      "reason": "missing_official",
+      "lane": "priority",
+      "tier": "T1"
     },
     "d88ef57b49e4f4b1": {
       "attempts": 1,
       "nextAt": "2026-12-17T06:44:27.272681+00:00",
       "copyVersion": 2,
       "status": "retry",
-      "reason": "missing_official"
+      "reason": "missing_official",
+      "lane": "source_review",
+      "tier": "T1"
     },
     "a56f8e0bdd11cc85": {
       "attempts": 1,
       "nextAt": "2026-12-17T06:44:27.272681+00:00",
       "copyVersion": 2,
       "status": "retry",
-      "reason": "missing_official"
+      "reason": "missing_official",
+      "lane": "source_review",
+      "tier": "T1"
     },
     "7fbfe78b4ab79ceb": {
       "attempts": 1,
       "nextAt": "2026-12-18T03:44:40.136726+00:00",
       "copyVersion": 2,
       "status": "retry",
-      "reason": "missing_official"
+      "reason": "missing_official",
+      "lane": "strict",
+      "tier": "T2"
     },
-    "4b8cd3e546b26449": {}
+    "4b8cd3e546b26449": {
+      "lane": "strict",
+      "tier": "T2"
+    }
   },
   "focus": {},
-  "checkedAt": "2026-12-18T03:14:40.136726+00:00"
+  "checkedAt": "2026-12-18T03:30:45.229688+00:00"
 }
