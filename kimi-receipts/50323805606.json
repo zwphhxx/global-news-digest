@@ -1,0 +1,60 @@
+{
+  "batch": "50323805606",
+  "leads": {
+    "a1bbc6d02bcd0bda": {
+      "lane": "strict",
+      "tier": "T1"
+    },
+    "0806cae773d4b540": {
+      "lane": "priority",
+      "tier": "T1"
+    },
+    "2b55fd202acd19c8": {
+      "lane": "priority",
+      "tier": "T1"
+    },
+    "2c4f54814c8825b3": {
+      "lane": "source_review",
+      "tier": "T1"
+    },
+    "33762388d5169f1a": {
+      "lane": "priority",
+      "tier": "T1"
+    },
+    "focus-b3c0dd7ff87b09e1": {},
+    "focus-41caaab44ea68457": {}
+  },
+  "focus": {
+    "attempts": 1,
+    "leads": [
+      {
+        "url": "https://www.ecb.europa.eu//press/govcdec/otherdec/2026/html/ecb.gc261218~2d21328f73.en.html",
+        "title": "Decisions taken by the Governing Council of the ECB (in addition to decisions setting interest rates)",
+        "published": "2026-12-18T14:00:00+00:00",
+        "feed": "ecb",
+        "id": "focus-b3c0dd7ff87b09e1",
+        "reviewPriority": "A"
+      },
+      {
+        "url": "https://ec.europa.eu/commission/presscorner/detail/en/ac_26_2883",
+        "title": "EU leaders mark signature of historic EU-India free trade agreement and showcase Europe's full support to Ukraine",
+        "published": "2026-12-18T09:59:05+00:00",
+        "feed": "eu",
+        "id": "focus-41caaab44ea68457",
+        "reviewPriority": "A"
+      }
+    ],
+    "missingRegions": [
+      "Asia Pacific and Chinese-language",
+      "Europe and Americas",
+      "Africa and Middle East"
+    ],
+    "status": "retry",
+    "reason": "partial_region_sources",
+    "nextAt": "2026-12-18T15:50:17.405146+00:00",
+    "slots": [
+      "2026-12-18T23:00:00+08:00"
+    ]
+  },
+  "checkedAt": "2026-12-18T15:15:17.405146+00:00"
+}
