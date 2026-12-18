@@ -534,8 +534,23 @@ function startNews(archive, loadHistory, indexed = false) {
     }
     return indexRequests.get(path);
   }
-  let homeIndex;
+  let homeIndex, homeChecked = 0;
+  async function refreshHome() {
+    if (!homeIndex || document.hidden || !homeRoute(params()) || Date.now()-homeChecked < 60000) return;
+    homeChecked = Date.now();
+    const previous = homeIndex;
+    indexRequests.delete("home-index.json");
+    try {
+      await loadHomeIndex();
+      if (!homeIndex.items.length && previous.items.length) homeIndex = previous;
+      if (homeRoute(params()) && JSON.stringify(previous) !== JSON.stringify(homeIndex)) render();
+    } catch { homeIndex = previous; }
+  }
+  document.addEventListener("visibilitychange", refreshHome);
+  window.addEventListener("pageshow", refreshHome);
+  window.setInterval(refreshHome, 300000);
   async function loadHomeIndex() {
+    homeChecked = Date.now();
     homeIndex = await fetchIndex("home-index.json", "HOME_INDEX_V1", data => Array.isArray(data.items)
       && data.items.every(item => validContent(item) && asArray(item.related).every(validContent)));
   }
@@ -811,6 +826,31 @@ function startNews(archive, loadHistory, indexed = false) {
             ${index ? "" : `<a class="reading-link" href="${contentHref(item.contentId)}" data-content-id="${item.contentId}">阅读全文 →</a>`}</article>`).join("")}</section>`;
       }).join("") || '<p class="empty">暂时没有关联报道。</p>'}</section>`;
   }
+  // Inline editorial diagrams are separate from evidence and image credits.
+  function briefDiagram(title) {
+    let scene, bg, label;
+    if (/小行星|天体力学|太空探测/.test(title)) {
+      bg="#142b41"; label="轨道观测";
+      scene=`<circle cx="380" cy="260" r="153" fill="#488c99"/><path d="M230 228Q286 76 442 124L421 148 384 158 372 184 320 196 306 230Z" fill="#99b8a8"/>
+      <g transform="rotate(-27 227 135)" fill="none" stroke="#fae5b1"><ellipse cx="227" cy="135" rx="258" ry="64"/><ellipse cx="227" cy="135" rx="265" ry="91" stroke-dasharray="5 6"/></g>
+      <path d="M94 85l32 -13 25 14 12 29-20 23-39 -4-21 -24Z" fill="#da8e5a"/><path fill="#955142" d="M83 110l29 9 31 -9 8 -24 12 29-20 23-39 -4Z"/><circle cx="115" cy="94" r="8" fill="#b86948"/>
+      ${Array.from({length:34},(_,i)=>`<circle cx="${i*137%478}" cy="${i*i*37%190}" r="${i%3*.55+.6}" fill="#fff8da"/>`).join("")}`;
+    } else if (/配送|物流|同日达|包裹/.test(title)) {
+      bg="#e4d5b7"; label="包裹配送";
+      scene=`<g transform="translate(0,72) skewY(12)"><path fill="#244b52" d="M0 0H480V118H0Z"/>${Array.from({length:23},(_,i)=>`<path stroke="#91b1ac" stroke-width="10" d="M${i*22} 6v105"/>`).join("")}</g>
+      ${[[-25,32],[145,65],[315,99]].map(([x,y])=>`<g transform="translate(${x} ${y})"><path fill="#bf633e" d="M0 40l80 24v85L0 121Z"/><path fill="#89402e" d="M80 64l70 -39v85l-70 39Z"/><path fill="#f5af66" d="M0 40L70 0l80 25-70 39Z"/><path fill="#fff0cb" d="M32 50l70 -40 16 5-70 40v24l-16 -5Z"/></g>`).join("")}`;
+    } else if (/地毯蟒|蟒蛇/.test(title)) {
+      bg="#163e37"; label="蟒蛇";
+      scene=`<g fill="#56866a">${[0,1,2,3,4,5].map(i=>`<ellipse cx="${i*95}" cy="${i%2?245:22}" rx="47" ry="123" transform="rotate(-38 ${i*95} ${i%2?245:22})"/>`).join("")}</g>
+      ${[["#dda956",47,"none"],["#694234",39,"19 17"]].map(([c,w,d])=>`<path d="M-20 222C90 243 38 38 158 68S172 243 276 199S240 60 363 79" fill="none" stroke="${c}" stroke-width="${w}" stroke-dasharray="${d}"/>`).join("")}
+      <ellipse cx="377" cy="82" rx="43" ry="28" fill="#e5ad57"/><circle cx="390" cy="73" r="6" fill="#202822"/>`;
+    } else if (/道歉|信任修复/.test(title)) {
+      bg="#e7d6bc"; label="沟通与信任";
+      scene='<path fill="#a64536" d="M46 42h233v126H139l-50 42v-42H46Z"/><path fill="#256061" d="M200 103h230v120h-44v36l-48-36H200Z"/><path fill="#513a37" d="M200 103h79v65h-79Z"/><path stroke="#fff3d2" stroke-width="12" d="M85 84h118M85 119h79M287 147h105M287 181h69"/>';
+    } else return "";
+    return `<figure><svg role="img" aria-label="${label}示意图" viewBox="0 0 480 280" style="display:block;width:100%"><rect width="480" height="280" fill="${bg}"/>${scene}</svg><figcaption class="media-caption">示意图</figcaption></figure>`;
+  }
+
   function renderIndexedHome(query) {
     const newest = readTimestamp(homeIndex.asOf);
     if (newest !== null && newest > currentTime) {
@@ -819,15 +859,17 @@ function startNews(archive, loadHistory, indexed = false) {
       yesterday = dateOf(newest - dayMs);
       dayBefore = dateOf(newest - 2 * dayMs);
     }
-    const items = homeIndex.items.filter(item => {
+    let items = homeIndex.items.filter(item => {
       const time = contentTime(item);
       return time !== null && inRange(time, query);
     });
     const range = rangeFor(query);
+    const showArchive = !items.length && range === "24h" && homeIndex.items.length > 0;
+    if (showArchive) items = homeIndex.items.slice(0,4);
     const briefsOnly = items.length > 0 && items.every(i => i.kind === "news" && ["B","C"].includes(i.importance));
-    const title = (rangeNames.get(range) || "过去 24 小时") + (briefsOnly ? "新闻" : "要闻");
+    const title = showArchive ? "最近出刊 · 往期新闻" : (rangeNames.get(range) || "过去 24 小时") + (briefsOnly ? "新闻" : "要闻");
     const savedTopics = follows();
-    const lead = items.find(item => item.frontRank?.lead) || (homeIndex.leadId === undefined ? items[0] : null);
+    const lead = items.find(item => item.frontRank?.lead) || (briefsOnly ? items[0] : null) || (homeIndex.leadId === undefined ? items[0] : null);
     const rest = items.filter(item => item !== lead);
     const hasFollows = savedTopics?.size > 0;
     const latest = asArray(homeIndex.latestIds).map(id=>rest.find(x=>x.contentId===id)).filter(Boolean);
@@ -838,8 +880,8 @@ function startNews(archive, loadHistory, indexed = false) {
       const desk = contentKinds[item.kind];
       const column = {news:"news",voice:"voices",company:"companies"}[item.kind];
       const compact = slot === "recent";
-      const contextual = slot === "lead" && story.photo?.kind !== "event-photo";
-      const art = picture(story, story.photo, compact ? "thumbnail" : slot, index);
+      const contextual = !briefsOnly && slot === "lead" && story.photo?.kind !== "event-photo";
+      const art = picture(story, story.photo, compact ? "thumbnail" : slot, index) || (!story.photo && item.kind === "news" ? briefDiagram(item.title) : "");
       const time = contentTime(item);
       const meta = compact ? `<div class="tagline"><span class="desk">${dateOf(time) === today ? timeOf(time) : timeText(time)}</span>${desk}</div>`
         : storyMeta({story:{...story,channel:desk},edition:{publishedAt:item.collectedAt}});
@@ -860,8 +902,7 @@ function startNews(archive, loadHistory, indexed = false) {
     }
     app.innerHTML = `<header class="edition-date"><h1>${esc(title)}</h1><span>${newest===null?"":dayText(dateOf(newest))+"　"+timeOf(newest)+" · 北京时间"}</span></header>
       ${hasFollows ? `<a class="my-topics" href="${trackUrl("following")}">我的关注　${savedTopics.size} 个专题 →</a>` : ""}
-      <div id="homepage-reports">${briefsOnly ? `<div class="edition-grid">${items.map((item,i)=>card(item,"pick",i+1)).join("")}</div>
-        ${frontTracking(asArray(homeIndex.tracking).filter(row=>inRange(readTimestamp(row.updated),query)))}` : items.length ? `<div class="edition-front"><div class="front-column">${lead ? card(lead,"lead",0) : ""}
+      <div id="homepage-reports">${items.length ? `<div class="edition-front"><div class="front-column">${lead ? card(lead,"lead",0) : ""}
         ${secondary.map(item=>`<h2 class="front-secondary">${contentLink(item)}</h2>`).join("")}
         ${frontTracking(asArray(homeIndex.tracking).filter(row=>inRange(readTimestamp(row.updated),query)))}</div>
         ${latest.length ? `<aside><div class="edition-title">最新动态<a href="?view=all&amp;r=24h">全球新闻 →</a></div>
@@ -1875,7 +1916,7 @@ function startNews(archive, loadHistory, indexed = false) {
       return;
     }
     if (indexed && homeRoute(query)) {
-      if (homeIndex) renderPage(query, options);
+      if (homeIndex) { renderPage(query, options); refreshHome(); }
       else awaitRoute(loadHomeIndex(), "正在读取要闻…", "首页要闻暂时无法读取。");
       return;
     }
