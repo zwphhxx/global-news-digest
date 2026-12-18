@@ -11,13 +11,14 @@ from .desk_reconcile import public_bytes
 from .desk_model import DiscoveryError, KIMI_CALLS, kimi_call_limit
 from .edition_validation import timestamp
 from .focus_review import BRANCH
-from .major_kimi import INDEXES, discovery_pool, ranked_links, OFFICIAL, MEDIA, edition, verify, search, host, read_original, FAILURES
+from .major_kimi import route, trust, attributed, INDEXES, discovery_pool, ranked_links, OFFICIAL, MEDIA, edition, verify, search, host, read_original, FAILURES
 from .ordinary_desk import publisher_busy, gh_api
 
 RECEIPT_BRANCH = "gnd-kimi-major-receipts"
 
 FLOOR = 49939085773  # first backlog packet after the last known completed ChatGPT pass
-TERMINAL = {'published', 'already_public'}
+ARCHIVED = {'calendar','opinion_candidate','expired_routine','repeat_packet'}
+TERMINAL = {'published', 'already_public'} | ARCHIVED
 
 
 def run(*args, **kw):
@@ -164,6 +165,9 @@ def summarize(states, now):
     reasons = {}
     for state in states:
         status = state.get('status')
+        if status in ARCHIVED:
+            counts[status]=counts.get(status,0)+1
+            continue
         if status in TERMINAL:
             key = 'published' if status == 'published' else 'duplicate'
         elif status == 'dispatch_outcome_unknown':
@@ -209,6 +213,41 @@ def plan(backlog, root, now):
     return sorted(work,key=lambda entry:entry[0])
 
 
+def classify(work,now):
+    from collections import Counter
+    routes,tiers=Counter(),Counter()
+    seen={}
+    due=[]
+    for _,batch,packet,receipt in sorted(work,key=lambda v:int(v[1])):
+        for row in packet['leads']:
+            if not valid_lead(row):
+                continue
+            state=receipt['leads'].setdefault(row['id'],{})
+            key=(row['id'],row['url'],row['title'],row['published'],row.get('reviewPriority'))
+            lane=route(row,now)
+            tiers[trust(row)]+=1
+            routes[lane]+=1
+            if state.get('storyId') or state.get('dispatchAt') or state.get('status') in TERMINAL:
+                seen.setdefault(key,batch)
+                continue
+            state.update(lane=lane,tier=trust(row))
+            if key in seen and not row.get('revised'):
+                state.update(status='repeat_packet',originalBatch=seen[key])
+                continue
+            seen[key]=batch
+            if lane in ARCHIVED:
+                state.update(status=lane)
+                continue
+            if pending_item(state,now) or legacy_copy_retry(row,state):
+                due.append((lane,state.get('attempts',0),-timestamp(row['published']).timestamp(),batch,row['id']))
+    # Prioritize urgent work without letting one large packet starve all others.
+    priority=sorted((x for x in due if x[0]=='priority'),key=lambda x:x[1:])
+    recovery=sorted((x for x in due if x[0]=='source_review'),key=lambda x:x[1:])
+    strict=sorted((x for x in due if x[0]=='strict'),key=lambda x:x[1:])
+    selected=(priority[:2]+recovery[:3]+strict[:1]+priority[2:]+recovery[3:]+strict[1:])[:6]
+    return {(x[3],x[4]):i for i,x in enumerate(selected)},dict(routes),dict(tiers)
+
+
 def main():
     assert os.environ.get('GND_DESK_PROVIDER')=='kimi' and os.environ.get('GND_KIMI_REGION')=='cn'
     now = datetime.now(timezone.utc)
@@ -240,10 +279,16 @@ def main():
     inbox_cache = {}
     states = []
     dispatched = False
-    for _,batch,packet,receipt in plan(backlog,root,now):
+    work=plan(backlog,root,now)
+    prior={b:json.dumps(r,sort_keys=True) for _,b,_,r in work}
+    selected,stats['routes'],stats['tiers']=classify(work,now)
+    def order(item):
+        rank,b,p,r=item
+        return -1 if rank==(-1,) else min((selected.get((b,x['id']),99) for x in p['leads']),default=99)
+    for _,batch,packet,receipt in sorted(work,key=order):
         leads = receipt['leads']
         focus = receipt['focus']
-        before = json.dumps(receipt,sort_keys=True)
+        before = prior[batch]
         if packet.get('focus') and took < 1 and focus.get('status') != 'searched_sources_only' and pending_item(focus,now):
             focus['attempts'] = focus.get('attempts',0)+1
             try:
@@ -265,7 +310,7 @@ def main():
                 focus.update(status='retry', reason=failure_code(error),nextAt=(now+timedelta(minutes=35)).isoformat())
             took+=1
         rows = {r['id']:r for r in [*packet.get('leads',[]),*focus.get('leads',[])] if valid_lead(r)}
-        for row in sorted(rows.values(),key=lambda r:r.get('reviewPriority')!='S'):
+        for row in sorted(rows.values(),key=lambda r:selected.get((batch,r['id']),99)):
             row.setdefault('reviewPriority','unrated')
             state = leads.setdefault(row['id'],{})
             states.append(state)
@@ -290,6 +335,8 @@ def main():
                 continue
             if not pending_item(state,now) and not legacy_copy_retry(row,state):
                 continue
+            if (batch,row['id']) not in selected and not row['id'].startswith('focus-'):
+                continue
             if took>=6 or busy or dispatched or not capacity():
                 continue
             # Never approve a headline-only match or use a pending publisher edition as evidence.
@@ -304,11 +351,18 @@ def main():
             state['attempts']=state.get('attempts',0)+1
             state['nextAt']=(now+timedelta(minutes=30*state['attempts'])).isoformat()
             try:
-                if batch not in inbox_cache:
+                if state.get('lane')=='source_review':
+                    story=attributed(row,archive,now)
+                    if not story:
+                        state.update(status='retry',reason='original_or_editorial_hold')
+                        continue
+                else:
+                    story=None
+                if not story and batch not in inbox_cache:
                     inbox_cache[batch]=reading_candidates(batch,row['published'],os.environ['GITHUB_REPOSITORY'])
                 reasons=[]
                 state['copyVersion']=2
-                story=verify(dict(row,_attempt=state['attempts'],_prior=state.get('reason')),archive,now,
+                story=story or verify(dict(row,_attempt=state['attempts'],_prior=state.get('reason')),archive,now,
                              inbox=[*inbox_cache[batch],*rows.values()],reasons=reasons)
                 if not story:
                     state.update(status='held_insufficient_evidence',reason=reasons[-1] if reasons else 'cross_source_or_editorial_gate')
@@ -323,6 +377,7 @@ def main():
                 # Save pending identity before dispatch; a crash cannot claim success or lose the batch.
                 state.update(status='dispatch_pending',storyId=story['id'],issue=frozen['id'], dispatchAt=now.isoformat())
                 save(root,batch,receipt)
+                dispatched=True
                 submit(frozen)
                 state['status']='awaiting_public_readback'
                 dispatched=True  # reserve one publication per invocation
@@ -333,11 +388,27 @@ def main():
             receipt['checkedAt']=now.isoformat()
             save(root,batch,receipt)
     stats.update(summarize(states,now))
+    stats['coverageByFeed']={}
+    for _,_,packet,receipt in work:
+        for r in packet['leads']:
+            feed=r.get('feed','unknown')
+            counts=stats['coverageByFeed'].setdefault(feed,dict(leads=0,public=0))
+            counts['leads']+=1
+            counts['public']+=int(receipt['leads'].get(r.get('id'),{}).get('status')=='published')
     stats.update(modelCalls=KIMI_CALLS.count, publisherBusy=bool(busy))
     stats['verificationRate'] = stats['supported']/stats['attempted'] if stats['attempted'] else None
+    usage=Path(os.getenv('GND_MODEL_USAGE_FILE') or 'gnd-kimi-major-usage.jsonl')
+    calls=[json.loads(line) for line in usage.read_text().splitlines() if line.strip()] if usage.is_file() else []
+    stats['measuredTokens']=sum(c.get('total_tokens',0) for c in calls if c.get('provider')=='kimi')
+    stats['unmeteredCalls']=max(0,stats['modelCalls']-sum('total_tokens' in c for c in calls))
+    stats['delaysSeconds']=[s['delaySeconds'] for s in states if s.get('status')=='published' and 'delaySeconds' in s]
+    if stats['needsReview'] or stats['unresolved']>20:
+        print('::warning::Major review backlog exceeds target; inspect queue reasons and receipts')
+    if now-max(timestamp(e['windowEnd']) for e in archive)>timedelta(hours=2):
+        print('::warning::No new frozen news edition for over two hours')
     report = Path('gnd-kimi-major-queue.json')
     report.write_text(json.dumps(stats,indent=2)+'\n')
-    print('GND_KIMI_QUEUE '+json.dumps(stats),flush=True)
+    print('GND_KIMI_QUEUE '+json.dumps({k:v for k,v in stats.items() if k not in ('coverageByFeed','delaysSeconds')}),flush=True)
 
 
 if __name__ == '__main__':
