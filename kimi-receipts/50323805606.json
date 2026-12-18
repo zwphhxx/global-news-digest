@@ -38,7 +38,12 @@
     },
     "33762388d5169f1a": {
       "lane": "priority",
-      "tier": "T1"
+      "tier": "T1",
+      "attempts": 1,
+      "nextAt": "2026-12-18T16:25:38.530117+00:00",
+      "copyVersion": 2,
+      "status": "retry",
+      "reason": "missing_official"
     },
     "focus-b3c0dd7ff87b09e1": {
       "attempts": 1,
@@ -53,10 +58,17 @@
       "copyVersion": 2,
       "status": "retry",
       "reason": "missing_official"
+    },
+    "focus-8af52f8cf0eaf5eb": {
+      "attempts": 1,
+      "nextAt": "2026-12-18T16:25:38.530117+00:00",
+      "copyVersion": 2,
+      "status": "retry",
+      "reason": "missing_official"
     }
   },
   "focus": {
-    "attempts": 1,
+    "attempts": 2,
     "leads": [
       {
         "url": "https://www.ecb.europa.eu//press/govcdec/otherdec/2026/html/ecb.gc261218~2d21328f73.en.html",
@@ -73,6 +85,14 @@
         "feed": "eu",
         "id": "focus-41caaab44ea68457",
         "reviewPriority": "A"
+      },
+      {
+        "url": "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2885",
+        "title": "EU and United Kingdom agree 2027 fishing opportunities worth more than €1.55 billion for EU fishers",
+        "published": "2026-12-18T14:01:51+00:00",
+        "feed": "eu",
+        "id": "focus-8af52f8cf0eaf5eb",
+        "reviewPriority": "A"
       }
     ],
     "missingRegions": [
@@ -82,10 +102,10 @@
     ],
     "status": "retry",
     "reason": "partial_region_sources",
-    "nextAt": "2026-12-18T15:50:17.405146+00:00",
+    "nextAt": "2026-12-18T16:30:38.530117+00:00",
     "slots": [
       "2026-12-18T23:00:00+08:00"
     ]
   },
-  "checkedAt": "2026-12-18T15:44:03.959571+00:00"
+  "checkedAt": "2026-12-18T15:55:38.530117+00:00"
 }
