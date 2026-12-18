@@ -104,6 +104,24 @@ def write_indexes(output: Path, records, promotions):
             hours = (newest - order_time(item)).total_seconds() / 3600
             rank = score(record, home_grade(record, promotions), hours)
             items.append({**item, "frontRank": rank, "related": related})
+        # Fill open slots from the published archive only. Never promote a brief to lead.
+        for record in ranked:
+            if len(items) >= 4:
+                break
+            item, body = record["item"], record["body"]
+            event = item.get("eventId") or item["contentId"]
+            if (event in selected_events or item["kind"] != "news"
+                    or item.get("importance") not in ("B","C") or not item.get("sources")
+                    or newest - order_time(item) > timedelta(days=1)
+                    or body.get("materialUpdate") is False
+                    or body.get("frontPage", {}).get("material") is False
+                    or record.get("series", {}).get("followUp")):
+                continue
+            selected_events.add(event)
+            related = [other for other in groups[event] if other["contentId"] != item["contentId"]]
+            hours = (newest - order_time(item)).total_seconds() / 3600
+            rank = score(record, item["importance"], hours)
+            items.append({**item, "frontRank": rank, "related": related})
         items.sort(key=sort_key)
     lead = next((i for i in items if i["frontRank"]["lead"]), None)
     secondary = [i for i in items if i is not lead]
