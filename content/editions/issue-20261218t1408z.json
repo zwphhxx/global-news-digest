@@ -1,0 +1,80 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261218t1408z",
+  "windowStart": "2026-12-18T13:14:00+00:00",
+  "windowEnd": "2026-12-18T14:08:00+00:00",
+  "publishedAt": "2026-12-18T14:08:14.670452+00:00",
+  "label": "12月18日 22:08",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 1,
+    "C": 2
+  },
+  "total": 3,
+  "story_ids": [
+    "brief-b3c0dd7ff87b09e1",
+    "brief-33ce1647a18d9ae1",
+    "brief-81189f1fa9596fb0"
+  ],
+  "stories": [
+    {
+      "title": "欧洲央行发布数字欧元项目准备进展报告",
+      "summary": "欧洲央行12月18日披露，已于12月2日发布数字欧元项目报告，称潜在数字欧元的准备工作取得显著进展，包括搭建技术基础，并为定于2027年下半年启动的试点铺路。报告及相关新闻稿已在央行网站公布。",
+      "source": "European Central Bank",
+      "channel": "宏观经济",
+      "region": "欧洲",
+      "id": "brief-b3c0dd7ff87b09e1",
+      "url": "https://www.ecb.europa.eu//press/govcdec/otherdec/2026/html/ecb.gc261218~2d21328f73.en.html",
+      "level": "C",
+      "crossWindow": false,
+      "reportedAt": "2026-12-18T14:00:00+00:00",
+      "sources": [
+        {
+          "label": "European Central Bank",
+          "url": "https://www.ecb.europa.eu//press/govcdec/otherdec/2026/html/ecb.gc261218~2d21328f73.en.html"
+        }
+      ]
+    },
+    {
+      "title": "研究团队首次直接测量电黏升力",
+      "summary": "New Scientist 12月18日报道，法国波尔多大学团队首次直接测得电黏升力。研究人员把带电玻璃球装在微型悬臂上，在盐电解质中平行带电表面移动，以偏转测力；力量为数百亿分之一牛顿，约为引力的千分之一，既有模型曾高估或低估其强度。",
+      "source": "New Scientist",
+      "channel": "科学与前沿技术",
+      "region": "欧洲",
+      "id": "brief-33ce1647a18d9ae1",
+      "url": "https://www.newscientist.com/article/2604883-a-new-kind-of-force-has-been-directly-measured-for-the-first-time/",
+      "level": "B",
+      "crossWindow": true,
+      "reportedAt": "2026-12-18T10:30:00+00:00",
+      "sources": [
+        {
+          "label": "New Scientist",
+          "url": "https://www.newscientist.com/article/2604883-a-new-kind-of-force-has-been-directly-measured-for-the-first-time/"
+        }
+      ]
+    },
+    {
+      "title": "Arm披露CSS for Mobile 2终端落地进展",
+      "summary": "Arm 12月18日介绍，2026年9月发布的CSS for Mobile 2正获终端厂商采用。vivo X500 Pro系列、OPPO Find X10 Pro Max搭载联发科天玑9600 Pro，小米XRING O3则将Mali G2-Ultra NX带入Xiaomi 18 Fold和Pad 9 Pro Max，支持端侧AI与神经图形。",
+      "source": "Arm Newsroom",
+      "channel": "半导体与先进制造",
+      "region": "全球",
+      "id": "brief-81189f1fa9596fb0",
+      "url": "https://newsroom.arm.com/blog/arm-css-for-mobile-2-smartphones-mobile-gaming",
+      "level": "C",
+      "crossWindow": true,
+      "reportedAt": "2026-12-18T09:30:00+00:00",
+      "sources": [
+        {
+          "label": "Arm Newsroom",
+          "url": "https://newsroom.arm.com/blog/arm-css-for-mobile-2-smartphones-mobile-gaming"
+        }
+      ]
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 3
+  }
+}
