@@ -1,0 +1,61 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261218t0414z",
+  "windowStart": "2026-12-18T03:39:00+00:00",
+  "windowEnd": "2026-12-18T04:14:00+00:00",
+  "publishedAt": "2026-12-18T04:14:01.590168+00:00",
+  "label": "12月18日 12:14",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 2,
+    "C": 0
+  },
+  "total": 2,
+  "story_ids": [
+    "brief-96cf441bced70b67",
+    "brief-7746de6878ba81a6"
+  ],
+  "stories": [
+    {
+      "title": "研究人员在北极完成史上第二次环境DNA采样",
+      "summary": "据Phys.org 2026年12月报道，佛罗里达国际大学海洋生物学家Diego Cardeñosa今年在地理北极采集环境DNA样本，成为第二位在北极水域开展此类采样的科学家。他在18天内44次过滤海水，每次处理50升，为研究极地海洋生物提供新样本。",
+      "source": "Phys.org",
+      "channel": "科学与前沿技术",
+      "region": "北极",
+      "id": "brief-96cf441bced70b67",
+      "url": "https://phys.org/news/2026-12-edna-sample-north-pole.html",
+      "level": "B",
+      "crossWindow": false,
+      "reportedAt": "2026-12-18T04:00:01+00:00",
+      "sources": [
+        {
+          "label": "Phys.org",
+          "url": "https://phys.org/news/2026-12-edna-sample-north-pole.html"
+        }
+      ]
+    },
+    {
+      "title": "Thinking Machines实时AI模型开放有限公开预览",
+      "summary": "据TechCrunch 2026年12月17日报道，Thinking Machines Lab推出实时AI模型Inkling Interaction的有限公开预览，美国用户可体验免费网页演示。该模型支持语音、视频和屏幕共享，可持续聆听并发言，还能把复杂任务交给后台代理；开发者接入仍需排队。",
+      "source": "TechCrunch",
+      "channel": "人工智能与软件",
+      "region": "美国",
+      "id": "brief-7746de6878ba81a6",
+      "url": "https://techcrunch.com/2026/12/17/thinking-machines-launches-its-real-time-ai-model-in-limited-preview-about-seven-months-after-first-showing-it/",
+      "level": "B",
+      "crossWindow": true,
+      "reportedAt": "2026-12-18T01:32:25+00:00",
+      "sources": [
+        {
+          "label": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/17/thinking-machines-launches-its-real-time-ai-model-in-limited-preview-about-seven-months-after-first-showing-it/"
+        }
+      ]
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 2
+  }
+}
