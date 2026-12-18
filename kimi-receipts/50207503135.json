@@ -1,13 +1,31 @@
 {
   "batch": "50207503135",
   "leads": {
-    "7389e1affd9e4831": {},
-    "c50bea898efd118e": {},
-    "ccaedfd32127ff72": {},
-    "ed1b192a4932f1ee": {},
-    "9c3ff878144ec48c": {},
-    "393a0acd11b13e14": {}
+    "7389e1affd9e4831": {
+      "lane": "source_review",
+      "tier": "T1"
+    },
+    "c50bea898efd118e": {
+      "lane": "strict",
+      "tier": "T2"
+    },
+    "ccaedfd32127ff72": {
+      "lane": "priority",
+      "tier": "T1"
+    },
+    "ed1b192a4932f1ee": {
+      "lane": "strict",
+      "tier": "T1"
+    },
+    "9c3ff878144ec48c": {
+      "lane": "strict",
+      "tier": "T1"
+    },
+    "393a0acd11b13e14": {
+      "lane": "strict",
+      "tier": "T1"
+    }
   },
   "focus": {},
-  "checkedAt": "2026-12-18T02:14:59.262725+00:00"
+  "checkedAt": "2026-12-18T03:30:45.229688+00:00"
 }
