@@ -335,3 +335,43 @@ class TestIndependentNewsrooms(TestCase):
                        dict(conflict=True),dict(approval=False),dict(claim='洪水造成3人受伤'),
                        dict(claim='预计供应中断'),dict(claim='黑客攻击导致供电中断')]:
             self.assertIsNone(self.run_pair(**kwargs))
+
+class RecoveryDesk(TestCase):
+    def test_protected_and_nonterminal_routes(self):
+        from backend.major_kimi import route
+        for title in ('Emergency flood warning','Bank earnings report','Court rules on election'):
+            self.assertNotEqual(route(dict(LEAD,title=title),NOW),'source_review')
+        self.assertEqual(route(dict(LEAD,reviewPriority='S'),NOW),'priority')
+        self.assertEqual(route(dict(LEAD,revised=True),NOW),'priority')
+        self.assertEqual(route(dict(LEAD,title='Opinion: a review'),NOW),'opinion_candidate')
+
+    def test_distinct_upgrades_retained(self):
+        from backend.kimi_queue import classify
+        rows=[LEAD,LEAD,dict(LEAD,reviewPriority='S')]
+        work=[((0,),str(i),dict(leads=[r]),dict(leads={})) for i,r in enumerate(rows)]
+        selected,lanes,tiers=classify(work,NOW)
+        self.assertEqual(len(selected),2)
+        self.assertEqual(lanes['priority'],1)
+        self.assertEqual(work[1][-1]['leads'][LEAD['id']]['status'],'repeat_packet')
+
+    def test_attribution_requires_two_passes(self):
+        from backend.major_kimi import attributed
+        def draft(schema,*_):
+            if 'quote' in schema:
+                return {k:DRAFT.get(k,QUOTE) for k in schema}
+            return {k:True for k in schema}
+        with patch('backend.major_kimi.topic_catalog',return_value={}):
+            s=attributed(LEAD,[],NOW,fetch=lambda _:(QUOTE,DAY),model=draft)
+            self.assertTrue(s['summary'].startswith('据BBC报道'))
+            self.assertIsNone(attributed(LEAD,[],NOW,fetch=lambda _:(QUOTE,DAY),
+                model=lambda schema,*a:draft(schema,*a) if 'quote' in schema else {}))
+            self.assertIsNone(attributed(dict(LEAD,reviewPriority='S'),[],NOW))
+
+    def test_revision_tracks_original(self):
+        from backend.major_kimi import track_change
+        old=dict(id='old',url=A,title='before',topic={'id':'event'})
+        new=dict(old,title='after',summary='new',evidence='confirmed update')
+        self.assertIsNone(track_change(dict(new),LEAD,[dict(stories=[old])]))
+        revised=track_change(new,dict(LEAD,revised=True),[dict(stories=[old])])
+        self.assertEqual(revised['previousStoryId'],'old')
+        self.assertNotEqual(revised['id'],'old')

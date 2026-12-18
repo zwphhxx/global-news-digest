@@ -290,12 +290,12 @@ def matching_inbox(lead, rows):
 RADAR = ("fed-policy ecb boj eu eu-news un-sg un-geneva UN-Asia noaa sec eia "
          "nist nsf nasa google wto mit-news australia-news canada-news "
          "bbc-world bbc-business bbc-health cna guardian-business guardian-science "
-         "guardian-environment france24 npr").split()
+         "guardian-environment france24 npr guardian-technology bbc-science_and_environment bbc-world-africa bbc-world-asia bbc-world-latin_america bbc-world-middle_east bbc-world-us_and_canada canada-business canada-tech canada-world cbc-health ecb fed-all google-cloud aws ars verge techcrunch phys-earth phys-space un-cn france24-es").split()
 
 
 @lru_cache(maxsize=1)
 def discovery_pool(now):
-    names = [name for name in RADAR if name in FEEDS]
+    names = list(dict.fromkeys(name for name in RADAR if name in FEEDS))
     with ThreadPoolExecutor(max_workers=8) as workers:
         results = list(workers.map(lambda name: pull(name,now), names))
     pool = {}
@@ -709,6 +709,28 @@ def verify(lead, archive, now, *, inbox=(), discover=search, fetch=read_original
                     and p.path.startswith('/wiki/') and prior.get('definition')):
                 story['glossary'] = [prior]
                 break
+    return track_change(story,lead,archive)
+
+
+def track_change(story,lead,archive):
+    # Revisions share a source URL, but require an explicit new fact, a
+    # separately reviewed update and a stable predecessor. Never mutate history.
+    topic=story.get('topic',{}).get('id')
+    for edition_record in archive:
+        for prior in edition_record['stories']:
+            same_url=canonical(prior['url'])==canonical(story['url'])
+            if not same_url and not (topic and prior.get('topic',{}).get('id')==topic):
+                continue
+            if prior.get('title')==story['title'] and prior.get('summary')==story['summary']:
+                return None
+            if same_url:
+                if not lead.get('revised') or not topic or topic!=prior.get('topic',{}).get('id'):
+                    return None
+                story['id']='major-'+sha256((story['url']+lead['published']+lead['title']).encode()).hexdigest()[:20]
+                story['update']='原文更新：'+story['evidence']
+                story['previousStoryId']=prior['id']
+                return story
+            story.setdefault('previousStoryId',prior['id'])
     return story
 
 
@@ -727,3 +749,83 @@ def edition(stories, archive, now):
         end=dict(schema='END_NEWS_V2',total=len(stories)))
     validate(answer,archive,now=now)
     return answer
+
+# A single dated primary disclosure or original newsroom report can support
+# an attributed, low-risk development. It never authorizes a disputed claim.
+def trust(row):
+    domain = host(row['url'])
+    return 'T0' if domain in OFFICIAL else 'T1' if domain in DESKS else 'T2' if domain in MEDIA else 'T3'
+
+
+def route(row, now):
+    from .major_filter import URGENT
+    from .review_buffer import RISK
+    title=row['title']
+    if row.get('reviewPriority')=='S' or row.get('revised') or URGENT.search(title) or RISK.search(title):
+        return 'priority'
+    if RESTRICTED.search(title) or INCIDENT.search(title) or re.search(
+            r'court|police|alleg|hack|drug|patient|disease|health|cancer|clinical|militar|conflict|tariff|'
+            r'veto|president|minister|government|murder|charges|fine[s]?\b|abuse|gunman|deport|'
+            r'财政|央行|利率|死亡|安全|医疗|金融|疫情|政治|审判|感染|战争',title,re.I):
+        return 'strict'
+    if re.match(r'^(opinion|commentary|editorial|analysis|观点|评论|专栏)\s*[:：]',title,re.I):
+        return 'opinion_candidate'
+    if re.match(r'^(weekly agenda|meeting schedule|diary dates|events? calendar|日程安排)\b',title,re.I):
+        return 'calendar'
+    if row.get('batchSafe') and now-timestamp(row['published'])>timedelta(hours=48):
+        return 'expired_routine'
+    return 'source_review' if trust(row) in ('T0','T1') else 'strict'
+
+
+def attributed(row, archive, now, *, fetch=read_original, model=ask):
+    if route(row,now)!='source_review' or duplicate_original(row,archive):
+        return None
+    evidence=fetch(row['url'])
+    if not evidence:
+        return None
+    body,date=evidence
+    if not now-timedelta(hours=48)<=timestamp(date)<=now or SYNDICATED.search(body):
+        return None
+    domain=host(row['url'])
+    label=HOSTS[domain]
+    schema={k:v for k,v in DRAFT.items() if k not in ('official','independent','officialQuote','independentQuote')}
+    schema['quote']=S
+    recent=bounded_history(row,archive)
+    topics=topic_catalog()
+    source=dict(label=label,body=body,date=date,url=row['url'],tier=trust(row))
+    draft=model(schema,'仅据本机构自身正式披露或媒体独立原创采证，选有新增的低风险事实，明确报道来源。'
+        '拒绝争议、政治、法律、金融财报、伤亡、医疗、安全、指控、预测、评论、转载和需交叉核实的事项。'
+        '按实际影响分A/B/C，不得将高风险降级。title中文，summary、fact、context、limits各25至150字，'
+        'quote为支持核心事实的25至240字符连续原文，eventDate为YYYY-MM-DD，topicId须为同一事件否则空。'
+        '无合格内容ok=false，channel使用给定名称，不填充背景。',dict(source=source,title=row['title'],
+        recent=recent,channels=list(CHANNELS.values()),topics=dict(list(topics.items())[:50])),'major-attributed')
+    if not draft['ok'] or draft['level'] not in ('A','B','C') or draft['channel'] not in CHANNELS.values():
+        return None
+    quote=draft['quote'].strip()
+    fields=[draft[k].strip() for k in COPY_KEYS]
+    if (not 25<=len(quote)<=240 or quote not in body or len(set(fields))!=6 or
+        any(not v or re.search(r'https?://|[<>]',v) for v in fields)
+        or any(not 25<=len(v)<=300 for v in fields[1:5])
+        or not supported_numbers(fields,[source]) or route(dict(row,title=' '.join(fields)),now)!='source_review'):
+        return None
+    event=datetime.strptime(draft['eventDate'],'%Y-%m-%d').date()
+    if not (now-timedelta(days=3)).date()<=event<=now.date() or not draft['subject'].strip() or not draft['action'].strip():
+        return None
+    checks=dict(supported=B,original=B,ownReportingOrDisclosure=B,lowRisk=B,novel=B,grade=B,topic=B)
+    audit=model(checks,'逐句检查原文是否充分支持事实、数字和限定条件，必须是媒体自行采证或机构自己的正式披露，'
+        '排除同源转载、评论、争议、政策法律、投资财务、医疗安全、伤亡归因、重大突发及需要第二来源的事项。'
+        '级别恰当且确有实质新增。沿用专题必须为同一事件，未填专题视作通过。存疑拒绝。',
+        dict(source=source,draft=draft,recent=recent,topic=topics.get(draft['topicId'])),'major-attributed-review')
+    if set(audit)!=set(checks) or not all(audit[k] is True for k in checks):
+        return None
+    title,summary,fact,context,limits,region=fields
+    story=dict(id='major-'+sha256(row['url'].encode()).hexdigest()[:20],title=title,
+        summary=f'据{label}披露，'+summary if domain in OFFICIAL else f'据{label}报道，'+summary,
+        channel=draft['channel'],region=region,level=draft['level'],source=label,url=row['url'],
+        reportedAt=date,event=str(event),sources=[dict(label=label,url=row['url'])],evidence=fact,
+        eventIdentity=dict(subject=draft['subject'],action=draft['action'],date=str(event),sourceUrl=row['url']),
+        background=context,impactScope=limits,sections=[dict(title='新增事实',paragraphs=[fact]),
+        dict(title='背景与边界',paragraphs=[context,limits])])
+    if draft['topicId'] in topics:
+        story.update(topic=dict(id=draft['topicId'],label=topics[draft['topicId']]),update=fact)
+    return track_change(story,row,archive)
