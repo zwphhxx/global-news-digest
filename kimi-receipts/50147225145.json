@@ -6,51 +6,65 @@
       "nextAt": "2026-12-18T01:58:31.524086+00:00",
       "copyVersion": 2,
       "status": "retry",
-      "reason": "missing_official"
+      "reason": "missing_official",
+      "lane": "priority",
+      "tier": "T1"
     },
     "a4b671a4dff51c5c": {
       "attempts": 2,
       "nextAt": "2026-12-18T01:58:31.524086+00:00",
       "copyVersion": 2,
       "status": "retry",
-      "reason": "missing_official"
+      "reason": "missing_official",
+      "lane": "strict",
+      "tier": "T2"
     },
     "e70420ec10b2789d": {
       "attempts": 2,
       "nextAt": "2026-12-18T01:58:31.524086+00:00",
       "copyVersion": 2,
       "status": "retry",
-      "reason": "missing_official"
+      "reason": "missing_official",
+      "lane": "source_review",
+      "tier": "T1"
     },
     "daecdb2cff8034d3": {
       "attempts": 2,
       "nextAt": "2026-12-18T01:58:31.524086+00:00",
       "copyVersion": 2,
       "status": "retry",
-      "reason": "missing_official"
+      "reason": "missing_official",
+      "lane": "strict",
+      "tier": "T2"
     },
     "6e166e95288509ff": {
       "attempts": 2,
       "nextAt": "2026-12-18T01:58:31.524086+00:00",
       "copyVersion": 2,
       "status": "retry",
-      "reason": "missing_official"
+      "reason": "missing_official",
+      "lane": "priority",
+      "tier": "T1"
     },
     "953fae455f9c72eb": {
       "attempts": 1,
       "nextAt": "2026-12-17T21:11:13.078168+00:00",
       "copyVersion": 2,
       "status": "retry",
-      "reason": "no_readable_originals"
+      "reason": "no_readable_originals",
+      "lane": "strict",
+      "tier": "T2"
     },
     "01f5ace1845ce5e1": {
       "attempts": 1,
       "nextAt": "2026-12-18T01:28:31.524086+00:00",
       "copyVersion": 2,
       "status": "retry",
-      "reason": "missing_official"
+      "reason": "missing_official",
+      "lane": "source_review",
+      "tier": "T1"
     }
   },
   "focus": {},
-  "checkedAt": "2026-12-18T00:58:31.524086+00:00"
+  "checkedAt": "2026-12-18T03:30:45.229688+00:00"
 }
