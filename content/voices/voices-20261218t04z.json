@@ -1,0 +1,545 @@
+{
+  "schema": "GLOBAL_VOICE_REPORT_V1",
+  "id": "voices-20261218t04z",
+  "editorialRulesVersion": "gnd-editorial-v1",
+  "windowStart": "2026-12-18T03:00:00+00:00",
+  "windowEnd": "2026-12-18T04:13:13+00:00",
+  "observedIds": [
+    "trend:CA:sheldon keefe",
+    "trend:CA:endrick",
+    "trend:CA:blue jays red sox trade",
+    "trend:CA:gatineau",
+    "trend:SG:76ers vs mavericks",
+    "trend:SG:new zealand vs australia",
+    "trend:SG:mark zuckerberg",
+    "trend:SG:crocodiles",
+    "trend:AU:nz vs aus",
+    "trend:AU:daryl mitchell",
+    "trend:AU:monsoon",
+    "trend:AU:lake superior",
+    "trend:AU:tyrese maxey",
+    "trend:AU:chargers vs 49ers",
+    "trend:AU:united states",
+    "trend:AU:claude conjectures",
+    "trend:AU:cba share price",
+    "https://news.ycombinator.com/item?id=50942394",
+    "https://news.ycombinator.com/item?id=50945279",
+    "https://news.ycombinator.com/item?id=50936753",
+    "https://news.ycombinator.com/item?id=50944081",
+    "https://news.ycombinator.com/item?id=50935913",
+    "https://news.ycombinator.com/item?id=50940786",
+    "https://news.ycombinator.com/item?id=50945268",
+    "https://news.ycombinator.com/item?id=50943885",
+    "https://news.ycombinator.com/item?id=50942882",
+    "trend:baidu:定了！高中生军训14天、大学生军训21天",
+    "trend:baidu:“看不见的技术”如何赋能多领域",
+    "trend:baidu:狗子去医院看病遇见狮子出尽洋相",
+    "trend:baidu:以色列间谍软件公司用ai攻破微信",
+    "trend:baidu:暴雪大暴雪！局地积雪深度可超15厘米",
+    "trend:baidu:“甘肃定西发生5.8级地震”不实",
+    "trend:baidu:海南封关一年成果亮眼",
+    "trend:baidu:今冬首个暴雪橙色预警来了",
+    "trend:baidu:联合国秘书长为啥选不出来",
+    "trend:baidu:“你确定这是广东？”",
+    "trend:baidu:一下雪就停课 孩子真的变娇气了吗",
+    "trend:US:paige bueckers",
+    "trend:US:izzy starck volleyball",
+    "trend:US:osa odighizuwa",
+    "trend:US:deforest buckner",
+    "trend:US:oronde gadsden ii",
+    "trend:US:kyle juszczyk",
+    "trend:US:give me some sugah true story",
+    "trend:US:regina king son",
+    "trend:US:trent williams",
+    "trend:US:mila kunis",
+    "trend:GB:chris hemsworth",
+    "trend:GB:florence pugh",
+    "trend:GB:anthropic",
+    "trend:JP:ルッソ 兄弟",
+    "trend:JP:日本銀行",
+    "trend:JP:記事",
+    "trend:JP:楽天証券",
+    "trend:JP:macrumors",
+    "trend:JP:モグライダー",
+    "trend:JP:セルゲイ ラブロフ",
+    "trend:JP:クラウドファンディング",
+    "trend:JP:シナモンくじ",
+    "trend:JP:織田翔希 父親は",
+    "trend:IN:brihanmumbai municipal corporation",
+    "trend:IN:nuggets vs hawks",
+    "trend:IN:റിയാന് പരാഗ്",
+    "trend:IN:অনুপম খের",
+    "trend:IN:पंजाब किंग्स",
+    "trend:IN:lawsuit",
+    "trend:IN:silverton industries ipo",
+    "trend:IN:कोहरा",
+    "trend:IN:avenger doomsday review",
+    "trend:IN:चीनी",
+    "trend:BR:lebron james",
+    "trend:BR:denver nuggets",
+    "trend:BR:76ers",
+    "trend:BR:santi aldama",
+    "trend:BR:joel embiid",
+    "trend:BR:record ao vivo",
+    "trend:BR:tem cena pos credito em doomsday",
+    "trend:BR:resultado lotofácil 3857",
+    "trend:BR:resumo da novela quem ama cuida",
+    "trend:BR:2026",
+    "trend:HK:叱咤903",
+    "trend:HK:何超儀",
+    "trend:HK:anthropic",
+    "trend:TW:徐開喜",
+    "trend:TW:演藝界",
+    "trend:TW:杰倫·布朗",
+    "trend:TW:桑提·亞爾達瑪",
+    "trend:TW:勒布朗·詹姆斯",
+    "trend:TW:2464",
+    "trend:TW:指數股票型基金",
+    "trend:TW:王大陸",
+    "trend:TW:6285",
+    "trend:TW:金 與 正",
+    "trend:DE:oilers – stars",
+    "trend:FR:meteo nice",
+    "trend:KR:이동진",
+    "trend:MX:clima tepic",
+    "trend:MX:chiapas",
+    "trend:MX:ricardo salinas pliego",
+    "trend:MX:kaelon black",
+    "trend:MX:mike evans",
+    "trend:MX:jaylen brown",
+    "trend:MX:joel embiid",
+    "trend:MX:arbol abeto",
+    "trend:MX:justin herbert",
+    "trend:MX:keenan allen",
+    "trend:CA:guhle",
+    "trend:CA:is whitney from my big fat fabulous life pregnant",
+    "trend:CA:tobey maguire",
+    "trend:CA:love island australia season 8 finale",
+    "trend:CA:best steam winter sale games",
+    "trend:CA:anne nguyen ministre",
+    "trend:CA:kaelon black",
+    "trend:CA:keenan allen",
+    "trend:CA:celine dion",
+    "trend:CA:connor brown",
+    "trend:SG:8视界新闻",
+    "trend:ZA:lotto",
+    "trend:ZA:76ers vs mavericks",
+    "trend:AU:man overboard",
+    "trend:AU:jacob duffy",
+    "trend:AU:scott boland",
+    "trend:AU:hậu hoàng",
+    "trend:AU:kyra pollard",
+    "trend:AU:justin langer",
+    "trend:AU:joel embiid",
+    "trend:AU:cooper flagg",
+    "trend:AU:nuggets vs hawks",
+    "https://news.ycombinator.com/item?id=50940325",
+    "https://news.ycombinator.com/item?id=50939439",
+    "https://news.ycombinator.com/item?id=50942178",
+    "https://news.ycombinator.com/item?id=50941287",
+    "https://news.ycombinator.com/item?id=50938897",
+    "trend:GB:ai mode",
+    "trend:BR:nsa",
+    "trend:HK:港漂",
+    "trend:TW:日本升息",
+    "trend:TW:林信吾",
+    "trend:DE:trump news",
+    "trend:KR:이준호",
+    "trend:KR:홍창기 보상 선수",
+    "trend:KR:선수",
+    "trend:KR:대한민국 대통령",
+    "trend:MX:tiempo de mañana",
+    "trend:MX:tiempo mañana",
+    "trend:MX:weather tomorrow",
+    "trend:MX:charlie kolar",
+    "trend:SG:nuggets vs hawks",
+    "trend:SG:sembcorp",
+    "https://news.ycombinator.com/item?id=50946331",
+    "https://blog.google/products-and-platforms/products/search/google-finance-ios-app/",
+    "https://ec.europa.eu/commission/presscorner/detail/en/statement_26_2879",
+    "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2877",
+    "https://ec.europa.eu/commission/presscorner/detail/en/statement_26_2876",
+    "https://ec.europa.eu/commission/presscorner/detail/en/mex_26_2873",
+    "https://ec.europa.eu/commission/presscorner/detail/en/fs_26_2872",
+    "https://ec.europa.eu/commission/presscorner/detail/en/fs_26_2871",
+    "https://ec.europa.eu/commission/presscorner/detail/en/fs_26_2870",
+    "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2869",
+    "https://ec.europa.eu/commission/presscorner/detail/en/qanda_26_2868",
+    "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2867",
+    "https://www.rbnz.govt.nz/news-and-events/news/2026/12/first-deposit-takers-act-enforcement-action",
+    "trend:baidu:癌症疫苗再传捷报",
+    "trend:baidu:手机出现这行字 马上拔卡",
+    "trend:baidu:男子多次开房 每次拆一根内存条",
+    "trend:baidu:人民日报评“声称捐百万实为一毛”",
+    "trend:baidu:日本最害怕的事还是来了",
+    "trend:baidu:“四川一医院有人被砍13刀”系谣言",
+    "trend:baidu:父亲沉迷ai短剧 把女儿想象成心机女",
+    "trend:baidu:王大陆发声",
+    "trend:baidu:羊年春晚主题不飙生僻字",
+    "trend:baidu:24小时内 特朗普的一个重大失败",
+    "trend:baidu:徐州整条街打雪仗 网友：兵家必争之地",
+    "trend:baidu:可以给“大肥鱼”打电话了",
+    "trend:baidu:5岁男孩手肿10天家长才发现是骨折",
+    "trend:baidu:高市早苗干了件“羞耻可悲”的事",
+    "trend:US:nuggets",
+    "trend:US:demar derozan",
+    "trend:US:twitch ceo",
+    "trend:US:courtland guillory",
+    "trend:US:jordan watkins",
+    "trend:US:connor mcdavid",
+    "trend:US:seth jarvis",
+    "trend:US:eddy pineiro",
+    "trend:US:blue velvet",
+    "trend:US:the last of us",
+    "trend:GB:nuggets vs hawks",
+    "trend:JP:レコード大賞",
+    "trend:JP:スーパーフォーミュラ",
+    "trend:JP:度会隆輝",
+    "trend:JP:麻薬",
+    "trend:JP:黒柳徹子",
+    "trend:JP:中川家",
+    "trend:JP:ジャングリア沖縄",
+    "trend:JP:秋田新幹線",
+    "trend:JP:エムワン 決勝",
+    "trend:JP:消費者物価指数",
+    "trend:IN:nse share price",
+    "trend:IN:atomberg share price",
+    "trend:IN:வட்டி",
+    "trend:IN:trump india trade deal claims",
+    "trend:IN:indigo share price",
+    "trend:IN:bank of maharashtra share price",
+    "trend:IN:bse share price",
+    "trend:IN:76ers vs dallas mavericks",
+    "trend:IN:bank of japan interest rate decision",
+    "trend:IN:sl-w vs au-w",
+    "trend:BR:everton cebolinha santos",
+    "trend:BR:rauls elenco",
+    "trend:BR:attack on titan",
+    "trend:BR:thunderbolts",
+    "trend:BR:lua hoje",
+    "trend:BR:split payment",
+    "trend:BR:a fazenda",
+    "trend:BR:beyonder",
+    "trend:BR:timothée chalamet",
+    "trend:HK:轉會",
+    "trend:HK:hibor",
+    "trend:TW:台日交流賽",
+    "trend:TW:nuggets vs hawks",
+    "trend:TW:卡麥隆·強森",
+    "trend:TW:普 發 一 萬 什麼 時候 領",
+    "trend:TW:油輪",
+    "trend:TW:柯文哲",
+    "trend:DE:fritzbox update",
+    "trend:FR:euro dreams",
+    "trend:FR:nuggets – hawks",
+    "trend:KR:nepal vs namibia",
+    "trend:KR:제주특별자치도",
+    "trend:MX:ari katcher",
+    "trend:MX:club santos laguna",
+    "trend:MX:cómo votar la granja vip",
+    "trend:CA:andrew mahn",
+    "trend:CA:mikko rantanen",
+    "trend:CA:denver nuggets",
+    "trend:CA:kyle juszczyk",
+    "trend:CA:thomas castellanos",
+    "trend:CA:lindsay clancy",
+    "trend:CA:marvel avengers doomsday rotten tomatoes",
+    "trend:CA:roblox replay",
+    "trend:CA:vanessa kirby",
+    "trend:CA:collision",
+    "trend:SG:panathinaikos f.c. vs brighton & hove albion f.c.",
+    "trend:SG:நீதிமன்றம்",
+    "trend:ZA:nz vs aus",
+    "trend:ZA:today's weather",
+    "trend:AU:archie roberts",
+    "trend:AU:sl-w vs au-w",
+    "trend:AU:elizabeth holmes",
+    "trend:AU:mike evans",
+    "trend:AU:aaron wiggins",
+    "trend:AU:uganda vs uae",
+    "trend:AU:nathan cleary",
+    "trend:AU:crimean bridge",
+    "trend:AU:nasiah wanganeen milera contract",
+    "trend:AU:gold coast weather"
+  ],
+  "coverage": {
+    "selectionVersion": 4,
+    "statements": 13,
+    "trends": 94,
+    "discussions": 12,
+    "sourcesRead": 38,
+    "sourcesTotal": 38,
+    "unavailable": [],
+    "sourceChecks": {
+      "un-sg": {
+        "status": "observed",
+        "observedAt": "2026-12-18T04:13:13+00:00",
+        "candidates": 0
+      },
+      "google": {
+        "status": "observed",
+        "observedAt": "2026-12-18T04:13:13+00:00",
+        "candidates": 16
+      },
+      "openai": {
+        "status": "observed",
+        "observedAt": "2026-12-18T04:13:13+00:00",
+        "candidates": 2
+      },
+      "fed": {
+        "status": "observed",
+        "observedAt": "2026-12-18T04:13:13+00:00",
+        "candidates": 1
+      },
+      "fed-policy": {
+        "status": "observed",
+        "observedAt": "2026-12-18T04:13:13+00:00",
+        "candidates": 0
+      },
+      "ecb": {
+        "status": "observed",
+        "observedAt": "2026-12-18T04:13:13+00:00",
+        "candidates": 0
+      },
+      "boj": {
+        "status": "observed",
+        "observedAt": "2026-12-18T04:13:13+00:00",
+        "candidates": 0
+      },
+      "statcan": {
+        "status": "observed",
+        "observedAt": "2026-12-18T04:13:13+00:00",
+        "candidates": 0
+      },
+      "un-geneva": {
+        "status": "observed",
+        "observedAt": "2026-12-18T04:13:13+00:00",
+        "candidates": 0
+      },
+      "eu": {
+        "status": "observed",
+        "observedAt": "2026-12-18T04:13:13+00:00",
+        "candidates": 10
+      },
+      "rbnz": {
+        "status": "observed",
+        "observedAt": "2026-12-18T04:13:13+00:00",
+        "candidates": 1
+      },
+      "unevoc": {
+        "status": "observed",
+        "observedAt": "2026-12-18T04:13:13+00:00",
+        "candidates": 0
+      },
+      "noaa": {
+        "status": "observed",
+        "observedAt": "2026-12-18T04:13:13+00:00",
+        "candidates": 0
+      },
+      "nasa": {
+        "status": "observed",
+        "observedAt": "2026-12-18T04:13:13+00:00",
+        "candidates": 10
+      },
+      "mfa": {
+        "status": "observed",
+        "observedAt": "2026-12-18T04:13:13+00:00",
+        "candidates": 1
+      },
+      "nbs": {
+        "status": "observed",
+        "observedAt": "2026-12-18T04:13:13+00:00",
+        "candidates": 0
+      },
+      "sse": {
+        "status": "observed",
+        "observedAt": "2026-12-18T04:13:13+00:00",
+        "candidates": 0
+      },
+      "trends-baidu": {
+        "status": "observed",
+        "observedAt": "2026-12-18T04:13:13+00:00",
+        "candidates": 19
+      },
+      "who": {
+        "status": "observed",
+        "observedAt": "2026-12-18T04:13:13+00:00",
+        "candidates": 0
+      },
+      "bsky-bruceandy.bsky.social": {
+        "status": "observed",
+        "observedAt": "2026-12-18T04:13:13+00:00",
+        "candidates": 3
+      },
+      "bsky-michaelstone.bsky.social": {
+        "status": "observed",
+        "observedAt": "2026-12-18T04:13:13+00:00",
+        "candidates": 0
+      },
+      "bsky-pkrugman.bsky.social": {
+        "status": "observed",
+        "observedAt": "2026-12-18T04:13:13+00:00",
+        "candidates": 0
+      },
+      "trends-US": {
+        "status": "observed",
+        "observedAt": "2026-12-18T04:13:13+00:00",
+        "candidates": 10
+      },
+      "trends-GB": {
+        "status": "observed",
+        "observedAt": "2026-12-18T04:13:13+00:00",
+        "candidates": 10
+      },
+      "trends-JP": {
+        "status": "observed",
+        "observedAt": "2026-12-18T04:13:13+00:00",
+        "candidates": 10
+      },
+      "trends-IN": {
+        "status": "observed",
+        "observedAt": "2026-12-18T04:13:13+00:00",
+        "candidates": 10
+      },
+      "trends-BR": {
+        "status": "observed",
+        "observedAt": "2026-12-18T04:13:13+00:00",
+        "candidates": 10
+      },
+      "trends-HK": {
+        "status": "observed",
+        "observedAt": "2026-12-18T04:13:13+00:00",
+        "candidates": 10
+      },
+      "trends-TW": {
+        "status": "observed",
+        "observedAt": "2026-12-18T04:13:13+00:00",
+        "candidates": 10
+      },
+      "trends-DE": {
+        "status": "observed",
+        "observedAt": "2026-12-18T04:13:13+00:00",
+        "candidates": 10
+      },
+      "trends-FR": {
+        "status": "observed",
+        "observedAt": "2026-12-18T04:13:13+00:00",
+        "candidates": 10
+      },
+      "trends-KR": {
+        "status": "observed",
+        "observedAt": "2026-12-18T04:13:13+00:00",
+        "candidates": 10
+      },
+      "trends-MX": {
+        "status": "observed",
+        "observedAt": "2026-12-18T04:13:13+00:00",
+        "candidates": 10
+      },
+      "trends-CA": {
+        "status": "observed",
+        "observedAt": "2026-12-18T04:13:13+00:00",
+        "candidates": 10
+      },
+      "trends-SG": {
+        "status": "observed",
+        "observedAt": "2026-12-18T04:13:13+00:00",
+        "candidates": 10
+      },
+      "trends-ZA": {
+        "status": "observed",
+        "observedAt": "2026-12-18T04:13:13+00:00",
+        "candidates": 10
+      },
+      "trends-AU": {
+        "status": "observed",
+        "observedAt": "2026-12-18T04:13:13+00:00",
+        "candidates": 10
+      },
+      "hn": {
+        "status": "observed",
+        "observedAt": "2026-12-18T04:13:13+00:00",
+        "candidates": 28
+      }
+    },
+    "followUps": 8,
+    "excludedNewsTopics": 1,
+    "mainlandSources": {
+      "国家统计局": {
+        "status": "ok",
+        "items": 0
+      },
+      "上海证券交易所": {
+        "status": "ok",
+        "items": 0
+      },
+      "百度热搜 · 中国大陆": {
+        "status": "ok",
+        "items": 19
+      }
+    },
+    "expandedLookback": true,
+    "shortlisted": 21,
+    "examined": 9,
+    "accepted": 1,
+    "searchRegions": [],
+    "deskChecked": 10,
+    "deskAdded": 1,
+    "deskWithheld": {
+      "excerpt": 7,
+      "copy": 2
+    }
+  },
+  "photo": null,
+  "sections": [
+    {
+      "kind": "statement",
+      "title": "安理会呼吁加强追究侵害维和人员罪行责任",
+      "paragraphs": [
+        "据联合国新闻报道，安理会周四举行会议，讨论追究侵害联合国维和人员罪行的责任问题。"
+      ],
+      "sources": [
+        {
+          "label": "联合国新闻",
+          "url": "https://news.un.org/zh/story/2026/12/1143380"
+        }
+      ],
+      "relatedNews": [],
+      "evidenceKeys": [
+        "8f9a1cd443eb619bc58e"
+      ],
+      "publicStatements": [
+        {
+          "key": "8f9a1cd443eb619bc58e",
+          "actor": "联合国新闻",
+          "url": "https://news.un.org/zh/story/2026/12/1143380",
+          "sourcePublishedAt": "2026-12-17T23:54:43+00:00"
+        }
+      ],
+      "searchObservations": [],
+      "sourcePublishedAt": "2026-12-17T23:54:43+00:00",
+      "importance": "C",
+      "sourceBrief": {
+        "feed": "un-cn",
+        "title": "安理会呼吁加强追究侵害维和人员罪行责任",
+        "translated": false,
+        "checkedAt": "2026-12-18T04:13:13+00:00",
+        "fingerprint": "7c11ca2b5fcf2273e4c20a2a0d64e0a82a26de0d47e2a5df7464e407beb56b23"
+      },
+      "contentId": "voice--voices-20261218t04z-1",
+      "legacySection": 1
+    }
+  ],
+  "headline": "安理会呼吁加强追究侵害维和人员罪行责任",
+  "summary": "据联合国新闻报道，安理会周四举行会议，讨论追究侵害联合国维和人员罪行的责任问题。",
+  "glossary": [
+    {
+      "term": "联合国安全理事会",
+      "url": "https://zh.wikipedia.org/wiki/聯合國安全理事會",
+      "aliases": [
+        "安理会"
+      ],
+      "definition": "根据《联合国宪章》设立、负责维护国际和平与安全的联合国主要机构，可以通过决议设立或调整制裁措施。"
+    }
+  ]
+}
