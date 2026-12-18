@@ -5,21 +5,27 @@
       "attempts": 1,
       "nextAt": "2026-12-17T04:44:40.278914+00:00",
       "status": "retry",
-      "reason": "missing_official"
+      "reason": "missing_official",
+      "lane": "priority",
+      "tier": "T1"
     },
     "5e209b14db4594d8": {
       "attempts": 1,
       "nextAt": "2026-12-17T04:44:40.278914+00:00",
       "status": "retry",
-      "reason": "missing_official"
+      "reason": "missing_official",
+      "lane": "priority",
+      "tier": "T1"
     },
     "af9acf7879c90ca6": {
       "attempts": 1,
       "nextAt": "2026-12-17T04:44:40.278914+00:00",
       "status": "retry",
-      "reason": "missing_official"
+      "reason": "missing_official",
+      "lane": "source_review",
+      "tier": "T1"
     }
   },
   "focus": {},
-  "checkedAt": "2026-12-17T04:14:40.278914+00:00"
+  "checkedAt": "2026-12-18T03:30:45.229688+00:00"
 }
