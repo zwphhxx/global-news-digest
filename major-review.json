@@ -1,101 +1,103 @@
 {
   "test": false,
-  "batch": "50180747305",
+  "batch": "50190194424",
   "leads": [
     {
-      "feed": "australia-news",
-      "url": "https://www.abc.net.au/news/2026-12-18/dune-part-three-cheat-sheet/107507450",
-      "title": "Underneath the space opera, Dune has always had a political warning",
-      "published": "2026-12-17T23:00:00+00:00",
+      "feed": "guardian-environment",
+      "url": "https://www.theguardian.com/us-news/2026/dec/17/california-cliffside-crack-el-nino-ritz-carlton",
+      "title": "Crack in California cliffside amid record tides prompts emergency repair work",
+      "published": "2026-12-18T00:04:50+00:00",
       "revised": false,
-      "id": "09b255f443f168e9",
+      "id": "68f43aecb1267b15",
+      "reviewPriority": "A"
+    },
+    {
+      "feed": "bbc-business",
+      "url": "https://www.bbc.co.uk/news/articles/cqd01ryg2jy1o?at_medium=RSS&at_campaign=rss",
+      "title": "Amazon versus Walmart – the race for faster delivery",
+      "published": "2026-12-18T00:02:50+00:00",
+      "revised": false,
+      "id": "01e3cb4434992eb6",
       "reviewPriority": "A",
       "batchSafe": true
     },
     {
-      "feed": "techcrunch",
-      "url": "https://techcrunch.com/2026/12/17/tesla-cybercab-crash-in-texas-comes-amid-robotaxi-expansion/",
-      "title": "Tesla Cybercab crash in Texas comes amid robotaxi expansion",
-      "published": "2026-12-17T22:55:45+00:00",
+      "feed": "newscientist",
+      "url": "https://www.newscientist.com/article/2603562-scaling-up-the-uks-sought-after-semiconductor-strengths/",
+      "title": "Scaling up the UK’s sought-after semiconductor strengths",
+      "published": "2026-12-18T00:00:00+00:00",
       "revised": false,
-      "id": "92a3a67a6a2dcc05",
-      "reviewPriority": "A"
+      "id": "41ad00241903a3a1",
+      "reviewPriority": "A",
+      "batchSafe": true
+    },
+    {
+      "feed": "newscientist",
+      "url": "https://www.newscientist.com/article/2604114-taking-quantum-computing-from-lab-into-industry/",
+      "title": "Taking quantum computing from lab into industry",
+      "published": "2026-12-18T00:00:00+00:00",
+      "revised": false,
+      "id": "a8a4d4a5b95bfa29",
+      "reviewPriority": "A",
+      "batchSafe": true
+    },
+    {
+      "feed": "france24-es",
+      "url": "https://www.france24.com/es/ee-uu-y-canad%C3%A1/20261217-cinco-claves-del-caso-epstein-y-la-decisi%C3%B3n-del-congreso-de-ee-uu-de-retar-a-trump",
+      "title": "Cinco claves del caso Epstein y la decisión del Congreso de EE. UU. de retar a Trump",
+      "published": "2026-12-17T23:29:32+00:00",
+      "revised": false,
+      "id": "770c65e49200cbe1",
+      "reviewPriority": "A",
+      "batchSafe": true
+    },
+    {
+      "feed": "guardian-money",
+      "url": "https://www.theguardian.com/politics/2026/dec/17/higher-benefits-will-go-to-people-who-have-paid-into-system-under-burnhams-plan",
+      "title": "Higher benefits for people who have paid into system under Burnham’s plan",
+      "published": "2026-12-17T22:52:16+00:00",
+      "revised": true,
+      "id": "38abb2d392403977",
+      "reviewPriority": "A",
+      "batchSafe": true
     },
     {
       "feed": "france24",
-      "url": "https://www.france24.com/en/americas/20261217-members-of-cuba-government-seek-us-help-to-leave-country-official-says",
-      "title": "Members of Cuba’s government seek US help to leave country, official says",
-      "published": "2026-12-17T22:46:56+00:00",
+      "url": "https://www.france24.com/en/europe/20261217-spanish-police-raid-vox-headquarters-in-eu-fraud-investigation",
+      "title": "Spanish police raid Vox headquarters in EU fraud investigation",
+      "published": "2026-12-17T22:24:15+00:00",
       "revised": false,
-      "id": "40997f9bf8bfb831",
+      "id": "8cd8acc90da30558",
       "reviewPriority": "A"
     },
     {
-      "feed": "bbc-world-us_and_canada",
-      "url": "https://www.bbc.co.uk/news/articles/cme399v0xq9ro?at_medium=RSS&at_campaign=rss",
-      "title": "What to know about Epstein Files Transparency Act II and when files could be released",
-      "published": "2026-12-17T22:41:23+00:00",
-      "revised": true,
-      "id": "64a8eb8eb72e51e9",
-      "reviewPriority": "A",
-      "batchSafe": true
-    },
-    {
-      "feed": "bbc-world-us_and_canada",
-      "url": "https://www.bbc.co.uk/news/videos/c6zxvv75501po?at_medium=RSS&at_campaign=rss",
-      "title": "Watch: Why is the US population growing at its lowest rate in history?",
-      "published": "2026-12-17T22:41:04+00:00",
-      "revised": false,
-      "id": "4c217354bc319de9",
-      "reviewPriority": "A",
-      "batchSafe": true
-    },
-    {
-      "feed": "canada-news",
-      "url": "https://www.cbc.ca/sports/hockey/pwhl/pwhlpa-salary-disclosure-public-2026-9.7466256?cmp=rss",
-      "title": "Inside the numbers: What we learned from the PWHLPA's salary disclosure",
-      "published": "2026-12-17T22:33:37+00:00",
-      "revised": false,
-      "id": "de525fd60611b4a8",
-      "reviewPriority": "A",
-      "batchSafe": true
-    },
-    {
-      "feed": "australia-news",
-      "url": "https://www.abc.net.au/news/2026-12-18/extreme-heat-tradies-work-safety-issues/107510534",
-      "title": "Extreme heat is changing how tradies work. Are safety rules keeping up?",
-      "published": "2026-12-17T22:26:27+00:00",
-      "revised": false,
-      "id": "e893425b45107f8d",
-      "reviewPriority": "A",
-      "batchSafe": true
-    },
-    {
       "feed": "techcrunch",
-      "url": "https://techcrunch.com/2026/12/17/grok-offered-suicide-advice-to-a-man-who-gambled-away-his-savings-lawsuit-says/",
-      "title": "Grok offered suicide advice to a man who gambled away his savings, lawsuit says",
-      "published": "2026-12-17T22:16:36+00:00",
+      "url": "https://techcrunch.com/2026/12/17/mercor-acknowledges-customers-paused-projects-after-security-incident/",
+      "title": "Mercor acknowledges customers paused projects after security incident",
+      "published": "2026-12-17T20:58:38+00:00",
       "revised": false,
-      "id": "35b54e5f8243a43e",
+      "id": "6336f4b7be6d8b1f",
       "reviewPriority": "A"
     },
     {
       "feed": "npr",
-      "url": "https://www.npr.org/2026/12/17/g-s1-160040/eu-fines-tiktok",
-      "title": "The EU fines TikTok $2 billion over its 'addictive' design",
-      "published": "2026-12-17T22:09:22+00:00",
+      "url": "https://www.npr.org/2026/12/17/nx-s1-6078621/census-us-population-growth-slows",
+      "title": "U.S. population growth slows sharply as 17 states and Washington, D.C. see declines",
+      "published": "2026-12-17T16:34:58+00:00",
       "revised": false,
-      "id": "cffbf96a70bff25b",
-      "reviewPriority": "A"
+      "id": "00877124b5387ec4",
+      "reviewPriority": "A",
+      "batchSafe": true
     },
     {
-      "feed": "cna",
-      "url": "https://www.channelnewsasia.com/business/ai-startup-mercor-confirms-second-cyberattack-year-after-anthropic-pause-6724221",
-      "title": "AI startup Mercor confirms second cyberattack this year after Anthropic pause",
-      "published": "2026-12-17T22:05:16+00:00",
+      "feed": "newscientist",
+      "url": "https://www.newscientist.com/article/2605114-covid-restrictions-caused-a-major-flu-strain-to-go-extinct/",
+      "title": "Covid restrictions caused a major flu strain to go extinct",
+      "published": "2026-12-17T13:00:00+00:00",
       "revised": false,
-      "id": "d3a6fae6d29e0496",
-      "reviewPriority": "A"
+      "id": "1344937d5c24df01",
+      "reviewPriority": "A",
+      "batchSafe": true
     }
   ],
   "seen": [
@@ -1036,7 +1038,17 @@
     "e893425b45107f8d",
     "35b54e5f8243a43e",
     "cffbf96a70bff25b",
-    "d3a6fae6d29e0496"
+    "d3a6fae6d29e0496",
+    "68f43aecb1267b15",
+    "01e3cb4434992eb6",
+    "41ad00241903a3a1",
+    "a8a4d4a5b95bfa29",
+    "770c65e49200cbe1",
+    "38abb2d392403977",
+    "8cd8acc90da30558",
+    "6336f4b7be6d8b1f",
+    "00877124b5387ec4",
+    "1344937d5c24df01"
   ],
   "focusSlots": [
     "2026-12-16T16:00:00+08:00",
