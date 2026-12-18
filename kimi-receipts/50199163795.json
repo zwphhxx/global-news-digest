@@ -6,51 +6,65 @@
       "nextAt": "2026-12-18T03:50:11.231904+00:00",
       "copyVersion": 2,
       "status": "retry",
-      "reason": "missing_official"
+      "reason": "missing_official",
+      "lane": "priority",
+      "tier": "T1"
     },
     "19a6b5fb8cba925f": {
       "attempts": 2,
       "nextAt": "2026-12-18T03:50:11.231904+00:00",
       "copyVersion": 2,
       "status": "retry",
-      "reason": "missing_official"
+      "reason": "missing_official",
+      "lane": "strict",
+      "tier": "T2"
     },
     "868049ffd7682fc7": {
       "attempts": 2,
       "nextAt": "2026-12-18T03:50:11.231904+00:00",
       "copyVersion": 2,
       "status": "retry",
-      "reason": "missing_official"
+      "reason": "missing_official",
+      "lane": "priority",
+      "tier": "T1"
     },
     "48e66eda3dd5bcb7": {
       "attempts": 2,
       "nextAt": "2026-12-18T03:50:11.231904+00:00",
       "copyVersion": 2,
       "status": "retry",
-      "reason": "missing_official"
+      "reason": "missing_official",
+      "lane": "source_review",
+      "tier": "T1"
     },
     "e53cf84bf1adf7cd": {
       "attempts": 2,
       "nextAt": "2026-12-18T03:50:11.231904+00:00",
       "copyVersion": 2,
       "status": "retry",
-      "reason": "missing_official"
+      "reason": "missing_official",
+      "lane": "priority",
+      "tier": "T1"
     },
     "285988c5feec0d58": {
       "attempts": 1,
       "nextAt": "2026-12-18T02:04:11.156145+00:00",
       "copyVersion": 2,
       "status": "retry",
-      "reason": "no_readable_originals"
+      "reason": "no_readable_originals",
+      "lane": "strict",
+      "tier": "T3"
     },
     "6fc1a691a2eedeea": {
       "attempts": 1,
       "nextAt": "2026-12-18T03:20:11.231904+00:00",
       "copyVersion": 2,
       "status": "retry",
-      "reason": "no_readable_originals"
+      "reason": "no_readable_originals",
+      "lane": "strict",
+      "tier": "T3"
     }
   },
   "focus": {},
-  "checkedAt": "2026-12-18T02:50:11.231904+00:00"
+  "checkedAt": "2026-12-18T03:30:45.229688+00:00"
 }
