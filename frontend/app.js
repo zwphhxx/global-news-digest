@@ -548,7 +548,7 @@ function startNews(archive, loadHistory, indexed = false) {
   }
   document.addEventListener("visibilitychange", refreshHome);
   window.addEventListener("pageshow", refreshHome);
-  window.setInterval(refreshHome, 300000);
+  window.setInterval?.(refreshHome, 300000);
   async function loadHomeIndex() {
     homeChecked = Date.now();
     homeIndex = await fetchIndex("home-index.json", "HOME_INDEX_V1", data => Array.isArray(data.items)
