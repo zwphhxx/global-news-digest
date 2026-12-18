@@ -828,6 +828,7 @@ function startNews(archive, loadHistory, indexed = false) {
   }
   // Inline editorial diagrams are separate from evidence and image credits.
   function briefDiagram(title) {
+    const seed = Array.from(title).reduce((n,c)=>(n*31+c.codePointAt(0))>>>0,0);
     let scene, bg, label;
     if (/小行星|天体力学|太空探测/.test(title)) {
       bg="#142b41"; label="轨道观测";
@@ -847,8 +848,25 @@ function startNews(archive, loadHistory, indexed = false) {
     } else if (/道歉|信任修复/.test(title)) {
       bg="#e7d6bc"; label="沟通与信任";
       scene='<path fill="#a64536" d="M46 42h233v126H139l-50 42v-42H46Z"/><path fill="#256061" d="M200 103h230v120h-44v36l-48-36H200Z"/><path fill="#513a37" d="M200 103h79v65h-79Z"/><path stroke="#fff3d2" stroke-width="12" d="M85 84h118M85 119h79M287 147h105M287 181h69"/>';
-    } else return "";
-    return `<figure><svg role="img" aria-label="${label}示意图" viewBox="0 0 480 280" style="display:block;width:100%"><rect width="480" height="280" fill="${bg}"/>${scene}</svg><figcaption class="media-caption">示意图</figcaption></figure>`;
+    } else if (/人工智能|大模型|机器学习|软件|AI|芯片/i.test(title+" "+channel)) {
+      bg="#182544"; label="信息处理";
+      scene=Array.from({length:30},(_,i)=>{
+        const x=i*17, y=140+62*Math.sin(i/3+seed);
+        return `<path d="M${x} ${y}l52 -45v-90 M${x} ${y+16}l-52 45v100" stroke="${i%3?"#5999b4":"#f4bb7b"}" opacity=".7" fill="none" stroke-width="2"/><circle cx="${x}" cy="${y}" r="5" fill="#f4bb7b"/>`;
+      }).join("")+'<rect x="168" y="68" width="144" height="144" rx="14" fill="#103049" stroke="#99dedc" stroke-width="4"/><rect x="189" y="89" width="102" height="102" fill="#419795"/><path d="M209 171V109H271M209 141H271V171" stroke="#94e3cd" stroke-width="7" fill="none"/>';
+    } else if (/DNA|基因|生物|遗传/i.test(title+" "+channel)) {
+      bg="#124c5a"; label="双螺旋";
+      scene=Array.from({length:42},(_,i)=>{
+        const x=i*12,y=Math.sin(i/3+seed)*85;
+        return `<path d="M${x} ${140+y}V${140-y}" stroke="#a9d6c7" stroke-width="3"/><circle cx="${x}" cy="${140+y}" r="8" fill="#f8bd77"/><circle cx="${x}" cy="${140-y}" r="8" fill="#8cdbce"/>`;
+      }).join("");
+    } else {
+      // A neutral section graphic, never presented as an event photograph.
+      bg=["#183c53","#803e34","#285047","#373958"][seed%4]; label="栏目";
+      const x=150+seed%180;
+      scene=`<g transform="translate(${x} 140) rotate(${seed%60-30})" stroke="#eee2ca" fill="none" stroke-width="1.6"><circle r="119" fill="#fff" fill-opacity=".09"/>${[35,72,102].map(r=>`<ellipse rx="${r}" ry="119"/><ellipse ry="${r}" rx="119"/>`).join("")}<ellipse rx="249" ry="48" stroke="#eab772" stroke-width="4"/><circle cx="200" cy="-29" r="10" fill="#eab772"/></g>`;
+    }
+    return `<figure><svg role="img" aria-label="${label}示意图" viewBox="0 0 480 280" style="display:block;width:100%"><rect width="480" height="280" fill="${bg}"/>${scene}</svg><figcaption class="media-caption">${label==="栏目"?"栏目插画":"示意图"}</figcaption></figure>`;
   }
 
   function renderIndexedHome(query) {
