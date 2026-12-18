@@ -1,0 +1,67 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261218t2255z",
+  "publishedAt": "2026-12-18T22:55:57.380390+00:00",
+  "windowStart": "2026-12-18T22:13:00+00:00",
+  "windowEnd": "2026-12-18T22:55:00+00:00",
+  "label": "12月19日 06:55",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 0,
+    "C": 1
+  },
+  "total": 1,
+  "story_ids": [
+    "major-e896f099b80a50d66cce"
+  ],
+  "stories": [
+    {
+      "id": "major-e896f099b80a50d66cce",
+      "title": "France 24上线《The World This Week》年终季终节目",
+      "summary": "据France 24报道，France 24官网节目页显示，Gavin Lee主持该栏目的年终季终节目，并公布Vivienne Walt等四位嘉宾及节目制作人员名单。",
+      "channel": "社会、文化与公共政策",
+      "region": "法国",
+      "level": "C",
+      "source": "France 24",
+      "url": "https://www.france24.com/en/tv-shows/the-world-this-week/20261218-the-world-this-year-2026-wrapped-2027-foretold",
+      "reportedAt": "2026-12-18T21:27:08+00:00",
+      "event": "2026-12-18",
+      "sources": [
+        {
+          "label": "France 24",
+          "url": "https://www.france24.com/en/tv-shows/the-world-this-week/20261218-the-world-this-year-2026-wrapped-2027-foretold"
+        }
+      ],
+      "evidence": "France 24于2026年12月18日发布这期年终节目页面，内容以回顾2026年和嘉宾展望2027年为框架，主持人与制作团队信息均已列明。",
+      "eventIdentity": {
+        "subject": "France 24《The World This Week》",
+        "action": "上线年终季终节目并公布嘉宾与制作名单",
+        "date": "2026-12-18",
+        "sourceUrl": "https://www.france24.com/en/tv-shows/the-world-this-week/20261218-the-world-this-year-2026-wrapped-2027-foretold"
+      },
+      "background": "该节目属于France 24的周度新闻讨论栏目。本期制作名单包括Théo Vareille、Elisa Amiri和Laura Burloux，主编为Alessandro Xenos。",
+      "impactScope": "此条目仅确认节目上线及公开阵容，不采纳其中对2027年的预测，也不评价嘉宾观点或核验节目讨论的其他事件。",
+      "sections": [
+        {
+          "title": "新增事实",
+          "paragraphs": [
+            "France 24于2026年12月18日发布这期年终节目页面，内容以回顾2026年和嘉宾展望2027年为框架，主持人与制作团队信息均已列明。"
+          ]
+        },
+        {
+          "title": "背景与边界",
+          "paragraphs": [
+            "该节目属于France 24的周度新闻讨论栏目。本期制作名单包括Théo Vareille、Elisa Amiri和Laura Burloux，主编为Alessandro Xenos。",
+            "此条目仅确认节目上线及公开阵容，不采纳其中对2027年的预测，也不评价嘉宾观点或核验节目讨论的其他事件。"
+          ]
+        }
+      ],
+      "crossWindow": true
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 1
+  }
+}
