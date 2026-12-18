@@ -6,58 +6,74 @@
       "nextAt": "2026-12-18T01:51:25.975155+00:00",
       "copyVersion": 2,
       "status": "retry",
-      "reason": "missing_official"
+      "reason": "missing_official",
+      "lane": "priority",
+      "tier": "T1"
     },
     "08f06124f95d0253": {
       "attempts": 2,
       "nextAt": "2026-12-18T01:51:25.975155+00:00",
       "copyVersion": 2,
       "status": "retry",
-      "reason": "missing_official"
+      "reason": "missing_official",
+      "lane": "priority",
+      "tier": "T1"
     },
     "af7dc66e557fee25": {
       "attempts": 2,
       "nextAt": "2026-12-18T01:51:25.975155+00:00",
       "copyVersion": 2,
       "status": "retry",
-      "reason": "missing_official"
+      "reason": "missing_official",
+      "lane": "source_review",
+      "tier": "T1"
     },
     "68693d71eb392d94": {
       "attempts": 2,
       "nextAt": "2026-12-18T01:51:25.975155+00:00",
       "copyVersion": 2,
       "status": "retry",
-      "reason": "missing_official"
+      "reason": "missing_official",
+      "lane": "strict",
+      "tier": "T1"
     },
     "152150ca00a3469d": {
       "attempts": 1,
       "nextAt": "2026-12-17T17:47:43.699179+00:00",
       "copyVersion": 2,
       "status": "retry",
-      "reason": "missing_official"
+      "reason": "missing_official",
+      "lane": "strict",
+      "tier": "T1"
     },
     "ab7d001fe145e408": {
       "attempts": 1,
       "nextAt": "2026-12-17T17:47:43.699179+00:00",
       "copyVersion": 2,
       "status": "retry",
-      "reason": "missing_official"
+      "reason": "missing_official",
+      "lane": "source_review",
+      "tier": "T1"
     },
     "a5e8f55f1cbfff9d": {
       "attempts": 1,
       "nextAt": "2026-12-18T01:21:25.975155+00:00",
       "copyVersion": 2,
       "status": "retry",
-      "reason": "missing_official"
+      "reason": "missing_official",
+      "lane": "strict",
+      "tier": "T2"
     },
     "93c39d13077ef614": {
       "attempts": 1,
       "nextAt": "2026-12-18T01:21:25.975155+00:00",
       "copyVersion": 2,
       "status": "retry",
-      "reason": "no_readable_originals"
+      "reason": "no_readable_originals",
+      "lane": "strict",
+      "tier": "T0"
     }
   },
   "focus": {},
-  "checkedAt": "2026-12-18T00:51:25.975155+00:00"
+  "checkedAt": "2026-12-18T03:30:45.229688+00:00"
 }
