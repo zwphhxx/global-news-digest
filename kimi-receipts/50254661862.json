@@ -21,7 +21,12 @@
     },
     "8e804e3e978e5811": {
       "lane": "priority",
-      "tier": "T1"
+      "tier": "T1",
+      "attempts": 1,
+      "nextAt": "2026-12-18T10:39:26.297295+00:00",
+      "copyVersion": 2,
+      "status": "retry",
+      "reason": "missing_official"
     },
     "b461306a3ddf3fd1": {
       "lane": "strict",
@@ -69,7 +74,7 @@
     }
   },
   "focus": {
-    "attempts": 2,
+    "attempts": 3,
     "leads": [],
     "missingRegions": [
       "Asia Pacific and Chinese-language",
@@ -78,10 +83,10 @@
     ],
     "status": "retry",
     "reason": "partial_region_sources",
-    "nextAt": "2026-12-18T09:50:52.328499+00:00",
+    "nextAt": "2026-12-18T10:44:26.297295+00:00",
     "slots": [
       "2026-12-18T16:00:00+08:00"
     ]
   },
-  "checkedAt": "2026-12-18T09:15:52.328499+00:00"
+  "checkedAt": "2026-12-18T10:09:26.297295+00:00"
 }
