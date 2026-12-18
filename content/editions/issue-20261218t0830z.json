@@ -1,0 +1,67 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261218t0830z",
+  "publishedAt": "2026-12-18T08:30:52.057283+00:00",
+  "windowStart": "2026-12-18T08:14:00+00:00",
+  "windowEnd": "2026-12-18T08:30:00+00:00",
+  "label": "12月18日 16:30",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 0,
+    "C": 1
+  },
+  "total": 1,
+  "story_ids": [
+    "major-c849194c25f5119f8077"
+  ],
+  "stories": [
+    {
+      "id": "major-c849194c25f5119f8077",
+      "title": "AWS介绍Quick面向运营团队的流程自动化与知识检索功能",
+      "summary": "据AWS披露，AWS官方博客介绍Quick在运营场景中的用法，包括用自然语言创建多步骤流程、定时生成并分发报告，以及检索组织知识回答问题。",
+      "channel": "人工智能与软件",
+      "region": "全球",
+      "level": "C",
+      "source": "AWS",
+      "url": "https://aws.amazon.com/blogs/machine-learning/how-operations-teams-use-aws-quick-to-achieve-operational-excellence/",
+      "reportedAt": "2026-12-17T18:12:48+00:00",
+      "event": "2026-12-17",
+      "sources": [
+        {
+          "label": "AWS",
+          "url": "https://aws.amazon.com/blogs/machine-learning/how-operations-teams-use-aws-quick-to-achieve-operational-excellence/"
+        }
+      ],
+      "evidence": "AWS Quick Flows可连接仪表盘、工单、邮件和Slack等系统，执行指标监控、告警和工单创建；Quick Spaces与聊天代理用于集中检索运营资料。",
+      "eventIdentity": {
+        "subject": "AWS Quick",
+        "action": "AWS介绍面向运营团队的流程自动化、定时报告和自然语言知识检索功能",
+        "date": "2026-12-17",
+        "sourceUrl": "https://aws.amazon.com/blogs/machine-learning/how-operations-teams-use-aws-quick-to-achieve-operational-excellence/"
+      },
+      "background": "文章以亚马逊内部设施和供应链团队为例，说明Quick用于设备监控、交接记录及每周业务复盘，并列出ServiceNow、Jira和AWS数据服务等集成。",
+      "impactScope": "节省工时等效果均为亚马逊内部团队估计，文章未提供独立验证；本文是产品应用介绍，不构成普遍效率承诺。",
+      "sections": [
+        {
+          "title": "新增事实",
+          "paragraphs": [
+            "AWS Quick Flows可连接仪表盘、工单、邮件和Slack等系统，执行指标监控、告警和工单创建；Quick Spaces与聊天代理用于集中检索运营资料。"
+          ]
+        },
+        {
+          "title": "背景与边界",
+          "paragraphs": [
+            "文章以亚马逊内部设施和供应链团队为例，说明Quick用于设备监控、交接记录及每周业务复盘，并列出ServiceNow、Jira和AWS数据服务等集成。",
+            "节省工时等效果均为亚马逊内部团队估计，文章未提供独立验证；本文是产品应用介绍，不构成普遍效率承诺。"
+          ]
+        }
+      ],
+      "crossWindow": true
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 1
+  }
+}
