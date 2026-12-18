@@ -5,55 +5,71 @@
       "attempts": 2,
       "nextAt": "2026-12-17T05:00:28.556513+00:00",
       "status": "retry",
-      "reason": "search_no_completed_sources"
+      "reason": "search_no_completed_sources",
+      "lane": "strict",
+      "tier": "T1"
     },
     "114a49a936f6a3de": {
       "attempts": 2,
       "nextAt": "2026-12-17T05:00:28.556513+00:00",
       "status": "retry",
-      "reason": "search_no_completed_sources"
+      "reason": "search_no_completed_sources",
+      "lane": "source_review",
+      "tier": "T1"
     },
     "e87818b5cbad5932": {
       "attempts": 2,
       "nextAt": "2026-12-17T05:00:28.556513+00:00",
       "status": "retry",
-      "reason": "search_no_completed_sources"
+      "reason": "search_no_completed_sources",
+      "lane": "strict",
+      "tier": "T1"
     },
     "1ef46fc0cf9ed150": {
       "attempts": 2,
       "nextAt": "2026-12-17T05:14:40.278914+00:00",
       "status": "retry",
-      "reason": "missing_official"
+      "reason": "missing_official",
+      "lane": "source_review",
+      "tier": "T1"
     },
     "ddcb365aeb545a0e": {
       "attempts": 2,
       "nextAt": "2026-12-17T05:23:49.521469+00:00",
       "status": "retry",
       "reason": "missing_official",
-      "copyVersion": 2
+      "copyVersion": 2,
+      "lane": "strict",
+      "tier": "T2"
     },
     "d4aecd9e7e233768": {
       "attempts": 2,
       "nextAt": "2026-12-17T05:31:00.254616+00:00",
       "status": "retry",
       "reason": "missing_official",
-      "copyVersion": 2
+      "copyVersion": 2,
+      "lane": "priority",
+      "tier": "T1"
     },
     "3f72ea331858e659": {
       "attempts": 2,
       "nextAt": "2026-12-17T05:31:00.254616+00:00",
       "status": "retry",
       "reason": "missing_official",
-      "copyVersion": 2
+      "copyVersion": 2,
+      "lane": "strict",
+      "tier": "T1"
     },
     "10275e25b81e7628": {
       "attempts": 2,
       "nextAt": "2026-12-17T05:31:00.254616+00:00",
       "status": "retry",
       "reason": "no_readable_originals",
-      "copyVersion": 2
+      "copyVersion": 2,
+      "lane": "strict",
+      "tier": "T0"
     }
   },
   "focus": {},
-  "checkedAt": "2026-12-17T04:31:00.254616+00:00"
+  "checkedAt": "2026-12-18T03:30:45.229688+00:00"
 }
