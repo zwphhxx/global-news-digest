@@ -1,14 +1,80 @@
 {
   "test": false,
-  "batch": "50215363963",
+  "batch": "50222922055",
   "leads": [
     {
-      "feed": "australia-news",
-      "url": "https://www.abc.net.au/news/2026-12-18/homicide-squad-investigate-port-macquarie-man-balcony-fall-death/107511230",
-      "title": "Coroner refers balcony fall death to unsolved homicide squad",
-      "published": "2026-12-18T02:45:46+00:00",
+      "feed": "cna",
+      "url": "https://www.channelnewsasia.com/singapore/driver-in-tampines-chain-collision-killed-2-forfeits-car-6724486",
+      "title": "Driver in Tampines chain collision that killed 2 forfeits car",
+      "published": "2026-12-18T03:52:10+00:00",
       "revised": false,
-      "id": "8f4b6a8bb2b7ecae"
+      "id": "5d22eb2d58bd0fd8",
+      "reviewPriority": "C"
+    },
+    {
+      "feed": "australia-news",
+      "url": "https://www.abc.net.au/news/2026-12-18/tga-urgent-warning-unapproved-peptides/107516906",
+      "title": "TGA issues urgent warning over unapproved peptides",
+      "published": "2026-12-18T03:38:34+00:00",
+      "revised": false,
+      "id": "c3576f5633a91e65",
+      "reviewPriority": "S"
+    },
+    {
+      "feed": "bbc-technology",
+      "url": "https://www.bbc.co.uk/news/articles/cq8e00j065nro?at_medium=RSS&at_campaign=rss",
+      "title": "Anthropic unveils hundreds of potential biological AI discoveries",
+      "published": "2026-12-18T03:17:44+00:00",
+      "revised": false,
+      "id": "7a8779ea8c0c15ab",
+      "reviewPriority": "A"
+    },
+    {
+      "feed": "phys",
+      "url": "https://phys.org/news/2026-12-deextinct-lost-species-distracts-urgency.html",
+      "title": "There's no way to 'de‑extinct' lost species—and it distracts from the urgency of saving living ones",
+      "published": "2026-12-18T03:00:03+00:00",
+      "revised": false,
+      "id": "8b9df68d92913102",
+      "reviewPriority": "A",
+      "batchSafe": true
+    },
+    {
+      "feed": "phys",
+      "url": "https://phys.org/news/2026-12-school-gun-violence-health-door.html",
+      "title": "What actually prevents school gun violence? Public health research points beyond door locks and security cameras",
+      "published": "2026-12-18T02:40:02+00:00",
+      "revised": false,
+      "id": "1d9464c718a41f0d",
+      "reviewPriority": "A",
+      "batchSafe": true
+    },
+    {
+      "feed": "bbc-business",
+      "url": "https://www.bbc.co.uk/news/articles/cr15ee24ll50o?at_medium=RSS&at_campaign=rss",
+      "title": "Crypto thefts soar past $9bn to new high, researchers say",
+      "published": "2026-12-18T02:13:28+00:00",
+      "revised": false,
+      "id": "868651828eac864b",
+      "reviewPriority": "A"
+    },
+    {
+      "feed": "canada-news",
+      "url": "https://www.cbc.ca/news/canada/british-columbia/openai-lawyers-tumbler-ridge-evidence-cascade-of-failures-9.7466782?cmp=rss",
+      "title": "OpenAI says evidence in B.C. will show a 'cascade of failures' involving Tumbler Ridge shooter",
+      "published": "2026-12-18T02:12:44+00:00",
+      "revised": false,
+      "id": "5a52cad48dfdc9d0",
+      "reviewPriority": "A"
+    },
+    {
+      "feed": "bbc-world",
+      "url": "https://www.bbc.co.uk/news/articles/ckg5rrpvl33go?at_medium=RSS&at_campaign=rss",
+      "title": "Board of Peace and Cairo sign deal to train new Gaza police force in Egypt",
+      "published": "2026-12-18T02:02:10+00:00",
+      "revised": false,
+      "id": "c3b3de301092ad17",
+      "reviewPriority": "A"
     }
   ],
   "seen": [
@@ -974,7 +1040,15 @@
     "ed1b192a4932f1ee",
     "9c3ff878144ec48c",
     "393a0acd11b13e14",
-    "8f4b6a8bb2b7ecae"
+    "8f4b6a8bb2b7ecae",
+    "5d22eb2d58bd0fd8",
+    "c3576f5633a91e65",
+    "7a8779ea8c0c15ab",
+    "8b9df68d92913102",
+    "1d9464c718a41f0d",
+    "868651828eac864b",
+    "5a52cad48dfdc9d0",
+    "c3b3de301092ad17"
   ],
   "focusSlots": [
     "2026-12-16T16:00:00+08:00",
