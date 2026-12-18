@@ -126,7 +126,7 @@ def gather_sources(leads, archive, end):
             continue
         if lead.get('reviewPriority') not in ('B','C','unrated') or lead['url'] in known:
             continue
-        if not end - timedelta(hours=6) < timestamp(lead['published']) <= end:
+        if not end - timedelta(hours=12) < timestamp(lead['published']) <= end:
             continue
         try:
             feed = lead['feed']
@@ -147,7 +147,7 @@ def gather_sources(leads, archive, end):
                 break
         except Exception:
             continue
-        if len(sources)>=8:
+        if len(sources)>=12:
             break
     print('Eligible sources', len(sources), flush=True)
     return sources
@@ -169,6 +169,43 @@ def write_edition(sources, archive, now, start):
         return request_text(payload, os.environ.get('DESK_KEY'), task)
     def fields(mapping):
         return dict(type='object',additionalProperties=False,properties=mapping,required=list(mapping))
+    if len(sources)>1 and os.getenv('GND_DESK_PROVIDER')=='kimi':
+        schema = fields(dict(items=dict(type='array',items=fields(dict(index=dict(type='integer'),
+            **{k:dict(type='string') for k in ['title','summary','source','channel','region','quote','topicId']})))))
+        evidence = [[l['title'],l['feed'],l['url'],detail,feed_scopes(l['feed'])] for l,detail in sources]
+        drafts=ask('选最多5条不同事件有实质新增的B/C普通简讯，没合格稿返回空数组。排除争议、重大、政治、医疗、伤亡、投资建议、证据不足或已刊。index从0起，quote逐字复制支持核心事实的连续原文25至180字符。真实来源名，标题及80至150字中文摘要，注明出处和日期，严格核对数字，不猜测。channel用给定中文名。topicId只在明确延续时填写，否则空。',dict(sources=evidence,archived=recent[:100],coverage=coverage,channelNames=list(CHANNEL_LABELS.values()),topics=topics))['items']
+        valid={}
+        for d in drafts[:5]:
+            i=d['index']
+            if (0<=i<len(sources) and i not in valid and 20<=len(d['quote'])<=240 and d['quote'] in sources[i][1]
+                and 60<=len(d['summary'].strip())<=200 and d['channel'] in CHANNEL_LABELS.values()
+                and all(d[k].strip() and not re.search(r'[<>]|https?://',d[k]) for k in ['title','summary','source','region'])):
+                valid[i]=d
+        print('GND_BATCH',len(drafts),'grounded',len(valid),flush=True)
+        if not valid:
+            return None
+        schema=fields(dict(items=dict(type='array',items=fields(dict(index=dict(type='integer'),approved=dict(type='boolean'),linkTopic=dict(type='boolean'),reason=dict(type='string'))))))
+        votes=ask('逐篇复核，沿用稿件index。仅事实、数字、归属和引用全部符合原文、中文通顺、非高风险且历史及批内不重复的普通简讯可批准，批准时reason为ok。专题同事件且有新进展才linkTopic。',dict(items=[dict(draft=d,source=evidence[i],topic=topics.get(d['topicId'])) for i,d in valid.items()],archive=recent[:100]))['items']
+        stories=[]
+        for i,d in valid.items():
+            matches=[v for v in votes if v['index']==i]
+            if len(matches)!=1 or not matches[0]['approved'] or matches[0]['reason']!='ok':
+                continue
+            lead=sources[i][0]
+            if any(t['url']==lead['url'] or t['title']==d['title'] for t in stories):
+                continue
+            story={k:d[k] for k in ['title','summary','source','channel','region']}
+            story.update(id='brief-'+lead['id'],url=lead['url'],level='C' if lead['reviewPriority']=='C' else 'B',
+                         crossWindow=timestamp(lead['published'])<=start,reportedAt=lead['published'],
+                         sources=[dict(label=d['source'],url=lead['url'])])
+            if matches[0]['linkTopic'] and d['topicId'] in topics:
+                story.update(topic=dict(id=d['topicId'],label=topics[d['topicId']]),update=d['summary'])
+            stories.append(story)
+        if not stories:
+            return None
+        edition=dict(schema='NEWS_V2',id=end.strftime('issue-%Y%m%dt%H%Mz'),windowStart=start.isoformat(),windowEnd=end.isoformat(),publishedAt=now.isoformat(),label=(end+timedelta(hours=8)).strftime('%m月%d日 %H:%M'),counts={g:sum(t['level']==g for t in stories) for g in 'SABC'},total=len(stories),story_ids=[t['id'] for t in stories],stories=stories,end=dict(schema='END_NEWS_V2',total=len(stories)))
+        validate(edition,archive,now=now)
+        return edition
     for _ in range(min(3, len(sources))):
         schema = fields(dict(index=dict(type='integer'),**{k:dict(type='string') for k in ['title','summary','source','channel','region','quote','topicId']}))
         evidence = [[l['title'],l['feed'],l['url'],detail,feed_scopes(l['feed'])] for l,detail in sources]
@@ -283,7 +320,7 @@ def main():
     sources = gather_sources(ordinary, archive, now.replace(second=0, microsecond=0))
     edition = write_edition(sources, archive, now, start)
     print('GND_EDITORIAL ' + json.dumps({'lane': 'ordinary', 'candidates': len(leads),
-          'eligible': len(sources), 'qualified': int(edition is not None),
+          'eligible': len(sources), 'qualified': edition['total'] if edition else 0,
           'issue': edition['id'] if edition else None}, ensure_ascii=False), flush=True)
     if (os.getenv("GND_A_EDITORIAL_ENABLED") != "false"
             and os.getenv("GND_DESK_PROVIDER") == "kimi"
