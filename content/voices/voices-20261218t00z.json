@@ -1,0 +1,443 @@
+{
+  "schema": "GLOBAL_VOICE_REPORT_V1",
+  "id": "voices-20261218t00z",
+  "editorialRulesVersion": "gnd-editorial-v1",
+  "windowStart": "2026-12-17T23:05:01+00:00",
+  "windowEnd": "2026-12-18T00:00:00+00:00",
+  "observedIds": [
+    "trend:KR:축구",
+    "trend:KR:정상빈",
+    "trend:KR:모병제",
+    "trend:KR:재난지원금",
+    "trend:MX:lugano vs",
+    "trend:MX:vórtice polar",
+    "trend:CA:nasdaq today",
+    "trend:SG:micron share price",
+    "trend:ZA:oscar naasei",
+    "trend:AU:archewell",
+    "trend:AU:benfica vs tondela",
+    "https://news.ycombinator.com/item?id=50943084",
+    "https://blog.google/products-and-platforms/platforms/google-play/2026-wrapped/",
+    "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/",
+    "https://blog.google/products-and-platforms/products/search/google-finance-ios-app/",
+    "https://openai.com/index/global-post-election-report",
+    "https://ec.europa.eu/commission/presscorner/detail/en/statement_26_2879",
+    "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2877",
+    "https://ec.europa.eu/commission/presscorner/detail/en/statement_26_2876",
+    "https://ec.europa.eu/commission/presscorner/detail/en/mex_26_2873",
+    "https://ec.europa.eu/commission/presscorner/detail/en/fs_26_2872",
+    "https://ec.europa.eu/commission/presscorner/detail/en/fs_26_2871",
+    "https://science.nasa.gov/blog/curiosity-blog-sols-5097-5103-flaky-layers-and-a-sprinkling-of-dark-pebbles/",
+    "trend:baidu:2027年的立春除夕春节连一块了",
+    "trend:baidu:劲牌全员涨薪6千元 每周工作4天半",
+    "trend:baidu:大衣哥称已查清抹黑自己的人员",
+    "trend:baidu:自称捐款100万实际捐0.1元男子被拘",
+    "trend:baidu:对濒死猪肉事件必须一查到底",
+    "trend:baidu:“电脑能修就不换”",
+    "trend:baidu:“鸭脖大王”急了 花2.6亿买鸡",
+    "trend:baidu:“甘肃定西发生5.8级地震”不实",
+    "trend:baidu:中国留学生死亡数月 已高度木乃伊化",
+    "trend:baidu:考研当天多地大到暴雪",
+    "trend:baidu:a股再现奇葩炒作",
+    "trend:baidu:孙颖莎回应发烧作战止步32强",
+    "trend:US:industry",
+    "trend:US:murray state basketball",
+    "trend:US:dustin hoffman",
+    "trend:US:kit harington",
+    "trend:US:martin expands seven kingdoms franchise",
+    "trend:US:nasdaq composite",
+    "trend:US:sue walsh",
+    "trend:US:49ers injury report",
+    "trend:US:kaliningrad",
+    "trend:US:brock purdy stats",
+    "trend:GB:what are neil jones's new career plans and coaching gigs after leaving strictly come dancing",
+    "trend:GB:bangladesh vs new zealand",
+    "trend:GB:matt damon",
+    "trend:GB:is thor dead",
+    "trend:GB:sulis hospital bath",
+    "trend:GB:nigel farage",
+    "trend:GB:is there a post credit scene in doomsday",
+    "trend:GB:chris evans",
+    "trend:GB:pdc world championship 2027",
+    "trend:GB:darryl pilgrim",
+    "trend:JP:池田浩二",
+    "trend:JP:渋滞情報",
+    "trend:JP:ado stranger than heaven",
+    "trend:JP:海遊館",
+    "trend:JP:エプスタイン",
+    "trend:JP:ワトフォード",
+    "trend:JP:釧路 天気",
+    "trend:JP:ナスダック100指数",
+    "trend:JP:イラン",
+    "trend:JP:ハンス=ディーター･フリック",
+    "trend:IN:s&p 500",
+    "trend:IN:temp",
+    "trend:IN:in",
+    "trend:IN:सोने चांदी",
+    "trend:BR:botafogo x corinthians",
+    "trend:BR:cruzeiro vitinho",
+    "trend:BR:união corinthians x são josé",
+    "trend:BR:s&p 500",
+    "trend:BR:contrato",
+    "trend:BR:mulher",
+    "trend:BR:classificações de fk kauno žalgiris x freiburg",
+    "trend:BR:andriy lunin",
+    "trend:BR:anna archive",
+    "trend:BR:nvda",
+    "trend:HK:weather",
+    "trend:HK:天气",
+    "trend:HK:天氣",
+    "trend:HK:六合彩 結果",
+    "trend:HK:real ávila vs real madrid",
+    "trend:HK:霍啟山",
+    "trend:TW:補貼",
+    "trend:TW:aaoi",
+    "trend:TW:00918",
+    "trend:TW:nvda",
+    "trend:TW:国民年金",
+    "trend:TW:美股盤後",
+    "trend:TW:國巨",
+    "trend:TW:群創光電",
+    "trend:DE:peter wright",
+    "trend:DE:nike aktie",
+    "trend:DE:fortsetzung",
+    "trend:DE:price",
+    "trend:DE:dune part 3",
+    "trend:DE:nvda",
+    "trend:DE:julian brandt",
+    "trend:DE:price darts",
+    "trend:DE:pdc order of merit",
+    "trend:DE:dune 3 kritik",
+    "trend:FR:denis villeneuve",
+    "trend:FR:kawhi leonard",
+    "trend:FR:chris hemsworth",
+    "trend:FR:streamer",
+    "trend:FR:oscar naasei",
+    "trend:FR:getafe",
+    "trend:FR:vinicius júnior",
+    "trend:FR:nvda",
+    "trend:FR:amélie trisson",
+    "trend:FR:brighton fc",
+    "trend:MX:nvda",
+    "trend:MX:posiciones de as mónaco contra lincoln red imps",
+    "trend:MX:bloqueos oaxaca",
+    "trend:MX:posiciones de ajax de ámsterdam contra getafe cf",
+    "trend:MX:guillermo ochoa",
+    "trend:MX:andriy lunin",
+    "trend:MX:veto",
+    "trend:MX:ajax fc",
+    "trend:CA:laurentides",
+    "trend:CA:7 jours",
+    "trend:CA:blackberry stock",
+    "trend:CA:joel embiid",
+    "trend:CA:estate of michael jackson",
+    "trend:CA:oscar naasei",
+    "trend:CA:massey tunnel",
+    "trend:CA:journaliste",
+    "trend:CA:is doomsday out",
+    "trend:SG:court",
+    "trend:SG:fraud",
+    "trend:AU:bangladesh vs new zealand",
+    "trend:AU:atar results 2026 qld",
+    "trend:AU:vladimir putin",
+    "trend:AU:qantas seasonal flight changes 2027",
+    "trend:AU:mark zuckerberg",
+    "trend:AU:bonds cyberattack live updates",
+    "trend:AU:carabao cup draw",
+    "trend:AU:storm sign saifiti from knights",
+    "https://news.ycombinator.com/item?id=50940325",
+    "https://news.ycombinator.com/item?id=50936183",
+    "https://news.ycombinator.com/item?id=50939439",
+    "https://news.ycombinator.com/item?id=50944080",
+    "https://news.ycombinator.com/item?id=50936177",
+    "https://news.ycombinator.com/item?id=50938897",
+    "https://news.ycombinator.com/item?id=50942178",
+    "https://news.ycombinator.com/item?id=50936130",
+    "https://news.ycombinator.com/item?id=50941287",
+    "https://news.ycombinator.com/item?id=50937027",
+    "https://www.nasa.gov/news-release/nasa-leaders-gene-kranz-to-discuss-moon-base-mission-control/",
+    "trend:GB:76ers vs mavericks",
+    "trend:GB:doomsday box office",
+    "trend:GB:richard glossip",
+    "trend:GB:leonardo dicaprio",
+    "trend:GB:simu liu",
+    "trend:GB:vanessa kirby",
+    "trend:HK:東張西望",
+    "trend:HK:香港 快運",
+    "trend:HK:詐騙",
+    "trend:HK:central provident fund",
+    "trend:TW:京元電子",
+    "trend:TW:鄭仲茵",
+    "trend:DE:endrick",
+    "trend:DE:ard ändert programm",
+    "trend:DE:sylvester stallone",
+    "trend:FR:keno résultats",
+    "trend:FR:luka",
+    "trend:FR:classement fk kauno žalgiris – sc freiburg",
+    "trend:KR:분리수거",
+    "trend:KR:김연경",
+    "trend:KR:한국마사회",
+    "trend:KR:고용노동부",
+    "trend:KR:독서로",
+    "trend:KR:노소영",
+    "trend:KR:자화전자",
+    "trend:KR:멧돼지",
+    "trend:MX:julián andrés quiñones",
+    "trend:MX:pacers - trail blazers",
+    "trend:MX:club de fútbol monterrey femenil",
+    "trend:SG:bangladesh vs new zealand",
+    "trend:AU:floyd mayweather jr."
+  ],
+  "coverage": {
+    "selectionVersion": 3,
+    "statements": 1,
+    "trends": 31,
+    "discussions": 0,
+    "sourcesRead": 38,
+    "sourcesTotal": 38,
+    "unavailable": [],
+    "sourceChecks": {
+      "un-sg": {
+        "status": "observed",
+        "observedAt": "2026-12-18T01:13:08+00:00",
+        "candidates": 0
+      },
+      "google": {
+        "status": "observed",
+        "observedAt": "2026-12-18T01:13:08+00:00",
+        "candidates": 16
+      },
+      "openai": {
+        "status": "observed",
+        "observedAt": "2026-12-18T01:13:08+00:00",
+        "candidates": 2
+      },
+      "fed": {
+        "status": "observed",
+        "observedAt": "2026-12-18T01:13:08+00:00",
+        "candidates": 1
+      },
+      "fed-policy": {
+        "status": "observed",
+        "observedAt": "2026-12-18T01:13:08+00:00",
+        "candidates": 0
+      },
+      "ecb": {
+        "status": "observed",
+        "observedAt": "2026-12-18T01:13:08+00:00",
+        "candidates": 0
+      },
+      "boj": {
+        "status": "observed",
+        "observedAt": "2026-12-18T01:13:08+00:00",
+        "candidates": 0
+      },
+      "statcan": {
+        "status": "observed",
+        "observedAt": "2026-12-18T01:13:08+00:00",
+        "candidates": 0
+      },
+      "un-geneva": {
+        "status": "observed",
+        "observedAt": "2026-12-18T01:13:08+00:00",
+        "candidates": 0
+      },
+      "eu": {
+        "status": "observed",
+        "observedAt": "2026-12-18T01:13:08+00:00",
+        "candidates": 10
+      },
+      "rbnz": {
+        "status": "observed",
+        "observedAt": "2026-12-18T01:13:08+00:00",
+        "candidates": 1
+      },
+      "unevoc": {
+        "status": "observed",
+        "observedAt": "2026-12-18T01:13:08+00:00",
+        "candidates": 0
+      },
+      "noaa": {
+        "status": "observed",
+        "observedAt": "2026-12-18T01:13:08+00:00",
+        "candidates": 0
+      },
+      "nasa": {
+        "status": "observed",
+        "observedAt": "2026-12-18T01:13:08+00:00",
+        "candidates": 11
+      },
+      "mfa": {
+        "status": "observed",
+        "observedAt": "2026-12-18T01:13:08+00:00",
+        "candidates": 1
+      },
+      "nbs": {
+        "status": "observed",
+        "observedAt": "2026-12-18T01:13:08+00:00",
+        "candidates": 0
+      },
+      "sse": {
+        "status": "observed",
+        "observedAt": "2026-12-18T01:13:08+00:00",
+        "candidates": 0
+      },
+      "trends-baidu": {
+        "status": "observed",
+        "observedAt": "2026-12-18T01:13:08+00:00",
+        "candidates": 34
+      },
+      "who": {
+        "status": "observed",
+        "observedAt": "2026-12-18T01:13:08+00:00",
+        "candidates": 0
+      },
+      "bsky-bruceandy.bsky.social": {
+        "status": "observed",
+        "observedAt": "2026-12-18T01:13:08+00:00",
+        "candidates": 3
+      },
+      "bsky-michaelstone.bsky.social": {
+        "status": "observed",
+        "observedAt": "2026-12-18T01:13:08+00:00",
+        "candidates": 0
+      },
+      "bsky-pkrugman.bsky.social": {
+        "status": "observed",
+        "observedAt": "2026-12-18T01:13:08+00:00",
+        "candidates": 0
+      },
+      "trends-US": {
+        "status": "observed",
+        "observedAt": "2026-12-18T01:13:08+00:00",
+        "candidates": 20
+      },
+      "trends-GB": {
+        "status": "observed",
+        "observedAt": "2026-12-18T01:13:08+00:00",
+        "candidates": 20
+      },
+      "trends-JP": {
+        "status": "observed",
+        "observedAt": "2026-12-18T01:13:08+00:00",
+        "candidates": 20
+      },
+      "trends-IN": {
+        "status": "observed",
+        "observedAt": "2026-12-18T01:13:08+00:00",
+        "candidates": 20
+      },
+      "trends-BR": {
+        "status": "observed",
+        "observedAt": "2026-12-18T01:13:08+00:00",
+        "candidates": 20
+      },
+      "trends-HK": {
+        "status": "observed",
+        "observedAt": "2026-12-18T01:13:08+00:00",
+        "candidates": 16
+      },
+      "trends-TW": {
+        "status": "observed",
+        "observedAt": "2026-12-18T01:13:08+00:00",
+        "candidates": 20
+      },
+      "trends-DE": {
+        "status": "observed",
+        "observedAt": "2026-12-18T01:13:08+00:00",
+        "candidates": 17
+      },
+      "trends-FR": {
+        "status": "observed",
+        "observedAt": "2026-12-18T01:13:08+00:00",
+        "candidates": 17
+      },
+      "trends-KR": {
+        "status": "observed",
+        "observedAt": "2026-12-18T01:13:08+00:00",
+        "candidates": 20
+      },
+      "trends-MX": {
+        "status": "observed",
+        "observedAt": "2026-12-18T01:13:08+00:00",
+        "candidates": 20
+      },
+      "trends-CA": {
+        "status": "observed",
+        "observedAt": "2026-12-18T01:13:08+00:00",
+        "candidates": 20
+      },
+      "trends-SG": {
+        "status": "observed",
+        "observedAt": "2026-12-18T01:13:08+00:00",
+        "candidates": 16
+      },
+      "trends-ZA": {
+        "status": "observed",
+        "observedAt": "2026-12-18T01:13:08+00:00",
+        "candidates": 10
+      },
+      "trends-AU": {
+        "status": "observed",
+        "observedAt": "2026-12-18T01:13:08+00:00",
+        "candidates": 20
+      },
+      "hn": {
+        "status": "observed",
+        "observedAt": "2026-12-18T01:13:08+00:00",
+        "candidates": 33
+      }
+    },
+    "followUps": 1,
+    "excludedNewsTopics": 0,
+    "mainlandSources": {
+      "国家统计局": {
+        "status": "ok",
+        "items": 0
+      },
+      "上海证券交易所": {
+        "status": "ok",
+        "items": 0
+      },
+      "百度热搜 · 中国大陆": {
+        "status": "ok",
+        "items": 34
+      }
+    }
+  },
+  "photo": null,
+  "sections": [
+    {
+      "kind": "statement",
+      "title": "美国国家航空航天局领导人，Gene Kranz 讨论月球基地任务控制",
+      "paragraphs": [
+        "NASA在原文中写道，在一次火边聊天中，美国航天局将在上午10：30分享支持该机构月球基地和阿尔忒弥斯方案的愿景。"
+      ],
+      "sources": [
+        {
+          "label": "NASA",
+          "url": "https://www.nasa.gov/news-release/nasa-leaders-gene-kranz-to-discuss-moon-base-mission-control/"
+        }
+      ],
+      "relatedNews": [],
+      "evidenceKeys": [
+        "03774c2d916ff882a134"
+      ],
+      "publicStatements": [
+        {
+          "key": "03774c2d916ff882a134",
+          "actor": "NASA",
+          "url": "https://www.nasa.gov/news-release/nasa-leaders-gene-kranz-to-discuss-moon-base-mission-control/",
+          "sourcePublishedAt": "2026-12-17T23:11:51+00:00"
+        }
+      ],
+      "searchObservations": [],
+      "contentId": "voice--voices-20261218t00z-1",
+      "legacySection": 1
+    }
+  ],
+  "headline": "美国国家航空航天局领导人，Gene Kranz 讨论月球基地任务控制",
+  "summary": "NASA在原文中写道，在一次火边聊天中，美国航天局将在上午10：30分享支持该机构月球基地和阿尔忒弥斯方案的愿景。",
+  "glossary": [],
+  "recoveredAt": "2026-12-18T01:13:08+00:00"
+}
