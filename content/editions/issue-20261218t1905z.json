@@ -1,0 +1,61 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261218t1905z",
+  "windowStart": "2026-12-18T17:14:00+00:00",
+  "windowEnd": "2026-12-18T19:05:00+00:00",
+  "publishedAt": "2026-12-18T19:05:22.855844+00:00",
+  "label": "12月19日 03:05",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 1,
+    "C": 1
+  },
+  "total": 2,
+  "story_ids": [
+    "brief-d93ef7bccb0fef83",
+    "brief-504a1c555805457c"
+  ],
+  "stories": [
+    {
+      "title": "研究揭示试样制备方式影响钢材氢损伤测试",
+      "summary": "德国联邦材料研究与测试研究所发现，同一种不锈钢的氢损伤试验结果会随试样制备方式而变化，影响对管道和储罐材料适用性的判断。相关成果发表于《MRS Bulletin》，为统一测试条件、提高氢基础设施材料评估的可比性奠定基础。（来源：Tech Xplore，2026年12月）",
+      "source": "Tech Xplore",
+      "channel": "科学与前沿技术",
+      "region": "德国",
+      "id": "brief-d93ef7bccb0fef83",
+      "url": "https://techxplore.com/news/2026-12-steel-results-hydrogen-reliable.html",
+      "level": "C",
+      "crossWindow": false,
+      "reportedAt": "2026-12-18T18:00:08+00:00",
+      "sources": [
+        {
+          "label": "Tech Xplore",
+          "url": "https://techxplore.com/news/2026-12-steel-results-hydrogen-reliable.html"
+        }
+      ]
+    },
+    {
+      "title": "CBC/Radio-Canada将停止私营在线赌博广告",
+      "summary": "加拿大公共广播公司CBC/Radio-Canada宣布，自2027年4月1日起，所有平台停止播放私营在线赌博公司的广告，成为北美首家采取此举的大型电视网。该机构称此举旨在维护公众信任、减少赌博广告影响，安大略省问题赌博中心对此表示支持。（来源：CBC News，2026年12月19日）",
+      "source": "CBC News",
+      "channel": "社会、文化与公共政策",
+      "region": "北美",
+      "id": "brief-504a1c555805457c",
+      "url": "https://www.cbc.ca/news/investigates/networks-sports-leagues-cbc-gambling-ad-ban-9.7467473?cmp=rss",
+      "level": "B",
+      "crossWindow": false,
+      "reportedAt": "2026-12-18T17:52:16+00:00",
+      "sources": [
+        {
+          "label": "CBC News",
+          "url": "https://www.cbc.ca/news/investigates/networks-sports-leagues-cbc-gambling-ad-ban-9.7467473?cmp=rss"
+        }
+      ]
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 2
+  }
+}
