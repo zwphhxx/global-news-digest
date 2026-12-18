@@ -345,6 +345,14 @@ class RecoveryDesk(TestCase):
         self.assertEqual(route(dict(LEAD,revised=True),NOW),'priority')
         self.assertEqual(route(dict(LEAD,title='Opinion: a review'),NOW),'opinion_candidate')
 
+    def test_public_reconciliation_preserves_revisions(self):
+        from backend.kimi_queue import classify
+        rows=[LEAD,dict(LEAD,revised=True)]
+        work=[((0,),str(i),dict(leads=[r]),dict(leads={})) for i,r in enumerate(rows)]
+        selected,_,_=classify(work,NOW,{LEAD['url']})
+        self.assertEqual(set(selected),{('1',LEAD['id'])})
+        self.assertEqual(work[0][-1]['leads'][LEAD['id']]['status'],'already_public')
+
     def test_distinct_upgrades_retained(self):
         from backend.kimi_queue import classify
         rows=[LEAD,LEAD,dict(LEAD,reviewPriority='S')]
