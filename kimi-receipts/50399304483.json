@@ -12,7 +12,12 @@
     },
     "fe4cbae8cf994029": {
       "lane": "strict",
-      "tier": "T2"
+      "tier": "T2",
+      "attempts": 1,
+      "nextAt": "2026-12-19T00:09:43.084792+00:00",
+      "copyVersion": 2,
+      "status": "retry",
+      "reason": "missing_official"
     },
     "34cab5b17c7283e5": {
       "lane": "source_review",
@@ -47,5 +52,5 @@
     }
   },
   "focus": {},
-  "checkedAt": "2026-12-18T22:55:13.565613+00:00"
+  "checkedAt": "2026-12-18T23:39:43.084792+00:00"
 }
