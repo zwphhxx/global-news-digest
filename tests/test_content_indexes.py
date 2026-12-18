@@ -57,6 +57,16 @@ class HomeEligibility(unittest.TestCase):
             with TemporaryDirectory() as d:
                 write_indexes(Path(d), list(records), {})
                 return json.loads((Path(d)/"home-index.json").read_text())
+        briefs = [make(str(i),"news","简讯",i,"C") for i in range(1,7)]
+        for r in briefs:
+            r["body"].clear()
+        briefs[-1]["item"]["sources"] = []
+        briefs[-2]["body"]["materialUpdate"] = False
+        briefs[0]["item"]["windowEnd"] = "2026-12-10T01:00:00Z"
+        fallback = home(*briefs)
+        self.assertIsNone(fallback["leadId"])
+        self.assertEqual(fallback["latestIds"], ["4","3","2"])
+        self.assertEqual(len(home(*briefs, make("b","news","普通报道",7,"B"))["items"]),4)
         filing = make("filing","company","定增获同意注册",12)
         trend = make("trend","voice","明星节目热搜",11)
         policy = make("policy","news","央行重启准备金操作",9)

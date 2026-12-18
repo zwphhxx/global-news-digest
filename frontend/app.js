@@ -824,7 +824,8 @@ function startNews(archive, loadHistory, indexed = false) {
       return time !== null && inRange(time, query);
     });
     const range = rangeFor(query);
-    const title = `${rangeNames.get(range) || "过去 24 小时"}要闻`;
+    const briefsOnly = items.length > 0 && items.every(i => i.kind === "news" && ["B","C"].includes(i.importance));
+    const title = (rangeNames.get(range) || "过去 24 小时") + (briefsOnly ? "新闻" : "要闻");
     const savedTopics = follows();
     const lead = items.find(item => item.frontRank?.lead) || (homeIndex.leadId === undefined ? items[0] : null);
     const rest = items.filter(item => item !== lead);
@@ -859,7 +860,8 @@ function startNews(archive, loadHistory, indexed = false) {
     }
     app.innerHTML = `<header class="edition-date"><h1>${esc(title)}</h1><span>${newest===null?"":dayText(dateOf(newest))+"　"+timeOf(newest)+" · 北京时间"}</span></header>
       ${hasFollows ? `<a class="my-topics" href="${trackUrl("following")}">我的关注　${savedTopics.size} 个专题 →</a>` : ""}
-      <div id="homepage-reports">${items.length ? `<div class="edition-front"><div class="front-column">${lead ? card(lead,"lead",0) : ""}
+      <div id="homepage-reports">${briefsOnly ? `<div class="edition-grid">${items.map((item,i)=>card(item,"pick",i+1)).join("")}</div>
+        ${frontTracking(asArray(homeIndex.tracking).filter(row=>inRange(readTimestamp(row.updated),query)))}` : items.length ? `<div class="edition-front"><div class="front-column">${lead ? card(lead,"lead",0) : ""}
         ${secondary.map(item=>`<h2 class="front-secondary">${contentLink(item)}</h2>`).join("")}
         ${frontTracking(asArray(homeIndex.tracking).filter(row=>inRange(readTimestamp(row.updated),query)))}</div>
         ${latest.length ? `<aside><div class="edition-title">最新动态<a href="?view=all&amp;r=24h">全球新闻 →</a></div>
