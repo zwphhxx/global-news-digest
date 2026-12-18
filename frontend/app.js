@@ -827,7 +827,7 @@ function startNews(archive, loadHistory, indexed = false) {
       }).join("") || '<p class="empty">暂时没有关联报道。</p>'}</section>`;
   }
   // Inline editorial diagrams are separate from evidence and image credits.
-  function briefDiagram(title) {
+  function briefDiagram(title, channel) {
     const seed = Array.from(title).reduce((n,c)=>(n*31+c.codePointAt(0))>>>0,0);
     let scene, bg, label;
     if (/小行星|天体力学|太空探测/.test(title)) {
@@ -899,7 +899,7 @@ function startNews(archive, loadHistory, indexed = false) {
       const column = {news:"news",voice:"voices",company:"companies"}[item.kind];
       const compact = slot === "recent";
       const contextual = !briefsOnly && slot === "lead" && story.photo?.kind !== "event-photo";
-      const art = picture(story, story.photo, compact ? "thumbnail" : slot, index) || (!story.photo && item.kind === "news" ? briefDiagram(item.title) : "");
+      const art = picture(story, story.photo, compact ? "thumbnail" : slot, index) || (!story.photo && item.kind === "news" ? briefDiagram(item.title, item.channel) : "");
       const time = contentTime(item);
       const meta = compact ? `<div class="tagline"><span class="desk">${dateOf(time) === today ? timeOf(time) : timeText(time)}</span>${desk}</div>`
         : storyMeta({story:{...story,channel:desk},edition:{publishedAt:item.collectedAt}});
