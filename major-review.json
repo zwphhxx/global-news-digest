@@ -1,15 +1,200 @@
 {
   "test": false,
-  "batch": "50369060188",
+  "batch": "50379228255",
   "leads": [
     {
-      "feed": "canada-news",
-      "url": "https://www.cbc.ca/news/canada/hamilton/matthew-mayich-collapse-arizona-state-hockey-9.7467213?cmp=rss",
-      "title": "Arizona State ignored safety rules before and after workout that led to hockey player's collapse, report says",
-      "published": "2026-12-18T16:46:26+00:00",
+      "feed": "france24-es",
+      "url": "https://www.france24.com/es/europa/20261218-la-c%C3%A1mara-alta-alemana-aprueba-estudiar-la-prohibici%C3%B3n-del-partido-ultraderechista-afd",
+      "title": "La Cámara Alta alemana aprueba estudiar la prohibición del partido ultraderechista AfD",
+      "published": "2026-12-18T20:04:33+00:00",
       "revised": false,
-      "id": "ed532a8cc4e869c5",
-      "reviewPriority": "unrated"
+      "id": "2d20eb841240fbd9",
+      "reviewPriority": "A"
+    },
+    {
+      "feed": "bbc-world",
+      "url": "https://www.bbc.co.uk/news/articles/c65y1yde4ke1o?at_medium=RSS&at_campaign=rss",
+      "title": "UN peacekeepers to phase out Lebanon withdrawal over next year",
+      "published": "2026-12-18T19:57:35+00:00",
+      "revised": false,
+      "id": "112950f810608be6",
+      "reviewPriority": "A"
+    },
+    {
+      "feed": "bbc-world-us_and_canada",
+      "url": "https://www.bbc.co.uk/news/articles/c6greryl1xlvo?at_medium=RSS&at_campaign=rss",
+      "title": "Chinese chef Liang Jie Cai, who was killed in subway attack, remembered by family and NYC leaders at memorial",
+      "published": "2026-12-18T19:55:02+00:00",
+      "revised": false,
+      "id": "2c631a0759f50e9a",
+      "reviewPriority": "A",
+      "batchSafe": true
+    },
+    {
+      "feed": "bbc-world-africa",
+      "url": "https://www.bbc.co.uk/news/articles/c6wy4y9ekyypo?at_medium=RSS&at_campaign=rss",
+      "title": "Fresh talks on future of Chagos Islands set for new year",
+      "published": "2026-12-18T19:50:41+00:00",
+      "revised": false,
+      "id": "22993092fd8eabe6",
+      "reviewPriority": "A",
+      "batchSafe": true
+    },
+    {
+      "feed": "phys",
+      "url": "https://phys.org/news/2026-12-drove-extraordinary-storms-el-nio.html",
+      "title": "What drove 2026's extraordinary heat and storms? El Niño is only part of the answer",
+      "published": "2026-12-18T19:40:08+00:00",
+      "revised": false,
+      "id": "7e0c3fe70b70aeeb",
+      "reviewPriority": "A",
+      "batchSafe": true
+    },
+    {
+      "feed": "australia-news",
+      "url": "https://www.abc.net.au/news/2026-12-19/sales-of-no-or-low-alcohol-wine-increase-christmas/107510606",
+      "title": "Wine drinkers rethink their festive pour as low-alcohol options gain popularity",
+      "published": "2026-12-18T19:30:00+00:00",
+      "revised": false,
+      "id": "6a28a0396bbbf6a9",
+      "reviewPriority": "A",
+      "batchSafe": true
+    },
+    {
+      "feed": "techcrunch",
+      "url": "https://techcrunch.com/2026/12/18/techcrunchs-2027-event-calendar-features-austin-miami-nyc-and-more-along-the-road-to-disrupt/",
+      "title": "TechCrunch’s 2027 event calendar features Austin, Miami, NYC, and more along the road to Disrupt",
+      "published": "2026-12-18T19:29:10+00:00",
+      "revised": false,
+      "id": "badbccc828437647",
+      "reviewPriority": "A",
+      "batchSafe": true
+    },
+    {
+      "feed": "france24",
+      "url": "https://www.france24.com/en/asia-pacific/20261218-the-human-cost-of-india-s-growing-coal-industry",
+      "title": "The human cost of India’s growing coal industry",
+      "published": "2026-12-18T19:27:44+00:00",
+      "revised": false,
+      "id": "abb16d7b91dddff1",
+      "reviewPriority": "A",
+      "batchSafe": true
+    },
+    {
+      "feed": "australia-news",
+      "url": "https://www.abc.net.au/news/2026-12-19/simon-pearce-city-football-group-football-australia/107513822",
+      "title": "The questions Australian football's leaders don't want to answer",
+      "published": "2026-12-18T19:26:44+00:00",
+      "revised": false,
+      "id": "075264f8110069d0",
+      "reviewPriority": "A",
+      "batchSafe": true
+    },
+    {
+      "feed": "guardian-environment",
+      "url": "https://www.theguardian.com/environment/2026/dec/18/landslide-kills-20-in-peru-as-el-nino-continues-to-devastate-latin-america",
+      "title": "Landslide kills 21 in Peru as El Niño causes havoc in Latin America",
+      "published": "2026-12-18T19:23:13+00:00",
+      "revised": false,
+      "id": "041a8a88be46b8ec",
+      "reviewPriority": "S"
+    },
+    {
+      "feed": "phys-tech",
+      "url": "https://techxplore.com/news/2026-12-ai-cheaper-global-politics-harder.html",
+      "title": "AI makes it cheaper to go global. Politics makes it harder",
+      "published": "2026-12-18T19:20:13+00:00",
+      "revised": false,
+      "id": "69adf70294c1615a",
+      "reviewPriority": "A",
+      "batchSafe": true
+    },
+    {
+      "feed": "australia-news",
+      "url": "https://www.abc.net.au/news/2026-12-19/sara-duterte-impeachment-explained/107519054",
+      "title": "What happens now the Philippines vice-president has been impeached?",
+      "published": "2026-12-18T19:13:57+00:00",
+      "revised": false,
+      "id": "e643d4d39984d95e",
+      "reviewPriority": "A",
+      "batchSafe": true
+    },
+    {
+      "feed": "france24-es",
+      "url": "https://www.france24.com/es/medio-oriente/20261218-eisenkot-ratifica-que-israel-seguir%C3%A1-ocupando-gaza-y-no-descarta-desarmar-a-la-fuerza-a-ham%C3%A1s",
+      "title": "Eisenkot ratifica que Israel seguirá ocupando Gaza y no descarta desarmar \"a la fuerza\" a Hamás",
+      "published": "2026-12-18T18:54:09+00:00",
+      "revised": false,
+      "id": "84960a29b153be96",
+      "reviewPriority": "A"
+    },
+    {
+      "feed": "ars",
+      "url": "https://arstechnica.com/tech-policy/2026/12/dozens-of-ice-critics-may-be-unmasked-as-judge-declines-to-block-data-demands/",
+      "title": "Dozens of ICE critics may be unmasked as judge declines to block data demands",
+      "published": "2026-12-18T18:41:54+00:00",
+      "revised": false,
+      "id": "8938ba185c47231c",
+      "reviewPriority": "A"
+    },
+    {
+      "feed": "cna",
+      "url": "https://www.channelnewsasia.com/world/luigi-mangione-murder-case-sentencing-6726111",
+      "title": "Mangione arrives in court for sentencing in health insurance CEO killing case",
+      "published": "2026-12-18T18:11:19+00:00",
+      "revised": false,
+      "id": "3147ea6a044c7ad3",
+      "reviewPriority": "A"
+    },
+    {
+      "feed": "newscientist",
+      "url": "https://www.newscientist.com/article/2605591-claude-conjectures-have-nothing-to-do-with-the-big-problems-in-biology/",
+      "title": "Claude conjectures have nothing to do with the big problems in biology",
+      "published": "2026-12-18T17:14:36+00:00",
+      "revised": false,
+      "id": "36ff0fe4b07658d5",
+      "reviewPriority": "A",
+      "batchSafe": true
+    },
+    {
+      "feed": "google-ai",
+      "url": "https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review/",
+      "title": "Google’s 2026 year in review: Research breakthroughs for the agentic era",
+      "published": "2026-12-18T16:00:00+00:00",
+      "revised": false,
+      "id": "5deaeedc4f145dbf",
+      "reviewPriority": "A",
+      "batchSafe": true
+    },
+    {
+      "feed": "mit-ai",
+      "url": "https://news.mit.edu/2026/concerto-biosciences-tapping-into-power-microbial-communities-1218",
+      "title": "Concerto Biosciences is tapping into the power of microbial communities",
+      "published": "2026-12-18T16:00:00+00:00",
+      "revised": false,
+      "id": "74bd76d907156f1c",
+      "reviewPriority": "A",
+      "batchSafe": true
+    },
+    {
+      "feed": "sec",
+      "url": "https://www.sec.gov/newsroom/press-releases/2026-135-sec-publishes-updated-market-statistics-highlighting-increases-proceeds-raised-ipo-follow-offerings",
+      "title": "SEC Publishes Updated Market Statistics, Highlighting Increases in Proceeds Raised From IPO and Follow-On Offerings",
+      "published": "2026-12-18T13:50:00+00:00",
+      "revised": false,
+      "id": "f2c33fabb68baf0f",
+      "reviewPriority": "A",
+      "batchSafe": true
+    },
+    {
+      "feed": "eu",
+      "url": "https://ec.europa.eu/commission/presscorner/detail/en/fs_24_6565",
+      "title": "Solidarity with Ukraine",
+      "published": "2026-12-17T23:00:00+00:00",
+      "revised": false,
+      "id": "2acd124711420ce3",
+      "reviewPriority": "A",
+      "batchSafe": true
     }
   ],
   "seen": [
@@ -1110,7 +1295,27 @@
     "b0ba7d5e9b636067",
     "769867278bca309a",
     "1b6b0a0033f4981a",
-    "ed532a8cc4e869c5"
+    "ed532a8cc4e869c5",
+    "2d20eb841240fbd9",
+    "112950f810608be6",
+    "2c631a0759f50e9a",
+    "22993092fd8eabe6",
+    "7e0c3fe70b70aeeb",
+    "6a28a0396bbbf6a9",
+    "badbccc828437647",
+    "abb16d7b91dddff1",
+    "075264f8110069d0",
+    "041a8a88be46b8ec",
+    "69adf70294c1615a",
+    "e643d4d39984d95e",
+    "84960a29b153be96",
+    "8938ba185c47231c",
+    "3147ea6a044c7ad3",
+    "36ff0fe4b07658d5",
+    "5deaeedc4f145dbf",
+    "74bd76d907156f1c",
+    "f2c33fabb68baf0f",
+    "2acd124711420ce3"
   ],
   "focusSlots": [
     "2026-12-16T16:00:00+08:00",
