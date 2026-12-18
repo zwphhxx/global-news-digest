@@ -30,3 +30,15 @@ class OrdinaryDesk(TestCase):
                         dict(draft), dict(approved=True, reason="ok", linkTopic=reviewed)]):
                 edition = write_edition([(source, quote)], [], now, start)
                 self.assertEqual("topic" in edition["stories"][0], reviewed)
+
+    def test_batch_preserves_individual_approvals(self):
+        now=datetime(2026,12,15,1,tzinfo=timezone.utc)
+        start=now.replace(hour=0)
+        quote='A complete original report is available here.'
+        sources=[(dict(id=str(i)*16,feed='nsf',url=f'https://www.nsf.gov/story/{i}',published=start.isoformat(),title='report',reviewPriority='B'),quote) for i in range(3)]
+        drafts=[dict(index=i,title=f'科研项目启动第{i}期',source='NSF',channel='科学与前沿技术',region='北美',summary='研究团队已经公布了有关项目的新进展。'*5,quote=quote,topicId='') for i in range(3)]
+        votes=[dict(index=i,approved=True,reason='ok',linkTopic=False) for i in (0,1,1,2)]
+        with patch.dict('os.environ',GND_DESK_PROVIDER='kimi'),patch('backend.ordinary_desk.topic_catalog',return_value={}),patch('backend.ordinary_desk.request_text',side_effect=[dict(items=drafts),dict(items=votes)]):
+            result=write_edition(sources,[],now,start)
+            self.assertEqual(result['total'],2)
+            self.assertEqual(result['story_ids'],['brief-'+'0'*16,'brief-'+'2'*16])
