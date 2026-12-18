@@ -1,16 +1,61 @@
 {
   "test": false,
-  "batch": "50246202955",
+  "batch": "50254661862",
   "leads": [
     {
-      "feed": "guardian-environment",
-      "url": "https://www.theguardian.com/environment/2026/dec/17/food-insecurity-is-a-serious-and-existential-threat-but-our-governments-are-failing-us",
-      "title": "Food insecurity is a serious and existential threat – but our governments are failing us",
-      "published": "2026-12-18T07:00:02+00:00",
+      "feed": "bbc-world-asia",
+      "url": "https://www.bbc.co.uk/news/articles/c5y4jj91yrlyo?at_medium=RSS&at_campaign=rss",
+      "title": "Japan lifts interest rate again, ending the year with most hikes since 1989",
+      "published": "2026-12-18T08:12:12+00:00",
       "revised": false,
-      "id": "8e9a7778aa3e9d7c",
+      "id": "b461306a3ddf3fd1",
+      "reviewPriority": "A"
+    },
+    {
+      "feed": "bbc-world-europe",
+      "url": "https://www.bbc.co.uk/news/articles/cvglrr7804rro?at_medium=RSS&at_campaign=rss",
+      "title": "Ukraine strikes Russian bridge to Crimea, Moscow-installed official says",
+      "published": "2026-12-18T08:07:32+00:00",
+      "revised": false,
+      "id": "3040a44c85de53a0",
+      "reviewPriority": "S"
+    },
+    {
+      "feed": "australia-news",
+      "url": "https://www.abc.net.au/news/2026-12-18/amp-confirms-cyber-attack-affecting-nearly-5000-people/107518942",
+      "title": "Breaking: Nearly 5,000 people affected by AMP Bank cyber attack",
+      "published": "2026-12-18T07:58:55+00:00",
+      "revised": false,
+      "id": "61c3da5d2b93db4f",
+      "reviewPriority": "A"
+    },
+    {
+      "feed": "bbc-health",
+      "url": "https://www.bbc.co.uk/news/videos/cmjeqqk02g4vo?at_medium=RSS&at_campaign=rss",
+      "title": "Should the police be responding to mental health calls?",
+      "published": "2026-12-18T07:48:25+00:00",
+      "revised": false,
+      "id": "c917b8fe428c451b",
       "reviewPriority": "A",
       "batchSafe": true
+    },
+    {
+      "feed": "australia-news",
+      "url": "https://www.abc.net.au/news/2026-12-18/narre-warren-further-charges-fatal-crash-pregnant-woman/107518688",
+      "title": "Teen accused of street racing over crash that killed pregnant woman",
+      "published": "2026-12-18T07:48:21+00:00",
+      "revised": false,
+      "id": "9adc924e2880b4d3",
+      "reviewPriority": "B"
+    },
+    {
+      "feed": "france24",
+      "url": "https://www.france24.com/en/asia-pacific/20261218-dozens-dead-in-india-coal-mine-explosion-rescuers-still-searching-for-survivors",
+      "title": "Dozens dead in India coal mine explosion, rescuers still searching for survivors",
+      "published": "2026-12-18T07:36:07+00:00",
+      "revised": false,
+      "id": "ef739982a15efb92",
+      "reviewPriority": "S"
     },
     {
       "feed": "france24",
@@ -19,26 +64,16 @@
       "published": "2026-12-18T06:57:24+00:00",
       "revised": false,
       "id": "8e804e3e978e5811",
-      "reviewPriority": "A"
-    },
-    {
-      "feed": "cna",
-      "url": "https://www.channelnewsasia.com/asia/india-coal-mine-blast-death-toll-rises-42-hopes-fade-trapped-workers-6724976",
-      "title": "India coal mine blast kills 42, few hopes left for trapped workers",
-      "published": "2026-12-18T06:30:00+00:00",
-      "revised": false,
-      "id": "7696006a2f1369c9",
       "reviewPriority": "S"
     },
     {
-      "feed": "cna",
-      "url": "https://www.channelnewsasia.com/asia/philippines-rodrigo-sara-duterte-impeachment-icc-trial-6725086",
-      "title": "The twin trials dragging down a Filipino political dynasty",
-      "published": "2026-12-18T06:30:00+00:00",
+      "feed": "canada-news",
+      "url": "https://www.cbc.ca/news/world/analysis-lutnick-republicans-committee-hearing-nvidia-china-chips-9.7466600?cmp=rss",
+      "title": "'Hurting the country': Republicans join Democrats to pressure Lutnick for answers on Nvidia, China",
+      "published": "2026-12-18T00:53:27+00:00",
       "revised": false,
-      "id": "7cf3ac08f5d086b6",
-      "reviewPriority": "A",
-      "batchSafe": true
+      "id": "8bee4c4dc2235644",
+      "reviewPriority": "A"
     }
   ],
   "seen": [
@@ -1025,12 +1060,85 @@
     "8e9a7778aa3e9d7c",
     "8e804e3e978e5811",
     "7696006a2f1369c9",
-    "7cf3ac08f5d086b6"
+    "7cf3ac08f5d086b6",
+    "b461306a3ddf3fd1",
+    "3040a44c85de53a0",
+    "61c3da5d2b93db4f",
+    "c917b8fe428c451b",
+    "9adc924e2880b4d3",
+    "ef739982a15efb92",
+    "8e804e3e978e5811",
+    "8bee4c4dc2235644"
   ],
   "focusSlots": [
     "2026-12-16T16:00:00+08:00",
     "2026-12-16T23:00:00+08:00",
     "2026-12-17T16:00:00+08:00",
-    "2026-12-17T23:00:00+08:00"
-  ]
+    "2026-12-17T23:00:00+08:00",
+    "2026-12-18T16:00:00+08:00"
+  ],
+  "focus": {
+    "schema": "GND_FOCUS_V1",
+    "slots": [
+      "2026-12-18T16:00:00+08:00"
+    ],
+    "plannedFrom": "2026-12-18T07:00:00+08:00",
+    "asOf": "2026-12-18T08:12:48.134257+00:00",
+    "inboxAsOf": "2026-12-18T08:12:48.134257+00:00",
+    "reasons": [
+      "independent_incremental_check_required",
+      "source_coverage_gaps"
+    ],
+    "scopes": {
+      "分频道": [
+        "国际外交",
+        "战争安全",
+        "宏观",
+        "资本市场",
+        "商业企业",
+        "AI与软件",
+        "半导体与先进制造",
+        "能源与商品",
+        "科学前沿",
+        "医学与生命科学",
+        "环境与气候",
+        "社会与公共政策"
+      ],
+      "分地区": [
+        "全球",
+        "中国",
+        "北美",
+        "欧洲",
+        "日韩",
+        "东南亚",
+        "南亚",
+        "中东",
+        "非洲",
+        "拉美",
+        "大洋洲"
+      ],
+      "中国大陆三线": [
+        "政策",
+        "财经",
+        "民生与公共安全"
+      ]
+    },
+    "uncoveredScopes": {
+      "分频道": [
+        "AI与软件"
+      ],
+      "分地区": [],
+      "中国大陆三线": [
+        "政策",
+        "财经",
+        "民生与公共安全"
+      ]
+    },
+    "failedFeeds": {
+      "azure": "fetch_failed"
+    },
+    "priorityCount": 41,
+    "fallback": false,
+    "independentCoverageVerified": false
+  }
 }
