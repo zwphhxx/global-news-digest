@@ -1,0 +1,99 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261218t2213z",
+  "windowStart": "2026-12-18T21:14:00+00:00",
+  "windowEnd": "2026-12-18T22:13:00+00:00",
+  "publishedAt": "2026-12-18T22:13:52.753177+00:00",
+  "label": "12月19日 06:13",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 1,
+    "C": 3
+  },
+  "total": 4,
+  "story_ids": [
+    "brief-db8fc01926d27bdd",
+    "brief-30a77b9f7290ed59",
+    "brief-b93c20a408f62575",
+    "brief-8f3f8d255a647181"
+  ],
+  "stories": [
+    {
+      "title": "新框架检测标准单元内隐藏的硬件木马",
+      "summary": "乔治梅森大学与佛罗里达大学提出单元感知测试生成框架，以SAT求解和定向ATPG激活隐藏于标准单元内的硬件木马。论文称，在评测威胁模型下平均木马覆盖率达97.6%。出处：Semiconductor Engineering，2026年12月。",
+      "source": "Semiconductor Engineering",
+      "channel": "半导体与先进制造",
+      "region": "全球",
+      "id": "brief-db8fc01926d27bdd",
+      "url": "https://semiengineering.com/cell-aware-test-generation-framework-for-detecting-cell-embedded-hw-trojans-george-mason-uf/",
+      "level": "C",
+      "crossWindow": false,
+      "reportedAt": "2026-12-18T22:04:56+00:00",
+      "sources": [
+        {
+          "label": "Semiconductor Engineering",
+          "url": "https://semiengineering.com/cell-aware-test-generation-framework-for-detecting-cell-embedded-hw-trojans-george-mason-uf/"
+        }
+      ]
+    },
+    {
+      "title": "霍巴特中学生已清理逾3000只入侵海星",
+      "summary": "澳大利亚霍巴特Taroona高中学生自2024年起，在学校附近的德文特河口清理北太平洋海星，累计超过3000只。项目用于控制入侵物种并培养生态管护意识；海洋科学家称社区清理虽不能根除该物种，仍有价值。出处：ABC News，2026年12月19日。",
+      "source": "ABC News",
+      "channel": "环境与气候",
+      "region": "大洋洲",
+      "id": "brief-30a77b9f7290ed59",
+      "url": "https://www.abc.net.au/news/2026-12-19/northern-pacific-seastar-tasmanian-waters-invasive/107496178",
+      "level": "C",
+      "crossWindow": false,
+      "reportedAt": "2026-12-18T21:51:00+00:00",
+      "sources": [
+        {
+          "label": "ABC News",
+          "url": "https://www.abc.net.au/news/2026-12-19/northern-pacific-seastar-tasmanian-waters-invasive/107496178"
+        }
+      ]
+    },
+    {
+      "title": "研究优化混合键合芯粒I/O布局以提升良率",
+      "summary": "加州大学洛杉矶分校与imec将键合良率模型加入静电放电、芯片边缘缺陷及机械应力因素，并据此引导高风险区域的引脚分配。示例系统中，良率较随机凸块分配最高提升19.9个百分点。出处：Semiconductor Engineering，2026年12月。",
+      "source": "Semiconductor Engineering",
+      "channel": "半导体与先进制造",
+      "region": "全球",
+      "id": "brief-b93c20a408f62575",
+      "url": "https://semiengineering.com/yield-aware-i-o-placement-optimization-for-hybrid-bonded-chiplets-ucla-imec/",
+      "level": "C",
+      "crossWindow": false,
+      "reportedAt": "2026-12-18T21:49:00+00:00",
+      "sources": [
+        {
+          "label": "Semiconductor Engineering",
+          "url": "https://semiengineering.com/yield-aware-i-o-placement-optimization-for-hybrid-bonded-chiplets-ucla-imec/"
+        }
+      ]
+    },
+    {
+      "title": "研究称气候变化或改变有害藻华海岸分布",
+      "summary": "班戈大学研究人员参与的论文指出，气候变化正使有害藻华发生显著距离的迁移，并可能重塑其威胁海岸线的位置。研究聚焦北半球沿海有害藻华的重新分布，发表于《自然·生态与演化》。出处：Phys.org，2026年12月。",
+      "source": "Phys.org",
+      "channel": "环境与气候",
+      "region": "全球",
+      "id": "brief-8f3f8d255a647181",
+      "url": "https://phys.org/news/2026-12-climate-reshape-algal-blooms-threaten.html",
+      "level": "B",
+      "crossWindow": false,
+      "reportedAt": "2026-12-18T21:40:03+00:00",
+      "sources": [
+        {
+          "label": "Phys.org",
+          "url": "https://phys.org/news/2026-12-climate-reshape-algal-blooms-threaten.html"
+        }
+      ]
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 4
+  }
+}
