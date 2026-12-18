@@ -1,24 +1,51 @@
 {
   "test": false,
-  "batch": "50314255197",
+  "batch": "50323805606",
   "leads": [
     {
       "feed": "france24",
-      "url": "https://www.france24.com/en/americas/20261218-un-races-to-replace-guterres-as-deadline-to-appoint-new-leader-looms",
-      "title": "UN races to replace Guterres as deadline to appoint new leader looms",
-      "published": "2026-12-18T13:31:18+00:00",
+      "url": "https://www.france24.com/en/americas/20261218-congress-overrides-trump-s-veto-of-the-epstein-bill-what-happens-now",
+      "title": "Congress overrides Trump's veto of the Epstein bill - what happens now?",
+      "published": "2026-12-18T15:00:51+00:00",
       "revised": false,
-      "id": "91c78f3b8b7be20a",
-      "reviewPriority": "unrated"
+      "id": "a1bbc6d02bcd0bda",
+      "reviewPriority": "A"
     },
     {
-      "feed": "cna",
-      "url": "https://www.channelnewsasia.com/singapore/sbs-transit-bus-driver-punched-fare-dispute-6725691",
-      "title": "‘Before I knew it, he punched me’: SBS Transit bus driver recounts attack over fare dispute",
-      "published": "2026-12-18T13:25:00+00:00",
+      "feed": "bbc-world",
+      "url": "https://www.bbc.co.uk/news/articles/cvglrr7804rro?at_medium=RSS&at_campaign=rss",
+      "title": "Ukraine strikes Russian bridge to Crimea, Russia says",
+      "published": "2026-12-18T14:44:23+00:00",
+      "revised": true,
+      "id": "0806cae773d4b540",
+      "reviewPriority": "A"
+    },
+    {
+      "feed": "france24",
+      "url": "https://www.france24.com/en/video/20261218-music-heals-explosions-kill-raving-in-a-warzone",
+      "title": "\"Music heals, explosions kill\": Raving in a warzone",
+      "published": "2026-12-18T14:16:54+00:00",
       "revised": false,
-      "id": "4d541947d1370a26",
-      "reviewPriority": "unrated"
+      "id": "2b55fd202acd19c8",
+      "reviewPriority": "C"
+    },
+    {
+      "feed": "npr",
+      "url": "https://www.npr.org/2026/12/18/nx-s1-6082261/faa-whistleblower-ai-safety-risk",
+      "title": "Whistleblower warns FAA's 'hasty' rollout of AI tool puts flying public at risk",
+      "published": "2026-12-18T14:15:36+00:00",
+      "revised": false,
+      "id": "2c4f54814c8825b3",
+      "reviewPriority": "A"
+    },
+    {
+      "feed": "bbc-world",
+      "url": "https://www.bbc.co.uk/news/articles/cm7022219kl4o?at_medium=RSS&at_campaign=rss",
+      "title": "German states back commission to assess possible ban on far-right AfD",
+      "published": "2026-12-18T14:01:45+00:00",
+      "revised": true,
+      "id": "33762388d5169f1a",
+      "reviewPriority": "A"
     }
   ],
   "seen": [
@@ -1075,13 +1102,87 @@
     "c156091f848a6f4c",
     "a027f83986089eda",
     "91c78f3b8b7be20a",
-    "4d541947d1370a26"
+    "4d541947d1370a26",
+    "a1bbc6d02bcd0bda",
+    "0806cae773d4b540",
+    "2b55fd202acd19c8",
+    "2c4f54814c8825b3",
+    "33762388d5169f1a"
   ],
   "focusSlots": [
     "2026-12-16T16:00:00+08:00",
     "2026-12-16T23:00:00+08:00",
     "2026-12-17T16:00:00+08:00",
     "2026-12-17T23:00:00+08:00",
-    "2026-12-18T16:00:00+08:00"
-  ]
+    "2026-12-18T16:00:00+08:00",
+    "2026-12-18T23:00:00+08:00"
+  ],
+  "focus": {
+    "schema": "GND_FOCUS_V1",
+    "slots": [
+      "2026-12-18T23:00:00+08:00"
+    ],
+    "plannedFrom": "2026-12-18T16:00:00+08:00",
+    "asOf": "2026-12-18T15:12:47.870418+00:00",
+    "inboxAsOf": "2026-12-18T15:12:47.870418+00:00",
+    "reasons": [
+      "independent_incremental_check_required",
+      "source_coverage_gaps"
+    ],
+    "scopes": {
+      "分频道": [
+        "国际外交",
+        "战争安全",
+        "宏观",
+        "资本市场",
+        "商业企业",
+        "AI与软件",
+        "半导体与先进制造",
+        "能源与商品",
+        "科学前沿",
+        "医学与生命科学",
+        "环境与气候",
+        "社会与公共政策"
+      ],
+      "分地区": [
+        "全球",
+        "中国",
+        "北美",
+        "欧洲",
+        "日韩",
+        "东南亚",
+        "南亚",
+        "中东",
+        "非洲",
+        "拉美",
+        "大洋洲"
+      ],
+      "中国大陆三线": [
+        "政策",
+        "财经",
+        "民生与公共安全"
+      ]
+    },
+    "uncoveredScopes": {
+      "分频道": [
+        "宏观",
+        "AI与软件"
+      ],
+      "分地区": [
+        "日韩"
+      ],
+      "中国大陆三线": [
+        "政策",
+        "财经",
+        "民生与公共安全"
+      ]
+    },
+    "failedFeeds": {
+      "azure": "fetch_failed",
+      "boj": "fetch_failed"
+    },
+    "priorityCount": 28,
+    "fallback": false,
+    "independentCoverageVerified": false
+  }
 }
