@@ -1,5 +1,6 @@
 """Rebuild a fact index from immutable editions; no queued story is evidence."""
 from datetime import timedelta
+from .desk_reconcile import public_bytes
 import json
 from urllib.parse import urlsplit
 from .edition_validation import fingerprint, timestamp, public_url
@@ -45,7 +46,6 @@ def overview(index):
 def online_facts(index, now, *, read=None):
     """Only identical facts read from the public archive qualify for exemption."""
     if read is None:
-        from .desk_reconcile import public_bytes
         read = public_bytes
     try:
         public = index_editions(json.loads(read("news-data.json"))["editions"], now)
