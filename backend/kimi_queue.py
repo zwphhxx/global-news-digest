@@ -213,7 +213,7 @@ def plan(backlog, root, now):
     return sorted(work,key=lambda entry:entry[0])
 
 
-def classify(work,now):
+def classify(work,now,public_sources=()):
     from collections import Counter
     routes,tiers=Counter(),Counter()
     seen={}
@@ -231,6 +231,9 @@ def classify(work,now):
                 seen.setdefault(key,batch)
                 continue
             state.update(lane=lane,tier=trust(row))
+            if row['url'] in public_sources and not row.get('revised'):
+                state.update(status='already_public', source=row['url'])
+                continue
             if key in seen and not row.get('revised'):
                 state.update(status='repeat_packet',originalBatch=seen[key])
                 continue
@@ -281,7 +284,10 @@ def main():
     dispatched = False
     work=plan(backlog,root,now)
     prior={b:json.dumps(r,sort_keys=True) for _,b,_,r in work}
-    selected,stats['routes'],stats['tiers']=classify(work,now)
+    public_sources={url for e in archive if e['story_ids'] and e == public.get(e['stories'][0]['id'])
+                    for story in e['stories'] if story['level'] in 'SA'
+                    for url in [story['url'], *(a['url'] for a in story.get('sources',[]))]}
+    selected,stats['routes'],stats['tiers']=classify(work,now,public_sources)
     def order(item):
         rank,b,p,r=item
         return -1 if rank==(-1,) else min((selected.get((b,x['id']),99) for x in p['leads']),default=99)
