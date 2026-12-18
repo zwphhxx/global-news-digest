@@ -1,0 +1,67 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261218t0339z",
+  "publishedAt": "2026-12-18T03:39:00.892377+00:00",
+  "windowStart": "2026-12-18T03:29:00+00:00",
+  "windowEnd": "2026-12-18T03:39:00+00:00",
+  "label": "12月18日 11:39",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 0,
+    "C": 1
+  },
+  "total": 1,
+  "story_ids": [
+    "major-01e3cb4434992eb609d1"
+  ],
+  "stories": [
+    {
+      "id": "major-01e3cb4434992eb609d1",
+      "title": "BBC探访亚马逊同日达站点，满负荷日均发出约10万件商品",
+      "summary": "据BBC报道，BBC记者实地走访亚马逊旧金山湾区一座同日达配送中心。站点负责人介绍，满负荷运行时平均每日发出约10万件商品，站内以机器人搬运库存货架。",
+      "channel": "商业与企业",
+      "region": "美国旧金山湾区",
+      "level": "C",
+      "source": "BBC",
+      "url": "https://www.bbc.co.uk/news/articles/cqd01ryg2jy1o?at_medium=RSS&at_campaign=rss",
+      "reportedAt": "2026-12-18T00:02:50.041000+00:00",
+      "event": "2026-12-18",
+      "sources": [
+        {
+          "label": "BBC",
+          "url": "https://www.bbc.co.uk/news/articles/cqd01ryg2jy1o?at_medium=RSS&at_campaign=rss"
+        }
+      ],
+      "evidence": "该站点2024年启用，全天候运行。BBC引述站点负责人Jayesh Karnik称，满负荷状态下平均每日约有10万件商品发往客户，一小时和三小时订单走加急流程。",
+      "eventIdentity": {
+        "subject": "亚马逊旧金山湾区同日达配送中心",
+        "action": "BBC实地探访并披露站点满负荷日均发货规模",
+        "date": "2026-12-18",
+        "sourceUrl": "https://www.bbc.co.uk/news/articles/cqd01ryg2jy1o?at_medium=RSS&at_campaign=rss"
+      },
+      "background": "报道来源为BBC记者的独立实地探访。该设施位于旧金山南界外，是湾区少数同日达站点之一，主要服务周边本地订单。",
+      "impactScope": "约10万件是站点负责人给出的满负荷平均值，并非每日实际固定处理量；数据仅反映这一座设施，不能据此推断亚马逊整体配送能力。",
+      "sections": [
+        {
+          "title": "新增事实",
+          "paragraphs": [
+            "该站点2024年启用，全天候运行。BBC引述站点负责人Jayesh Karnik称，满负荷状态下平均每日约有10万件商品发往客户，一小时和三小时订单走加急流程。"
+          ]
+        },
+        {
+          "title": "背景与边界",
+          "paragraphs": [
+            "报道来源为BBC记者的独立实地探访。该设施位于旧金山南界外，是湾区少数同日达站点之一，主要服务周边本地订单。",
+            "约10万件是站点负责人给出的满负荷平均值，并非每日实际固定处理量；数据仅反映这一座设施，不能据此推断亚马逊整体配送能力。"
+          ]
+        }
+      ],
+      "crossWindow": true
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 1
+  }
+}
