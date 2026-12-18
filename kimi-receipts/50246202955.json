@@ -7,17 +7,31 @@
     },
     "8e9a7778aa3e9d7c": {
       "lane": "priority",
-      "tier": "T1"
+      "tier": "T1",
+      "attempts": 1,
+      "nextAt": "2026-12-18T07:55:55.930679+00:00",
+      "copyVersion": 2,
+      "status": "retry",
+      "reason": "missing_official"
     },
     "8e804e3e978e5811": {
       "lane": "priority",
-      "tier": "T1"
+      "tier": "T1",
+      "attempts": 1,
+      "nextAt": "2026-12-18T07:55:55.930679+00:00",
+      "copyVersion": 2,
+      "status": "retry",
+      "reason": "missing_official"
     },
     "7cf3ac08f5d086b6": {
       "lane": "source_review",
-      "tier": "T1"
+      "tier": "T1",
+      "attempts": 1,
+      "nextAt": "2026-12-18T07:55:55.930679+00:00",
+      "status": "retry",
+      "reason": "original_or_editorial_hold"
     }
   },
   "focus": {},
-  "checkedAt": "2026-12-18T07:14:54.818883+00:00"
+  "checkedAt": "2026-12-18T07:25:55.930679+00:00"
 }
