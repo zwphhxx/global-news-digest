@@ -346,12 +346,9 @@ def main():
             if took>=6 or busy or dispatched or not capacity():
                 continue
             # Never approve a headline-only match or use a pending publisher edition as evidence.
-            if any(row['url'] in [s['url'], *(a['url'] for a in s.get('sources',[]))]
-                    for e in archive if e['story_ids'] and e['stories'][0]['id'] in public
-                    and e == public[e['stories'][0]['id']] for s in e['stories'] if s['level'] in 'SA'):
-                if not row.get('revised'):
-                    state.update(status='already_public', source=row['url'])
-                    continue
+            if row['url'] in public_sources and not row.get('revised'):
+                state.update(status='already_public', source=row['url'])
+                continue
             took+=1
             stats['attempted']+=1
             state['attempts']=state.get('attempts',0)+1
@@ -402,6 +399,9 @@ def main():
             counts['leads']+=1
             counts['public']+=int(receipt['leads'].get(r.get('id'),{}).get('status')=='published')
     stats.update(modelCalls=KIMI_CALLS.count, publisherBusy=bool(busy))
+    stats['selectedForReview']=len(selected)
+    if selected and not stats['attempted'] and busy:
+        print('::warning::Publisher busy; verification deferred without consuming review attempts')
     stats['verificationRate'] = stats['supported']/stats['attempted'] if stats['attempted'] else None
     usage=Path(os.getenv('GND_MODEL_USAGE_FILE') or 'gnd-kimi-major-usage.jsonl')
     calls=[json.loads(line) for line in usage.read_text().splitlines() if line.strip()] if usage.is_file() else []
