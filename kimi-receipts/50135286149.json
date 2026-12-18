@@ -6,63 +6,95 @@
       "nextAt": "2026-12-18T01:54:47.254296+00:00",
       "copyVersion": 2,
       "status": "retry",
-      "reason": "missing_official"
+      "reason": "missing_official",
+      "lane": "priority",
+      "tier": "T1"
     },
     "8a43e7c7c83d0b9b": {
       "attempts": 2,
       "nextAt": "2026-12-18T01:54:47.254296+00:00",
       "copyVersion": 2,
       "status": "retry",
-      "reason": "missing_official"
+      "reason": "missing_official",
+      "lane": "priority",
+      "tier": "T1"
     },
     "d223b39e9a116c02": {
       "attempts": 2,
       "nextAt": "2026-12-18T01:54:47.254296+00:00",
       "copyVersion": 2,
       "status": "retry",
-      "reason": "missing_official"
+      "reason": "missing_official",
+      "lane": "priority",
+      "tier": "T1"
     },
     "59c1762ce92593d3": {
       "attempts": 2,
       "nextAt": "2026-12-18T01:54:47.254296+00:00",
       "copyVersion": 2,
       "status": "retry",
-      "reason": "missing_official"
+      "reason": "missing_official",
+      "lane": "priority",
+      "tier": "T1"
     },
     "14c5bebb027ef425": {
       "attempts": 1,
       "nextAt": "2026-12-17T19:55:32.868103+00:00",
       "copyVersion": 2,
       "status": "retry",
-      "reason": "missing_official"
+      "reason": "missing_official",
+      "lane": "strict",
+      "tier": "T3"
     },
     "5b22c12081187622": {
       "attempts": 1,
       "nextAt": "2026-12-17T19:55:32.868103+00:00",
       "copyVersion": 2,
       "status": "retry",
-      "reason": "missing_official"
+      "reason": "missing_official",
+      "lane": "strict",
+      "tier": "T2"
     },
     "f22d05d4be80f1e0": {
       "attempts": 1,
       "nextAt": "2026-12-18T01:24:47.254296+00:00",
       "copyVersion": 2,
       "status": "retry",
-      "reason": "missing_official"
+      "reason": "missing_official",
+      "lane": "strict",
+      "tier": "T2"
     },
     "9757d8446a98afe6": {
       "attempts": 1,
       "nextAt": "2026-12-18T01:24:47.254296+00:00",
       "copyVersion": 2,
       "status": "retry",
-      "reason": "missing_official"
+      "reason": "missing_official",
+      "lane": "priority",
+      "tier": "T1"
     },
-    "10e7ff2737fac42d": {},
-    "97e08221b9c6ddab": {},
-    "f27ef0e3089f0e5a": {},
-    "6774824ee9227282": {},
-    "15e8520af5cd8c4c": {}
+    "10e7ff2737fac42d": {
+      "lane": "opinion_candidate",
+      "tier": "T1",
+      "status": "opinion_candidate"
+    },
+    "97e08221b9c6ddab": {
+      "lane": "strict",
+      "tier": "T1"
+    },
+    "f27ef0e3089f0e5a": {
+      "lane": "strict",
+      "tier": "T0"
+    },
+    "6774824ee9227282": {
+      "lane": "strict",
+      "tier": "T0"
+    },
+    "15e8520af5cd8c4c": {
+      "lane": "strict",
+      "tier": "T0"
+    }
   },
   "focus": {},
-  "checkedAt": "2026-12-18T00:54:47.254296+00:00"
+  "checkedAt": "2026-12-18T03:30:45.229688+00:00"
 }
