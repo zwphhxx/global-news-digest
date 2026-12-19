@@ -1,33 +1,24 @@
 {
   "test": false,
-  "batch": "50480362590",
+  "batch": "50485870918",
   "leads": [
     {
+      "feed": "france24",
+      "url": "https://www.france24.com/en/french-protests-70-000-officers-deployed-amid-fears-of-violence",
+      "title": "French protests: 70,000 officers deployed amid fears of violence",
+      "published": "2026-12-19T11:44:13+00:00",
+      "revised": false,
+      "id": "6efd8ab4e30dad3c",
+      "reviewPriority": "A"
+    },
+    {
       "feed": "cna",
-      "url": "https://www.channelnewsasia.com/world/aldi-cybersecurity-incident-australia-grocery-chain-6726991",
-      "title": "Grocery chain Aldi suffers cybersecurity incident in Australia",
-      "published": "2026-12-19T10:38:00+00:00",
+      "url": "https://www.channelnewsasia.com/world/israel-new-protest-netanyahu-eisenkot-6727006",
+      "title": "Israel braces for new Netanyahu-backed protest on Saturday",
+      "published": "2026-12-19T11:03:00+00:00",
       "revised": false,
-      "id": "21008170dbb1074a",
+      "id": "625a36d57a9d4474",
       "reviewPriority": "A"
-    },
-    {
-      "feed": "npr",
-      "url": "https://www.npr.org/2026/12/19/nx-s1-6081685/openai-anthropic-prioritized-winning-over-safety",
-      "title": "Former employees say OpenAI and Anthropic prioritized winning over safety",
-      "published": "2026-12-19T10:00:00+00:00",
-      "revised": false,
-      "id": "a99c6c9ba564fe37",
-      "reviewPriority": "A"
-    },
-    {
-      "feed": "phys",
-      "url": "https://phys.org/news/2026-12-el-nio-submerges-paraguayan-village.html",
-      "title": "El Niño flooding submerges Paraguayan village, displaces thousands nationwide",
-      "published": "2026-12-18T23:00:06+00:00",
-      "revised": false,
-      "id": "e717e27e24754104",
-      "reviewPriority": "S"
     }
   ],
   "seen": [
@@ -1232,7 +1223,9 @@
     "5d8773b6f354516d",
     "21008170dbb1074a",
     "a99c6c9ba564fe37",
-    "e717e27e24754104"
+    "e717e27e24754104",
+    "6efd8ab4e30dad3c",
+    "625a36d57a9d4474"
   ],
   "focusSlots": [
     "2026-12-16T16:00:00+08:00",
