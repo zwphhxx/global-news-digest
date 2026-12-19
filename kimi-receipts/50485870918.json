@@ -3,13 +3,21 @@
   "leads": {
     "6efd8ab4e30dad3c": {
       "lane": "source_review",
-      "tier": "T1"
+      "tier": "T1",
+      "attempts": 1,
+      "nextAt": "2026-12-19T14:06:45.059224+00:00",
+      "status": "retry",
+      "reason": "original_or_editorial_hold"
     },
     "625a36d57a9d4474": {
       "lane": "source_review",
-      "tier": "T1"
+      "tier": "T1",
+      "attempts": 1,
+      "nextAt": "2026-12-19T14:06:45.059224+00:00",
+      "status": "retry",
+      "reason": "original_or_editorial_hold"
     }
   },
   "focus": {},
-  "checkedAt": "2026-12-19T12:14:41.867748+00:00"
+  "checkedAt": "2026-12-19T13:36:45.059224+00:00"
 }
