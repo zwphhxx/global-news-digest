@@ -23,9 +23,9 @@
       "attempts": 1,
       "nextAt": "2026-12-17T21:53:30.147413+00:00",
       "copyVersion": 2,
-      "status": "retry",
+      "status": "expired_routine",
       "reason": "missing_official",
-      "lane": "source_review",
+      "lane": "expired_routine",
       "tier": "T1"
     },
     "758b7a8c686c85d8": {
@@ -68,9 +68,9 @@
       "attempts": 1,
       "nextAt": "2026-12-18T02:18:40.183760+00:00",
       "copyVersion": 2,
-      "status": "retry",
+      "status": "expired_routine",
       "reason": "missing_official",
-      "lane": "source_review",
+      "lane": "expired_routine",
       "tier": "T1"
     },
     "8b76c9ab02743720": {
@@ -97,5 +97,5 @@
     }
   },
   "focus": {},
-  "checkedAt": "2026-12-18T03:30:45.229688+00:00"
+  "checkedAt": "2026-12-19T21:13:05.431605+00:00"
 }
