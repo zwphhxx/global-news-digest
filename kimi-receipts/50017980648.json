@@ -41,18 +41,18 @@
       "attempts": 1,
       "nextAt": "2026-12-17T10:51:15.792520+00:00",
       "copyVersion": 2,
-      "status": "retry",
+      "status": "expired_routine",
       "reason": "missing_official",
-      "lane": "strict",
+      "lane": "expired_routine",
       "tier": "T2"
     },
     "7e88c07fafe49580": {
       "attempts": 1,
       "nextAt": "2026-12-17T10:51:15.792520+00:00",
       "copyVersion": 2,
-      "status": "retry",
+      "status": "expired_routine",
       "reason": "missing_official",
-      "lane": "source_review",
+      "lane": "expired_routine",
       "tier": "T1"
     },
     "4653afe2670624c1": {
@@ -147,5 +147,5 @@
     }
   },
   "focus": {},
-  "checkedAt": "2026-12-19T08:14:04.239477+00:00"
+  "checkedAt": "2026-12-19T09:15:01.753562+00:00"
 }
