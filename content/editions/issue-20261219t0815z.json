@@ -1,0 +1,67 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261219t0815z",
+  "publishedAt": "2026-12-19T08:15:44.177843+00:00",
+  "windowStart": "2026-12-19T07:14:00+00:00",
+  "windowEnd": "2026-12-19T08:15:00+00:00",
+  "label": "12月19日 16:15",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 0,
+    "C": 1
+  },
+  "total": 1,
+  "story_ids": [
+    "major-3206c532991164125182"
+  ],
+  "stories": [
+    {
+      "id": "major-3206c532991164125182",
+      "title": "洪都拉斯乡村教育中心为神经多样性儿童提供个别化学习支持",
+      "summary": "据The Guardian报道，据《卫报》原创图文报道，洪都拉斯El Edén的Ettapa教育中心通过适配个人节奏的课程和社区活动，支持未能进入普通学校的儿童。",
+      "channel": "社会、文化与公共政策",
+      "region": "洪都拉斯",
+      "level": "C",
+      "source": "The Guardian",
+      "url": "https://www.theguardian.com/global-development/2026/dec/18/honduras-education-children-learning-difficulties-neurodivergent",
+      "reportedAt": "2026-12-18T11:00:08+00:00",
+      "event": "2026-12-18",
+      "sources": [
+        {
+          "label": "The Guardian",
+          "url": "https://www.theguardian.com/global-development/2026/dec/18/honduras-education-children-learning-difficulties-neurodivergent"
+        }
+      ],
+      "evidence": "报道显示，约30名儿童在El Edén中心学习，另有75名婴幼儿参加附近社区的早期刺激小组，家长也学习可在家延续的练习。",
+      "eventIdentity": {
+        "subject": "Ettapa教育中心",
+        "action": "为神经多样性儿童提供个别化教育并开展社区早期刺激活动",
+        "date": "2026-12-18",
+        "sourceUrl": "https://www.theguardian.com/global-development/2026/dec/18/honduras-education-children-learning-difficulties-neurodivergent"
+      },
+      "background": "创办人Esperanza于2015年开始该项目。课程按儿童年龄、能力和需求调整，目标是帮助他们在准备好时进入或回归主流教育。",
+      "impactScope": "参与人数为报道时点数据；历史覆盖范围来自创办人自述，报道未提供独立审计或系统的教育成效评估。",
+      "sections": [
+        {
+          "title": "新增事实",
+          "paragraphs": [
+            "报道显示，约30名儿童在El Edén中心学习，另有75名婴幼儿参加附近社区的早期刺激小组，家长也学习可在家延续的练习。"
+          ]
+        },
+        {
+          "title": "背景与边界",
+          "paragraphs": [
+            "创办人Esperanza于2015年开始该项目。课程按儿童年龄、能力和需求调整，目标是帮助他们在准备好时进入或回归主流教育。",
+            "参与人数为报道时点数据；历史覆盖范围来自创办人自述，报道未提供独立审计或系统的教育成效评估。"
+          ]
+        }
+      ],
+      "crossWindow": true
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 1
+  }
+}
