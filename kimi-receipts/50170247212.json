@@ -41,27 +41,27 @@
       "attempts": 1,
       "nextAt": "2026-12-17T23:07:32.086903+00:00",
       "copyVersion": 2,
-      "status": "retry",
+      "status": "expired_routine",
       "reason": "no_readable_originals",
-      "lane": "strict",
+      "lane": "expired_routine",
       "tier": "T2"
     },
     "638de0d7619431d1": {
       "attempts": 1,
       "nextAt": "2026-12-17T23:07:32.086903+00:00",
       "copyVersion": 2,
-      "status": "retry",
+      "status": "expired_routine",
       "reason": "missing_official",
-      "lane": "strict",
+      "lane": "expired_routine",
       "tier": "T2"
     },
     "2503107ada72dfc4": {
       "attempts": 1,
       "nextAt": "2026-12-18T03:14:10.274442+00:00",
       "copyVersion": 2,
-      "status": "retry",
+      "status": "expired_routine",
       "reason": "no_readable_originals",
-      "lane": "source_review",
+      "lane": "expired_routine",
       "tier": "T1"
     },
     "c6ee5c24eca8efd9": {
@@ -86,18 +86,18 @@
       "attempts": 1,
       "nextAt": "2026-12-18T03:14:10.274442+00:00",
       "copyVersion": 2,
-      "status": "retry",
+      "status": "expired_routine",
       "reason": "missing_official",
-      "lane": "strict",
+      "lane": "expired_routine",
       "tier": "T2"
     },
     "f56a779ce0003195": {
       "attempts": 1,
       "nextAt": "2026-12-18T03:14:10.274442+00:00",
       "copyVersion": 2,
-      "status": "retry",
+      "status": "expired_routine",
       "reason": "no_readable_originals",
-      "lane": "strict",
+      "lane": "expired_routine",
       "tier": "T2"
     },
     "7861a2e65be39e79": {
@@ -261,5 +261,5 @@
     }
   },
   "focus": {},
-  "checkedAt": "2026-12-19T21:46:01.773869+00:00"
+  "checkedAt": "2026-12-19T22:04:38.504876+00:00"
 }
