@@ -1,142 +1,33 @@
 {
   "test": false,
-  "batch": "50509515600",
+  "batch": "50515750117",
   "leads": [
     {
-      "feed": "bbc-world-europe",
-      "url": "https://www.bbc.co.uk/news/articles/cm62p2r1109wo?at_medium=RSS&at_campaign=rss",
-      "title": "Ukraine says it has identified suspect in Kyiv car bomb that killed senior general",
-      "published": "2026-12-19T15:59:59+00:00",
+      "feed": "cna",
+      "url": "https://www.channelnewsasia.com/world/romania-accuses-russia-black-sea-attack-6727316",
+      "title": "Romania accuses Russia over Black Sea drone attacks on ships",
+      "published": "2026-12-19T17:05:31+00:00",
       "revised": false,
-      "id": "64173852d5ae617c",
-      "reviewPriority": "A"
+      "id": "d96b088a8d43bab9",
+      "reviewPriority": "S"
     },
     {
       "feed": "france24-es",
-      "url": "https://www.france24.com/es/francia/20261219-francia-afronta-una-nueva-jornada-de-protestas-entre-temores-por-los-desmanes-del-17-de-octubre",
-      "title": "Francia afronta una nueva jornada de protestas, entre temores por los desmanes del 17 de octubre",
-      "published": "2026-12-19T15:59:47+00:00",
+      "url": "https://www.france24.com/es/video/20261219-hait%C3%AD-despiden-a-dos-soldados-salvadore%C3%B1os-mientras-contin%C3%BAan-los-combates-en-puerto-pr%C3%ADncipe",
+      "title": "Haití: despiden a dos soldados salvadoreños mientras continúan los combates en Puerto Príncipe",
+      "published": "2026-12-19T16:51:56+00:00",
       "revised": false,
-      "id": "6aac168f2c26fad5",
+      "id": "023afc6e158d9c05",
       "reviewPriority": "A"
     },
     {
-      "feed": "australia-news",
-      "url": "https://www.abc.net.au/news/2026-12-20/ukraine-strike-russian-oil-refinery/107520618",
-      "title": "Ukrainian authorities charge man over car bombing that killed four people",
-      "published": "2026-12-19T15:31:49+00:00",
+      "feed": "eu",
+      "url": "https://ec.europa.eu/commission/presscorner/detail/en/statement_26_2887",
+      "title": "Statement by President von der Leyen on the attacks by Russia on commercial vessels in the Black sea",
+      "published": "2026-12-19T14:10:22+00:00",
       "revised": false,
-      "id": "7d13b834b7914b47",
+      "id": "0f87f960b20c0ddb",
       "reviewPriority": "A"
-    },
-    {
-      "feed": "verge",
-      "url": "https://www.theverge.com/gadgets/1056926/best-gifts-for-kids-2026",
-      "title": "The Verge’s 2026 holiday gift guide for kids",
-      "published": "2026-12-19T15:00:00+00:00",
-      "revised": false,
-      "id": "6646cf908f010075",
-      "reviewPriority": "A",
-      "batchSafe": true
-    },
-    {
-      "feed": "phys",
-      "url": "https://phys.org/news/2026-12-ai-famous-millennium-math-problems.html",
-      "title": "AI is helping solve famous 'Millennium' math problems—but what are these problems and why do they matter?",
-      "published": "2026-12-19T14:30:01+00:00",
-      "revised": false,
-      "id": "4f6c1c3938018d3a",
-      "reviewPriority": "A",
-      "batchSafe": true
-    },
-    {
-      "feed": "verge",
-      "url": "https://www.theverge.com/entertainment/1059453/gta-6-ai-epic-games",
-      "title": "Of course AI can’t make GTA VI",
-      "published": "2026-12-19T14:00:00+00:00",
-      "revised": false,
-      "id": "b17f2fbfd07a386d",
-      "reviewPriority": "A",
-      "batchSafe": true
-    },
-    {
-      "feed": "wired",
-      "url": "https://www.wired.com/story/kernel-panic-border-control-data-exposures-fallout/",
-      "title": "Celebrities Aren’t the Worst Part of the Border Control Data Exposures",
-      "published": "2026-12-19T13:00:00+00:00",
-      "revised": false,
-      "id": "7a5d46a69f6e6bcb",
-      "reviewPriority": "A"
-    },
-    {
-      "feed": "wired",
-      "url": "https://www.wired.com/story/dune-part-three-review-plenty-of-vibes-and-not-much-else/",
-      "title": "‘Dune: Part Three’ Review: Stunning Spectacle, Shallow Story",
-      "published": "2026-12-19T12:30:00+00:00",
-      "revised": false,
-      "id": "99877bb18de0cb51",
-      "reviewPriority": "A",
-      "batchSafe": true
-    },
-    {
-      "feed": "guardian-business",
-      "url": "https://www.theguardian.com/business/2026/dec/19/ai-workers-job-replacement",
-      "title": "AI is supposed to replace millions of workers. I still can’t get my printer to work | Gene Marks",
-      "published": "2026-12-19T12:00:38+00:00",
-      "revised": false,
-      "id": "259289d4b0abe011",
-      "reviewPriority": "A",
-      "batchSafe": true
-    },
-    {
-      "feed": "guardian-technology",
-      "url": "https://www.theguardian.com/lifeandstyle/2026/dec/19/can-ai-give-good-beauty-advice-claude-chatgpt-gemini-chatbots",
-      "title": "‘It’s me but not me’: can AI give good beauty advice?",
-      "published": "2026-12-19T12:00:38+00:00",
-      "revised": false,
-      "id": "eaaea642f3a4bf02",
-      "reviewPriority": "A",
-      "batchSafe": true
-    },
-    {
-      "feed": "npr",
-      "url": "https://www.npr.org/2026/12/19/g-s1-156274/widows-property-kenya",
-      "title": "These widows lost nearly everything. They want to ensure that never happens to others",
-      "published": "2026-12-19T11:58:09+00:00",
-      "revised": false,
-      "id": "776dabb9ab45b78c",
-      "reviewPriority": "A",
-      "batchSafe": true
-    },
-    {
-      "feed": "wired",
-      "url": "https://www.wired.com/story/best-atandt-plan/",
-      "title": "Best AT&T Plan (2026): From Value to Elite",
-      "published": "2026-12-19T11:30:00+00:00",
-      "revised": false,
-      "id": "08a8b3569640082d",
-      "reviewPriority": "A",
-      "batchSafe": true
-    },
-    {
-      "feed": "guardian-business",
-      "url": "https://www.theguardian.com/business/2026/dec/19/laplanduk-manchester-founders-interview",
-      "title": "‘We’re having way too much fun’: the couple behind hit LaplandUK on why they won’t sell it",
-      "published": "2026-12-19T10:00:34+00:00",
-      "revised": false,
-      "id": "53a6ef92a8fb3097",
-      "reviewPriority": "A",
-      "batchSafe": true
-    },
-    {
-      "feed": "canada-news",
-      "url": "https://www.cbc.ca/news/canada/nana-raisin-bread-christmas-tradition-9.7429779?cmp=rss",
-      "title": "Nana may be gone, but in her raisin bread, I keep looking for her",
-      "published": "2026-12-19T09:00:00+00:00",
-      "revised": false,
-      "id": "bf3930c04199af9a",
-      "reviewPriority": "A",
-      "batchSafe": true
     }
   ],
   "seen": [
@@ -1370,7 +1261,10 @@
     "776dabb9ab45b78c",
     "08a8b3569640082d",
     "53a6ef92a8fb3097",
-    "bf3930c04199af9a"
+    "bf3930c04199af9a",
+    "d96b088a8d43bab9",
+    "023afc6e158d9c05",
+    "0f87f960b20c0ddb"
   ],
   "focusSlots": [
     "2026-12-16T16:00:00+08:00",
