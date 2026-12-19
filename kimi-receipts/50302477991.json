@@ -75,7 +75,11 @@
     },
     "d0f0484f1f0ab2e2": {
       "lane": "source_review",
-      "tier": "T1"
+      "tier": "T1",
+      "attempts": 1,
+      "nextAt": "2026-12-19T09:04:37.575134+00:00",
+      "status": "retry",
+      "reason": "original_or_editorial_hold"
     },
     "1b7654dd17bd1e56": {
       "lane": "strict",
@@ -87,7 +91,14 @@
     },
     "ed2146b9ff0ac744": {
       "lane": "source_review",
-      "tier": "T1"
+      "tier": "T1",
+      "attempts": 1,
+      "nextAt": "2026-12-19T09:04:37.575134+00:00",
+      "copyVersion": 2,
+      "status": "dispatch_pending",
+      "storyId": "major-ed2146b9ff0ac744a53e",
+      "issue": "issue-20261219t0835z",
+      "dispatchAt": "2026-12-19T08:34:37.575134+00:00"
     },
     "3260c59055ef7d21": {
       "lane": "source_review",
