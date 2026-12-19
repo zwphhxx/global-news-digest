@@ -1,0 +1,118 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261219t0413z",
+  "windowStart": "2026-12-19T03:14:00+00:00",
+  "windowEnd": "2026-12-19T04:13:00+00:00",
+  "publishedAt": "2026-12-19T04:13:56.602724+00:00",
+  "label": "12月19日 12:13",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 2,
+    "C": 3
+  },
+  "total": 5,
+  "story_ids": [
+    "brief-db9558501681412b",
+    "brief-5c681da0052cf429",
+    "brief-1169268bea83ed9d",
+    "brief-52f56aa4eed1597f",
+    "brief-556a892d20aafd8d"
+  ],
+  "stories": [
+    {
+      "title": "北领地多部作品获澳大利亚年度重要文学奖项",
+      "summary": "据ABC News 2026年12月19日报道，澳大利亚北领地多部作品今年获得重要文学奖项。Barry Jonsberg的小说《Darkest Night, Brightest Star》获澳大利亚儿童图书委员会年长读者年度图书奖。作者与当地文学界人士认为，独特地域经验和原住民故事增强了北领地作品的吸引力。",
+      "source": "ABC News",
+      "channel": "社会、文化与公共政策",
+      "region": "大洋洲",
+      "id": "brief-db9558501681412b",
+      "url": "https://www.abc.net.au/news/2026-12-19/nt-books-win-major-literary-awards-in-2026-nt-authors/107372354",
+      "level": "C",
+      "crossWindow": false,
+      "reportedAt": "2026-12-19T04:00:00+00:00",
+      "sources": [
+        {
+          "label": "ABC News",
+          "url": "https://www.abc.net.au/news/2026-12-19/nt-books-win-major-literary-awards-in-2026-nt-authors/107372354"
+        }
+      ]
+    },
+    {
+      "title": "新加坡多家企业通报网络安全事件",
+      "summary": "据CNA 2026年12月19日报道，新加坡当铺商MoneyMax正调查部分服务器遭未经授权访问事件，12月16日发现后已隔离服务器并聘请取证专家，尚待确认个人资料是否被访问。时尚品牌Beyond The Vines则通报第三方忠诚度计划服务商导致客户数据泄露，另有酒类商WhatsApp账户被入侵。",
+      "source": "CNA",
+      "channel": "商业与企业",
+      "region": "东南亚",
+      "id": "brief-5c681da0052cf429",
+      "url": "https://www.channelnewsasia.com/singapore/moneymax-beyond-vines-angra-wines-spirits-cybersecurity-6726696",
+      "level": "B",
+      "crossWindow": false,
+      "reportedAt": "2026-12-19T03:35:00+00:00",
+      "sources": [
+        {
+          "label": "CNA",
+          "url": "https://www.channelnewsasia.com/singapore/moneymax-beyond-vines-angra-wines-spirits-cybersecurity-6726696"
+        }
+      ]
+    },
+    {
+      "title": "Apps Lab为Googlebooks带来Linux应用与桌面浏览器",
+      "summary": "据The Verge 2026年12月19日报道，Google推出Apps Lab，让Googlebooks可安装并运行Linux版Chrome及桌面版Slack、Discord。用户现可切换多个Chrome配置文件、使用扩展和桌面标签栏，并将Linux版Chrome设为默认浏览器；应用可生成启动器图标，但其他桌面浏览器的运行表现仍待改善。",
+      "source": "The Verge",
+      "channel": "人工智能与软件",
+      "region": "全球",
+      "id": "brief-1169268bea83ed9d",
+      "url": "https://www.theverge.com/gadgets/1059753/googlebooks-linux-chrome-apps-lab",
+      "level": "B",
+      "crossWindow": true,
+      "reportedAt": "2026-12-18T23:47:42+00:00",
+      "sources": [
+        {
+          "label": "The Verge",
+          "url": "https://www.theverge.com/gadgets/1059753/googlebooks-linux-chrome-apps-lab"
+        }
+      ]
+    },
+    {
+      "title": "研究团队提出兼容后段制程的钙钛矿三维集成框架",
+      "summary": "据Semiconductor Engineering 2026年12月介绍，苏黎世联邦理工、Empa与埃默里大学团队在《自然·光子学》发表论文，提出兼容后段制程的制造框架，可把多通道钙钛矿光电器件垂直集成到主动读出背板上，为探测器、发光二极管和存储器提供紧凑三维集成路径。",
+      "source": "Semiconductor Engineering",
+      "channel": "半导体与先进制造",
+      "region": "全球",
+      "id": "brief-52f56aa4eed1597f",
+      "url": "https://semiengineering.com/beol-compatible-3d-integration-of-perovskite-optoelectronics-eth-zurich-empa-emory/",
+      "level": "C",
+      "crossWindow": true,
+      "reportedAt": "2026-12-18T23:39:30+00:00",
+      "sources": [
+        {
+          "label": "Semiconductor Engineering",
+          "url": "https://semiengineering.com/beol-compatible-3d-integration-of-perovskite-optoelectronics-eth-zurich-empa-emory/"
+        }
+      ]
+    },
+    {
+      "title": "Google与美光提出半导体根因分析多智能体框架",
+      "summary": "据Semiconductor Engineering 2026年12月介绍，Google与美光研究人员提出用于半导体制造根因分析的多智能体“证明者—验证者”框架，基于Google Agent Development Kit构建，旨在跨工序与设备遥测数据追溯异常来源，并缓解单遍大模型多步推理幻觉、长上下文退化及无法自验结论等问题。",
+      "source": "Semiconductor Engineering",
+      "channel": "半导体与先进制造",
+      "region": "全球",
+      "id": "brief-556a892d20aafd8d",
+      "url": "https://semiengineering.com/agentic-ai-for-root-cause-analysis-in-semiconductor-manufacturing-google-micron/",
+      "level": "C",
+      "crossWindow": true,
+      "reportedAt": "2026-12-18T23:20:02+00:00",
+      "sources": [
+        {
+          "label": "Semiconductor Engineering",
+          "url": "https://semiengineering.com/agentic-ai-for-root-cause-analysis-in-semiconductor-manufacturing-google-micron/"
+        }
+      ]
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 5
+  }
+}
