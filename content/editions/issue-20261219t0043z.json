@@ -1,0 +1,67 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261219t0043z",
+  "publishedAt": "2026-12-19T00:43:08.108029+00:00",
+  "windowStart": "2026-12-18T23:14:00+00:00",
+  "windowEnd": "2026-12-19T00:43:00+00:00",
+  "label": "12月19日 08:43",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 0,
+    "C": 1
+  },
+  "total": 1,
+  "story_ids": [
+    "major-7ad4246de635ba705246"
+  ],
+  "stories": [
+    {
+      "id": "major-7ad4246de635ba705246",
+      "title": "ABC采访登月直播技术员，回忆蜜罐溪站保障最初八分钟信号传输",
+      "summary": "据ABC Australia报道，ABC澳大利亚发布原创人物报道，86岁的前蜜罐溪跟踪站微波链路技术员安德鲁·麦基恩回忆，他当年专注保障阿波罗11号登月直播，无暇关注阿姆斯特朗迈出第一步。",
+      "channel": "社会、文化与公共政策",
+      "region": "澳大利亚",
+      "level": "C",
+      "source": "ABC Australia",
+      "url": "https://www.abc.net.au/news/2026-12-19/honeysuckle-creek-tracking-station-apollo-11-moon-landing-role/107455494",
+      "reportedAt": "2026-12-18T18:30:00+00:00",
+      "event": "2026-12-18",
+      "sources": [
+        {
+          "label": "ABC Australia",
+          "url": "https://www.abc.net.au/news/2026-12-19/honeysuckle-creek-tracking-station-apollo-11-moon-landing-role/107455494"
+        }
+      ],
+      "evidence": "麦基恩向ABC讲述其记录航天器数据的工作。报道说明，蜜罐溪站26米天线播出登月行走最初八分钟，随后美国国家航空航天局切换至帕克斯射电望远镜接收直播信号。",
+      "eventIdentity": {
+        "subject": "前蜜罐溪跟踪站技术员安德鲁·麦基恩",
+        "action": "接受ABC原创采访并回忆保障阿波罗11号登月直播的技术工作",
+        "date": "2026-12-18",
+        "sourceUrl": "https://www.abc.net.au/news/2026-12-19/honeysuckle-creek-tracking-station-apollo-11-moon-landing-role/107455494"
+      },
+      "background": "蜜罐溪站位于堪培拉西南，是美国国家航空航天局为1969年登月任务在澳大利亚设置的三个站点之一。该站于1981年关闭，遗址于2016年被列入遗产名录。",
+      "impactScope": "这是ABC对历史任务参与者的回顾性原创采访，主要新增个人经历与工作细节，并未披露新的航天任务、技术成果或改变既有登月史实。",
+      "sections": [
+        {
+          "title": "新增事实",
+          "paragraphs": [
+            "麦基恩向ABC讲述其记录航天器数据的工作。报道说明，蜜罐溪站26米天线播出登月行走最初八分钟，随后美国国家航空航天局切换至帕克斯射电望远镜接收直播信号。"
+          ]
+        },
+        {
+          "title": "背景与边界",
+          "paragraphs": [
+            "蜜罐溪站位于堪培拉西南，是美国国家航空航天局为1969年登月任务在澳大利亚设置的三个站点之一。该站于1981年关闭，遗址于2016年被列入遗产名录。",
+            "这是ABC对历史任务参与者的回顾性原创采访，主要新增个人经历与工作细节，并未披露新的航天任务、技术成果或改变既有登月史实。"
+          ]
+        }
+      ],
+      "crossWindow": true
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 1
+  }
+}
