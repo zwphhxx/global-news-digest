@@ -23,9 +23,9 @@
       "attempts": 2,
       "nextAt": "2026-12-18T01:58:31.524086+00:00",
       "copyVersion": 2,
-      "status": "retry",
+      "status": "expired_routine",
       "reason": "missing_official",
-      "lane": "source_review",
+      "lane": "expired_routine",
       "tier": "T1"
     },
     "daecdb2cff8034d3": {
@@ -66,5 +66,5 @@
     }
   },
   "focus": {},
-  "checkedAt": "2026-12-19T19:15:14.742054+00:00"
+  "checkedAt": "2026-12-19T20:14:44.025755+00:00"
 }
