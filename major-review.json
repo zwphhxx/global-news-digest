@@ -1,22 +1,81 @@
 {
   "test": false,
-  "batch": "50447551307",
+  "batch": "50453001345",
   "leads": [
+    {
+      "feed": "newscientist",
+      "url": "https://www.newscientist.com/article/2605378-the-latest-mathpocalypse-drop-is-a-new-low-for-responsible-scientific-disclosure/",
+      "title": "The latest mathpocalypse drop is a new low for responsible scientific disclosure",
+      "published": "2026-12-19T06:00:00+00:00",
+      "revised": false,
+      "id": "c2daaa9992169d40",
+      "reviewPriority": "A",
+      "batchSafe": true
+    },
+    {
+      "feed": "france24",
+      "url": "https://www.france24.com/en/americas/20261219-several-people-dead-and-many-missing-after-floods-in-ecuador",
+      "title": "Several dead and many missing after floods in Ecuador",
+      "published": "2026-12-19T05:58:46+00:00",
+      "revised": false,
+      "id": "b71d7d66f5f46757",
+      "reviewPriority": "S"
+    },
+    {
+      "feed": "australia-news",
+      "url": "https://www.abc.net.au/news/2026-12-19/barton-highway-double-fatal-calls-for-upgrades/107520016",
+      "title": "Two die in Barton Highway crash a day after renewed calls for upgrades",
+      "published": "2026-12-19T05:24:02+00:00",
+      "revised": false,
+      "id": "915d42a1ff1ac6e2",
+      "reviewPriority": "A"
+    },
+    {
+      "feed": "guardian-science",
+      "url": "https://www.theguardian.com/science/2026/dec/19/what-happened-next-six-people-on-their-life-changing-eclipse-experiences-from-marriage-to-giving-birth",
+      "title": "What happened next: six people on their life-changing eclipse experiences – from marriage to giving birth",
+      "published": "2026-12-19T05:00:27+00:00",
+      "revised": false,
+      "id": "348a8d8a307e93f4",
+      "reviewPriority": "A",
+      "batchSafe": true
+    },
+    {
+      "feed": "bbc-world",
+      "url": "https://www.bbc.co.uk/news/articles/cknv4v5pg1leo?at_medium=RSS&at_campaign=rss",
+      "title": "Fiji extends state of disaster as El Niño fuels severe drought",
+      "published": "2026-12-19T04:47:47+00:00",
+      "revised": false,
+      "id": "85a9cb64731de381",
+      "reviewPriority": "S"
+    },
     {
       "feed": "cna",
       "url": "https://www.channelnewsasia.com/asia/india-west-bengal-coal-mine-blast-6726721",
       "title": "Hopes fade for survivors of India coal mine blast with 42 dead",
       "published": "2026-12-19T04:40:35+00:00",
       "revised": false,
-      "id": "ab74867cc9213089"
+      "id": "ab74867cc9213089",
+      "reviewPriority": "S"
     },
     {
-      "feed": "canada-news",
-      "url": "https://www.cbc.ca/player/play/9.4236164?cmp=rss",
-      "title": "The National | Firefighters traumatized by CFB Wainwright rescue: Union",
-      "published": "2026-12-19T02:00:00+00:00",
-      "revised": true,
-      "id": "4f42d13e954402f0"
+      "feed": "france24-es",
+      "url": "https://www.france24.com/es/video/20261219-prohibir-a-afd-victimizar%C3%ADa-al-partido-de-extrema-derecha-alem%C3%A1n",
+      "title": "¿Prohibir a AfD victimizaría al partido de extrema derecha alemán?",
+      "published": "2026-12-19T02:41:15+00:00",
+      "revised": false,
+      "id": "c37b5b8815d0c839",
+      "reviewPriority": "A",
+      "batchSafe": true
+    },
+    {
+      "feed": "un",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169027",
+      "title": "Afghanistan: ‘More and more children are going to die’ as clinics close",
+      "published": "2026-12-18T12:00:00+00:00",
+      "revised": false,
+      "id": "2524337a4fb77af6",
+      "reviewPriority": "S"
     }
   ],
   "seen": [
@@ -1190,7 +1249,15 @@
     "637465432f9acef9",
     "d464d9e4f94d9f9a",
     "ab74867cc9213089",
-    "4f42d13e954402f0"
+    "4f42d13e954402f0",
+    "c2daaa9992169d40",
+    "b71d7d66f5f46757",
+    "915d42a1ff1ac6e2",
+    "348a8d8a307e93f4",
+    "85a9cb64731de381",
+    "ab74867cc9213089",
+    "c37b5b8815d0c839",
+    "2524337a4fb77af6"
   ],
   "focusSlots": [
     "2026-12-16T16:00:00+08:00",
