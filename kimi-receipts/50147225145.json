@@ -50,9 +50,9 @@
       "attempts": 1,
       "nextAt": "2026-12-17T21:11:13.078168+00:00",
       "copyVersion": 2,
-      "status": "retry",
+      "status": "expired_routine",
       "reason": "no_readable_originals",
-      "lane": "strict",
+      "lane": "expired_routine",
       "tier": "T2"
     },
     "01f5ace1845ce5e1": {
@@ -66,5 +66,5 @@
     }
   },
   "focus": {},
-  "checkedAt": "2026-12-19T18:39:10.101577+00:00"
+  "checkedAt": "2026-12-19T19:15:14.742054+00:00"
 }
