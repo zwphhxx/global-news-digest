@@ -1,0 +1,61 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261219t1714z",
+  "windowStart": "2026-12-19T15:13:00+00:00",
+  "windowEnd": "2026-12-19T17:14:00+00:00",
+  "publishedAt": "2026-12-19T17:14:00.096166+00:00",
+  "label": "12月20日 01:14",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 1,
+    "C": 1
+  },
+  "total": 2,
+  "story_ids": [
+    "brief-bc1b5d46072f8795",
+    "brief-769b4c36ec7853e5"
+  ],
+  "stories": [
+    {
+      "title": "谷歌又一名工程师因人工智能安全担忧辞职",
+      "summary": "据CBC News2026年12月19日报道，谷歌可解释性团队前负责人尼尔·南达宣布辞职，认为模型能力提升过快，安全研究难以跟上。他此前领导该团队三年，并呼吁放慢开发、加快安全研究；其离职紧随在谷歌工作14年的杰夫·克林纳之后。",
+      "source": "CBC News",
+      "channel": "人工智能与软件",
+      "region": "北美",
+      "id": "brief-bc1b5d46072f8795",
+      "url": "https://www.cbc.ca/news/world/google-engineers-resign-over-ai-concerns-9.7468800?cmp=rss",
+      "level": "B",
+      "crossWindow": false,
+      "reportedAt": "2026-12-19T17:04:40+00:00",
+      "sources": [
+        {
+          "label": "CBC News",
+          "url": "https://www.cbc.ca/news/world/google-engineers-resign-over-ai-concerns-9.7468800?cmp=rss"
+        }
+      ]
+    },
+    {
+      "title": "勒沃库森4比1胜法兰克福，六连胜后暂登德甲榜首",
+      "summary": "据Channel NewsAsia2026年12月19日报道，勒沃库森在德甲主场4比1击败十人法兰克福，取得联赛六连胜，以31分暂登榜首，领先多特蒙德1分。阿方索·莫雷拉第11和第88分钟破门，希克第83分钟罚入点球，特拉在补时阶段建功。",
+      "source": "Channel NewsAsia",
+      "channel": "社会、文化与公共政策",
+      "region": "德国",
+      "id": "brief-769b4c36ec7853e5",
+      "url": "https://www.channelnewsasia.com/sport/leverkusen-cruise-past-10-man-frankfurt-4-1-take-over-bundesliga-lead-6727321",
+      "level": "C",
+      "crossWindow": false,
+      "reportedAt": "2026-12-19T16:52:28+00:00",
+      "sources": [
+        {
+          "label": "Channel NewsAsia",
+          "url": "https://www.channelnewsasia.com/sport/leverkusen-cruise-past-10-man-frankfurt-4-1-take-over-bundesliga-lead-6727321"
+        }
+      ]
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 2
+  }
+}
