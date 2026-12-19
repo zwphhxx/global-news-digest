@@ -1,0 +1,61 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261219t2013z",
+  "windowStart": "2026-12-19T19:14:00+00:00",
+  "windowEnd": "2026-12-19T20:13:00+00:00",
+  "publishedAt": "2026-12-19T20:13:34.031545+00:00",
+  "label": "12月20日 04:13",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 2,
+    "C": 0
+  },
+  "total": 2,
+  "story_ids": [
+    "brief-d893d73db87377f7",
+    "brief-e6bf2665b2c4a5ce"
+  ],
+  "stories": [
+    {
+      "title": "艾伯塔省长为测试系统使用真实数据辩护，受影响者将获信用监测",
+      "summary": "加拿大广播公司报道（原文未标注日期）：艾伯塔省长丹妮尔·史密斯为政府在遭网络攻击的测试系统中混用真实与虚构数据辩护。官方尚未确认受影响人数，将联系信息被访问者，并提供Equifax和TransUnion信用监测；专家建议启用银行和欺诈提醒。",
+      "source": "CBC News",
+      "channel": "社会、文化与公共政策",
+      "region": "北美",
+      "id": "brief-d893d73db87377f7",
+      "url": "https://www.cbc.ca/news/canada/calgary/alberta-cyberattack-credit-monitoring-data-9.7468879?cmp=rss",
+      "level": "B",
+      "crossWindow": false,
+      "reportedAt": "2026-12-19T19:37:02+00:00",
+      "sources": [
+        {
+          "label": "CBC News",
+          "url": "https://www.cbc.ca/news/canada/calgary/alberta-cyberattack-credit-monitoring-data-9.7468879?cmp=rss"
+        }
+      ]
+    },
+    {
+      "title": "威尔士结束20年来最长干旱，部分地区仍需恢复",
+      "summary": "英国广播公司报道（原文未标注日期）：威尔士东北部与上塞文流域转入干旱恢复，西北部恢复正常，持续148天的干旱状态至此结束。自然资源威尔士称，近期降雨改善水文指标，但部分地下水位仍偏低，环境、农业等后续影响可能持续。",
+      "source": "BBC",
+      "channel": "环境与气候",
+      "region": "英国",
+      "id": "brief-e6bf2665b2c4a5ce",
+      "url": "https://www.bbc.co.uk/news/articles/cqy7r7jmyjp3o?at_medium=RSS&at_campaign=rss",
+      "level": "B",
+      "crossWindow": false,
+      "reportedAt": "2026-12-19T19:17:14+00:00",
+      "sources": [
+        {
+          "label": "BBC",
+          "url": "https://www.bbc.co.uk/news/articles/cqy7r7jmyjp3o?at_medium=RSS&at_campaign=rss"
+        }
+      ]
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 2
+  }
+}
