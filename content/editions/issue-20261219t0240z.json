@@ -1,0 +1,67 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261219t0240z",
+  "publishedAt": "2026-12-19T02:40:02.579025+00:00",
+  "windowStart": "2026-12-19T02:01:00+00:00",
+  "windowEnd": "2026-12-19T02:40:00+00:00",
+  "label": "12月19日 10:40",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 1,
+    "C": 0
+  },
+  "total": 1,
+  "story_ids": [
+    "major-a0ec3cdd0193d10f4e33"
+  ],
+  "stories": [
+    {
+      "id": "major-a0ec3cdd0193d10f4e33",
+      "title": "法国24报道纳米比亚三座主要水坝蓄水仅40%，当局准备收紧限水",
+      "summary": "据France 24报道，法国24地面团队报道，纳米比亚首都温得和克所在地区三座主要水坝合计蓄水仅为库容的40%，当局正准备进一步收紧用水限制。",
+      "channel": "环境与气候",
+      "region": "纳米比亚温得和克",
+      "level": "B",
+      "source": "France 24",
+      "url": "https://www.france24.com/en/video/20261218-water-crisis-in-namibia-dwindling-dams-and-el-nino-push-toward-stricter-rationing",
+      "reportedAt": "2026-12-18T15:50:58+00:00",
+      "event": "2026-12-18",
+      "sources": [
+        {
+          "label": "France 24",
+          "url": "https://www.france24.com/en/video/20261218-water-crisis-in-namibia-dwindling-dams-and-el-nino-push-toward-stricter-rationing"
+        }
+      ],
+      "evidence": "据France 24于2026年12月18日发布的地面报道，温得和克地区三座主要水坝合计蓄水量约为总库容的40%，当地当局正准备加强限水措施。",
+      "eventIdentity": {
+        "subject": "纳米比亚温得和克地区供水与主要水坝",
+        "action": "France 24报道三座主要水坝合计蓄水仅40%，当地当局准备收紧用水限制",
+        "date": "2026-12-18",
+        "sourceUrl": "https://www.france24.com/en/video/20261218-water-crisis-in-namibia-dwindling-dams-and-el-nino-push-toward-stricter-rationing"
+      },
+      "background": "报道将当前供水压力置于纳米比亚长期干旱和缺水背景之下，并介绍该国已形成多项应对水资源短缺的策略，厄尔尼诺被列为可能加重压力的因素。",
+      "impactScope": "水坝40%为报道所述口径，正文未附水利部门原始数据；报道未给出限水措施生效时间及具体细则，厄尔尼诺影响仍属可能性而非既成事实。",
+      "sections": [
+        {
+          "title": "新增事实",
+          "paragraphs": [
+            "据France 24于2026年12月18日发布的地面报道，温得和克地区三座主要水坝合计蓄水量约为总库容的40%，当地当局正准备加强限水措施。"
+          ]
+        },
+        {
+          "title": "背景与边界",
+          "paragraphs": [
+            "报道将当前供水压力置于纳米比亚长期干旱和缺水背景之下，并介绍该国已形成多项应对水资源短缺的策略，厄尔尼诺被列为可能加重压力的因素。",
+            "水坝40%为报道所述口径，正文未附水利部门原始数据；报道未给出限水措施生效时间及具体细则，厄尔尼诺影响仍属可能性而非既成事实。"
+          ]
+        }
+      ],
+      "crossWindow": true
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 1
+  }
+}
