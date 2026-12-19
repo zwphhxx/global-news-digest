@@ -1,32 +1,61 @@
 {
   "test": false,
-  "batch": "50497386496",
+  "batch": "50503384928",
   "leads": [
     {
-      "feed": "france24",
-      "url": "https://www.france24.com/en/france-deploys-police-and-imposes-restrictions-ahead-of-cost-of-living-protests",
-      "title": "France deploys police and imposes restrictions ahead of cost of living protests",
-      "published": "2026-12-19T14:08:11+00:00",
+      "feed": "bbc-world",
+      "url": "https://www.bbc.co.uk/news/articles/ck1wrwzzd1vxo?at_medium=RSS&at_campaign=rss",
+      "title": "Romania accuses Russia of attacking three cargo ships in Nato country's waters",
+      "published": "2026-12-19T15:05:05+00:00",
       "revised": false,
-      "id": "aae22a80f401953a",
+      "id": "d4d299a5fe2315f5",
+      "reviewPriority": "S"
+    },
+    {
+      "feed": "verge",
+      "url": "https://www.theverge.com/podcast/1059120/ai-backlash-2026-anthropic-openai-jensen-huang-nvidia-year-end-review",
+      "title": "The year AI got better, and the backlash got worse",
+      "published": "2026-12-19T15:00:00+00:00",
+      "revised": false,
+      "id": "a077186f78fc98de",
+      "reviewPriority": "A",
+      "batchSafe": true
+    },
+    {
+      "feed": "cna",
+      "url": "https://www.channelnewsasia.com/world/italy-lampedusa-shipwreck-migrants-death-toll-19-6727236",
+      "title": "Death toll in Lampedusa shipwreck rises to 19",
+      "published": "2026-12-19T14:59:00+00:00",
+      "revised": false,
+      "id": "1407330267ea33a2",
       "reviewPriority": "A"
     },
     {
-      "feed": "france24",
-      "url": "https://www.france24.com/en/displaced-families-face-flooding-and-risk-of-disease-in-gaza",
-      "title": "War in Gaza: Displaced families face flooding and risk of disease",
-      "published": "2026-12-19T14:03:30+00:00",
+      "feed": "france24-es",
+      "url": "https://www.france24.com/es/am%C3%A9rica-latina/20261219-argentina-a-25-a%C3%B1os-del-corralito-la-desconfianza-bancaria-sigue-siendo-una-de-las-secuelas-de-la-crisis-de-2001",
+      "title": "Argentina: a 25 años del corralito, la desconfianza bancaria sigue siendo una de las secuelas de la crisis de 2001",
+      "published": "2026-12-19T14:49:32+00:00",
       "revised": false,
-      "id": "b2857d7a881f094b",
+      "id": "8d5f11fd27a1e5e2",
+      "reviewPriority": "A",
+      "batchSafe": true
+    },
+    {
+      "feed": "france24-es",
+      "url": "https://www.france24.com/es/video/20261219-francia-se-prepara-para-nuevas-protestas-comercios-cierran-y-despliegan-70-000-polic%C3%ADas",
+      "title": "Francia se prepara para nuevas protestas: comercios cierran y despliegan 70.000 policías",
+      "published": "2026-12-19T14:37:33+00:00",
+      "revised": false,
+      "id": "59a408aebf6c4260",
       "reviewPriority": "A"
     },
     {
-      "feed": "france24",
-      "url": "https://www.france24.com/en/fresh-nationwide-protests-in-france-thousands-of-police-officers-deployed",
-      "title": "Fresh nationwide protests in France, thousands of police officers deployed",
-      "published": "2026-12-19T13:47:07+00:00",
+      "feed": "cna",
+      "url": "https://www.channelnewsasia.com/world/spain-renfe-cyberattack-state-rail-operator-6727191",
+      "title": "Spain's rail operator hit by cyberattack",
+      "published": "2026-12-19T14:21:00+00:00",
       "revised": false,
-      "id": "121cbacb4b27a149",
+      "id": "0ebfb4e1a7c9fb49",
       "reviewPriority": "A"
     }
   ],
@@ -1241,7 +1270,13 @@
     "6efd8ab4e30dad3c",
     "aae22a80f401953a",
     "b2857d7a881f094b",
-    "121cbacb4b27a149"
+    "121cbacb4b27a149",
+    "d4d299a5fe2315f5",
+    "a077186f78fc98de",
+    "1407330267ea33a2",
+    "8d5f11fd27a1e5e2",
+    "59a408aebf6c4260",
+    "0ebfb4e1a7c9fb49"
   ],
   "focusSlots": [
     "2026-12-16T16:00:00+08:00",
@@ -1250,6 +1285,71 @@
     "2026-12-17T23:00:00+08:00",
     "2026-12-18T16:00:00+08:00",
     "2026-12-18T23:00:00+08:00",
-    "2026-12-19T16:00:00+08:00"
-  ]
+    "2026-12-19T16:00:00+08:00",
+    "2026-12-19T23:00:00+08:00"
+  ],
+  "focus": {
+    "schema": "GND_FOCUS_V1",
+    "slots": [
+      "2026-12-19T23:00:00+08:00"
+    ],
+    "plannedFrom": "2026-12-19T16:00:00+08:00",
+    "asOf": "2026-12-19T15:12:46.830774+00:00",
+    "inboxAsOf": "2026-12-19T15:12:46.830774+00:00",
+    "reasons": [
+      "independent_incremental_check_required",
+      "source_coverage_gaps"
+    ],
+    "scopes": {
+      "分频道": [
+        "国际外交",
+        "战争安全",
+        "宏观",
+        "资本市场",
+        "商业企业",
+        "AI与软件",
+        "半导体与先进制造",
+        "能源与商品",
+        "科学前沿",
+        "医学与生命科学",
+        "环境与气候",
+        "社会与公共政策"
+      ],
+      "分地区": [
+        "全球",
+        "中国",
+        "北美",
+        "欧洲",
+        "日韩",
+        "东南亚",
+        "南亚",
+        "中东",
+        "非洲",
+        "拉美",
+        "大洋洲"
+      ],
+      "中国大陆三线": [
+        "政策",
+        "财经",
+        "民生与公共安全"
+      ]
+    },
+    "uncoveredScopes": {
+      "分频道": [
+        "能源与商品"
+      ],
+      "分地区": [],
+      "中国大陆三线": [
+        "政策",
+        "财经",
+        "民生与公共安全"
+      ]
+    },
+    "failedFeeds": {
+      "eia": "fetch_failed"
+    },
+    "priorityCount": 25,
+    "fallback": false,
+    "independentCoverageVerified": false
+  }
 }
