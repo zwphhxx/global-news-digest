@@ -1,43 +1,61 @@
 {
   "test": false,
-  "batch": "50521995319",
+  "batch": "50528259972",
   "leads": [
     {
-      "feed": "australia-news",
-      "url": "https://www.abc.net.au/news/2026-12-20/australians-urged-to-prepare-for-cyber-attack-disruptions/107497258",
-      "title": "How to prepare for a crisis when cyber attacks clear supermarket shelves",
-      "published": "2026-12-19T18:00:00+00:00",
+      "feed": "bbc-world-latin_america",
+      "url": "https://www.bbc.co.uk/news/articles/cm8686eyen6vo?at_medium=RSS&at_campaign=rss",
+      "title": "Anglo American copper mine in Chile ordered to suspend operations after spill",
+      "published": "2026-12-19T19:07:20+00:00",
       "revised": false,
-      "id": "0659db76def1091c",
-      "reviewPriority": "A",
-      "batchSafe": true
+      "id": "2e74b245d747babd",
+      "reviewPriority": "A"
     },
     {
-      "feed": "canada-news",
-      "url": "https://www.cbc.ca/news/canada/aklavik-nwt-power-outage-9.7468831?cmp=rss",
-      "title": "Flight headed to Aklavik, N.W.T., to fix power after 2-day outage",
-      "published": "2026-12-19T17:49:14+00:00",
+      "feed": "france24",
+      "url": "https://www.france24.com/en/middle-east/20261219-nepal-syria-demand-independent-un-probe-of-israeli-strike-that-killed-four-peacekeepers",
+      "title": "Nepal, Syria demand independent UN probe of Israeli strike that killed four peacekeepers",
+      "published": "2026-12-19T18:57:38+00:00",
       "revised": false,
-      "id": "fd25a2fe400c418e",
+      "id": "8dd809e43370e731",
+      "reviewPriority": "A"
+    },
+    {
+      "feed": "australia-news",
+      "url": "https://www.abc.net.au/news/2026-12-20/romania-blames-russia-for-black-sea-drone-strikes-on-ships/107520838",
+      "title": "Romania blames Russia for Black Sea drone strikes on ships",
+      "published": "2026-12-19T18:51:13+00:00",
+      "revised": false,
+      "id": "0f6082e3ace12440",
+      "reviewPriority": "S"
+    },
+    {
+      "feed": "france24",
+      "url": "https://www.france24.com/en/france/20261219-live-france-70-000-police-gendarmes-protests-october-17-unrest-demonstrations-cost-of-living-students",
+      "title": "🔴 Live: 73,000 people take to the streets across France amid high police presence",
+      "published": "2026-12-19T18:25:32+00:00",
+      "revised": true,
+      "id": "c4474079d7c4bb58",
       "reviewPriority": "A"
     },
     {
       "feed": "cna",
-      "url": "https://www.channelnewsasia.com/world/six-killed-bangladesh-protest-sheikh-hasina-6727341",
-      "title": "Six killed in Bangladesh as supporters of former PM Hasina clash with security forces",
-      "published": "2026-12-19T17:27:48+00:00",
+      "url": "https://www.channelnewsasia.com/world/nepal-demand-accountability-peacekeeper-killing-syria-6727356",
+      "title": "Nepal FM demands 'full accountability' for peacekeepers' killing",
+      "published": "2026-12-19T18:15:31+00:00",
       "revised": false,
-      "id": "d564aa9e4720fec2",
-      "reviewPriority": "S"
+      "id": "ac63c5810ba8697f",
+      "reviewPriority": "A"
     },
     {
-      "feed": "eu",
-      "url": "https://ec.europa.eu/commission/presscorner/detail/en/statement_26_2887",
-      "title": "Statement by President von der Leyen on the attacks by Russia on commercial vessels in the Black sea",
-      "published": "2026-12-19T14:10:22+00:00",
+      "feed": "un",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169022",
+      "title": "Deepfakes: When proving the truth becomes harder than creating a lie",
+      "published": "2026-12-19T12:00:00+00:00",
       "revised": false,
-      "id": "0f87f960b20c0ddb",
-      "reviewPriority": "S"
+      "id": "2d8f7da674f803c0",
+      "reviewPriority": "A",
+      "batchSafe": true
     }
   ],
   "seen": [
@@ -1278,7 +1296,13 @@
     "0659db76def1091c",
     "fd25a2fe400c418e",
     "d564aa9e4720fec2",
-    "0f87f960b20c0ddb"
+    "0f87f960b20c0ddb",
+    "2e74b245d747babd",
+    "8dd809e43370e731",
+    "0f6082e3ace12440",
+    "c4474079d7c4bb58",
+    "ac63c5810ba8697f",
+    "2d8f7da674f803c0"
   ],
   "focusSlots": [
     "2026-12-16T16:00:00+08:00",
