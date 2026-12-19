@@ -1,0 +1,67 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261219t1429z",
+  "publishedAt": "2026-12-19T14:29:47.259450+00:00",
+  "windowStart": "2026-12-19T14:14:00+00:00",
+  "windowEnd": "2026-12-19T14:29:00+00:00",
+  "label": "12月19日 22:29",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 0,
+    "C": 1
+  },
+  "total": 1,
+  "story_ids": [
+    "major-fa9f1db169fa9958e6ce"
+  ],
+  "stories": [
+    {
+      "id": "major-fa9f1db169fa9958e6ce",
+      "title": "英国布里斯托慈善机构用回收材料开办圣诞装饰工作坊",
+      "summary": "据BBC报道，BBC报道，英国布里斯托慈善机构The Children's Scrapstore今年面向儿童和家庭开设工作坊，指导参与者利用废弃材料制作圣诞装饰。",
+      "channel": "社会、文化与公共政策",
+      "region": "英国布里斯托",
+      "level": "C",
+      "source": "BBC",
+      "url": "https://www.bbc.co.uk/news/articles/cw0k6zjv51v8o?at_medium=RSS&at_campaign=rss",
+      "reportedAt": "2026-12-19T07:15:33.571000+00:00",
+      "event": "2026-12-19",
+      "sources": [
+        {
+          "label": "BBC",
+          "url": "https://www.bbc.co.uk/news/articles/cw0k6zjv51v8o?at_medium=RSS&at_campaign=rss"
+        }
+      ],
+      "evidence": "该机构今年举办了儿童和家庭工作坊，使用回收废料制作圣诞装饰，为闲置材料提供再利用途径。",
+      "eventIdentity": {
+        "subject": "The Children's Scrapstore",
+        "action": "开设回收材料圣诞装饰工作坊",
+        "date": "2026-12-19",
+        "sourceUrl": "https://www.bbc.co.uk/news/articles/cw0k6zjv51v8o?at_medium=RSS&at_campaign=rss"
+      },
+      "background": "该机构收集企业不再需要的材料，将其转化为价格较低的艺术、手工和游戏资源，并通过工作坊推广材料再利用。",
+      "impactScope": "报道未披露工作坊场次、参与人数及实际废弃物减量，相关内容主要反映地方实践，不能据此推断全英普遍趋势。",
+      "sections": [
+        {
+          "title": "新增事实",
+          "paragraphs": [
+            "该机构今年举办了儿童和家庭工作坊，使用回收废料制作圣诞装饰，为闲置材料提供再利用途径。"
+          ]
+        },
+        {
+          "title": "背景与边界",
+          "paragraphs": [
+            "该机构收集企业不再需要的材料，将其转化为价格较低的艺术、手工和游戏资源，并通过工作坊推广材料再利用。",
+            "报道未披露工作坊场次、参与人数及实际废弃物减量，相关内容主要反映地方实践，不能据此推断全英普遍趋势。"
+          ]
+        }
+      ],
+      "crossWindow": true
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 1
+  }
+}
