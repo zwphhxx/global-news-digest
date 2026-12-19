@@ -36,7 +36,12 @@
     },
     "637465432f9acef9": {
       "lane": "priority",
-      "tier": "T1"
+      "tier": "T1",
+      "attempts": 1,
+      "nextAt": "2026-12-19T09:04:37.575134+00:00",
+      "copyVersion": 2,
+      "status": "retry",
+      "reason": "RuntimeError"
     },
     "d464d9e4f94d9f9a": {
       "lane": "strict",
@@ -49,5 +54,5 @@
     }
   },
   "focus": {},
-  "checkedAt": "2026-12-19T07:48:53.525923+00:00"
+  "checkedAt": "2026-12-19T08:34:37.575134+00:00"
 }
