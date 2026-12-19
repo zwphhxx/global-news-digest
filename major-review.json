@@ -1,24 +1,34 @@
 {
   "test": false,
-  "batch": "50515750117",
+  "batch": "50521995319",
   "leads": [
     {
-      "feed": "cna",
-      "url": "https://www.channelnewsasia.com/world/romania-accuses-russia-black-sea-attack-6727316",
-      "title": "Romania accuses Russia over Black Sea drone attacks on ships",
-      "published": "2026-12-19T17:05:31+00:00",
+      "feed": "australia-news",
+      "url": "https://www.abc.net.au/news/2026-12-20/australians-urged-to-prepare-for-cyber-attack-disruptions/107497258",
+      "title": "How to prepare for a crisis when cyber attacks clear supermarket shelves",
+      "published": "2026-12-19T18:00:00+00:00",
       "revised": false,
-      "id": "d96b088a8d43bab9",
-      "reviewPriority": "S"
+      "id": "0659db76def1091c",
+      "reviewPriority": "A",
+      "batchSafe": true
     },
     {
-      "feed": "france24-es",
-      "url": "https://www.france24.com/es/video/20261219-hait%C3%AD-despiden-a-dos-soldados-salvadore%C3%B1os-mientras-contin%C3%BAan-los-combates-en-puerto-pr%C3%ADncipe",
-      "title": "Haití: despiden a dos soldados salvadoreños mientras continúan los combates en Puerto Príncipe",
-      "published": "2026-12-19T16:51:56+00:00",
+      "feed": "canada-news",
+      "url": "https://www.cbc.ca/news/canada/aklavik-nwt-power-outage-9.7468831?cmp=rss",
+      "title": "Flight headed to Aklavik, N.W.T., to fix power after 2-day outage",
+      "published": "2026-12-19T17:49:14+00:00",
       "revised": false,
-      "id": "023afc6e158d9c05",
+      "id": "fd25a2fe400c418e",
       "reviewPriority": "A"
+    },
+    {
+      "feed": "cna",
+      "url": "https://www.channelnewsasia.com/world/six-killed-bangladesh-protest-sheikh-hasina-6727341",
+      "title": "Six killed in Bangladesh as supporters of former PM Hasina clash with security forces",
+      "published": "2026-12-19T17:27:48+00:00",
+      "revised": false,
+      "id": "d564aa9e4720fec2",
+      "reviewPriority": "S"
     },
     {
       "feed": "eu",
@@ -27,7 +37,7 @@
       "published": "2026-12-19T14:10:22+00:00",
       "revised": false,
       "id": "0f87f960b20c0ddb",
-      "reviewPriority": "A"
+      "reviewPriority": "S"
     }
   ],
   "seen": [
@@ -1264,6 +1274,10 @@
     "bf3930c04199af9a",
     "d96b088a8d43bab9",
     "023afc6e158d9c05",
+    "0f87f960b20c0ddb",
+    "0659db76def1091c",
+    "fd25a2fe400c418e",
+    "d564aa9e4720fec2",
     "0f87f960b20c0ddb"
   ],
   "focusSlots": [
