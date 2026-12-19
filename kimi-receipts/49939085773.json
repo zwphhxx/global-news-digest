@@ -12,9 +12,9 @@
     "114a49a936f6a3de": {
       "attempts": 2,
       "nextAt": "2026-12-17T05:00:28.556513+00:00",
-      "status": "retry",
+      "status": "expired_routine",
       "reason": "search_no_completed_sources",
-      "lane": "source_review",
+      "lane": "expired_routine",
       "tier": "T1"
     },
     "e87818b5cbad5932": {
@@ -71,5 +71,5 @@
     }
   },
   "focus": {},
-  "checkedAt": "2026-12-18T03:30:45.229688+00:00"
+  "checkedAt": "2026-12-19T00:14:58.248446+00:00"
 }
