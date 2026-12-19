@@ -22,10 +22,10 @@
     "d5915ef4532004bb": {
       "attempts": 2,
       "nextAt": "2026-12-18T04:14:40.136726+00:00",
-      "status": "retry",
+      "status": "expired_routine",
       "reason": "missing_official",
       "copyVersion": 2,
-      "lane": "source_review",
+      "lane": "expired_routine",
       "tier": "T1"
     },
     "511237dd3721b973": {
@@ -39,5 +39,5 @@
     }
   },
   "focus": {},
-  "checkedAt": "2026-12-18T03:30:45.229688+00:00"
+  "checkedAt": "2026-12-19T01:14:50.824743+00:00"
 }
