@@ -1,7 +1,73 @@
 {
   "test": false,
-  "batch": "50623521843",
+  "batch": "50629659799",
   "leads": [
+    {
+      "feed": "guardian-science",
+      "url": "https://www.theguardian.com/us-news/2026/dec/21/sports-athletes-moon-landing-conspiracy-theory",
+      "title": "‘Mom, there’s no way’: why do some pro athletes think the US moon landing was fake?",
+      "published": "2026-12-20T13:00:07+00:00",
+      "revised": false,
+      "id": "7ab43e7a514ae0b0",
+      "reviewPriority": "A",
+      "batchSafe": true
+    },
+    {
+      "feed": "verge",
+      "url": "https://www.theverge.com/column/1057494/car-dependency-trump-mass-transit",
+      "title": "The US is supercharging car dependency",
+      "published": "2026-12-20T13:00:00+00:00",
+      "revised": false,
+      "id": "f10cdb5d9781640c",
+      "reviewPriority": "A",
+      "batchSafe": true
+    },
+    {
+      "feed": "australia-news",
+      "url": "https://www.abc.net.au/news/2026-12-20/anti-government-hezbollah-rallies-erupt-beirut-lebanon/107522090",
+      "title": "Hezbollah supporters in stage biggest anti-government protests in Beirut",
+      "published": "2026-12-20T12:52:08+00:00",
+      "revised": false,
+      "id": "c56646bdb2013086",
+      "reviewPriority": "A"
+    },
+    {
+      "feed": "australia-news",
+      "url": "https://www.abc.net.au/news/2026-12-20/trillion-dollar-defence-bill-fails-us-senate/107522076",
+      "title": "Defence bill fails to pass US Senate, despite last-minute Republican push",
+      "published": "2026-12-20T12:24:17+00:00",
+      "revised": false,
+      "id": "1147288e8e5016fc",
+      "reviewPriority": "A"
+    },
+    {
+      "feed": "cna",
+      "url": "https://www.channelnewsasia.com/business/cyberattack-disrupts-libyan-state-websites-6727971",
+      "title": "Cyberattack disrupts Libyan state websites",
+      "published": "2026-12-20T12:18:34+00:00",
+      "revised": false,
+      "id": "03b1e92b863be13a",
+      "reviewPriority": "A"
+    },
+    {
+      "feed": "ars",
+      "url": "https://arstechnica.com/science/2026/12/what-drove-2026s-extraordinary-heat-and-storms-el-nino-is-only-part-of-the-answer/",
+      "title": "What drove 2026’s extraordinary heat and storms? El Niño is only part of the answer.",
+      "published": "2026-12-20T12:05:36+00:00",
+      "revised": false,
+      "id": "c50df3ec948c9e90",
+      "reviewPriority": "A",
+      "batchSafe": true
+    },
+    {
+      "feed": "cna",
+      "url": "https://www.channelnewsasia.com/business/openai-faces-harsher-demands-lenders-ft-reports-6727936",
+      "title": "OpenAI faces harsher demands from lenders, FT reports",
+      "published": "2026-12-20T12:03:22+00:00",
+      "revised": false,
+      "id": "1cf0c5915aa4efd9",
+      "reviewPriority": "A"
+    },
     {
       "feed": "guardian-science",
       "url": "https://www.theguardian.com/us-news/2026/dec/20/fda-approves-clinical-trial-cancer-bleach",
@@ -9,25 +75,46 @@
       "published": "2026-12-20T12:00:10+00:00",
       "revised": false,
       "id": "9a034044da9d5572",
+      "reviewPriority": "S"
+    },
+    {
+      "feed": "bbc-world",
+      "url": "https://www.bbc.co.uk/news/articles/cqp9d9l7lxr5o?at_medium=RSS&at_campaign=rss",
+      "title": "Israeli PM Eisenkot says government 'will not surrender' as protests turn violent",
+      "published": "2026-12-20T11:14:22+00:00",
+      "revised": true,
+      "id": "106199f76db2b599",
       "reviewPriority": "A"
     },
     {
-      "feed": "cna",
-      "url": "https://www.channelnewsasia.com/asia/pakistan-and-india-in-diplomatic-spat-over-border-killing-6727896",
-      "title": "Pakistan and India in diplomatic spat over border killing",
-      "published": "2026-12-20T11:47:00+00:00",
+      "feed": "npr",
+      "url": "https://www.npr.org/2026/12/20/nx-s1-6043192/nonvoting-members-congress",
+      "title": "4 million Americans have no vote in Congress. Who represents them?",
+      "published": "2026-12-20T10:00:00+00:00",
       "revised": false,
-      "id": "de3c5c2cd333b14d",
-      "reviewPriority": "A"
+      "id": "2771b46878ee2474",
+      "reviewPriority": "A",
+      "batchSafe": true
     },
     {
-      "feed": "france24",
-      "url": "https://www.france24.com/en/73-000-people-rallied-across-france-amid-heavy-police-presence",
-      "title": "73,000 people rallied across France amid heavy police presence",
-      "published": "2026-12-20T11:11:09+00:00",
+      "feed": "npr",
+      "url": "https://www.npr.org/2026/12/20/nx-s1-6082814/what-to-know-about-trump-accounts-and-its-1-000-gift",
+      "title": "What to know about Trump Accounts — and its $1,000 gift",
+      "published": "2026-12-20T10:00:00+00:00",
       "revised": false,
-      "id": "22e92ad290810a40",
-      "reviewPriority": "A"
+      "id": "1814f23a8005e42d",
+      "reviewPriority": "A",
+      "batchSafe": true
+    },
+    {
+      "feed": "canada-news",
+      "url": "https://www.cbc.ca/news/politics/carney-sheinbaum-lula-carney-analysis-9.7466437?cmp=rss",
+      "title": "Canada-Brazil-Mexico partnership puts very different players on 1 team",
+      "published": "2026-12-20T09:00:00+00:00",
+      "revised": false,
+      "id": "a1fde9076e03047b",
+      "reviewPriority": "A",
+      "batchSafe": true
     }
   ],
   "seen": [
@@ -1357,7 +1444,19 @@
     "4cca9da01f3b7b18",
     "9a034044da9d5572",
     "de3c5c2cd333b14d",
-    "22e92ad290810a40"
+    "22e92ad290810a40",
+    "7ab43e7a514ae0b0",
+    "f10cdb5d9781640c",
+    "c56646bdb2013086",
+    "1147288e8e5016fc",
+    "03b1e92b863be13a",
+    "c50df3ec948c9e90",
+    "1cf0c5915aa4efd9",
+    "9a034044da9d5572",
+    "106199f76db2b599",
+    "2771b46878ee2474",
+    "1814f23a8005e42d",
+    "a1fde9076e03047b"
   ],
   "focusSlots": [
     "2026-12-16T16:00:00+08:00",
