@@ -1,0 +1,67 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261220t0614z",
+  "publishedAt": "2026-12-20T06:14:46.415021+00:00",
+  "windowStart": "2026-12-20T05:45:00+00:00",
+  "windowEnd": "2026-12-20T06:14:00+00:00",
+  "label": "12月20日 14:14",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 0,
+    "C": 1
+  },
+  "total": 1,
+  "story_ids": [
+    "major-fa1a8a4339e85bbca388"
+  ],
+  "stories": [
+    {
+      "id": "major-fa1a8a4339e85bbca388",
+      "title": "研究发现鸟鸣与人类语言具有相似节奏模式",
+      "summary": "据BBC报道，BBC报道，麦吉尔大学与帝国理工学院研究人员在《科学》期刊发表研究，发现鸟鸣与人类语言在短语结尾和节奏组织上存在相似模式。",
+      "channel": "科学与前沿技术",
+      "region": "国际",
+      "level": "C",
+      "source": "BBC",
+      "url": "https://www.bbc.co.uk/news/articles/c933gxxexlkpo?at_medium=RSS&at_campaign=rss",
+      "reportedAt": "2026-12-20T00:17:49.119000+00:00",
+      "event": "2026-12-20",
+      "sources": [
+        {
+          "label": "BBC",
+          "url": "https://www.bbc.co.uk/news/articles/c933gxxexlkpo?at_medium=RSS&at_campaign=rss"
+        }
+      ],
+      "evidence": "研究覆盖多种语言和文化，发现人类与鸟类都倾向以较长音节结束短语，并以规律、可预测的节奏组织句子或鸣唱，先天鸣叫的鸟类也呈现类似特征。",
+      "eventIdentity": {
+        "subject": "麦吉尔大学与帝国理工学院研究团队",
+        "action": "发表鸟鸣与人类语言声学模式比较研究",
+        "date": "2026-12-20",
+        "sourceUrl": "https://www.bbc.co.uk/news/articles/c933gxxexlkpo?at_medium=RSS&at_campaign=rss"
+      },
+      "background": "该研究由Jon Sakata教授和Logan James博士领导，从声学结构角度比较鸟鸣与人类语言，为理解二者跨物种的共同模式提供了新观察。",
+      "impactScope": "报道提出早期人类声音表达可能受周围鸟鸣影响，但这仍是研究引出的问题，不能据此认定人类语言起源于模仿鸟鸣。",
+      "sections": [
+        {
+          "title": "新增事实",
+          "paragraphs": [
+            "研究覆盖多种语言和文化，发现人类与鸟类都倾向以较长音节结束短语，并以规律、可预测的节奏组织句子或鸣唱，先天鸣叫的鸟类也呈现类似特征。"
+          ]
+        },
+        {
+          "title": "背景与边界",
+          "paragraphs": [
+            "该研究由Jon Sakata教授和Logan James博士领导，从声学结构角度比较鸟鸣与人类语言，为理解二者跨物种的共同模式提供了新观察。",
+            "报道提出早期人类声音表达可能受周围鸟鸣影响，但这仍是研究引出的问题，不能据此认定人类语言起源于模仿鸟鸣。"
+          ]
+        }
+      ],
+      "crossWindow": true
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 1
+  }
+}
