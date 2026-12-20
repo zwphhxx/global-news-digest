@@ -1,24 +1,64 @@
 {
   "test": false,
-  "batch": "50691302307",
+  "batch": "50693188652",
   "leads": [
     {
-      "feed": "canada-news",
-      "url": "https://www.cbc.ca/news/canada/british-columbia/snowmobile-death-bc-9.7469783?cmp=rss",
-      "title": "Alberta teen dead in avalanche while snowmobiling with father near Golden, B.C.",
-      "published": "2026-12-20T22:48:52+00:00",
+      "feed": "france24-es",
+      "url": "https://www.france24.com/es/am%C3%A9rica-latina/20261220-ataques-de-trump-en-el-caribe-y-el-pac%C3%ADfico-73-bombardeos-m%C3%A1s-de-250-muertos-y-denuncias-contra-ee-uu",
+      "title": "Ataques de Trump en el Caribe y el Pacífico: 73 bombardeos, más de 250 muertos y denuncias contra EE. UU.",
+      "published": "2026-12-20T22:56:19+00:00",
       "revised": false,
-      "id": "44def48f6cec6f53",
-      "reviewPriority": "unrated"
+      "id": "e69a7b94c13532f0",
+      "reviewPriority": "S"
     },
     {
-      "feed": "canada-news",
-      "url": "https://www.cbc.ca/news/canada/sudbury/victoria-cross-jess-larochelle-afghan-war-9.7467186?cmp=rss",
-      "title": "Victoria Cross panel chair defends decision to not upgrade honours for Afghan war vets",
-      "published": "2026-12-20T22:03:13+00:00",
+      "feed": "australia-news",
+      "url": "https://www.abc.net.au/news/2026-12-21/adelaide-highest-temperature-since-january/107522708",
+      "title": "SA braces for record temperatures, total fire bans",
+      "published": "2026-12-20T22:18:29+00:00",
       "revised": false,
-      "id": "5723001e34eded6a",
-      "reviewPriority": "unrated"
+      "id": "e0d2142f3d6c79ee",
+      "reviewPriority": "S"
+    },
+    {
+      "feed": "guardian-technology",
+      "url": "https://www.theguardian.com/technology/commentisfree/2026/dec/21/welcome-to-the-vulnpocalypse-ai-australia-cyber-attacks",
+      "title": "Welcome to the ‘Vulnpocalypse’, where everything online – which is everything – can be maliciously remote-controlled | Anna Spargo-Ryan",
+      "published": "2026-12-20T22:03:31+00:00",
+      "revised": false,
+      "id": "57f23171afb91358",
+      "reviewPriority": "A",
+      "batchSafe": true
+    },
+    {
+      "feed": "phys",
+      "url": "https://phys.org/news/2026-12-cave-shrimp-strange-creatures-underground.html",
+      "title": "Blind cave shrimp and other strange creatures are hiding underground in WA. How did they get there?",
+      "published": "2026-12-20T22:00:06+00:00",
+      "revised": false,
+      "id": "2945052eb30dc2a1",
+      "reviewPriority": "A",
+      "batchSafe": true
+    },
+    {
+      "feed": "techcrunch",
+      "url": "https://techcrunch.com/2026/12/20/the-underrated-pleasures-of-an-internet-radio/",
+      "title": "The underrated pleasures of an internet radio",
+      "published": "2026-12-20T18:34:00+00:00",
+      "revised": false,
+      "id": "5be485cc004f1dd5",
+      "reviewPriority": "A",
+      "batchSafe": true
+    },
+    {
+      "feed": "un",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169026",
+      "title": "The courage to speak out and defend human rights",
+      "published": "2026-12-20T12:00:00+00:00",
+      "revised": false,
+      "id": "eb63773100590c2b",
+      "reviewPriority": "A",
+      "batchSafe": true
     }
   ],
   "seen": [
@@ -1420,7 +1460,13 @@
     "8af7495a074a837e",
     "6f894d700d8e5db5",
     "44def48f6cec6f53",
-    "5723001e34eded6a"
+    "5723001e34eded6a",
+    "e69a7b94c13532f0",
+    "e0d2142f3d6c79ee",
+    "57f23171afb91358",
+    "2945052eb30dc2a1",
+    "5be485cc004f1dd5",
+    "eb63773100590c2b"
   ],
   "focusSlots": [
     "2026-12-16T16:00:00+08:00",
