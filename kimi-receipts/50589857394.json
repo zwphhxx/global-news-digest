@@ -57,7 +57,12 @@
     },
     "365014986e91fcd2": {
       "lane": "priority",
-      "tier": "T1"
+      "tier": "T1",
+      "attempts": 1,
+      "nextAt": "2026-12-20T21:14:30.541274+00:00",
+      "copyVersion": 2,
+      "status": "retry",
+      "reason": "missing_official"
     },
     "415bb623d9271eb3": {
       "lane": "priority",
@@ -65,5 +70,5 @@
     }
   },
   "focus": {},
-  "checkedAt": "2026-12-20T15:49:41.189494+00:00"
+  "checkedAt": "2026-12-20T20:44:30.541274+00:00"
 }
