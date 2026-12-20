@@ -1,38 +1,60 @@
 {
   "test": false,
-  "batch": "50589857394",
+  "batch": "50595139562",
   "leads": [
+    {
+      "feed": "guardian-environment",
+      "url": "https://www.theguardian.com/business/2026/dec/20/sellafield-nuclear-waste-dump-cleanup-cost-jumps-40bn-in-a-year",
+      "title": "Sellafield nuclear waste dump cleanup cost jumps £40bn in a year",
+      "published": "2026-12-20T07:00:02+00:00",
+      "revised": false,
+      "id": "fb044947840f8598",
+      "reviewPriority": "A"
+    },
+    {
+      "feed": "australia-news",
+      "url": "https://www.abc.net.au/news/2026-12-20/two-girls-mauled-by-dog-killarney-vale-nsw-central-coast/107521862",
+      "title": "Two young girls mauled by dog on NSW Central Coast",
+      "published": "2026-12-20T06:47:25+00:00",
+      "revised": false,
+      "id": "dcbb57c43b719e12",
+      "reviewPriority": "A"
+    },
+    {
+      "feed": "france24",
+      "url": "https://www.france24.com/en/europe/20261220-live-ukraine-launches-new-attack-on-key-bridge-to-crimea-russia-says",
+      "title": "Live: Ukraine launches new attack on key bridge to Crimea, Russia says",
+      "published": "2026-12-20T06:45:19+00:00",
+      "revised": false,
+      "id": "0fa980e001347908",
+      "reviewPriority": "S"
+    },
+    {
+      "feed": "npr",
+      "url": "https://www.npr.org/2026/12/20/nx-s1-6086718/israels-biggest-protest-eisenkot",
+      "title": "Thousands gather for Israel's biggest protest yet since Prime Minister Eisenkot took office",
+      "published": "2026-12-20T06:27:11+00:00",
+      "revised": false,
+      "id": "6299a9e563a82e9b",
+      "reviewPriority": "A"
+    },
+    {
+      "feed": "australia-news",
+      "url": "https://www.abc.net.au/news/2026-12-20/truck-rollover-bulahdelah-pacific-highway-closed-holiday-traffic/107521550",
+      "title": "Pacific Highway closed as crews clear toxic hazard after truck rollover",
+      "published": "2026-12-20T06:18:11+00:00",
+      "revised": false,
+      "id": "24c3f6c6507c6ab9",
+      "reviewPriority": "A"
+    },
     {
       "feed": "bbc-world",
       "url": "https://www.bbc.co.uk/news/articles/cqp9d9l7lxr5o?at_medium=RSS&at_campaign=rss",
       "title": "Dozens injured as Israel anti-government protests turn violent",
       "published": "2026-12-20T05:48:41+00:00",
       "revised": true,
-      "id": "ed8492162a7b20f8"
-    },
-    {
-      "feed": "france24",
-      "url": "https://www.france24.com/en/europe/20261220-kharkiv-some-people-collective-raving-culture-war-ukraine",
-      "title": "In Kharkiv, Some People collective keeps culture alive despite war",
-      "published": "2026-12-20T05:43:51+00:00",
-      "revised": false,
-      "id": "324e0da02ec79972"
-    },
-    {
-      "feed": "australia-news",
-      "url": "https://www.abc.net.au/news/2026-12-20/shark-attack-victim-phil-davies-paddle-out-memorial-narooma-surf/107520286",
-      "title": "'A lot of healing to go' as hundreds paddle out for shark attack victim",
-      "published": "2026-12-20T05:41:25+00:00",
-      "revised": false,
-      "id": "50e332af1f024f2c"
-    },
-    {
-      "feed": "australia-news",
-      "url": "https://www.abc.net.au/news/2026-12-20/industrial-fire-in-irymple/107521634",
-      "title": "Warning to stay indoors as toxic smoke billows from Irymple industrial fire",
-      "published": "2026-12-20T05:36:17+00:00",
-      "revised": false,
-      "id": "f606df6dc315756f"
+      "id": "ed8492162a7b20f8",
+      "reviewPriority": "S"
     },
     {
       "feed": "cna",
@@ -40,31 +62,8 @@
       "title": "Army divers join India coal mine rescue operations, 42 dead",
       "published": "2026-12-20T05:32:00+00:00",
       "revised": false,
-      "id": "db9524d813c5578e"
-    },
-    {
-      "feed": "bbc-world",
-      "url": "https://www.bbc.co.uk/news/articles/cqp8686d0k52o?at_medium=RSS&at_campaign=rss",
-      "title": "Australia's Home Affairs department hit in latest wave of cyber-attacks",
-      "published": "2026-12-20T05:26:43+00:00",
-      "revised": false,
-      "id": "778e40f0153db4d9"
-    },
-    {
-      "feed": "france24",
-      "url": "https://www.france24.com/en/europe/20261220-us-suspects-russia-was-behind-deadly-serbia-factory-explosion-nyt-reports",
-      "title": "US suspects Russia was behind deadly Serbia factory explosion, NYT reports",
-      "published": "2026-12-20T05:19:35+00:00",
-      "revised": false,
-      "id": "365014986e91fcd2"
-    },
-    {
-      "feed": "cna",
-      "url": "https://www.channelnewsasia.com/sport/injuries-hit-australia-new-zealand-extend-lead-222-runs-in-second-test-6727666",
-      "title": "Injuries hit Australia, New Zealand extend lead to 222 runs in second test",
-      "published": "2026-12-20T02:55:53+00:00",
-      "revised": false,
-      "id": "415bb623d9271eb3"
+      "id": "db9524d813c5578e",
+      "reviewPriority": "S"
     }
   ],
   "seen": [
@@ -1365,7 +1364,14 @@
     "db9524d813c5578e",
     "778e40f0153db4d9",
     "365014986e91fcd2",
-    "415bb623d9271eb3"
+    "415bb623d9271eb3",
+    "fb044947840f8598",
+    "dcbb57c43b719e12",
+    "0fa980e001347908",
+    "6299a9e563a82e9b",
+    "24c3f6c6507c6ab9",
+    "ed8492162a7b20f8",
+    "db9524d813c5578e"
   ],
   "focusSlots": [
     "2026-12-16T16:00:00+08:00",
