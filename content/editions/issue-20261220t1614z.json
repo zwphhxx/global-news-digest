@@ -1,0 +1,61 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261220t1614z",
+  "windowStart": "2026-12-20T15:14:00+00:00",
+  "windowEnd": "2026-12-20T16:14:00+00:00",
+  "publishedAt": "2026-12-20T16:14:00.804490+00:00",
+  "label": "12月21日 00:14",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 1,
+    "C": 1
+  },
+  "total": 2,
+  "story_ids": [
+    "brief-e31198c1f048eeac",
+    "brief-d13d7b9321635fad"
+  ],
+  "stories": [
+    {
+      "title": "a16z投资人开发持续运行的《西部世界》式AI游戏",
+      "summary": "TechCrunch 12月20日报道，a16z投资人Martin Casado正开发受《西部世界》启发的持续虚拟世界，并在X公开记录过程。项目目前是90年代超级任天堂风格的像素角色扮演游戏，AI角色应在无人参与时继续模拟生活；他同时希望将其用作持续型AI基准，但称成果距离目标仍很远。",
+      "source": "TechCrunch",
+      "channel": "人工智能与软件",
+      "region": "北美",
+      "id": "brief-e31198c1f048eeac",
+      "url": "https://techcrunch.com/2026/12/20/a16zs-martin-casado-has-been-so-successful-in-ai-hes-building-his-own-westworld/",
+      "level": "C",
+      "crossWindow": false,
+      "reportedAt": "2026-12-20T16:10:00+00:00",
+      "sources": [
+        {
+          "label": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/20/a16zs-martin-casado-has-been-so-successful-in-ai-hes-building-his-own-westworld/"
+        }
+      ]
+    },
+    {
+      "title": "新加坡猕猴目击减少，管理措施规模引关注",
+      "summary": "CNA 12月20日报道，新加坡国家公园局自2024年以来扑杀约600只长尾猕猴，并自2023年以来绝育逾300只。记者走访榜鹅和金文泰热点地区，部分居民称目击及入户事件减少，但野生动物团体质疑扑杀规模和管理方式的可持续性。",
+      "source": "CNA",
+      "channel": "社会、文化与公共政策",
+      "region": "东南亚",
+      "id": "brief-d13d7b9321635fad",
+      "url": "https://www.channelnewsasia.com/singapore/macaques-hotspots-residents-monkeys-culling-sterilisation-6727931",
+      "level": "B",
+      "crossWindow": true,
+      "reportedAt": "2026-12-20T13:48:00+00:00",
+      "sources": [
+        {
+          "label": "CNA",
+          "url": "https://www.channelnewsasia.com/singapore/macaques-hotspots-residents-monkeys-culling-sterilisation-6727931"
+        }
+      ]
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 2
+  }
+}
