@@ -45,13 +45,22 @@
     },
     "5b6113b15d2cec33": {
       "lane": "source_review",
-      "tier": "T1"
+      "tier": "T1",
+      "attempts": 1,
+      "nextAt": "2026-12-20T12:02:01.277305+00:00",
+      "status": "retry",
+      "reason": "original_or_editorial_hold"
     },
     "4cca9da01f3b7b18": {
       "lane": "strict",
-      "tier": "T2"
+      "tier": "T2",
+      "attempts": 1,
+      "nextAt": "2026-12-20T12:02:01.277305+00:00",
+      "copyVersion": 2,
+      "status": "retry",
+      "reason": "no_readable_originals"
     }
   },
   "focus": {},
-  "checkedAt": "2026-12-20T11:30:47.915257+00:00"
+  "checkedAt": "2026-12-20T11:32:01.277305+00:00"
 }
