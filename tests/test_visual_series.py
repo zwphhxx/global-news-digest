@@ -41,10 +41,11 @@ class Visuals(TestCase):
             if path=="images/generations":
                 calls.append(payload["size"])
                 self.assertIn("2x2",payload["prompt"])
+                self.assertIn("晶圆沿传输轨道",payload["prompt"])
                 return {"data":[{"b64_json":b64encode(buf.getvalue()).decode()}]}
             self.assertIn("panels", payload["text"]["format"]["schema"]["properties"])
             result = {"panels": [dict(position=j, style="explainer" if j % 2 else "object",
-                                     objects=["晶圆", "机台"]) for j in range(4, 0, -1)]}
+                                     objects=["晶圆", "机台"], scene="洁净室里晶圆沿传输轨道进入光刻机台", direction=f"冷色漫射光和金属肌理视角{j}") for j in range(4, 0, -1)]}
             return {"output": [{"content": [{"type": "output_text", "text": json.dumps(result)}]}]}
 
         def review(payload, task, timeout):

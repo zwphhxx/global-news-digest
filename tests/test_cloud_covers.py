@@ -244,3 +244,15 @@ class CloudCovers(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+class DailyDirection(unittest.TestCase):
+    def test_wrong_landmark_and_repeated_scene_are_withheld(self):
+        rows = [{"title": t} for t in ["鸟鸣与语言", "雪山水源", "矿石运输"]]
+        plans = [dict(position=i, objects=["树林"], style="object",
+                      scene="鸟巢体育场的屋顶在落日下发亮" if i==1 else "山间细流穿过一整片深色的岩石",
+                      direction="俯视构图与清冷色调") for i in (1,2,3)]
+        with patch.object(covers, "response_json", return_value={"panels": plans}):
+            out = covers.panel_subjects(None, "", rows)
+        self.assertEqual([bool(p["objects"]) for p in out], [False,True,False])
+        self.assertTrue(covers.wrong_subject(rows[0], "夕阳下的鸟巢体育场"))
+        self.assertFalse(covers.wrong_subject({"title":"体育场赛事"}, "鸟巢体育场"))

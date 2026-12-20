@@ -65,7 +65,7 @@ class Coverage(TestCase):
 
     def test_three_ai_stories_get_different_subjects_despite_same_model_plan(self):
         stories = [{"title": t} for t in ["加州先进 AI 模型紧急停用指引", "OpenAI发布GPT音频和视频联合处理", "OpenAI公布用电与用水估算"]]
-        plans = {"panels": [dict(position=i, style="object", objects=["数据中心机房", "服务器"]) for i in range(1, 4)]}
+        plans = {"panels": [dict(position=i, style="object", objects=["数据中心机房", "服务器"], scene=stories[i-1]["title"]+"的主题场景", direction="侧逆光与冷暖色块") for i in range(1, 4)]}
         with patch("backend.cloud_covers.response_json", return_value=plans):
             panels = panel_subjects(None, "", stories)
         self.assertEqual(len({p["artDirection"] for p in panels}), 3)
