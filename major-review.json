@@ -1,24 +1,25 @@
 {
   "test": false,
-  "batch": "50574348503",
+  "batch": "50579537376",
   "leads": [
     {
-      "feed": "cna",
-      "url": "https://www.channelnewsasia.com/world/cyberattack-online-services-australia-home-affairs-department-6727676",
-      "title": "Cyberattack hits online services at Australia’s Home Affairs Department",
-      "published": "2026-12-20T03:06:20+00:00",
-      "revised": false,
-      "id": "c8ddf9ac8ff32d38",
-      "reviewPriority": "A"
+      "feed": "guardian-environment",
+      "url": "https://www.theguardian.com/environment/2026/dec/20/prince-william-announces-sydney-2027-host-earthshot-prize-environment-conservation",
+      "title": "Prince William set to visit Australia for first time in 13 years as Sydney named Earthshot prize host",
+      "published": "2026-12-20T03:07:36+00:00",
+      "revised": true,
+      "id": "292b2b6c9c0d776b",
+      "reviewPriority": "A",
+      "batchSafe": true
     },
     {
-      "feed": "cna",
-      "url": "https://www.channelnewsasia.com/world/twenty-nine-police-officers-wounded-protests-against-new-israeli-government-turn-violent-6727641",
-      "title": "Twenty-nine police officers wounded as protests against new Israeli government turn violent",
-      "published": "2026-12-20T02:11:00+00:00",
+      "feed": "bbc-world",
+      "url": "https://www.bbc.co.uk/news/articles/c8r4g4v691xgo?at_medium=RSS&at_campaign=rss",
+      "title": "Serbia seeks international help to investigate factory explosion",
+      "published": "2026-12-20T02:00:53+00:00",
       "revised": false,
-      "id": "a736d71eeb3e87ec",
-      "reviewPriority": "S"
+      "id": "7a999d1910d1afa2",
+      "reviewPriority": "B"
     }
   ],
   "seen": [
@@ -1301,7 +1302,9 @@
     "a3afd04520780c81",
     "3cd5c75d5e0abfcc",
     "c8ddf9ac8ff32d38",
-    "a736d71eeb3e87ec"
+    "a736d71eeb3e87ec",
+    "292b2b6c9c0d776b",
+    "7a999d1910d1afa2"
   ],
   "focusSlots": [
     "2026-12-16T16:00:00+08:00",
