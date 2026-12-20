@@ -1,61 +1,104 @@
 {
   "test": false,
-  "batch": "50648672215",
+  "batch": "50655105176",
   "leads": [
     {
       "feed": "phys",
-      "url": "https://phys.org/news/2026-12-cursed-cow-unlucky-charm-conviction.html",
-      "title": "The cursed cow and the unlucky charm: The conviction of England's last 'witch'",
-      "published": "2026-12-20T16:00:02+00:00",
+      "url": "https://phys.org/news/2026-12-lost-sea-slug-species-beneath.html",
+      "title": "New and long-lost sea slug species discovered beneath the waters of a busy Sicilian port",
+      "published": "2026-12-20T17:10:01+00:00",
       "revised": false,
-      "id": "ff432569c28b891a",
+      "id": "45e25b037350c3db",
       "reviewPriority": "A",
       "batchSafe": true
     },
     {
-      "feed": "france24",
-      "url": "https://www.france24.com/en/shots-fired-at-hezbollah-supporters-in-beirut-at-least-1-killed",
-      "title": "Shots fired at Hezbollah supporters in Beirut, at least 1 killed",
-      "published": "2026-12-20T15:37:00+00:00",
+      "feed": "phys",
+      "url": "https://phys.org/news/2026-12-delay-global-climate-framework-shipping.html",
+      "title": "Second delay for global climate framework for shipping",
+      "published": "2026-12-20T17:00:04+00:00",
       "revised": false,
-      "id": "51e080007c086aa0",
+      "id": "a40748ff4c7bf680",
+      "reviewPriority": "A"
+    },
+    {
+      "feed": "cna",
+      "url": "https://www.channelnewsasia.com/world/ukraine-strikes-halt-transport-crimean-bridge-6728171",
+      "title": "New Ukrainian strikes fully halt transport across Crimean Bridge, Kyiv says",
+      "published": "2026-12-20T16:57:16+00:00",
+      "revised": false,
+      "id": "1c96e54016d8379c",
       "reviewPriority": "S"
     },
     {
-      "feed": "france24",
-      "url": "https://www.france24.com/en/france-holds-teens-on-terror-charges-over-suspected-plot-against-hard-left",
-      "title": "France holds teens on terror charges over suspected plot against hard-left",
-      "published": "2026-12-20T15:35:27+00:00",
+      "feed": "phys",
+      "url": "https://phys.org/news/2026-12-wetlands-murray-darling-basin.html",
+      "title": "Wetlands in the Murray-Darling Basin aren't getting enough water: New research",
+      "published": "2026-12-20T15:30:01+00:00",
       "revised": false,
-      "id": "8dad6397ed408c6f",
-      "reviewPriority": "A"
+      "id": "1048b33368542e13",
+      "reviewPriority": "A",
+      "batchSafe": true
     },
     {
-      "feed": "guardian-money",
-      "url": "https://www.theguardian.com/business/2026/dec/20/jaguar-i-pace-ev-car-owners-charging-limit-battery-fire-risk",
-      "title": "Thousands of Jaguar owners face EV charging limit over battery fire fears",
-      "published": "2026-12-20T15:33:54+00:00",
+      "feed": "phys-tech",
+      "url": "https://techxplore.com/news/2026-12-liquid-electrodes-silicone-tubes-opportunities.html",
+      "title": "Liquid electrodes in silicone tubes offer new opportunities for soft, self-sensing artificial muscles",
+      "published": "2026-12-19T16:10:01+00:00",
       "revised": false,
-      "id": "4da6213ed57d40e8",
-      "reviewPriority": "A"
+      "id": "067fa46ba7842538",
+      "reviewPriority": "A",
+      "batchSafe": true
     },
     {
-      "feed": "verge",
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1059950/openai-solves-another-millennium-prize-mathematics-problem",
-      "title": "OpenAI claims to have solved another prestigious Millennium Prize problem in mathematics",
-      "published": "2026-12-20T11:59:15+00:00",
+      "feed": "phys-tech",
+      "url": "https://techxplore.com/news/2026-12-salt-battery-reliance-critical-materials.html",
+      "title": "New salt battery design cuts reliance on critical materials for grid storage",
+      "published": "2026-12-19T13:40:01+00:00",
       "revised": false,
-      "id": "8eb530568dbecf8e",
-      "reviewPriority": "A"
+      "id": "9c2164ab8e554510",
+      "reviewPriority": "A",
+      "batchSafe": true
     },
     {
-      "feed": "bbc-world",
-      "url": "https://www.bbc.co.uk/news/articles/cqp9d9l7lxr5o?at_medium=RSS&at_campaign=rss",
-      "title": "Israeli PM Eisenkot says government 'will not surrender' as protests turn violent",
-      "published": "2026-12-20T11:14:22+00:00",
-      "revised": true,
-      "id": "106199f76db2b599",
-      "reviewPriority": "S"
+      "feed": "phys-tech",
+      "url": "https://techxplore.com/news/2026-12-machineresistant-font-confounds-ai-crawlers.html",
+      "title": "A new machine‑resistant font confounds AI crawlers to help protect creative work",
+      "published": "2026-12-19T13:00:08+00:00",
+      "revised": false,
+      "id": "7e12434e03990915",
+      "reviewPriority": "A",
+      "batchSafe": true
+    },
+    {
+      "feed": "ars",
+      "url": "https://arstechnica.com/science/2026/12/chemists-turn-carbon-dioxide-from-the-air-into-recyclable-plastic/",
+      "title": "Chemists turn carbon dioxide from the air into recyclable plastic",
+      "published": "2026-12-18T23:23:02+00:00",
+      "revised": false,
+      "id": "5a4aabd9d1c060c3",
+      "reviewPriority": "A",
+      "batchSafe": true
+    },
+    {
+      "feed": "semiconductor",
+      "url": "https://semiengineering.com/automating-formal-verification-of-out-of-order-processor-cores-using-llms-mit/",
+      "title": "Automating Formal Verification On Out-Of-Order Processor Cores Using LLMs (MIT)",
+      "published": "2026-12-18T22:53:25+00:00",
+      "revised": false,
+      "id": "f5271f4921405047",
+      "reviewPriority": "A",
+      "batchSafe": true
+    },
+    {
+      "feed": "semiconductor",
+      "url": "https://semiengineering.com/low-crosstalk-wavelength-division-multiplexers-using-co-optimized-inverse-design-stanford/",
+      "title": "Low-Crosstalk Wavelength Division Multiplexers Using Co-Optimized Inverse Design (Stanford)",
+      "published": "2026-12-18T22:37:50+00:00",
+      "revised": false,
+      "id": "c19d5c07cea0c952",
+      "reviewPriority": "A",
+      "batchSafe": true
     }
   ],
   "seen": [
@@ -1416,7 +1459,17 @@
     "8dad6397ed408c6f",
     "4da6213ed57d40e8",
     "8eb530568dbecf8e",
-    "106199f76db2b599"
+    "106199f76db2b599",
+    "45e25b037350c3db",
+    "a40748ff4c7bf680",
+    "1c96e54016d8379c",
+    "1048b33368542e13",
+    "067fa46ba7842538",
+    "9c2164ab8e554510",
+    "7e12434e03990915",
+    "5a4aabd9d1c060c3",
+    "f5271f4921405047",
+    "c19d5c07cea0c952"
   ],
   "focusSlots": [
     "2026-12-16T16:00:00+08:00",
