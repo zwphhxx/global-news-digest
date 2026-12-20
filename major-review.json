@@ -1,23 +1,41 @@
 {
   "test": false,
-  "batch": "50557990648",
+  "batch": "50563588922",
   "leads": [
     {
-      "feed": "australia-news",
-      "url": "https://www.abc.net.au/news/2026-12-20/netanyahu-calls-for-toppling-of-israel-eisenkot-government/107521010",
-      "title": "Netanyahu urges toppling of new Israeli government amid violent protests",
-      "published": "2026-12-19T23:51:49+00:00",
+      "feed": "france24-es",
+      "url": "https://www.france24.com/es/am%C3%A9rica-latina/20261220-qu%C3%A9-se-sabe-sobre-el-ataque-estadounidense-contra-una-lancha-en-el-pac%C3%ADfico-que-dej%C3%B3-tres-sobrevivientes",
+      "title": "¿Qué se sabe sobre el ataque estadounidense contra una lancha en el Pacífico que dejó tres sobrevivientes?",
+      "published": "2026-12-20T00:36:46+00:00",
       "revised": false,
-      "id": "a9a4a32544859968",
+      "id": "79258296775057a8",
       "reviewPriority": "A"
     },
     {
-      "feed": "guardian-environment",
-      "url": "https://www.theguardian.com/environment/2026/dec/20/tasmanias-ancient-pines-reveal-2000-years-of-summer-temperatures-and-a-dramatic-recent-rise",
-      "title": "How far back in time do you have to go to find an Australia as hot as 2026? Ancient trees offer clues",
-      "published": "2026-12-19T23:43:01+00:00",
-      "revised": true,
-      "id": "09acad4f4338decf",
+      "feed": "france24-es",
+      "url": "https://www.france24.com/es/video/20261219-gaza-nuevos-ataques-israel%C3%ADes-evidencian-continuidad-de-la-estrategia-militar-en-gobierno-eisenkot",
+      "title": "Gaza: nuevos ataques israelíes evidencian continuidad de la estrategia militar en Gobierno Eisenkot",
+      "published": "2026-12-19T23:37:50+00:00",
+      "revised": false,
+      "id": "17be28a3bfaf4264",
+      "reviewPriority": "S"
+    },
+    {
+      "feed": "canada-news",
+      "url": "https://www.cbc.ca/news/canada/edmonton/alberta-covid-19-sars-cov-2-tests-9.7469009?cmp=rss",
+      "title": "COVID-19 virus spreading quickly through Alberta, health data shows",
+      "published": "2026-12-19T22:17:08+00:00",
+      "revised": false,
+      "id": "80c18da637172268",
+      "reviewPriority": "A"
+    },
+    {
+      "feed": "openai",
+      "url": "https://openai.com/index/human-oversight-of-ai-research",
+      "title": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
+      "published": "2026-12-18T11:30:00+00:00",
+      "revised": false,
+      "id": "88f5bfc0a828ea1a",
       "reviewPriority": "A",
       "batchSafe": true
     }
@@ -1291,7 +1309,11 @@
     "0d47f47475b9bcdb",
     "ddb867c3be2bd24f",
     "a9a4a32544859968",
-    "09acad4f4338decf"
+    "09acad4f4338decf",
+    "79258296775057a8",
+    "17be28a3bfaf4264",
+    "80c18da637172268",
+    "88f5bfc0a828ea1a"
   ],
   "focusSlots": [
     "2026-12-16T16:00:00+08:00",
