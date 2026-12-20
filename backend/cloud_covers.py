@@ -23,6 +23,10 @@ GENERATED = "本站使用 OpenAI 生成的原创编辑插画"
 USER_AGENT = "GlobalNewsDigest/1.0 (https://github.com/zwphhxx/global-news-digest)"
 ALLOWED_IMAGE_HOSTS = {"upload.wikimedia.org", "thumb.wikimedia.org"}
 PUBLISHER_HOSTS = {
+    "www.channelnewsasia.com", "www.abc.net.au", "phys.org", "www.bbc.co.uk", "www.bbc.com",
+    "www.cbc.ca", "www.theguardian.com", "www.theverge.com", "www.france24.com",
+    "techcrunch.com", "news.mit.edu", "semiengineering.com", "www.newscientist.com",
+    "techxplore.com", "aws.amazon.com", "news.rice.edu",
     "www.stats.gov.cn", "www.rbnz.govt.nz", "statehouse.gov.ng", "www.adb.org",
     "news.ucr.edu", "www.nasa.gov", "science.nasa.gov", "www.gov.uk", "www.who.int",
     "www.un.org", "www.federalreserve.gov", "www.ecb.europa.eu", "www.boj.or.jp",
@@ -170,7 +174,10 @@ def original_candidates(source):
                 credit = photo.get("creditText") or (creator.get("name") if isinstance(creator, dict) else creator)
                 url = photo.get("contentUrl") or photo.get("url")
                 if rights and isinstance(credit, str) and credit.strip() and isinstance(url, str):
-                    yield urljoin(source, url), {host}, {
+                    cdn = {"phys.org": "scx2.b-cdn.net", "techxplore.com": "scx2.b-cdn.net",
+                           "www.abc.net.au": "live-production.wcms.abc-cdn.net.au",
+                           "www.theguardian.com": "i.guim.co.uk", "www.cbc.ca": "i.cbc.ca"}
+                    yield urljoin(source, url), {host, cdn.get(host, host)}, {
                         "credit": clean_html(credit), "creditUrl": source,
                         "license": rights[0], "licenseUrl": rights[1], "sourceUrl": source,
                     }, clean_html(str(photo.get("caption", "")))
@@ -321,10 +328,15 @@ def wikimedia_candidates(api, secret, story):
     preferred = list(dict.fromkeys(filter(None, map(common_filename, source_urls(story)))))[:3]
     if preferred:
         yield wikimedia_files(titles=preferred)
-    if story.get("sourcePhotoOnly") and story.get("level") in {"B", "C"} and not (
-        story["level"] == "B" and story.get("_searchCommons") and os.getenv("GND_COVER_TEXT_PROVIDER") == "kimi"
-    ):
-        return
+    if story.get("sourcePhotoOnly") and story.get("level") in {"B", "C"}:
+        if not (story.get("_searchCommons") and os.getenv("GND_COVER_TEXT_PROVIDER") == "kimi"):
+            # Search even when the model budget is exhausted. Review still applies.
+            words = re.findall(r"[A-Za-z]{3,}", urlsplit(story.get("url", "")).path.replace(".html", ""))
+            terms = [w for w in words if w.lower() not in {"the","and","for","news","article","with","from","this","that","world","www"}]
+            query = " ".join(terms[-3:]) or str(story.get("title", ""))[:24]
+            if query:
+                yield wikimedia_files(query=query[:100] + " filetype:bitmap")
+            return
     query = response_json(api, secret,
                           "Return one concise English Wikimedia Commons file search query for an actual photograph "
                           "of the exact institution, person, place or physical object named in this story. "
@@ -589,7 +601,7 @@ def render_covers(content, jobs, secret, api, existing, save_row):
             except (ValueError, KeyError, StopIteration, OSError, TypeError) as error:
                 print(f"Source photo lookup failed: {issue}/{story['id']} ({type(error).__name__})")
                 continue
-            if not found and not story.get("sourcePhotoOnly"):
+            if not found and secret and not story.get("sourcePhotoOnly"):
                 generated_jobs.append((issue, story))
         # The original photo search is independent of the generation budget.
         groups = [generated_jobs[i:i+9] for i in range(0, min(len(generated_jobs),18), 9)]

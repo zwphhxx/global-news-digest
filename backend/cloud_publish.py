@@ -123,6 +123,16 @@ def select_cover_jobs(candidates, limit, target, now):
     # Keep one slot available for earlier editions even when new stories fill the queue.
     cutoff = now - timedelta(hours=2)
     older_missing = [job for job in candidates[limit - 1:] if job[0] < cutoff and not job[2].get("sourcePhotoOnly")]
+    if not older_missing and selected[-1][2].get("sourcePhotoOnly"):
+        # Rotate two recovery slots through the last three days of briefs.
+        pool = [job for job in candidates if now-timedelta(hours=72) <= job[0] < cutoff
+                and job[2].get("sourcePhotoOnly") and not job[2].get("photo")]
+        if pool:
+            offset = int(now.timestamp() // 3600) * 2 % len(pool)
+            rotated = pool[offset:] + pool[:offset]
+            keep = max(1, limit-2, sum(not j[2].get("sourcePhotoOnly") for j in selected))
+            picks = [job for job in rotated if job not in selected[:keep]][:limit-keep]
+            selected = (selected[:keep] + picks + [job for job in selected[keep:] if job not in picks])[:limit]
     if older_missing:
         hour = now.strftime("%Y-%m-%dT%H")
         reserved = min(older_missing, key=lambda job: sha256(f"{hour}:{job[1]}:{job[2]['id']}".encode()).digest())
@@ -312,7 +322,7 @@ def main():
     previous_keys = {key(row) for row in expected}
     secret = os.getenv("GND_OPENAI_API_KEY")
     if candidates and not args.preview:
-        if secret:
+        if secret or (os.getenv("GND_KIMI_API_KEY") and os.getenv("GND_COVER_TEXT_PROVIDER") == "kimi"):
             def save_row(row):
                 issue, story = key(row)
                 write(CONTENT / "additions/photo" / issue / (story + ".json"), row)

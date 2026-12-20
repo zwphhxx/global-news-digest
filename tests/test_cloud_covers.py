@@ -20,7 +20,7 @@ class StubImage:
 
 class CloudCovers(unittest.TestCase):
     def test_bounded_commons_recovery(self):
-        jobs = [(0, "issue", dict(id=str(i), level=grade, sourcePhotoOnly=True))
+        jobs = [(0, "issue", dict(id=str(i), level=grade, title="地球氧化", sourcePhotoOnly=True))
                 for i, grade in enumerate("CBB")]
         with patch("cloud_publish.render_covers") as render:
             render_selected_covers(None, jobs, "test", [], None)
@@ -33,7 +33,9 @@ class CloudCovers(unittest.TestCase):
             for story in stories:
                 list(covers.wikimedia_candidates(None, "test", story))
             ask.assert_called_once()
-            search.assert_called_once_with(query="Rice University filetype:bitmap")
+            self.assertEqual(search.call_count, 3)
+            search.assert_any_call(query="Rice University filetype:bitmap")
+            search.assert_any_call(query="地球氧化 filetype:bitmap")
 
     def test_public_readback_distinguishes_pending_edition_and_cover(self):
         issue = {"id": "issue-20261211t0525z", "stories": []}
