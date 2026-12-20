@@ -311,9 +311,9 @@ def main():
     # Pin each request to the exact old image. Reruns skip every successful replacement.
     requests = CONTENT / "cover-replacements.json"
     replacements = []
-    if requests.exists() and not target and os.getenv("GITHUB_EVENT_NAME") == "push" and any(
-            "content/cover-replacements.json" in commit.get("modified", []) + commit.get("added", [])
-            for commit in read(args.event).get("commits", [])):
+    # The publisher push paths include the request file. Actions omits per-commit
+    # file lists from the event payload. Scheduled recovery must remain independent.
+    if requests.exists() and not target and os.getenv("GITHUB_EVENT_NAME") == "push":
         for job in read(requests):
             issue, story = job["editionId"], job["storyId"]
             path = CONTENT / "additions/photo" / issue / (story + ".json")
