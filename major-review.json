@@ -1,7 +1,44 @@
 {
   "test": false,
-  "batch": "50600466028",
-  "leads": [],
+  "batch": "50606107443",
+  "leads": [
+    {
+      "feed": "cna",
+      "url": "https://www.channelnewsasia.com/singapore/ikea-singapore-customer-data-exposed-data-breach-yotpo-6727826",
+      "title": "IKEA Singapore customer data exposed in breach involving third-party vendor Yotpo",
+      "published": "2026-12-20T08:55:22+00:00",
+      "revised": false,
+      "id": "046aba356fd08829",
+      "reviewPriority": "A"
+    },
+    {
+      "feed": "cna",
+      "url": "https://www.channelnewsasia.com/world/canada-alberta-cyberattack-may-affect-350000-people-6727821",
+      "title": "Canada's Alberta province says cyberattack on government systems may affect 350,000 people",
+      "published": "2026-12-20T08:39:27+00:00",
+      "revised": false,
+      "id": "29be1dea8a495e4a",
+      "reviewPriority": "A"
+    },
+    {
+      "feed": "npr",
+      "url": "https://www.npr.org/2026/12/20/nx-s1-6086732/congress-approves-overhaul-college-sports",
+      "title": "Congress approves sweeping overhaul of college sports, sending it to Trump",
+      "published": "2026-12-20T08:27:10+00:00",
+      "revised": false,
+      "id": "a70389e790aad5e3",
+      "reviewPriority": "A"
+    },
+    {
+      "feed": "australia-news",
+      "url": "https://www.abc.net.au/news/2026-12-20/sydney-boy-critical-consumes-hazardous-substance-miranda/107521990",
+      "title": "Boy, 4, critical after consuming hazardous substance in Sydney's south",
+      "published": "2026-12-20T08:20:23+00:00",
+      "revised": false,
+      "id": "31c8d28b41ee3632",
+      "reviewPriority": "S"
+    }
+  ],
   "seen": [
     "783d259a01d8602c",
     "c2ffa42effd0bbe4",
@@ -1307,7 +1344,11 @@
     "6299a9e563a82e9b",
     "24c3f6c6507c6ab9",
     "ed8492162a7b20f8",
-    "db9524d813c5578e"
+    "db9524d813c5578e",
+    "046aba356fd08829",
+    "29be1dea8a495e4a",
+    "a70389e790aad5e3",
+    "31c8d28b41ee3632"
   ],
   "focusSlots": [
     "2026-12-16T16:00:00+08:00",
@@ -1319,74 +1360,5 @@
     "2026-12-19T16:00:00+08:00",
     "2026-12-19T23:00:00+08:00",
     "2026-12-20T16:00:00+08:00"
-  ],
-  "focus": {
-    "schema": "GND_FOCUS_V1",
-    "slots": [
-      "2026-12-20T16:00:00+08:00"
-    ],
-    "plannedFrom": "2026-12-20T07:00:00+08:00",
-    "asOf": "2026-12-20T08:12:48.432095+00:00",
-    "inboxAsOf": "2026-12-20T08:12:48.432095+00:00",
-    "reasons": [
-      "independent_incremental_check_required",
-      "source_coverage_gaps"
-    ],
-    "scopes": {
-      "分频道": [
-        "国际外交",
-        "战争安全",
-        "宏观",
-        "资本市场",
-        "商业企业",
-        "AI与软件",
-        "半导体与先进制造",
-        "能源与商品",
-        "科学前沿",
-        "医学与生命科学",
-        "环境与气候",
-        "社会与公共政策"
-      ],
-      "分地区": [
-        "全球",
-        "中国",
-        "北美",
-        "欧洲",
-        "日韩",
-        "东南亚",
-        "南亚",
-        "中东",
-        "非洲",
-        "拉美",
-        "大洋洲"
-      ],
-      "中国大陆三线": [
-        "政策",
-        "财经",
-        "民生与公共安全"
-      ]
-    },
-    "uncoveredScopes": {
-      "分频道": [
-        "AI与软件",
-        "能源与商品"
-      ],
-      "分地区": [],
-      "中国大陆三线": [
-        "政策",
-        "财经",
-        "民生与公共安全"
-      ]
-    },
-    "failedFeeds": {
-      "azure": "fetch_failed",
-      "eia": "fetch_failed",
-      "phys-tech": "fetch_failed",
-      "techx-ai": "fetch_failed",
-      "techx-energy": "fetch_failed"
-    },
-    "priorityCount": 27,
-    "fallback": false,
-    "independentCoverageVerified": false
-  }
+  ]
 }
