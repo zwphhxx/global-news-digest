@@ -1,0 +1,67 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261220t1445z",
+  "publishedAt": "2026-12-20T14:45:40.018965+00:00",
+  "windowStart": "2026-12-20T14:14:00+00:00",
+  "windowEnd": "2026-12-20T14:45:00+00:00",
+  "label": "12月20日 22:45",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 0,
+    "C": 1
+  },
+  "total": 1,
+  "story_ids": [
+    "major-a1d984ac82866d96b0b2"
+  ],
+  "stories": [
+    {
+      "id": "major-a1d984ac82866d96b0b2",
+      "title": "澳大利亚赴皇后镇机场入境人次一年增约14%",
+      "summary": "据The Guardian报道，据《卫报》报道，截至报道前12个月，澳大利亚旅客抵达新西兰皇后镇机场的人次同比增长约14%，当地旅游机构称澳客全年到访趋势明显。",
+      "channel": "社会、文化与公共政策",
+      "region": "新西兰",
+      "level": "C",
+      "source": "The Guardian",
+      "url": "https://www.theguardian.com/australia-news/2026/dec/21/japan-new-zealand-europe-best-value-holidays-overseas-travel-australian-dollar",
+      "reportedAt": "2026-12-20T14:00:09+00:00",
+      "event": "2026-12-20",
+      "sources": [
+        {
+          "label": "The Guardian",
+          "url": "https://www.theguardian.com/australia-news/2026/dec/21/japan-new-zealand-europe-best-value-holidays-overseas-travel-australian-dollar"
+        }
+      ],
+      "evidence": "核心新增事实是皇后镇机场的澳大利亚入境旅客人次在报道所述12个月内增加约14%，并非新西兰全国游客总量或旅游收入数据。",
+      "eventIdentity": {
+        "subject": "澳大利亚赴皇后镇游客",
+        "action": "机场入境人次同比增长约14%",
+        "date": "2026-12-20",
+        "sourceUrl": "https://www.theguardian.com/australia-news/2026/dec/21/japan-new-zealand-europe-best-value-holidays-overseas-travel-australian-dollar"
+      },
+      "background": "《卫报》在分析汇率、物价与澳大利亚人出境游目的地变化时引用该数据，并引述当地旅游机构负责人称，澳大利亚游客在滑雪季之外的到访也在增加。",
+      "impactScope": "数据仅覆盖皇后镇机场及报道所述12个月，未披露具体基数与统计机构；汇率和通胀与客流变化的关系不能据此认定为因果。",
+      "sections": [
+        {
+          "title": "新增事实",
+          "paragraphs": [
+            "核心新增事实是皇后镇机场的澳大利亚入境旅客人次在报道所述12个月内增加约14%，并非新西兰全国游客总量或旅游收入数据。"
+          ]
+        },
+        {
+          "title": "背景与边界",
+          "paragraphs": [
+            "《卫报》在分析汇率、物价与澳大利亚人出境游目的地变化时引用该数据，并引述当地旅游机构负责人称，澳大利亚游客在滑雪季之外的到访也在增加。",
+            "数据仅覆盖皇后镇机场及报道所述12个月，未披露具体基数与统计机构；汇率和通胀与客流变化的关系不能据此认定为因果。"
+          ]
+        }
+      ],
+      "crossWindow": true
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 1
+  }
+}
