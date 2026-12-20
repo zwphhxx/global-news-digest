@@ -18,33 +18,33 @@ from photo_reuse import photo_priority
 
 class Visuals(TestCase):
     def test_sheet_geometry(self):
-        sheet = Image.new("RGB",(2048,1408))
-        for count in range(1,10):
+        sheet = Image.new("RGB",(1536,1024))
+        for count in range(1,5):
             crops = list(covers.panel_crops(sheet,count))
             self.assertEqual(len(crops), count)
-            self.assertTrue(all(c.width>=640 and c.height>=420 for c in crops))
-        for count in (0,10):
+            self.assertTrue(all(c.width>=720 and c.height>=480 for c in crops))
+        for count in (0,5,9):
             with self.assertRaises(ValueError):
                 list(covers.panel_crops(sheet,count))
         with self.assertRaises(ValueError):
-            list(covers.panel_crops(Image.new("RGB",(1024,768)),9))
+            list(covers.panel_crops(Image.new("RGB",(1024,768)),4))
 
     def test_sheet_through_save(self):
-        sheet = Image.new("RGB",(2048,1408))
-        for n in range(9):
-            x,y = n%3,n//3
-            sheet.paste((20*n,90,60),(2048*x//3,1408*y//3,2048*(x+1)//3,1408*(y+1)//3))
+        sheet = Image.new("RGB",(1536,1024))
+        for n in range(4):
+            x,y = n%2,n//2
+            sheet.paste((20*n,90,60),(1536*x//2,1024*y//2,1536*(x+1)//2,1024*(y+1)//2))
         buf=BytesIO()
         sheet.save(buf,format="PNG")
         calls=[]
         def fake(path,payload,secret,timeout):
             if path=="images/generations":
                 calls.append(payload["size"])
-                self.assertIn("3x3",payload["prompt"])
+                self.assertIn("2x2",payload["prompt"])
                 return {"data":[{"b64_json":b64encode(buf.getvalue()).decode()}]}
             self.assertIn("panels", payload["text"]["format"]["schema"]["properties"])
             result = {"panels": [dict(position=j, style="explainer" if j % 2 else "object",
-                                     objects=["晶圆", "机台"]) for j in range(9, 0, -1)]}
+                                     objects=["晶圆", "机台"]) for j in range(4, 0, -1)]}
             return {"output": [{"content": [{"type": "output_text", "text": json.dumps(result)}]}]}
 
         def review(payload, task, timeout):
@@ -52,23 +52,23 @@ class Visuals(TestCase):
             self.assertNotIn("tools", payload)
             images = [part["image_url"] for part in payload["input"][0]["content"]
                       if part["type"] == "input_image"]
-            self.assertEqual(len(images), 9)
+            self.assertEqual(len(images), 4)
             self.assertTrue(all(url.startswith("data:image/jpeg;base64,") for url in images))
-            # Shuffle review order and reject the center cell.
-            result = {"results": [dict(position=j, approved=j != 5, prohibited_detail=False,
-                                       description="硅晶圆与芯片制造机台") for j in range(9, 0, -1)]}
+            # Shuffle review order and reject the third cell.
+            result = {"results": [dict(position=j, approved=j != 3, prohibited_detail=False,
+                                       description="硅晶圆与芯片制造机台") for j in range(4, 0, -1)]}
             return {"output": [{"type": "message", "content": [
                 {"type": "output_text", "text": json.dumps(result)}]}]}
 
         saved=[]
-        jobs=[(0,"issue",dict(id=f"s{j}",title="晶圆制造")) for j in range(9)]
+        jobs=[(0,"issue",dict(id=f"s{j}",title="晶圆制造")) for j in range(4)]
         with TemporaryDirectory() as root, patch.dict("os.environ", {"GND_KIMI_API_KEY": "test"}), patch.object(
             covers, "lookup_photo", return_value=None
         ), patch.object(covers, "kimi_response", side_effect=review) as vision:
             covers.render_covers(Path(root),jobs,"unused",fake,[],saved.append)
             vision.assert_called_once()
-            self.assertEqual(calls, ["2048x1408"])
-            self.assertEqual([r["storyId"] for r in saved], [f"s{n}" for n in range(9) if n!=4])
+            self.assertEqual(calls, ["1536x1024"])
+            self.assertEqual([r["storyId"] for r in saved], [f"s{n}" for n in range(4) if n!=2])
             for r in saved:
                 self.assertEqual(photo_priority(r["photo"]),.5)
                 with Image.open(Path(root) / r["photo"]["url"].lstrip("/")) as tile:

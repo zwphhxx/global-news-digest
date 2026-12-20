@@ -413,9 +413,9 @@ def lookup_photo(api, secret, story, used=frozenset()):
 
 def panel_crops(image, count):
     if not 1 <= count <= 4:
-        raise ValueError("Expected one to nine assigned panels")
-    columns = 3 if count > 4 else 2 if count >= 3 else 1
-    rows = 3 if count > 4 else 2 if count >= 2 else 1
+        raise ValueError("Expected one to four assigned panels")
+    columns = 2 if count >= 3 else 1
+    rows = 2 if count >= 2 else 1
     width, height = image.size
     for index in range(count):
         col, row = index % columns, index // columns
@@ -425,7 +425,7 @@ def panel_crops(image, count):
             # Skip the seam while keeping the artwork within its assigned panel.
             trim = max(4, min(x1 - x0, y1 - y0) // 50)
             x0, x1, y0, y1 = x0 + trim, x1 - trim, y0 + trim, y1 - trim
-        min_width, min_height = (640, 420) if columns == 3 else (720, 480)
+        min_width, min_height = (720, 480)
         if x1 - x0 < min_width or y1 - y0 < min_height:
             raise ValueError("Generated panel is too small")
         yield image.crop((x0, y0, x1, y1))
