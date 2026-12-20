@@ -1,0 +1,42 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261220t1913z",
+  "windowStart": "2026-12-20T18:13:00+00:00",
+  "windowEnd": "2026-12-20T19:13:00+00:00",
+  "publishedAt": "2026-12-20T19:13:55.864256+00:00",
+  "label": "12月21日 03:13",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 1,
+    "C": 0
+  },
+  "total": 1,
+  "story_ids": [
+    "brief-acc4757930583a61"
+  ],
+  "stories": [
+    {
+      "title": "澳大利亚网络攻击占比大体稳定，多国近期事件同步增多",
+      "summary": "澳大利亚广播公司2026年12月21日报道，RST Cloud数据显示，截至12月10日的30天，澳大利亚占全球重大网络事件1.8%，此前两个30天周期分别为1.7%和1.9%。报道指出，美国和欧洲近期网络事件也明显增多，澳大利亚并非唯一受冲击地区。",
+      "source": "ABC News",
+      "channel": "人工智能与软件",
+      "region": "大洋洲",
+      "id": "brief-acc4757930583a61",
+      "url": "https://www.abc.net.au/news/2026-12-21/cyber-attacks-targeting-australia-global-issue/107510270",
+      "level": "B",
+      "crossWindow": false,
+      "reportedAt": "2026-12-20T18:45:53+00:00",
+      "sources": [
+        {
+          "label": "ABC News",
+          "url": "https://www.abc.net.au/news/2026-12-21/cyber-attacks-targeting-australia-global-issue/107510270"
+        }
+      ]
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 1
+  }
+}
