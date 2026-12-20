@@ -1,0 +1,80 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261220t2300z",
+  "label": "12月21日 07:00",
+  "windowStart": "2026-12-20T22:13:00+00:00",
+  "windowEnd": "2026-12-20T23:00:00+00:00",
+  "publishedAt": "2026-12-20T23:00:02+00:00",
+  "stories": [
+    {
+      "id": "nepal-khanal-undof-visit-probe-20261220",
+      "title": "尼泊尔外长视察叙利亚遇袭维和阵地，再促联合国独立调查",
+      "level": "B",
+      "channel": "国际外交",
+      "region": "中东",
+      "source": "Republica",
+      "url": "https://myrepublica.nagariknetwork.com/news/foreign-minister-khanal-meets-undof-chief-demands-independent-un-led-probe--25-84.html",
+      "event": "2026-12-20",
+      "reported": "2026-12-20",
+      "crossWindow": true,
+      "topic": {
+        "id": "israel-syria-undof-security",
+        "label": "以色列—叙利亚隔离区与UNDOF安全"
+      },
+      "summary": "尼泊尔外长卡纳尔12月20日会见联合国脱离接触观察员部队指挥官，并视察12月16日遇袭阵地。他重申要求由联合国主导独立调查。",
+      "update": "尼泊尔代表团已视察遇袭阵地，并听取联合国部队简报。",
+      "status": "尼泊尔已提出独立调查要求，联合国是否另行启动独立调查仍待确认。",
+      "evidence": "Republica报道会见和现场视察，尼泊尔外交部公告确认伤亡和行程，路透社报道前一日尼叙外长会谈。",
+      "sources": [
+        {
+          "name": "尼泊尔外交部",
+          "url": "https://mofa.gov.np/content/1948/press-release-fm-visit-to-syria-and-israel/"
+        },
+        {
+          "name": "路透社",
+          "url": "https://www.reuters.com/world/asia-pacific/syria-nepal-push-independent-un-probe-israeli-fire-that-killed-four-peacekeepers-2026-12-19/"
+        }
+      ],
+      "sections": [
+        {
+          "title": "尼泊尔代表团听取联合国部队简报",
+          "paragraphs": [
+            "卡纳尔会见联合国脱离接触观察员部队指挥官安妮塔·阿斯马。代表团听取了有关袭击、当前安全形势、防护措施和调查进展的简报。卡纳尔随后视察遇袭阵地并探望伤员。"
+          ],
+          "sourceUrls": [
+            "https://myrepublica.nagariknetwork.com/news/foreign-minister-khanal-meets-undof-chief-demands-independent-un-led-probe--25-84.html"
+          ]
+        },
+        {
+          "title": "尼泊尔与叙利亚此前已要求独立调查",
+          "paragraphs": [
+            "12月19日，尼泊尔与叙利亚外长在大马士革会晤后呼吁由联合国主导独立调查。尼泊尔外交部通报，12月16日袭击造成4名尼泊尔维和人员死亡、11人受伤。"
+          ],
+          "sourceUrls": [
+            "https://mofa.gov.np/content/1948/press-release-fm-visit-to-syria-and-israel/",
+            "https://www.reuters.com/world/asia-pacific/syria-nepal-push-independent-un-probe-israeli-fire-that-killed-four-peacekeepers-2026-12-19/"
+          ]
+        }
+      ]
+    }
+  ],
+  "story_ids": [
+    "nepal-khanal-undof-visit-probe-20261220"
+  ],
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 1,
+    "C": 0
+  },
+  "total": 1,
+  "crossWindowCount": 1,
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 1
+  },
+  "coverage": {
+    "status": "partial",
+    "watermarkAdvanced": false
+  }
+}
