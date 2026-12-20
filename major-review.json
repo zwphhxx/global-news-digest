@@ -1,71 +1,7 @@
 {
   "test": false,
-  "batch": "50595139562",
-  "leads": [
-    {
-      "feed": "guardian-environment",
-      "url": "https://www.theguardian.com/business/2026/dec/20/sellafield-nuclear-waste-dump-cleanup-cost-jumps-40bn-in-a-year",
-      "title": "Sellafield nuclear waste dump cleanup cost jumps £40bn in a year",
-      "published": "2026-12-20T07:00:02+00:00",
-      "revised": false,
-      "id": "fb044947840f8598",
-      "reviewPriority": "A"
-    },
-    {
-      "feed": "australia-news",
-      "url": "https://www.abc.net.au/news/2026-12-20/two-girls-mauled-by-dog-killarney-vale-nsw-central-coast/107521862",
-      "title": "Two young girls mauled by dog on NSW Central Coast",
-      "published": "2026-12-20T06:47:25+00:00",
-      "revised": false,
-      "id": "dcbb57c43b719e12",
-      "reviewPriority": "A"
-    },
-    {
-      "feed": "france24",
-      "url": "https://www.france24.com/en/europe/20261220-live-ukraine-launches-new-attack-on-key-bridge-to-crimea-russia-says",
-      "title": "Live: Ukraine launches new attack on key bridge to Crimea, Russia says",
-      "published": "2026-12-20T06:45:19+00:00",
-      "revised": false,
-      "id": "0fa980e001347908",
-      "reviewPriority": "S"
-    },
-    {
-      "feed": "npr",
-      "url": "https://www.npr.org/2026/12/20/nx-s1-6086718/israels-biggest-protest-eisenkot",
-      "title": "Thousands gather for Israel's biggest protest yet since Prime Minister Eisenkot took office",
-      "published": "2026-12-20T06:27:11+00:00",
-      "revised": false,
-      "id": "6299a9e563a82e9b",
-      "reviewPriority": "A"
-    },
-    {
-      "feed": "australia-news",
-      "url": "https://www.abc.net.au/news/2026-12-20/truck-rollover-bulahdelah-pacific-highway-closed-holiday-traffic/107521550",
-      "title": "Pacific Highway closed as crews clear toxic hazard after truck rollover",
-      "published": "2026-12-20T06:18:11+00:00",
-      "revised": false,
-      "id": "24c3f6c6507c6ab9",
-      "reviewPriority": "A"
-    },
-    {
-      "feed": "bbc-world",
-      "url": "https://www.bbc.co.uk/news/articles/cqp9d9l7lxr5o?at_medium=RSS&at_campaign=rss",
-      "title": "Dozens injured as Israel anti-government protests turn violent",
-      "published": "2026-12-20T05:48:41+00:00",
-      "revised": true,
-      "id": "ed8492162a7b20f8",
-      "reviewPriority": "S"
-    },
-    {
-      "feed": "cna",
-      "url": "https://www.channelnewsasia.com/asia/army-divers-india-coal-mine-rescue-operations-6727756",
-      "title": "Army divers join India coal mine rescue operations, 42 dead",
-      "published": "2026-12-20T05:32:00+00:00",
-      "revised": false,
-      "id": "db9524d813c5578e",
-      "reviewPriority": "S"
-    }
-  ],
+  "batch": "50600466028",
+  "leads": [],
   "seen": [
     "783d259a01d8602c",
     "c2ffa42effd0bbe4",
@@ -1381,6 +1317,76 @@
     "2026-12-18T16:00:00+08:00",
     "2026-12-18T23:00:00+08:00",
     "2026-12-19T16:00:00+08:00",
-    "2026-12-19T23:00:00+08:00"
-  ]
+    "2026-12-19T23:00:00+08:00",
+    "2026-12-20T16:00:00+08:00"
+  ],
+  "focus": {
+    "schema": "GND_FOCUS_V1",
+    "slots": [
+      "2026-12-20T16:00:00+08:00"
+    ],
+    "plannedFrom": "2026-12-20T07:00:00+08:00",
+    "asOf": "2026-12-20T08:12:48.432095+00:00",
+    "inboxAsOf": "2026-12-20T08:12:48.432095+00:00",
+    "reasons": [
+      "independent_incremental_check_required",
+      "source_coverage_gaps"
+    ],
+    "scopes": {
+      "分频道": [
+        "国际外交",
+        "战争安全",
+        "宏观",
+        "资本市场",
+        "商业企业",
+        "AI与软件",
+        "半导体与先进制造",
+        "能源与商品",
+        "科学前沿",
+        "医学与生命科学",
+        "环境与气候",
+        "社会与公共政策"
+      ],
+      "分地区": [
+        "全球",
+        "中国",
+        "北美",
+        "欧洲",
+        "日韩",
+        "东南亚",
+        "南亚",
+        "中东",
+        "非洲",
+        "拉美",
+        "大洋洲"
+      ],
+      "中国大陆三线": [
+        "政策",
+        "财经",
+        "民生与公共安全"
+      ]
+    },
+    "uncoveredScopes": {
+      "分频道": [
+        "AI与软件",
+        "能源与商品"
+      ],
+      "分地区": [],
+      "中国大陆三线": [
+        "政策",
+        "财经",
+        "民生与公共安全"
+      ]
+    },
+    "failedFeeds": {
+      "azure": "fetch_failed",
+      "eia": "fetch_failed",
+      "phys-tech": "fetch_failed",
+      "techx-ai": "fetch_failed",
+      "techx-energy": "fetch_failed"
+    },
+    "priorityCount": 27,
+    "fallback": false,
+    "independentCoverageVerified": false
+  }
 }
