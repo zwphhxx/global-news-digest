@@ -229,25 +229,28 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Silent, directory=str(root)))
     stream.on("pageerror",lambda err: errors.append(str(err)))
     stream.route("**/*", lambda route: route.continue_() if route.request.url.startswith(base) else route.abort())
     supply = json.loads((root / "reading-supply.json").read_bytes())
-    # The hourly lead may have no image. Use an actual illustrated article from
-    # this release and keep its photo local even when Pages offloads it to a CDN.
-    def cover_sample():
-        for row in supply["items"]:
-            item = json.loads((root / "articles" / row["id"] / "item.json").read_bytes())["item"]
-            photo = (item.get("media") or {}).get("cover")
-            if not photo or len(row["title"]) > 19 or len(item.get("summary") or "") > 78:
-                continue
-            path = photo["url"].lstrip("/")
-            if not re.fullmatch(r"media/[a-f0-9]{64}\.(?:webp|png|jpe?g)", path):
-                continue
-            for directory in (root, Path("reader-dist")):
-                if (directory / path).is_file():
-                    return row, path, directory / path
-        raise AssertionError("No recent illustrated article available for the cover check")
+    # Keep the real queue and navigation, but control the cover composition
+    # in this browser only. prepare_reader separately validates real media.
+    from hashlib import sha256
+    from io import BytesIO
+    from PIL import Image
 
-    sample, photo_path, photo_file = cover_sample()
-    photo_match = "**/" + photo_path
-    stream.route(photo_match, lambda route: route.fulfill(path=str(photo_file)))
+    sample = next(row for row in supply["items"] if row["kind"] == "news")
+    original_title = sample["title"]
+    sample["title"] = "山谷里的清晨"
+    cover_body = "articles/" + sample["id"] + "/item.json"
+    cover_data = json.loads((root / cover_body).read_bytes())
+    buf = BytesIO()
+    Image.new("RGB", (1200, 800), "#29465b").save(buf, format="PNG")
+    pixels = buf.getvalue()
+    photo_path = "/media/" + sha256(pixels).hexdigest() + ".png"
+    cover_data["item"].update(title=sample["title"], displayTitle=sample["title"],
+                              summary="日出时分，晨雾逐渐散去。",
+                              media={"cover": {"url": photo_path, "alt": "封面排版测试"}})
+    stream.route(base+"reading-supply.json", lambda route: route.fulfill(json=supply))
+    stream.route(base+cover_body, lambda route: route.fulfill(json=cover_data))
+    photo_match = "**" + photo_path
+    stream.route(photo_match, lambda route: route.fulfill(body=pixels, content_type="image/png"))
     sample_url = base+"read.html?start="+sample["id"]
     stream.goto(sample_url)
     stream.locator("#next .next").wait_for()
@@ -376,7 +379,6 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Silent, directory=str(root)))
     brief_row = next(r for r in supply["items"] if r["kind"]=="voice" and r["id"] != sample["id"])
     for key in ("photo", "thumb", "photoLabel"):
         brief_row.pop(key, None)
-    stream.route(base+"reading-supply.json", lambda route: route.fulfill(json=supply))
     body_path = "articles/"+brief_row["id"]+"/item.json"
     fixture = json.loads((root/body_path).read_bytes())
     fixture["item"].pop("media",None)
@@ -390,13 +392,15 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Silent, directory=str(root)))
     check_responsive()
     # A failed image request also leaves a readable title and working navigation.
     stream.unroute(base+body_path)
-    stream.unroute(base+"reading-supply.json")
     stream.unroute(photo_match)
     stream.route("**/media/**", lambda route: route.abort())
     stream.goto(sample_url)
     stream.locator(".immersive.plain h1").wait_for()
     assert hero.locator("h1").text_content() == sample["title"]
     assert preview.is_visible()
+    stream.unroute(base+cover_body)
+    stream.unroute(base+"reading-supply.json")
+    sample["title"] = original_title
     stream.goto(base+"read.html?mode=magazine")
     stream.locator(".catalog .cover").wait_for()
     assert hero.count() == 0
