@@ -1,0 +1,67 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261220t0545z",
+  "publishedAt": "2026-12-20T05:45:00.333537+00:00",
+  "windowStart": "2026-12-20T05:13:00+00:00",
+  "windowEnd": "2026-12-20T05:45:00+00:00",
+  "label": "12月20日 13:45",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 0,
+    "C": 1
+  },
+  "total": 1,
+  "story_ids": [
+    "major-9847d56283c04034947d"
+  ],
+  "stories": [
+    {
+      "id": "major-9847d56283c04034947d",
+      "title": "肯尼亚徒步爱好者辞职创办远征组织业务",
+      "summary": "据BBC报道，据BBC原创报道，肯尼亚人Marsha Mumbi Kariuki将一次团建徒步发展为常态活动，随后辞去科技初创公司工作，经营徒步远征组织业务。",
+      "channel": "社会、文化与公共政策",
+      "region": "肯尼亚",
+      "level": "C",
+      "source": "BBC",
+      "url": "https://www.bbc.co.uk/news/articles/crgj3p62pw05o?at_medium=RSS&at_campaign=rss",
+      "reportedAt": "2026-12-20T01:15:27.749000+00:00",
+      "event": "2026-12-20",
+      "sources": [
+        {
+          "label": "BBC",
+          "url": "https://www.bbc.co.uk/news/articles/crgj3p62pw05o?at_medium=RSS&at_campaign=rss"
+        }
+      ],
+      "evidence": "她几乎每周末徒步，并通过社交媒体分享经历、积累关注；数个月内离职，其兴趣此后转化为面向肯尼亚户外爱好者的商业服务。",
+      "eventIdentity": {
+        "subject": "Marsha Mumbi Kariuki",
+        "action": "辞职并将徒步爱好发展为远征组织业务",
+        "date": "2026-12-20",
+        "sourceUrl": "https://www.bbc.co.uk/news/articles/crgj3p62pw05o?at_medium=RSS&at_campaign=rss"
+      },
+      "background": "BBC将其经历置于肯尼亚徒步活动升温的社会文化趋势中；报道未披露企业名称、收入、客户规模或该业务的市场份额。",
+      "impactScope": "信息主要来自BBC对当事人的采访与叙述，未给出离职和业务成立的精确日期，也不据此推断行业整体增速或经营成效。",
+      "sections": [
+        {
+          "title": "新增事实",
+          "paragraphs": [
+            "她几乎每周末徒步，并通过社交媒体分享经历、积累关注；数个月内离职，其兴趣此后转化为面向肯尼亚户外爱好者的商业服务。"
+          ]
+        },
+        {
+          "title": "背景与边界",
+          "paragraphs": [
+            "BBC将其经历置于肯尼亚徒步活动升温的社会文化趋势中；报道未披露企业名称、收入、客户规模或该业务的市场份额。",
+            "信息主要来自BBC对当事人的采访与叙述，未给出离职和业务成立的精确日期，也不据此推断行业整体增速或经营成效。"
+          ]
+        }
+      ],
+      "crossWindow": true
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 1
+  }
+}
