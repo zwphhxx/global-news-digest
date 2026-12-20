@@ -11,12 +11,14 @@
       "reason": "missing_official"
     },
     "7b41d58ac318e149": {
-      "lane": "strict",
-      "tier": "T2"
+      "lane": "expired_routine",
+      "tier": "T2",
+      "status": "expired_routine"
     },
     "2802f0cbd2141c50": {
-      "lane": "strict",
-      "tier": "T3"
+      "lane": "expired_routine",
+      "tier": "T3",
+      "status": "expired_routine"
     },
     "5b02123bd7013fbc": {
       "lane": "source_review",
@@ -72,5 +74,5 @@
     }
   },
   "focus": {},
-  "checkedAt": "2026-12-20T15:49:41.189494+00:00"
+  "checkedAt": "2026-12-20T16:15:09.043076+00:00"
 }
