@@ -108,8 +108,9 @@ def cover_plan(content, editions, target, now):
             if row:
                 print(f"Existing cover addition requires review: {issue}/{story['id']}")
                 continue
-            candidate = {**story, "sourcePhotoOnly": True} if story["level"] in ("B", "C") else story
-            candidates.append((end, issue, candidate))
+            # Do not start an unbounded paid backfill of the entire historical archive.
+            if target or end >= now - timedelta(hours=72):
+                candidates.append((end, issue, story))
     candidates.sort(key=lambda job: (bool(job[2].get("sourcePhotoOnly")), -job[0].timestamp(),
                                      LEVELS.index(job[2]["level"])))
     existing.extend(story.get("photo") for edition in editions.values() for story in edition["stories"])
@@ -123,16 +124,6 @@ def select_cover_jobs(candidates, limit, target, now):
     # Keep one slot available for earlier editions even when new stories fill the queue.
     cutoff = now - timedelta(hours=2)
     older_missing = [job for job in candidates[limit - 1:] if job[0] < cutoff and not job[2].get("sourcePhotoOnly")]
-    if not older_missing and selected[-1][2].get("sourcePhotoOnly"):
-        # Rotate two recovery slots through the last three days of briefs.
-        pool = [job for job in candidates if now-timedelta(hours=72) <= job[0] < cutoff
-                and job[2].get("sourcePhotoOnly") and not job[2].get("photo")]
-        if pool:
-            offset = int(now.timestamp() // 3600) * 2 % len(pool)
-            rotated = pool[offset:] + pool[:offset]
-            keep = max(1, limit-2, sum(not j[2].get("sourcePhotoOnly") for j in selected))
-            picks = [job for job in rotated if job not in selected[:keep]][:limit-keep]
-            selected = (selected[:keep] + picks + [job for job in selected[keep:] if job not in picks])[:limit]
     if older_missing:
         hour = now.strftime("%Y-%m-%dT%H")
         reserved = min(older_missing, key=lambda job: sha256(f"{hour}:{job[1]}:{job[2]['id']}".encode()).digest())
@@ -143,7 +134,7 @@ def select_cover_jobs(candidates, limit, target, now):
 
 def render_selected_covers(content, selected, secret, existing, save_row):
     # Failed panels stay unbound. Let the scheduled recovery pool them with other missing covers.
-    # One extra Kimi search at most per run. Never generate B/C illustrations.
+    # Keep upgrades to existing illustrations photo-only.
     selected = list(selected)
     for i, (end, issue, story) in enumerate(selected):
         if story.get("level") == "B" and story.get("sourcePhotoOnly") and not story.get("photo"):
@@ -317,7 +308,22 @@ def main():
     if target and target not in editions:
         raise ValueError("Requested issue is missing from main")
     candidates, expected, existing = cover_plan(CONTENT, editions, target, now)
-    selected = select_cover_jobs(candidates, limit, target, now)
+    # Pin each request to the exact old image. Reruns skip every successful replacement.
+    requests = CONTENT / "cover-replacements.json"
+    replacements = []
+    if requests.exists() and not target:
+        for job in read(requests):
+            issue, story = job["editionId"], job["storyId"]
+            path = CONTENT / "additions/photo" / issue / (story + ".json")
+            if not path.exists() or read(path)["photo"]["url"] != job["previous"]:
+                continue
+            source = next(s for s in editions[issue]["stories"] if s["id"] == story)
+            replacements.append((timestamp(editions[issue]["windowEnd"]), issue,
+                                 dict(source, _replacementPlan=job["plan"])))
+    if replacements:
+        candidates = replacements
+        expected = []
+    selected = candidates[:limit] if replacements else select_cover_jobs(candidates, limit, target, now)
     print(f"Missing covers: {len(candidates)}; selected: {len(selected)}")
     previous_keys = {key(row) for row in expected}
     secret = os.getenv("GND_OPENAI_API_KEY")

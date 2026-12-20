@@ -412,7 +412,7 @@ def lookup_photo(api, secret, story, used=frozenset()):
 
 
 def panel_crops(image, count):
-    if not 1 <= count <= 9:
+    if not 1 <= count <= 4:
         raise ValueError("Expected one to nine assigned panels")
     columns = 3 if count > 4 else 2 if count >= 3 else 1
     rows = 3 if count > 4 else 2 if count >= 2 else 1
@@ -485,16 +485,14 @@ def panel_subjects(api, secret, stories):
 def draw_panels(api, secret, stories):
     model = os.getenv("GND_IMAGE_MODEL") or "gpt-image-2.6-flare"
     count = len(stories)
-    if not 1 <= count <= 9:
+    if not 1 <= count <= 4:
         raise ValueError("Invalid illustration count")
-    panels = panel_subjects(api, secret, stories)
+    panels = ([dict(panel=i, **story["_replacementPlan"]) for i, story in enumerate(stories, 1)]
+              if all("_replacementPlan" in story for story in stories) else panel_subjects(api, secret, stories))
     if not any(panel["objects"] for panel in panels):
         return [None] * count
-    size = "2048x1408" if count > 4 else {1: "1536x1024", 2: "1024x1408", 3: "1536x1024", 4: "1536x1024"}[count]
-    layout = (f"A strict 3x3 contact sheet with nine equal landscape panels. Place the {count} assignments "
-              "in row-major order from top left. Boundaries exactly at one third and two thirds of each axis. "
-              "Keep unassigned trailing cells blank. Each scene stays in the central 85% of its cell."
-              ) if count > 4 else {
+    size = {1: "1536x1024", 2: "1024x1408", 3: "1536x1024", 4: "1536x1024"}[count]
+    layout = {
         1: "One landscape panel filling the canvas.",
         2: "Two equal landscape panels stacked top and bottom. Seam exactly at 50% height.",
         3: "A strict 2x2 grid, left-to-right top-to-bottom. Fourth panel empty.",
@@ -505,8 +503,8 @@ def draw_panels(api, secret, stories):
         "prompt": (layout + " Each panel is a separate non-photorealistic editorial cover for the story in "
                    "that position. Follow its individual artDirection and vary the dominant hue and framing. "
                    "Leave panels without objects blank. No server rooms unless specifically listed. For explainer, use a clear "
-                   "educational flat diagram of how the two supplied objects relate in space. For object, "
-                   "use a quiet still life. Keep the artwork within "
+                   "richly textured, scientifically restrained cutaway illustration of how the two supplied objects relate in space. For object, "
+                   "use sophisticated editorial art, layered depth, directional lighting, tactile textures and a strong focal point. Avoid clip art and generic vector icons. Keep the artwork within "
                    "the panel. No humans, podiums, flags, borders, lettering, maps, logos or graphic violence. "
                    "For political or regulatory stories use an inanimate subject, never a speech or signing scene. "
                    "Draw only the listed objects in each panel. Draw no letters, numbers, arrows or symbols. " +
@@ -518,13 +516,13 @@ def draw_panels(api, secret, stories):
                  for story, plan, tile in zip(stories, panels, panel_crops(image, count), strict=True)]
     captions = review_covers(proposals, generated=True)
     result = []
-    for plan, caption, (_, _, tile) in zip(panels, captions, proposals, strict=True):
-        if not caption or not plan["objects"] or (plan.get("artDirection") and SERVER_SCENE.search(caption)):
+    for plan, caption, (article, _, tile) in zip(panels, captions, proposals, strict=True):
+        if not caption or not plan["objects"] or (plan.get("artDirection") and "_replacementPlan" not in article and SERVER_SCENE.search(caption)):
             result.append(None)
             continue
         out = BytesIO()
         tile.thumbnail((1200, 800))
-        tile.save(out, format="WEBP", quality=78)
+        tile.save(out, format="WEBP", quality=88)
         label = "原理示意" if plan["style"] == "explainer" else "主题插画"
         result.append(({
             "kind": "editorial-illustration", "alt": caption, "label": f"AI {label} · {caption}",
@@ -591,7 +589,10 @@ def render_covers(content, jobs, secret, api, existing, save_row):
     jobs = list(unique.values())
     with ThreadPoolExecutor(max_workers=4) as pool:
         used = frozenset(seen)
-        tasks = [(issue, story, pool.submit(lookup_photo, api, secret, story, used)) for _, issue, story in jobs]
+        # Replacement requests have already gone through original and reference photo selection.
+        generated_jobs.extend((issue, story) for _, issue, story in jobs if "_replacementPlan" in story and secret)
+        tasks = [(issue, story, pool.submit(lookup_photo, api, secret, story, used))
+                 for _, issue, story in jobs if "_replacementPlan" not in story]
         for issue, story, future in tasks:
             try:
                 found = record(issue, story, future.result())
@@ -600,11 +601,18 @@ def render_covers(content, jobs, secret, api, existing, save_row):
                 continue
             except (ValueError, KeyError, StopIteration, OSError, TypeError) as error:
                 print(f"Source photo lookup failed: {issue}/{story['id']} ({type(error).__name__})")
-                continue
+                found = False
             if not found and secret and not story.get("sourcePhotoOnly"):
                 generated_jobs.append((issue, story))
         # The original photo search is independent of the generation budget.
-        groups = [generated_jobs[i:i+9] for i in range(0, min(len(generated_jobs),18), 9)]
+        groups = []
+        for job in generated_jobs[:18]:
+            if job[1].get("level") in ("S", "A"):
+                groups.append([job])
+        for replacement in (True, False):
+            briefs = [job for job in generated_jobs[:18] if job[1].get("level") not in ("S", "A")
+                      and ("_replacementPlan" in job[1]) == replacement]
+            groups.extend(briefs[i:i+4] for i in range(0, len(briefs), 4))
         print(f"Illustration queue: {len(generated_jobs)} articles, {len(groups)} sheets, "
               f"{max(0,len(generated_jobs)-18)} deferred")
         tasks = [(group, pool.submit(draw_panels, api, secret, [story for _, story in group])) for group in groups]
@@ -620,5 +628,8 @@ def render_covers(content, jobs, secret, api, existing, save_row):
                 print(f"Cover batch awaiting Kimi review ({error}): " +
                       ", ".join(f"{issue}/{story['id']}" for issue, story in group))
             except (ValueError, KeyError, StopIteration, OSError, TypeError) as error:
+                code = re.match(r"images/generations failed with HTTP [0-9]{3}", str(error))
+                if code:
+                    print("::warning::" + code[0])
                 print(f"Cover batch pending ({type(error).__name__}): " +
                       ", ".join(f"{issue}/{story['id']}" for issue, story in group))

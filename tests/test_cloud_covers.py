@@ -124,12 +124,21 @@ class CloudCovers(unittest.TestCase):
 
     @patch.dict("os.environ", {"GND_KIMI_API_KEY": "test"})
     def test_generation_is_pooled_and_bounded(self):
-        for count, sizes in [(4,[4]), (9,[9]), (10,[9,1]), (12,[9,3]), (21,[9,9])]:
+        for count, sizes in [(4,[4]), (9,[4,4,1]), (10,[4,4,2]), (12,[4,4,4]), (21,[4,4,4,4,2])]:
             jobs = [(0,"issue",dict(id=str(i))) for i in range(count)]
             with TemporaryDirectory() as root, patch.object(covers,"lookup_photo",return_value=None), patch.object(
                     covers,"draw_panels",side_effect=lambda api,secret,batch: [None]*len(batch)) as draw:
                 covers.render_covers(Path(root), jobs+jobs[:1], "unused", None, [], Mock())
                 self.assertEqual(sorted(len(c.args[2]) for c in draw.call_args_list),sorted(sizes))
+
+    @patch.dict("os.environ", {"GND_KIMI_API_KEY": "test"})
+    def test_news_batches(self):
+        jobs = [(0,"issue",dict(id=str(i),level=g)) for i,g in enumerate("SABCBCC")]
+        with TemporaryDirectory() as root, patch.object(covers,"lookup_photo",return_value=None), patch.object(
+                covers,"draw_panels",side_effect=lambda api,secret,batch: [None]*len(batch)) as draw:
+            covers.render_covers(Path(root), jobs, "unused", None, [], Mock())
+            self.assertCountEqual(["".join(s["level"] for s in c.args[2]) for c in draw.call_args_list],
+                                  ["S","A","BCBC","C"])
 
     def test_panel_crops_skip_grid_seams_and_keep_article_order(self):
         boxes = list(covers.panel_crops(StubImage(), 4))

@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - 'content/editions/issue-*.json'
+      - 'content/cover-replacements.json'
   schedule:
     - cron: '25 * * * *'
   workflow_dispatch:
