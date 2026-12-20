@@ -1,0 +1,80 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261220t1214z",
+  "windowStart": "2026-12-20T11:14:00+00:00",
+  "windowEnd": "2026-12-20T12:14:00+00:00",
+  "publishedAt": "2026-12-20T12:14:09.256340+00:00",
+  "label": "12月20日 20:14",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 0,
+    "C": 3
+  },
+  "total": 3,
+  "story_ids": [
+    "brief-3ff05c7f7b387f04",
+    "brief-060a7d18b484284f",
+    "brief-572544c1f20f078a"
+  ],
+  "stories": [
+    {
+      "title": "巨杉面临特大野火威胁，2015年以来或损失近18%",
+      "summary": "据英国《卫报》2026年12月20日报道，仅生长于加州内华达山脉西坡狭长地带的巨杉正面临高强度特大野火威胁。2020至2021年，数十个林分有树木被焚毁，数千棵死亡；科学家估计，自2015年以来该物种已损失近18%。",
+      "source": "The Guardian",
+      "channel": "环境与气候",
+      "region": "北美",
+      "id": "brief-3ff05c7f7b387f04",
+      "url": "https://www.theguardian.com/us-news/ng-interactive/2026/dec/20/giant-sequoia-tree-megafires",
+      "level": "C",
+      "crossWindow": false,
+      "reportedAt": "2026-12-20T12:00:11+00:00",
+      "sources": [
+        {
+          "label": "The Guardian",
+          "url": "https://www.theguardian.com/us-news/ng-interactive/2026/dec/20/giant-sequoia-tree-megafires"
+        }
+      ]
+    },
+    {
+      "title": "英国机构客户数据保存期限不一，部分可达十余年",
+      "summary": "据英国《卫报》2026年12月20日报道，该报梳理隐私政策发现，多家机构在客户关系结束后仍长期保存数据：Nationwide最长12年，John Lewis部分产品为10.5年，NatWest通常为销户后10年。英国信息专员办公室未设统一法定上限，仅要求保存时间不得超出需要。",
+      "source": "The Guardian",
+      "channel": "社会、文化与公共政策",
+      "region": "英国",
+      "id": "brief-060a7d18b484284f",
+      "url": "https://www.theguardian.com/technology/2026/dec/20/how-long-can-organisations-keep-my-data-and-should-i-be-concerned",
+      "level": "C",
+      "crossWindow": false,
+      "reportedAt": "2026-12-20T12:00:05+00:00",
+      "sources": [
+        {
+          "label": "The Guardian",
+          "url": "https://www.theguardian.com/technology/2026/dec/20/how-long-can-organisations-keep-my-data-and-should-i-be-concerned"
+        }
+      ]
+    },
+    {
+      "title": "Rolling Square无屏相机Await本月向众筹支持者发货",
+      "summary": "据WIRED 2026年12月20日报道，瑞士Rolling Square的无屏数码相机Await在CES 2026亮相后，于本月开始向Kickstarter支持者发货。相机售价89欧元，配备800万像素索尼传感器，可拍三卷、每卷24张；连接手机应用后可选择处理风格，并将照片送往冲印。",
+      "source": "WIRED",
+      "channel": "商业与企业",
+      "region": "欧洲",
+      "id": "brief-572544c1f20f078a",
+      "url": "https://www.wired.com/story/await-rolling-square-screen-free-digital-camera-makes-getting-real-prints-painless/",
+      "level": "C",
+      "crossWindow": false,
+      "reportedAt": "2026-12-20T12:00:00+00:00",
+      "sources": [
+        {
+          "label": "WIRED",
+          "url": "https://www.wired.com/story/await-rolling-square-screen-free-digital-camera-makes-getting-real-prints-painless/"
+        }
+      ]
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 3
+  }
+}
