@@ -1,83 +1,70 @@
 {
   "test": false,
-  "batch": "50584709126",
+  "batch": "50589857394",
   "leads": [
     {
+      "feed": "bbc-world",
+      "url": "https://www.bbc.co.uk/news/articles/cqp9d9l7lxr5o?at_medium=RSS&at_campaign=rss",
+      "title": "Dozens injured as Israel anti-government protests turn violent",
+      "published": "2026-12-20T05:48:41+00:00",
+      "revised": true,
+      "id": "ed8492162a7b20f8"
+    },
+    {
+      "feed": "france24",
+      "url": "https://www.france24.com/en/europe/20261220-kharkiv-some-people-collective-raving-culture-war-ukraine",
+      "title": "In Kharkiv, Some People collective keeps culture alive despite war",
+      "published": "2026-12-20T05:43:51+00:00",
+      "revised": false,
+      "id": "324e0da02ec79972"
+    },
+    {
       "feed": "australia-news",
-      "url": "https://www.abc.net.au/news/2026-12-20/australias-home-affairs-hit-by-cyber-attack-on-online-services/107521296",
-      "title": "Australia's Home Affairs hit by cyber attack affecting online services",
-      "published": "2026-12-20T04:59:12+00:00",
+      "url": "https://www.abc.net.au/news/2026-12-20/shark-attack-victim-phil-davies-paddle-out-memorial-narooma-surf/107520286",
+      "title": "'A lot of healing to go' as hundreds paddle out for shark attack victim",
+      "published": "2026-12-20T05:41:25+00:00",
       "revised": false,
-      "id": "4f77b95ba9e49c2e",
-      "reviewPriority": "A"
+      "id": "50e332af1f024f2c"
+    },
+    {
+      "feed": "australia-news",
+      "url": "https://www.abc.net.au/news/2026-12-20/industrial-fire-in-irymple/107521634",
+      "title": "Warning to stay indoors as toxic smoke billows from Irymple industrial fire",
+      "published": "2026-12-20T05:36:17+00:00",
+      "revised": false,
+      "id": "f606df6dc315756f"
     },
     {
       "feed": "cna",
-      "url": "https://www.channelnewsasia.com/world/jordan-hangs-nine-terrorism-offences-deadly-church-attack-6727736",
-      "title": "Jordan hangs nine over terrorism offences, including deadly church attack",
-      "published": "2026-12-20T04:19:49+00:00",
+      "url": "https://www.channelnewsasia.com/asia/army-divers-india-coal-mine-rescue-operations-6727756",
+      "title": "Army divers join India coal mine rescue operations, 42 dead",
+      "published": "2026-12-20T05:32:00+00:00",
       "revised": false,
-      "id": "5c8460218d5b9f13",
-      "reviewPriority": "A"
+      "id": "db9524d813c5578e"
     },
     {
       "feed": "bbc-world",
-      "url": "https://www.bbc.co.uk/news/articles/crgj3p62pw05o?at_medium=RSS&at_campaign=rss",
-      "title": "Hiking boom draws more Kenyans to the mountains despite safety concerns",
-      "published": "2026-12-20T01:15:27+00:00",
+      "url": "https://www.bbc.co.uk/news/articles/cqp8686d0k52o?at_medium=RSS&at_campaign=rss",
+      "title": "Australia's Home Affairs department hit in latest wave of cyber-attacks",
+      "published": "2026-12-20T05:26:43+00:00",
       "revised": false,
-      "id": "9847d56283c04034",
-      "reviewPriority": "A",
-      "batchSafe": true
+      "id": "778e40f0153db4d9"
     },
     {
-      "feed": "bbc-world",
-      "url": "https://www.bbc.co.uk/news/articles/cjy5x549lenro?at_medium=RSS&at_campaign=rss",
-      "title": "This family share a home with young offenders - and say it's tougher than regular prison",
-      "published": "2026-12-20T00:49:44+00:00",
+      "feed": "france24",
+      "url": "https://www.france24.com/en/europe/20261220-us-suspects-russia-was-behind-deadly-serbia-factory-explosion-nyt-reports",
+      "title": "US suspects Russia was behind deadly Serbia factory explosion, NYT reports",
+      "published": "2026-12-20T05:19:35+00:00",
       "revised": false,
-      "id": "c1d9eef13a253074",
-      "reviewPriority": "A",
-      "batchSafe": true
-    },
-    {
-      "feed": "bbc-science_and_environment",
-      "url": "https://www.bbc.co.uk/news/articles/c933gxxexlkpo?at_medium=RSS&at_campaign=rss",
-      "title": "Discovering birdsong's secret language during my painful year",
-      "published": "2026-12-20T00:17:49+00:00",
-      "revised": false,
-      "id": "fa1a8a4339e85bbc",
-      "reviewPriority": "A",
-      "batchSafe": true
+      "id": "365014986e91fcd2"
     },
     {
       "feed": "cna",
-      "url": "https://www.channelnewsasia.com/luxury/people/sim-boon-yang-aidan-sim-architect-bartender-6719746",
-      "title": "One building, one cocktail at a time: The Singaporean father and son taking their creativity abroad",
-      "published": "2026-12-19T23:00:02+00:00",
+      "url": "https://www.channelnewsasia.com/sport/injuries-hit-australia-new-zealand-extend-lead-222-runs-in-second-test-6727666",
+      "title": "Injuries hit Australia, New Zealand extend lead to 222 runs in second test",
+      "published": "2026-12-20T02:55:53+00:00",
       "revised": false,
-      "id": "8ae7645640660691",
-      "reviewPriority": "A",
-      "batchSafe": true
-    },
-    {
-      "feed": "ars",
-      "url": "https://arstechnica.com/culture/2026/12/review-with-dune-part-iii-we-have-a-sci-fi-trilogy-for-the-ages/",
-      "title": "Review: With Dune Part III, we have a sci-fi trilogy for the ages",
-      "published": "2026-12-19T21:46:30+00:00",
-      "revised": false,
-      "id": "0c3f8b3731467d2c",
-      "reviewPriority": "A",
-      "batchSafe": true
-    },
-    {
-      "feed": "guardian-technology",
-      "url": "https://www.theguardian.com/technology/2026/dec/19/ai-enabled-hacks-cybersecurity-firms-maxed-out",
-      "title": "‘Everyone is a target now’: AI-enabled hacks leave cybersecurity firms ‘maxed out’",
-      "published": "2026-12-19T17:00:41+00:00",
-      "revised": false,
-      "id": "86881e31d79885fe",
-      "reviewPriority": "A"
+      "id": "415bb623d9271eb3"
     }
   ],
   "seen": [
@@ -1370,7 +1357,15 @@
     "fa1a8a4339e85bbc",
     "8ae7645640660691",
     "0c3f8b3731467d2c",
-    "86881e31d79885fe"
+    "86881e31d79885fe",
+    "ed8492162a7b20f8",
+    "324e0da02ec79972",
+    "50e332af1f024f2c",
+    "f606df6dc315756f",
+    "db9524d813c5578e",
+    "778e40f0153db4d9",
+    "365014986e91fcd2",
+    "415bb623d9271eb3"
   ],
   "focusSlots": [
     "2026-12-16T16:00:00+08:00",
