@@ -1,73 +1,61 @@
 {
   "test": false,
-  "batch": "50635820199",
+  "batch": "50642215275",
   "leads": [
     {
-      "feed": "guardian-money",
-      "url": "https://www.theguardian.com/australia-news/2026/dec/21/japan-new-zealand-europe-best-value-holidays-overseas-travel-australian-dollar",
-      "title": "Japan out, New Zealand in: how the best-value holiday spots are changing for Australians",
-      "published": "2026-12-20T14:00:09+00:00",
-      "revised": false,
-      "id": "a1d984ac82866d96",
-      "reviewPriority": "A",
-      "batchSafe": true
-    },
-    {
-      "feed": "guardian-technology",
-      "url": "https://www.theguardian.com/us-news/2026/dec/20/ai-cybersecurity-bug-bounty-hunters",
-      "title": "As AI upends cybersecurity, ‘bug bounty’ hunters navigate a rapidly changing industry",
-      "published": "2026-12-20T14:00:07+00:00",
-      "revised": false,
-      "id": "c531a92e2f3325a6",
-      "reviewPriority": "A",
-      "batchSafe": true
-    },
-    {
       "feed": "france24-es",
-      "url": "https://www.france24.com/es/europa/20261220-en-directo-ataques-rusos-dejan-cuatro-muertos-en-zaporizhia-y-mosc%C3%BA-reporta-otros-tres-en-ataques-atribuidos-a-ucrania",
-      "title": "En directo: ataques rusos dejan cuatro muertos en Zaporizhia y Moscú reporta otros tres en ataques atribuidos a Ucrania",
-      "published": "2026-12-20T13:48:27+00:00",
+      "url": "https://www.france24.com/es/video/20261220-eisenkot-condena-violencia-de-protestas-en-su-contra-convocadas-por-netanyahu",
+      "title": "Eisenkot condena violencia de protestas en su contra convocadas por Netanyahu",
+      "published": "2026-12-20T15:09:54+00:00",
       "revised": false,
-      "id": "1d29386e88291403",
+      "id": "86a30d278c33a51f",
       "reviewPriority": "A"
     },
     {
       "feed": "france24",
-      "url": "https://www.france24.com/en/france/20261220-french-interior-minister-nunez-says-foiled-terrorist-plot-targeted-political-figures-and-media-outlets",
-      "title": "🔴 French authorities foiled attack targeting political figures and media outlets, interior minister says",
-      "published": "2026-12-20T13:44:40+00:00",
+      "url": "https://www.france24.com/en/tops-and-flops-which-ai-predictions-came-true-in-2026",
+      "title": "Tops and flops: Which AI predictions came true in 2026?",
+      "published": "2026-12-20T14:58:21+00:00",
       "revised": false,
-      "id": "63df6a3957870993",
+      "id": "0fd26eeb009c823d",
+      "reviewPriority": "A",
+      "batchSafe": true
+    },
+    {
+      "feed": "australia-news",
+      "url": "https://www.abc.net.au/news/2026-12-21/ukraine-hits-crimea-bridge-again/107522344",
+      "title": "Ukraine targets key bridge linking Crimea and Russia with 200 drones",
+      "published": "2026-12-20T14:57:15+00:00",
+      "revised": false,
+      "id": "89cbeec8105c1c67",
       "reviewPriority": "S"
     },
     {
-      "feed": "npr",
-      "url": "https://www.npr.org/2026/12/20/g-s1-160581/hezbollah-supporters-stream-into-beirut-anti-government-protest",
-      "title": "Hezbollah supporters stream into Beirut for anti-government protest",
-      "published": "2026-12-20T13:41:34+00:00",
+      "feed": "bbc-world",
+      "url": "https://www.bbc.co.uk/news/articles/cxnvvyqjeldzo?at_medium=RSS&at_campaign=rss",
+      "title": "Fresh strikes on Putin's Crimean Bridge halt rail traffic, Ukraine says",
+      "published": "2026-12-20T14:42:11+00:00",
       "revised": false,
-      "id": "96fc6ea961e2471d",
+      "id": "c6dcc552771270a9",
+      "reviewPriority": "S"
+    },
+    {
+      "feed": "bbc-world",
+      "url": "https://www.bbc.co.uk/news/articles/cq3dd9xlz8x9o?at_medium=RSS&at_campaign=rss",
+      "title": "Tens of thousands of Hezbollah supporters stage mass protest in central Beirut",
+      "published": "2026-12-20T14:38:23+00:00",
+      "revised": false,
+      "id": "399748b67a3cac3a",
       "reviewPriority": "A"
     },
     {
-      "feed": "france24",
-      "url": "https://www.france24.com/en/christmas-cheer-in-indonesia-masks-fears-for-religious-freedom",
-      "title": "Christmas cheer in Indonesia masks fears for religious freedom",
-      "published": "2026-12-20T13:33:48+00:00",
+      "feed": "npr",
+      "url": "https://www.npr.org/2026/12/20/g-s1-160583/pope-welcomes-christmas-initiatives-of-cuba-prisoner-release-and-ceasefire-in-ukraine",
+      "title": "Pope welcomes Christmas initiatives of Cuba prisoner release and ceasefire in Ukraine",
+      "published": "2026-12-20T14:12:40+00:00",
       "revised": false,
-      "id": "6dcb97c10bfae673",
-      "reviewPriority": "A",
-      "batchSafe": true
-    },
-    {
-      "feed": "wired",
-      "url": "https://www.wired.com/story/the-us-has-a-poop-problem-and-congress-just-made-it-worse/",
-      "title": "The US Has a Poop Problem, and Congress Just Made It Worse",
-      "published": "2026-12-20T11:30:00+00:00",
-      "revised": false,
-      "id": "1652314b92149cba",
-      "reviewPriority": "A",
-      "batchSafe": true
+      "id": "7e02db33f5c928de",
+      "reviewPriority": "C"
     }
   ],
   "seen": [
@@ -1416,7 +1404,13 @@
     "63df6a3957870993",
     "96fc6ea961e2471d",
     "6dcb97c10bfae673",
-    "1652314b92149cba"
+    "1652314b92149cba",
+    "86a30d278c33a51f",
+    "0fd26eeb009c823d",
+    "89cbeec8105c1c67",
+    "c6dcc552771270a9",
+    "399748b67a3cac3a",
+    "7e02db33f5c928de"
   ],
   "focusSlots": [
     "2026-12-16T16:00:00+08:00",
@@ -1427,6 +1421,73 @@
     "2026-12-18T23:00:00+08:00",
     "2026-12-19T16:00:00+08:00",
     "2026-12-19T23:00:00+08:00",
-    "2026-12-20T16:00:00+08:00"
-  ]
+    "2026-12-20T16:00:00+08:00",
+    "2026-12-20T23:00:00+08:00"
+  ],
+  "focus": {
+    "schema": "GND_FOCUS_V1",
+    "slots": [
+      "2026-12-20T23:00:00+08:00"
+    ],
+    "plannedFrom": "2026-12-20T16:00:00+08:00",
+    "asOf": "2026-12-20T15:12:47.058642+00:00",
+    "inboxAsOf": "2026-12-20T15:12:47.058642+00:00",
+    "reasons": [
+      "independent_incremental_check_required",
+      "source_coverage_gaps"
+    ],
+    "scopes": {
+      "分频道": [
+        "国际外交",
+        "战争安全",
+        "宏观",
+        "资本市场",
+        "商业企业",
+        "AI与软件",
+        "半导体与先进制造",
+        "能源与商品",
+        "科学前沿",
+        "医学与生命科学",
+        "环境与气候",
+        "社会与公共政策"
+      ],
+      "分地区": [
+        "全球",
+        "中国",
+        "北美",
+        "欧洲",
+        "日韩",
+        "东南亚",
+        "南亚",
+        "中东",
+        "非洲",
+        "拉美",
+        "大洋洲"
+      ],
+      "中国大陆三线": [
+        "政策",
+        "财经",
+        "民生与公共安全"
+      ]
+    },
+    "uncoveredScopes": {
+      "分频道": [
+        "AI与软件",
+        "能源与商品"
+      ],
+      "分地区": [],
+      "中国大陆三线": [
+        "政策",
+        "财经",
+        "民生与公共安全"
+      ]
+    },
+    "failedFeeds": {
+      "azure": "fetch_failed",
+      "eia": "fetch_failed"
+    },
+    "priorityCount": 27,
+    "fallback": false,
+    "independentCoverageVerified": false
+  }
 }
