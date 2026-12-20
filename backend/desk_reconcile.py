@@ -63,7 +63,7 @@ def archive_receipt(root, head, *, read=public_bytes):
     if not local:
         raise ValueError("No local news editions")
     public = {row["id"]: row for row in json.loads(body)["editions"]}
-    since = timestamp(local[-1]["windowEnd"]) - timedelta(hours=48)
+    since = timestamp(local[-1]["windowEnd"]) - timedelta(hours=72)
     prefix = since.strftime("issue-%Y%m%dt%H%Mz")
     history = [json.loads(path.read_bytes()) for path in last_files if path.stem >= prefix]
     recent = []
@@ -193,7 +193,7 @@ class Reconcile:
         latest = runs[0]
         if latest["conclusion"] != "success":
             jobs = self.api(f"actions/runs/{latest['id']}/jobs")["jobs"]
-            retry = latest["run_attempt"] == 1 and any(job["name"] == "deploy" and job["conclusion"] == "failure"
+            retry = latest["run_attempt"] == 1 and any(job["name"] in {"deploy", "verify"} and job["conclusion"] in {"failure", "timed_out"}
                                                        for job in jobs)
             if self.repair and retry and self.api("commits/main")["sha"] == head:
                 self.gh("api", "--method", "POST", f"repos/{self.repo}/actions/runs/{latest['id']}/rerun-failed-jobs")
@@ -228,6 +228,15 @@ def main():
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n")
     print(json.dumps(result, ensure_ascii=False))
+    deployment = result["deployment"]
+    audit = deployment.get("historyAudit", {})
+    if deployment["status"] in {"verify_failed", "missing_verify", "deployment_pending"} or (
+            audit.get("awaitingPublic") or audit.get("conflictingIssues")):
+        print("::error title=Reader publication incomplete::Check Verify and the 72-hour publication receipt")
+        errors.append("deployment")
+    recent = deployment.get("recentIssues", [])
+    if recent and all(r["stories"] == len(r["missingCovers"]) for r in recent):
+        print("::warning title=Cover backlog::No covers on the last three issues")
     if errors:
         raise SystemExit("Unable to verify " + ", ".join(errors))
 

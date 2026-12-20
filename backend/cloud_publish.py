@@ -133,6 +133,12 @@ def select_cover_jobs(candidates, limit, target, now):
 
 def render_selected_covers(content, selected, secret, existing, save_row):
     # Failed panels stay unbound. Let the scheduled recovery pool them with other missing covers.
+    # One extra Kimi search at most per run. Never generate B/C illustrations.
+    selected = list(selected)
+    for i, (end, issue, story) in enumerate(selected):
+        if story.get("level") == "B" and story.get("sourcePhotoOnly") and not story.get("photo"):
+            selected[i] = end, issue, dict(story, _searchCommons=True)
+            break
     render_covers(content, selected, secret, request_openai, existing, save_row)
 
 

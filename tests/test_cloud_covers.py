@@ -19,6 +19,22 @@ class StubImage:
 
 
 class CloudCovers(unittest.TestCase):
+    def test_bounded_commons_recovery(self):
+        jobs = [(0, "issue", dict(id=str(i), level=grade, sourcePhotoOnly=True))
+                for i, grade in enumerate("CBB")]
+        with patch("cloud_publish.render_covers") as render:
+            render_selected_covers(None, jobs, "test", [], None)
+        stories = [job[2] for job in render.call_args.args[1]]
+        self.assertTrue(all(s["sourcePhotoOnly"] for s in stories))
+        self.assertFalse(any("_searchCommons" in job[2] for job in jobs))
+        with patch.dict("os.environ", GND_COVER_TEXT_PROVIDER="kimi"), \
+                patch.object(covers, "response_json", return_value={"query": "Rice University"}) as ask, \
+                patch.object(covers, "wikimedia_files", return_value=[]) as search:
+            for story in stories:
+                list(covers.wikimedia_candidates(None, "test", story))
+            ask.assert_called_once()
+            search.assert_called_once_with(query="Rice University filetype:bitmap")
+
     def test_public_readback_distinguishes_pending_edition_and_cover(self):
         issue = {"id": "issue-20261211t0525z", "stories": []}
         cover = {"editionId": issue["id"], "storyId": "story", "photo": {"url": "https://example.org/cover"}}

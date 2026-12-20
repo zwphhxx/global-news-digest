@@ -277,6 +277,7 @@ def main():
     p.add_argument("--end")
     args = p.parse_args()
     now = datetime.now(timezone.utc)
+    repo = os.environ["GITHUB_REPOSITORY"]
     start = timestamp(args.start)
     end = min(now, timestamp(args.end) if args.end else start+timedelta(hours=72))
     errors = []
@@ -285,7 +286,6 @@ def main():
         end = start
         errors.append("window_not_started")
     else:
-        repo = os.environ["GITHUB_REPOSITORY"]
         try:
             workflow_runs = runs(repo,start,end,errors)
             with ThreadPoolExecutor(max_workers=5) as pool:
@@ -297,9 +297,24 @@ def main():
         except (OSError, ValueError, KeyError, subprocess.SubprocessError) as exc:
             errors.append("signal_api:"+type(exc).__name__)
     result = report(start,end,now,workflow_runs,receipts,signals,publication(start,end),errors)
+    if not args.end and os.environ.get("GITHUB_REF") == "refs/heads/main":
+        # Preserve the original experiment window alongside live release health.
+        from .desk_reconcile import Reconcile
+        try:
+            result["deployment"] = Reconcile(repo, now, False).deployment()
+        except (OSError, KeyError, ValueError, subprocess.SubprocessError) as exc:
+            result["deployment"] = dict(status="unknown", error=type(exc).__name__)
     args.out.parent.mkdir(parents=True,exist_ok=True)
     args.out.write_text(json.dumps(result,ensure_ascii=False,indent=2))
     print("GND_ACCEPTANCE",json.dumps({k:v for k,v in result.items() if k not in ("hours","evidenceReviews")},ensure_ascii=False))
+
+    if "deployment" in result:
+        deployed = result["deployment"]
+        audit = deployed.get("historyAudit", {})
+        if (deployed["status"] != "online" or audit.get("awaitingPublic") or
+                audit.get("conflictingIssues") or result["observationErrors"] or
+                result["publication"].get("exactPublicationRate") != 1):
+            raise SystemExit("::error::Deployment or 72-hour publication not confirmed. See acceptance report.")
 
 
 if __name__=="__main__":

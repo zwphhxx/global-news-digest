@@ -321,7 +321,9 @@ def wikimedia_candidates(api, secret, story):
     preferred = list(dict.fromkeys(filter(None, map(common_filename, source_urls(story)))))[:3]
     if preferred:
         yield wikimedia_files(titles=preferred)
-    if story.get("sourcePhotoOnly") and story.get("level") in {"B", "C"}:
+    if story.get("sourcePhotoOnly") and story.get("level") in {"B", "C"} and not (
+        story["level"] == "B" and story.get("_searchCommons") and os.getenv("GND_COVER_TEXT_PROVIDER") == "kimi"
+    ):
         return
     query = response_json(api, secret,
                           "Return one concise English Wikimedia Commons file search query for an actual photograph "
