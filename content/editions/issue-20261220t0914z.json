@@ -1,0 +1,80 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261220t0914z",
+  "windowStart": "2026-12-20T07:13:00+00:00",
+  "windowEnd": "2026-12-20T09:14:00+00:00",
+  "publishedAt": "2026-12-20T09:14:04.367559+00:00",
+  "label": "12月20日 17:14",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 1,
+    "C": 2
+  },
+  "total": 3,
+  "story_ids": [
+    "brief-0a483a5c758c3799",
+    "brief-4d82c3adbfeba6b2",
+    "brief-7d6162a81f5455bd"
+  ],
+  "stories": [
+    {
+      "title": "加拿大消费者减少小费，外卖与咖啡店降幅明显",
+      "summary": "据CBC News 2026年12月20日报道，Angus Reid于11月23日至26日调查1840名加拿大人，发现各行业“几乎总是给小费”的比例均较2023年下降。外卖配送由71%降至62%，咖啡店由29%降至22%，显示消费者正改变结账习惯。",
+      "source": "CBC News",
+      "channel": "商业与企业",
+      "region": "北美",
+      "id": "brief-0a483a5c758c3799",
+      "url": "https://www.cbc.ca/news/business/canadians-tipping-less-no-tipping-model-9.7467008?cmp=rss",
+      "level": "C",
+      "crossWindow": false,
+      "reportedAt": "2026-12-20T09:00:00+00:00",
+      "sources": [
+        {
+          "label": "CBC News",
+          "url": "https://www.cbc.ca/news/business/canadians-tipping-less-no-tipping-model-9.7467008?cmp=rss"
+        }
+      ]
+    },
+    {
+      "title": "马来西亚称银行体系安全，将上调网络安全威胁级别",
+      "summary": "据亚洲新闻台2026年12月20日报道，马来西亚通信部长法米表示，银行体系仍安全，暂无储蓄因网络攻击被盗的报告。此前部分数字支付临时设置每笔1万林吉特限额；国家网络安全威胁级别将于12月24日由“中等”上调至“警戒”。",
+      "source": "CNA",
+      "channel": "社会、文化与公共政策",
+      "region": "东南亚",
+      "id": "brief-4d82c3adbfeba6b2",
+      "url": "https://www.channelnewsasia.com/asia/malaysia-says-banking-system-secure-no-reported-theft-savings-through-cyberattacks-6727811",
+      "level": "B",
+      "crossWindow": false,
+      "reportedAt": "2026-12-20T07:48:51+00:00",
+      "sources": [
+        {
+          "label": "CNA",
+          "url": "https://www.channelnewsasia.com/asia/malaysia-says-banking-system-secure-no-reported-theft-savings-through-cyberattacks-6727811"
+        }
+      ]
+    },
+    {
+      "title": "英国铁路延误赔偿规则不一，同线路乘客待遇或不同",
+      "summary": "据《卫报》2026年12月20日报道，英国铁路“延误赔偿”因运营商而异，同一线路、相同时长可能赔付不同。现行规则下，延误不足15分钟均不赔偿，乘客通常须在28天内申请；部分运营商以15分钟起赔，另一些须满30分钟。",
+      "source": "The Guardian",
+      "channel": "社会、文化与公共政策",
+      "region": "英国",
+      "id": "brief-7d6162a81f5455bd",
+      "url": "https://www.theguardian.com/uk-news/2026/dec/20/rail-passengers-delay-repay-inconsistencies",
+      "level": "C",
+      "crossWindow": true,
+      "reportedAt": "2026-12-20T07:00:03+00:00",
+      "sources": [
+        {
+          "label": "The Guardian",
+          "url": "https://www.theguardian.com/uk-news/2026/dec/20/rail-passengers-delay-repay-inconsistencies"
+        }
+      ]
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 3
+  }
+}
