@@ -1,0 +1,61 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261221t1014z",
+  "windowStart": "2026-12-21T09:14:00+00:00",
+  "windowEnd": "2026-12-21T10:14:00+00:00",
+  "publishedAt": "2026-12-21T10:14:09.079930+00:00",
+  "label": "12月21日 18:14",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 2,
+    "C": 0
+  },
+  "total": 2,
+  "story_ids": [
+    "brief-add57e10b954262a",
+    "brief-4201902a9a0d8ea8"
+  ],
+  "stories": [
+    {
+      "title": "MIT研究：人脑能够估算自身感知的不确定性",
+      "summary": "MIT News 2026年12月21日报道，麻省理工学院团队构建可执行声源定位并自评信心的神经网络，发现人类对感知信心的判断与模型高度接近。研究显示，大脑能估算感官输入不清晰时的不确定性，论文发表于《自然·人类行为》。",
+      "source": "MIT News",
+      "channel": "科学与前沿技术",
+      "region": "北美",
+      "id": "brief-add57e10b954262a",
+      "url": "https://news.mit.edu/2026/study-finds-brain-knows-when-its-sensory-perceptions-may-be-off-1221",
+      "level": "B",
+      "crossWindow": false,
+      "reportedAt": "2026-12-21T10:00:00+00:00",
+      "sources": [
+        {
+          "label": "MIT News",
+          "url": "https://news.mit.edu/2026/study-finds-brain-knows-when-its-sensory-perceptions-may-be-off-1221"
+        }
+      ]
+    },
+    {
+      "title": "MIT研究为更可持续的电力制氨提供新路径",
+      "summary": "MIT News 2026年12月21日报道，麻省理工学院团队发现，锂介导氮还原制氨可采用多种电解质，关键是针对各类电解质调整反应条件以优化效率。该技术有望利用可再生电力，在常温常压下制氨，论文发表于《自然·通讯》。",
+      "source": "MIT News",
+      "channel": "科学与前沿技术",
+      "region": "北美",
+      "id": "brief-4201902a9a0d8ea8",
+      "url": "https://news.mit.edu/2026/study-opens-route-toward-more-sustainable-ammonia-production-1221",
+      "level": "B",
+      "crossWindow": false,
+      "reportedAt": "2026-12-21T10:00:00+00:00",
+      "sources": [
+        {
+          "label": "MIT News",
+          "url": "https://news.mit.edu/2026/study-opens-route-toward-more-sustainable-ammonia-production-1221"
+        }
+      ]
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 2
+  }
+}
