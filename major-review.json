@@ -1,156 +1,90 @@
 {
   "test": false,
-  "batch": "50819303238",
+  "batch": "50831047680",
   "leads": [
     {
+      "feed": "phys",
+      "url": "https://phys.org/news/2026-12-antarctic-sea-ice-loss-reshapes.html",
+      "title": "Antarctic sea ice loss reshapes marine ecosystems as krill fishery shifts",
+      "published": "2026-12-21T15:00:08+00:00",
+      "revised": false,
+      "id": "e9a7328746c554b5",
+      "reviewPriority": "A"
+    },
+    {
+      "feed": "ars",
+      "url": "https://arstechnica.com/health/2026/12/new-heart-disease-guidelines-change-how-doctors-calculate-risk-and-how-you-can-lower-it/",
+      "title": "New heart disease guidelines change how doctors calculate risk—and how you can lower it",
+      "published": "2026-12-21T14:41:07+00:00",
+      "revised": false,
+      "id": "5d5b229ad01fe96a",
+      "reviewPriority": "A"
+    },
+    {
+      "feed": "canada-news",
+      "url": "https://www.cbc.ca/news/canada/north/aklavik-blackout-day-5-warming-shelter-9.7470026?cmp=rss",
+      "title": "Aklavik relies on power at warming shelter in Day 5 of blackouts",
+      "published": "2026-12-21T14:31:07+00:00",
+      "revised": false,
+      "id": "40112a845cd522a0",
+      "reviewPriority": "A"
+    },
+    {
+      "feed": "bbc-business",
+      "url": "https://www.bbc.co.uk/news/articles/cqp88nw0nxyyo?at_medium=RSS&at_campaign=rss",
+      "title": "China threatens measures against US laws to restrict AI chip exports",
+      "published": "2026-12-21T14:30:59+00:00",
+      "revised": true,
+      "id": "c1b5ab58c363305b",
+      "reviewPriority": "A"
+    },
+    {
+      "feed": "cna",
+      "url": "https://www.channelnewsasia.com/world/saddam-haftar-take-over-his-father-libyas-eastern-military-chief-6730101",
+      "title": "Saddam Haftar to take over from his father as Libya's eastern military chief",
+      "published": "2026-12-21T14:18:43+00:00",
+      "revised": false,
+      "id": "45e685650e39bc66",
+      "reviewPriority": "A"
+    },
+    {
+      "feed": "guardian-environment",
+      "url": "https://www.theguardian.com/australia-news/2026/dec/22/australia-weather-fire-ban-summer-heatwave-bushfires",
+      "title": "Australia’s third major summer heatwave brings catastrophic bushfire conditions not seen since black summer of 2019-20",
+      "published": "2026-12-21T14:00:39+00:00",
+      "revised": false,
+      "id": "326d8454a35b9fc2",
+      "reviewPriority": "S"
+    },
+    {
       "feed": "france24",
-      "url": "https://www.france24.com/en/middle-east/20261221-saddam-haftar-takes-over-from-his-father-as-head-of-eastern-libya-s-military",
-      "title": "Saddam Haftar takes over from his father as head of eastern Libya's military",
-      "published": "2026-12-21T14:01:14+00:00",
+      "url": "https://www.france24.com/en/middle-east/20261221-france-barrot-steps-into-gaza-to-deliver-aid-in-first-for-foreign-minister-since-war",
+      "title": "France's Barrot steps into Gaza to deliver aid in first for a foreign minister since war",
+      "published": "2026-12-21T13:47:40+00:00",
       "revised": false,
-      "id": "11085be0c276d55a",
+      "id": "9f110c9772914bd4",
       "reviewPriority": "A"
     },
     {
-      "feed": "france24-es",
-      "url": "https://www.france24.com/es/medio-oriente/20261221-en-directo-macron-llega-al-l%C3%ADbano-mientras-israel-pide-trasladar-a-los-cascos-azules-a-la-frontera-con-siria",
-      "title": "En directo: Macron llega al Líbano mientras Israel pide trasladar a los cascos azules a la frontera con Siria",
-      "published": "2026-12-21T13:53:21+00:00",
+      "feed": "australia-news",
+      "url": "https://www.abc.net.au/news/2026-12-21/malaysia-governing-coalition-withdraws-anwar-ibrahim-support/107526054",
+      "title": "Snap election could be called in Malaysia after governing coalition quits",
+      "published": "2026-12-21T11:50:48+00:00",
       "revised": false,
-      "id": "29e71602d412603b",
+      "id": "d2a9eb6c395a4869",
+      "reviewPriority": "S"
+    },
+    {
+      "feed": "canada-news",
+      "url": "https://www.cbc.ca/news/canada/newfoundland-labrador/nl-storm-9.7469928?cmp=rss",
+      "title": "Winter storm knocks out power and closes schools in central and western Newfoundland",
+      "published": "2026-12-21T10:49:54+00:00",
+      "revised": false,
+      "id": "57d49c8c4747b78e",
       "reviewPriority": "A"
-    },
-    {
-      "feed": "phys-tech",
-      "url": "https://techxplore.com/news/2026-12-dorothy-karen-travis-ai-agents.html",
-      "title": "Meet Dorothy, Karen and Travis: The AI agents we sent to catch scammers",
-      "published": "2026-12-21T13:19:36+00:00",
-      "revised": false,
-      "id": "7745ea209a55c12a",
-      "reviewPriority": "A",
-      "batchSafe": true
-    },
-    {
-      "feed": "un",
-      "url": "https://news.un.org/feed/view/en/story/2026/12/1169036",
-      "title": "More than a game: How basketball is helping young people find hope, belonging and a future",
-      "published": "2026-12-21T12:00:00+00:00",
-      "revised": false,
-      "id": "64d7d5a0ae635160",
-      "reviewPriority": "A",
-      "batchSafe": true
-    },
-    {
-      "feed": "wired",
-      "url": "https://www.wired.com/story/best-smart-chess-boards/",
-      "title": "Best Smart Chess Boards (2026): Chessnut, Millennium, and More",
-      "published": "2026-12-21T11:45:00+00:00",
-      "revised": false,
-      "id": "00ef5f960d91284f",
-      "reviewPriority": "A",
-      "batchSafe": true
-    },
-    {
-      "feed": "newscientist",
-      "url": "https://www.newscientist.com/article/2604733-adrian-tchaikovsky-chooses-his-favourite-science-fiction-novel/",
-      "title": "Adrian Tchaikovsky chooses his favourite science-fiction novel",
-      "published": "2026-12-21T11:00:00+00:00",
-      "revised": false,
-      "id": "d4b7c7c504381aa9",
-      "reviewPriority": "A",
-      "batchSafe": true
-    },
-    {
-      "feed": "wired",
-      "url": "https://www.wired.com/review/klipsch-flexus-core-300/",
-      "title": "Klipsch Flexus Core 300 Soundbar Review: Great Bass, Clear Dialog",
-      "published": "2026-12-21T11:00:00+00:00",
-      "revised": false,
-      "id": "c0f504d30204a2e6",
-      "reviewPriority": "A",
-      "batchSafe": true
-    },
-    {
-      "feed": "eu",
-      "url": "https://ec.europa.eu/commission/presscorner/detail/en/mex_26_2893",
-      "title": "Daily News 21 / 12 / 2026",
-      "published": "2026-12-21T10:24:02+00:00",
-      "revised": false,
-      "id": "78b4fda866a48c8a",
-      "reviewPriority": "A",
-      "batchSafe": true
-    },
-    {
-      "feed": "semiconductor",
-      "url": "https://semiengineering.com/five-levels-of-agentic-ai-autonomy/",
-      "title": "Five Levels of Agentic AI Autonomy (eBook)",
-      "published": "2026-12-21T08:04:59+00:00",
-      "revised": false,
-      "id": "97c9321072c680f5",
-      "reviewPriority": "A",
-      "batchSafe": true
-    },
-    {
-      "feed": "semiconductor",
-      "url": "https://semiengineering.com/simulating-optimizing-rf-circuits-in-3dhi-advanced-packaging/",
-      "title": "Simulating & Optimizing RF Circuits In 3DHI Advanced Packaging",
-      "published": "2026-12-21T08:03:22+00:00",
-      "revised": false,
-      "id": "c8de927233dd94cc",
-      "reviewPriority": "A",
-      "batchSafe": true
-    },
-    {
-      "feed": "semiconductor",
-      "url": "https://semiengineering.com/agentic-coverage-closure/",
-      "title": "Agentic Coverage Closure",
-      "published": "2026-12-21T08:02:39+00:00",
-      "revised": false,
-      "id": "b71379bc19e0c0ef",
-      "reviewPriority": "A",
-      "batchSafe": true
-    },
-    {
-      "feed": "semiconductor",
-      "url": "https://semiengineering.com/limiters-to-an-ai-flow/",
-      "title": "Limiters To An AI Flow",
-      "published": "2026-12-21T08:01:51+00:00",
-      "revised": false,
-      "id": "a301311ce7b7777d",
-      "reviewPriority": "A",
-      "batchSafe": true
-    },
-    {
-      "feed": "verge",
-      "url": "https://www.theverge.com/gadgets/1059387/sonos-ace-noise-canceling-headphones-holiday-2026-deal-sale",
-      "title": "Sonos’ original Ace headphones are a great buy at $120 off",
-      "published": "2026-12-20T14:00:00+00:00",
-      "revised": false,
-      "id": "4e6206119ca855f2",
-      "reviewPriority": "A",
-      "batchSafe": true
-    },
-    {
-      "feed": "eu",
-      "url": "https://ec.europa.eu/commission/presscorner/detail/en/statement_26_2889",
-      "title": "Jordan: Joint Statement by HR/VP Kallas and Commissioners Suica and Lahbib on latest executions",
-      "published": "2026-12-20T09:51:15+00:00",
-      "revised": false,
-      "id": "39024fe4d6a3c1e9",
-      "reviewPriority": "A",
-      "batchSafe": true
     }
   ],
   "seen": [
-    "783d259a01d8602c",
-    "c2ffa42effd0bbe4",
-    "d0374d3e9b88b38e",
-    "74dd51673c8dd72d",
-    "09c8e57f873a21b4",
-    "c82afa0ae6df1fb6",
-    "827ef607c600fa16",
-    "d843df06fae4f0f9",
-    "38fbe20c5917b4c1",
     "dabedccc0d9793c8",
     "b82feb2609ae29db",
     "b35be89b185e7e4b",
@@ -1641,7 +1575,16 @@
     "b71379bc19e0c0ef",
     "a301311ce7b7777d",
     "4e6206119ca855f2",
-    "39024fe4d6a3c1e9"
+    "39024fe4d6a3c1e9",
+    "e9a7328746c554b5",
+    "5d5b229ad01fe96a",
+    "40112a845cd522a0",
+    "c1b5ab58c363305b",
+    "45e685650e39bc66",
+    "326d8454a35b9fc2",
+    "9f110c9772914bd4",
+    "d2a9eb6c395a4869",
+    "57d49c8c4747b78e"
   ],
   "focusSlots": [
     "2026-12-16T16:00:00+08:00",
@@ -1654,6 +1597,71 @@
     "2026-12-19T23:00:00+08:00",
     "2026-12-20T16:00:00+08:00",
     "2026-12-20T23:00:00+08:00",
-    "2026-12-21T16:00:00+08:00"
-  ]
+    "2026-12-21T16:00:00+08:00",
+    "2026-12-21T23:00:00+08:00"
+  ],
+  "focus": {
+    "schema": "GND_FOCUS_V1",
+    "slots": [
+      "2026-12-21T23:00:00+08:00"
+    ],
+    "plannedFrom": "2026-12-21T16:00:00+08:00",
+    "asOf": "2026-12-21T15:12:47.938599+00:00",
+    "inboxAsOf": "2026-12-21T15:12:47.938599+00:00",
+    "reasons": [
+      "independent_incremental_check_required",
+      "source_coverage_gaps"
+    ],
+    "scopes": {
+      "分频道": [
+        "国际外交",
+        "战争安全",
+        "宏观",
+        "资本市场",
+        "商业企业",
+        "AI与软件",
+        "半导体与先进制造",
+        "能源与商品",
+        "科学前沿",
+        "医学与生命科学",
+        "环境与气候",
+        "社会与公共政策"
+      ],
+      "分地区": [
+        "全球",
+        "中国",
+        "北美",
+        "欧洲",
+        "日韩",
+        "东南亚",
+        "南亚",
+        "中东",
+        "非洲",
+        "拉美",
+        "大洋洲"
+      ],
+      "中国大陆三线": [
+        "政策",
+        "财经",
+        "民生与公共安全"
+      ]
+    },
+    "uncoveredScopes": {
+      "分频道": [
+        "能源与商品"
+      ],
+      "分地区": [],
+      "中国大陆三线": [
+        "政策",
+        "财经",
+        "民生与公共安全"
+      ]
+    },
+    "failedFeeds": {
+      "eia": "fetch_failed"
+    },
+    "priorityCount": 18,
+    "fallback": false,
+    "independentCoverageVerified": false
+  }
 }
