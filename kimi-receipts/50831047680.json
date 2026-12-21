@@ -3,7 +3,12 @@
   "leads": {
     "326d8454a35b9fc2": {
       "lane": "priority",
-      "tier": "T1"
+      "tier": "T1",
+      "attempts": 1,
+      "nextAt": "2026-12-21T16:20:52.766248+00:00",
+      "copyVersion": 2,
+      "status": "retry",
+      "reason": "missing_official"
     },
     "d2a9eb6c395a4869": {
       "lane": "priority",
@@ -11,7 +16,12 @@
     },
     "e9a7328746c554b5": {
       "lane": "strict",
-      "tier": "T2"
+      "tier": "T2",
+      "attempts": 1,
+      "nextAt": "2026-12-21T16:20:52.766248+00:00",
+      "copyVersion": 2,
+      "status": "retry",
+      "reason": "no_readable_originals"
     },
     "5d5b229ad01fe96a": {
       "lane": "strict",
@@ -23,7 +33,12 @@
     },
     "c1b5ab58c363305b": {
       "lane": "priority",
-      "tier": "T1"
+      "tier": "T1",
+      "attempts": 1,
+      "nextAt": "2026-12-21T16:20:52.766248+00:00",
+      "copyVersion": 2,
+      "status": "retry",
+      "reason": "missing_official"
     },
     "45e685650e39bc66": {
       "lane": "strict",
@@ -37,10 +52,16 @@
       "lane": "source_review",
       "tier": "T1"
     },
-    "focus-b56794680b257bc5": {}
+    "focus-b56794680b257bc5": {
+      "attempts": 1,
+      "nextAt": "2026-12-21T16:20:52.766248+00:00",
+      "copyVersion": 2,
+      "status": "retry",
+      "reason": "missing_official"
+    }
   },
   "focus": {
-    "attempts": 1,
+    "attempts": 2,
     "leads": [
       {
         "url": "https://ec.europa.eu/commission/presscorner/detail/en/ac_26_2890",
@@ -58,10 +79,10 @@
     ],
     "status": "retry",
     "reason": "partial_region_sources",
-    "nextAt": "2026-12-21T15:50:39.877551+00:00",
+    "nextAt": "2026-12-21T16:25:52.766248+00:00",
     "slots": [
       "2026-12-21T23:00:00+08:00"
     ]
   },
-  "checkedAt": "2026-12-21T15:15:39.877551+00:00"
+  "checkedAt": "2026-12-21T15:50:52.766248+00:00"
 }
