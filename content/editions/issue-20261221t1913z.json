@@ -1,0 +1,80 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261221t1913z",
+  "windowStart": "2026-12-21T18:14:00+00:00",
+  "windowEnd": "2026-12-21T19:13:00+00:00",
+  "publishedAt": "2026-12-21T19:13:49.444671+00:00",
+  "label": "12月22日 03:13",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 0,
+    "C": 3
+  },
+  "total": 3,
+  "story_ids": [
+    "brief-bb6a1c3b80d8b8a6",
+    "brief-5dd253c9fad53f41",
+    "brief-7dd36d9975677f64"
+  ],
+  "stories": [
+    {
+      "title": "研究发现常用RNA连接酶亦可反向切割RNA",
+      "summary": "Phys.org于2026年12月报道，源自噬菌体的T4 RNA连接酶1（Rnl1）除广泛用于连接RNA分子外，还能反向将其拆开。这一双向活性提示，相关分子工具可能影响生物研究与生物技术实验的设计和结果解释。",
+      "source": "Phys.org",
+      "channel": "科学与前沿技术",
+      "region": "全球",
+      "id": "brief-bb6a1c3b80d8b8a6",
+      "url": "https://phys.org/news/2026-12-rna-enzyme-reverse-skew.html",
+      "level": "C",
+      "crossWindow": false,
+      "reportedAt": "2026-12-21T19:10:01+00:00",
+      "sources": [
+        {
+          "label": "Phys.org",
+          "url": "https://phys.org/news/2026-12-rna-enzyme-reverse-skew.html"
+        }
+      ]
+    },
+    {
+      "title": "AWS发布第五代弹性网络适配器EFAv5",
+      "summary": "AWS机器学习博客介绍基于Nitro系统的EFAv5，已用于EC2 P7n UltraServers及Trn3SR、Trn4、C9gn实例。相较EFAv4，其消息速率最高提升10倍、吞吐量提升4倍，面向高性能计算、模型训练及分布式推理等负载。原文未注明发布日期。",
+      "source": "AWS Machine Learning Blog",
+      "channel": "人工智能与软件",
+      "region": "全球",
+      "id": "brief-5dd253c9fad53f41",
+      "url": "https://aws.amazon.com/blogs/machine-learning/introducing-efav5-nearly-a-decade-of-engineering-in-the-making/",
+      "level": "C",
+      "crossWindow": false,
+      "reportedAt": "2026-12-21T19:01:49+00:00",
+      "sources": [
+        {
+          "label": "AWS Machine Learning Blog",
+          "url": "https://aws.amazon.com/blogs/machine-learning/introducing-efav5-nearly-a-decade-of-engineering-in-the-making/"
+        }
+      ]
+    },
+    {
+      "title": "高熵合金电极可运行中重构并提升电解水耐久性",
+      "summary": "Tech Xplore于2026年12月报道，IMDEA Materials研究人员展示新一代高熵合金电极，可在电解水运行期间动态调整表面结构，并在工业相关条件下实现高效、耐久的析氧反应，为延长电解水设备寿命及绿色制氢提供研究依据。",
+      "source": "Tech Xplore",
+      "channel": "科学与前沿技术",
+      "region": "全球",
+      "id": "brief-7dd36d9975677f64",
+      "url": "https://techxplore.com/news/2026-12-reconstructing-high-entropy-alloy-electrodes.html",
+      "level": "C",
+      "crossWindow": false,
+      "reportedAt": "2026-12-21T19:00:01+00:00",
+      "sources": [
+        {
+          "label": "Tech Xplore",
+          "url": "https://techxplore.com/news/2026-12-reconstructing-high-entropy-alloy-electrodes.html"
+        }
+      ]
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 3
+  }
+}
