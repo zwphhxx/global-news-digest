@@ -58,10 +58,11 @@
       "copyVersion": 2,
       "status": "retry",
       "reason": "missing_official"
-    }
+    },
+    "focus-add57e10b954262a": {}
   },
   "focus": {
-    "attempts": 2,
+    "attempts": 3,
     "leads": [
       {
         "url": "https://ec.europa.eu/commission/presscorner/detail/en/ac_26_2890",
@@ -69,6 +70,14 @@
         "published": "2026-12-21T08:56:01+00:00",
         "feed": "eu",
         "id": "focus-b56794680b257bc5",
+        "reviewPriority": "A"
+      },
+      {
+        "url": "https://news.mit.edu/2026/study-finds-brain-knows-when-its-sensory-perceptions-may-be-off-1221",
+        "title": "Study finds the brain knows when its sensory perceptions may be off",
+        "published": "2026-12-21T10:00:00+00:00",
+        "feed": "mit-news",
+        "id": "focus-add57e10b954262a",
         "reviewPriority": "A"
       }
     ],
@@ -79,10 +88,10 @@
     ],
     "status": "retry",
     "reason": "partial_region_sources",
-    "nextAt": "2026-12-21T16:25:52.766248+00:00",
+    "nextAt": "2026-12-21T17:50:21.156734+00:00",
     "slots": [
       "2026-12-21T23:00:00+08:00"
     ]
   },
-  "checkedAt": "2026-12-21T15:50:52.766248+00:00"
+  "checkedAt": "2026-12-21T17:15:21.156734+00:00"
 }
