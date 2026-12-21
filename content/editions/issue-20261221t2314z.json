@@ -1,0 +1,80 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261221t2314z",
+  "windowStart": "2026-12-21T22:14:00+00:00",
+  "windowEnd": "2026-12-21T23:14:00+00:00",
+  "publishedAt": "2026-12-21T23:14:02.808039+00:00",
+  "label": "12月22日 07:14",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 1,
+    "C": 2
+  },
+  "total": 3,
+  "story_ids": [
+    "brief-d879e692614bb206",
+    "brief-75e8e79b83170d28",
+    "brief-66b63f25964e89ff"
+  ],
+  "stories": [
+    {
+      "title": "巨型三角龙标本研究重建其体型与生物力学特征",
+      "summary": "Phys.org于2026年12月报道，一项发表于《Swiss Journal of Palaeontology》的研究详细重建三角龙标本Willard的解剖结构、体型和生物力学特征。该标本发现于美国北达科他州，是科学记录中最大的有角恐龙之一，现展于瑞士阿塔尔恐龙博物馆。",
+      "source": "Phys.org",
+      "channel": "科学与前沿技术",
+      "region": "北美",
+      "id": "brief-d879e692614bb206",
+      "url": "https://phys.org/news/2026-12-giant-triceratops-skeleton-reveals-healthy.html",
+      "level": "C",
+      "crossWindow": false,
+      "reportedAt": "2026-12-21T23:00:04+00:00",
+      "sources": [
+        {
+          "label": "Phys.org",
+          "url": "https://phys.org/news/2026-12-giant-triceratops-skeleton-reveals-healthy.html"
+        }
+      ]
+    },
+    {
+      "title": "水下录音追踪未知鱼类在海洋热浪期间的活动变化",
+      "summary": "Phys.org于2026年12月报道，加州大学圣迭戈分校斯克里普斯海洋研究所团队利用水下录音，研究加利福尼亚近海一种未知鱼类在极端海洋增暖期间的声学活动变化。其鱼群合唱在海洋热浪期间于更北水域被听到。",
+      "source": "Phys.org",
+      "channel": "科学与前沿技术",
+      "region": "北美",
+      "id": "brief-75e8e79b83170d28",
+      "url": "https://phys.org/news/2026-12-california-mystery-fish-chorus-heard.html",
+      "level": "C",
+      "crossWindow": false,
+      "reportedAt": "2026-12-21T22:40:04+00:00",
+      "sources": [
+        {
+          "label": "Phys.org",
+          "url": "https://phys.org/news/2026-12-california-mystery-fish-chorus-heard.html"
+        }
+      ]
+    },
+    {
+      "title": "OpenAI向经审查防御团队发布网络安全模型并放宽部分限制",
+      "summary": "TechCrunch于2026年12月21日报道，OpenAI向Daybreak Red计划中经审查的防御团队发布网络安全模型GPT-6.2 Cyber，并放宽现有模型的部分限制。公司称该模型可较少依赖人工指令运行，但未回应具体收费，基准测试所用token为GPT-6.3 Astra的两倍。",
+      "source": "TechCrunch",
+      "channel": "人工智能与软件",
+      "region": "北美",
+      "id": "brief-66b63f25964e89ff",
+      "url": "https://techcrunch.com/2026/12/21/openai-is-loosening-restrictions-on-its-models-for-cybersecurity-pros/",
+      "level": "B",
+      "crossWindow": true,
+      "reportedAt": "2026-12-21T21:35:40+00:00",
+      "sources": [
+        {
+          "label": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/21/openai-is-loosening-restrictions-on-its-models-for-cybersecurity-pros/"
+        }
+      ]
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 3
+  }
+}
