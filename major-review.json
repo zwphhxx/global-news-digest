@@ -1,90 +1,175 @@
 {
   "test": false,
-  "batch": "50888917809",
+  "batch": "50900292138",
   "leads": [
     {
-      "feed": "australia-news",
-      "url": "https://www.abc.net.au/news/2026-12-22/fatal-shooting-hamlyn-heights/107526396",
-      "title": "Police investigate fatal shooting in Geelong",
-      "published": "2026-12-21T20:08:22+00:00",
+      "feed": "ars",
+      "url": "https://arstechnica.com/ai/2026/12/when-ai-can-outthink-us-what-still-makes-humans-special/",
+      "title": "When AI can outthink us, what still makes humans special?",
+      "published": "2026-12-21T21:08:03+00:00",
       "revised": false,
-      "id": "3fd4ebbae420d914"
+      "id": "32295bde6758c431",
+      "reviewPriority": "A",
+      "batchSafe": true
     },
     {
-      "feed": "bbc-world-middle_east",
-      "url": "https://www.bbc.co.uk/news/articles/cmlyy90dlxdvo?at_medium=RSS&at_campaign=rss",
-      "title": "Israeli strikes in Gaza kill seven, health officials say, after Eisenkot meets Board of Peace",
-      "published": "2026-12-21T19:58:49+00:00",
+      "feed": "newscientist",
+      "url": "https://www.newscientist.com/article/2605819-darkness-shouldnt-be-something-we-have-to-journey-to-find/",
+      "title": "Darkness shouldn’t be something we have to journey to find",
+      "published": "2026-12-21T21:07:50+00:00",
       "revised": false,
-      "id": "0fed73e8bd238cf3"
+      "id": "e3bf4cb662e91c40",
+      "reviewPriority": "A",
+      "batchSafe": true
+    },
+    {
+      "feed": "france24-es",
+      "url": "https://www.france24.com/es/programas/en-foco/20261221-moldavia-la-lucha-por-el-acceso-al-agua",
+      "title": "Moldavia: la lucha por el acceso al agua",
+      "published": "2026-12-21T21:02:55+00:00",
+      "revised": false,
+      "id": "e216a32262c2b5cf",
+      "reviewPriority": "A",
+      "batchSafe": true
+    },
+    {
+      "feed": "france24-es",
+      "url": "https://www.france24.com/es/programas/moda/20261221-moda-africana-identidad-y-reivindicaci%C3%B3n-frente-a-los-estereotipos",
+      "title": "Moda africana: identidad y reivindicación frente a los estereotipos",
+      "published": "2026-12-21T21:01:55+00:00",
+      "revised": false,
+      "id": "8802327762083cf7",
+      "reviewPriority": "A",
+      "batchSafe": true
+    },
+    {
+      "feed": "australia-news",
+      "url": "https://www.abc.net.au/news/2026-12-22/nt-clp-lia-finocchiaro-offers-blueprint-for-victoria-jess-wilson/107522846",
+      "title": "Tough-on-crime and scrapping treaty? Victoria is about to walk a well-worn path",
+      "published": "2026-12-21T20:49:55+00:00",
+      "revised": false,
+      "id": "aa17612f21847bf3",
+      "reviewPriority": "A",
+      "batchSafe": true
     },
     {
       "feed": "canada-news",
-      "url": "https://www.cbc.ca/news/world/polar-bears-killed-iceland-9.7470644?cmp=rss",
-      "title": "Police shoot 2 polar bears in Iceland, killing what was likely a mother and cub",
-      "published": "2026-12-21T19:53:52+00:00",
+      "url": "https://www.cbc.ca/news/world/buffalo-supermarket-shooting-conviction-9.7470720?cmp=rss",
+      "title": "Man who killed 10 people in Buffalo supermarket because they were Black convicted of hate crimes",
+      "published": "2026-12-21T20:41:31+00:00",
       "revised": false,
-      "id": "6e9e4ebf9b6d7bba"
+      "id": "9850ea9564b29e0a",
+      "reviewPriority": "B"
     },
     {
-      "feed": "bbc-world",
-      "url": "https://www.bbc.co.uk/news/articles/c5evvjwm0l7no?at_medium=RSS&at_campaign=rss",
-      "title": "Two polar bears killed in Iceland after rare sighting in country",
-      "published": "2026-12-21T18:58:37+00:00",
+      "feed": "cna",
+      "url": "https://www.channelnewsasia.com/world/ukraine-russia-zelenskyy-zaporizhzhia-strikes-6730606",
+      "title": "Russian attacks on Zaporizhzhia up 'severalfold', Zelenskyy says",
+      "published": "2026-12-21T20:40:42+00:00",
       "revised": false,
-      "id": "5308a1c2b685022e"
+      "id": "db60cf6d84236d6a",
+      "reviewPriority": "A"
     },
     {
-      "feed": "aws-ml",
-      "url": "https://aws.amazon.com/blogs/machine-learning/cyber-security-llm-training-and-long-context-inference-at-trendai/",
-      "title": "Cyber security LLM training and long-context inference at TrendAI",
-      "published": "2026-12-21T18:57:41+00:00",
+      "feed": "australia-news",
+      "url": "https://www.abc.net.au/news/2026-12-22/yemen-economy-in-crisis-after-decades-civil-war/107524412",
+      "title": "Yemen's war is crippling its economy. Now its people are paying the price",
+      "published": "2026-12-21T20:36:51+00:00",
       "revised": false,
-      "id": "a6604a8e376976c0"
+      "id": "f26723769533d56f",
+      "reviewPriority": "A",
+      "batchSafe": true
     },
     {
-      "feed": "noaa",
-      "url": "https://www.noaa.gov/stories/new-experimental-noaa-high-tide-flooding-outlook-predicts-up-to-6-months-ahead-ext",
-      "title": "New, experimental high-tide flooding outlook predicts up to 6 months ahead",
-      "published": "2026-12-21T18:36:45+00:00",
+      "feed": "npr",
+      "url": "https://www.npr.org/sections/the-picture-show/2026/12/21/g-s1-159407/2026-the-images-that-stayed-with-us",
+      "title": "2026: The images that stayed with us",
+      "published": "2026-12-21T20:36:21+00:00",
       "revised": false,
-      "id": "1ac05ec3ebef9046"
+      "id": "c3fba32f1b886823",
+      "reviewPriority": "A",
+      "batchSafe": true
     },
     {
-      "feed": "bbc-world",
-      "url": "https://www.bbc.co.uk/news/articles/cqrkkm5v2038o?at_medium=RSS&at_campaign=rss",
-      "title": "Ukrainians in 'tormented city' see life upended by Russian strikes",
-      "published": "2026-12-21T18:35:49+00:00",
+      "feed": "france24-es",
+      "url": "https://www.france24.com/es/programas/los-observadores/20261221-hait%C3%AD-lograr%C3%A1n-las-tropas-salvadore%C3%B1as-derribar-a-las-pandillas",
+      "title": "Haití: ¿lograrán las tropas salvadoreñas derribar a las pandillas?",
+      "published": "2026-12-21T20:18:20+00:00",
       "revised": false,
-      "id": "5271806b2e7dbc25"
+      "id": "2b0e03a01cfad834",
+      "reviewPriority": "A",
+      "batchSafe": true
     },
     {
       "feed": "ars",
-      "url": "https://arstechnica.com/cars/2026/12/divisive-styling-divine-dynamics-the-mercedes-amg-gt-55-4-door-coupe/",
-      "title": "Divisive styling, divine dynamics: The Mercedes-AMG GT 55 4-Door Coupe",
-      "published": "2026-12-21T16:00:33+00:00",
+      "url": "https://arstechnica.com/space/2026/12/private-companies-will-land-astronauts-on-the-moon-but-whos-calling-the-shots/",
+      "title": "Private companies will land astronauts on the Moon. But who's calling the shots?",
+      "published": "2026-12-21T19:11:18+00:00",
       "revised": false,
-      "id": "103d175ecc33b4d1"
+      "id": "3949b015f5d0fba3",
+      "reviewPriority": "A",
+      "batchSafe": true
+    },
+    {
+      "feed": "guardian-environment",
+      "url": "https://www.theguardian.com/commentisfree/2026/dec/21/the-guardian-view-on-the-climate-crisis-vulnerable-communities-need-our-help",
+      "title": "The Guardian view on the climate crisis: vulnerable communities need our help | Editorial",
+      "published": "2026-12-21T18:30:41+00:00",
+      "revised": false,
+      "id": "e355a158caf6289e",
+      "reviewPriority": "A",
+      "batchSafe": true
+    },
+    {
+      "feed": "sec",
+      "url": "https://www.sec.gov/newsroom/press-releases/2026-137-sec-charges-broad-street-capital-markets-its-ceo-head-trader-srn-advisors-its-co-founders-68-million",
+      "title": "SEC Charges Broad Street Capital Markets, Its CEO, and Head Trader, and SRN Advisors and Its Co-Founders in $68 Million Fraud Scheme",
+      "published": "2026-12-21T16:52:41+00:00",
+      "revised": false,
+      "id": "7827b5695f58c12f",
+      "reviewPriority": "A"
+    },
+    {
+      "feed": "science-news",
+      "url": "https://www.sciencenews.org/article/follow-health-tips-take-22-hours-daily",
+      "title": "Following health tips can take up to 22 hours daily. Who has that?",
+      "published": "2026-12-21T16:00:00+00:00",
+      "revised": false,
+      "id": "77090c0f35c19dae",
+      "reviewPriority": "A",
+      "batchSafe": true
+    },
+    {
+      "feed": "arm",
+      "url": "https://newsroom.arm.com/blog/arm-2027-tech-predictions",
+      "title": "10 Arm AI and technology predictions for 2027 and beyond",
+      "published": "2026-12-21T14:22:33+00:00",
+      "revised": false,
+      "id": "52c63516c02cd015",
+      "reviewPriority": "A",
+      "batchSafe": true
+    },
+    {
+      "feed": "science-news",
+      "url": "https://www.sciencenews.org/article/galileo-musical-science-broadway-review",
+      "title": "“Galileo” briefly brought science to Broadway",
+      "published": "2026-12-21T14:20:49+00:00",
+      "revised": false,
+      "id": "fd97a872817ae31f",
+      "reviewPriority": "A",
+      "batchSafe": true
+    },
+    {
+      "feed": "un",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169040",
+      "title": "Famine projected in three areas of South Sudan by March",
+      "published": "2026-12-21T12:00:00+00:00",
+      "revised": false,
+      "id": "1bcbfb9876590979",
+      "reviewPriority": "S"
     }
   ],
   "seen": [
-    "99128cf524f7a31b",
-    "11602cfd1a4b4b3d",
-    "bc48d3c8c07235ab",
-    "e27b43c237847720",
-    "56d844f86a7ef3a1",
-    "798d0eb8f4b3c3eb",
-    "ad206637287ee580",
-    "876dc053cf5b6788",
-    "4ccba151aa3759f5",
-    "90d79dfcd3d96170",
-    "c41e6d4ebe089e2f",
-    "ed8c8e639e590291",
-    "361eab2883d63888",
-    "e0f064bdd0abb56c",
-    "3af8bce2db9e9754",
-    "8b54e516816f49ab",
-    "e21f6864519ef88d",
     "7d9a5420c71f0f26",
     "86d3ec02a8a6c7b1",
     "85c8a9a2b531b2d7",
@@ -1567,7 +1652,24 @@
     "a6604a8e376976c0",
     "1ac05ec3ebef9046",
     "5271806b2e7dbc25",
-    "103d175ecc33b4d1"
+    "103d175ecc33b4d1",
+    "32295bde6758c431",
+    "e3bf4cb662e91c40",
+    "e216a32262c2b5cf",
+    "8802327762083cf7",
+    "aa17612f21847bf3",
+    "9850ea9564b29e0a",
+    "db60cf6d84236d6a",
+    "f26723769533d56f",
+    "c3fba32f1b886823",
+    "2b0e03a01cfad834",
+    "3949b015f5d0fba3",
+    "e355a158caf6289e",
+    "7827b5695f58c12f",
+    "77090c0f35c19dae",
+    "52c63516c02cd015",
+    "fd97a872817ae31f",
+    "1bcbfb9876590979"
   ],
   "focusSlots": [
     "2026-12-16T16:00:00+08:00",
