@@ -1,0 +1,625 @@
+{
+  "schema": "GLOBAL_VOICE_REPORT_V1",
+  "id": "voices-20261221t15z",
+  "editorialRulesVersion": "gnd-editorial-v1",
+  "windowStart": "2026-12-21T14:13:23+00:00",
+  "windowEnd": "2026-12-21T15:46:52+00:00",
+  "observedIds": [
+    "trend:ZA:expected january fuel price cuts",
+    "trend:ZA:fernando da cruz",
+    "trend:AU:melbourne heatwave",
+    "trend:AU:dune cast",
+    "https://news.ycombinator.com/item?id=50984249",
+    "https://news.ycombinator.com/item?id=50989239",
+    "https://news.ycombinator.com/item?id=50987861",
+    "https://news.ycombinator.com/item?id=50984976",
+    "https://news.ycombinator.com/item?id=50984235",
+    "trend:US:heather kovich",
+    "trend:US:royal caribbean",
+    "trend:BR:pedro gabriel",
+    "trend:BR:consulta ipva 2027",
+    "trend:BR:onda de frio",
+    "trend:BR:camanducaia",
+    "trend:HK:警是個大佬",
+    "trend:HK:cuaca besok",
+    "trend:HK:王敏奕",
+    "trend:HK:陳奕迅",
+    "trend:HK:weather tomorrow",
+    "trend:HK:蔡思贝",
+    "trend:TW:明天的天氣",
+    "trend:TW:weather tomorrow",
+    "trend:TW:臺北馬拉松",
+    "trend:TW:cuaca besok",
+    "trend:TW:價格",
+    "trend:KR:술",
+    "trend:KR:셀트리온",
+    "trend:KR:대한민국 과학기술정보통신부",
+    "trend:MX:mers china",
+    "trend:MX:frío",
+    "trend:ZA:sony playstation",
+    "trend:ZA:kaizer chiefs poggenpoel lorch rumors",
+    "trend:ZA:passport",
+    "https://news.ycombinator.com/item?id=50989948",
+    "https://news.ycombinator.com/item?id=50989599",
+    "https://openai.com/index/voyager",
+    "https://openai.com/index/gpt-ada-physics",
+    "https://openai.com/index/next-generation-game-development",
+    "https://ec.europa.eu/commission/presscorner/detail/en/mex_26_2893",
+    "trend:baidu:日本东京房价大崩盘",
+    "trend:baidu:易炼红严重违纪违法被“双开”",
+    "trend:baidu:小病不出村 乡村医疗有了新变化",
+    "trend:baidu:塞尔维亚前总理武切维奇被捕",
+    "trend:baidu:冬至吃饺子还是汤圆",
+    "trend:baidu:影院飘出脚臭全场暂停找源头",
+    "trend:baidu:今冬第四场寒潮要来了",
+    "trend:baidu:王兴兴见到周杰伦笑容藏不住",
+    "trend:baidu:安徽利辛通报疑似存在涉拐人员情况",
+    "trend:baidu:梁山好汉遭网暴 鲁达从容破流言",
+    "trend:baidu:55岁胡兵自曝比年轻时身高长3-4厘米",
+    "trend:baidu:胚胎案当事人：男方说我活不过2029年",
+    "trend:baidu:贾玲回归录制王牌对王牌",
+    "trend:baidu:宝马5系国补裸车价22.98万？客服回应",
+    "trend:baidu:女童误饮液体身亡厂家称硫酸后改口",
+    "trend:baidu:章莹颖36岁冥诞 生前男友发声",
+    "trend:baidu:甲亢哥在日本直播问能不能说中文",
+    "at://did:plc:zpgmsa7eo63jbc57nd5gbr2c/app.bsky.feed.post/3n56dula2qk2a",
+    "trend:US:weather winter storm",
+    "trend:US:catherine, princess of wales",
+    "trend:US:openai wedding",
+    "trend:US:iranian armed forces",
+    "trend:US:harry potter (tv series)",
+    "trend:US:app state football",
+    "trend:US:dave filoni ahsoka season 2",
+    "trend:US:csg outage",
+    "trend:GB:andy cowell",
+    "trend:GB:alejandro balde",
+    "trend:GB:next plymouth argyle manager favourites",
+    "trend:GB:wetherspoons",
+    "trend:GB:the gilded age",
+    "trend:GB:kyle walker",
+    "trend:GB:pure xbox",
+    "trend:GB:china",
+    "trend:GB:nscale",
+    "trend:GB:ukraine news",
+    "trend:JP:アンメット",
+    "trend:JP:仲野太賀",
+    "trend:JP:細田佳央太",
+    "trend:JP:yahoo!ファイナンス",
+    "trend:JP:今さらシロー",
+    "trend:JP:コナン映画",
+    "trend:JP:甲鉄城のカバネリ",
+    "trend:JP:吉田仁人",
+    "trend:JP:ファミリーマート",
+    "trend:JP:mjf",
+    "trend:IN:al-riyadh vs al-hilal",
+    "trend:IN:சேலம்",
+    "trend:IN:हार्दिक पंड्या",
+    "trend:IN:sonamarg",
+    "trend:IN:சென்னை சூப்பர் கிங்ஸ்",
+    "trend:IN:മാണി സി. കാപ്പന്",
+    "trend:IN:जर्सी क्रिकेट टीम",
+    "trend:IN:nicholas pooran",
+    "trend:IN:kerala cricket team vs karnataka cricket team",
+    "trend:IN:jammu and kashmir vs hyderabad",
+    "trend:BR:al-riyadh x al-hilal",
+    "trend:BR:elmar nascimento",
+    "trend:BR:brad pitt",
+    "trend:BR:rafael e nancy quem ama cuida",
+    "trend:BR:rodolfo landim",
+    "trend:BR:sony",
+    "trend:HK:保溫瓶",
+    "trend:TW:無罪",
+    "trend:TW:陳葦綾",
+    "trend:TW:成功高中墜樓",
+    "trend:TW:利率",
+    "trend:TW:存款",
+    "trend:DE:nachrichten",
+    "trend:DE:tennis borussia berlin",
+    "trend:DE:консульство",
+    "trend:DE:super mond",
+    "trend:DE:lindt krise",
+    "trend:DE:ritchie edhouse",
+    "trend:DE:christina block",
+    "trend:DE:wohnungseinbruch",
+    "trend:DE:giannis antetokounmpo",
+    "trend:DE:пенсіонер",
+    "trend:FR:accouchement",
+    "trend:FR:silo",
+    "trend:FR:australie",
+    "trend:FR:a36",
+    "trend:FR:ça commence aujourd'hui",
+    "trend:FR:remco evenepoel",
+    "trend:FR:stade rennais football club",
+    "trend:FR:gérard filoche",
+    "trend:FR:flers",
+    "trend:FR:richard lugner",
+    "trend:KR:말자쇼",
+    "trend:MX:subsidio",
+    "trend:CA:norovirus",
+    "trend:CA:richard lugner",
+    "trend:CA:traffic enforcement camera",
+    "trend:CA:willowglen court dundas",
+    "trend:CA:weather forecast snow storm",
+    "trend:CA:jens-frederik nielsen us raid fears",
+    "trend:CA:2027 tokyo auto salon mazda",
+    "trend:CA:ukraine news",
+    "trend:CA:the new york times",
+    "trend:CA:crâne",
+    "trend:SG:china",
+    "trend:ZA:al-riyadh vs al-hilal",
+    "trend:ZA:drdgold",
+    "trend:ZA:trent alexander-arnold",
+    "trend:AU:vanessa kirby",
+    "https://news.ycombinator.com/item?id=50988234",
+    "https://news.ycombinator.com/item?id=50989370",
+    "https://news.ycombinator.com/item?id=50988103",
+    "https://news.ycombinator.com/item?id=50987260",
+    "https://news.ycombinator.com/item?id=50984568",
+    "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261221~52c73f342b.en.pdf",
+    "https://ec.europa.eu/commission/presscorner/detail/en/ac_26_2890",
+    "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2881",
+    "https://science.nasa.gov/missions/hubble/nasas-hubble-data-helps-crack-egg-shaped-dwarf-planets-interior/",
+    "trend:baidu:冬至之后会更冷吗",
+    "trend:baidu:冬至大如年 人间小团圆",
+    "trend:baidu:武契奇回应塞尔维亚前总理被捕",
+    "trend:baidu:奥运冠军陈玘入职南航",
+    "trend:baidu:英国新规：2009年起出生者终身禁买烟",
+    "trend:baidu:敬一丹丈夫王梓木发长文怀念亡妻",
+    "trend:US:vgt",
+    "trend:US:vti stock",
+    "trend:US:s&p 500 retirement wave risk",
+    "trend:US:amc stock",
+    "trend:US:app state vs middle tenn.",
+    "trend:US:polar bears arrive in iceland",
+    "trend:US:openai voyager",
+    "trend:US:tqqq",
+    "trend:US:emmy rossum",
+    "trend:US:scarlett johansson netflix sci-fi movie",
+    "trend:GB:anna woolhouse",
+    "trend:GB:west brom loan terms extended",
+    "trend:GB:cryptocurrency",
+    "trend:GB:european royal christmas cards",
+    "trend:GB:adam gawlas",
+    "trend:GB:ant stock",
+    "trend:GB:roberto martinez",
+    "trend:GB:charlie manby",
+    "trend:GB:chelsea vs aston villa",
+    "trend:GB:glee",
+    "trend:JP:タブネオス承認取り消し",
+    "trend:JP:ダンダダン 映画",
+    "trend:JP:酒井法子",
+    "trend:JP:大井競馬場",
+    "trend:JP:キャプテンアメリカ",
+    "trend:JP:ウエストランド",
+    "trend:JP:蓮舫",
+    "trend:JP:高校サッカー選手権",
+    "trend:JP:スティーブジョブズ",
+    "trend:JP:今田耕司",
+    "trend:IN:বাংলাদেশ সরকার",
+    "trend:IN:anthropic stock",
+    "trend:IN:બંગાળની ખાડીમાં",
+    "trend:IN:shahbaz ahmed",
+    "trend:IN:cm kamal application status check",
+    "trend:IN:lottery sambad",
+    "trend:IN:ajay brahmbhatt",
+    "trend:IN:india squad for zimbabwe odi 2027",
+    "trend:IN:night result",
+    "trend:IN:pm",
+    "trend:BR:decisão monocrática",
+    "trend:BR:preço",
+    "trend:BR:bruna marquezine",
+    "trend:BR:michael bolton",
+    "trend:BR:al hilal",
+    "trend:BR:agustín giay",
+    "trend:BR:quentin tarantino",
+    "trend:BR:furosemida",
+    "trend:BR:al ittihad jeddah",
+    "trend:BR:qarabag",
+    "trend:TW:星 宇 航空",
+    "trend:TW:anthropic 股價",
+    "trend:TW:ant stock",
+    "trend:TW:ant",
+    "trend:TW:楊麒令",
+    "trend:TW:交通部中央氣象局",
+    "trend:TW:檢察官",
+    "trend:TW:警察",
+    "trend:TW:美国",
+    "trend:DE:jens-frederik nielsen",
+    "trend:DE:kasper kalkenberg",
+    "trend:DE:robert geiss",
+    "trend:DE:was zu tage tritt netflix",
+    "trend:DE:charlie manby",
+    "trend:DE:reutlingen",
+    "trend:DE:überschwemmung",
+    "trend:DE:offener immobilienfonds",
+    "trend:DE:al riyadh – al-hilal",
+    "trend:DE:kofi amoako",
+    "trend:FR:familles nombreuses : la vie en xxl",
+    "trend:FR:le monde",
+    "trend:FR:zaporijia",
+    "trend:FR:us castanet",
+    "trend:FR:chorale",
+    "trend:FR:la france a un incroyable talent",
+    "trend:FR:satya nadella",
+    "trend:FR:auxerre",
+    "trend:FR:al hilal",
+    "trend:FR:championnat du monde des rallyes",
+    "trend:KR:시장",
+    "trend:KR:대한민국",
+    "trend:MX:accidente san jose",
+    "trend:MX:al hilal",
+    "trend:MX:arresto",
+    "trend:MX:peso mexicano",
+    "trend:MX:play-off",
+    "trend:MX:nvidia stock",
+    "trend:MX:manelick de la parra vargas",
+    "trend:CA:inheritance",
+    "trend:CA:the voice",
+    "trend:CA:bron breakker",
+    "trend:CA:openai wedding daughter",
+    "trend:CA:jim hiller",
+    "trend:CA:tim sweeney",
+    "trend:CA:al-riyadh vs al-hilal",
+    "trend:CA:pltr stock",
+    "trend:CA:blackberry stock",
+    "trend:CA:michael bolton",
+    "trend:SG:al-riyadh vs al-hilal",
+    "trend:SG:sanae takaichi",
+    "trend:ZA:christmas card",
+    "trend:ZA:rio ngumoha",
+    "trend:ZA:mbekezeli mbokazi",
+    "trend:ZA:christmas",
+    "trend:ZA:qarabag",
+    "trend:ZA:jose riveiro",
+    "https://news.ycombinator.com/item?id=50991352",
+    "https://news.ycombinator.com/item?id=50990663",
+    "https://news.ycombinator.com/item?id=50991112",
+    "https://news.ycombinator.com/item?id=50991037",
+    "https://news.ycombinator.com/item?id=50991498",
+    "https://news.ycombinator.com/item?id=50990681",
+    "https://news.ycombinator.com/item?id=50989626",
+    "https://news.ycombinator.com/item?id=50991354"
+  ],
+  "coverage": {
+    "selectionVersion": 4,
+    "statements": 9,
+    "trends": 112,
+    "discussions": 15,
+    "sourcesRead": 38,
+    "sourcesTotal": 38,
+    "unavailable": [],
+    "sourceChecks": {
+      "un-sg": {
+        "status": "observed",
+        "observedAt": "2026-12-21T15:46:52+00:00",
+        "candidates": 0
+      },
+      "google": {
+        "status": "observed",
+        "observedAt": "2026-12-21T15:46:52+00:00",
+        "candidates": 0
+      },
+      "openai": {
+        "status": "observed",
+        "observedAt": "2026-12-21T15:46:52+00:00",
+        "candidates": 3
+      },
+      "fed": {
+        "status": "observed",
+        "observedAt": "2026-12-21T15:46:52+00:00",
+        "candidates": 0
+      },
+      "fed-policy": {
+        "status": "observed",
+        "observedAt": "2026-12-21T15:46:52+00:00",
+        "candidates": 0
+      },
+      "ecb": {
+        "status": "observed",
+        "observedAt": "2026-12-21T15:46:52+00:00",
+        "candidates": 1
+      },
+      "boj": {
+        "status": "observed",
+        "observedAt": "2026-12-21T15:46:52+00:00",
+        "candidates": 0
+      },
+      "statcan": {
+        "status": "observed",
+        "observedAt": "2026-12-21T15:46:52+00:00",
+        "candidates": 0
+      },
+      "un-geneva": {
+        "status": "observed",
+        "observedAt": "2026-12-21T15:46:52+00:00",
+        "candidates": 0
+      },
+      "eu": {
+        "status": "observed",
+        "observedAt": "2026-12-21T15:46:52+00:00",
+        "candidates": 4
+      },
+      "rbnz": {
+        "status": "observed",
+        "observedAt": "2026-12-21T15:46:52+00:00",
+        "candidates": 0
+      },
+      "unevoc": {
+        "status": "observed",
+        "observedAt": "2026-12-21T15:46:52+00:00",
+        "candidates": 0
+      },
+      "noaa": {
+        "status": "observed",
+        "observedAt": "2026-12-21T15:46:52+00:00",
+        "candidates": 0
+      },
+      "nasa": {
+        "status": "observed",
+        "observedAt": "2026-12-21T15:46:52+00:00",
+        "candidates": 3
+      },
+      "mfa": {
+        "status": "observed",
+        "observedAt": "2026-12-21T15:46:52+00:00",
+        "candidates": 1
+      },
+      "nbs": {
+        "status": "observed",
+        "observedAt": "2026-12-21T15:46:52+00:00",
+        "candidates": 0
+      },
+      "sse": {
+        "status": "observed",
+        "observedAt": "2026-12-21T15:46:52+00:00",
+        "candidates": 0
+      },
+      "trends-baidu": {
+        "status": "observed",
+        "observedAt": "2026-12-21T15:46:52+00:00",
+        "candidates": 19
+      },
+      "who": {
+        "status": "observed",
+        "observedAt": "2026-12-21T15:46:52+00:00",
+        "candidates": 0
+      },
+      "bsky-bruceandy.bsky.social": {
+        "status": "observed",
+        "observedAt": "2026-12-21T15:46:52+00:00",
+        "candidates": 1
+      },
+      "bsky-michaelstone.bsky.social": {
+        "status": "observed",
+        "observedAt": "2026-12-21T15:46:52+00:00",
+        "candidates": 0
+      },
+      "bsky-pkrugman.bsky.social": {
+        "status": "observed",
+        "observedAt": "2026-12-21T15:46:52+00:00",
+        "candidates": 0
+      },
+      "trends-US": {
+        "status": "observed",
+        "observedAt": "2026-12-21T15:46:52+00:00",
+        "candidates": 10
+      },
+      "trends-GB": {
+        "status": "observed",
+        "observedAt": "2026-12-21T15:46:52+00:00",
+        "candidates": 10
+      },
+      "trends-JP": {
+        "status": "observed",
+        "observedAt": "2026-12-21T15:46:52+00:00",
+        "candidates": 10
+      },
+      "trends-IN": {
+        "status": "observed",
+        "observedAt": "2026-12-21T15:46:52+00:00",
+        "candidates": 10
+      },
+      "trends-BR": {
+        "status": "observed",
+        "observedAt": "2026-12-21T15:46:52+00:00",
+        "candidates": 10
+      },
+      "trends-HK": {
+        "status": "observed",
+        "observedAt": "2026-12-21T15:46:52+00:00",
+        "candidates": 10
+      },
+      "trends-TW": {
+        "status": "observed",
+        "observedAt": "2026-12-21T15:46:52+00:00",
+        "candidates": 10
+      },
+      "trends-DE": {
+        "status": "observed",
+        "observedAt": "2026-12-21T15:46:52+00:00",
+        "candidates": 10
+      },
+      "trends-FR": {
+        "status": "observed",
+        "observedAt": "2026-12-21T15:46:52+00:00",
+        "candidates": 10
+      },
+      "trends-KR": {
+        "status": "observed",
+        "observedAt": "2026-12-21T15:46:52+00:00",
+        "candidates": 10
+      },
+      "trends-MX": {
+        "status": "observed",
+        "observedAt": "2026-12-21T15:46:52+00:00",
+        "candidates": 10
+      },
+      "trends-CA": {
+        "status": "observed",
+        "observedAt": "2026-12-21T15:46:52+00:00",
+        "candidates": 10
+      },
+      "trends-SG": {
+        "status": "observed",
+        "observedAt": "2026-12-21T15:46:52+00:00",
+        "candidates": 10
+      },
+      "trends-ZA": {
+        "status": "observed",
+        "observedAt": "2026-12-21T15:46:52+00:00",
+        "candidates": 10
+      },
+      "trends-AU": {
+        "status": "observed",
+        "observedAt": "2026-12-21T15:46:52+00:00",
+        "candidates": 10
+      },
+      "hn": {
+        "status": "observed",
+        "observedAt": "2026-12-21T15:46:52+00:00",
+        "candidates": 21
+      }
+    },
+    "followUps": 7,
+    "excludedNewsTopics": 0,
+    "mainlandSources": {
+      "国家统计局": {
+        "status": "ok",
+        "items": 0
+      },
+      "上海证券交易所": {
+        "status": "ok",
+        "items": 0
+      },
+      "百度热搜 · 中国大陆": {
+        "status": "ok",
+        "items": 19
+      }
+    },
+    "expandedLookback": true,
+    "shortlisted": 21,
+    "examined": 9,
+    "accepted": 3,
+    "searchRegions": [],
+    "deskChecked": 1,
+    "deskAdded": 1,
+    "deskWithheld": {}
+  },
+  "photo": null,
+  "sections": [
+    {
+      "kind": "statement",
+      "title": "美国国家航空航天局的哈勃数据帮助破碎的卵形矮行星内部",
+      "paragraphs": [
+        "NASA Science在原文中写道，位于海王星轨道以外的库伊珀带，豪梅亚与其他矮行星有很大不同。"
+      ],
+      "sources": [
+        {
+          "label": "NASA Science",
+          "url": "https://science.nasa.gov/missions/hubble/nasas-hubble-data-helps-crack-egg-shaped-dwarf-planets-interior/"
+        }
+      ],
+      "relatedNews": [],
+      "evidenceKeys": [
+        "05721fa04d1a2ab61be0"
+      ],
+      "publicStatements": [
+        {
+          "key": "05721fa04d1a2ab61be0",
+          "actor": "NASA",
+          "url": "https://science.nasa.gov/missions/hubble/nasas-hubble-data-helps-crack-egg-shaped-dwarf-planets-interior/",
+          "sourcePublishedAt": "2026-12-21T15:00:28+00:00"
+        }
+      ],
+      "searchObservations": [],
+      "readingContext": {
+        "text": "研究团队分析哈勃望远镜的存档与新数据，追踪豪梅亚两颗已知卫星的轨道位置。由于它太小、太远，无法直接拍照，研究人员此前通过观测它遮挡遥远恒星光芒的恒星掩星现象测量宽度，并综合不同地点的观测重建三维形状；再结合其引力场形状，缩小了内部结构模型的范围。",
+        "sources": [
+          {
+            "url": "https://science.nasa.gov/missions/hubble/nasas-hubble-data-helps-crack-egg-shaped-dwarf-planets-interior/",
+            "label": "NASA Science"
+          }
+        ]
+      },
+      "contentId": "voice--voices-20261221t15z-1",
+      "legacySection": 1
+    },
+    {
+      "kind": "statement",
+      "title": "GPT-Ada 帮助物理学家在数十年的问题上取得进展",
+      "paragraphs": [
+        "OpenAI在原文中写道，加速科学发现是AI能够造福人类的最有希望的方法之一。"
+      ],
+      "sources": [
+        {
+          "label": "OpenAI",
+          "url": "https://openai.com/index/gpt-ada-physics/"
+        }
+      ],
+      "relatedNews": [],
+      "evidenceKeys": [
+        "cbbabf915b83b5334b48"
+      ],
+      "publicStatements": [
+        {
+          "key": "cbbabf915b83b5334b48",
+          "actor": "OpenAI",
+          "url": "https://openai.com/index/gpt-ada-physics/",
+          "sourcePublishedAt": "2026-12-21T06:00:00+00:00"
+        }
+      ],
+      "searchObservations": [],
+      "readingContext": {
+        "text": "原文随后以宇宙加速膨胀研究为例：1998年天文学家发现宇宙膨胀正在加速，物理学家长期尝试在结合引力与量子力学的理论中加以解释。此次研究在M理论中得到迄今最简的稳定加速膨胀模型，其温和时空曲率便于较精确计算，目标是推进解释现实宇宙的加速膨胀。",
+        "sources": [
+          {
+            "url": "https://openai.com/index/gpt-ada-physics/",
+            "label": "OpenAI"
+          }
+        ]
+      },
+      "contentId": "voice--voices-20261221t15z-2",
+      "legacySection": 2
+    },
+    {
+      "kind": "statement",
+      "title": "10 Arm AI 和2027年及以后的技术预测",
+      "paragraphs": [
+        "Arm（机器翻译）提到，10 Arm AI与技术预测将塑造2027年的下一波创新跨越云，边缘，物理AI。"
+      ],
+      "sources": [
+        {
+          "label": "Arm（机器翻译）",
+          "url": "https://newsroom.arm.com/blog/arm-2027-tech-predictions"
+        }
+      ],
+      "relatedNews": [],
+      "evidenceKeys": [
+        "8d8a7b9d77951eaf8cb6"
+      ],
+      "publicStatements": [
+        {
+          "key": "8d8a7b9d77951eaf8cb6",
+          "actor": "Arm",
+          "url": "https://newsroom.arm.com/blog/arm-2027-tech-predictions",
+          "sourcePublishedAt": "2026-12-21T14:22:33+00:00"
+        }
+      ],
+      "searchObservations": [],
+      "sourcePublishedAt": "2026-12-21T14:22:33+00:00",
+      "importance": "C",
+      "sourceBrief": {
+        "feed": "arm",
+        "title": "10 Arm AI and technology predictions for 2027 and beyond",
+        "translated": true,
+        "checkedAt": "2026-12-21T15:46:52+00:00",
+        "fingerprint": "34dd6e9cb1195e6d5f826e4216c1e65b586dad6ae88de651da1bdb1d82e917f0"
+      },
+      "contentId": "voice--voices-20261221t15z-3",
+      "legacySection": 3
+    }
+  ],
+  "headline": "美国国家航空航天局的哈勃数据帮助破碎的卵形矮行星内部",
+  "summary": "本期还关注「GPT-Ada 帮助物理学家在数十年的问题上取得进展」、「10 Arm AI 和2027年及以后的技术预测」。",
+  "glossary": []
+}
