@@ -1,0 +1,37 @@
+{
+  "batch": "50757866883",
+  "leads": {
+    "cc5612845573d84a": {
+      "lane": "priority",
+      "tier": "T2"
+    },
+    "1e6fd161fbacf2c3": {
+      "lane": "source_review",
+      "tier": "T1"
+    },
+    "3975aa49a211a6f7": {
+      "lane": "priority",
+      "tier": "T1"
+    },
+    "b3ed34d0efcf0e3d": {
+      "lane": "priority",
+      "tier": "T1"
+    }
+  },
+  "focus": {
+    "attempts": 1,
+    "leads": [],
+    "missingRegions": [
+      "Asia Pacific and Chinese-language",
+      "Europe and Americas",
+      "Africa and Middle East"
+    ],
+    "status": "retry",
+    "reason": "partial_region_sources",
+    "nextAt": "2026-12-21T08:49:54.161448+00:00",
+    "slots": [
+      "2026-12-21T16:00:00+08:00"
+    ]
+  },
+  "checkedAt": "2026-12-21T08:14:54.161448+00:00"
+}
