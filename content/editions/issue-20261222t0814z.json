@@ -1,0 +1,61 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261222t0814z",
+  "windowStart": "2026-12-22T07:13:00+00:00",
+  "windowEnd": "2026-12-22T08:14:00+00:00",
+  "publishedAt": "2026-12-22T08:14:24.388148+00:00",
+  "label": "12月22日 16:14",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 1,
+    "C": 1
+  },
+  "total": 2,
+  "story_ids": [
+    "brief-dfdd7d18836f9aef",
+    "brief-926b319186162666"
+  ],
+  "stories": [
+    {
+      "title": "英国能源价格上限明年1月将上调26%",
+      "summary": "英国能源价格上限将于2027年1月1日起上调26%，为2022/23年冬季以来最大季度涨幅。按典型家庭年度燃气和电力用量计算，年费用相当于2166英镑，实际账单仍取决于家庭用量。来源：《卫报》，2026年12月22日。",
+      "source": "The Guardian",
+      "channel": "全球资本市场",
+      "region": "英国",
+      "id": "brief-dfdd7d18836f9aef",
+      "url": "https://www.theguardian.com/money/2026/dec/22/great-britain-january-ofgem-jump-in-energy-bills",
+      "level": "C",
+      "crossWindow": false,
+      "reportedAt": "2026-12-22T08:00:03+00:00",
+      "sources": [
+        {
+          "label": "The Guardian",
+          "url": "https://www.theguardian.com/money/2026/dec/22/great-britain-january-ofgem-jump-in-energy-bills"
+        }
+      ]
+    },
+    {
+      "title": "英国11月政府借款低于预期",
+      "summary": "英国国家统计局数据显示，11月政府净借款为87亿英镑，低于去年同期及此前预测，但学生贷款会计处理变化使借款数据减少59亿英镑。同期偿债利息为81亿英镑；第三季度经济增速由0.7%下修至0.6%。来源：BBC，2026年12月22日。",
+      "source": "BBC News",
+      "channel": "商业与企业",
+      "region": "英国",
+      "id": "brief-926b319186162666",
+      "url": "https://www.bbc.co.uk/news/articles/ckg558lj0m70o?at_medium=RSS&at_campaign=rss",
+      "level": "B",
+      "crossWindow": false,
+      "reportedAt": "2026-12-22T07:59:00+00:00",
+      "sources": [
+        {
+          "label": "BBC News",
+          "url": "https://www.bbc.co.uk/news/articles/ckg558lj0m70o?at_medium=RSS&at_campaign=rss"
+        }
+      ]
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 2
+  }
+}
