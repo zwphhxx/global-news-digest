@@ -1,0 +1,67 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261222t1606z",
+  "publishedAt": "2026-12-22T16:06:28.819604+00:00",
+  "windowStart": "2026-12-22T15:14:00+00:00",
+  "windowEnd": "2026-12-22T16:06:00+00:00",
+  "label": "12月23日 00:06",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 1,
+    "C": 0
+  },
+  "total": 1,
+  "story_ids": [
+    "major-cc739eef3bf55ba855a3"
+  ],
+  "stories": [
+    {
+      "id": "major-cc739eef3bf55ba855a3",
+      "title": "世界气象组织称当前厄尔尼诺为1950年以来最强",
+      "summary": "据CNA报道，世界气象组织12月22日表示，当前厄尔尼诺现象是1950年现代记录开始以来最强的一次。该结论来自其月度季节气候更新，反映全球气候背景而非单一地区天气变化。",
+      "channel": "环境与气候",
+      "region": "全球",
+      "level": "B",
+      "source": "CNA",
+      "url": "https://www.channelnewsasia.com/world/el-nino-climate-change-predictions-peak-2027-un-weather-agency-6732226",
+      "reportedAt": "2026-12-22T14:01:18+00:00",
+      "event": "2026-12-22",
+      "sources": [
+        {
+          "label": "CNA",
+          "url": "https://www.channelnewsasia.com/world/el-nino-climate-change-predictions-peak-2027-un-weather-agency-6732226"
+        }
+      ],
+      "evidence": "世界气象组织在月度季节气候更新中称，本轮厄尔尼诺为1950年现代记录开始以来最强。报道明确了该机构的判断，但未列出用于比较历次事件的具体强度数值。",
+      "eventIdentity": {
+        "subject": "世界气象组织",
+        "action": "发布厄尔尼诺强度监测结论",
+        "date": "2026-12-22",
+        "sourceUrl": "https://www.channelnewsasia.com/world/el-nino-climate-change-predictions-peak-2027-un-weather-agency-6732226"
+      },
+      "background": "厄尔尼诺表现为赤道中东部太平洋海表温度高于平均水平，并伴随全球风、气压和降雨模式变化，通常每两至七年出现一次，持续约九至十二个月。",
+      "impactScope": "仅采用世界气象组织对当前事件历史强度的判断，不纳入峰值时间、未来气温及影响预测，也不采用文中灾害个案；具体观测指标和比较方法未在报道中展开。",
+      "sections": [
+        {
+          "title": "新增事实",
+          "paragraphs": [
+            "世界气象组织在月度季节气候更新中称，本轮厄尔尼诺为1950年现代记录开始以来最强。报道明确了该机构的判断，但未列出用于比较历次事件的具体强度数值。"
+          ]
+        },
+        {
+          "title": "背景与边界",
+          "paragraphs": [
+            "厄尔尼诺表现为赤道中东部太平洋海表温度高于平均水平，并伴随全球风、气压和降雨模式变化，通常每两至七年出现一次，持续约九至十二个月。",
+            "仅采用世界气象组织对当前事件历史强度的判断，不纳入峰值时间、未来气温及影响预测，也不采用文中灾害个案；具体观测指标和比较方法未在报道中展开。"
+          ]
+        }
+      ],
+      "crossWindow": true
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 1
+  }
+}
