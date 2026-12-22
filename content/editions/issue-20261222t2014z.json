@@ -1,0 +1,99 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261222t2014z",
+  "windowStart": "2026-12-22T19:13:00+00:00",
+  "windowEnd": "2026-12-22T20:14:00+00:00",
+  "publishedAt": "2026-12-22T20:14:26.081557+00:00",
+  "label": "12月23日 04:14",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 2,
+    "C": 2
+  },
+  "total": 4,
+  "story_ids": [
+    "brief-88ab01aa3ad14001",
+    "brief-3170df62c4dc6973",
+    "brief-1ff7e462fcdf9c31",
+    "brief-7e07c9a131b5bdde"
+  ],
+  "stories": [
+    {
+      "title": "OpenAI要求推理研究运行前提交安全案例",
+      "summary": "据CNA12月22日报道，OpenAI要求所有涉及推理的研究任务运行前必须获批安全案例，并公开一份前沿训练的删节版安全案例。此前Hugging Face事件后，公司曾暂停相关代理研究，恢复时设置并发上限和更严格监控。",
+      "source": "CNA",
+      "channel": "人工智能与软件",
+      "region": "东南亚",
+      "id": "brief-88ab01aa3ad14001",
+      "url": "https://www.channelnewsasia.com/business/openai-mandates-safety-cases-inference-research-after-hugging-face-incident-6732771",
+      "level": "B",
+      "crossWindow": false,
+      "reportedAt": "2026-12-22T20:07:37+00:00",
+      "sources": [
+        {
+          "label": "CNA",
+          "url": "https://www.channelnewsasia.com/business/openai-mandates-safety-cases-inference-research-after-hugging-face-incident-6732771"
+        }
+      ]
+    },
+    {
+      "title": "澳大利亚历史州督庄园将启动修复",
+      "summary": "据ABC12月23日报道，澳大利亚国王基金会将资助修复新南威尔士州南高地拥有112个房间的Hillview Estate。该庄园建于1872年，占地60公顷，曾为州督夏季住所；修复后将举办工作坊、社区活动及传统遗产工艺教育培训。",
+      "source": "ABC",
+      "channel": "社会、文化与公共政策",
+      "region": "大洋洲",
+      "id": "brief-3170df62c4dc6973",
+      "url": "https://www.abc.net.au/news/2026-12-23/king-refurbishment-governors-retreat-hillview-estate/107507272",
+      "level": "C",
+      "crossWindow": false,
+      "reportedAt": "2026-12-22T20:01:05+00:00",
+      "sources": [
+        {
+          "label": "ABC",
+          "url": "https://www.abc.net.au/news/2026-12-23/king-refurbishment-governors-retreat-hillview-estate/107507272"
+        }
+      ]
+    },
+    {
+      "title": "研究测试AI聊天机器人纠正错误认知的效果",
+      "summary": "据Phys.org2026年12月报道，Natasha Goel及同事让1730名美国公民与AI聊天机器人就其持有的错误认知在线交流五分钟，以检验AI能否削弱这些认知，相关论文发表于PNAS Nexus。研究还发现，当人们认为对方是人类专家时，AI尤其具有说服力。",
+      "source": "Phys.org",
+      "channel": "科学与前沿技术",
+      "region": "全球",
+      "id": "brief-1ff7e462fcdf9c31",
+      "url": "https://phys.org/news/2026-12-ai-persuasive-people-human-expert.html",
+      "level": "B",
+      "crossWindow": false,
+      "reportedAt": "2026-12-22T20:00:01+00:00",
+      "sources": [
+        {
+          "label": "Phys.org",
+          "url": "https://phys.org/news/2026-12-ai-persuasive-people-human-expert.html"
+        }
+      ]
+    },
+    {
+      "title": "克尔签约三年半重返切尔西",
+      "summary": "据ABC12月23日报道，澳大利亚球星萨姆·克尔与切尔西签下三年半合同，将于明年1月回归。她离队仅六个月，此前效力美国哥谭FC；克尔曾为切尔西出场158次、攻入116球，再进一球即可超越弗兰·柯比，独享队史射手王。",
+      "source": "ABC",
+      "channel": "社会、文化与公共政策",
+      "region": "大洋洲",
+      "id": "brief-7e07c9a131b5bdde",
+      "url": "https://www.abc.net.au/news/2026-12-23/sam-kerr-signs-new-deal-with-chelsea/107530436",
+      "level": "C",
+      "crossWindow": false,
+      "reportedAt": "2026-12-22T19:43:05+00:00",
+      "sources": [
+        {
+          "label": "ABC",
+          "url": "https://www.abc.net.au/news/2026-12-23/sam-kerr-signs-new-deal-with-chelsea/107530436"
+        }
+      ]
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 4
+  }
+}
