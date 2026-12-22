@@ -1,0 +1,99 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261222t1514z",
+  "windowStart": "2026-12-22T14:14:00+00:00",
+  "windowEnd": "2026-12-22T15:14:00+00:00",
+  "publishedAt": "2026-12-22T15:14:01.242306+00:00",
+  "label": "12月22日 23:14",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 1,
+    "C": 3
+  },
+  "total": 4,
+  "story_ids": [
+    "brief-d574587d89e4d990",
+    "brief-1e7f987f0148cfc5",
+    "brief-9161403e5bdf31de",
+    "brief-31933db189ff79c6"
+  ],
+  "stories": [
+    {
+      "title": "比利牛斯山恐龙尾椎化石保留捕食者咬痕",
+      "summary": "据Phys.org 2026年12月22日报道，加泰罗尼亚古生物研究所团队在《科学报告》发表研究，描述比利牛斯山一段半关节连接的鸭嘴龙类植食恐龙尾椎化石。咬痕显示，尸体在动物死亡后不久即遭捕食者取食，为观察远古捕食者与植食恐龙之间的生态互动提供罕见直接证据。",
+      "source": "Phys.org",
+      "channel": "科学与前沿技术",
+      "region": "欧洲",
+      "id": "brief-d574587d89e4d990",
+      "url": "https://phys.org/news/2026-12-dinosaur-tail-tooth-pyrenees-predator.html",
+      "level": "C",
+      "crossWindow": false,
+      "reportedAt": "2026-12-22T15:00:06+00:00",
+      "sources": [
+        {
+          "label": "Phys.org",
+          "url": "https://phys.org/news/2026-12-dinosaur-tail-tooth-pyrenees-predator.html"
+        }
+      ]
+    },
+    {
+      "title": "肯尼亚总统签署反兴奋剂法修正案",
+      "summary": "据CNA 2026年12月22日报道，肯尼亚总统威廉·鲁托已签署反兴奋剂法修正案，使国内制度对接《2027年世界反兴奋剂条例》，并新增明确禁止兴奋剂的条款。肯尼亚田协称，自田径诚信部门2017年成立以来，已有140多名肯尼亚运动员受到兴奋剂处罚。",
+      "source": "CNA",
+      "channel": "社会、文化与公共政策",
+      "region": "全球",
+      "id": "brief-1e7f987f0148cfc5",
+      "url": "https://www.channelnewsasia.com/sport/kenyan-president-signs-anti-doping-amendment-6732331",
+      "level": "C",
+      "crossWindow": false,
+      "reportedAt": "2026-12-22T14:42:13+00:00",
+      "sources": [
+        {
+          "label": "CNA",
+          "url": "https://www.channelnewsasia.com/sport/kenyan-president-signs-anti-doping-amendment-6732331"
+        }
+      ]
+    },
+    {
+      "title": "研究揭示秘鲁沙漠绿洲约1.23万年前的营地活动",
+      "summary": "据New Scientist 2026年12月22日报道，研究人员重新分析秘鲁南部沙漠的Pampa Lechuza遗址，并通过24件木炭和贝壳样本测年，估计主要堆积形成于约1.23万年前。证据显示早期居民曾反复在内陆绿洲扎营，把鱼和海狮等海岸食物带到距现今海岸线约20公里的营地。",
+      "source": "New Scientist",
+      "channel": "科学与前沿技术",
+      "region": "拉美",
+      "id": "brief-9161403e5bdf31de",
+      "url": "https://www.newscientist.com/article/2605938-earlier-south-americans-camped-at-an-oasis-in-the-desert-12300-years-ago/",
+      "level": "C",
+      "crossWindow": false,
+      "reportedAt": "2026-12-22T14:31:31+00:00",
+      "sources": [
+        {
+          "label": "New Scientist",
+          "url": "https://www.newscientist.com/article/2605938-earlier-south-americans-camped-at-an-oasis-in-the-desert-12300-years-ago/"
+        }
+      ]
+    },
+    {
+      "title": "Google DeepMind测试AI代理安全监督系统",
+      "summary": "据Google 2026年12月22日报道，Google DeepMind公布内置安全监督代理的初步评估：系统在代理行动执行前检查操作，结合规则代码、Open Source Insights等工具与选择性AI推理。在Gray Swan AI对Gemini 3.8 Flash的测试中，其配合现有防护令成功提示注入减少近3倍，谷歌内部实时流程近99%的操作未受阻断。",
+      "source": "Google",
+      "channel": "人工智能与软件",
+      "region": "美国",
+      "id": "brief-31933db189ff79c6",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/security-oversight-ai-agents/",
+      "level": "B",
+      "crossWindow": false,
+      "reportedAt": "2026-12-22T14:30:00+00:00",
+      "sources": [
+        {
+          "label": "Google",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/security-oversight-ai-agents/"
+        }
+      ]
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 4
+  }
+}
