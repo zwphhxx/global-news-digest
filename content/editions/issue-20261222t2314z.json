@@ -1,0 +1,118 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261222t2314z",
+  "windowStart": "2026-12-22T22:19:00+00:00",
+  "windowEnd": "2026-12-22T23:14:00+00:00",
+  "publishedAt": "2026-12-22T23:14:12.997614+00:00",
+  "label": "12月23日 07:14",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 1,
+    "C": 4
+  },
+  "total": 5,
+  "story_ids": [
+    "brief-cf7617b3e5053b3a",
+    "brief-767cb23db140d8c9",
+    "brief-79b9feee897be31b",
+    "brief-3a8ca996351b1452",
+    "brief-0b288a3dae3c216e"
+  ],
+  "stories": [
+    {
+      "title": "沙特Nice One以生成式AI改造阿拉伯语商品搜索",
+      "summary": "AWS机器学习博客2026年12月介绍，沙特美妆电商平台Nice One以Amazon Bedrock和OpenSearch语义检索取代关键词搜索，理解阿拉伯语口语、方言、拼写错误及购买意图。平台目录逾2万种商品，日访客超过100万，并结合关键词与向量检索及库存排序。",
+      "source": "AWS Machine Learning Blog",
+      "channel": "人工智能与软件",
+      "region": "中东",
+      "id": "brief-cf7617b3e5053b3a",
+      "url": "https://aws.amazon.com/blogs/machine-learning/from-keywords-to-intent-how-nice-one-built-ai-powered-arabic-product-search-on-amazon-bedrock/",
+      "level": "C",
+      "crossWindow": false,
+      "reportedAt": "2026-12-22T23:03:22+00:00",
+      "sources": [
+        {
+          "label": "AWS Machine Learning Blog",
+          "url": "https://aws.amazon.com/blogs/machine-learning/from-keywords-to-intent-how-nice-one-built-ai-powered-arabic-product-search-on-amazon-bedrock/"
+        }
+      ]
+    },
+    {
+      "title": "研究称石炭纪巨型节肢动物或源于缺少天敌",
+      "summary": "Phys.org于2026年12月报道，一项发表于《Earth-Science Reviews》的研究重新解释石炭纪巨型节肢动物的出现。研究认为，3.6亿至3亿年前的巨型马陆和蜻蜓，更可能源于缺乏可捕猎它们的天敌，而非此前认为的高氧大气。",
+      "source": "Phys.org",
+      "channel": "科学与前沿技术",
+      "region": "全球",
+      "id": "brief-767cb23db140d8c9",
+      "url": "https://phys.org/news/2026-12-giant-carboniferous-arthropods-arisen-lack.html",
+      "level": "B",
+      "crossWindow": false,
+      "reportedAt": "2026-12-22T23:00:04+00:00",
+      "sources": [
+        {
+          "label": "Phys.org",
+          "url": "https://phys.org/news/2026-12-giant-carboniferous-arthropods-arisen-lack.html"
+        }
+      ]
+    },
+    {
+      "title": "澳大利亚全能力社区管弦乐团首演委约新作",
+      "summary": "ABC News于2026年12月23日报道，澳大利亚新南威尔士州远南岸的Four Winds全能力社区管弦乐团重组，首演Geoffrey Badger受委约创作的新曲。作品采用诗人Rae Kennedy的《Body of Water》为歌词，初学者、成人学习者、专业乐手与室内歌手同台，仅排练五六次。",
+      "source": "ABC News",
+      "channel": "社会、文化与公共政策",
+      "region": "大洋洲",
+      "id": "brief-79b9feee897be31b",
+      "url": "https://www.abc.net.au/news/2026-12-23/four-winds-community-orchestra-reconvenes/107480264",
+      "level": "C",
+      "crossWindow": false,
+      "reportedAt": "2026-12-22T23:00:00+00:00",
+      "sources": [
+        {
+          "label": "ABC News",
+          "url": "https://www.abc.net.au/news/2026-12-23/four-winds-community-orchestra-reconvenes/107480264"
+        }
+      ]
+    },
+    {
+      "title": "AWS发布可部署的自纠错Text-to-SQL代理方案",
+      "summary": "AWS机器学习博客2026年12月发布可部署的自纠错Text-to-SQL代理参考方案，基于Strands Agents SDK与Amazon Bedrock，以单个CloudFormation模板配置向量库、语义缓存及多种数据库连接，通常30分钟内完成部署。小型基准中8个问题全部答对，缓存重复问题约170毫秒，原流程约14秒。",
+      "source": "AWS Machine Learning Blog",
+      "channel": "人工智能与软件",
+      "region": "全球",
+      "id": "brief-3a8ca996351b1452",
+      "url": "https://aws.amazon.com/blogs/machine-learning/build-a-self-correcting-text-to-sql-agent-with-semantic-caching-on-amazon-bedrock/",
+      "level": "C",
+      "crossWindow": false,
+      "reportedAt": "2026-12-22T22:45:37+00:00",
+      "sources": [
+        {
+          "label": "AWS Machine Learning Blog",
+          "url": "https://aws.amazon.com/blogs/machine-learning/build-a-self-correcting-text-to-sql-agent-with-semantic-caching-on-amazon-bedrock/"
+        }
+      ]
+    },
+    {
+      "title": "英国猫Donut以82.9分贝喵声创世界纪录",
+      "summary": "CBC于2026年12月报道，英国诺丁汉一只名为Donut的猫获吉尼斯世界纪录认证为世界上叫声最响的猫，实测喵声达82.9分贝，约相当于喧闹酒馆或数英尺外吸尘器。主人Liam Gannon称它可能因失聪而特别大声，这已是其第二项吉尼斯纪录。",
+      "source": "CBC",
+      "channel": "社会、文化与公共政策",
+      "region": "欧洲",
+      "id": "brief-0b288a3dae3c216e",
+      "url": "https://www.cbc.ca/radio/asithappens/donut-loudest-meow-9.7472305?cmp=rss",
+      "level": "C",
+      "crossWindow": false,
+      "reportedAt": "2026-12-22T22:21:41+00:00",
+      "sources": [
+        {
+          "label": "CBC",
+          "url": "https://www.cbc.ca/radio/asithappens/donut-loudest-meow-9.7472305?cmp=rss"
+        }
+      ]
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 5
+  }
+}
