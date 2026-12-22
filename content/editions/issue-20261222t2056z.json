@@ -1,0 +1,71 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261222t2056z",
+  "publishedAt": "2026-12-22T20:56:53.595403+00:00",
+  "windowStart": "2026-12-22T20:14:00+00:00",
+  "windowEnd": "2026-12-22T20:56:00+00:00",
+  "label": "12月23日 04:56",
+  "counts": {
+    "S": 0,
+    "A": 1,
+    "B": 0,
+    "C": 0
+  },
+  "total": 1,
+  "story_ids": [
+    "major-2420869322eb31ec88bf"
+  ],
+  "stories": [
+    {
+      "id": "major-2420869322eb31ec88bf",
+      "title": "美国解封起诉书，指认两名ShinyHunters成员",
+      "summary": "美国司法部解封起诉书，指控Adel Zohair El Mainy与Rafael Lenoir参与ShinyHunters的数据窃取和勒索活动，并合谋运营被盗信息论坛BreachForums。两人已于2025年在法国被捕，目前由法国羁押并面临当地追诉。",
+      "evidence": "华盛顿西区联邦法院的起诉书称，两人在2020和2021年参与从超过60家公司窃取数据，并在2023至2025年合谋运营BreachForums。El Mainy另被控严重身份盗窃和电信欺诈，并被指在2023至2025年勒索至少30个受害对象；这些目前均为指控。",
+      "background": "起诉书称，BreachForums用于买卖被盗信息，到March 2025已有超过292,000名成员。此前另一名ShinyHunters成员Sebastien Raoult被引渡至美国，并于2024年获刑三年；法院在其量刑时估算，该组织在2020和2021年造成超过$6 million损失。",
+      "impactScope": "起诉书不等同定罪，被告在法院依法证明有罪前推定无罪。两人尚未因公开材料所述程序在美国受审，是否引渡及法国案件结果均不确定。独立报道补充了历史攻击背景和潜在刑期，但核心案情仍主要来自司法部及起诉书，相关历史入侵关联并非本案判决认定。",
+      "channel": "社会、文化与公共政策",
+      "region": "美国、法国",
+      "level": "A",
+      "source": "美国司法部",
+      "url": "https://www.justice.gov/opa/pr/two-members-shinyhunters-hacking-group-and-founders-breachforums-indicted",
+      "reportedAt": "2026-12-21T19:48:44+00:00",
+      "event": "2026-12-21",
+      "eventIdentity": {
+        "subject": "美国司法部",
+        "action": "解封起诉书并指控两名ShinyHunters成员",
+        "date": "2026-12-21",
+        "sourceUrl": "https://www.justice.gov/opa/pr/two-members-shinyhunters-hacking-group-and-founders-breachforums-indicted"
+      },
+      "sources": [
+        {
+          "label": "美国司法部",
+          "url": "https://www.justice.gov/opa/pr/two-members-shinyhunters-hacking-group-and-founders-breachforums-indicted"
+        },
+        {
+          "label": "Ars Technica",
+          "url": "https://arstechnica.com/tech-policy/2026/12/us-unseals-indictment-unmasking-two-allegedly-key-shinyhunters-hackers/"
+        }
+      ],
+      "sections": [
+        {
+          "title": "新增事实",
+          "paragraphs": [
+            "华盛顿西区联邦法院的起诉书称，两人在2020和2021年参与从超过60家公司窃取数据，并在2023至2025年合谋运营BreachForums。El Mainy另被控严重身份盗窃和电信欺诈，并被指在2023至2025年勒索至少30个受害对象；这些目前均为指控。"
+          ]
+        },
+        {
+          "title": "背景与边界",
+          "paragraphs": [
+            "起诉书称，BreachForums用于买卖被盗信息，到March 2025已有超过292,000名成员。此前另一名ShinyHunters成员Sebastien Raoult被引渡至美国，并于2024年获刑三年；法院在其量刑时估算，该组织在2020和2021年造成超过$6 million损失。",
+            "起诉书不等同定罪，被告在法院依法证明有罪前推定无罪。两人尚未因公开材料所述程序在美国受审，是否引渡及法国案件结果均不确定。独立报道补充了历史攻击背景和潜在刑期，但核心案情仍主要来自司法部及起诉书，相关历史入侵关联并非本案判决认定。"
+          ]
+        }
+      ],
+      "crossWindow": true
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 1
+  }
+}
