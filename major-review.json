@@ -1,40 +1,130 @@
 {
   "test": false,
-  "batch": "51167346523",
+  "batch": "51171198735",
   "leads": [
     {
-      "feed": "ars",
-      "url": "https://arstechnica.com/gadgets/2026/12/dirty-wrap-is-the-latest-in-a-string-of-linux-kernel-vulnerabilities/",
-      "title": "An 8-year-old Linux kernel flaw gives attackers root access",
-      "published": "2026-12-22T20:30:45+00:00",
+      "feed": "australia-news",
+      "url": "https://www.abc.net.au/news/2026-12-23/beruit-blast-indictment-50-officials-of-murder/107530478",
+      "title": "Beirut blast indictment accuses ex-prime minister, 50 officials of murder",
+      "published": "2026-12-22T21:06:54+00:00",
       "revised": false,
-      "id": "f05c85e3c5b7cc31",
+      "id": "9a1ea9adeff15745",
+      "reviewPriority": "S"
+    },
+    {
+      "feed": "australia-news",
+      "url": "https://www.abc.net.au/news/2026-12-23/bureau-of-meteorology-forecasts-storms-and-tropical-low/107528688",
+      "title": "BOM watches possible Christmas Day cyclone",
+      "published": "2026-12-22T21:00:05+00:00",
+      "revised": false,
+      "id": "13c0976d1e157ffb",
+      "reviewPriority": "A"
+    },
+    {
+      "feed": "canada-news",
+      "url": "https://www.cbc.ca/news/world/us-military-training-exercises-cuba-9.7472231?cmp=rss",
+      "title": "U.S. military conducts exercises in Caribbean Sea amid worsening tensions with Cuba",
+      "published": "2026-12-22T20:57:32+00:00",
+      "revised": false,
+      "id": "e6a4e9e61ce492e1",
       "reviewPriority": "A"
     },
     {
       "feed": "cna",
-      "url": "https://www.channelnewsasia.com/world/stocks-wall-street-chips-china-export-us-nvidia-6732706",
-      "title": "Chip stocks fall on US bill to tighten China exports",
-      "published": "2026-12-22T19:12:38+00:00",
+      "url": "https://www.channelnewsasia.com/world/brazil-police-raid-flavio-bolsonaro-office-in-money-laundering-probe-6732751",
+      "title": "Brazil police raid Flavio Bolsonaro office in money laundering probe",
+      "published": "2026-12-22T20:53:33+00:00",
       "revised": false,
-      "id": "e9c209c611006790",
+      "id": "b6327e052bcea965",
       "reviewPriority": "A"
+    },
+    {
+      "feed": "bbc-science_and_environment",
+      "url": "https://www.bbc.co.uk/news/articles/crn88j3z3w00o?at_medium=RSS&at_campaign=rss",
+      "title": "Severe weather threatens busy US holiday travel",
+      "published": "2026-12-22T20:45:49+00:00",
+      "revised": false,
+      "id": "65de2e2eca19eade",
+      "reviewPriority": "S"
+    },
+    {
+      "feed": "canada-news",
+      "url": "https://www.cbc.ca/news/health/health-canada-investigates-prometrium-progesterone-pill-9.7472171?cmp=rss",
+      "title": "Health Canada investigates progesterone pill Prometrium after thousands of complaints",
+      "published": "2026-12-22T20:40:53+00:00",
+      "revised": false,
+      "id": "e600afb27002b9f4",
+      "reviewPriority": "A"
+    },
+    {
+      "feed": "cna",
+      "url": "https://www.channelnewsasia.com/business/apple-says-security-flaw-exploited-in-extremely-sophisticated-attack-6732786",
+      "title": "Apple says security flaw exploited in 'extremely sophisticated attack'",
+      "published": "2026-12-22T20:37:20+00:00",
+      "revised": false,
+      "id": "069c566d4d488eab",
+      "reviewPriority": "A"
+    },
+    {
+      "feed": "canada-news",
+      "url": "https://www.cbc.ca/news/world/yotpo-data-breach-9.7470044?cmp=rss",
+      "title": "What's Yotpo, the company at the centre of a wide-reaching global data breach?",
+      "published": "2026-12-22T20:35:00+00:00",
+      "revised": false,
+      "id": "c3230278c1ee1c56",
+      "reviewPriority": "A"
+    },
+    {
+      "feed": "mit-news",
+      "url": "https://news.mit.edu/2026/mit-community-year-review-1222",
+      "title": "MIT community in 2026: A year in review",
+      "published": "2026-12-22T20:30:00+00:00",
+      "revised": false,
+      "id": "63f38ec277c9fb9d",
+      "reviewPriority": "A",
+      "batchSafe": true
+    },
+    {
+      "feed": "france24-es",
+      "url": "https://www.france24.com/es/video/20261222-ucrania-celebra-la-navidad-entre-alertas-a%C3%A9reas-y-amenazas-de-ataques-rusos",
+      "title": "Ucrania celebra la Navidad entre alertas aéreas y amenazas de ataques rusos",
+      "published": "2026-12-22T20:24:31+00:00",
+      "revised": false,
+      "id": "a3269cb192567d30",
+      "reviewPriority": "A"
+    },
+    {
+      "feed": "mit-news",
+      "url": "https://news.mit.edu/2026/mit-top-research-stories-1222",
+      "title": "The top 10 MIT discoveries of 2026",
+      "published": "2026-12-22T15:00:00+00:00",
+      "revised": false,
+      "id": "e916500591b98659",
+      "reviewPriority": "A",
+      "batchSafe": true
+    },
+    {
+      "feed": "mit-news",
+      "url": "https://news.mit.edu/2026/mit-media-review-1222",
+      "title": "MIT in the media: 2026 in review",
+      "published": "2026-12-22T14:00:00+00:00",
+      "revised": false,
+      "id": "172a9f64f95d1720",
+      "reviewPriority": "A",
+      "batchSafe": true
+    },
+    {
+      "feed": "eu",
+      "url": "https://ec.europa.eu/commission/presscorner/detail/en/mex_26_2910",
+      "title": "Daily News 22 / 12 / 2026",
+      "published": "2026-12-22T10:37:35+00:00",
+      "revised": false,
+      "id": "775d1fa19136cc01",
+      "reviewPriority": "A",
+      "batchSafe": true
     }
   ],
   "seen": [
-    "86a2568d3a81475c",
-    "a2d9889e42ef9c22",
-    "87fe5fc055bb8874",
-    "a4e201268fa11213",
-    "21047be2b005600b",
-    "763e94db8a5b0887",
-    "6b651171ea1f3ce1",
-    "f8e83d85f199da0f",
-    "a5924e4daf33e6b5",
-    "92f726332624dec2",
-    "d5317a441500bf3e",
-    "350f12bd9f61629e",
-    "edb764b709cf0a04",
     "4cd6177d65beb1b6",
     "1f780f7fc007600a",
     "37fc2baae0035591",
@@ -1521,7 +1611,20 @@
     "b15eb21d7112abc8",
     "970f687da5d8efce",
     "f05c85e3c5b7cc31",
-    "e9c209c611006790"
+    "e9c209c611006790",
+    "9a1ea9adeff15745",
+    "13c0976d1e157ffb",
+    "e6a4e9e61ce492e1",
+    "b6327e052bcea965",
+    "65de2e2eca19eade",
+    "e600afb27002b9f4",
+    "069c566d4d488eab",
+    "c3230278c1ee1c56",
+    "63f38ec277c9fb9d",
+    "a3269cb192567d30",
+    "e916500591b98659",
+    "172a9f64f95d1720",
+    "775d1fa19136cc01"
   ],
   "focusSlots": [
     "2026-12-16T16:00:00+08:00",
