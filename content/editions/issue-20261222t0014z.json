@@ -1,0 +1,61 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261222t0014z",
+  "windowStart": "2026-12-21T23:14:00+00:00",
+  "windowEnd": "2026-12-22T00:14:00+00:00",
+  "publishedAt": "2026-12-22T00:14:06.574018+00:00",
+  "label": "12月22日 08:14",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 1,
+    "C": 1
+  },
+  "total": 2,
+  "story_ids": [
+    "brief-84d7c062894f3e24",
+    "brief-88933a0dff45a613"
+  ],
+  "stories": [
+    {
+      "title": "慕尼黑工业大学以玻璃毛细管构建微型生物标志物检测平台",
+      "summary": "据Phys.org于2026年12月报道，慕尼黑工业大学团队开发出一种以细玻璃毛细管为核心的生物标志物检测平台，内部可形成微型反应室，无需复杂专用设备，已在低浓度条件下可靠检测炎症和心力衰竭相关标志物，成果发表于《Lab on a Chip》。",
+      "source": "Phys.org",
+      "channel": "科学与前沿技术",
+      "region": "德国",
+      "id": "brief-84d7c062894f3e24",
+      "url": "https://phys.org/news/2026-12-glass-capillary-mini-lab-biomarkers.html",
+      "level": "B",
+      "crossWindow": false,
+      "reportedAt": "2026-12-22T00:00:02+00:00",
+      "sources": [
+        {
+          "label": "Phys.org",
+          "url": "https://phys.org/news/2026-12-glass-capillary-mini-lab-biomarkers.html"
+        }
+      ]
+    },
+    {
+      "title": "澳大利亚顶端地区圣诞节将迎来湿热风暴天气",
+      "summary": "据澳大利亚广播公司2026年12月22日报道，澳气象局预计顶端地区圣诞节湿热多风暴，达尔文最高32摄氏度。季风状天气已出现，可能持续数周；气象部门正监测金伯利海岸和卡奔塔利亚湾两个潜在热带低压，后者或带来强降雨并移向昆士兰。",
+      "source": "澳大利亚广播公司",
+      "channel": "环境与气候",
+      "region": "大洋洲",
+      "id": "brief-88933a0dff45a613",
+      "url": "https://www.abc.net.au/news/2026-12-22/top-end-christmas-day-humid-rain-bom-monsoon/107523954",
+      "level": "C",
+      "crossWindow": true,
+      "reportedAt": "2026-12-21T22:36:38+00:00",
+      "sources": [
+        {
+          "label": "澳大利亚广播公司",
+          "url": "https://www.abc.net.au/news/2026-12-22/top-end-christmas-day-humid-rain-bom-monsoon/107523954"
+        }
+      ]
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 2
+  }
+}
