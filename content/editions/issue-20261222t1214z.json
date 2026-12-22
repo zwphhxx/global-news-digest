@@ -1,0 +1,67 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261222t1214z",
+  "publishedAt": "2026-12-22T12:14:04.683290+00:00",
+  "windowStart": "2026-12-22T11:14:00+00:00",
+  "windowEnd": "2026-12-22T12:14:00+00:00",
+  "label": "12月22日 20:14",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 0,
+    "C": 1
+  },
+  "total": 1,
+  "story_ids": [
+    "major-d040d0a672b51a4644b3"
+  ],
+  "stories": [
+    {
+      "id": "major-d040d0a672b51a4644b3",
+      "title": "韦氏词典收录compute名词释义，AI行业推动旧用法回归",
+      "summary": "据NPR报道，NPR报道，韦氏词典已于夏季正式收录compute的名词释义。该词在科技行业通常作为computing power的简称，即系统能够完成多少工作及其速度。",
+      "channel": "社会、文化与公共政策",
+      "region": "美国",
+      "level": "C",
+      "source": "NPR",
+      "url": "https://www.npr.org/2026/12/22/nx-s1-6078859/compute-meaning-ai",
+      "reportedAt": "2026-12-22T11:00:00+00:00",
+      "event": "2026-12-22",
+      "sources": [
+        {
+          "label": "NPR",
+          "url": "https://www.npr.org/2026/12/22/nx-s1-6078859/compute-meaning-ai"
+        }
+      ],
+      "evidence": "语言学者安妮·柯赞介绍，compute的名词用法可追溯至至少1483年，后来一度被computation和calculation等词取代；近年人工智能发展使其重新流行。",
+      "eventIdentity": {
+        "subject": "英语单词compute",
+        "action": "收录名词释义并追溯用法演变",
+        "date": "2026-12-22",
+        "sourceUrl": "https://www.npr.org/2026/12/22/nx-s1-6078859/compute-meaning-ai"
+      },
+      "background": "柯赞称，这一现代用法约在2006年随亚马逊Elastic Compute Cloud服务推出而逐渐普及。如今，科技从业者常用compute描述邮件、聊天机器人等任务消耗的计算资源。",
+      "impactScope": "报道主要解释词义与行业用语演变，不代表compute已成为大众常用名词。技术历史学家玛格丽特·奥马拉指出，该词目前尚未像部分行业术语那样广泛普及。",
+      "sections": [
+        {
+          "title": "新增事实",
+          "paragraphs": [
+            "语言学者安妮·柯赞介绍，compute的名词用法可追溯至至少1483年，后来一度被computation和calculation等词取代；近年人工智能发展使其重新流行。"
+          ]
+        },
+        {
+          "title": "背景与边界",
+          "paragraphs": [
+            "柯赞称，这一现代用法约在2006年随亚马逊Elastic Compute Cloud服务推出而逐渐普及。如今，科技从业者常用compute描述邮件、聊天机器人等任务消耗的计算资源。",
+            "报道主要解释词义与行业用语演变，不代表compute已成为大众常用名词。技术历史学家玛格丽特·奥马拉指出，该词目前尚未像部分行业术语那样广泛普及。"
+          ]
+        }
+      ],
+      "crossWindow": true
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 1
+  }
+}
