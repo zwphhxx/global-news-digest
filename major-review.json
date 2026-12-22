@@ -1,61 +1,66 @@
 {
   "test": false,
-  "batch": "50960967754",
+  "batch": "50969935394",
   "leads": [
     {
-      "feed": "australia-news",
-      "url": "https://www.abc.net.au/news/2026-12-22/leave-now-emergency-warning-issued-dereel-corindhap-fires/107528310",
-      "title": "Breaking: Communities urged to leave immediately as fires near Ballarat close in",
-      "published": "2026-12-22T03:00:37+00:00",
-      "revised": false,
-      "id": "679e70b64af12bc3",
-      "reviewPriority": "S"
-    },
-    {
-      "feed": "canada-news",
-      "url": "https://www.cbc.ca/news/world/us-lawmakers-ai-export-controls-nvidia-9.7471254?cmp=rss",
-      "title": "U.S. House approves legislation to tighten AI export controls",
-      "published": "2026-12-22T02:44:02+00:00",
-      "revised": false,
-      "id": "92409fda94ec7427",
-      "reviewPriority": "A"
-    },
-    {
-      "feed": "australia-news",
-      "url": "https://www.abc.net.au/news/2026-12-22/criminals-cyber-attacks-stockpile-supermarkets-albanese/107528032",
-      "title": "Australians urged to buy only what they need amid wave of cyber attacks",
-      "published": "2026-12-22T02:42:25+00:00",
-      "revised": false,
-      "id": "0f7e2195c6bf6d1b",
-      "reviewPriority": "A"
-    },
-    {
       "feed": "cna",
-      "url": "https://www.channelnewsasia.com/commentary/singapore-cyberattack-ai-data-breach-measures-pandemic-6730431",
-      "title": "Commentary: Forget the cyber apocalypse, prepare for the cyber pandemic",
-      "published": "2026-12-22T02:32:00+00:00",
+      "url": "https://www.channelnewsasia.com/singapore/singapore-data-breach-public-disclosure-obligations-6729501",
+      "title": "Why do some organisations take so long to disclose data breaches, and are they obliged to go public?",
+      "published": "2026-12-22T04:04:22+00:00",
       "revised": false,
-      "id": "26eb3709b610bcbc",
+      "id": "e0e48317ebf49e1d",
       "reviewPriority": "A",
       "batchSafe": true
     },
     {
-      "feed": "cna",
-      "url": "https://www.channelnewsasia.com/east-asia/north-korea-kim-jong-un-nuclear-forces-party-meeting-6730921",
-      "title": "North Korea's Kim vows to bolster nuclear forces at year-end party meeting",
-      "published": "2026-12-22T02:22:00+00:00",
+      "feed": "australia-news",
+      "url": "https://www.abc.net.au/news/2026-12-22/eisenkot-trump-meeting-explainer/107525590",
+      "title": "Why Israel's new PM is heading to the White House",
+      "published": "2026-12-22T03:56:37+00:00",
       "revised": false,
-      "id": "1fe118d043a41428",
+      "id": "3e847b87fd044d2d",
+      "reviewPriority": "A",
+      "batchSafe": true
+    },
+    {
+      "feed": "france24",
+      "url": "https://www.france24.com/en/australia/20261222-australia-warns-of-growing-cyberattack-threat-and-increasingly-sophisticated-tactics",
+      "title": "Australia warns of growing cyberattack threat and increasingly sophisticated tactics",
+      "published": "2026-12-22T03:29:42+00:00",
+      "revised": false,
+      "id": "a39b421194adc248",
       "reviewPriority": "A"
+    },
+    {
+      "feed": "guardian-environment",
+      "url": "https://www.theguardian.com/australia-news/2026/dec/22/australia-weather-fire-ban-summer-heatwave-bushfires",
+      "title": "Emergency bushfire warnings near Ballarat as power cut for 11,000 in South Australia amid catastrophic conditions",
+      "published": "2026-12-22T03:29:38+00:00",
+      "revised": true,
+      "id": "7222c0ae87e2d6ad",
+      "reviewPriority": "S"
+    },
+    {
+      "feed": "cna",
+      "url": "https://www.channelnewsasia.com/world/australia-albanese-vows-protect-supply-chains-amid-cyberattacks-6731011",
+      "title": "Australia's Albanese vows to protect supply chains amid wave of cyberattacks",
+      "published": "2026-12-22T03:17:17+00:00",
+      "revised": false,
+      "id": "664313f07b526c3b",
+      "reviewPriority": "A"
+    },
+    {
+      "feed": "france24",
+      "url": "https://www.france24.com/en/middle-east/20261222-israel-s-eisenkot-to-meet-trump-for-first-time-seeking-reset-in-ties-after-netanyahu",
+      "title": "Israel's Eisenkot to meet Trump for first time, seeking reset in ties after Netanyahu",
+      "published": "2026-12-22T02:05:19+00:00",
+      "revised": false,
+      "id": "48720299bbc08679",
+      "reviewPriority": "A",
+      "batchSafe": true
     }
   ],
   "seen": [
-    "2d57c7a5e7b3ce36",
-    "c6d1635506af366b",
-    "4b28c8553cdc0461",
-    "2104fc0b986ae713",
-    "9cc4d969967e09dd",
-    "34e3f7bbc21577ad",
     "ee0d2724f808edf8",
     "1e619bbbe378d4ec",
     "14a19dd2f5eaaa76",
@@ -1549,7 +1554,13 @@
     "92409fda94ec7427",
     "0f7e2195c6bf6d1b",
     "26eb3709b610bcbc",
-    "1fe118d043a41428"
+    "1fe118d043a41428",
+    "e0e48317ebf49e1d",
+    "3e847b87fd044d2d",
+    "a39b421194adc248",
+    "7222c0ae87e2d6ad",
+    "664313f07b526c3b",
+    "48720299bbc08679"
   ],
   "focusSlots": [
     "2026-12-16T16:00:00+08:00",
