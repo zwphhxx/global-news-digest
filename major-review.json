@@ -1,30 +1,123 @@
 {
   "test": false,
-  "batch": "51093306370",
+  "batch": "51106102924",
   "leads": [
     {
-      "feed": "canada-news",
-      "url": "https://www.cbc.ca/news/world/un-security-general-guterres-successor-challenge-9.7471385?cmp=rss",
-      "title": "UN Security Council appoints temporary caretaker after multiple failed votes for next secretary general",
-      "published": "2026-12-22T14:43:46+00:00",
+      "feed": "phys",
+      "url": "https://phys.org/news/2026-12-nasa-flies-moon-spacecraft-decades.html",
+      "title": "How NASA flies moon spacecraft for decades on 1 tank of fuel",
+      "published": "2026-12-22T15:40:03+00:00",
       "revised": false,
-      "id": "5811dcd193b2d9af",
+      "id": "954b0c3bd1cd24cd",
+      "reviewPriority": "A",
+      "batchSafe": true
+    },
+    {
+      "feed": "verge",
+      "url": "https://www.theverge.com/policy/1060985/roblox-ftc-child-safety-lawsuit",
+      "title": "FTC sues Roblox for allegedly misleading parents about child safety",
+      "published": "2026-12-22T15:19:40+00:00",
+      "revised": false,
+      "id": "ba9cbd0d1dabc4cf",
+      "reviewPriority": "A"
+    },
+    {
+      "feed": "france24",
+      "url": "https://www.france24.com/en/video/20261222-nvidia-scandal-us-congress-passes-bill-tightening-chip-export-controls",
+      "title": "Nvidia scandal: US Congress passes bill tightening chip export controls",
+      "published": "2026-12-22T15:19:38+00:00",
+      "revised": false,
+      "id": "eef344f49d0660a7",
+      "reviewPriority": "A"
+    },
+    {
+      "feed": "guardian-environment",
+      "url": "https://www.theguardian.com/australia-news/2026/dec/22/australia-weather-fire-ban-summer-heatwave-bushfires",
+      "title": "Emergency bushfire warning near Ballarat as bushwalkers rescued from Tasman national park",
+      "published": "2026-12-22T15:19:34+00:00",
+      "revised": true,
+      "id": "3420a5923b4c3994",
+      "reviewPriority": "S"
+    },
+    {
+      "feed": "bbc-world",
+      "url": "https://www.bbc.co.uk/news/articles/cre33wvjq8qno?at_medium=RSS&at_campaign=rss",
+      "title": "Russia and Ukraine step up attacks on bridges ahead of first Christmas ceasefire",
+      "published": "2026-12-22T15:18:27+00:00",
+      "revised": false,
+      "id": "d716f44dbb2d0c9d",
+      "reviewPriority": "A"
+    },
+    {
+      "feed": "cna",
+      "url": "https://www.channelnewsasia.com/business/analysisaltrias-imperial-brands-gamble-offers-global-reach-not-without-risks-6732411",
+      "title": "Analysis:Altria's Imperial Brands gamble offers global reach, but not without risks",
+      "published": "2026-12-22T15:13:50+00:00",
+      "revised": false,
+      "id": "269f7a5a16d648b5",
+      "reviewPriority": "A",
+      "batchSafe": true
+    },
+    {
+      "feed": "phys-tech",
+      "url": "https://techxplore.com/news/2026-12-ai-everyday-accident-footage-injury.html",
+      "title": "How AI could turn everyday accident footage into data for injury research",
+      "published": "2026-12-22T14:40:08+00:00",
+      "revised": false,
+      "id": "6b16d0aeddd672bc",
+      "reviewPriority": "A",
+      "batchSafe": true
+    },
+    {
+      "feed": "bbc-business",
+      "url": "https://www.bbc.co.uk/news/articles/ckq66r34m9z0o?at_medium=RSS&at_campaign=rss",
+      "title": "China and EU criticise US move to restrict AI chip exports",
+      "published": "2026-12-22T14:04:29+00:00",
+      "revised": true,
+      "id": "c504fbe7ebcf1fbe",
+      "reviewPriority": "A"
+    },
+    {
+      "feed": "science-news",
+      "url": "https://www.sciencenews.org/article/talking-less-words-disconnect-podcast",
+      "title": "We’re talking less. Here’s why that matters",
+      "published": "2026-12-22T14:00:00+00:00",
+      "revised": false,
+      "id": "e6a272dddb6384b1",
+      "reviewPriority": "A",
+      "batchSafe": true
+    },
+    {
+      "feed": "phys-tech",
+      "url": "https://techxplore.com/news/2026-12-ultrafast-kinodynamic-opportunities-robotics.html",
+      "title": "Research on ultrafast kinodynamic planning offers exciting opportunities for robotics",
+      "published": "2026-12-22T12:40:04+00:00",
+      "revised": false,
+      "id": "8339da18d4b09cff",
+      "reviewPriority": "A",
+      "batchSafe": true
+    },
+    {
+      "feed": "phys-tech",
+      "url": "https://techxplore.com/news/2026-12-emissions-heavy-duty-requires-real.html",
+      "title": "Cutting emissions from heavy-duty transport requires real data on costs, benefits and practical limitations",
+      "published": "2026-12-22T12:20:01+00:00",
+      "revised": false,
+      "id": "79b6ce0b248311e0",
+      "reviewPriority": "A",
+      "batchSafe": true
+    },
+    {
+      "feed": "un",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169046",
+      "title": "Worsening conditions in Gaza, West Bank require $4.6 billion in aid: UN",
+      "published": "2026-12-22T12:00:00+00:00",
+      "revised": false,
+      "id": "faf236ef1307f39f",
       "reviewPriority": "A"
     }
   ],
   "seen": [
-    "99c6da55e1963f31",
-    "7d0d62f175ac5795",
-    "5dc4806aae73a9cb",
-    "8525ee1aac513bea",
-    "f93cbec909b54bac",
-    "a70ebebad4f48ceb",
-    "18002c828e01e2f4",
-    "609485cb152a91f8",
-    "d60f22138003e83f",
-    "eed61cace5c53d9c",
-    "04b874f65ec8d1ca",
-    "8c6ff8676c6a16b3",
     "998d6a05c3b6c97b",
     "a9810d75f71cf4ec",
     "ae405bd4e62ec3fb",
@@ -1512,7 +1605,19 @@
     "4e0d7107d7ed3ccd",
     "5ec3e3cc62b349f4",
     "534059334467e205",
-    "5811dcd193b2d9af"
+    "5811dcd193b2d9af",
+    "954b0c3bd1cd24cd",
+    "ba9cbd0d1dabc4cf",
+    "eef344f49d0660a7",
+    "3420a5923b4c3994",
+    "d716f44dbb2d0c9d",
+    "269f7a5a16d648b5",
+    "6b16d0aeddd672bc",
+    "c504fbe7ebcf1fbe",
+    "e6a272dddb6384b1",
+    "8339da18d4b09cff",
+    "79b6ce0b248311e0",
+    "faf236ef1307f39f"
   ],
   "focusSlots": [
     "2026-12-16T16:00:00+08:00",
