@@ -1,0 +1,99 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261222t0314z",
+  "windowStart": "2026-12-22T02:14:00+00:00",
+  "windowEnd": "2026-12-22T03:14:00+00:00",
+  "publishedAt": "2026-12-22T03:14:05.933076+00:00",
+  "label": "12月22日 11:14",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 2,
+    "C": 2
+  },
+  "total": 4,
+  "story_ids": [
+    "brief-863c92fa9292b1c8",
+    "brief-c6177caa8faa496c",
+    "brief-4b23715598a5dd83",
+    "brief-35b22862b4a6296d"
+  ],
+  "stories": [
+    {
+      "title": "SpaceX星舰升空并成功回收超重型助推器",
+      "summary": "据France 24于2026年12月22日报道，SpaceX在得州发射星舰，超重型助推器返回发射台并由塔架接住；上面级计划释放24颗星链卫星后于周二返回。若两级均回收，将推动完全可重复使用轨道火箭。",
+      "source": "France 24",
+      "channel": "科学与前沿技术",
+      "region": "北美",
+      "id": "brief-863c92fa9292b1c8",
+      "url": "https://www.france24.com/en/americas/20261222-spacex-launches-starship-rocket-attempts-first-double-catch-of-booster-and-spacecraft",
+      "level": "B",
+      "crossWindow": false,
+      "reportedAt": "2026-12-22T02:16:08+00:00",
+      "sources": [
+        {
+          "label": "France 24",
+          "url": "https://www.france24.com/en/americas/20261222-spacex-launches-starship-rocket-attempts-first-double-catch-of-booster-and-spacecraft"
+        }
+      ]
+    },
+    {
+      "title": "纽约市再次提供四小时免费儿童托管",
+      "summary": "据BBC于2026年12月22日报道，纽约市公园局在五个区举办第二场“家长之夜”试点活动，为6至13岁儿童提供四小时免费托管，每中心限100人。家长反馈踊跃，名额均在公布两天内报满。",
+      "source": "BBC",
+      "channel": "社会、文化与公共政策",
+      "region": "北美",
+      "id": "brief-c6177caa8faa496c",
+      "url": "https://www.bbc.co.uk/news/articles/cwlym7jzjx0ro?at_medium=RSS&at_campaign=rss",
+      "level": "C",
+      "crossWindow": true,
+      "reportedAt": "2026-12-22T00:48:32+00:00",
+      "sources": [
+        {
+          "label": "BBC",
+          "url": "https://www.bbc.co.uk/news/articles/cwlym7jzjx0ro?at_medium=RSS&at_campaign=rss"
+        }
+      ]
+    },
+    {
+      "title": "Slate Auto启动低价电动皮卡生产",
+      "summary": "据TechCrunch于2026年12月21日报道，Slate Auto已在印第安纳州工厂启动低价电动皮卡生产，双座版起价24,950美元。工厂规划年产能15万辆，目标2027年底达到该水平，首批交付仍定于2026年底。",
+      "source": "TechCrunch",
+      "channel": "商业与企业",
+      "region": "北美",
+      "id": "brief-4b23715598a5dd83",
+      "url": "https://techcrunch.com/2026/12/21/slate-auto-starts-production-of-its-low-cost-analog-ev-pickup-truck/",
+      "level": "B",
+      "crossWindow": true,
+      "reportedAt": "2026-12-21T21:31:09+00:00",
+      "sources": [
+        {
+          "label": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/21/slate-auto-starts-production-of-its-low-cost-analog-ev-pickup-truck/"
+        }
+      ]
+    },
+    {
+      "title": "AWS开放生成LLM评审校准数据集功能",
+      "summary": "据AWS Machine Learning Blog于2026年12月22日报道，Amazon Bedrock AgentCore评估新增公开预览的数据集生成功能，可把已存会话转为校准集，让企业专家给出基准评分并比较候选LLM评审，从而版本化统一评估标准。",
+      "source": "AWS Machine Learning Blog",
+      "channel": "人工智能与软件",
+      "region": "全球",
+      "id": "brief-35b22862b4a6296d",
+      "url": "https://aws.amazon.com/blogs/machine-learning/calibrate-llm-judges-with-human-experts-using-dataset-generation-in-amazon-bedrock-agentcore-evaluation/",
+      "level": "C",
+      "crossWindow": true,
+      "reportedAt": "2026-12-21T21:20:55+00:00",
+      "sources": [
+        {
+          "label": "AWS Machine Learning Blog",
+          "url": "https://aws.amazon.com/blogs/machine-learning/calibrate-llm-judges-with-human-experts-using-dataset-generation-in-amazon-bedrock-agentcore-evaluation/"
+        }
+      ]
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 4
+  }
+}
