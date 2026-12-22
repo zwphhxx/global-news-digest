@@ -1,0 +1,67 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261222t0144z",
+  "publishedAt": "2026-12-22T01:44:08.735747+00:00",
+  "windowStart": "2026-12-22T01:14:00+00:00",
+  "windowEnd": "2026-12-22T01:44:00+00:00",
+  "label": "12月22日 09:44",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 0,
+    "C": 1
+  },
+  "total": 1,
+  "story_ids": [
+    "major-f21f03665274be2a7912"
+  ],
+  "stories": [
+    {
+      "id": "major-f21f03665274be2a7912",
+      "title": "康沃尔新种海藻经DNA确认并获名“Cornish Candy Cane”",
+      "summary": "据BBC报道，BBC报道，一种约40年前首次被发现、近期由潜水员重新取样的条纹粉红色海藻，经DNA检测确认为新种，并在公众征名后定名为“Cornish Candy Cane”。",
+      "channel": "科学与前沿技术",
+      "region": "英国康沃尔",
+      "level": "C",
+      "source": "BBC",
+      "url": "https://www.bbc.co.uk/news/articles/cwlym70y08n7o?at_medium=RSS&at_campaign=rss",
+      "reportedAt": "2026-12-22T01:03:42.545000+00:00",
+      "event": "2026-12-22",
+      "sources": [
+        {
+          "label": "BBC",
+          "url": "https://www.bbc.co.uk/news/articles/cwlym70y08n7o?at_medium=RSS&at_campaign=rss"
+        }
+      ],
+      "evidence": "英国康沃尔海域这份海藻样本已入藏自然历史博物馆；征名活动收到120余份投稿，最终采用Lisa Beazley提出的名称。",
+      "eventIdentity": {
+        "subject": "康沃尔条纹粉红色海藻",
+        "action": "确认新种并公布名称",
+        "date": "2026-12-22",
+        "sourceUrl": "https://www.bbc.co.uk/news/articles/cwlym70y08n7o?at_medium=RSS&at_campaign=rss"
+      },
+      "background": "该物种由Christine Maggs教授约40年前首次瞥见，潜水员在测绘康沃尔maerl藻床健康状况时再次取得样本，DNA检测完成正式鉴定。",
+      "impactScope": "目前报道仅确认新种鉴定、馆藏与命名结果，未给出拉丁学名、完整分类描述或生态影响，不能据此推断其分布范围和保护状况。",
+      "sections": [
+        {
+          "title": "新增事实",
+          "paragraphs": [
+            "英国康沃尔海域这份海藻样本已入藏自然历史博物馆；征名活动收到120余份投稿，最终采用Lisa Beazley提出的名称。"
+          ]
+        },
+        {
+          "title": "背景与边界",
+          "paragraphs": [
+            "该物种由Christine Maggs教授约40年前首次瞥见，潜水员在测绘康沃尔maerl藻床健康状况时再次取得样本，DNA检测完成正式鉴定。",
+            "目前报道仅确认新种鉴定、馆藏与命名结果，未给出拉丁学名、完整分类描述或生态影响，不能据此推断其分布范围和保护状况。"
+          ]
+        }
+      ],
+      "crossWindow": true
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 1
+  }
+}
