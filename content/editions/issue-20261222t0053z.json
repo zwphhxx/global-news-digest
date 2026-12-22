@@ -1,0 +1,67 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261222t0053z",
+  "publishedAt": "2026-12-22T00:53:25.735039+00:00",
+  "windowStart": "2026-12-22T00:14:00+00:00",
+  "windowEnd": "2026-12-22T00:53:00+00:00",
+  "label": "12月22日 08:53",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 0,
+    "C": 1
+  },
+  "total": 1,
+  "story_ids": [
+    "major-a0af67818063bd98e6b3"
+  ],
+  "stories": [
+    {
+      "id": "major-a0af67818063bd98e6b3",
+      "title": "调查称英国成年人较常通过职场结识恋爱对象",
+      "summary": "据BBC报道，BBC报道援引近期YouGov调查称，英国成年人在职场结识恋爱对象的可能性，高于通过朋友介绍或交友应用结识。",
+      "channel": "社会、文化与公共政策",
+      "region": "英国",
+      "level": "C",
+      "source": "BBC",
+      "url": "https://www.bbc.co.uk/news/articles/cqlymmdy7djko?at_medium=RSS&at_campaign=rss",
+      "reportedAt": "2026-12-22T00:01:13.949000+00:00",
+      "event": "2026-12-22",
+      "sources": [
+        {
+          "label": "BBC",
+          "url": "https://www.bbc.co.uk/news/articles/cqlymmdy7djko?at_medium=RSS&at_campaign=rss"
+        }
+      ],
+      "evidence": "调查显示，职场仍是英国成年人常见的恋爱对象结识渠道，排序高于朋友介绍和交友应用。",
+      "eventIdentity": {
+        "subject": "英国成年人",
+        "action": "调查显示职场成为较常见的恋爱结识渠道",
+        "date": "2026-12-22",
+        "sourceUrl": "https://www.bbc.co.uk/news/articles/cqlymmdy7djko?at_medium=RSS&at_campaign=rss"
+      },
+      "background": "BBC通过多对曾在同事关系中恋爱的受访者经历，呈现职场恋情可能发展为长期伴侣关系的情况。",
+      "impactScope": "正文未提供调查样本量、实施时间及具体差距，结果仅反映报道所述英国调查，不能据此推断其他国家和地区。",
+      "sections": [
+        {
+          "title": "新增事实",
+          "paragraphs": [
+            "调查显示，职场仍是英国成年人常见的恋爱对象结识渠道，排序高于朋友介绍和交友应用。"
+          ]
+        },
+        {
+          "title": "背景与边界",
+          "paragraphs": [
+            "BBC通过多对曾在同事关系中恋爱的受访者经历，呈现职场恋情可能发展为长期伴侣关系的情况。",
+            "正文未提供调查样本量、实施时间及具体差距，结果仅反映报道所述英国调查，不能据此推断其他国家和地区。"
+          ]
+        }
+      ],
+      "crossWindow": true
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 1
+  }
+}
