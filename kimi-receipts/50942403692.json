@@ -7,10 +7,11 @@
       "attempts": 1,
       "nextAt": "2026-12-22T02:13:15.778060+00:00",
       "copyVersion": 2,
-      "status": "awaiting_public_readback",
+      "status": "published",
       "storyId": "major-f21f03665274be2a7912",
       "issue": "issue-20261222t0144z",
-      "dispatchAt": "2026-12-22T01:43:15.778060+00:00"
+      "dispatchAt": "2026-12-22T01:43:15.778060+00:00",
+      "delaySeconds": 2426
     },
     "7657ec9ac5a3ccfe": {
       "lane": "strict",
@@ -34,5 +35,5 @@
     }
   },
   "focus": {},
-  "checkedAt": "2026-12-22T01:43:15.778060+00:00"
+  "checkedAt": "2026-12-22T02:14:56.446594+00:00"
 }
