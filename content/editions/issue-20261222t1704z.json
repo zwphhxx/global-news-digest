@@ -1,0 +1,80 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261222t1704z",
+  "windowStart": "2026-12-22T16:06:00+00:00",
+  "windowEnd": "2026-12-22T17:04:00+00:00",
+  "publishedAt": "2026-12-22T17:04:43.376706+00:00",
+  "label": "12月23日 01:04",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 1,
+    "C": 2
+  },
+  "total": 3,
+  "story_ids": [
+    "brief-1defb686200bc265",
+    "brief-b5f6f2518aff6864",
+    "brief-3eee5326429ad545"
+  ],
+  "stories": [
+    {
+      "title": "通用汽车携手谷歌云为OnStar引入Gemini助手",
+      "summary": "据谷歌12月22日消息，通用汽车正基于谷歌云和Gemini开发OnStar车载AI助手，可结合车辆状态进行对话，并控制空调、车辆设置及娱乐功能。系统采用混合AI架构，断网时仍可交流；2027款凯迪拉克LYRIQ将率先搭载，随后扩展至更多车型。",
+      "source": "Google Blog",
+      "channel": "人工智能与软件",
+      "region": "全球",
+      "id": "brief-1defb686200bc265",
+      "url": "https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/gm-onstar-gemini-cadillac-lyriq/",
+      "level": "B",
+      "crossWindow": true,
+      "reportedAt": "2026-12-22T16:00:00+00:00",
+      "sources": [
+        {
+          "label": "Google Blog",
+          "url": "https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/gm-onstar-gemini-cadillac-lyriq/"
+        }
+      ]
+    },
+    {
+      "title": "亚马逊Prime Video附加订阅推出限时折扣",
+      "summary": "据The Verge 12月22日报道，亚马逊数字优惠周将持续至2027年1月2日，部分Prime Video附加订阅最高降价82%，多项服务可享前两个月每月1.99美元。参与服务包括Crunchyroll、AMC Plus、Hallmark Plus、PBS Kids和Starz，不同套餐价格各有差异。",
+      "source": "The Verge",
+      "channel": "商业与企业",
+      "region": "北美",
+      "id": "brief-b5f6f2518aff6864",
+      "url": "https://www.theverge.com/gadgets/1059690/amazon-prime-video-digital-deals-week-2026-amc-crunchyroll-starz-deal-sale",
+      "level": "C",
+      "crossWindow": true,
+      "reportedAt": "2026-12-22T16:00:00+00:00",
+      "sources": [
+        {
+          "label": "The Verge",
+          "url": "https://www.theverge.com/gadgets/1059690/amazon-prime-video-digital-deals-week-2026-amc-crunchyroll-starz-deal-sale"
+        }
+      ]
+    },
+    {
+      "title": "贝林厄姆获英国达德利自治市自由荣誉",
+      "summary": "据亚洲新闻台12月22日报道，皇家马德里及英格兰中场贝林厄姆获授达德利自治市自由荣誉，以表彰其足球成就。市长皮特·洛在黑郡生活博物馆颁奖，约60名当地学生出席。贝林厄姆成长于该自治市斯托布里奇，职业生涯起步于伯明翰城，之后效力多特蒙德和皇马。",
+      "source": "亚洲新闻台",
+      "channel": "社会、文化与公共政策",
+      "region": "欧洲",
+      "id": "brief-3eee5326429ad545",
+      "url": "https://www.channelnewsasia.com/sport/real-madrids-bellingham-honoured-freedom-home-borough-6732436",
+      "level": "C",
+      "crossWindow": true,
+      "reportedAt": "2026-12-22T15:27:40+00:00",
+      "sources": [
+        {
+          "label": "亚洲新闻台",
+          "url": "https://www.channelnewsasia.com/sport/real-madrids-bellingham-honoured-freedom-home-borough-6732436"
+        }
+      ]
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 3
+  }
+}
