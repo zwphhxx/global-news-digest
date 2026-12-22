@@ -1,0 +1,616 @@
+{
+  "schema": "GLOBAL_VOICE_REPORT_V1",
+  "id": "voices-20261222t00z",
+  "editorialRulesVersion": "gnd-editorial-v1",
+  "windowStart": "2026-12-21T23:06:38+00:00",
+  "windowEnd": "2026-12-22T00:51:52+00:00",
+  "observedIds": [
+    "trend:BR:ios",
+    "trend:BR:starship",
+    "trend:BR:miss universo 2026",
+    "trend:BR:impeachment",
+    "trend:BR:jornal da band",
+    "trend:BR:força aérea brasileira",
+    "trend:HK:chelsea vs aston villa",
+    "trend:TW:標普500指數",
+    "trend:TW:彩票",
+    "trend:TW:美國",
+    "trend:TW:雇主",
+    "trend:TW:chelsea vs aston villa",
+    "trend:TW:เชลซี พบ แอสตันวิลลา",
+    "trend:TW:切爾西 對 阿斯頓維拉",
+    "trend:TW:細 漢 達 達",
+    "trend:TW:line",
+    "trend:DE:aspinall",
+    "trend:DE:grand theft auto gta",
+    "trend:DE:catherine pollard",
+    "trend:DE:humphries",
+    "trend:DE:weltrangliste darts",
+    "trend:DE:perfekte dinner alex",
+    "trend:DE:russland ukraine",
+    "trend:DE:caspar david friedrich",
+    "trend:DE:kätzchen",
+    "trend:DE:alti üstü istanbul",
+    "trend:FR:luke humphries",
+    "trend:FR:loto fdj",
+    "trend:FR:demain nous appartient 22 decembre 2026",
+    "trend:FR:gal gadot",
+    "trend:FR:porto fc",
+    "trend:FR:sisi",
+    "trend:FR:the gilded age saison 5",
+    "trend:FR:danny welbeck",
+    "trend:KR:sk하이닉스",
+    "trend:KR:전청조",
+    "trend:MX:mathias laborda",
+    "trend:MX:adrian sutil",
+    "trend:MX:pension del bienestar",
+    "trend:MX:salario mínimo",
+    "trend:MX:nico williams",
+    "trend:MX:keylor navas",
+    "trend:MX:primer ministro de groenlandia",
+    "trend:CA:banque centrale européenne",
+    "trend:CA:ben affleck",
+    "trend:CA:kevin durant",
+    "trend:CA:porto fc",
+    "trend:CA:sergei bobrovsky",
+    "trend:CA:pleine lune décembre 2026",
+    "trend:CA:canada deposit insurance corporation",
+    "trend:CA:claudia sheinbaum",
+    "trend:CA:amber siyavus",
+    "trend:CA:canada us trade negotiations",
+    "trend:SG:premier league",
+    "trend:ZA:joão gomes",
+    "trend:AU:sony playstation",
+    "trend:AU:kevin durant",
+    "trend:AU:camilla",
+    "trend:AU:gerwyn price",
+    "trend:AU:famalicão vs porto",
+    "trend:AU:tom cruise",
+    "https://news.ycombinator.com/item?id=50997451",
+    "https://news.ycombinator.com/item?id=50993391",
+    "https://news.ycombinator.com/item?id=50996047",
+    "https://news.ycombinator.com/item?id=50992330",
+    "https://news.ycombinator.com/item?id=50989948",
+    "https://news.ycombinator.com/item?id=50994523",
+    "https://news.ycombinator.com/item?id=50997356",
+    "https://news.ycombinator.com/item?id=50997945",
+    "https://news.ycombinator.com/item?id=50995262",
+    "https://ec.europa.eu/commission/presscorner/detail/en/mex_26_2893",
+    "https://www.noaa.gov/stories/new-experimental-noaa-high-tide-flooding-outlook-predicts-up-to-6-months-ahead-ext",
+    "https://www.nasa.gov/news-release/nasa-awards-contracts-to-expand-moon-base-development/",
+    "https://science.nasa.gov/directorates/smd/2026-the-year-of-extraordinary-science/",
+    "trend:baidu:冬至起为啥“一天长一线”",
+    "trend:baidu:易炼红严重违纪违法被“双开”",
+    "at://did:plc:zpgmsa7eo63jbc57nd5gbr2c/app.bsky.feed.post/3n56dula2qk2a",
+    "trend:US:texas tech basketball",
+    "trend:US:christmas eve supermoon",
+    "trend:US:marlo thomas",
+    "trend:US:daniel radcliffe",
+    "trend:US:phil mickelson",
+    "trend:US:richard portnow",
+    "trend:US:boise state basketball",
+    "trend:GB:richard portnow",
+    "trend:GB:rydz",
+    "trend:GB:porto fc",
+    "trend:GB:daniel craig",
+    "trend:GB:alexander the great",
+    "trend:GB:athletic bilbao vs real betis standings",
+    "trend:GB:2026 boxing day substitute holiday",
+    "trend:GB:al pacino",
+    "trend:JP:予算案",
+    "trend:JP:ブラッサム 夏井銀次モデル",
+    "trend:JP:姫子",
+    "trend:JP:錦戸亮",
+    "trend:JP:小雪",
+    "trend:JP:東京オートサロン",
+    "trend:JP:s&p 500",
+    "trend:IN:இந்தியா தேசிய கிரிக்கெட் அணி",
+    "trend:IN:athletic bilbao vs real betis standings",
+    "trend:BR:corinthians x cruzeiro basquete",
+    "trend:BR:luz misteriosa no céu",
+    "trend:BR:dia do atleta",
+    "trend:BR:wagner leonardo",
+    "trend:BR:cirurgia",
+    "trend:BR:ultrapassagem",
+    "trend:BR:elon musk",
+    "trend:BR:paulistano x minas",
+    "trend:BR:samu aghehowa",
+    "trend:BR:riqueza",
+    "trend:HK:mers",
+    "trend:TW:溫度",
+    "trend:TW:台 股",
+    "trend:TW:opus 5.6",
+    "trend:DE:bauer sucht frau 2026 andi",
+    "trend:DE:aspinall darts",
+    "trend:DE:rydz darts",
+    "trend:FR:fdj resultat loto",
+    "trend:FR:accident ascenseur",
+    "trend:MX:cuánto lleva recaudado avengers doomsday",
+    "trend:MX:gabriel milito",
+    "trend:MX:santiago baños",
+    "trend:MX:omar campos",
+    "trend:MX:kevin durant",
+    "trend:MX:destiny rising",
+    "trend:MX:athletic bilbao vs real betis",
+    "trend:MX:robo",
+    "trend:CA:richard portnow",
+    "trend:CA:classement chelsea – aston villa",
+    "trend:CA:remorquage",
+    "trend:CA:manchester city f.c.",
+    "trend:CA:mackenzie scott",
+    "trend:CA:lauren boebert",
+    "trend:CA:athletic bilbao vs real betis standings",
+    "trend:CA:s&p/tsx composite index",
+    "trend:CA:dakota johnson",
+    "trend:CA:canada us trade deal",
+    "trend:ZA:mers virus china",
+    "trend:ZA:athletic bilbao vs real betis standings",
+    "https://news.ycombinator.com/item?id=50994007",
+    "https://news.ycombinator.com/item?id=50995231",
+    "https://news.ycombinator.com/item?id=50994499",
+    "https://news.ycombinator.com/item?id=50990663",
+    "https://news.ycombinator.com/item?id=50991037",
+    "https://news.ycombinator.com/item?id=50998337",
+    "https://news.ycombinator.com/item?id=50991498",
+    "https://news.ycombinator.com/item?id=50991112",
+    "https://news.ycombinator.com/item?id=50998128",
+    "https://news.ycombinator.com/item?id=50989626",
+    "https://ec.europa.eu/commission/presscorner/detail/en/statement_26_2902",
+    "https://ec.europa.eu/commission/presscorner/detail/en/ac_26_2890",
+    "https://www.nasa.gov/image-article/nasa-looks-ahead-to-moon-base-mission-control/",
+    "https://www.nasa.gov/image-article/spacex-super-heavy-booster-heads-to-launch-pad/",
+    "trend:baidu:上海的哥日入破千 乘客排队200余位",
+    "trend:baidu:耐克终止与杜兰特合作",
+    "trend:baidu:“暂且封为杭州最帅的男人！”",
+    "trend:baidu:今夜最长 此后向光",
+    "trend:baidu:更多人将有“第二份养老金”",
+    "trend:baidu:黄仁勋发表致英伟达员工年终信",
+    "trend:baidu:58元剪发 结账超900元",
+    "trend:baidu:马斯克兑现承诺 920万美儿童收到股票",
+    "trend:baidu:冬至三候有讲究 寒意已超往年",
+    "trend:baidu:当上海开始为打车“较真”",
+    "trend:baidu:詹姆斯杜兰特联手办联赛抢东家蛋糕",
+    "trend:US:ryan seacrest",
+    "trend:US:utah state basketball",
+    "trend:US:bucks vs spurs",
+    "trend:US:suns vs timberwolves",
+    "trend:US:grizzlies vs pelicans",
+    "trend:US:florida a&m vs florida",
+    "trend:US:meta anna's archive piracy lawsuit",
+    "trend:US:texas tech vs duke",
+    "trend:US:alabama vs iowa",
+    "trend:US:sc state vs west virginia",
+    "trend:GB:israel netanyahu",
+    "trend:GB:chiefs vs patriots",
+    "trend:GB:hornets vs 76ers",
+    "trend:GB:cavaliers vs knicks",
+    "trend:GB:nazare storm diane",
+    "trend:GB:mariah carey net worth",
+    "trend:GB:lauren boebert",
+    "trend:GB:aspinall",
+    "trend:JP:製鉄 所",
+    "trend:JP:負債",
+    "trend:JP:北窓絢音",
+    "trend:JP:ニコル",
+    "trend:JP:神戸 尊",
+    "trend:JP:年賀状",
+    "trend:JP:除夜の鐘",
+    "trend:JP:大晦日",
+    "trend:JP:クリスマス",
+    "trend:JP:地獄の果てまで連れて行く",
+    "trend:IN:मयंक अग्रवाल",
+    "trend:IN:வசந்தம் கார்த்திகேயன்",
+    "trend:IN:അരി",
+    "trend:IN:prajavani paper",
+    "trend:IN:प्रधानमंत्री",
+    "trend:IN:ശ്രേയസ് അയ്യര്",
+    "trend:IN:श्रेयस अय्यर",
+    "trend:IN:सोने चांदी",
+    "trend:BR:chiefs x patriots",
+    "trend:BR:vamo3",
+    "trend:BR:richard portnow",
+    "trend:BR:spurs x bucks",
+    "trend:BR:quina 7192",
+    "trend:BR:foguete espacial",
+    "trend:BR:g3x",
+    "trend:BR:jardim marilda",
+    "trend:BR:lotofacil 3860",
+    "trend:BR:nets x trail blazers",
+    "trend:HK:何雁詩",
+    "trend:HK:口岸",
+    "trend:TW:籃網 對 拓荒者",
+    "trend:TW:中磊",
+    "trend:TW:馬刺 對 公鹿",
+    "trend:TW:熱火 對 公牛",
+    "trend:TW:nike",
+    "trend:TW:openai",
+    "trend:TW:油价",
+    "trend:TW:騎士 對 尼克",
+    "trend:TW:道歉",
+    "trend:TW:邵雨薇",
+    "trend:DE:chiefs – patriots",
+    "trend:DE:hornets – 76ers",
+    "trend:DE:konya",
+    "trend:DE:mdax",
+    "trend:DE:ramses ii.",
+    "trend:FR:spurs – bucks",
+    "trend:FR:cavaliers – knicks",
+    "trend:FR:hornets – 76ers",
+    "trend:FR:snap",
+    "trend:FR:florence pugh",
+    "trend:KR:아리엘 후라도",
+    "trend:KR:에일리",
+    "trend:KR:군산시",
+    "trend:KR:수도권 광역급행철도",
+    "trend:KR:랜스 헨릭슨",
+    "trend:KR:에코프로",
+    "trend:KR:국가유공자",
+    "trend:KR:백정현",
+    "trend:KR:제주항공",
+    "trend:KR:김민재",
+    "trend:MX:timberwolves - suns",
+    "trend:MX:ricardo león caraveo",
+    "trend:MX:richard portnow",
+    "trend:MX:seattle",
+    "trend:MX:chiefs - patriots",
+    "trend:MX:nets - trail blazers",
+    "trend:MX:spurs - bucks",
+    "trend:MX:josé joaquín martínez",
+    "trend:MX:heat - bulls",
+    "trend:MX:magic - kings",
+    "trend:CA:suns vs timberwolves",
+    "trend:CA:patriots vs chiefs",
+    "trend:CA:ryan seacrest",
+    "trend:CA:ashley judd",
+    "trend:CA:joe manganiello",
+    "trend:CA:us canada trade deal",
+    "trend:CA:bucks vs spurs",
+    "trend:CA:zendaya",
+    "trend:CA:trail blazers vs nets",
+    "trend:CA:north west",
+    "trend:SG:mauricio pochettino",
+    "trend:SG:cuba",
+    "trend:SG:judge",
+    "trend:AU:timberwolves vs suns",
+    "trend:AU:chiefs vs patriots",
+    "trend:AU:spurs vs bucks",
+    "trend:AU:nets vs trail blazers",
+    "trend:AU:heat vs bulls",
+    "trend:AU:starship",
+    "trend:AU:rspca",
+    "trend:AU:magic vs kings",
+    "trend:AU:ferrari vasseur successor setback coletta",
+    "trend:AU:manchester city f.c.",
+    "https://news.ycombinator.com/item?id=50999227",
+    "https://news.ycombinator.com/item?id=50997088",
+    "https://news.ycombinator.com/item?id=50997270",
+    "https://news.ycombinator.com/item?id=50999318",
+    "https://news.ycombinator.com/item?id=50999149",
+    "https://news.ycombinator.com/item?id=50999769",
+    "https://news.ycombinator.com/item?id=50997263",
+    "https://news.ycombinator.com/item?id=50998800",
+    "https://news.ycombinator.com/item?id=50990681",
+    "https://news.ycombinator.com/item?id=50997015"
+  ],
+  "coverage": {
+    "selectionVersion": 4,
+    "statements": 9,
+    "trends": 122,
+    "discussions": 25,
+    "sourcesRead": 38,
+    "sourcesTotal": 38,
+    "unavailable": [],
+    "sourceChecks": {
+      "un-sg": {
+        "status": "observed",
+        "observedAt": "2026-12-22T00:51:52+00:00",
+        "candidates": 0
+      },
+      "google": {
+        "status": "observed",
+        "observedAt": "2026-12-22T00:51:52+00:00",
+        "candidates": 2
+      },
+      "openai": {
+        "status": "observed",
+        "observedAt": "2026-12-22T00:51:52+00:00",
+        "candidates": 4
+      },
+      "fed": {
+        "status": "observed",
+        "observedAt": "2026-12-22T00:51:52+00:00",
+        "candidates": 0
+      },
+      "fed-policy": {
+        "status": "observed",
+        "observedAt": "2026-12-22T00:51:52+00:00",
+        "candidates": 0
+      },
+      "ecb": {
+        "status": "observed",
+        "observedAt": "2026-12-22T00:51:52+00:00",
+        "candidates": 1
+      },
+      "boj": {
+        "status": "observed",
+        "observedAt": "2026-12-22T00:51:52+00:00",
+        "candidates": 0
+      },
+      "statcan": {
+        "status": "observed",
+        "observedAt": "2026-12-22T00:51:52+00:00",
+        "candidates": 0
+      },
+      "un-geneva": {
+        "status": "observed",
+        "observedAt": "2026-12-22T00:51:52+00:00",
+        "candidates": 0
+      },
+      "eu": {
+        "status": "observed",
+        "observedAt": "2026-12-22T00:51:52+00:00",
+        "candidates": 6
+      },
+      "rbnz": {
+        "status": "observed",
+        "observedAt": "2026-12-22T00:51:52+00:00",
+        "candidates": 0
+      },
+      "unevoc": {
+        "status": "observed",
+        "observedAt": "2026-12-22T00:51:52+00:00",
+        "candidates": 0
+      },
+      "noaa": {
+        "status": "observed",
+        "observedAt": "2026-12-22T00:51:52+00:00",
+        "candidates": 1
+      },
+      "nasa": {
+        "status": "observed",
+        "observedAt": "2026-12-22T00:51:52+00:00",
+        "candidates": 10
+      },
+      "mfa": {
+        "status": "observed",
+        "observedAt": "2026-12-22T00:51:52+00:00",
+        "candidates": 1
+      },
+      "nbs": {
+        "status": "observed",
+        "observedAt": "2026-12-22T00:51:52+00:00",
+        "candidates": 0
+      },
+      "sse": {
+        "status": "observed",
+        "observedAt": "2026-12-22T00:51:52+00:00",
+        "candidates": 0
+      },
+      "trends-baidu": {
+        "status": "observed",
+        "observedAt": "2026-12-22T00:51:52+00:00",
+        "candidates": 19
+      },
+      "who": {
+        "status": "observed",
+        "observedAt": "2026-12-22T00:51:52+00:00",
+        "candidates": 0
+      },
+      "bsky-bruceandy.bsky.social": {
+        "status": "observed",
+        "observedAt": "2026-12-22T00:51:52+00:00",
+        "candidates": 1
+      },
+      "bsky-michaelstone.bsky.social": {
+        "status": "observed",
+        "observedAt": "2026-12-22T00:51:52+00:00",
+        "candidates": 0
+      },
+      "bsky-pkrugman.bsky.social": {
+        "status": "observed",
+        "observedAt": "2026-12-22T00:51:52+00:00",
+        "candidates": 0
+      },
+      "trends-US": {
+        "status": "observed",
+        "observedAt": "2026-12-22T00:51:52+00:00",
+        "candidates": 10
+      },
+      "trends-GB": {
+        "status": "observed",
+        "observedAt": "2026-12-22T00:51:52+00:00",
+        "candidates": 10
+      },
+      "trends-JP": {
+        "status": "observed",
+        "observedAt": "2026-12-22T00:51:52+00:00",
+        "candidates": 10
+      },
+      "trends-IN": {
+        "status": "observed",
+        "observedAt": "2026-12-22T00:51:52+00:00",
+        "candidates": 10
+      },
+      "trends-BR": {
+        "status": "observed",
+        "observedAt": "2026-12-22T00:51:52+00:00",
+        "candidates": 10
+      },
+      "trends-HK": {
+        "status": "observed",
+        "observedAt": "2026-12-22T00:51:52+00:00",
+        "candidates": 10
+      },
+      "trends-TW": {
+        "status": "observed",
+        "observedAt": "2026-12-22T00:51:52+00:00",
+        "candidates": 10
+      },
+      "trends-DE": {
+        "status": "observed",
+        "observedAt": "2026-12-22T00:51:52+00:00",
+        "candidates": 10
+      },
+      "trends-FR": {
+        "status": "observed",
+        "observedAt": "2026-12-22T00:51:52+00:00",
+        "candidates": 10
+      },
+      "trends-KR": {
+        "status": "observed",
+        "observedAt": "2026-12-22T00:51:52+00:00",
+        "candidates": 10
+      },
+      "trends-MX": {
+        "status": "observed",
+        "observedAt": "2026-12-22T00:51:52+00:00",
+        "candidates": 10
+      },
+      "trends-CA": {
+        "status": "observed",
+        "observedAt": "2026-12-22T00:51:52+00:00",
+        "candidates": 10
+      },
+      "trends-SG": {
+        "status": "observed",
+        "observedAt": "2026-12-22T00:51:52+00:00",
+        "candidates": 10
+      },
+      "trends-ZA": {
+        "status": "observed",
+        "observedAt": "2026-12-22T00:51:52+00:00",
+        "candidates": 10
+      },
+      "trends-AU": {
+        "status": "observed",
+        "observedAt": "2026-12-22T00:51:52+00:00",
+        "candidates": 10
+      },
+      "hn": {
+        "status": "observed",
+        "observedAt": "2026-12-22T00:51:52+00:00",
+        "candidates": 28
+      }
+    },
+    "followUps": 10,
+    "excludedNewsTopics": 0,
+    "mainlandSources": {
+      "国家统计局": {
+        "status": "ok",
+        "items": 0
+      },
+      "上海证券交易所": {
+        "status": "ok",
+        "items": 0
+      },
+      "百度热搜 · 中国大陆": {
+        "status": "ok",
+        "items": 19
+      }
+    },
+    "expandedLookback": true,
+    "shortlisted": 21,
+    "examined": 9,
+    "accepted": 2,
+    "searchRegions": [],
+    "deskChecked": 7,
+    "deskAdded": 1,
+    "deskWithheld": {
+      "excerpt": 2,
+      "copy": 1
+    }
+  },
+  "photo": null,
+  "sections": [
+    {
+      "kind": "statement",
+      "title": "NASA 远望月球基地任务控制中心",
+      "paragraphs": [
+        "NASA在原文中写道，六十多年来，美国航天局的飞行任务控制一直是人类在航天飞行方面取得的一些最大成就的核心。"
+      ],
+      "sources": [
+        {
+          "label": "NASA",
+          "url": "https://www.nasa.gov/image-article/nasa-looks-ahead-to-moon-base-mission-control/"
+        }
+      ],
+      "relatedNews": [],
+      "evidenceKeys": [
+        "ceed0823232fa81aad8a"
+      ],
+      "publicStatements": [
+        {
+          "key": "ceed0823232fa81aad8a",
+          "actor": "NASA",
+          "url": "https://www.nasa.gov/image-article/nasa-looks-ahead-to-moon-base-mission-control/",
+          "sourcePublishedAt": "2026-12-21T21:05:16+00:00"
+        }
+      ],
+      "searchObservations": [],
+      "contentId": "voice--voices-20261222t00z-1",
+      "legacySection": 1
+    },
+    {
+      "kind": "statement",
+      "title": "谭德塞呼吁刚果（金）东部停火遏制埃博拉疫情",
+      "paragraphs": [
+        "据联合国新闻报道，谭德塞呼吁刚果（金）东部冲突各方实施人道主义停火，为医务人员开辟安全通道，以遏制埃博拉疫情蔓延。"
+      ],
+      "sources": [
+        {
+          "label": "联合国新闻",
+          "url": "https://news.un.org/zh/story/2026/12/1143392"
+        }
+      ],
+      "relatedNews": [],
+      "evidenceKeys": [
+        "4b12bfb69648edf9c2c0"
+      ],
+      "publicStatements": [
+        {
+          "key": "4b12bfb69648edf9c2c0",
+          "actor": "联合国新闻",
+          "url": "https://news.un.org/zh/story/2026/12/1143392",
+          "sourcePublishedAt": "2026-12-21T16:45:01+00:00"
+        }
+      ],
+      "searchObservations": [],
+      "sourcePublishedAt": "2026-12-21T16:45:01+00:00",
+      "importance": "C",
+      "sourceBrief": {
+        "feed": "un-cn",
+        "title": "谭德塞呼吁刚果（金）东部停火遏制埃博拉疫情",
+        "translated": false,
+        "checkedAt": "2026-12-22T00:51:52+00:00",
+        "fingerprint": "418a20a44442eeecd43e2c4be1335f19781275abea6ef6e9fb4c790f46e38c74"
+      },
+      "contentId": "voice--voices-20261222t00z-2",
+      "legacySection": 2
+    }
+  ],
+  "headline": "NASA 远望月球基地任务控制中心",
+  "summary": "本期还关注「谭德塞呼吁刚果（金）东部停火遏制埃博拉疫情」。",
+  "glossary": [
+    {
+      "term": "武装冲突",
+      "url": "https://zh.wikipedia.org/wiki/武装冲突",
+      "aliases": [
+        "冲突"
+      ],
+      "definition": "国家或有组织武装团体之间持续使用武力的对抗；不同数据库对事件和死亡的纳入标准可能不同。"
+    },
+    {
+      "term": "停火",
+      "url": "https://zh.wikipedia.org/wiki/%E5%81%9C%E7%81%AB",
+      "aliases": [
+        "休战"
+      ],
+      "definition": "交战方在约定时间或范围内停止敌对行动的安排，可以是临时措施，也可以作为后续谈判的一部分。"
+    },
+    {
+      "term": "埃博拉",
+      "url": "https://zh.wikipedia.org/wiki/伊波拉出血熱",
+      "definition": "由埃博拉病毒引起的一类严重传染病，可出现高热、腹泻和出血等症状。"
+    }
+  ]
+}
