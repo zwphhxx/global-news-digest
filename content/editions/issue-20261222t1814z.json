@@ -1,0 +1,80 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261222t1814z",
+  "windowStart": "2026-12-22T17:04:00+00:00",
+  "windowEnd": "2026-12-22T18:14:00+00:00",
+  "publishedAt": "2026-12-22T18:14:10.564328+00:00",
+  "label": "12月23日 02:14",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 3,
+    "C": 0
+  },
+  "total": 3,
+  "story_ids": [
+    "brief-b2f025da2f39c953",
+    "brief-1d460150b220bad0",
+    "brief-6aa2c6af48af961e"
+  ],
+  "stories": [
+    {
+      "title": "Anthropic开源漏洞工具两个月促成逾2.1万项修复",
+      "summary": "据WIRED周二报道，Anthropic公布OSS Scanner阶段数据：10月上线至12月15日共接入594个开源项目，发出85077份漏洞报告，其中25%、即21337项已修复。附带Claude生成并审核补丁的报告，两周内修复可能性约高40%，但高危和严重漏洞修复率仍仅36%。",
+      "source": "WIRED",
+      "channel": "人工智能与软件",
+      "region": "全球",
+      "id": "brief-b2f025da2f39c953",
+      "url": "https://www.wired.com/story/theres-good-news-and-bad-news-in-anthropics-new-open-source-patch-report/",
+      "level": "B",
+      "crossWindow": false,
+      "reportedAt": "2026-12-22T18:00:43+00:00",
+      "sources": [
+        {
+          "label": "WIRED",
+          "url": "https://www.wired.com/story/theres-good-news-and-bad-news-in-anthropics-new-open-source-patch-report/"
+        }
+      ]
+    },
+    {
+      "title": "研究显示澳大利亚儿童退出社区运动的年龄提前",
+      "summary": "据澳大利亚广播公司2026年12月23日报道，联邦大学研究分析2015至2023年维多利亚州10项主要运动的注册参与数据，发现儿童退出年龄提前。10岁参与率由2017年77%降至2023年70%，11岁同期由74%降至67%；生活成本、疫情影响及技术偏好被认为是原因。",
+      "source": "澳大利亚广播公司",
+      "channel": "社会、文化与公共政策",
+      "region": "大洋洲",
+      "id": "brief-1d460150b220bad0",
+      "url": "https://www.abc.net.au/news/2026-12-23/australian-quitting-sports-earlier-as-cost-of-living-pinches/107513102",
+      "level": "B",
+      "crossWindow": false,
+      "reportedAt": "2026-12-22T18:00:00+00:00",
+      "sources": [
+        {
+          "label": "澳大利亚广播公司",
+          "url": "https://www.abc.net.au/news/2026-12-23/australian-quitting-sports-earlier-as-cost-of-living-pinches/107513102"
+        }
+      ]
+    },
+    {
+      "title": "韩国团队提出卫星互联网最佳密度计算方法",
+      "summary": "据Tech Xplore 2026年12月报道，韩国三所大学研究人员提出一种数学方法，用于确定使网络性能最大化的最佳卫星密度。研究指出，卫星过多会因信号相互干扰降低通信质量；该方法有望减少不必要发射，并支持山区、海上和飞机上的可靠联网。",
+      "source": "Tech Xplore",
+      "channel": "科学与前沿技术",
+      "region": "韩国",
+      "id": "brief-6aa2c6af48af961e",
+      "url": "https://techxplore.com/news/2026-12-satellites-internet-derive-formula-optimal.html",
+      "level": "B",
+      "crossWindow": false,
+      "reportedAt": "2026-12-22T17:40:12+00:00",
+      "sources": [
+        {
+          "label": "Tech Xplore",
+          "url": "https://techxplore.com/news/2026-12-satellites-internet-derive-formula-optimal.html"
+        }
+      ]
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 3
+  }
+}
