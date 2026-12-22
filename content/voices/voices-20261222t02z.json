@@ -1,0 +1,606 @@
+{
+  "schema": "GLOBAL_VOICE_REPORT_V1",
+  "id": "voices-20261222t02z",
+  "editorialRulesVersion": "gnd-editorial-v1",
+  "windowStart": "2026-12-22T01:00:00+00:00",
+  "windowEnd": "2026-12-22T02:13:19+00:00",
+  "observedIds": [
+    "https://news.ycombinator.com/item?id=50990663",
+    "https://news.ycombinator.com/item?id=50991037",
+    "https://news.ycombinator.com/item?id=50998337",
+    "https://news.ycombinator.com/item?id=50991498",
+    "https://news.ycombinator.com/item?id=50991112",
+    "https://news.ycombinator.com/item?id=50998128",
+    "https://news.ycombinator.com/item?id=50989626",
+    "https://ec.europa.eu/commission/presscorner/detail/en/statement_26_2902",
+    "https://ec.europa.eu/commission/presscorner/detail/en/ac_26_2890",
+    "https://www.nasa.gov/image-article/nasa-looks-ahead-to-moon-base-mission-control/",
+    "https://www.nasa.gov/image-article/spacex-super-heavy-booster-heads-to-launch-pad/",
+    "trend:baidu:上海的哥日入破千 乘客排队200余位",
+    "trend:baidu:耐克终止与杜兰特合作",
+    "trend:baidu:“暂且封为杭州最帅的男人！”",
+    "trend:baidu:今夜最长 此后向光",
+    "trend:baidu:更多人将有“第二份养老金”",
+    "trend:baidu:黄仁勋发表致英伟达员工年终信",
+    "trend:baidu:58元剪发 结账超900元",
+    "trend:baidu:马斯克兑现承诺 920万美儿童收到股票",
+    "trend:baidu:冬至三候有讲究 寒意已超往年",
+    "trend:baidu:当上海开始为打车“较真”",
+    "trend:baidu:詹姆斯杜兰特联手办联赛抢东家蛋糕",
+    "trend:US:ryan seacrest",
+    "trend:US:utah state basketball",
+    "trend:US:bucks vs spurs",
+    "trend:US:suns vs timberwolves",
+    "trend:US:grizzlies vs pelicans",
+    "trend:US:florida a&m vs florida",
+    "trend:US:meta anna's archive piracy lawsuit",
+    "trend:US:texas tech vs duke",
+    "trend:US:alabama vs iowa",
+    "trend:US:sc state vs west virginia",
+    "trend:GB:israel netanyahu",
+    "trend:GB:chiefs vs patriots",
+    "trend:GB:hornets vs 76ers",
+    "trend:GB:cavaliers vs knicks",
+    "trend:GB:nazare storm diane",
+    "trend:GB:mariah carey net worth",
+    "trend:GB:lauren boebert",
+    "trend:GB:aspinall",
+    "trend:JP:製鉄 所",
+    "trend:JP:負債",
+    "trend:JP:北窓絢音",
+    "trend:JP:ニコル",
+    "trend:JP:神戸 尊",
+    "trend:JP:年賀状",
+    "trend:JP:除夜の鐘",
+    "trend:JP:大晦日",
+    "trend:JP:クリスマス",
+    "trend:JP:地獄の果てまで連れて行く",
+    "trend:IN:मयंक अग्रवाल",
+    "trend:IN:வசந்தம் கார்த்திகேயன்",
+    "trend:IN:അരി",
+    "trend:IN:prajavani paper",
+    "trend:IN:प्रधानमंत्री",
+    "trend:IN:ശ്രേയസ് അയ്യര്",
+    "trend:IN:श्रेयस अय्यर",
+    "trend:IN:सोने चांदी",
+    "trend:BR:chiefs x patriots",
+    "trend:BR:vamo3",
+    "trend:BR:richard portnow",
+    "trend:BR:spurs x bucks",
+    "trend:BR:quina 7192",
+    "trend:BR:foguete espacial",
+    "trend:BR:g3x",
+    "trend:BR:jardim marilda",
+    "trend:BR:lotofacil 3860",
+    "trend:BR:nets x trail blazers",
+    "trend:HK:何雁詩",
+    "trend:HK:口岸",
+    "trend:TW:籃網 對 拓荒者",
+    "trend:TW:中磊",
+    "trend:TW:馬刺 對 公鹿",
+    "trend:TW:熱火 對 公牛",
+    "trend:TW:nike",
+    "trend:TW:openai",
+    "trend:TW:油价",
+    "trend:TW:騎士 對 尼克",
+    "trend:TW:道歉",
+    "trend:TW:邵雨薇",
+    "trend:DE:chiefs – patriots",
+    "trend:DE:hornets – 76ers",
+    "trend:DE:konya",
+    "trend:DE:mdax",
+    "trend:DE:ramses ii.",
+    "trend:FR:spurs – bucks",
+    "trend:FR:cavaliers – knicks",
+    "trend:FR:hornets – 76ers",
+    "trend:FR:snap",
+    "trend:FR:florence pugh",
+    "trend:KR:아리엘 후라도",
+    "trend:KR:에일리",
+    "trend:KR:군산시",
+    "trend:KR:수도권 광역급행철도",
+    "trend:KR:랜스 헨릭슨",
+    "trend:KR:에코프로",
+    "trend:KR:국가유공자",
+    "trend:KR:백정현",
+    "trend:KR:제주항공",
+    "trend:KR:김민재",
+    "trend:MX:timberwolves - suns",
+    "trend:MX:ricardo león caraveo",
+    "trend:MX:richard portnow",
+    "trend:MX:seattle",
+    "trend:MX:chiefs - patriots",
+    "trend:MX:nets - trail blazers",
+    "trend:MX:spurs - bucks",
+    "trend:MX:josé joaquín martínez",
+    "trend:MX:heat - bulls",
+    "trend:MX:magic - kings",
+    "trend:CA:suns vs timberwolves",
+    "trend:CA:patriots vs chiefs",
+    "trend:CA:ryan seacrest",
+    "trend:CA:ashley judd",
+    "trend:CA:joe manganiello",
+    "trend:CA:us canada trade deal",
+    "trend:CA:bucks vs spurs",
+    "trend:CA:zendaya",
+    "trend:CA:trail blazers vs nets",
+    "trend:CA:north west",
+    "trend:SG:mauricio pochettino",
+    "trend:SG:cuba",
+    "trend:SG:judge",
+    "trend:AU:timberwolves vs suns",
+    "trend:AU:chiefs vs patriots",
+    "trend:AU:spurs vs bucks",
+    "trend:AU:nets vs trail blazers",
+    "trend:AU:heat vs bulls",
+    "trend:AU:starship",
+    "trend:AU:rspca",
+    "trend:AU:magic vs kings",
+    "trend:AU:ferrari vasseur successor setback coletta",
+    "trend:AU:manchester city f.c.",
+    "https://news.ycombinator.com/item?id=50999227",
+    "https://news.ycombinator.com/item?id=50997088",
+    "https://news.ycombinator.com/item?id=50997270",
+    "https://news.ycombinator.com/item?id=50999318",
+    "https://news.ycombinator.com/item?id=50999149",
+    "https://news.ycombinator.com/item?id=50999769",
+    "https://news.ycombinator.com/item?id=50997263",
+    "https://news.ycombinator.com/item?id=50998800",
+    "https://news.ycombinator.com/item?id=50990681",
+    "https://news.ycombinator.com/item?id=50997015",
+    "trend:GB:amanda bynes",
+    "trend:JP:チーフス 対 ペイトリオッツ",
+    "trend:DE:vollmond dezember 2026",
+    "trend:FR:pleine lune décembre 2026",
+    "trend:SG:ailee",
+    "trend:AU:cyclone",
+    "trend:AU:amanda bynes",
+    "https://ec.europa.eu/commission/presscorner/detail/en/mex_26_2893",
+    "https://www.noaa.gov/stories/new-experimental-noaa-high-tide-flooding-outlook-predicts-up-to-6-months-ahead-ext",
+    "https://science.nasa.gov/blog/curiosity-blog-sols-5104-5110-imaging-sedimentological-features-at-valle-grande/",
+    "https://science.nasa.gov/directorates/smd/2026-the-year-of-extraordinary-science/",
+    "trend:baidu:冬至四不做五不吃",
+    "trend:baidu:小病不出村 乡村医疗有了新变化",
+    "trend:baidu:冬至起为啥“一天长一线”",
+    "trend:baidu:需半生还债！员工替公司背贷5000万",
+    "trend:baidu:张雪峰安葬地为何选浙江安吉",
+    "trend:baidu:王菲回复陈奕迅邀请：不了吧",
+    "trend:baidu:冬至为何“大如年”",
+    "trend:baidu:梁山好汉遭网暴 鲁达从容破流言",
+    "trend:baidu:直击“花坛藏尸案”二审开庭",
+    "trend:baidu:女儿送别张雪峰称永远珍藏父女缘分",
+    "trend:baidu:中方：将全力支持联合国代理秘书长",
+    "trend:baidu:敬一丹丈夫王梓木发长文怀念亡妻",
+    "at://did:plc:zpgmsa7eo63jbc57nd5gbr2c/app.bsky.feed.post/3n56dula2qk2a",
+    "trend:US:jumanji open world",
+    "trend:US:josh downs",
+    "trend:US:rashee rice",
+    "trend:US:travis kelce age",
+    "trend:US:peyton manning",
+    "trend:US:super bowl 2026",
+    "trend:US:carter bryant",
+    "trend:US:north west",
+    "trend:US:chiefs standings",
+    "trend:US:chiefs",
+    "trend:GB:ramadan 2027",
+    "trend:GB:spurs vs bucks",
+    "trend:GB:timberwolves vs suns",
+    "trend:GB:chiefs",
+    "trend:JP:収入",
+    "trend:JP:サザエさん",
+    "trend:JP:reit",
+    "trend:JP:ケビン・デュラント",
+    "trend:JP:マックポーク",
+    "trend:JP:ios27 3.1アップデート",
+    "trend:JP:ラムセス2世",
+    "trend:JP:菅楓華",
+    "trend:JP:ウクライナの大統領",
+    "trend:IN:தமிழ் முரசு",
+    "trend:IN:धुरंधर",
+    "trend:IN:chiefs vs patriots",
+    "trend:IN:பேராசிரியர்",
+    "trend:IN:ಶ್ರೇಯಸ್ ಐಯ್ಯರ್",
+    "trend:IN:શ્રેયસ અય્યર",
+    "trend:IN:hdfc bank q3 financial results",
+    "trend:IN:status",
+    "trend:IN:पाकिस्तान सुपर लीग",
+    "trend:IN:ശ്രദ്ധ കപൂര്",
+    "trend:BR:br-242",
+    "trend:BR:programação globo",
+    "trend:BR:carter bryant",
+    "trend:BR:grayson allen",
+    "trend:BR:programação globo hoje",
+    "trend:BR:six kings slam",
+    "trend:BR:primeiro-ministro da groenlândia",
+    "trend:BR:kate perry",
+    "trend:BR:rio grande do sul",
+    "trend:BR:chiefs",
+    "trend:TW:穩懋",
+    "trend:TW:神達",
+    "trend:TW:2049",
+    "trend:TW:pqc",
+    "trend:TW:華星光",
+    "trend:TW:正文",
+    "trend:TW:6285",
+    "trend:TW:中華資安",
+    "trend:TW:鵜鶘 對 灰熊",
+    "trend:TW:達發",
+    "trend:DE:rtl+",
+    "trend:FR:heat – bulls",
+    "trend:FR:grok",
+    "trend:KR:주한 미군",
+    "trend:KR:청주시",
+    "trend:KR:동지 팥죽",
+    "trend:MX:rhamondre stevenson",
+    "trend:MX:carter bryant",
+    "trend:MX:kansas city",
+    "trend:MX:cavalry fc",
+    "trend:MX:forge fc",
+    "trend:MX:eli raridon",
+    "trend:MX:tommy devito",
+    "trend:MX:travis kelce",
+    "trend:MX:pelicans - grizzlies",
+    "trend:MX:juego gratis epic games",
+    "trend:CA:taylor swift",
+    "trend:CA:philadelphia flyers",
+    "trend:CA:yeti",
+    "trend:CA:concacaf champions cup",
+    "trend:CA:prison break",
+    "trend:CA:weather tomorrow",
+    "trend:CA:kuwait",
+    "trend:CA:tommy devito",
+    "trend:CA:drake maye",
+    "trend:CA:newfoundland winter storm road closures",
+    "trend:AU:coby white",
+    "trend:AU:jordie barrett",
+    "trend:AU:catherine zeta-jones",
+    "trend:AU:pelicans vs grizzlies",
+    "trend:AU:giannis antetokounmpo",
+    "https://news.ycombinator.com/item?id=50999634",
+    "https://news.ycombinator.com/item?id=50996047",
+    "https://news.ycombinator.com/item?id=50993391",
+    "https://news.ycombinator.com/item?id=50994007",
+    "https://news.ycombinator.com/item?id=50995231",
+    "https://news.ycombinator.com/item?id=50992330",
+    "https://news.ycombinator.com/item?id=51000025",
+    "https://news.ycombinator.com/item?id=50994499",
+    "https://news.ycombinator.com/item?id=50999499",
+    "https://news.ycombinator.com/item?id=50994523",
+    "https://news.ycombinator.com/item?id=50997451"
+  ],
+  "coverage": {
+    "selectionVersion": 4,
+    "statements": 10,
+    "trends": 96,
+    "discussions": 21,
+    "sourcesRead": 38,
+    "sourcesTotal": 38,
+    "unavailable": [],
+    "sourceChecks": {
+      "un-sg": {
+        "status": "observed",
+        "observedAt": "2026-12-22T02:13:19+00:00",
+        "candidates": 0
+      },
+      "google": {
+        "status": "observed",
+        "observedAt": "2026-12-22T02:13:19+00:00",
+        "candidates": 2
+      },
+      "openai": {
+        "status": "observed",
+        "observedAt": "2026-12-22T02:13:19+00:00",
+        "candidates": 5
+      },
+      "fed": {
+        "status": "observed",
+        "observedAt": "2026-12-22T02:13:19+00:00",
+        "candidates": 0
+      },
+      "fed-policy": {
+        "status": "observed",
+        "observedAt": "2026-12-22T02:13:19+00:00",
+        "candidates": 0
+      },
+      "ecb": {
+        "status": "observed",
+        "observedAt": "2026-12-22T02:13:19+00:00",
+        "candidates": 1
+      },
+      "boj": {
+        "status": "observed",
+        "observedAt": "2026-12-22T02:13:19+00:00",
+        "candidates": 0
+      },
+      "statcan": {
+        "status": "observed",
+        "observedAt": "2026-12-22T02:13:19+00:00",
+        "candidates": 0
+      },
+      "un-geneva": {
+        "status": "observed",
+        "observedAt": "2026-12-22T02:13:19+00:00",
+        "candidates": 0
+      },
+      "eu": {
+        "status": "observed",
+        "observedAt": "2026-12-22T02:13:19+00:00",
+        "candidates": 6
+      },
+      "rbnz": {
+        "status": "observed",
+        "observedAt": "2026-12-22T02:13:19+00:00",
+        "candidates": 0
+      },
+      "unevoc": {
+        "status": "observed",
+        "observedAt": "2026-12-22T02:13:19+00:00",
+        "candidates": 0
+      },
+      "noaa": {
+        "status": "observed",
+        "observedAt": "2026-12-22T02:13:19+00:00",
+        "candidates": 1
+      },
+      "nasa": {
+        "status": "observed",
+        "observedAt": "2026-12-22T02:13:19+00:00",
+        "candidates": 10
+      },
+      "mfa": {
+        "status": "observed",
+        "observedAt": "2026-12-22T02:13:19+00:00",
+        "candidates": 1
+      },
+      "nbs": {
+        "status": "observed",
+        "observedAt": "2026-12-22T02:13:19+00:00",
+        "candidates": 0
+      },
+      "sse": {
+        "status": "observed",
+        "observedAt": "2026-12-22T02:13:19+00:00",
+        "candidates": 0
+      },
+      "trends-baidu": {
+        "status": "observed",
+        "observedAt": "2026-12-22T02:13:19+00:00",
+        "candidates": 19
+      },
+      "who": {
+        "status": "observed",
+        "observedAt": "2026-12-22T02:13:19+00:00",
+        "candidates": 0
+      },
+      "bsky-bruceandy.bsky.social": {
+        "status": "observed",
+        "observedAt": "2026-12-22T02:13:19+00:00",
+        "candidates": 1
+      },
+      "bsky-michaelstone.bsky.social": {
+        "status": "observed",
+        "observedAt": "2026-12-22T02:13:19+00:00",
+        "candidates": 0
+      },
+      "bsky-pkrugman.bsky.social": {
+        "status": "observed",
+        "observedAt": "2026-12-22T02:13:19+00:00",
+        "candidates": 0
+      },
+      "trends-US": {
+        "status": "observed",
+        "observedAt": "2026-12-22T02:13:19+00:00",
+        "candidates": 10
+      },
+      "trends-GB": {
+        "status": "observed",
+        "observedAt": "2026-12-22T02:13:19+00:00",
+        "candidates": 10
+      },
+      "trends-JP": {
+        "status": "observed",
+        "observedAt": "2026-12-22T02:13:19+00:00",
+        "candidates": 10
+      },
+      "trends-IN": {
+        "status": "observed",
+        "observedAt": "2026-12-22T02:13:19+00:00",
+        "candidates": 10
+      },
+      "trends-BR": {
+        "status": "observed",
+        "observedAt": "2026-12-22T02:13:19+00:00",
+        "candidates": 10
+      },
+      "trends-HK": {
+        "status": "observed",
+        "observedAt": "2026-12-22T02:13:19+00:00",
+        "candidates": 10
+      },
+      "trends-TW": {
+        "status": "observed",
+        "observedAt": "2026-12-22T02:13:19+00:00",
+        "candidates": 10
+      },
+      "trends-DE": {
+        "status": "observed",
+        "observedAt": "2026-12-22T02:13:19+00:00",
+        "candidates": 10
+      },
+      "trends-FR": {
+        "status": "observed",
+        "observedAt": "2026-12-22T02:13:19+00:00",
+        "candidates": 10
+      },
+      "trends-KR": {
+        "status": "observed",
+        "observedAt": "2026-12-22T02:13:19+00:00",
+        "candidates": 10
+      },
+      "trends-MX": {
+        "status": "observed",
+        "observedAt": "2026-12-22T02:13:19+00:00",
+        "candidates": 10
+      },
+      "trends-CA": {
+        "status": "observed",
+        "observedAt": "2026-12-22T02:13:19+00:00",
+        "candidates": 10
+      },
+      "trends-SG": {
+        "status": "observed",
+        "observedAt": "2026-12-22T02:13:19+00:00",
+        "candidates": 10
+      },
+      "trends-ZA": {
+        "status": "observed",
+        "observedAt": "2026-12-22T02:13:19+00:00",
+        "candidates": 10
+      },
+      "trends-AU": {
+        "status": "observed",
+        "observedAt": "2026-12-22T02:13:19+00:00",
+        "candidates": 10
+      },
+      "hn": {
+        "status": "observed",
+        "observedAt": "2026-12-22T02:13:19+00:00",
+        "candidates": 28
+      }
+    },
+    "followUps": 12,
+    "excludedNewsTopics": 0,
+    "mainlandSources": {
+      "国家统计局": {
+        "status": "ok",
+        "items": 0
+      },
+      "上海证券交易所": {
+        "status": "ok",
+        "items": 0
+      },
+      "百度热搜 · 中国大陆": {
+        "status": "ok",
+        "items": 19
+      }
+    },
+    "expandedLookback": true,
+    "shortlisted": 22,
+    "examined": 10,
+    "accepted": 3,
+    "searchRegions": [],
+    "deskChecked": 8,
+    "deskAdded": 2,
+    "deskWithheld": {
+      "excerpt": 2
+    }
+  },
+  "photo": null,
+  "sections": [
+    {
+      "kind": "statement",
+      "title": "好奇心博客，Sols 5104-5110：在“Valle Grande”拍摄沉积物特征",
+      "paragraphs": [
+        "NASA Science在原文中写道，本周，我们在继续寻找盖尔陨石坑发现时，继续攀登\"Valle Grande\"的特征。"
+      ],
+      "sources": [
+        {
+          "label": "NASA Science",
+          "url": "https://science.nasa.gov/blog/curiosity-blog-sols-5104-5110-imaging-sedimentological-features-at-valle-grande/"
+        }
+      ],
+      "relatedNews": [],
+      "evidenceKeys": [
+        "ae7cc0c73d6e770797de"
+      ],
+      "publicStatements": [
+        {
+          "key": "ae7cc0c73d6e770797de",
+          "actor": "NASA",
+          "url": "https://science.nasa.gov/blog/curiosity-blog-sols-5104-5110-imaging-sedimentological-features-at-valle-grande/",
+          "sourcePublishedAt": "2026-12-21T23:43:48+00:00"
+        }
+      ],
+      "searchObservations": [],
+      "contentId": "voice--voices-20261222t02z-1",
+      "legacySection": 1
+    },
+    {
+      "kind": "statement",
+      "title": "GPT-Ada 加入 Microsoft Foundry 的 6.3 Astra： 来自云客户信任的世界最难问题的前沿情报",
+      "paragraphs": [
+        "微软 Azure（机器翻译）提到，OpenAI的GPT-Ada和GPT-6.3 Astra带来了边疆AI的威力，具有微软Azure的安全，控制和规模。"
+      ],
+      "sources": [
+        {
+          "label": "微软 Azure（机器翻译）",
+          "url": "https://azure.microsoft.com/en-us/blog/gpt-ada-joins-6-3-astra-in-microsoft-foundry-frontier-intelligence-for-the-worlds-hardest-problems-from-the-cloud-customers-trust/"
+        }
+      ],
+      "relatedNews": [],
+      "evidenceKeys": [
+        "221025c29b84d59d792f"
+      ],
+      "publicStatements": [
+        {
+          "key": "221025c29b84d59d792f",
+          "actor": "微软 Azure",
+          "url": "https://azure.microsoft.com/en-us/blog/gpt-ada-joins-6-3-astra-in-microsoft-foundry-frontier-intelligence-for-the-worlds-hardest-problems-from-the-cloud-customers-trust/",
+          "sourcePublishedAt": "2026-12-21T14:00:00+00:00"
+        }
+      ],
+      "searchObservations": [],
+      "sourcePublishedAt": "2026-12-21T14:00:00+00:00",
+      "importance": "C",
+      "sourceBrief": {
+        "feed": "azure",
+        "title": "GPT-Ada joins 6.3 Astra in Microsoft Foundry: Frontier intelligence for the world’s hardest problems, from the cloud customers trust",
+        "translated": true,
+        "checkedAt": "2026-12-22T02:13:19+00:00",
+        "fingerprint": "5c0dde9474b933d1838827ef21f7f6cc1593251f192a9945ff1c3dab0d11254b"
+      },
+      "contentId": "voice--voices-20261222t02z-2",
+      "legacySection": 2
+    },
+    {
+      "kind": "statement",
+      "title": "国际海事组织谴责针对商船袭击 推进无人船舶安全规则制定",
+      "paragraphs": [
+        "据联合国新闻报道，刚刚结束的国际海事组织海事安全委员会会议谴责了针对国际航运的袭击，并批准了无人船舶安全规则经验积累阶段的实施框架。"
+      ],
+      "sources": [
+        {
+          "label": "联合国新闻",
+          "url": "https://news.un.org/zh/story/2026/12/1143393"
+        }
+      ],
+      "relatedNews": [],
+      "evidenceKeys": [
+        "70bdfccf6e47f9b7bd95"
+      ],
+      "publicStatements": [
+        {
+          "key": "70bdfccf6e47f9b7bd95",
+          "actor": "联合国新闻",
+          "url": "https://news.un.org/zh/story/2026/12/1143393",
+          "sourcePublishedAt": "2026-12-21T17:49:38+00:00"
+        }
+      ],
+      "searchObservations": [],
+      "sourcePublishedAt": "2026-12-21T17:49:38+00:00",
+      "importance": "C",
+      "sourceBrief": {
+        "feed": "un-cn",
+        "title": "国际海事组织谴责针对商船袭击 推进无人船舶安全规则制定",
+        "translated": false,
+        "checkedAt": "2026-12-22T02:13:19+00:00",
+        "fingerprint": "46bec5f792c73e463f6989ba5dd27e3bcfd5d316be21a1ae02e0186b272796f7"
+      },
+      "contentId": "voice--voices-20261222t02z-3",
+      "legacySection": 3
+    }
+  ],
+  "headline": "好奇心博客，Sols 5104-5110：在“Valle Grande”拍摄沉积物特征",
+  "summary": "本期还关注「GPT-Ada 加入 Microsoft Foundry 的 6.3 Astra： 来自云客户信任的世界最难问题的前沿情报」、「国际海事组织谴责针对商船袭击 推进无人船舶安全规则制定」。",
+  "glossary": []
+}
