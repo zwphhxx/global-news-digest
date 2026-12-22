@@ -1,0 +1,61 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261222t1013z",
+  "windowStart": "2026-12-22T09:20:00+00:00",
+  "windowEnd": "2026-12-22T10:13:00+00:00",
+  "publishedAt": "2026-12-22T10:13:57.832225+00:00",
+  "label": "12月22日 18:13",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 1,
+    "C": 1
+  },
+  "total": 2,
+  "story_ids": [
+    "brief-5fbfe96b9e5f0463",
+    "brief-253530a76ce893de"
+  ],
+  "stories": [
+    {
+      "title": "阿德莱德联解雇男足主帅安德里奥利",
+      "summary": "据ABC News 12月22日报道，阿德莱德联因澳超开季连续不胜，解除男足主教练艾尔顿·安德里奥利合同。球队目前两平六负、排名垫底；助教伊萨亚斯将率队周日对阵中央海岸水手，正式继任者安排稍后公布。",
+      "source": "ABC News",
+      "channel": "社会、文化与公共政策",
+      "region": "大洋洲",
+      "id": "brief-5fbfe96b9e5f0463",
+      "url": "https://www.abc.net.au/news/2026-12-22/adelaide-united-terminates-contract-of-men-head-coach-andrioli/107530054",
+      "level": "C",
+      "crossWindow": false,
+      "reportedAt": "2026-12-22T10:02:02+00:00",
+      "sources": [
+        {
+          "label": "ABC News",
+          "url": "https://www.abc.net.au/news/2026-12-22/adelaide-united-terminates-contract-of-men-head-coach-andrioli/107530054"
+        }
+      ]
+    },
+    {
+      "title": "MIT以AI优化绿氢电解槽运行，材料退化约降60%",
+      "summary": "据MIT News 12月22日报道，麻省理工学院团队开发出人工智能控制方法，可协调绿氢电解槽启停与升降负荷，在兼顾电价和生产需求的同时减少材料损耗。发表于《自然·化学工程》的研究显示，其材料退化较仅考虑电价的模型降低约60%。",
+      "source": "MIT News",
+      "channel": "人工智能与软件",
+      "region": "北美",
+      "id": "brief-253530a76ce893de",
+      "url": "https://news.mit.edu/2026/mit-engineers-use-ai-reduce-wear-and-tear-green-hydrogen-production-1222",
+      "level": "B",
+      "crossWindow": false,
+      "reportedAt": "2026-12-22T10:00:00+00:00",
+      "sources": [
+        {
+          "label": "MIT News",
+          "url": "https://news.mit.edu/2026/mit-engineers-use-ai-reduce-wear-and-tear-green-hydrogen-production-1222"
+        }
+      ]
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 2
+  }
+}
