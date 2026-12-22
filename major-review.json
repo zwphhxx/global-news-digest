@@ -1,33 +1,67 @@
 {
   "test": false,
-  "batch": "50939022180",
+  "batch": "50942403692",
   "leads": [
     {
       "feed": "bbc-science_and_environment",
-      "url": "https://www.bbc.co.uk/news/articles/cqkgr84npymno?at_medium=RSS&at_campaign=rss",
-      "title": "Hydropower project threatens one of India's richest biodiversity hotspots",
-      "published": "2026-12-21T23:06:49+00:00",
+      "url": "https://www.bbc.co.uk/news/articles/cwlym70y08n7o?at_medium=RSS&at_campaign=rss",
+      "title": "Seven of the biggest scientific discoveries this year - and an exclusive reveal",
+      "published": "2026-12-22T01:03:42+00:00",
       "revised": false,
-      "id": "f211be909e473666",
+      "id": "f21f03665274be2a",
+      "reviewPriority": "A",
+      "batchSafe": true
+    },
+    {
+      "feed": "cna",
+      "url": "https://www.channelnewsasia.com/singapore/cna-now-dec-22-live-blog-6729386",
+      "title": "CNA Now: Malaysia's unity government faces turmoil, plus other news as it happens",
+      "published": "2026-12-22T01:00:23+00:00",
+      "revised": false,
+      "id": "7657ec9ac5a3ccfe",
       "reviewPriority": "A"
     },
     {
-      "feed": "openai",
-      "url": "https://openai.com/index/introducing-gpt-6-2-cyber",
-      "title": "Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak",
-      "published": "2026-12-21T00:00:00+00:00",
+      "feed": "france24-es",
+      "url": "https://www.france24.com/es/video/20261222-qu%C3%A9-ha-impedido-alcanzar-un-consenso-en-la-onu-para-elegir-al-sucesor-de-ant%C3%B3nio-guterres",
+      "title": "¿Qué ha impedido alcanzar un consenso en la ONU para elegir al sucesor de António Guterres?",
+      "published": "2026-12-22T00:58:52+00:00",
       "revised": false,
-      "id": "7bcfd617ed679f32",
+      "id": "0e63e584072bdbab",
+      "reviewPriority": "A",
+      "batchSafe": true
+    },
+    {
+      "feed": "france24-es",
+      "url": "https://www.france24.com/es/video/20261222-qu%C3%A9-impacto-tendr%C3%A1-la-ley-de-rescate-fiscal-en-la-econom%C3%ADa-colombiana",
+      "title": "¿Qué impacto tendrá la ley de rescate fiscal en la economía colombiana?",
+      "published": "2026-12-22T00:37:39+00:00",
+      "revised": false,
+      "id": "79099c540859e78d",
+      "reviewPriority": "A",
+      "batchSafe": true
+    },
+    {
+      "feed": "bbc-world-africa",
+      "url": "https://www.bbc.co.uk/news/articles/cklywrzy2yqdo?at_medium=RSS&at_campaign=rss",
+      "title": "'I outgrew Canada': Some Africans are moving back home - but it's not always easy",
+      "published": "2026-12-22T00:34:03+00:00",
+      "revised": false,
+      "id": "6176c08f925f3715",
+      "reviewPriority": "A",
+      "batchSafe": true
+    },
+    {
+      "feed": "france24",
+      "url": "https://www.france24.com/en/americas/20261222-us-lawmakers-pass-bill-tightening-ai-chip-exports-to-china",
+      "title": "US lawmakers pass bill tightening AI chip exports to China",
+      "published": "2026-12-22T00:22:19+00:00",
+      "revised": false,
+      "id": "6ba66107ffb80368",
       "reviewPriority": "A"
     }
   ],
   "seen": [
-    "fa9dd6c9fdb8b1c9",
-    "bc51cb7bc48a1863",
-    "c9d474a39a603b99",
-    "850939b312cb2905",
-    "5c6c7ed6455c7ee3",
-    "993f6ace4f3a882a",
     "dc14728f178010b5",
     "6c519b3207e62e4f",
     "811bdd68f9d71103",
@@ -1521,7 +1555,13 @@
     "797b4340d61203ad",
     "71e961dcc15b7cd5",
     "f211be909e473666",
-    "7bcfd617ed679f32"
+    "7bcfd617ed679f32",
+    "f21f03665274be2a",
+    "7657ec9ac5a3ccfe",
+    "0e63e584072bdbab",
+    "79099c540859e78d",
+    "6176c08f925f3715",
+    "6ba66107ffb80368"
   ],
   "focusSlots": [
     "2026-12-16T16:00:00+08:00",
