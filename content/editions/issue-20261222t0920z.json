@@ -1,0 +1,80 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261222t0920z",
+  "windowStart": "2026-12-22T08:14:00+00:00",
+  "windowEnd": "2026-12-22T09:20:00+00:00",
+  "publishedAt": "2026-12-22T09:20:41.496451+00:00",
+  "label": "12月22日 17:20",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 2,
+    "C": 1
+  },
+  "total": 3,
+  "story_ids": [
+    "brief-f0c9ee18246f89b6",
+    "brief-1a7c4389526e2cfe",
+    "brief-eb2a0bb1e9ff964e"
+  ],
+  "stories": [
+    {
+      "title": "单调机器学习提升全芯片反向光刻效率",
+      "summary": "Semiconductor Engineering报道的2026年SPIE先进光刻会议成果显示，单调机器学习以聚类替代神经网络，可依据代表性ILT结果或晶圆测量完成全芯片预测。其ILT运行速度较严格全芯片计算快30至100倍，重定目标使关键尺寸均匀性较传统蚀刻偏置表改善38%。",
+      "source": "Semiconductor Engineering",
+      "channel": "半导体与先进制造",
+      "region": "全球",
+      "id": "brief-f0c9ee18246f89b6",
+      "url": "https://semiengineering.com/monotonic-machine-learning-improves-full-chip-inverse-lithography/",
+      "level": "B",
+      "crossWindow": true,
+      "reportedAt": "2026-12-22T08:08:11+00:00",
+      "sources": [
+        {
+          "label": "Semiconductor Engineering",
+          "url": "https://semiengineering.com/monotonic-machine-learning-improves-full-chip-inverse-lithography/"
+        }
+      ]
+    },
+    {
+      "title": "研究称西欧城市交通二氧化氮污染十年约减半",
+      "summary": "《卫报》2026年12月22日报道，发表于《环境研究通讯》的研究分析英国、法国、德国等七国300个站点，发现2015至2025年相关二氧化氮水平相对2015年约减半，年均下降5%。研究者将主因归于车辆减排技术，但许多城市仍超世卫组织指引，改善速度也在放缓。",
+      "source": "The Guardian",
+      "channel": "环境与气候",
+      "region": "欧洲",
+      "id": "brief-1a7c4389526e2cfe",
+      "url": "https://www.theguardian.com/environment/2026/dec/22/nitrogen-dioxide-pollution-vehicles-halved-across-western-europe",
+      "level": "B",
+      "crossWindow": false,
+      "reportedAt": "2026-12-22T09:00:02+00:00",
+      "sources": [
+        {
+          "label": "The Guardian",
+          "url": "https://www.theguardian.com/environment/2026/dec/22/nitrogen-dioxide-pollution-vehicles-halved-across-western-europe"
+        }
+      ]
+    },
+    {
+      "title": "Ifo称德国数字化五年进展有限且落后欧盟同业",
+      "summary": "CNA转载路透社2026年12月22日报道，Ifo研究29项指标后指出，德国自2021年以来数字化国际地位几乎未改善，在数字技能、技术投资及线上公共服务方面落后。德国2025年信息通信技术服务贸易逆差达110亿欧元，为欧盟最大；数字公共行政位居欧盟后三分之一，企业使用线上政务服务也属欧盟最低水平。",
+      "source": "CNA（路透社）",
+      "channel": "商业与企业",
+      "region": "德国",
+      "id": "brief-eb2a0bb1e9ff964e",
+      "url": "https://www.channelnewsasia.com/business/germany-makes-scant-digital-progress-2021-trails-eu-peers-institute-says-6731706",
+      "level": "C",
+      "crossWindow": false,
+      "reportedAt": "2026-12-22T08:42:01+00:00",
+      "sources": [
+        {
+          "label": "CNA（路透社）",
+          "url": "https://www.channelnewsasia.com/business/germany-makes-scant-digital-progress-2021-trails-eu-peers-institute-says-6731706"
+        }
+      ]
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 3
+  }
+}
