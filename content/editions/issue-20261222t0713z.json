@@ -1,0 +1,99 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261222t0713z",
+  "windowStart": "2026-12-22T06:14:00+00:00",
+  "windowEnd": "2026-12-22T07:13:00+00:00",
+  "publishedAt": "2026-12-22T07:13:42.337162+00:00",
+  "label": "12月22日 15:13",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 2,
+    "C": 2
+  },
+  "total": 4,
+  "story_ids": [
+    "brief-5c290ed971c2f781",
+    "brief-04827edfac8da9ef",
+    "brief-9e543fcbff617f40",
+    "brief-6838d88b404768ba"
+  ],
+  "stories": [
+    {
+      "title": "意大利网安机构提醒假期防范AI辅助攻击",
+      "summary": "据路透社2026年12月22日报道，意大利国家网络安全局提醒，年底假期办公关闭、人员减少及监测放缓可能为AI辅助网络攻击创造有利条件。机构建议断开非必要系统、安排合格IT人员应急，并提醒公众警惕配送、付款、节日优惠和紧急汇款等诈骗信息。",
+      "source": "路透社",
+      "channel": "社会、文化与公共政策",
+      "region": "欧洲",
+      "id": "brief-5c290ed971c2f781",
+      "url": "https://www.channelnewsasia.com/business/italy-cybersecurity-agency-warns-heightened-risk-attacks-over-holidays-6731541",
+      "level": "B",
+      "crossWindow": false,
+      "reportedAt": "2026-12-22T07:01:06+00:00",
+      "sources": [
+        {
+          "label": "路透社",
+          "url": "https://www.channelnewsasia.com/business/italy-cybersecurity-agency-warns-heightened-risk-attacks-over-holidays-6731541"
+        }
+      ]
+    },
+    {
+      "title": "耐克终止与杜兰特近20年合作",
+      "summary": "据加拿大广播公司2026年12月22日报道，耐克周一宣布立即终止与NBA球星凯文·杜兰特的合作，双方关系持续近20年。杜兰特2023年曾签下终身合同，成为继乔丹和詹姆斯后又一位获此类合同的球员；耐克已推出19代其签名鞋。",
+      "source": "加拿大广播公司（CBC）",
+      "channel": "商业与企业",
+      "region": "北美",
+      "id": "brief-04827edfac8da9ef",
+      "url": "https://www.cbc.ca/sports/basketball/nba/kevin-durant-terminated-nike-deal-9.7471228?cmp=rss",
+      "level": "C",
+      "crossWindow": true,
+      "reportedAt": "2026-12-22T01:22:23+00:00",
+      "sources": [
+        {
+          "label": "加拿大广播公司（CBC）",
+          "url": "https://www.cbc.ca/sports/basketball/nba/kevin-durant-terminated-nike-deal-9.7471228?cmp=rss"
+        }
+      ]
+    },
+    {
+      "title": "SnapLogic推出AI旧有ETL迁移工具",
+      "summary": "据AWS机器学习博客2026年12月22日介绍，SnapLogic基于Amazon Bedrock AgentCore打造智能迁移工具SLIM，以AI代理分析旧有集成、生成对应流程并测试和编写文档。公司据早期客户反馈称，迁移成本最多降低80%，迁移时间约缩短50%。",
+      "source": "AWS机器学习博客",
+      "channel": "人工智能与软件",
+      "region": "全球",
+      "id": "brief-9e543fcbff617f40",
+      "url": "https://aws.amazon.com/blogs/machine-learning/legacy-etl-migration-with-snaplogic-and-amazon-bedrock-agentcore/",
+      "level": "C",
+      "crossWindow": true,
+      "reportedAt": "2026-12-21T19:48:44+00:00",
+      "sources": [
+        {
+          "label": "AWS机器学习博客",
+          "url": "https://aws.amazon.com/blogs/machine-learning/legacy-etl-migration-with-snaplogic-and-amazon-bedrock-agentcore/"
+        }
+      ]
+    },
+    {
+      "title": "Anthropic升级两款模型并加入3D构建",
+      "summary": "据TechCrunch 2026年12月21日报道，Anthropic将Sonnet和Opus模型升级至5.6版，价格不变。新版强化编程、法律等工作能力及3D建模，可生成可编辑、共享并导出至CAD程序的模型，同时加强网络安全、生物、密码研究等任务的保障措施。",
+      "source": "TechCrunch",
+      "channel": "人工智能与软件",
+      "region": "全球",
+      "id": "brief-6838d88b404768ba",
+      "url": "https://techcrunch.com/2026/12/21/anthropic-releases-new-sonnet-and-opus-models-with-enhanced-3d-skills/",
+      "level": "B",
+      "crossWindow": true,
+      "reportedAt": "2026-12-21T19:30:00+00:00",
+      "sources": [
+        {
+          "label": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/21/anthropic-releases-new-sonnet-and-opus-models-with-enhanced-3d-skills/"
+        }
+      ]
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 4
+  }
+}
