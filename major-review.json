@@ -1,54 +1,73 @@
 {
   "test": false,
-  "batch": "51007999437",
+  "batch": "51019246478",
   "leads": [
     {
-      "feed": "bbc-world-asia",
-      "url": "https://www.bbc.co.uk/news/articles/cm9ddyl099qpo?at_medium=RSS&at_campaign=rss",
-      "title": "India bans foreigners from joining anti-government protests",
-      "published": "2026-12-22T07:46:08+00:00",
+      "feed": "canada-news",
+      "url": "https://www.cbc.ca/news/canada/azur-group-behind-alberta-cyberattack-9.7471219?cmp=rss",
+      "title": "Who is Azur, the hacking group claiming responsibility for Alberta's cyberattack?",
+      "published": "2026-12-22T09:00:00+00:00",
       "revised": false,
-      "id": "30092d08d065c14a",
+      "id": "b28a4f0985ab8d23",
       "reviewPriority": "A"
     },
     {
-      "feed": "phys",
-      "url": "https://phys.org/news/2026-12-el-nio-impacts-world-week.html",
-      "title": "El Niño watch: The impacts around the world this week",
-      "published": "2026-12-22T07:40:01+00:00",
+      "feed": "canada-news",
+      "url": "https://www.cbc.ca/news/world/trump-eisenkot-meeting-9.7471139?cmp=rss",
+      "title": "Trump meets new Israeli PM — and may find more agreement with him than Netanyahu",
+      "published": "2026-12-22T09:00:00+00:00",
       "revised": false,
-      "id": "fb3d22983960a41b",
-      "reviewPriority": "A",
-      "batchSafe": true
+      "id": "f50c8e74707575d7",
+      "reviewPriority": "A"
     },
     {
       "feed": "cna",
-      "url": "https://www.channelnewsasia.com/business/britain-public-finances-risk-huge-hit-ai-rollout-think-tank-warns-6731586",
-      "title": "Britain public finances risk huge hit from AI rollout, think tank warns",
-      "published": "2026-12-22T07:27:10+00:00",
+      "url": "https://www.channelnewsasia.com/world/china-threatens-countermeasures-us-chip-restrictions-6731631",
+      "title": "China threatens 'countermeasures' over new US chip restrictions",
+      "published": "2026-12-22T08:53:00+00:00",
       "revised": false,
-      "id": "aef0e17d37f4f774",
+      "id": "1c2cd4b26c4287cc",
+      "reviewPriority": "A"
+    },
+    {
+      "feed": "guardian-money",
+      "url": "https://www.theguardian.com/politics/2026/dec/22/hmrc-taxpayers-hack-stole-data-tax-office",
+      "title": "HMRC failed to tell 8.5m taxpayers that hackers stole their data",
+      "published": "2026-12-22T08:35:26+00:00",
+      "revised": false,
+      "id": "6771c4018ca42318",
+      "reviewPriority": "A"
+    },
+    {
+      "feed": "semiconductor",
+      "url": "https://semiengineering.com/2026-in-review-faster-design-harder-to-trust/",
+      "title": "2026 In Review: Faster Design, Harder To Trust",
+      "published": "2026-12-22T08:05:24+00:00",
+      "revised": false,
+      "id": "86c8a0612b13c024",
       "reviewPriority": "A",
       "batchSafe": true
     },
     {
-      "feed": "canada-news",
-      "url": "https://www.cbc.ca/news/canada/british-columbia/cowichan-private-property-appeal-9.7470313?cmp=rss",
-      "title": "Chiefs say B.C. private property owners in disputed land area should only be able to sell to Crown",
-      "published": "2026-12-21T21:44:56+00:00",
+      "feed": "bbc-business",
+      "url": "https://www.bbc.co.uk/news/articles/cjlyy6wxwpkxo?at_medium=RSS&at_campaign=rss",
+      "title": "HMRC denies 'covering up' hack stealing 8.5 million people's data",
+      "published": "2026-12-22T07:54:31+00:00",
       "revised": false,
-      "id": "3c3d203431412650",
+      "id": "a82145886a5995c2",
+      "reviewPriority": "A"
+    },
+    {
+      "feed": "france24",
+      "url": "https://www.france24.com/en/africa/20261222-like-a-bad-film-latin-americans-deported-by-trump-to-the-car-rage-at-plight",
+      "title": "'Like a bad film': Latin Americans deported by Trump to the CAR rage at plight",
+      "published": "2026-12-22T03:39:40+00:00",
+      "revised": false,
+      "id": "3c6d9c2eea71c9a5",
       "reviewPriority": "A"
     }
   ],
   "seen": [
-    "e316fdf3d4c95ca6",
-    "05d230e0a09635e5",
-    "0c43ab379f96b872",
-    "926d73d337ff90f2",
-    "9d6ed8544b038be0",
-    "bdbab8922d9deafc",
-    "aa6b9943197466dc",
     "9240163c60f9d28a",
     "5f0232e1976d66a9",
     "303b5e0d391eea28",
@@ -1541,7 +1560,14 @@
     "30092d08d065c14a",
     "fb3d22983960a41b",
     "aef0e17d37f4f774",
-    "3c3d203431412650"
+    "3c3d203431412650",
+    "b28a4f0985ab8d23",
+    "f50c8e74707575d7",
+    "1c2cd4b26c4287cc",
+    "6771c4018ca42318",
+    "86c8a0612b13c024",
+    "a82145886a5995c2",
+    "3c6d9c2eea71c9a5"
   ],
   "focusSlots": [
     "2026-12-16T16:00:00+08:00",
@@ -1557,69 +1583,5 @@
     "2026-12-21T16:00:00+08:00",
     "2026-12-21T23:00:00+08:00",
     "2026-12-22T16:00:00+08:00"
-  ],
-  "focus": {
-    "schema": "GND_FOCUS_V1",
-    "slots": [
-      "2026-12-22T16:00:00+08:00"
-    ],
-    "plannedFrom": "2026-12-22T07:00:00+08:00",
-    "asOf": "2026-12-22T08:12:47.824472+00:00",
-    "inboxAsOf": "2026-12-22T08:12:47.824472+00:00",
-    "reasons": [
-      "independent_incremental_check_required",
-      "source_coverage_gaps"
-    ],
-    "scopes": {
-      "分频道": [
-        "国际外交",
-        "战争安全",
-        "宏观",
-        "资本市场",
-        "商业企业",
-        "AI与软件",
-        "半导体与先进制造",
-        "能源与商品",
-        "科学前沿",
-        "医学与生命科学",
-        "环境与气候",
-        "社会与公共政策"
-      ],
-      "分地区": [
-        "全球",
-        "中国",
-        "北美",
-        "欧洲",
-        "日韩",
-        "东南亚",
-        "南亚",
-        "中东",
-        "非洲",
-        "拉美",
-        "大洋洲"
-      ],
-      "中国大陆三线": [
-        "政策",
-        "财经",
-        "民生与公共安全"
-      ]
-    },
-    "uncoveredScopes": {
-      "分频道": [
-        "能源与商品"
-      ],
-      "分地区": [],
-      "中国大陆三线": [
-        "政策",
-        "财经",
-        "民生与公共安全"
-      ]
-    },
-    "failedFeeds": {
-      "eia": "fetch_failed"
-    },
-    "priorityCount": 28,
-    "fallback": false,
-    "independentCoverageVerified": false
-  }
+  ]
 }
