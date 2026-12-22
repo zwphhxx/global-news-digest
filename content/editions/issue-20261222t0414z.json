@@ -1,0 +1,80 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261222t0414z",
+  "windowStart": "2026-12-22T03:14:00+00:00",
+  "windowEnd": "2026-12-22T04:14:00+00:00",
+  "publishedAt": "2026-12-22T04:14:08.722647+00:00",
+  "label": "12月22日 12:14",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 1,
+    "C": 2
+  },
+  "total": 3,
+  "story_ids": [
+    "brief-523702dcf33b2cc5",
+    "brief-d6a857fefe9d04c7",
+    "brief-8beb6d76e9cfa41a"
+  ],
+  "stories": [
+    {
+      "title": "混合两种元素可激活原子薄催化剂的惰性表面",
+      "summary": "据Phys.org 2026年12月报道，研究关注过渡金属硫族化合物催化剂：其原子级薄片的反应活性多集中于边缘，大面积基面近乎闲置。研究通过混合两种元素激活该表面，意在降低高效制氢对稀有且昂贵铂催化剂的依赖。",
+      "source": "Phys.org",
+      "channel": "科学与前沿技术",
+      "region": "全球",
+      "id": "brief-523702dcf33b2cc5",
+      "url": "https://phys.org/news/2026-12-elements-idle-surface-atomically-thin.html",
+      "level": "B",
+      "crossWindow": true,
+      "reportedAt": "2026-12-22T00:20:01+00:00",
+      "sources": [
+        {
+          "label": "Phys.org",
+          "url": "https://phys.org/news/2026-12-elements-idle-surface-atomically-thin.html"
+        }
+      ]
+    },
+    {
+      "title": "微软CEO呼吁AI实验室加强网络防御并协作阻断攻击",
+      "summary": "据TechCrunch 2026年12月21日报道，微软CEO萨提亚·纳德拉周日在个人博客发文，批评前沿AI实验室强化模型攻击能力、却向企业兜售网络防御。他呼吁优先发展“设计可验证”等防御技术，并要求包括微软在内的基础设施商协作检测、阻断源自其平台的攻击。",
+      "source": "TechCrunch",
+      "channel": "人工智能与软件",
+      "region": "北美",
+      "id": "brief-d6a857fefe9d04c7",
+      "url": "https://techcrunch.com/2026/12/21/microsoft-ceo-blasts-ai-labs-for-creating-a-cybersecurity-crises-then-cashing-in-on-it/",
+      "level": "C",
+      "crossWindow": true,
+      "reportedAt": "2026-12-21T21:55:48+00:00",
+      "sources": [
+        {
+          "label": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/21/microsoft-ceo-blasts-ai-labs-for-creating-a-cybersecurity-crises-then-cashing-in-on-it/"
+        }
+      ]
+    },
+    {
+      "title": "谷歌为删除AI搜索与流量下降相关博客文章致歉",
+      "summary": "据TechCrunch 2026年12月21日报道，谷歌撤下一篇谷歌云博客文章，并称其表述过宽、属编辑失误。原文称AI搜索下点击原始来源的人“少得多”，引发SEO圈关注；谷歌强调该文不代表搜索团队官方指引，撤稿是为避免混淆。",
+      "source": "TechCrunch",
+      "channel": "人工智能与软件",
+      "region": "北美",
+      "id": "brief-8beb6d76e9cfa41a",
+      "url": "https://techcrunch.com/2026/12/21/google-blames-editorial-lapse-for-deleted-blog-post-on-ai-search-and-traffic-declines/",
+      "level": "C",
+      "crossWindow": true,
+      "reportedAt": "2026-12-21T20:14:47+00:00",
+      "sources": [
+        {
+          "label": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/21/google-blames-editorial-lapse-for-deleted-blog-post-on-ai-search-and-traffic-declines/"
+        }
+      ]
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 3
+  }
+}
