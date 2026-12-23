@@ -1,0 +1,35 @@
+{
+  "batch": "51365019482",
+  "leads": {
+    "409ea6e23f96d0df": {
+      "lane": "priority",
+      "tier": "T1"
+    },
+    "focus-a5b84d1f8add5013": {}
+  },
+  "focus": {
+    "attempts": 1,
+    "leads": [
+      {
+        "url": "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2920",
+        "title": "Commission disburses more than €38 billion to Bulgaria, Croatia, Greece, Hungary, the Netherlands and Poland under NextGenerationEU*",
+        "published": "2026-12-23T09:53:25+00:00",
+        "feed": "eu",
+        "id": "focus-a5b84d1f8add5013",
+        "reviewPriority": "A"
+      }
+    ],
+    "missingRegions": [
+      "Asia Pacific and Chinese-language",
+      "Europe and Americas",
+      "Africa and Middle East"
+    ],
+    "status": "retry",
+    "reason": "partial_region_sources",
+    "nextAt": "2026-12-23T15:47:11.175057+00:00",
+    "slots": [
+      "2026-12-23T23:00:00+08:00"
+    ]
+  },
+  "checkedAt": "2026-12-23T15:12:11.175057+00:00"
+}
