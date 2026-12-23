@@ -12,7 +12,12 @@
     },
     "b591e6a5982696d3": {
       "lane": "priority",
-      "tier": "T1"
+      "tier": "T1",
+      "attempts": 1,
+      "nextAt": "2026-12-23T16:27:49.923555+00:00",
+      "copyVersion": 2,
+      "status": "retry",
+      "reason": "missing_official"
     },
     "412f25abfb00f251": {
       "lane": "source_review",
@@ -24,5 +29,5 @@
     }
   },
   "focus": {},
-  "checkedAt": "2026-12-23T15:55:46.212669+00:00"
+  "checkedAt": "2026-12-23T15:57:49.923555+00:00"
 }
