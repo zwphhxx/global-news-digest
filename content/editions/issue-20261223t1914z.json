@@ -1,0 +1,67 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261223t1914z",
+  "publishedAt": "2026-12-23T19:14:31.210781+00:00",
+  "windowStart": "2026-12-23T18:05:00+00:00",
+  "windowEnd": "2026-12-23T19:14:00+00:00",
+  "label": "12月24日 03:14",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 0,
+    "C": 1
+  },
+  "total": 1,
+  "story_ids": [
+    "major-e5ad5f6246edf4524fea"
+  ],
+  "stories": [
+    {
+      "id": "major-e5ad5f6246edf4524fea",
+      "title": "加拿大温哥华都会区倡议减少节日垃圾",
+      "summary": "据CBC报道，据CBC报道，温哥华都会区推出“创造回忆，而非垃圾”倡议，通过网页提供低浪费礼物和物品再利用建议。",
+      "channel": "环境与气候",
+      "region": "加拿大不列颠哥伦比亚省",
+      "level": "C",
+      "source": "CBC",
+      "url": "https://www.cbc.ca/news/canada/british-columbia/holiday-waste-renewable-green-sustainability-9.7472151?cmp=rss",
+      "reportedAt": "2026-12-23T14:00:00+00:00",
+      "event": "2026-12-23",
+      "sources": [
+        {
+          "label": "CBC",
+          "url": "https://www.cbc.ca/news/canada/british-columbia/holiday-waste-renewable-green-sustainability-9.7472151?cmp=rss"
+        }
+      ],
+      "evidence": "温哥华都会区正鼓励居民调整节日习惯，其倡议网站可按价格浏览体验类及实物类低浪费礼物建议。",
+      "eventIdentity": {
+        "subject": "温哥华都会区",
+        "action": "推出低浪费节日倡议并提供礼物与物品再利用建议",
+        "date": "2026-12-23",
+        "sourceUrl": "https://www.cbc.ca/news/canada/british-columbia/holiday-waste-renewable-green-sustainability-9.7472151?cmp=rss"
+      },
+      "background": "相关建议包括转赠书籍、把旧日历页面改作装饰，以及将闲置物品捐给慈善机构或旧货商店。",
+      "impactScope": "内容来自CBC原创报道及所述倡议网页，仅反映公开建议，未提供参与人数或实际垃圾减量成效。",
+      "sections": [
+        {
+          "title": "新增事实",
+          "paragraphs": [
+            "温哥华都会区正鼓励居民调整节日习惯，其倡议网站可按价格浏览体验类及实物类低浪费礼物建议。"
+          ]
+        },
+        {
+          "title": "背景与边界",
+          "paragraphs": [
+            "相关建议包括转赠书籍、把旧日历页面改作装饰，以及将闲置物品捐给慈善机构或旧货商店。",
+            "内容来自CBC原创报道及所述倡议网页，仅反映公开建议，未提供参与人数或实际垃圾减量成效。"
+          ]
+        }
+      ],
+      "crossWindow": true
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 1
+  }
+}
