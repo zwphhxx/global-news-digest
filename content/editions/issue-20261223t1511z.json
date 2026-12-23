@@ -1,0 +1,61 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261223t1511z",
+  "windowStart": "2026-12-23T14:14:00+00:00",
+  "windowEnd": "2026-12-23T15:11:00+00:00",
+  "publishedAt": "2026-12-23T15:11:18.357535+00:00",
+  "label": "12月23日 23:11",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 1,
+    "C": 1
+  },
+  "total": 2,
+  "story_ids": [
+    "brief-31ab5ee11c178156",
+    "brief-4e777411af06ccaf"
+  ],
+  "stories": [
+    {
+      "title": "澳大利亚节礼日消费预计创新高，零售业仍承压",
+      "summary": "据澳大利亚广播公司（ABC News）2026年12月24日报道，澳大利亚节礼日销售额预计达创纪录的16.4亿澳元，同比增长3.6%，但低于4.9%的通胀率。黑色星期五后消费转淡，不少商家提前促销；David Jones与General Pants进入自愿管理程序，显示零售业仍承压。",
+      "source": "ABC News",
+      "channel": "商业与企业",
+      "region": "大洋洲",
+      "id": "brief-31ab5ee11c178156",
+      "url": "https://www.abc.net.au/news/2026-12-24/retail-sector-struggling-with-tough-economy-before-boxing-day/107527444",
+      "level": "C",
+      "crossWindow": false,
+      "reportedAt": "2026-12-23T14:25:11+00:00",
+      "sources": [
+        {
+          "label": "ABC News",
+          "url": "https://www.abc.net.au/news/2026-12-24/retail-sector-struggling-with-tough-economy-before-boxing-day/107527444"
+        }
+      ]
+    },
+    {
+      "title": "加拿大10月实际GDP增长0.2%，资源开采业强劲反弹",
+      "summary": "据加拿大广播公司（CBC News）2026年12月23日报道，加拿大10月实际GDP环比增长0.2%，扭转9月萎缩0.3%的走势。采矿、采石及油气业增长3.2%，为近六年来最大单月增幅；制造业等商品生产行业亦支撑增长，但批发和零售下滑拖累服务业，11月初估为下降0.1%。",
+      "source": "CBC News",
+      "channel": "宏观经济",
+      "region": "加拿大",
+      "id": "brief-4e777411af06ccaf",
+      "url": "https://www.cbc.ca/news/business/gdp-october-statcan-9.7472883?cmp=rss",
+      "level": "B",
+      "crossWindow": true,
+      "reportedAt": "2026-12-23T14:10:23+00:00",
+      "sources": [
+        {
+          "label": "CBC News",
+          "url": "https://www.cbc.ca/news/business/gdp-october-statcan-9.7472883?cmp=rss"
+        }
+      ]
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 2
+  }
+}
