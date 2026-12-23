@@ -1,0 +1,80 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261223t0014z",
+  "windowStart": "2026-12-22T23:14:00+00:00",
+  "windowEnd": "2026-12-23T00:14:00+00:00",
+  "publishedAt": "2026-12-23T00:14:24.830948+00:00",
+  "label": "12月23日 08:14",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 1,
+    "C": 2
+  },
+  "total": 3,
+  "story_ids": [
+    "brief-a26a60deb10895cc",
+    "brief-461a5b26d8d1cf87",
+    "brief-5410530e28fdbac8"
+  ],
+  "stories": [
+    {
+      "title": "NBA批准拉斯维加斯扩军，新队计划2029—30赛季参赛",
+      "summary": "澳大利亚广播公司2026年12月23日报道，NBA理事会一致同意向南希·劳里与比尔·劳里领衔的财团授予拉斯维加斯扩军队。新队将成为联盟第31支球队，计划2029—30赛季参赛；西雅图也在扩军考虑范围内。",
+      "source": "澳大利亚广播公司（ABC News）",
+      "channel": "商业与企业",
+      "region": "美国",
+      "id": "brief-a26a60deb10895cc",
+      "url": "https://www.abc.net.au/news/2026-12-23/nba-set-for-expansion-with-new-las-vegas-team/107531076",
+      "level": "B",
+      "crossWindow": false,
+      "reportedAt": "2026-12-23T00:01:13+00:00",
+      "sources": [
+        {
+          "label": "澳大利亚广播公司（ABC News）",
+          "url": "https://www.abc.net.au/news/2026-12-23/nba-set-for-expansion-with-new-las-vegas-team/107531076"
+        }
+      ]
+    },
+    {
+      "title": "研究提示大脑或以高度压缩表征支持工作记忆",
+      "summary": "Phys.org于2026年12月报道，皮考尔学习与记忆研究所团队发现，动物完成工作记忆任务、识别并记住物体外观时，前额叶皮层会以高度压缩方式表征物体，提示执行控制可能依赖类似“执行摘要”的机制。",
+      "source": "Phys.org",
+      "channel": "科学与前沿技术",
+      "region": "全球",
+      "id": "brief-461a5b26d8d1cf87",
+      "url": "https://phys.org/news/2026-12-cognition-tractable-brain-compresses.html",
+      "level": "C",
+      "crossWindow": false,
+      "reportedAt": "2026-12-23T00:00:03+00:00",
+      "sources": [
+        {
+          "label": "Phys.org",
+          "url": "https://phys.org/news/2026-12-cognition-tractable-brain-compresses.html"
+        }
+      ]
+    },
+    {
+      "title": "中国团队提出钍离子联合光谱方案测定关键核参数",
+      "summary": "Phys.org于2026年12月报道，中国科学院精密测量科学与技术创新研究院唐丽艳团队提出两种高电荷态钍离子的联合精密光谱理论方案，可同时测定五个关键核结构参数，为钍-229光学钟研究提供新路径，成果发表于《物理评论快报》。",
+      "source": "Phys.org",
+      "channel": "科学与前沿技术",
+      "region": "中国",
+      "id": "brief-5410530e28fdbac8",
+      "url": "https://phys.org/news/2026-12-route-key-nuclear-parameters-thorium.html",
+      "level": "C",
+      "crossWindow": false,
+      "reportedAt": "2026-12-22T23:40:01+00:00",
+      "sources": [
+        {
+          "label": "Phys.org",
+          "url": "https://phys.org/news/2026-12-route-key-nuclear-parameters-thorium.html"
+        }
+      ]
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 3
+  }
+}
