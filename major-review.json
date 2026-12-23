@@ -1,21 +1,36 @@
 {
   "test": false,
-  "batch": "51365019482",
+  "batch": "51365564294",
   "leads": [
     {
-      "feed": "bbc-world",
-      "url": "https://www.bbc.co.uk/news/videos/cwlyylmzlme2o?at_medium=RSS&at_campaign=rss",
-      "title": "Deadly Russian strike on Kyiv damages residential buildings and a school",
-      "published": "2026-12-23T14:08:12+00:00",
-      "revised": false,
-      "id": "409ea6e23f96d0df",
+      "feed": "guardian-environment",
+      "url": "https://www.theguardian.com/world/2026/dec/23/bolivia-reports-35-miners-trapped-after-deadly-floods",
+      "title": "Floods trap Bolivian miners and Paraguay declares disaster as El Niño bites",
+      "published": "2026-12-23T14:57:51+00:00",
+      "revised": true,
+      "id": "0972ff572e5c37d7",
       "reviewPriority": "S"
+    },
+    {
+      "feed": "france24-es",
+      "url": "https://www.france24.com/es/europa/20261223-en-directo-zelenski-arremete-contra-la-est%C3%BApida-maldad-de-rusia-tras-una-oleada-de-ataques-previa-al-alto-el-fuego",
+      "title": "Rusia y Ucrania se preparan para tres treguas navideñas en medio de una nueva escalada de ataques",
+      "published": "2026-12-23T14:00:40+00:00",
+      "revised": true,
+      "id": "b591e6a5982696d3",
+      "reviewPriority": "A"
+    },
+    {
+      "feed": "un",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169060",
+      "title": "WHO congratulates Kenya on ending Ebola, but upholds need for vigilance",
+      "published": "2026-12-23T12:00:00+00:00",
+      "revised": false,
+      "id": "412f25abfb00f251",
+      "reviewPriority": "A"
     }
   ],
   "seen": [
-    "29278dda23323920",
-    "6ea0bed7a8c1bcfc",
-    "6153c25a445f290a",
     "5e11fcd324b024ad",
     "2186d160e5c36550",
     "de247b16e5eda714",
@@ -1512,7 +1527,10 @@
     "b1166369baa0a219",
     "12ce1957409e13f6",
     "3087d1a85f1adc06",
-    "409ea6e23f96d0df"
+    "409ea6e23f96d0df",
+    "0972ff572e5c37d7",
+    "b591e6a5982696d3",
+    "412f25abfb00f251"
   ],
   "focusSlots": [
     "2026-12-16T16:00:00+08:00",
@@ -1531,69 +1549,5 @@
     "2026-12-22T23:00:00+08:00",
     "2026-12-23T16:00:00+08:00",
     "2026-12-23T23:00:00+08:00"
-  ],
-  "focus": {
-    "schema": "GND_FOCUS_V1",
-    "slots": [
-      "2026-12-23T23:00:00+08:00"
-    ],
-    "plannedFrom": "2026-12-23T16:00:00+08:00",
-    "asOf": "2026-12-23T15:10:19.868434+00:00",
-    "inboxAsOf": "2026-12-23T15:10:19.868434+00:00",
-    "reasons": [
-      "independent_incremental_check_required",
-      "source_coverage_gaps"
-    ],
-    "scopes": {
-      "分频道": [
-        "国际外交",
-        "战争安全",
-        "宏观",
-        "资本市场",
-        "商业企业",
-        "AI与软件",
-        "半导体与先进制造",
-        "能源与商品",
-        "科学前沿",
-        "医学与生命科学",
-        "环境与气候",
-        "社会与公共政策"
-      ],
-      "分地区": [
-        "全球",
-        "中国",
-        "北美",
-        "欧洲",
-        "日韩",
-        "东南亚",
-        "南亚",
-        "中东",
-        "非洲",
-        "拉美",
-        "大洋洲"
-      ],
-      "中国大陆三线": [
-        "政策",
-        "财经",
-        "民生与公共安全"
-      ]
-    },
-    "uncoveredScopes": {
-      "分频道": [
-        "能源与商品"
-      ],
-      "分地区": [],
-      "中国大陆三线": [
-        "政策",
-        "财经",
-        "民生与公共安全"
-      ]
-    },
-    "failedFeeds": {
-      "eia": "fetch_failed"
-    },
-    "priorityCount": 13,
-    "fallback": false,
-    "independentCoverageVerified": false
-  }
+  ]
 }
