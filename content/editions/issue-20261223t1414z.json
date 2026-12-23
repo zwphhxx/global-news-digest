@@ -1,0 +1,61 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261223t1414z",
+  "windowStart": "2026-12-23T13:14:00+00:00",
+  "windowEnd": "2026-12-23T14:14:00+00:00",
+  "publishedAt": "2026-12-23T14:14:05.811368+00:00",
+  "label": "12月23日 22:14",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 2,
+    "C": 0
+  },
+  "total": 2,
+  "story_ids": [
+    "brief-1f40228c4cb43590",
+    "brief-c19910914306447f"
+  ],
+  "stories": [
+    {
+      "title": "研究探索调控基因“记忆”帮助作物应对热浪与感染",
+      "summary": "New Scientist报道（摘录未注明发布日期），剑桥大学Jake Harris介绍，部分基因存在“转录记忆”，再次遇到相同刺激会改变响应。植物接触一种细菌蛋白时约3000个基因被激活，其中约200个属记忆基因；研究正探索用表观基因组编辑帮助作物应对感染或热浪。",
+      "source": "New Scientist",
+      "channel": "科学与前沿技术",
+      "region": "全球",
+      "id": "brief-1f40228c4cb43590",
+      "url": "https://www.newscientist.com/article/2606011-some-genes-have-memories-and-were-learning-how-to-manipulate-them/",
+      "level": "B",
+      "crossWindow": false,
+      "reportedAt": "2026-12-23T14:00:00+00:00",
+      "sources": [
+        {
+          "label": "New Scientist",
+          "url": "https://www.newscientist.com/article/2606011-some-genes-have-memories-and-were-learning-how-to-manipulate-them/"
+        }
+      ]
+    },
+    {
+      "title": "Home Bargains年度派息5800万英镑，创始人获大部分款项",
+      "summary": "英国《卫报》2026年12月23日报道，Home Bargains母公司TJ Morris截至6月年度派息5800万英镑，低于上年6600万英镑。大部分归持股逾九成的创始人汤姆·莫里斯；公司税前利润增6%至5.55亿英镑，销售额增8%至49亿英镑。",
+      "source": "The Guardian",
+      "channel": "商业与企业",
+      "region": "英国",
+      "id": "brief-c19910914306447f",
+      "url": "https://www.theguardian.com/business/2026/dec/23/home-bargains-morris-divdend-payout-retail",
+      "level": "B",
+      "crossWindow": false,
+      "reportedAt": "2026-12-23T13:28:20+00:00",
+      "sources": [
+        {
+          "label": "The Guardian",
+          "url": "https://www.theguardian.com/business/2026/dec/23/home-bargains-morris-divdend-payout-retail"
+        }
+      ]
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 2
+  }
+}
