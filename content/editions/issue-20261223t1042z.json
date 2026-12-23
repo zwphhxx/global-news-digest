@@ -1,0 +1,67 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261223t1042z",
+  "publishedAt": "2026-12-23T10:42:52.161969+00:00",
+  "windowStart": "2026-12-23T10:13:00+00:00",
+  "windowEnd": "2026-12-23T10:42:00+00:00",
+  "label": "12月23日 18:42",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 0,
+    "C": 1
+  },
+  "total": 1,
+  "story_ids": [
+    "major-2ec5cb5b4227703b551e"
+  ],
+  "stories": [
+    {
+      "id": "major-2ec5cb5b4227703b551e",
+      "title": "蒙特利尔独立影院机构2026年观影人次增长12%",
+      "summary": "据CBC报道，CBC报道称，蒙特利尔三家独立影院组成的Cinéma Cinéma在2026年观影人次增长12%，新片与经典影片放映均吸引观众。",
+      "channel": "社会、文化与公共政策",
+      "region": "加拿大魁北克省蒙特利尔",
+      "level": "C",
+      "source": "CBC",
+      "url": "https://www.cbc.ca/news/business/movie-theatre-profits-cineplex-2026-9.7472476?cmp=rss",
+      "reportedAt": "2026-12-23T09:00:00+00:00",
+      "event": "2026-12-23",
+      "sources": [
+        {
+          "label": "CBC",
+          "url": "https://www.cbc.ca/news/business/movie-theatre-profits-cineplex-2026-9.7472476?cmp=rss"
+        }
+      ],
+      "evidence": "Cinéma Cinéma向CBC表示，旗下影院2026年观影人次比上年增长12%；该机构由蒙特利尔三家独立影院组成。",
+      "eventIdentity": {
+        "subject": "Cinéma Cinéma",
+        "action": "2026年观影人次比上年增长12%",
+        "date": "2026-12-23",
+        "sourceUrl": "https://www.cbc.ca/news/business/movie-theatre-profits-cineplex-2026-9.7472476?cmp=rss"
+      },
+      "background": "这一新增数据来自CBC对独立影院从业者的原创采访，反映部分独立影院在2026年的观影需求变化。",
+      "impactScope": "数据仅由一家影院机构向媒体披露，未提供审计口径或全行业对比，不能据此推断加拿大影院整体表现。",
+      "sections": [
+        {
+          "title": "新增事实",
+          "paragraphs": [
+            "Cinéma Cinéma向CBC表示，旗下影院2026年观影人次比上年增长12%；该机构由蒙特利尔三家独立影院组成。"
+          ]
+        },
+        {
+          "title": "背景与边界",
+          "paragraphs": [
+            "这一新增数据来自CBC对独立影院从业者的原创采访，反映部分独立影院在2026年的观影需求变化。",
+            "数据仅由一家影院机构向媒体披露，未提供审计口径或全行业对比，不能据此推断加拿大影院整体表现。"
+          ]
+        }
+      ],
+      "crossWindow": true
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 1
+  }
+}
