@@ -1,0 +1,80 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261223t0314z",
+  "windowStart": "2026-12-23T02:14:00+00:00",
+  "windowEnd": "2026-12-23T03:14:00+00:00",
+  "publishedAt": "2026-12-23T03:14:32.793834+00:00",
+  "label": "12月23日 11:14",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 1,
+    "C": 2
+  },
+  "total": 3,
+  "story_ids": [
+    "brief-c884180ed486eb81",
+    "brief-25b5fa00a74c1689",
+    "brief-48b0dabb235c47cf"
+  ],
+  "stories": [
+    {
+      "title": "吉尔伯特重返北昆士兰牛仔队并签约三年",
+      "summary": "澳大利亚广播公司报道，昆士兰州Origin前锋汤姆·吉尔伯特获海豚队提前放行，与北昆士兰牛仔队签约三年，将效力至2029年。他原合同到2028年，圣诞假期后加入新队训练。来源：ABC News，2026年12月23日。",
+      "source": "ABC News",
+      "channel": "社会、文化与公共政策",
+      "region": "大洋洲",
+      "id": "brief-c884180ed486eb81",
+      "url": "https://www.abc.net.au/news/2026-12-23/tom-gilbert-cowboys-deal-dolphins-release/107531920",
+      "level": "C",
+      "crossWindow": false,
+      "reportedAt": "2026-12-23T03:05:47+00:00",
+      "sources": [
+        {
+          "label": "ABC News",
+          "url": "https://www.abc.net.au/news/2026-12-23/tom-gilbert-cowboys-deal-dolphins-release/107531920"
+        }
+      ]
+    },
+    {
+      "title": "日本甜点连锁品牌关闭新加坡全部门店",
+      "summary": "日本甜点连锁品牌Warabimochi Kamakura关闭新加坡四家门店。其位于One Holland Village的最后一家门店于12月22日停业；该品牌2024年2月进入新加坡时曾吸引长队。来源：CNA，2026年12月23日。",
+      "source": "CNA",
+      "channel": "商业与企业",
+      "region": "东南亚",
+      "id": "brief-25b5fa00a74c1689",
+      "url": "https://www.channelnewsasia.com/lifestyle/dining/warabimochi-kamakura-closes-singapore-outlets-6732981",
+      "level": "C",
+      "crossWindow": false,
+      "reportedAt": "2026-12-23T02:39:46+00:00",
+      "sources": [
+        {
+          "label": "CNA",
+          "url": "https://www.channelnewsasia.com/lifestyle/dining/warabimochi-kamakura-closes-singapore-outlets-6732981"
+        }
+      ]
+    },
+    {
+      "title": "立方星探测到符合β流星体特征的尘埃",
+      "summary": "千叶工业大学行星探测研究中心的ASTERISC三单元立方星，利用薄膜式尘埃探测器在地球轨道探测到尘埃颗粒。颗粒特征符合β流星体，即受太阳辐射压力向外驱动、最终被逐出太阳系的尘埃，成果发表于《空间研究进展》。来源：Phys.org，2026年12月。",
+      "source": "Phys.org",
+      "channel": "科学与前沿技术",
+      "region": "全球",
+      "id": "brief-48b0dabb235c47cf",
+      "url": "https://phys.org/news/2026-12-cosmic-journey-sun-interstellar-space.html",
+      "level": "B",
+      "crossWindow": false,
+      "reportedAt": "2026-12-23T02:20:01+00:00",
+      "sources": [
+        {
+          "label": "Phys.org",
+          "url": "https://phys.org/news/2026-12-cosmic-journey-sun-interstellar-space.html"
+        }
+      ]
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 3
+  }
+}
