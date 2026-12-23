@@ -1,0 +1,67 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261223t0039z",
+  "publishedAt": "2026-12-23T00:39:29.625501+00:00",
+  "windowStart": "2026-12-23T00:14:00+00:00",
+  "windowEnd": "2026-12-23T00:39:00+00:00",
+  "label": "12月23日 08:39",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 1,
+    "C": 0
+  },
+  "total": 1,
+  "story_ids": [
+    "major-3cd396a50b1d5bb942ac"
+  ],
+  "stories": [
+    {
+      "id": "major-3cd396a50b1d5bb942ac",
+      "title": "伍德赛德斯卡伯勒项目首批液化天然气装船",
+      "summary": "据ABC Australia报道，据ABC澳大利亚原创报道，伍德赛德斯卡伯勒项目已从西澳大利亚州Pluto设施发运首批液化天然气，货船目的地为日本。",
+      "channel": "能源与大宗商品",
+      "region": "澳大利亚西澳大利亚州",
+      "level": "B",
+      "source": "ABC Australia",
+      "url": "https://www.abc.net.au/news/2026-12-23/woodside-ships-first-gas-from-scarborough-project/107356588",
+      "reportedAt": "2026-12-23T00:02:38+00:00",
+      "event": "2026-12-23",
+      "sources": [
+        {
+          "label": "ABC Australia",
+          "url": "https://www.abc.net.au/news/2026-12-23/woodside-ships-first-gas-from-scarborough-project/107356588"
+        }
+      ],
+      "evidence": "该项目通过约430公里管道，将海上气田的天然气输送至卡拉萨附近的Pluto液化天然气厂，此次装船标志项目开始对外交付。",
+      "eventIdentity": {
+        "subject": "伍德赛德（Woodside）",
+        "action": "从Pluto设施发运斯卡伯勒项目首批液化天然气",
+        "date": "2026-12-23",
+        "sourceUrl": "https://www.abc.net.au/news/2026-12-23/woodside-ships-first-gas-from-scarborough-project/107356588"
+      },
+      "background": "斯卡伯勒项目于2021年获批，气田位于皮尔巴拉海岸以外约375公里处。报道还介绍了Pluto两条处理线的规划分工。",
+      "impactScope": "目前可确认的是首批货物已经发运；满产产量、长期就业和国内供气等属于项目方文件或预期，本条目不将其视为已实现结果。",
+      "sections": [
+        {
+          "title": "新增事实",
+          "paragraphs": [
+            "该项目通过约430公里管道，将海上气田的天然气输送至卡拉萨附近的Pluto液化天然气厂，此次装船标志项目开始对外交付。"
+          ]
+        },
+        {
+          "title": "背景与边界",
+          "paragraphs": [
+            "斯卡伯勒项目于2021年获批，气田位于皮尔巴拉海岸以外约375公里处。报道还介绍了Pluto两条处理线的规划分工。",
+            "目前可确认的是首批货物已经发运；满产产量、长期就业和国内供气等属于项目方文件或预期，本条目不将其视为已实现结果。"
+          ]
+        }
+      ],
+      "crossWindow": true
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 1
+  }
+}
