@@ -18,16 +18,17 @@
       "tier": "T3"
     },
     "64d7d5a0ae635160": {
-      "lane": "source_review",
+      "lane": "expired_routine",
       "tier": "T0",
       "attempts": 1,
       "nextAt": "2026-12-21T16:50:13.094977+00:00",
-      "status": "retry",
+      "status": "expired_routine",
       "reason": "original_or_editorial_hold"
     },
     "00ef5f960d91284f": {
-      "lane": "strict",
-      "tier": "T3"
+      "lane": "expired_routine",
+      "tier": "T3",
+      "status": "expired_routine"
     },
     "d4b7c7c504381aa9": {
       "lane": "expired_routine",
@@ -82,5 +83,5 @@
     }
   },
   "focus": {},
-  "checkedAt": "2026-12-23T11:15:27.909015+00:00"
+  "checkedAt": "2026-12-23T12:14:52.197580+00:00"
 }
