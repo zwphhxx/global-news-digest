@@ -1,0 +1,80 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261223t0914z",
+  "windowStart": "2026-12-23T08:14:00+00:00",
+  "windowEnd": "2026-12-23T09:14:00+00:00",
+  "publishedAt": "2026-12-23T09:14:13.408067+00:00",
+  "label": "12月23日 17:14",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 3,
+    "C": 0
+  },
+  "total": 3,
+  "story_ids": [
+    "brief-9dc5a889cf6fae6b",
+    "brief-493db9a1c76d042c",
+    "brief-b3ec849ea60b66db"
+  ],
+  "stories": [
+    {
+      "title": "干旱或致印尼2027年增加大米进口压力",
+      "summary": "亚洲新闻台2026年12月23日报道，分析人士称，严重干旱可能迫使印尼在2027年进口大米。官方数据显示，2026年11月至2027年1月产量预计同比下降25.3%至372万吨，其中1月产量或降近50%至89万吨；政府仍坚持一般消费大米不进口。",
+      "source": "亚洲新闻台（CNA）",
+      "channel": "能源与大宗商品",
+      "region": "东南亚",
+      "id": "brief-9dc5a889cf6fae6b",
+      "url": "https://www.channelnewsasia.com/asia/indonesia-may-need-rice-imports-in-2027-drought-hits-production-6733906",
+      "level": "B",
+      "crossWindow": false,
+      "reportedAt": "2026-12-23T09:01:00+00:00",
+      "sources": [
+        {
+          "label": "亚洲新闻台（CNA）",
+          "url": "https://www.channelnewsasia.com/asia/indonesia-may-need-rice-imports-in-2027-drought-hits-production-6733906"
+        }
+      ]
+    },
+    {
+      "title": "Fido确认女子名下账户属欺诈并免除欠款",
+      "summary": "加拿大广播公司2026年12月23日报道，Fido确认以渥太华女子Mieke Peeters名义开设的账户属欺诈，已免除欠款并更正相关征信报送。Equifax也已删除三个欺诈账户及陌生地址、电话；Rogers旗下Rogers Bank的2948加元争议债务尚无更新。",
+      "source": "加拿大广播公司（CBC News）",
+      "channel": "商业与企业",
+      "region": "北美",
+      "id": "brief-493db9a1c76d042c",
+      "url": "https://www.cbc.ca/news/business/identity-fraud-fido-rogers-transunion-equifax-9.7472473?cmp=rss",
+      "level": "B",
+      "crossWindow": false,
+      "reportedAt": "2026-12-23T09:00:00+00:00",
+      "sources": [
+        {
+          "label": "加拿大广播公司（CBC News）",
+          "url": "https://www.cbc.ca/news/business/identity-fraud-fido-rogers-transunion-equifax-9.7472473?cmp=rss"
+        }
+      ]
+    },
+    {
+      "title": "Grammarly母公司最高以350万美元和解AI功能诉讼",
+      "summary": "The Verge于2026年12月23日报道，Grammarly母公司Superhuman同意支付300万至350万美元，和解“Expert Review”AI功能未经许可使用专家姓名的集体诉讼。该功能已于3月下线；未来若推出类似功能，公司须取得专家同意并事先约定报酬，还将设立专家顾问小组。",
+      "source": "The Verge",
+      "channel": "人工智能与软件",
+      "region": "美国",
+      "id": "brief-b3ec849ea60b66db",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1061790/grammarly-expert-review-ai-lawsuit-settlement",
+      "level": "B",
+      "crossWindow": true,
+      "reportedAt": "2026-12-22T22:54:35+00:00",
+      "sources": [
+        {
+          "label": "The Verge",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1061790/grammarly-expert-review-ai-lawsuit-settlement"
+        }
+      ]
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 3
+  }
+}
