@@ -133,10 +133,11 @@
       "attempts": 1,
       "nextAt": "2026-12-23T19:43:47.240599+00:00",
       "copyVersion": 2,
-      "status": "awaiting_public_readback",
+      "status": "published",
       "storyId": "major-e5ad5f6246edf4524fea",
       "issue": "issue-20261223t1914z",
-      "dispatchAt": "2026-12-23T19:13:47.240599+00:00"
+      "dispatchAt": "2026-12-23T19:13:47.240599+00:00",
+      "delaySeconds": 18871
     },
     "b05bf44ec5393d84": {
       "lane": "strict",
@@ -188,5 +189,5 @@
     }
   },
   "focus": {},
-  "checkedAt": "2026-12-23T19:13:47.240599+00:00"
+  "checkedAt": "2026-12-23T20:15:22.571116+00:00"
 }
