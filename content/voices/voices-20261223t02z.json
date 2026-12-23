@@ -1,0 +1,632 @@
+{
+  "schema": "GLOBAL_VOICE_REPORT_V1",
+  "id": "voices-20261223t02z",
+  "editorialRulesVersion": "gnd-editorial-v1",
+  "windowStart": "2026-12-23T01:00:00+00:00",
+  "windowEnd": "2026-12-23T02:13:48+00:00",
+  "observedIds": [
+    "trend:TW:aaoi",
+    "trend:DE:chris hemsworth",
+    "trend:DE:gta6",
+    "trend:DE:claudia schiffer",
+    "trend:DE:iron man 4",
+    "trend:DE:günther jauch",
+    "trend:DE:dune 3 kritik",
+    "trend:DE:spider-man: brand new day",
+    "trend:DE:ross smith darts",
+    "trend:DE:pdc",
+    "trend:DE:andrea orcel",
+    "trend:FR:accident bus",
+    "trend:FR:snap",
+    "trend:FR:avengers infinity war",
+    "trend:FR:acteur",
+    "trend:FR:carole delga",
+    "trend:FR:marvel",
+    "trend:FR:noël",
+    "trend:FR:spider man brand new day",
+    "trend:FR:claudia schiffer",
+    "trend:FR:lobby pro-israélien",
+    "trend:KR:보험",
+    "trend:KR:삼성sdi",
+    "trend:KR:불",
+    "trend:KR:nvda",
+    "trend:MX:contaminación atmosférica",
+    "trend:MX:wizards - raptors",
+    "trend:MX:lizbeth ovalle",
+    "trend:MX:felipe mora",
+    "trend:MX:anna kournikova",
+    "trend:MX:lluvia de meteoros ursidas",
+    "trend:MX:pension imss 2027",
+    "trend:MX:querétaro",
+    "trend:MX:s&p 500",
+    "trend:MX:sporting de lisboa",
+    "trend:CA:stan bowman",
+    "trend:CA:fire country",
+    "trend:CA:chris kreider",
+    "trend:CA:michael fassbender",
+    "trend:CA:mark scheifele",
+    "trend:CA:sydney sweeney",
+    "trend:CA:earthquake japan",
+    "trend:CA:blues vs lightning",
+    "trend:CA:enfant",
+    "trend:CA:météomédia",
+    "trend:SG:诈骗",
+    "trend:SG:uob kay hian data breach",
+    "trend:SG:iran",
+    "trend:SG:naman dhir",
+    "trend:AU:bam margera",
+    "trend:AU:sydney sweeney",
+    "trend:AU:akira santillan",
+    "trend:AU:michael fassbender",
+    "trend:AU:earthquake",
+    "trend:AU:coles gains woolworths cyber disruption",
+    "trend:AU:wizards vs raptors",
+    "trend:AU:france",
+    "trend:AU:uli latukefu",
+    "trend:AU:south sydney rabbitohs",
+    "https://news.ycombinator.com/item?id=51014479",
+    "https://news.ycombinator.com/item?id=51015197",
+    "https://news.ycombinator.com/item?id=51015090",
+    "https://news.ycombinator.com/item?id=51015455",
+    "https://news.ycombinator.com/item?id=51015022",
+    "https://news.ycombinator.com/item?id=51015578",
+    "https://news.ycombinator.com/item?id=51010557",
+    "https://ec.europa.eu/commission/presscorner/detail/en/mex_26_2910",
+    "https://ec.europa.eu/commission/presscorner/detail/en/fs_26_2909",
+    "trend:baidu:为何史上最强厄尔尼诺年寒潮这么多",
+    "trend:baidu:鼓励民营企业参与国家重大项目建设",
+    "trend:baidu:孟晚舟夫妇现身刘德华演唱会",
+    "trend:baidu:星舰首次实现助推器及飞船双回收",
+    "trend:baidu:女孩表演时滑板不见了 临场反应获赞",
+    "trend:baidu:外资集体出手上海“扫楼”",
+    "trend:baidu:“霍尔果斯数万车辆滞留”不实",
+    "trend:baidu:人类首次完整回收轨道级火箭",
+    "trend:baidu:2027年养老金上调信号明确",
+    "at://did:plc:zpgmsa7eo63jbc57nd5gbr2c/app.bsky.feed.post/3n5aympgyjs27",
+    "trend:US:backrooms movie",
+    "trend:US:christine baranski",
+    "trend:US:kings vs wild",
+    "trend:US:flames vs stars",
+    "trend:US:matthew schaefer",
+    "trend:US:jets vs predators",
+    "trend:US:salmonella",
+    "trend:US:news 9 okc",
+    "trend:US:pistons vs thunder",
+    "trend:US:iu basketball",
+    "trend:GB:emma stone",
+    "trend:GB:wetherspoons",
+    "trend:JP:バイトテロ",
+    "trend:JP:中国新聞",
+    "trend:JP:京成押上線",
+    "trend:JP:井上 順 吾",
+    "trend:JP:東京新聞",
+    "trend:IN:இருபது20",
+    "trend:IN:హైదరాబాద్",
+    "trend:IN:శ్రేయాస్ అయ్యర్",
+    "trend:IN:bhajan",
+    "trend:IN:गन्ना",
+    "trend:BR:thunder x pistons",
+    "trend:BR:gabriel barbosa",
+    "trend:TW:雷霆 對 活塞",
+    "trend:TW:丹佛金塊",
+    "trend:TW:風田",
+    "trend:DE:bitcoin kurs",
+    "trend:DE:paw patrol",
+    "trend:DE:50 cent",
+    "trend:DE:mühlhausen/thüringen",
+    "trend:FR:loterie noel espagne",
+    "trend:FR:transfert psg",
+    "trend:FR:jason momoa",
+    "trend:MX:rosalia",
+    "trend:MX:fernanda gómez",
+    "trend:MX:adamari lópez",
+    "trend:MX:pensión imss",
+    "trend:MX:ofertas walmart martes de frescura",
+    "trend:CA:pistons vs thunder",
+    "trend:CA:jets vs predators",
+    "trend:CA:flames vs stars",
+    "trend:CA:matthew schaefer",
+    "trend:CA:sciencedaily",
+    "trend:CA:canadiens vs blue jackets",
+    "trend:CA:maple leafs – red wings",
+    "trend:CA:kirby dach",
+    "trend:CA:national defense authorization act",
+    "trend:CA:saudi arabia",
+    "trend:AU:centrelink early holiday payment dates",
+    "trend:AU:thunder vs pistons",
+    "trend:AU:qantas",
+    "trend:AU:pele record vs ronaldo goals",
+    "https://news.ycombinator.com/item?id=51012156",
+    "https://news.ycombinator.com/item?id=51008888",
+    "https://news.ycombinator.com/item?id=51012951",
+    "https://news.ycombinator.com/item?id=51016173",
+    "https://news.ycombinator.com/item?id=51013015",
+    "https://news.ycombinator.com/item?id=51016158",
+    "https://news.ycombinator.com/item?id=51008021",
+    "https://news.ycombinator.com/item?id=51012335",
+    "https://news.ycombinator.com/item?id=51006911",
+    "https://news.ycombinator.com/item?id=51012902",
+    "https://news.ycombinator.com/item?id=51015316",
+    "https://news.ycombinator.com/item?id=51009503",
+    "trend:GB:thunder vs pistons",
+    "trend:GB:channing tatum",
+    "trend:DE:sarah kuttner",
+    "trend:KR:케이크",
+    "trend:KR:계약직",
+    "trend:SG:apple",
+    "trend:AU:sciencedaily",
+    "https://www.nasa.gov/news-release/nasa-to-cover-us-spacewalks-to-fix-thermal-issue-replace-pump-module/",
+    "trend:baidu:马拉多纳死亡案宣判：6名医护人员获刑",
+    "trend:baidu:交警怒吼“快走开” 10秒后车祸发生",
+    "trend:baidu:大雪封山 主家请4架无人机抬棺材",
+    "trend:baidu:泰国一荒岛被曝超200人遭拘禁",
+    "trend:baidu:星舰“一塔双捕”现场视频",
+    "trend:baidu:特朗普：以色列今后不再需要美国援助",
+    "trend:baidu:女孩患分离性障碍失明 家长起诉学校",
+    "trend:baidu:降为副处级8年后 王铁被取消待遇",
+    "trend:baidu:巴西就9名中国公民遭迫害正式道歉",
+    "trend:baidu:a股开盘：新股n优邦开涨199.15%",
+    "trend:baidu:寒潮预警发布 局地降温超14℃",
+    "trend:baidu:有这4个表现可能是胃寒",
+    "trend:baidu:刘强东决定注资后 追觅安全了吗",
+    "trend:US:john wayne",
+    "trend:US:sam elliott",
+    "trend:US:shai gilgeous-alexander",
+    "trend:US:tmz news",
+    "trend:US:smu basketball",
+    "trend:US:people magazine",
+    "trend:US:celebrity deaths 2026",
+    "trend:US:sharks vs kraken",
+    "trend:US:channing tatum",
+    "trend:US:who died today",
+    "trend:GB:clint eastwood",
+    "trend:JP:クリントイーストウッド",
+    "trend:JP:ミゲル・ロハス",
+    "trend:JP:バングラデシュ",
+    "trend:JP:コロナ",
+    "trend:JP:柳葉敏郎",
+    "trend:JP:clint eastwood",
+    "trend:JP:日本レコード大賞 優秀作品賞",
+    "trend:JP:ソニーフィナンシャルグループ 株価",
+    "trend:JP:福島竜弥",
+    "trend:JP:アンソロ ピック",
+    "trend:IN:oppo a7 ultra battery capacity",
+    "trend:IN:ಟ್ವೆಂಟಿ೨೦",
+    "trend:IN:yesterday cricket match",
+    "trend:IN:kunal kamra",
+    "trend:IN:clint eastwood",
+    "trend:IN:செய்தி",
+    "trend:IN:thunder vs pistons",
+    "trend:IN:robert downey jr.",
+    "trend:IN:today",
+    "trend:IN:wizards vs raptors",
+    "trend:BR:naiara azevedo",
+    "trend:BR:clint eastwood morreu",
+    "trend:BR:maiara",
+    "trend:BR:okc",
+    "trend:BR:lauana prado",
+    "trend:BR:clint eastwood",
+    "trend:BR:immanuel quickley",
+    "trend:BR:kyshawn george",
+    "trend:BR:channing tatum",
+    "trend:BR:dan stulbach",
+    "trend:HK:clint eastwood",
+    "trend:HK:胆固醇",
+    "trend:HK:東 涌 道",
+    "trend:TW:clint eastwood",
+    "trend:TW:普發一萬",
+    "trend:TW:啟碁",
+    "trend:TW:胆固醇",
+    "trend:TW:海峽兩岸關係協會",
+    "trend:TW:膽固醇",
+    "trend:TW:智邦",
+    "trend:TW:浩鼎",
+    "trend:TW:中華資安",
+    "trend:TW:中國鋼鐵",
+    "trend:DE:clint eastwood",
+    "trend:FR:clint eastwood",
+    "trend:FR:thunder – pistons",
+    "trend:KR:박유천",
+    "trend:KR:정동영",
+    "trend:KR:청년미래적금",
+    "trend:MX:livia brito",
+    "trend:MX:channing tatum",
+    "trend:MX:collin murray-boyles",
+    "trend:MX:seguridad",
+    "trend:MX:mauricio sulaimán",
+    "trend:MX:clint eastwood",
+    "trend:MX:accidente",
+    "trend:MX:jürgen damm",
+    "trend:MX:armando gonzález alba",
+    "trend:MX:club deportivo guadalajara femenil",
+    "trend:CA:tmz",
+    "trend:CA:nick blankenburg",
+    "trend:CA:golden knights vs ducks",
+    "trend:CA:corée du nord",
+    "trend:CA:immanuel quickley",
+    "trend:CA:내일 날씨",
+    "trend:CA:doug ford",
+    "trend:CA:météo pour demain",
+    "trend:CA:rj barrett",
+    "trend:CA:lily james",
+    "trend:SG:clint eastwood",
+    "trend:SG:liu wai hung",
+    "trend:AU:clint eastwood",
+    "trend:AU:channing tatum",
+    "trend:AU:apple iphone warning",
+    "trend:AU:avengers doomsday audience scores drop",
+    "https://news.ycombinator.com/item?id=51008586",
+    "https://news.ycombinator.com/item?id=51016411",
+    "https://news.ycombinator.com/item?id=51012173",
+    "https://news.ycombinator.com/item?id=51017091",
+    "https://news.ycombinator.com/item?id=51014069",
+    "https://news.ycombinator.com/item?id=51016262",
+    "https://news.ycombinator.com/item?id=51016887"
+  ],
+  "coverage": {
+    "selectionVersion": 4,
+    "statements": 5,
+    "trends": 99,
+    "discussions": 22,
+    "sourcesRead": 37,
+    "sourcesTotal": 38,
+    "unavailable": [
+      "世界卫生组织"
+    ],
+    "sourceChecks": {
+      "un-sg": {
+        "status": "observed",
+        "observedAt": "2026-12-23T02:13:48+00:00",
+        "candidates": 0
+      },
+      "google": {
+        "status": "observed",
+        "observedAt": "2026-12-23T02:13:48+00:00",
+        "candidates": 5
+      },
+      "openai": {
+        "status": "observed",
+        "observedAt": "2026-12-23T02:13:48+00:00",
+        "candidates": 6
+      },
+      "fed": {
+        "status": "observed",
+        "observedAt": "2026-12-23T02:13:48+00:00",
+        "candidates": 0
+      },
+      "fed-policy": {
+        "status": "observed",
+        "observedAt": "2026-12-23T02:13:48+00:00",
+        "candidates": 0
+      },
+      "ecb": {
+        "status": "observed",
+        "observedAt": "2026-12-23T02:13:48+00:00",
+        "candidates": 0
+      },
+      "boj": {
+        "status": "observed",
+        "observedAt": "2026-12-23T02:13:48+00:00",
+        "candidates": 0
+      },
+      "statcan": {
+        "status": "observed",
+        "observedAt": "2026-12-23T02:13:48+00:00",
+        "candidates": 0
+      },
+      "un-geneva": {
+        "status": "observed",
+        "observedAt": "2026-12-23T02:13:48+00:00",
+        "candidates": 0
+      },
+      "eu": {
+        "status": "observed",
+        "observedAt": "2026-12-23T02:13:48+00:00",
+        "candidates": 10
+      },
+      "rbnz": {
+        "status": "observed",
+        "observedAt": "2026-12-23T02:13:48+00:00",
+        "candidates": 0
+      },
+      "unevoc": {
+        "status": "observed",
+        "observedAt": "2026-12-23T02:13:48+00:00",
+        "candidates": 0
+      },
+      "noaa": {
+        "status": "observed",
+        "observedAt": "2026-12-23T02:13:48+00:00",
+        "candidates": 2
+      },
+      "nasa": {
+        "status": "observed",
+        "observedAt": "2026-12-23T02:13:48+00:00",
+        "candidates": 10
+      },
+      "mfa": {
+        "status": "observed",
+        "observedAt": "2026-12-23T02:13:48+00:00",
+        "candidates": 1
+      },
+      "nbs": {
+        "status": "observed",
+        "observedAt": "2026-12-23T02:13:48+00:00",
+        "candidates": 0
+      },
+      "sse": {
+        "status": "observed",
+        "observedAt": "2026-12-23T02:13:48+00:00",
+        "candidates": 0
+      },
+      "trends-baidu": {
+        "status": "observed",
+        "observedAt": "2026-12-23T02:13:48+00:00",
+        "candidates": 19
+      },
+      "who": {
+        "status": "unavailable",
+        "observedAt": "2026-12-22T10:13:40+00:00",
+        "candidates": null
+      },
+      "bsky-bruceandy.bsky.social": {
+        "status": "observed",
+        "observedAt": "2026-12-23T02:13:48+00:00",
+        "candidates": 2
+      },
+      "bsky-michaelstone.bsky.social": {
+        "status": "observed",
+        "observedAt": "2026-12-23T02:13:48+00:00",
+        "candidates": 0
+      },
+      "bsky-pkrugman.bsky.social": {
+        "status": "observed",
+        "observedAt": "2026-12-23T02:13:48+00:00",
+        "candidates": 0
+      },
+      "trends-US": {
+        "status": "observed",
+        "observedAt": "2026-12-23T02:13:48+00:00",
+        "candidates": 10
+      },
+      "trends-GB": {
+        "status": "observed",
+        "observedAt": "2026-12-23T02:13:48+00:00",
+        "candidates": 10
+      },
+      "trends-JP": {
+        "status": "observed",
+        "observedAt": "2026-12-23T02:13:48+00:00",
+        "candidates": 10
+      },
+      "trends-IN": {
+        "status": "observed",
+        "observedAt": "2026-12-23T02:13:48+00:00",
+        "candidates": 10
+      },
+      "trends-BR": {
+        "status": "observed",
+        "observedAt": "2026-12-23T02:13:48+00:00",
+        "candidates": 10
+      },
+      "trends-HK": {
+        "status": "observed",
+        "observedAt": "2026-12-23T02:13:48+00:00",
+        "candidates": 10
+      },
+      "trends-TW": {
+        "status": "observed",
+        "observedAt": "2026-12-23T02:13:48+00:00",
+        "candidates": 10
+      },
+      "trends-DE": {
+        "status": "observed",
+        "observedAt": "2026-12-23T02:13:48+00:00",
+        "candidates": 10
+      },
+      "trends-FR": {
+        "status": "observed",
+        "observedAt": "2026-12-23T02:13:48+00:00",
+        "candidates": 10
+      },
+      "trends-KR": {
+        "status": "observed",
+        "observedAt": "2026-12-23T02:13:48+00:00",
+        "candidates": 10
+      },
+      "trends-MX": {
+        "status": "observed",
+        "observedAt": "2026-12-23T02:13:48+00:00",
+        "candidates": 10
+      },
+      "trends-CA": {
+        "status": "observed",
+        "observedAt": "2026-12-23T02:13:48+00:00",
+        "candidates": 10
+      },
+      "trends-SG": {
+        "status": "observed",
+        "observedAt": "2026-12-23T02:13:48+00:00",
+        "candidates": 10
+      },
+      "trends-ZA": {
+        "status": "observed",
+        "observedAt": "2026-12-23T02:13:48+00:00",
+        "candidates": 10
+      },
+      "trends-AU": {
+        "status": "observed",
+        "observedAt": "2026-12-23T02:13:48+00:00",
+        "candidates": 10
+      },
+      "hn": {
+        "status": "observed",
+        "observedAt": "2026-12-23T02:13:48+00:00",
+        "candidates": 30
+      }
+    },
+    "followUps": 12,
+    "excludedNewsTopics": 0,
+    "mainlandSources": {
+      "国家统计局": {
+        "status": "ok",
+        "items": 0
+      },
+      "上海证券交易所": {
+        "status": "ok",
+        "items": 0
+      },
+      "百度热搜 · 中国大陆": {
+        "status": "ok",
+        "items": 19
+      }
+    },
+    "expandedLookback": true,
+    "shortlisted": 21,
+    "examined": 9,
+    "accepted": 3,
+    "searchRegions": [],
+    "deskChecked": 10,
+    "deskAdded": 1,
+    "deskWithheld": {
+      "copy": 6,
+      "excerpt": 1
+    }
+  },
+  "photo": null,
+  "sections": [
+    {
+      "kind": "statement",
+      "title": "NASA 覆盖美国太空行走以修正热问题，替换泵模块",
+      "paragraphs": [
+        "NASA在原文中写道，编辑说明：2026年12月22日更新了这一咨询，以反映最新报道和美国。"
+      ],
+      "sources": [
+        {
+          "label": "NASA",
+          "url": "https://www.nasa.gov/news-release/nasa-to-cover-us-spacewalks-to-fix-thermal-issue-replace-pump-module/"
+        }
+      ],
+      "relatedNews": [],
+      "evidenceKeys": [
+        "e360d975c3ddcf9902fa"
+      ],
+      "publicStatements": [
+        {
+          "key": "e360d975c3ddcf9902fa",
+          "actor": "NASA",
+          "url": "https://www.nasa.gov/news-release/nasa-to-cover-us-spacewalks-to-fix-thermal-issue-replace-pump-module/",
+          "sourcePublishedAt": "2026-12-22T21:57:06+00:00"
+        }
+      ],
+      "searchObservations": [],
+      "readingContext": {
+        "text": "国际空间站一套冷却回路的泵出现故障，但航天员安全，另一套Loop A仍正常运行，空间站保持稳定。为恢复双回路冗余，NASA计划通过太空行走拆除故障泵的流体和电气连接，再安装站内备件，并直播相关任务。",
+        "sources": [
+          {
+            "url": "https://www.nasa.gov/news-release/nasa-to-cover-us-spacewalks-to-fix-thermal-issue-replace-pump-module/",
+            "label": "NASA"
+          }
+        ]
+      },
+      "contentId": "voice--voices-20261223t02z-1",
+      "legacySection": 1
+    },
+    {
+      "kind": "discussion",
+      "title": "社区讨论聚焦Google把双子座带回了边境",
+      "paragraphs": [
+        "Hacker News 上有参与者提出：纳诺巴纳纳是我唯一能想到的 与那个营地一致的边界。",
+        "另一位参与者的看法是：这并不能给其他实验室 带来任何可操作的东西 来尝试进入前沿。",
+        "讨论所引用的Google 官方博客原文提到，您的浏览器不支持音频元素 。"
+      ],
+      "sources": [
+        {
+          "label": "Hacker News 评论原文",
+          "url": "https://news.ycombinator.com/item?id=51015942"
+        },
+        {
+          "label": "Hacker News 评论原文",
+          "url": "https://news.ycombinator.com/item?id=51013870"
+        },
+        {
+          "label": "Google 官方博客",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/"
+        },
+        {
+          "label": "Hacker News 讨论串",
+          "url": "https://news.ycombinator.com/item?id=51012173"
+        }
+      ],
+      "relatedNews": [],
+      "evidenceKeys": [
+        "a14044b5c4a585f0aa4e"
+      ],
+      "publicStatements": [],
+      "searchObservations": [],
+      "discussionEvidence": {
+        "threadUrl": "https://news.ycombinator.com/item?id=51012173",
+        "key": "a14044b5c4a585f0aa4e",
+        "comments": [
+          {
+            "url": "https://news.ycombinator.com/item?id=51015942",
+            "actor": "tgtweak"
+          },
+          {
+            "url": "https://news.ycombinator.com/item?id=51013870",
+            "actor": "charcircuit"
+          }
+        ],
+        "originalUrl": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/"
+      },
+      "contentId": "voice--voices-20261223t02z-2",
+      "legacySection": 2
+    },
+    {
+      "kind": "statement",
+      "title": "联合国呼吁筹集46亿美元 向巴勒斯坦被占领土300万人提供援助",
+      "paragraphs": [
+        "据联合国新闻报道，联合国及其人道主义合作伙伴12月22日发布《2027年巴勒斯坦被占领土人道主义需求与应对计划》，呼吁筹集46亿美元，为加沙地带和约旦河西岸（包括东耶路撒冷）300万最脆弱人群提供援助和保护服务。"
+      ],
+      "sources": [
+        {
+          "label": "联合国新闻",
+          "url": "https://news.un.org/zh/story/2026/12/1143401"
+        }
+      ],
+      "relatedNews": [],
+      "evidenceKeys": [
+        "9494394ee57d33f62329"
+      ],
+      "publicStatements": [
+        {
+          "key": "9494394ee57d33f62329",
+          "actor": "联合国新闻",
+          "url": "https://news.un.org/zh/story/2026/12/1143401",
+          "sourcePublishedAt": "2026-12-22T19:17:19+00:00"
+        }
+      ],
+      "searchObservations": [],
+      "sourcePublishedAt": "2026-12-22T19:17:19+00:00",
+      "importance": "C",
+      "sourceBrief": {
+        "feed": "un-cn",
+        "title": "联合国呼吁筹集46亿美元 向巴勒斯坦被占领土300万人提供援助",
+        "translated": false,
+        "checkedAt": "2026-12-23T02:13:48+00:00",
+        "fingerprint": "008ee3280aaadc010b4776f38a072268e24c6a788a2bc4d716df9b6c3884817d"
+      },
+      "contentId": "voice--voices-20261223t02z-3",
+      "legacySection": 3
+    }
+  ],
+  "headline": "NASA 覆盖美国太空行走以修正热问题，替换泵模块",
+  "summary": "本期还关注「社区讨论聚焦Google把双子座带回了边境」、「联合国呼吁筹集46亿美元 向巴勒斯坦被占领土300万人提供援助」。",
+  "glossary": [
+    {
+      "term": "加沙地带",
+      "url": "https://zh.wikipedia.org/wiki/加沙地带",
+      "definition": "位于地中海东岸的巴勒斯坦沿海地区，与以色列及埃及接壤。"
+    }
+  ]
+}
