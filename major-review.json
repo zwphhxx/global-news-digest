@@ -1,92 +1,18 @@
 {
   "test": false,
-  "batch": "51352855536",
+  "batch": "51365019482",
   "leads": [
     {
-      "feed": "australia-news",
-      "url": "https://www.abc.net.au/news/2026-12-24/ukraine-russia-ceasefire-strikes/107533644",
-      "title": "Russian strikes kill at least 19 in Ukraine, hours before Christmas ceasefire",
-      "published": "2026-12-23T14:09:49+00:00",
-      "revised": false,
-      "id": "d9a18b2c3606ec8f",
-      "reviewPriority": "S"
-    },
-    {
-      "feed": "france24",
-      "url": "https://www.france24.com/en/africa/20261223-kenya-declares-end-of-ebola-outbreak-after-42-days-without-new-case",
-      "title": "Kenya declares end of Ebola outbreak after 42 days without new case",
-      "published": "2026-12-23T13:44:43+00:00",
-      "revised": false,
-      "id": "fe862cb1c26b48c9",
-      "reviewPriority": "B"
-    },
-    {
       "feed": "bbc-world",
-      "url": "https://www.bbc.co.uk/news/articles/cqgkk722013zo?at_medium=RSS&at_campaign=rss",
-      "title": "Russian strikes kill at least 14 in Ukraine on eve of Christmas ceasefire",
-      "published": "2026-12-23T13:37:26+00:00",
-      "revised": true,
-      "id": "84a3d06b1ea516a1",
+      "url": "https://www.bbc.co.uk/news/videos/cwlyylmzlme2o?at_medium=RSS&at_campaign=rss",
+      "title": "Deadly Russian strike on Kyiv damages residential buildings and a school",
+      "published": "2026-12-23T14:08:12+00:00",
+      "revised": false,
+      "id": "409ea6e23f96d0df",
       "reviewPriority": "S"
-    },
-    {
-      "feed": "cna",
-      "url": "https://www.channelnewsasia.com/business/altria-japan-tobacco-launch-final-bid-imperial-brands-takeover-deadline-looms-6734361",
-      "title": "Altria, Japan Tobacco launch final bid for Imperial Brands as takeover deadline looms",
-      "published": "2026-12-23T13:31:22+00:00",
-      "revised": false,
-      "id": "6c78f1511598e1f1",
-      "reviewPriority": "A"
-    },
-    {
-      "feed": "france24-es",
-      "url": "https://www.france24.com/es/europa/20261223-en-directo-zelenski-arremete-contra-la-est%C3%BApida-maldad-de-rusia-tras-una-oleada-de-ataques-previa-al-alto-el-fuego",
-      "title": "En directo: Zelenski arremete contra la \"estúpida maldad\" de Rusia tras una oleada de ataques previa al alto el fuego",
-      "published": "2026-12-23T13:30:04+00:00",
-      "revised": false,
-      "id": "e46beebd4bbc54c3",
-      "reviewPriority": "A"
-    },
-    {
-      "feed": "france24",
-      "url": "https://www.france24.com/en/us-forces-stage-exercises-near-cuba",
-      "title": "US forces stage exercises near Cuba",
-      "published": "2026-12-23T12:12:35+00:00",
-      "revised": false,
-      "id": "b17d77a1999506e2",
-      "reviewPriority": "A"
-    },
-    {
-      "feed": "un",
-      "url": "https://news.un.org/feed/view/en/story/2026/12/1169061",
-      "title": "Sudan: 380,000 people now displaced by the escalation amid ‘colossal’ needs",
-      "published": "2026-12-23T12:00:00+00:00",
-      "revised": false,
-      "id": "b1166369baa0a219",
-      "reviewPriority": "S"
-    },
-    {
-      "feed": "un",
-      "url": "https://news.un.org/feed/view/en/story/2026/12/1169062",
-      "title": "Iran: Repression intensifies a year after protest crackdown",
-      "published": "2026-12-23T12:00:00+00:00",
-      "revised": false,
-      "id": "12ce1957409e13f6",
-      "reviewPriority": "A"
-    },
-    {
-      "feed": "bbc-world-us_and_canada",
-      "url": "https://www.bbc.co.uk/news/articles/c50mm0gknjn0o?at_medium=RSS&at_campaign=rss",
-      "title": "What we know about the planned sale of Red Cross HQ to Trump foundation",
-      "published": "2026-12-23T11:36:45+00:00",
-      "revised": false,
-      "id": "3087d1a85f1adc06",
-      "reviewPriority": "A",
-      "batchSafe": true
     }
   ],
   "seen": [
-    "42f5998dee7515fa",
     "29278dda23323920",
     "6ea0bed7a8c1bcfc",
     "6153c25a445f290a",
@@ -1585,7 +1511,8 @@
     "b17d77a1999506e2",
     "b1166369baa0a219",
     "12ce1957409e13f6",
-    "3087d1a85f1adc06"
+    "3087d1a85f1adc06",
+    "409ea6e23f96d0df"
   ],
   "focusSlots": [
     "2026-12-16T16:00:00+08:00",
@@ -1602,6 +1529,71 @@
     "2026-12-21T23:00:00+08:00",
     "2026-12-22T16:00:00+08:00",
     "2026-12-22T23:00:00+08:00",
-    "2026-12-23T16:00:00+08:00"
-  ]
+    "2026-12-23T16:00:00+08:00",
+    "2026-12-23T23:00:00+08:00"
+  ],
+  "focus": {
+    "schema": "GND_FOCUS_V1",
+    "slots": [
+      "2026-12-23T23:00:00+08:00"
+    ],
+    "plannedFrom": "2026-12-23T16:00:00+08:00",
+    "asOf": "2026-12-23T15:10:19.868434+00:00",
+    "inboxAsOf": "2026-12-23T15:10:19.868434+00:00",
+    "reasons": [
+      "independent_incremental_check_required",
+      "source_coverage_gaps"
+    ],
+    "scopes": {
+      "分频道": [
+        "国际外交",
+        "战争安全",
+        "宏观",
+        "资本市场",
+        "商业企业",
+        "AI与软件",
+        "半导体与先进制造",
+        "能源与商品",
+        "科学前沿",
+        "医学与生命科学",
+        "环境与气候",
+        "社会与公共政策"
+      ],
+      "分地区": [
+        "全球",
+        "中国",
+        "北美",
+        "欧洲",
+        "日韩",
+        "东南亚",
+        "南亚",
+        "中东",
+        "非洲",
+        "拉美",
+        "大洋洲"
+      ],
+      "中国大陆三线": [
+        "政策",
+        "财经",
+        "民生与公共安全"
+      ]
+    },
+    "uncoveredScopes": {
+      "分频道": [
+        "能源与商品"
+      ],
+      "分地区": [],
+      "中国大陆三线": [
+        "政策",
+        "财经",
+        "民生与公共安全"
+      ]
+    },
+    "failedFeeds": {
+      "eia": "fetch_failed"
+    },
+    "priorityCount": 13,
+    "fallback": false,
+    "independentCoverageVerified": false
+  }
 }
