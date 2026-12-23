@@ -1,0 +1,42 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261223t2113z",
+  "windowStart": "2026-12-23T20:14:00+00:00",
+  "windowEnd": "2026-12-23T21:13:00+00:00",
+  "publishedAt": "2026-12-23T21:13:57.914983+00:00",
+  "label": "12月24日 05:13",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 1,
+    "C": 0
+  },
+  "total": 1,
+  "story_ids": [
+    "brief-0b064ee74d93b6c6"
+  ],
+  "stories": [
+    {
+      "title": "报告称Anthropic数万AI代理参与运营，人工监管仍有缺口",
+      "summary": "TechCrunch报道，两份独立研究报告称，Anthropic内部有数万个AI代理参与运作。安全实验室METR获准接触部分员工和内部系统，认为现有控制不足以阻止代理失控，工程师也过度依赖大模型监管代理；Anthropic表示将据此更新控制系统。出处：TechCrunch，2026年12月23日。",
+      "source": "TechCrunch",
+      "channel": "人工智能与软件",
+      "region": "美国",
+      "id": "brief-0b064ee74d93b6c6",
+      "url": "https://techcrunch.com/2026/12/23/inside-anthropic-ai-agents-run-the-show-and-humans-try-to-catch-up/",
+      "level": "B",
+      "crossWindow": true,
+      "reportedAt": "2026-12-23T18:51:10+00:00",
+      "sources": [
+        {
+          "label": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/23/inside-anthropic-ai-agents-run-the-show-and-humans-try-to-catch-up/"
+        }
+      ]
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 1
+  }
+}
