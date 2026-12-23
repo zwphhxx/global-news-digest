@@ -1,0 +1,80 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261223t1113z",
+  "windowStart": "2026-12-23T10:42:00+00:00",
+  "windowEnd": "2026-12-23T11:13:00+00:00",
+  "publishedAt": "2026-12-23T11:13:58.168219+00:00",
+  "label": "12月23日 19:13",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 2,
+    "C": 1
+  },
+  "total": 3,
+  "story_ids": [
+    "brief-3f473db9be9bde8c",
+    "brief-1c361bcaa3d0e84d",
+    "brief-f78bc0cbfa720bc7"
+  ],
+  "stories": [
+    {
+      "title": "99美元Violet Phone支持用户借助AI自制应用",
+      "summary": "据The Verge报道（原文未标注日期），Immortal Protocols推出售价99美元的Violet Phone，以开源VioletOS替代iOS、Android和Linux。用户可借助AI修改系统并自制应用，但需通过Mac端免费配套工具开发。",
+      "source": "The Verge",
+      "channel": "人工智能与软件",
+      "region": "全球",
+      "id": "brief-3f473db9be9bde8c",
+      "url": "https://www.theverge.com/gadgets/1061905/violet-phone-vibe-code-ai-apps-os",
+      "level": "C",
+      "crossWindow": true,
+      "reportedAt": "2026-12-23T10:39:56+00:00",
+      "sources": [
+        {
+          "label": "The Verge",
+          "url": "https://www.theverge.com/gadgets/1061905/violet-phone-vibe-code-ai-apps-os"
+        }
+      ]
+    },
+    {
+      "title": "英国大型兽医机构须公开常见治疗价格",
+      "summary": "据英国广播公司（BBC）报道（原文未标注日期），英国竞争与市场管理局的新规周三生效，拥有至少15家分支的兽医企业须公布常见治疗价格、宠物护理计划明细及火化费用。小型机构须在明年3月前跟进。",
+      "source": "BBC",
+      "channel": "商业与企业",
+      "region": "英国",
+      "id": "brief-1c361bcaa3d0e84d",
+      "url": "https://www.bbc.co.uk/news/articles/c6p33w0xkvw1o?at_medium=RSS&at_campaign=rss",
+      "level": "B",
+      "crossWindow": true,
+      "reportedAt": "2026-12-23T10:39:00+00:00",
+      "sources": [
+        {
+          "label": "BBC",
+          "url": "https://www.bbc.co.uk/news/articles/c6p33w0xkvw1o?at_medium=RSS&at_campaign=rss"
+        }
+      ]
+    },
+    {
+      "title": "马来西亚天气扰动收成，新加坡榴莲涨价约四成",
+      "summary": "据亚洲新闻台（CNA）报道（原文未标注日期），马来西亚榴莲减产令新加坡部分卖家到货量较平常减少一半，价格约上涨40%。商家将原因归于10月跨境烟霾造成的空气质量不佳及近期降雨，并预计明年1月至2月供应有望回升。",
+      "source": "CNA",
+      "channel": "能源与大宗商品",
+      "region": "东南亚",
+      "id": "brief-f78bc0cbfa720bc7",
+      "url": "https://www.channelnewsasia.com/singapore/durians-supply-drop-price-rise-erratic-weather-malaysian-harvests-6733986",
+      "level": "B",
+      "crossWindow": true,
+      "reportedAt": "2026-12-23T10:11:00+00:00",
+      "sources": [
+        {
+          "label": "CNA",
+          "url": "https://www.channelnewsasia.com/singapore/durians-supply-drop-price-rise-erratic-weather-malaysian-harvests-6733986"
+        }
+      ]
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 3
+  }
+}
