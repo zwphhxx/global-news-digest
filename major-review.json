@@ -1,74 +1,68 @@
 {
   "test": false,
-  "batch": "51253995939",
+  "batch": "51263491456",
   "leads": [
+    {
+      "feed": "bbc-education",
+      "url": "https://www.bbc.co.uk/news/articles/cwq6en2jpnvzo?at_medium=RSS&at_campaign=rss",
+      "title": "Pupils discover the joy of a screen-free Christmas past",
+      "published": "2026-12-23T06:10:10+00:00",
+      "revised": false,
+      "id": "333eb47c0951daac",
+      "reviewPriority": "A",
+      "batchSafe": true
+    },
+    {
+      "feed": "bbc-science_and_environment",
+      "url": "https://www.bbc.co.uk/news/videos/cw62pm50vpl6o?at_medium=RSS&at_campaign=rss",
+      "title": "Christmas Eve supermoon set to light up sky",
+      "published": "2026-12-23T06:06:07+00:00",
+      "revised": false,
+      "id": "d6c6a9bd2ca6dcac",
+      "reviewPriority": "A",
+      "batchSafe": true
+    },
+    {
+      "feed": "cna",
+      "url": "https://www.channelnewsasia.com/singapore/singapore-raises-cyber-threat-level-heightened-alert-6733416",
+      "title": "Singapore raises cyber threat alert level to 'heightened state', urges companies to take immediate action",
+      "published": "2026-12-23T06:00:00+00:00",
+      "revised": false,
+      "id": "99246442ece6994f",
+      "reviewPriority": "A"
+    },
+    {
+      "feed": "australia-news",
+      "url": "https://www.abc.net.au/news/2026-12-23/teenage-lawn-bowler-finds-community-at-regional-club/107432290",
+      "title": "Almost 80 years separate Dom and Ruth but both find acceptance on the green",
+      "published": "2026-12-23T05:28:13+00:00",
+      "revised": false,
+      "id": "1eaaa4e9bb2fe8f6",
+      "reviewPriority": "A",
+      "batchSafe": true
+    },
     {
       "feed": "bbc-world-us_and_canada",
       "url": "https://www.bbc.co.uk/news/videos/cmzxxdr3p9ego?at_medium=RSS&at_campaign=rss",
-      "title": "Dirty Harry to Million Dollar Baby: the many highs of Clint Eastwood's Hollywood career",
-      "published": "2026-12-23T03:31:58+00:00",
-      "revised": false,
-      "id": "0e7156cdca34fdcf",
+      "title": "Dirty Harry to Million Dollar Baby: Watch the highlights of Clint Eastwood's Hollywood career",
+      "published": "2026-12-23T05:21:15+00:00",
+      "revised": true,
+      "id": "2e953a3a2ee9ad9a",
       "reviewPriority": "A",
       "batchSafe": true
     },
     {
-      "feed": "bbc-world-us_and_canada",
-      "url": "https://www.bbc.co.uk/news/articles/cly2nxk1dxgo?at_medium=RSS&at_campaign=rss",
-      "title": "In pictures: Clint Eastwood's life on screen and off",
-      "published": "2026-12-23T02:35:21+00:00",
+      "feed": "wired",
+      "url": "https://www.wired.com/story/intel-ceo-lip-bu-tan-venture-capital-firm-salience-capital/",
+      "title": "Silicon Valley’s Most Well-Connected Chip CEO Is Expanding His Empire",
+      "published": "2026-12-22T17:27:10+00:00",
       "revised": false,
-      "id": "938cb18d9067cc4a",
-      "reviewPriority": "A",
-      "batchSafe": true
-    },
-    {
-      "feed": "bbc-world-us_and_canada",
-      "url": "https://www.bbc.co.uk/news/articles/cle0xl2xxx7o?at_medium=RSS&at_campaign=rss",
-      "title": "Clint Eastwood: Giant of American cinema who spent decades at the top",
-      "published": "2026-12-23T02:27:39+00:00",
-      "revised": false,
-      "id": "3d4e372d821f4258",
-      "reviewPriority": "A",
-      "batchSafe": true
-    },
-    {
-      "feed": "cna",
-      "url": "https://www.channelnewsasia.com/lifestyle/entertainment/clint-eastwood-death-tributes-steven-spielberg-arnold-schwarzenegger-6733391",
-      "title": "Arnold Schwarzenegger, Viola Davis, Steven Spielberg and more pay tribute to Clint Eastwood after his death",
-      "published": "2026-12-23T04:59:43+00:00",
-      "revised": false,
-      "id": "ce33409ca6d1cabe",
-      "reviewPriority": "A",
-      "batchSafe": true
-    },
-    {
-      "feed": "cna",
-      "url": "https://www.channelnewsasia.com/east-asia/japan-tokyo-train-derails-five-injured-6733351",
-      "title": "Train derails in Tokyo, injuring five",
-      "published": "2026-12-23T04:43:54+00:00",
-      "revised": false,
-      "id": "d12b3302a888433f",
-      "reviewPriority": "S"
-    },
-    {
-      "feed": "un",
-      "url": "https://news.un.org/feed/view/en/story/2026/12/1169057",
-      "title": "Catherine Pollard: A career behind the scenes at the United Nations",
-      "published": "2026-12-22T12:00:00+00:00",
-      "revised": false,
-      "id": "a8a7e2e064546aed",
+      "id": "9603c0f47cf05cca",
       "reviewPriority": "A",
       "batchSafe": true
     }
   ],
   "seen": [
-    "646b3e917024cf17",
-    "aae571bfaafd112d",
-    "31b7d4f1bee11201",
-    "0f87bc11c02a7aba",
-    "0f1e1d74a32bd64d",
-    "5ed8cf095bc3ada7",
     "621b8cdb9aee7b57",
     "fa6233089f9f8e12",
     "72ba2dc4a719a4b4",
@@ -1562,7 +1556,13 @@
     "3d4e372d821f4258",
     "ce33409ca6d1cabe",
     "d12b3302a888433f",
-    "a8a7e2e064546aed"
+    "a8a7e2e064546aed",
+    "333eb47c0951daac",
+    "d6c6a9bd2ca6dcac",
+    "99246442ece6994f",
+    "1eaaa4e9bb2fe8f6",
+    "2e953a3a2ee9ad9a",
+    "9603c0f47cf05cca"
   ],
   "focusSlots": [
     "2026-12-16T16:00:00+08:00",
