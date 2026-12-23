@@ -1,0 +1,99 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261223t1714z",
+  "windowStart": "2026-12-23T16:13:00+00:00",
+  "windowEnd": "2026-12-23T17:14:00+00:00",
+  "publishedAt": "2026-12-23T17:14:18.014806+00:00",
+  "label": "12月24日 01:14",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 1,
+    "C": 3
+  },
+  "total": 4,
+  "story_ids": [
+    "brief-6a6763d36c90f7bd",
+    "brief-2b2462488fb98ced",
+    "brief-172b42babdbafe5f",
+    "brief-f33cb31c0f830f24"
+  ],
+  "stories": [
+    {
+      "title": "三星预告可防沸水溢出的新型电磁灶",
+      "summary": "The Verge于2026年12月报道，三星在CES 2027开幕前预告一款新型电磁灶。其防溢传感器通过检测水接近沸腾时的振动变化自动降低火力，无需持续看锅；该功能仅支持装水锅具，不适用于其他食材。新品还支持双烹饪区同步控制。",
+      "source": "The Verge",
+      "channel": "商业与企业",
+      "region": "全球",
+      "id": "brief-6a6763d36c90f7bd",
+      "url": "https://www.theverge.com/tech/1062091/samsung-induction-cooktop-ces-boiling-alert-sensor-vibration",
+      "level": "C",
+      "crossWindow": false,
+      "reportedAt": "2026-12-23T16:46:55+00:00",
+      "sources": [
+        {
+          "label": "The Verge",
+          "url": "https://www.theverge.com/tech/1062091/samsung-induction-cooktop-ces-boiling-alert-sensor-vibration"
+        }
+      ]
+    },
+    {
+      "title": "人工神经元以电子桥连接两个活体神经网络",
+      "summary": "Tech Xplore于2026年12月报道，韩国科学技术院（KAIST）研究人员用基于晶体管的人工神经元连接两个独立的生物神经网络，使其与活体神经元实时交换电信号并同步放电。该系统可像生物神经元一样传递和调节信号，无需依赖外部计算机。",
+      "source": "Tech Xplore",
+      "channel": "科学与前沿技术",
+      "region": "韩国",
+      "id": "brief-2b2462488fb98ced",
+      "url": "https://techxplore.com/news/2026-12-electronic-bridge-links-neural-networks.html",
+      "level": "B",
+      "crossWindow": false,
+      "reportedAt": "2026-12-23T16:40:06+00:00",
+      "sources": [
+        {
+          "label": "Tech Xplore",
+          "url": "https://techxplore.com/news/2026-12-electronic-bridge-links-neural-networks.html"
+        }
+      ]
+    },
+    {
+      "title": "AWS Quick推出对话式BI仪表板迁移功能",
+      "summary": "AWS机器学习博客于2026年12月介绍Quick内置的BI迁移技能，可将Tableau或Power BI仪表板重建为Quick Sight分析。用户上传文件或选择已连接账户中的内容、批准迁移计划后，即可获得可用分析及迁移报告，列明已迁移、近似处理和待完成项目。",
+      "source": "AWS Machine Learning Blog",
+      "channel": "人工智能与软件",
+      "region": "全球",
+      "id": "brief-172b42babdbafe5f",
+      "url": "https://aws.amazon.com/blogs/machine-learning/centralize-your-dashboards-in-aws-quick-with-agentic-bi-migration/",
+      "level": "C",
+      "crossWindow": false,
+      "reportedAt": "2026-12-23T16:21:50+00:00",
+      "sources": [
+        {
+          "label": "AWS Machine Learning Blog",
+          "url": "https://aws.amazon.com/blogs/machine-learning/centralize-your-dashboards-in-aws-quick-with-agentic-bi-migration/"
+        }
+      ]
+    },
+    {
+      "title": "波普留在英格兰队参加对南非余下测试赛",
+      "summary": "Channel NewsAsia于2026年12月23日报道，英格兰与威尔士板球委员会确认，奥利·波普将留在英格兰测试赛阵容，参加对南非系列赛的余下比赛。他原属英格兰雄狮队，因一线队伤病与疾病被调来担任击球替补；英格兰首场测试赛以218分优势获胜。",
+      "source": "Channel NewsAsia",
+      "channel": "社会、文化与公共政策",
+      "region": "南非",
+      "id": "brief-f33cb31c0f830f24",
+      "url": "https://www.channelnewsasia.com/sport/pope-stays-behind-bolster-england-squad-6734536",
+      "level": "C",
+      "crossWindow": true,
+      "reportedAt": "2026-12-23T15:24:36+00:00",
+      "sources": [
+        {
+          "label": "Channel NewsAsia",
+          "url": "https://www.channelnewsasia.com/sport/pope-stays-behind-bolster-england-squad-6734536"
+        }
+      ]
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 4
+  }
+}
