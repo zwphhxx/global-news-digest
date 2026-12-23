@@ -1,0 +1,80 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261223t0214z",
+  "windowStart": "2026-12-23T01:14:00+00:00",
+  "windowEnd": "2026-12-23T02:14:00+00:00",
+  "publishedAt": "2026-12-23T02:14:08.781827+00:00",
+  "label": "12月23日 10:14",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 1,
+    "C": 2
+  },
+  "total": 3,
+  "story_ids": [
+    "brief-af05a09bbc17e737",
+    "brief-8dfd225e3afaacaf",
+    "brief-e702e41132f0761d"
+  ],
+  "stories": [
+    {
+      "title": "麦克戴维夫妇宣布将迎来首个孩子",
+      "summary": "加拿大广播公司2026年12月23日报道，NHL埃德蒙顿油人队队长康纳·麦克戴维与妻子劳伦周二在社交媒体宣布将迎来首个孩子。两人于2024年在安大略省结婚；麦克戴维目前已进入个人第12个NHL赛季。",
+      "source": "加拿大广播公司（CBC）",
+      "channel": "社会、文化与公共政策",
+      "region": "北美",
+      "id": "brief-af05a09bbc17e737",
+      "url": "https://www.cbc.ca/news/canada/edmonton/edmonton-oilers-connor-mcdavid-lauren-child-9.7472724?cmp=rss",
+      "level": "C",
+      "crossWindow": false,
+      "reportedAt": "2026-12-23T01:48:28+00:00",
+      "sources": [
+        {
+          "label": "加拿大广播公司（CBC）",
+          "url": "https://www.cbc.ca/news/canada/edmonton/edmonton-oilers-connor-mcdavid-lauren-child-9.7472724?cmp=rss"
+        }
+      ]
+    },
+    {
+      "title": "新方法可在三维物体表面精确绘制亲水与疏水区域",
+      "summary": "Phys.org于2026年12月23日报道，研究人员开发出一种在3D打印物体上精确构建亲水和疏水区域的方法，所得表面耐用并显著提升集水效率。该技术有望用于雾气取水，以及其他需要精细控制液体流动的应用。",
+      "source": "Phys.org",
+      "channel": "科学与前沿技术",
+      "region": "全球",
+      "id": "brief-8dfd225e3afaacaf",
+      "url": "https://phys.org/news/2026-12-method-patterns-repelling-zones-3d.html",
+      "level": "B",
+      "crossWindow": false,
+      "reportedAt": "2026-12-23T01:20:01+00:00",
+      "sources": [
+        {
+          "label": "Phys.org",
+          "url": "https://phys.org/news/2026-12-method-patterns-repelling-zones-3d.html"
+        }
+      ]
+    },
+    {
+      "title": "Zuora借助生产轨迹与强化学习提升AI事故分诊召回率",
+      "summary": "AWS机器学习博客2026年12月23日介绍，Zuora将值班事故分诊代理迁移至开放权重模型Qwen3.6-27B，并利用生产轨迹、AgentCore优化及SageMaker多轮强化学习，使线上P2事故召回率由45.3%升至93.3%，无需人工标注数据。",
+      "source": "AWS Machine Learning Blog",
+      "channel": "人工智能与软件",
+      "region": "全球",
+      "id": "brief-e702e41132f0761d",
+      "url": "https://aws.amazon.com/blogs/machine-learning/zuora-closes-the-agent-optimization-loop-turning-production-traces-for-agentic-rl-with-amazon-bedrock-agentcore-and-amazon-sagemaker-ai/",
+      "level": "C",
+      "crossWindow": true,
+      "reportedAt": "2026-12-22T23:26:22+00:00",
+      "sources": [
+        {
+          "label": "AWS Machine Learning Blog",
+          "url": "https://aws.amazon.com/blogs/machine-learning/zuora-closes-the-agent-optimization-loop-turning-production-traces-for-agentic-rl-with-amazon-bedrock-agentcore-and-amazon-sagemaker-ai/"
+        }
+      ]
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 3
+  }
+}
