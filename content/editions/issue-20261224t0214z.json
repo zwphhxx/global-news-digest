@@ -1,0 +1,61 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261224t0214z",
+  "windowStart": "2026-12-24T01:14:00+00:00",
+  "windowEnd": "2026-12-24T02:14:00+00:00",
+  "publishedAt": "2026-12-24T02:14:10.537821+00:00",
+  "label": "12月24日 10:14",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 1,
+    "C": 1
+  },
+  "total": 2,
+  "story_ids": [
+    "brief-1ff284e6aed49df7",
+    "brief-e9de73f7f78de208"
+  ],
+  "stories": [
+    {
+      "title": "西澳牧场三姐妹圣诞盼雨",
+      "summary": "据ABC News 12月24日报道，西澳大利亚皮尔巴拉Yarrie牧场的三姐妹向圣诞老人许愿，希望降雨让家中干旱牧场返青、河流恢复流淌。她们还以当地尖刺草制作圣诞树，用金属丝和圣诞眼镜装饰牛犊，并与家人及留守员工共度节日。",
+      "source": "ABC News",
+      "channel": "社会、文化与公共政策",
+      "region": "大洋洲",
+      "id": "brief-1ff284e6aed49df7",
+      "url": "https://www.abc.net.au/news/2026-12-24/rain-tops-christmas-wish-list-pilbara-cattle-statiom/107527858",
+      "level": "C",
+      "crossWindow": false,
+      "reportedAt": "2026-12-24T01:44:42+00:00",
+      "sources": [
+        {
+          "label": "ABC News",
+          "url": "https://www.abc.net.au/news/2026-12-24/rain-tops-christmas-wish-list-pilbara-cattle-statiom/107527858"
+        }
+      ]
+    },
+    {
+      "title": "奥尔特曼提议设立美国联邦AI安全机构",
+      "summary": "据TechCrunch 12月23日报道，OpenAI首席执行官萨姆·奥尔特曼提议美国设立新的联邦机构，防范人工智能危害并保障公众受益。他主张监管聚焦最先进实验室及可能造成灾难性损害的系统，以共同能力上限和安全案例要求约束其发展，最终限制AI相对人类的智能水平。",
+      "source": "TechCrunch",
+      "channel": "人工智能与软件",
+      "region": "美国",
+      "id": "brief-e9de73f7f78de208",
+      "url": "https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/",
+      "level": "B",
+      "crossWindow": true,
+      "reportedAt": "2026-12-23T22:19:38+00:00",
+      "sources": [
+        {
+          "label": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/"
+        }
+      ]
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 2
+  }
+}
