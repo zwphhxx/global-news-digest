@@ -1,63 +1,75 @@
 {
   "test": false,
-  "batch": "51632014792",
+  "batch": "51641447195",
   "leads": [
     {
+      "feed": "phys",
+      "url": "https://phys.org/news/2026-12-europe-lovehate-relationship-foie-gras.html",
+      "title": "Europe's love‑hate relationship with foie gras and why it's still on the Christmas menu",
+      "published": "2026-12-24T18:00:04+00:00",
+      "revised": false,
+      "id": "547a50bd0ba58837",
+      "reviewPriority": "A",
+      "batchSafe": true
+    },
+    {
+      "feed": "bbc-health",
+      "url": "https://www.bbc.co.uk/news/articles/c3grry28wkkzo?at_medium=RSS&at_campaign=rss",
+      "title": "'It's so nice to see them smile' - the staff making Christmas special for children in hospital",
+      "published": "2026-12-24T17:34:32+00:00",
+      "revised": false,
+      "id": "77a1462dd79a7bc7",
+      "reviewPriority": "A",
+      "batchSafe": true
+    },
+    {
       "feed": "france24",
-      "url": "https://www.france24.com/en/video/20261224-ukraine-is-there-any-chance-of-an-extension-to-the-ceasefire",
-      "title": "Ukraine: Is there any chance of an extension to the ceasefire?",
-      "published": "2026-12-24T17:01:11+00:00",
+      "url": "https://www.france24.com/en/video/20261224-christmas-what-do-ukrainians-and-russians-think-about-the-truce",
+      "title": "Christmas: What do Ukrainians and Russians think about the truce?",
+      "published": "2026-12-24T17:15:11+00:00",
       "revised": false,
-      "id": "0b7d4f9705f9ad93",
+      "id": "7eee39a5bda2c69a",
       "reviewPriority": "A",
       "batchSafe": true
     },
     {
-      "feed": "mit-ai",
-      "url": "https://news.mit.edu/2026/mit-cop31-progress-beyond-negotiating-table-1224",
-      "title": "MIT at COP31: Progress beyond the negotiating table",
-      "published": "2026-12-24T16:40:00+00:00",
-      "revised": false,
-      "id": "a5cd8b4c35bb8569",
-      "reviewPriority": "A",
-      "batchSafe": true
+      "feed": "bbc-world",
+      "url": "https://www.bbc.co.uk/news/articles/cmvggevxrdzno?at_medium=RSS&at_campaign=rss",
+      "title": "Zelensky and Putin say truce largely holding as Ukraine and allies call for extension",
+      "published": "2026-12-24T17:14:35+00:00",
+      "revised": true,
+      "id": "e97e18296ac8f536",
+      "reviewPriority": "A"
     },
     {
-      "feed": "guardian-technology",
-      "url": "https://www.theguardian.com/technology/2026/dec/24/netherlands-dutch-court-bans-meta-smart-glasses-sales-privacy-concerns",
-      "title": "Dutch court bans sale of Meta smart glasses over personal privacy concerns",
-      "published": "2026-12-24T14:01:14+00:00",
+      "feed": "guardian-science",
+      "url": "https://www.theguardian.com/society/2026/dec/24/httpsviewergutoolscoukpreviewsociety2026dec24public-warning-needed-as-vulnerable-people-turn-to-ai-chatbots-says-mind",
+      "title": "Public warning needed as vulnerable people turn to AI chatbots, says Mind",
+      "published": "2026-12-24T17:00:28+00:00",
       "revised": false,
-      "id": "ac09e840ac40826f",
+      "id": "02121c2cbe8f3e29",
+      "reviewPriority": "A"
+    },
+    {
+      "feed": "france24-es",
+      "url": "https://www.france24.com/es/am%C3%A9rica-latina/20261224-navidad-antes-de-tiempo-en-brasil-los-trabajadores-tienen-ahora-derecho-a-dos-d%C3%ADas-de-descanso-a-la-semana",
+      "title": "Navidad antes de tiempo en Brasil: los trabajadores tienen ahora derecho a dos días de descanso a la semana",
+      "published": "2026-12-24T16:49:19+00:00",
+      "revised": false,
+      "id": "abb55ffc34bb8c6e",
       "reviewPriority": "A"
     },
     {
       "feed": "techcrunch",
-      "url": "https://techcrunch.com/2026/12/24/dutch-court-bans-sale-of-meta-pervert-glasses-citing-public-privacy-risks/",
-      "title": "Dutch court bans sale of Meta ‘pervert glasses’ citing public privacy risks",
-      "published": "2026-12-24T13:45:26+00:00",
+      "url": "https://techcrunch.com/2026/12/24/roblox-to-pay-75m-to-settle-texas-child-safety-lawsuit/",
+      "title": "Roblox to pay $75M to settle Texas child safety lawsuit",
+      "published": "2026-12-24T15:40:17+00:00",
       "revised": false,
-      "id": "eee9b0780fa8f195",
-      "reviewPriority": "A"
-    },
-    {
-      "feed": "verge",
-      "url": "https://www.theverge.com/tech/1062676/meta-glasses-ban-sales-court-netherlands",
-      "title": "Meta ordered to stop selling smart glasses in the Netherlands",
-      "published": "2026-12-24T12:34:55+00:00",
-      "revised": false,
-      "id": "f316dda5f9c36a5e",
+      "id": "6e74df99a0d51459",
       "reviewPriority": "A"
     }
   ],
   "seen": [
-    "6df47d4b1065ee73",
-    "11fa08c9b1c6bbe0",
-    "db6fe96a1ac53da7",
-    "edcf018624a16942",
-    "899adcaf405156b0",
-    "785b0aba9e783ed0",
-    "20d96da785855800",
     "b0bc938d9fa565f4",
     "7f901abc3cfaca4e",
     "e915272ec56d26c3",
@@ -1550,7 +1562,14 @@
     "a5cd8b4c35bb8569",
     "ac09e840ac40826f",
     "eee9b0780fa8f195",
-    "f316dda5f9c36a5e"
+    "f316dda5f9c36a5e",
+    "547a50bd0ba58837",
+    "77a1462dd79a7bc7",
+    "7eee39a5bda2c69a",
+    "e97e18296ac8f536",
+    "02121c2cbe8f3e29",
+    "abb55ffc34bb8c6e",
+    "6e74df99a0d51459"
   ],
   "focusSlots": [
     "2026-12-16T16:00:00+08:00",
