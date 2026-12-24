@@ -1,0 +1,99 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261224t0013z",
+  "windowStart": "2026-12-23T23:14:00+00:00",
+  "windowEnd": "2026-12-24T00:13:00+00:00",
+  "publishedAt": "2026-12-24T00:13:42.371552+00:00",
+  "label": "12月24日 08:13",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 1,
+    "C": 3
+  },
+  "total": 4,
+  "story_ids": [
+    "brief-6c60bc4d4c641e9d",
+    "brief-4625cb8d90909554",
+    "brief-74666e166cc6268b",
+    "brief-69a10536a2b6ea78"
+  ],
+  "stories": [
+    {
+      "title": "HPE以AWS Quick构建多云成本自助查询平台",
+      "summary": "AWS机器学习博客披露（原文未注明发布日期），HPE在AWS Quick上建立AI语义层，使员工可用自然语言查询多云成本。平台管理700多个数据集和1500多个账户，连接80多个数据源，并以10多个Quick Topics支持跨数据集问答。",
+      "source": "AWS Machine Learning Blog",
+      "channel": "人工智能与软件",
+      "region": "美国",
+      "id": "brief-6c60bc4d4c641e9d",
+      "url": "https://aws.amazon.com/blogs/machine-learning/how-hewlett-packard-enterprise-hpe-built-multicloud-financial-management-with-aws-quick/",
+      "level": "C",
+      "crossWindow": false,
+      "reportedAt": "2026-12-23T23:54:25+00:00",
+      "sources": [
+        {
+          "label": "AWS Machine Learning Blog",
+          "url": "https://aws.amazon.com/blogs/machine-learning/how-hewlett-packard-enterprise-hpe-built-multicloud-financial-management-with-aws-quick/"
+        }
+      ]
+    },
+    {
+      "title": "索菲娅·威尔逊将离开波特兰荆棘女足",
+      "summary": "CNA于2026年12月23日报道，美国前锋索菲娅·威尔逊不会出战波特兰荆棘2027赛季，结束六年效力。她119次出场攻入63球，曾获2022年NWSL最有价值球员及2023年金靴，2026年贡献15球和5次助攻。",
+      "source": "CNA",
+      "channel": "社会、文化与公共政策",
+      "region": "美国",
+      "id": "brief-4625cb8d90909554",
+      "url": "https://www.channelnewsasia.com/sport/us-forward-wilson-leave-portland-thorns-6735016",
+      "level": "C",
+      "crossWindow": true,
+      "reportedAt": "2026-12-23T22:44:36+00:00",
+      "sources": [
+        {
+          "label": "CNA",
+          "url": "https://www.channelnewsasia.com/sport/us-forward-wilson-leave-portland-thorns-6735016"
+        }
+      ]
+    },
+    {
+      "title": "伍兹将凭生涯奖金豁免参加2027年美巡赛",
+      "summary": "CNA于2026年12月23日报道，泰格·伍兹将使用前25名生涯奖金豁免参加2027年美巡赛，以终身会员优先资格失效后获得更多参赛机会。伍兹拥有82场美巡赛冠军，明年可参加四大赛中的三项，但不包括美国公开赛。",
+      "source": "CNA",
+      "channel": "社会、文化与公共政策",
+      "region": "美国",
+      "id": "brief-74666e166cc6268b",
+      "url": "https://www.channelnewsasia.com/sport/woods-use-career-money-exemption-pga-tour-access-in-2027-6735006",
+      "level": "C",
+      "crossWindow": true,
+      "reportedAt": "2026-12-23T22:41:32+00:00",
+      "sources": [
+        {
+          "label": "CNA",
+          "url": "https://www.channelnewsasia.com/sport/woods-use-career-money-exemption-pga-tour-access-in-2027-6735006"
+        }
+      ]
+    },
+    {
+      "title": "MIT以偏振激元无损读取单原子量子态",
+      "summary": "MIT News于2026年12月23日报道，该校物理学家利用光与物质混合的偏振激元，在不直接照射原子的情况下读取其量子态。测量耗时数十微秒，速度较常规方法快逾100倍，或加快未来量子计算机的量子比特读出。",
+      "source": "MIT News",
+      "channel": "科学与前沿技术",
+      "region": "美国",
+      "id": "brief-69a10536a2b6ea78",
+      "url": "https://news.mit.edu/2026/physicists-use-light-to-see-atom-without-illuminating-it-1223",
+      "level": "B",
+      "crossWindow": true,
+      "reportedAt": "2026-12-23T17:30:00+00:00",
+      "sources": [
+        {
+          "label": "MIT News",
+          "url": "https://news.mit.edu/2026/physicists-use-light-to-see-atom-without-illuminating-it-1223"
+        }
+      ]
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 4
+  }
+}
