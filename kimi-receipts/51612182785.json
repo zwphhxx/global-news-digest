@@ -1,0 +1,94 @@
+{
+  "batch": "51612182785",
+  "leads": {
+    "b11a7895da3e9558": {
+      "lane": "source_review",
+      "tier": "T1",
+      "attempts": 1,
+      "nextAt": "2026-12-24T15:44:00.363684+00:00",
+      "status": "retry",
+      "reason": "original_or_editorial_hold"
+    },
+    "319263160f178b3e": {
+      "lane": "priority",
+      "tier": "T1",
+      "attempts": 1,
+      "nextAt": "2026-12-24T15:44:00.363684+00:00",
+      "copyVersion": 2,
+      "status": "retry",
+      "reason": "missing_official"
+    },
+    "a44f49d9933997f0": {
+      "lane": "strict",
+      "tier": "T1",
+      "attempts": 1,
+      "nextAt": "2026-12-24T15:44:00.363684+00:00",
+      "copyVersion": 2,
+      "status": "retry",
+      "reason": "missing_official"
+    },
+    "8c02019e8d7d553e": {
+      "lane": "priority",
+      "tier": "T1",
+      "attempts": 1,
+      "nextAt": "2026-12-24T15:44:00.363684+00:00",
+      "copyVersion": 2,
+      "status": "retry",
+      "reason": "missing_official"
+    },
+    "28de74f6b0204bad": {
+      "lane": "strict",
+      "tier": "T2"
+    },
+    "5e1b8af75164c746": {
+      "lane": "source_review",
+      "tier": "T1",
+      "attempts": 1,
+      "nextAt": "2026-12-24T15:44:00.363684+00:00",
+      "status": "retry",
+      "reason": "original_or_editorial_hold"
+    },
+    "80104d7ce3920086": {
+      "lane": "source_review",
+      "tier": "T1"
+    },
+    "ff0eb97ee9cb35db": {
+      "lane": "priority",
+      "tier": "T1"
+    },
+    "719c41803acbe3e3": {
+      "lane": "priority",
+      "tier": "T0"
+    },
+    "ad100861fbff2dd1": {
+      "lane": "strict",
+      "tier": "T0"
+    },
+    "focus-5fcb042aa77f3d49": {}
+  },
+  "focus": {
+    "attempts": 1,
+    "leads": [
+      {
+        "url": "https://news.mit.edu/2026/mit-engineers-turn-plastic-waste-into-food-ingredients-1224",
+        "title": "MIT engineers turn plastic waste into food ingredients",
+        "published": "2026-12-24T10:00:00+00:00",
+        "feed": "mit-news",
+        "id": "focus-5fcb042aa77f3d49",
+        "reviewPriority": "A"
+      }
+    ],
+    "missingRegions": [
+      "Asia Pacific and Chinese-language",
+      "Europe and Americas",
+      "Africa and Middle East"
+    ],
+    "status": "retry",
+    "reason": "partial_region_sources",
+    "nextAt": "2026-12-24T15:49:00.363684+00:00",
+    "slots": [
+      "2026-12-24T23:00:00+08:00"
+    ]
+  },
+  "checkedAt": "2026-12-24T15:14:00.363684+00:00"
+}
