@@ -15,10 +15,11 @@
       "attempts": 1,
       "nextAt": "2026-12-24T01:27:06.174728+00:00",
       "copyVersion": 2,
-      "status": "awaiting_public_readback",
+      "status": "published",
       "storyId": "major-05cb191151e0a6a256c2",
       "issue": "issue-20261224t0058z",
-      "dispatchAt": "2026-12-24T00:57:06.174728+00:00"
+      "dispatchAt": "2026-12-24T00:57:06.174728+00:00",
+      "delaySeconds": 3480
     },
     "680523685b50fade": {
       "lane": "source_review",
@@ -50,5 +51,5 @@
     }
   },
   "focus": {},
-  "checkedAt": "2026-12-24T00:57:06.174728+00:00"
+  "checkedAt": "2026-12-24T01:14:53.902454+00:00"
 }
