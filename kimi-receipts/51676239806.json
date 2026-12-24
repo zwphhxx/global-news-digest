@@ -24,7 +24,7 @@
       "attempts": 1,
       "nextAt": "2026-12-24T22:44:15.595695+00:00",
       "copyVersion": 2,
-      "status": "dispatch_pending",
+      "status": "awaiting_public_readback",
       "storyId": "major-178fd44739dc7088e0f7",
       "issue": "issue-20261224t2214z",
       "dispatchAt": "2026-12-24T22:14:15.595695+00:00"
@@ -96,5 +96,6 @@
       "tier": "T0"
     }
   },
-  "focus": {}
+  "focus": {},
+  "checkedAt": "2026-12-24T22:14:15.595695+00:00"
 }
