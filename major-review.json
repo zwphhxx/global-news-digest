@@ -1,30 +1,36 @@
 {
   "test": false,
-  "batch": "51662673068",
+  "batch": "51667895490",
   "leads": [
     {
-      "feed": "france24",
-      "url": "https://www.france24.com/en/europe/20261224-ukraine-russia-christmas-truce-largely-holding-despite-violations-reported-both-sides",
-      "title": "Ukraine, Russia say Christmas truce largely holding despite violations reported by both sides",
-      "published": "2026-12-24T19:54:09+00:00",
+      "feed": "australia-news",
+      "url": "https://www.abc.net.au/news/2026-12-25/kinshasa-congo-flooding/107536422",
+      "title": "At least 115 people killed in Congo during days of flooding",
+      "published": "2026-12-24T20:34:38+00:00",
       "revised": false,
-      "id": "a144df9fef2dc3df",
+      "id": "e1505a76a00ceacd",
+      "reviewPriority": "S"
+    },
+    {
+      "feed": "france24-es",
+      "url": "https://www.france24.com/es/video/20261224-estados-unidos-y-china-prorrogan-su-tregua-arancelaria-hasta-julio-de-2027",
+      "title": "Estados Unidos y China prorrogan su tregua arancelaria hasta julio de 2027",
+      "published": "2026-12-24T20:23:59+00:00",
+      "revised": false,
+      "id": "bba90d6fdca64e47",
       "reviewPriority": "A"
     },
     {
       "feed": "canada-news",
-      "url": "https://www.cbc.ca/news/world/democratic-republic-of-congo-flooding-capital-kinshasa-9.7474537?cmp=rss",
-      "title": "Flooding in Democratic Republic of Congo leaves at least 115 dead in capital of Kinshasa this week",
-      "published": "2026-12-24T19:48:49+00:00",
-      "revised": false,
-      "id": "08f95cbb5236098a",
-      "reviewPriority": "S"
+      "url": "https://www.cbc.ca/news/canada/christmas-weather-canada-us-9.7474197?cmp=rss",
+      "title": "Messy Christmas weather hits parts of Canada as storms, strong winds disrupt U.S. flights",
+      "published": "2026-12-24T20:22:54+00:00",
+      "revised": true,
+      "id": "2719062be3ebf04e",
+      "reviewPriority": "A"
     }
   ],
   "seen": [
-    "d4aecd9e7e233768",
-    "3f72ea331858e659",
-    "10275e25b81e7628",
     "9a3c9d978e4c275f",
     "9959c467125c959a",
     "0314d2290c952ccc",
@@ -1521,7 +1527,10 @@
     "58c1e28a8f75012a",
     "854b1b48a2420701",
     "a144df9fef2dc3df",
-    "08f95cbb5236098a"
+    "08f95cbb5236098a",
+    "e1505a76a00ceacd",
+    "bba90d6fdca64e47",
+    "2719062be3ebf04e"
   ],
   "focusSlots": [
     "2026-12-16T16:00:00+08:00",
