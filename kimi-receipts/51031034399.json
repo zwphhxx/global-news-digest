@@ -48,12 +48,14 @@
       "tier": "T1"
     },
     "39bbe5fefe002b8c": {
-      "lane": "source_review",
-      "tier": "T1"
+      "lane": "expired_routine",
+      "tier": "T1",
+      "status": "expired_routine"
     },
     "3fa7741f1a688370": {
-      "lane": "strict",
-      "tier": "T2"
+      "lane": "expired_routine",
+      "tier": "T2",
+      "status": "expired_routine"
     },
     "b414ac74433987ed": {
       "lane": "expired_routine",
@@ -66,5 +68,5 @@
     }
   },
   "focus": {},
-  "checkedAt": "2026-12-24T08:15:29.648340+00:00"
+  "checkedAt": "2026-12-24T09:15:40.682019+00:00"
 }
