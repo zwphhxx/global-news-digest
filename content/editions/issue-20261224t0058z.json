@@ -1,0 +1,71 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261224t0058z",
+  "publishedAt": "2026-12-24T00:58:04.572674+00:00",
+  "windowStart": "2026-12-24T00:13:00+00:00",
+  "windowEnd": "2026-12-24T00:58:00+00:00",
+  "label": "12月24日 08:58",
+  "counts": {
+    "S": 0,
+    "A": 1,
+    "B": 0,
+    "C": 0
+  },
+  "total": 1,
+  "story_ids": [
+    "major-05cb191151e0a6a256c2"
+  ],
+  "stories": [
+    {
+      "id": "major-05cb191151e0a6a256c2",
+      "title": "世卫组织维持新冠疫苗抗原建议，加拿大流感与新冠病例上升",
+      "summary": "世卫组织技术咨询组继续建议在新冠疫苗中使用单价LP.8.1抗原，并表示已获批疫苗仍能对重症和死亡提供高水平保护。CBC报道，加拿大流感与新冠检测阳性率分别为15.2 per cent和11.1 per cent，且仍呈上升趋势。",
+      "evidence": "世卫组织在最新磋商后维持单价LP.8.1抗原建议，同时允许采用能够产生强而广泛中和抗体反应或显示有效性的其他抗原与方法。CBC援引加拿大公共卫生署监测称，两类病毒感染仍呈上升趋势。",
+      "background": "CBC在加拿大节前呼吸道疾病报道中援引世卫组织更新，称现有疫苗成分仍能提供有效保护。报道还显示，魁北克急诊患者同比明显增加，阿尔伯塔近期新冠住院人数上升，部分卫生机构因此提示节日期间的医疗压力。",
+      "impactScope": "证据不能证明加拿大所有医院都将出现严重挤兑；医生表示季节性上升并非异常。流感是否已达峰仍待下一完整监测报告，新冠感染率何时回落也不确定。世卫组织建议属于全球疫苗成分指导，并非加拿大疫情预测。",
+      "channel": "医学与生命科学",
+      "region": "加拿大",
+      "level": "A",
+      "source": "世界卫生组织",
+      "url": "https://www.who.int/news/item/23-12-2026-update-to-covid-19-vaccine-composition",
+      "reportedAt": "2026-12-23T08:55:24+00:00",
+      "event": "2026-12-23",
+      "eventIdentity": {
+        "subject": "世界卫生组织",
+        "action": "维持新冠疫苗LP.8.1抗原建议",
+        "date": "2026-12-23",
+        "sourceUrl": "https://www.who.int/news/item/23-12-2026-update-to-covid-19-vaccine-composition"
+      },
+      "sources": [
+        {
+          "label": "世界卫生组织",
+          "url": "https://www.who.int/news/item/23-12-2026-update-to-covid-19-vaccine-composition"
+        },
+        {
+          "label": "CBC",
+          "url": "https://www.cbc.ca/news/health/christmas-holidays-flu-covid-19-hospitalizations-9.7471871?cmp=rss"
+        }
+      ],
+      "sections": [
+        {
+          "title": "新增事实",
+          "paragraphs": [
+            "世卫组织在最新磋商后维持单价LP.8.1抗原建议，同时允许采用能够产生强而广泛中和抗体反应或显示有效性的其他抗原与方法。CBC援引加拿大公共卫生署监测称，两类病毒感染仍呈上升趋势。"
+          ]
+        },
+        {
+          "title": "背景与边界",
+          "paragraphs": [
+            "CBC在加拿大节前呼吸道疾病报道中援引世卫组织更新，称现有疫苗成分仍能提供有效保护。报道还显示，魁北克急诊患者同比明显增加，阿尔伯塔近期新冠住院人数上升，部分卫生机构因此提示节日期间的医疗压力。",
+            "证据不能证明加拿大所有医院都将出现严重挤兑；医生表示季节性上升并非异常。流感是否已达峰仍待下一完整监测报告，新冠感染率何时回落也不确定。世卫组织建议属于全球疫苗成分指导，并非加拿大疫情预测。"
+          ]
+        }
+      ],
+      "crossWindow": true
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 1
+  }
+}
