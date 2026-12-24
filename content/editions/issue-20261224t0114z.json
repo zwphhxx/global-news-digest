@@ -1,0 +1,61 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261224t0114z",
+  "windowStart": "2026-12-24T00:58:00+00:00",
+  "windowEnd": "2026-12-24T01:14:00+00:00",
+  "publishedAt": "2026-12-24T01:14:10.654296+00:00",
+  "label": "12月24日 09:14",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 2,
+    "C": 0
+  },
+  "total": 2,
+  "story_ids": [
+    "brief-8762717e66c9bc00",
+    "brief-80b678c9793268fe"
+  ],
+  "stories": [
+    {
+      "title": "日本11月服务业生产者价格同比上涨3.7%",
+      "summary": "据CNA 12月24日报道，日本央行数据显示，11月服务业生产者价格指数同比上涨3.7%，低于10月的4.2%；10月涨幅为36年来最快。海运、租赁和酒店收费上涨是主要推动因素，企业持续面临运费与劳动力成本压力。",
+      "source": "CNA",
+      "channel": "宏观经济",
+      "region": "日本",
+      "id": "brief-8762717e66c9bc00",
+      "url": "https://www.channelnewsasia.com/business/japans-key-services-inflation-stays-elevated-in-november-6735121",
+      "level": "B",
+      "crossWindow": true,
+      "reportedAt": "2026-12-24T00:23:56+00:00",
+      "sources": [
+        {
+          "label": "CNA",
+          "url": "https://www.channelnewsasia.com/business/japans-key-services-inflation-stays-elevated-in-november-6735121"
+        }
+      ]
+    },
+    {
+      "title": "农田施用碎石可通过增强岩石风化吸收二氧化碳",
+      "summary": "Phys.org 12月24日介绍，增强岩石风化可将碎石用于农田碳移除：农民把粉碎的石灰石或玄武岩等硅酸盐岩石撒入田间，在调节土壤酸度、补充养分的同时，让岩石在风化分解过程中消耗大气中的二氧化碳。",
+      "source": "Phys.org",
+      "channel": "科学与前沿技术",
+      "region": "全球",
+      "id": "brief-80b678c9793268fe",
+      "url": "https://phys.org/news/2026-12-added-farm-fields-atmosphere-source.html",
+      "level": "B",
+      "crossWindow": true,
+      "reportedAt": "2026-12-23T23:20:02+00:00",
+      "sources": [
+        {
+          "label": "Phys.org",
+          "url": "https://phys.org/news/2026-12-added-farm-fields-atmosphere-source.html"
+        }
+      ]
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 2
+  }
+}
