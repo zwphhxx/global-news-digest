@@ -3,7 +3,12 @@
   "leads": {
     "73e3f60b9b0ceb74": {
       "lane": "priority",
-      "tier": "T1"
+      "tier": "T1",
+      "attempts": 1,
+      "nextAt": "2026-12-24T16:21:57.389095+00:00",
+      "copyVersion": 2,
+      "status": "retry",
+      "reason": "missing_official"
     },
     "f7b4b9cae4892208": {
       "lane": "priority",
@@ -47,5 +52,5 @@
     }
   },
   "focus": {},
-  "checkedAt": "2026-12-24T14:15:50.215057+00:00"
+  "checkedAt": "2026-12-24T15:51:57.389095+00:00"
 }
