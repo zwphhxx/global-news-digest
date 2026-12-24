@@ -1,0 +1,100 @@
+{
+  "batch": "51676239806",
+  "leads": {
+    "5330e1fa66f1f923": {
+      "lane": "priority",
+      "tier": "T1",
+      "attempts": 1,
+      "nextAt": "2026-12-24T22:44:15.595695+00:00",
+      "copyVersion": 2,
+      "status": "retry",
+      "reason": "missing_official"
+    },
+    "1e7fd736e8537c90": {
+      "lane": "priority",
+      "tier": "T1"
+    },
+    "63d119cc4b0c11c8": {
+      "lane": "priority",
+      "tier": "T1"
+    },
+    "178fd44739dc7088": {
+      "lane": "source_review",
+      "tier": "T1",
+      "attempts": 1,
+      "nextAt": "2026-12-24T22:44:15.595695+00:00",
+      "copyVersion": 2,
+      "status": "dispatch_pending",
+      "storyId": "major-178fd44739dc7088e0f7",
+      "issue": "issue-20261224t2214z",
+      "dispatchAt": "2026-12-24T22:14:15.595695+00:00"
+    },
+    "9f30e93418a2032d": {
+      "lane": "source_review",
+      "tier": "T1"
+    },
+    "09480bcd39bcb55a": {
+      "lane": "opinion_candidate",
+      "tier": "T1",
+      "status": "opinion_candidate"
+    },
+    "b71d30acd3676ab8": {
+      "lane": "priority",
+      "tier": "T1",
+      "attempts": 1,
+      "nextAt": "2026-12-24T22:44:15.595695+00:00",
+      "copyVersion": 2,
+      "status": "retry",
+      "reason": "missing_official"
+    },
+    "5e51795cb6e7204f": {
+      "lane": "source_review",
+      "tier": "T1"
+    },
+    "b7f51a0ae53a4413": {
+      "lane": "source_review",
+      "tier": "T1"
+    },
+    "03d344c8038a35e6": {
+      "lane": "strict",
+      "tier": "T1"
+    },
+    "f361be3d2753d044": {
+      "lane": "source_review",
+      "tier": "T1"
+    },
+    "5fd377f711472b3c": {
+      "lane": "source_review",
+      "tier": "T1"
+    },
+    "eb63b13aabb379f8": {
+      "lane": "source_review",
+      "tier": "T1"
+    },
+    "b11bea28d8049faa": {
+      "lane": "strict",
+      "tier": "T3"
+    },
+    "33e154471c26a3fb": {
+      "lane": "priority",
+      "tier": "T1"
+    },
+    "f5351db344cce8d4": {
+      "lane": "source_review",
+      "tier": "T1"
+    },
+    "a2d77140df8fd15b": {
+      "lane": "strict",
+      "tier": "T1"
+    },
+    "de8b1ed54f509748": {
+      "lane": "strict",
+      "tier": "T2"
+    },
+    "dc77bebb82328c29": {
+      "lane": "source_review",
+      "tier": "T0"
+    }
+  },
+  "focus": {}
+}
