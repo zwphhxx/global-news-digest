@@ -38,7 +38,12 @@
     },
     "28de74f6b0204bad": {
       "lane": "strict",
-      "tier": "T2"
+      "tier": "T2",
+      "attempts": 1,
+      "nextAt": "2026-12-24T16:21:57.389095+00:00",
+      "copyVersion": 2,
+      "status": "retry",
+      "reason": "no_readable_originals"
     },
     "5e1b8af75164c746": {
       "lane": "source_review",
@@ -50,11 +55,20 @@
     },
     "80104d7ce3920086": {
       "lane": "source_review",
-      "tier": "T1"
+      "tier": "T1",
+      "attempts": 1,
+      "nextAt": "2026-12-24T16:21:57.389095+00:00",
+      "status": "retry",
+      "reason": "original_or_editorial_hold"
     },
     "ff0eb97ee9cb35db": {
       "lane": "priority",
-      "tier": "T1"
+      "tier": "T1",
+      "attempts": 1,
+      "nextAt": "2026-12-24T16:21:57.389095+00:00",
+      "copyVersion": 2,
+      "status": "retry",
+      "reason": "missing_official"
     },
     "719c41803acbe3e3": {
       "lane": "priority",
@@ -64,10 +78,16 @@
       "lane": "strict",
       "tier": "T0"
     },
-    "focus-5fcb042aa77f3d49": {}
+    "focus-5fcb042aa77f3d49": {
+      "attempts": 1,
+      "nextAt": "2026-12-24T16:21:57.389095+00:00",
+      "copyVersion": 2,
+      "status": "held_insufficient_evidence",
+      "reason": "duplicate_exact_origin"
+    }
   },
   "focus": {
-    "attempts": 1,
+    "attempts": 2,
     "leads": [
       {
         "url": "https://news.mit.edu/2026/mit-engineers-turn-plastic-waste-into-food-ingredients-1224",
@@ -85,10 +105,10 @@
     ],
     "status": "retry",
     "reason": "partial_region_sources",
-    "nextAt": "2026-12-24T15:49:00.363684+00:00",
+    "nextAt": "2026-12-24T16:26:57.389095+00:00",
     "slots": [
       "2026-12-24T23:00:00+08:00"
     ]
   },
-  "checkedAt": "2026-12-24T15:14:00.363684+00:00"
+  "checkedAt": "2026-12-24T15:51:57.389095+00:00"
 }
