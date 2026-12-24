@@ -1,0 +1,531 @@
+{
+  "schema": "GLOBAL_VOICE_REPORT_V1",
+  "id": "voices-20261224t02z",
+  "editorialRulesVersion": "gnd-editorial-v1",
+  "windowStart": "2026-12-24T01:00:00+00:00",
+  "windowEnd": "2026-12-24T02:13:55+00:00",
+  "observedIds": [
+    "trend:AU:ana de armas",
+    "trend:AU:spacex",
+    "trend:AU:tree",
+    "https://news.ycombinator.com/item?id=51028780",
+    "https://news.ycombinator.com/item?id=51028871",
+    "https://news.ycombinator.com/item?id=51029028",
+    "https://news.ycombinator.com/item?id=51022963",
+    "https://news.ycombinator.com/item?id=51029680",
+    "https://news.ycombinator.com/item?id=51023153",
+    "https://news.ycombinator.com/item?id=51023871",
+    "https://news.ycombinator.com/item?id=51028795",
+    "https://news.ycombinator.com/item?id=51022690",
+    "https://ec.europa.eu/commission/presscorner/detail/en/mex_26_2921",
+    "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2920",
+    "https://ec.europa.eu/commission/presscorner/detail/en/fs_26_2919",
+    "https://ec.europa.eu/commission/presscorner/detail/en/fs_26_2918",
+    "https://ec.europa.eu/commission/presscorner/detail/en/fs_26_2917",
+    "https://ec.europa.eu/commission/presscorner/detail/en/fs_26_2916",
+    "https://ec.europa.eu/commission/presscorner/detail/en/fs_26_2915",
+    "https://ec.europa.eu/commission/presscorner/detail/en/read_26_2914",
+    "https://science.nasa.gov/blog/curiosity-blog-sols-5111-5124-rover-joyed-this-holiday-season-on-mars/",
+    "trend:baidu:山西化工厂爆炸致5人失联、1人轻伤",
+    "trend:baidu:山西新绛化工厂有二次爆炸风险",
+    "trend:baidu:“结婚22年两儿子非亲生”最新进展",
+    "trend:baidu:事关你的钱袋子！年底这些事抓紧做",
+    "trend:baidu:航拍山西运城爆炸化工厂现场画面",
+    "trend:baidu:今天是长津湖战役胜利76周年纪念日",
+    "trend:baidu:江苏一车辆高架飙车189km/h系谣言",
+    "trend:baidu:山西省、运城市领导连夜赶赴现场",
+    "trend:baidu:化工厂爆炸1公里外民房玻璃被震碎",
+    "trend:baidu:山西爆炸企业生产化学原料和化学制品",
+    "trend:baidu:行车记录仪录下山西化工厂爆炸瞬间",
+    "trend:US:jason momoa",
+    "trend:US:the night before",
+    "trend:US:zooey deschanel",
+    "trend:US:kai trump",
+    "trend:US:nba league pass",
+    "trend:US:magic",
+    "trend:US:nvidia news",
+    "trend:US:bruce willis",
+    "trend:US:white christmas",
+    "trend:US:grayson allen",
+    "trend:GB:nets vs spurs",
+    "trend:GB:kate moss",
+    "trend:GB:covid 19 vaccine",
+    "trend:GB:jonathan majors",
+    "trend:GB:kourtney kardashian",
+    "trend:GB:marine le pen",
+    "trend:GB:facundo herrera",
+    "trend:GB:paul giamatti",
+    "trend:GB:katie holmes",
+    "trend:GB:emily blunt",
+    "trend:JP:トヨタ 株価",
+    "trend:JP:ios",
+    "trend:JP:norad",
+    "trend:JP:ひき逃げ",
+    "trend:JP:今年イチバン聴いた歌 タイム テーブル",
+    "trend:JP:皇室典範",
+    "trend:JP:三国競艇",
+    "trend:JP:フィンランド 空軍",
+    "trend:JP:江端なつ美",
+    "trend:JP:信用金庫",
+    "trend:IN:आधार",
+    "trend:IN:gabit band",
+    "trend:IN:சொத்து",
+    "trend:IN:money",
+    "trend:BR:anne hathaway",
+    "trend:BR:avalanche",
+    "trend:BR:quina 7194",
+    "trend:BR:bucks x timberwolves",
+    "trend:BR:grizzlies x raptors",
+    "trend:BR:letícia spiller",
+    "trend:BR:knicks x jazz",
+    "trend:BR:ferrovia",
+    "trend:BR:lotofacil 3862",
+    "trend:BR:arthur",
+    "trend:HK:日本",
+    "trend:HK:高海寧",
+    "trend:TW:塞爾提克 對 拓荒者",
+    "trend:TW:熱火 對 公牛",
+    "trend:TW:美股 盤 後",
+    "trend:TW:老化",
+    "trend:TW:台 泥",
+    "trend:TW:籃網 對 馬刺",
+    "trend:TW:老鷹 對 活塞",
+    "trend:TW:76人 對 火箭",
+    "trend:TW:證券商",
+    "trend:TW:見晴懷古步道",
+    "trend:DE:magic – hornets",
+    "trend:DE:fortnite item shop",
+    "trend:DE:wwe",
+    "trend:DE:mathematiker",
+    "trend:DE:game of thrones",
+    "trend:DE:sprengstoff",
+    "trend:DE:united arab emirates",
+    "trend:FR:wizards – cavaliers",
+    "trend:FR:nick cannon",
+    "trend:FR:snap",
+    "trend:FR:lisieux",
+    "trend:FR:nets – spurs",
+    "trend:FR:enseignant",
+    "trend:FR:intermarché danone",
+    "trend:FR:gabriel attal",
+    "trend:FR:padel",
+    "trend:KR:넷플릭스",
+    "trend:KR:의령군",
+    "trend:KR:cj그룹",
+    "trend:KR:고현정",
+    "trend:KR:주주",
+    "trend:KR:원자력 잠수함",
+    "trend:KR:용인시",
+    "trend:MX:matías fernández",
+    "trend:MX:selección de fútbol de méxico",
+    "trend:MX:christian ebere",
+    "trend:MX:clima culiacan",
+    "trend:MX:knicks - jazz",
+    "trend:MX:cindy crawford",
+    "trend:MX:76ers - rockets",
+    "trend:MX:tobey maguire",
+    "trend:MX:starlink",
+    "trend:MX:heat - bulls",
+    "trend:CA:timberwolves vs bucks",
+    "trend:CA:jason momoa",
+    "trend:CA:the night before",
+    "trend:CA:somali refugees",
+    "trend:CA:bulls vs heat",
+    "trend:CA:gopro stock",
+    "trend:CA:nhl toronto maple leafs",
+    "trend:CA:dakota johnson",
+    "trend:CA:raptors vs grizzlies",
+    "trend:CA:trail blazers vs celtics",
+    "trend:SG:gdp per capita",
+    "trend:SG:sydney sweeney",
+    "trend:AU:holiday cyber security travel tips",
+    "trend:AU:the legend of zelda",
+    "trend:AU:king movie",
+    "trend:AU:zohran mamdani",
+    "trend:AU:christmas games",
+    "trend:AU:celtics vs trail blazers",
+    "trend:AU:heat vs bulls",
+    "trend:AU:magic vs hornets",
+    "trend:AU:tom holland",
+    "trend:AU:knicks vs jazz",
+    "https://news.ycombinator.com/item?id=51030873",
+    "https://news.ycombinator.com/item?id=51030851",
+    "https://news.ycombinator.com/item?id=51030446",
+    "https://news.ycombinator.com/item?id=51030392",
+    "trend:GB:heat vs bulls",
+    "trend:MX:horóscopo",
+    "trend:SG:manchester united f.c.",
+    "https://www.stats.gov.cn/sj/zxfb/202612/t20261223_1966146.html",
+    "trend:baidu:山西化工厂爆炸致5人失联1人轻伤",
+    "trend:baidu:高能同步辐射光源通过国家验收",
+    "trend:baidu:女子11年前农村结婚照走红",
+    "trend:baidu:持刀侵闯中国驻日使馆凶犯获刑18个月",
+    "trend:baidu:二手车商：燃油车客户都去买新能源了",
+    "trend:baidu:9岁男孩得知邻居爷爷去世：惊讶后哭了",
+    "trend:baidu:记者探访山西新绛化工厂爆炸现场",
+    "trend:baidu:山西运城一化工厂爆炸 已致2人死亡",
+    "trend:baidu:哭哭马已被羊羊羊包围",
+    "trend:baidu:刘德华演唱会唱嗨了忘记走位",
+    "at://did:plc:zpgmsa7eo63jbc57nd5gbr2c/app.bsky.feed.post/3n5ecbcb5vs2b",
+    "trend:US:love actually cast",
+    "trend:US:nuggets vs lakers",
+    "trend:US:anthropic shadow company ai",
+    "trend:US:alperen sengun",
+    "trend:US:kalen deboer dl coach hire",
+    "trend:US:amen thompson",
+    "trend:US:clima para amanhã",
+    "trend:US:kareem abdul-jabbar",
+    "trend:US:shai gilgeous-alexander",
+    "trend:US:keyshawn hall",
+    "trend:GB:bucks vs timberwolves",
+    "trend:GB:al pacino",
+    "trend:GB:white",
+    "trend:GB:knicks vs jazz",
+    "trend:JP:地震速報",
+    "trend:JP:日本経済新聞社",
+    "trend:JP:自信",
+    "trend:JP:競輪グランプリ",
+    "trend:JP:谷川 萌々子",
+    "trend:JP:愛媛 地震",
+    "trend:JP:地震 広島",
+    "trend:JP:指原 莉乃",
+    "trend:JP:停戦",
+    "trend:JP:hana hurry back again",
+    "trend:IN:nubra valley civilian airport",
+    "trend:IN:nets vs spurs",
+    "trend:IN:army",
+    "trend:IN:petrol price today",
+    "trend:IN:బస్సు",
+    "trend:IN:மாநகராட்சி",
+    "trend:IN:nirf ranking 2026",
+    "trend:IN:वस्तु एवं सेवा कर",
+    "trend:IN:delhi-ncr fog alert december 24",
+    "trend:IN:76ers vs rockets",
+    "trend:BR:kanu bahia",
+    "trend:BR:roberto carlos tem quantos anos",
+    "trend:BR:ministros governo lula",
+    "trend:BR:alexandre borges",
+    "trend:BR:ucla",
+    "trend:BR:apresentador de televisão",
+    "trend:BR:lucas rodrigues goias",
+    "trend:BR:suns x pacers",
+    "trend:BR:fort",
+    "trend:BR:venados fc",
+    "trend:HK:陳秀珠",
+    "trend:TW:請告訴我衛福部盤點71項單日手術解套舊保單理賠以及金管會預計明年推動新制的最新消息",
+    "trend:TW:信驊",
+    "trend:TW:紅包",
+    "trend:TW:南亞科",
+    "trend:TW:鵜鶘 對 雷霆",
+    "trend:TW:吳淡如",
+    "trend:TW:灰熊 對 暴龍",
+    "trend:TW:中磊",
+    "trend:TW:中華資安",
+    "trend:TW:王美惠",
+    "trend:FR:statistiques de match du joueur nets de brooklyn – spurs",
+    "trend:FR:76ers – rockets",
+    "trend:FR:heat – bulls",
+    "trend:KR:신현송",
+    "trend:MX:alianza",
+    "trend:MX:suns - pacers",
+    "trend:MX:vengadores doomsday",
+    "trend:MX:las nuevas desventuras de cliff booth",
+    "trend:MX:impuesto predial",
+    "trend:MX:sara carbonero",
+    "trend:MX:pelicans - thunder",
+    "trend:MX:voyager 1",
+    "trend:MX:explosion auto con pirotecnia",
+    "trend:CA:nutcracker montreal katy perry trudeau",
+    "trend:CA:alberta government data breach notification",
+    "trend:CA:mers coronavirus china",
+    "trend:CA:hugh grant",
+    "trend:CA:home alone cast",
+    "trend:CA:liam neeson",
+    "trend:CA:nba schedule",
+    "trend:CA:ottawa charge",
+    "trend:CA:zohran mamdani",
+    "trend:CA:pacers vs suns",
+    "trend:SG:hong kong",
+    "trend:ZA:daily lotto",
+    "trend:AU:coby white",
+    "trend:AU:ewan mcgregor",
+    "trend:AU:dustin poirier brain damage",
+    "trend:AU:suns vs pacers",
+    "trend:AU:fortescue china iron ore dispute",
+    "trend:AU:northern territory news",
+    "trend:AU:grizzlies vs raptors",
+    "trend:AU:tasmania",
+    "trend:AU:grayson allen",
+    "trend:AU:why harry grant joined titans",
+    "https://news.ycombinator.com/item?id=51025885",
+    "https://news.ycombinator.com/item?id=51026332",
+    "https://news.ycombinator.com/item?id=51028154",
+    "https://news.ycombinator.com/item?id=51027707",
+    "https://news.ycombinator.com/item?id=51025260",
+    "https://news.ycombinator.com/item?id=51028083",
+    "https://news.ycombinator.com/item?id=51028661",
+    "https://news.ycombinator.com/item?id=51031398",
+    "https://news.ycombinator.com/item?id=51026488",
+    "https://news.ycombinator.com/item?id=51028620",
+    "https://news.ycombinator.com/item?id=51029408",
+    "https://news.ycombinator.com/item?id=51027650",
+    "https://news.ycombinator.com/item?id=51030561",
+    "https://news.ycombinator.com/item?id=51025904"
+  ],
+  "coverage": {
+    "selectionVersion": 4,
+    "statements": 10,
+    "trends": 100,
+    "discussions": 22,
+    "sourcesRead": 38,
+    "sourcesTotal": 38,
+    "unavailable": [],
+    "sourceChecks": {
+      "un-sg": {
+        "status": "observed",
+        "observedAt": "2026-12-24T02:13:55+00:00",
+        "candidates": 0
+      },
+      "google": {
+        "status": "observed",
+        "observedAt": "2026-12-24T02:13:55+00:00",
+        "candidates": 4
+      },
+      "openai": {
+        "status": "observed",
+        "observedAt": "2026-12-24T02:13:55+00:00",
+        "candidates": 4
+      },
+      "fed": {
+        "status": "observed",
+        "observedAt": "2026-12-24T02:13:55+00:00",
+        "candidates": 0
+      },
+      "fed-policy": {
+        "status": "observed",
+        "observedAt": "2026-12-24T02:13:55+00:00",
+        "candidates": 0
+      },
+      "ecb": {
+        "status": "observed",
+        "observedAt": "2026-12-24T02:13:55+00:00",
+        "candidates": 0
+      },
+      "boj": {
+        "status": "observed",
+        "observedAt": "2026-12-24T02:13:55+00:00",
+        "candidates": 0
+      },
+      "statcan": {
+        "status": "observed",
+        "observedAt": "2026-12-24T02:13:55+00:00",
+        "candidates": 0
+      },
+      "un-geneva": {
+        "status": "observed",
+        "observedAt": "2026-12-24T02:13:55+00:00",
+        "candidates": 0
+      },
+      "eu": {
+        "status": "observed",
+        "observedAt": "2026-12-24T02:13:55+00:00",
+        "candidates": 10
+      },
+      "rbnz": {
+        "status": "observed",
+        "observedAt": "2026-12-24T02:13:55+00:00",
+        "candidates": 0
+      },
+      "unevoc": {
+        "status": "observed",
+        "observedAt": "2026-12-24T02:13:55+00:00",
+        "candidates": 0
+      },
+      "noaa": {
+        "status": "observed",
+        "observedAt": "2026-12-24T02:13:55+00:00",
+        "candidates": 0
+      },
+      "nasa": {
+        "status": "observed",
+        "observedAt": "2026-12-24T02:13:55+00:00",
+        "candidates": 10
+      },
+      "mfa": {
+        "status": "observed",
+        "observedAt": "2026-12-24T02:13:55+00:00",
+        "candidates": 1
+      },
+      "nbs": {
+        "status": "observed",
+        "observedAt": "2026-12-24T02:13:55+00:00",
+        "candidates": 1
+      },
+      "sse": {
+        "status": "observed",
+        "observedAt": "2026-12-24T02:13:55+00:00",
+        "candidates": 0
+      },
+      "trends-baidu": {
+        "status": "observed",
+        "observedAt": "2026-12-24T02:13:55+00:00",
+        "candidates": 19
+      },
+      "who": {
+        "status": "observed",
+        "observedAt": "2026-12-24T02:13:55+00:00",
+        "candidates": 0
+      },
+      "bsky-bruceandy.bsky.social": {
+        "status": "observed",
+        "observedAt": "2026-12-24T02:13:55+00:00",
+        "candidates": 2
+      },
+      "bsky-michaelstone.bsky.social": {
+        "status": "observed",
+        "observedAt": "2026-12-24T02:13:55+00:00",
+        "candidates": 0
+      },
+      "bsky-pkrugman.bsky.social": {
+        "status": "observed",
+        "observedAt": "2026-12-24T02:13:55+00:00",
+        "candidates": 0
+      },
+      "trends-US": {
+        "status": "observed",
+        "observedAt": "2026-12-24T02:13:55+00:00",
+        "candidates": 10
+      },
+      "trends-GB": {
+        "status": "observed",
+        "observedAt": "2026-12-24T02:13:55+00:00",
+        "candidates": 10
+      },
+      "trends-JP": {
+        "status": "observed",
+        "observedAt": "2026-12-24T02:13:55+00:00",
+        "candidates": 10
+      },
+      "trends-IN": {
+        "status": "observed",
+        "observedAt": "2026-12-24T02:13:55+00:00",
+        "candidates": 10
+      },
+      "trends-BR": {
+        "status": "observed",
+        "observedAt": "2026-12-24T02:13:55+00:00",
+        "candidates": 10
+      },
+      "trends-HK": {
+        "status": "observed",
+        "observedAt": "2026-12-24T02:13:55+00:00",
+        "candidates": 10
+      },
+      "trends-TW": {
+        "status": "observed",
+        "observedAt": "2026-12-24T02:13:55+00:00",
+        "candidates": 10
+      },
+      "trends-DE": {
+        "status": "observed",
+        "observedAt": "2026-12-24T02:13:55+00:00",
+        "candidates": 10
+      },
+      "trends-FR": {
+        "status": "observed",
+        "observedAt": "2026-12-24T02:13:55+00:00",
+        "candidates": 10
+      },
+      "trends-KR": {
+        "status": "observed",
+        "observedAt": "2026-12-24T02:13:55+00:00",
+        "candidates": 10
+      },
+      "trends-MX": {
+        "status": "observed",
+        "observedAt": "2026-12-24T02:13:55+00:00",
+        "candidates": 10
+      },
+      "trends-CA": {
+        "status": "observed",
+        "observedAt": "2026-12-24T02:13:55+00:00",
+        "candidates": 10
+      },
+      "trends-SG": {
+        "status": "observed",
+        "observedAt": "2026-12-24T02:13:55+00:00",
+        "candidates": 10
+      },
+      "trends-ZA": {
+        "status": "observed",
+        "observedAt": "2026-12-24T02:13:55+00:00",
+        "candidates": 10
+      },
+      "trends-AU": {
+        "status": "observed",
+        "observedAt": "2026-12-24T02:13:55+00:00",
+        "candidates": 10
+      },
+      "hn": {
+        "status": "observed",
+        "observedAt": "2026-12-24T02:13:55+00:00",
+        "candidates": 29
+      }
+    },
+    "followUps": 9,
+    "excludedNewsTopics": 0,
+    "mainlandSources": {
+      "国家统计局": {
+        "status": "ok",
+        "items": 1
+      },
+      "上海证券交易所": {
+        "status": "ok",
+        "items": 0
+      },
+      "百度热搜 · 中国大陆": {
+        "status": "ok",
+        "items": 19
+      }
+    },
+    "expandedLookback": true,
+    "shortlisted": 20,
+    "examined": 8,
+    "accepted": 1,
+    "searchRegions": []
+  },
+  "photo": null,
+  "sections": [
+    {
+      "kind": "statement",
+      "title": "2026年12月中旬流通领域重要生产资料市场价格变动情况",
+      "paragraphs": [
+        "国家统计局公开表示，据对全国流通领域 9 大类 50 种重要生产资料市场价格的监测显示， 2026 年 12 月中旬与 12 月上旬相比， 15 种产品价格上涨， 32 种下降， 3 种持平。"
+      ],
+      "sources": [
+        {
+          "label": "国家统计局",
+          "url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261223_1966146.html"
+        }
+      ],
+      "relatedNews": [],
+      "evidenceKeys": [
+        "e10afb9de629adc18924"
+      ],
+      "publicStatements": [
+        {
+          "key": "e10afb9de629adc18924",
+          "actor": "国家统计局",
+          "url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261223_1966146.html",
+          "sourcePublishedAt": "2026-12-24T01:30:00+00:00"
+        }
+      ],
+      "searchObservations": [],
+      "contentId": "voice--voices-20261224t02z-1",
+      "legacySection": 1
+    }
+  ],
+  "headline": "2026年12月中旬流通领域重要生产资料市场价格变动情况",
+  "summary": "国家统计局公开表示，据对全国流通领域 9 大类 50 种重要生产资料市场价格的监测显示， 2026 年 12 月中旬与 12 月上旬相比， 15 种产品价格上涨， 32 种下降， 3 种持平。",
+  "glossary": []
+}
