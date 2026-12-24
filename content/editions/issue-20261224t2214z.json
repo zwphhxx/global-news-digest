@@ -1,0 +1,67 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261224t2214z",
+  "publishedAt": "2026-12-24T22:14:59.180605+00:00",
+  "windowStart": "2026-12-24T21:13:00+00:00",
+  "windowEnd": "2026-12-24T22:14:00+00:00",
+  "label": "12月25日 06:14",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 0,
+    "C": 1
+  },
+  "total": 1,
+  "story_ids": [
+    "major-178fd44739dc7088e0f7"
+  ],
+  "stories": [
+    {
+      "id": "major-178fd44739dc7088e0f7",
+      "title": "苏格兰研究人员赴圣诞岛研究红蟹年度迁徙",
+      "summary": "据BBC报道，据英国广播公司（BBC）报道，苏格兰海洋科学协会研究人员夏洛特·威尔逊前往圣诞岛，研究当地红蟹的年度迁徙及气候变化影响。",
+      "channel": "科学与前沿技术",
+      "region": "圣诞岛",
+      "level": "C",
+      "source": "BBC",
+      "url": "https://www.bbc.co.uk/news/articles/c96228krg7leo?at_medium=RSS&at_campaign=rss",
+      "reportedAt": "2026-12-24T22:02:12.786000+00:00",
+      "event": "2026-12-24",
+      "sources": [
+        {
+          "label": "BBC",
+          "url": "https://www.bbc.co.uk/news/articles/c96228krg7leo?at_medium=RSS&at_campaign=rss"
+        }
+      ],
+      "evidence": "威尔逊已在苏格兰完成前期准备，随后抵达圣诞岛，并计划在当地停留至2027年春，研究红蟹迁徙和幼蟹发育。",
+      "eventIdentity": {
+        "subject": "夏洛特·威尔逊",
+        "action": "赴圣诞岛研究红蟹年度迁徙",
+        "date": "2026-12-24",
+        "sourceUrl": "https://www.bbc.co.uk/news/articles/c96228krg7leo?at_medium=RSS&at_campaign=rss"
+      },
+      "background": "圣诞岛红蟹每年从岛屿中部迁往海边繁殖。威尔逊表示，雨季会启动迁徙，她希望了解气温升高可能如何影响幼蟹。",
+      "impactScope": "报道主要介绍研究计划和个人圣诞安排，未提供研究结论或数据；迁徙延迟与厄尔尼诺的关系在文中仅被表述为可能原因。",
+      "sections": [
+        {
+          "title": "新增事实",
+          "paragraphs": [
+            "威尔逊已在苏格兰完成前期准备，随后抵达圣诞岛，并计划在当地停留至2027年春，研究红蟹迁徙和幼蟹发育。"
+          ]
+        },
+        {
+          "title": "背景与边界",
+          "paragraphs": [
+            "圣诞岛红蟹每年从岛屿中部迁往海边繁殖。威尔逊表示，雨季会启动迁徙，她希望了解气温升高可能如何影响幼蟹。",
+            "报道主要介绍研究计划和个人圣诞安排，未提供研究结论或数据；迁徙延迟与厄尔尼诺的关系在文中仅被表述为可能原因。"
+          ]
+        }
+      ],
+      "crossWindow": false
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 1
+  }
+}
