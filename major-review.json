@@ -1,42 +1,64 @@
 {
   "test": false,
-  "batch": "51515633739",
+  "batch": "51524451171",
   "leads": [
     {
-      "feed": "bbc-business",
-      "url": "https://www.bbc.co.uk/news/articles/cwr55m6j35r9o?at_medium=RSS&at_campaign=rss",
-      "title": "US and China agree to extend trade truce by six months",
-      "published": "2026-12-24T04:50:47+00:00",
-      "revised": true,
-      "id": "f580c1287f7eb1e5",
+      "feed": "guardian-money",
+      "url": "https://www.theguardian.com/money/2026/dec/24/biggest-drop-real-wages-since-liz-truss-economists-warn",
+      "title": "UK faces biggest drop in real wages since Liz Truss premiership, economists warn",
+      "published": "2026-12-24T06:00:53+00:00",
+      "revised": false,
+      "id": "3e4f9d531aab5249",
       "reviewPriority": "A"
     },
     {
-      "feed": "france24",
-      "url": "https://www.france24.com/en/asia-pacific/20261224-pakistani-airstrikes-kill-several-in-afghanistan-as-cross-border-fighting-escalates",
-      "title": "Pakistani airstrikes kill several in Afghanistan as cross-border fighting escalates",
-      "published": "2026-12-24T04:19:44+00:00",
+      "feed": "australia-news",
+      "url": "https://www.abc.net.au/news/2026-12-24/three-bodies-located-in-search-for-recreational-crayfish-boat/107535318",
+      "title": "Adult brothers missing as three children’s bodies found after 'absolute tragedy' off Tasmanian coast",
+      "published": "2026-12-24T05:31:49+00:00",
       "revised": false,
-      "id": "5af201025f75d8f9",
+      "id": "f8d0d92cda39a7fc",
       "reviewPriority": "S"
     },
     {
-      "feed": "verge",
-      "url": "https://www.theverge.com/transportation/1062349/tesla-first-autonomous-cybercab-private-delivery-austin-mkbhd-bet",
-      "title": "Tesla delivers first steering-wheel-less Cybercab to private buyer",
-      "published": "2026-12-23T21:09:22+00:00",
+      "feed": "bbc-world",
+      "url": "https://www.bbc.co.uk/news/articles/c9m228j70d4go?at_medium=RSS&at_campaign=rss",
+      "title": "Two-day Christmas ceasefire between Ukraine and Russia in force after heavy bombardment",
+      "published": "2026-12-24T05:21:40+00:00",
       "revised": false,
-      "id": "b1ced047a1e26a5c",
-      "reviewPriority": "A"
+      "id": "95b1e193f1cfa7f6",
+      "reviewPriority": "S"
+    },
+    {
+      "feed": "bbc-world-asia",
+      "url": "https://www.bbc.co.uk/news/articles/ckq66lg6p7e0o?at_medium=RSS&at_campaign=rss",
+      "title": "Singapore bus driver shot dead by police after dramatic chase on expressways",
+      "published": "2026-12-24T04:06:39+00:00",
+      "revised": true,
+      "id": "6b0c11a89842ea9c",
+      "reviewPriority": "S"
+    },
+    {
+      "feed": "france24-es",
+      "url": "https://www.france24.com/es/video/20261224-el-ni%C3%B1o-golpea-am%C3%A9rica-latina-graves-inundaciones-en-paraguay-y-ley-de-alivio-financiero-en-ecuador",
+      "title": "El Niño golpea América Latina: graves inundaciones en Paraguay y ley de alivio financiero en Ecuador",
+      "published": "2026-12-24T01:26:37+00:00",
+      "revised": false,
+      "id": "a1c6bf3d701eb0e6",
+      "reviewPriority": "S"
+    },
+    {
+      "feed": "openai",
+      "url": "https://openai.com/index/surprising-agent-behavior-in-eim1",
+      "title": "A sonnet for another machine: a report of surprising agent behavior in EIM-1",
+      "published": "2026-12-23T00:00:00+00:00",
+      "revised": false,
+      "id": "4fab33da78714cc2",
+      "reviewPriority": "A",
+      "batchSafe": true
     }
   ],
   "seen": [
-    "9db4b87f50d017a2",
-    "833d61436971bca5",
-    "cb74ae6f8d38ed15",
-    "d64610ad509faa01",
-    "cbbc78c334edb348",
-    "26c198d2b25344c0",
     "35acb8bb0659e3c8",
     "2f02edaa58fb95ed",
     "d37f3799908cefa7",
@@ -1530,7 +1552,13 @@
     "48cfbb05d28597ac",
     "f580c1287f7eb1e5",
     "5af201025f75d8f9",
-    "b1ced047a1e26a5c"
+    "b1ced047a1e26a5c",
+    "3e4f9d531aab5249",
+    "f8d0d92cda39a7fc",
+    "95b1e193f1cfa7f6",
+    "6b0c11a89842ea9c",
+    "a1c6bf3d701eb0e6",
+    "4fab33da78714cc2"
   ],
   "focusSlots": [
     "2026-12-16T16:00:00+08:00",
