@@ -1,0 +1,80 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261224t2113z",
+  "windowStart": "2026-12-24T20:36:00+00:00",
+  "windowEnd": "2026-12-24T21:13:00+00:00",
+  "publishedAt": "2026-12-24T21:13:52.888322+00:00",
+  "label": "12月25日 05:13",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 1,
+    "C": 2
+  },
+  "total": 3,
+  "story_ids": [
+    "brief-550148bee7522c10",
+    "brief-b95846e706c2f61a",
+    "brief-2f6150df54e09a5c"
+  ],
+  "stories": [
+    {
+      "title": "沙粒形状与成分可追溯搬运历程并补全地质记录",
+      "summary": "澳大利亚广播公司12月25日报道，阿德莱德大学研究人员通过沙粒形状、成分及锆石、金红石和磷灰石差异，追溯其经河流、风、冰川和海浪搬运的历史。部分沙粒已迁移数千公里，研究有望补足被侵蚀打断的地球地质记录。",
+      "source": "ABC News",
+      "channel": "科学与前沿技术",
+      "region": "大洋洲",
+      "id": "brief-550148bee7522c10",
+      "url": "https://www.abc.net.au/news/2026-12-25/study-finds-earth-s-history-preserved-in-sand/107523468",
+      "level": "C",
+      "crossWindow": false,
+      "reportedAt": "2026-12-24T20:56:17+00:00",
+      "sources": [
+        {
+          "label": "ABC News",
+          "url": "https://www.abc.net.au/news/2026-12-25/study-finds-earth-s-history-preserved-in-sand/107523468"
+        }
+      ]
+    },
+    {
+      "title": "接头故障致国际空间站冷却泵更换延期",
+      "summary": "英国广播公司12月24日报道，阿尼尔·梅农与乔舒亚·库特里克出舱更换国际空间站故障冷却泵，但四条氨管路中一条接头无法断开。历时6小时20分钟后，维修延至周六；NASA称故障泵处于安全配置，宇航员完成了其他前置工作。",
+      "source": "BBC",
+      "channel": "科学与前沿技术",
+      "region": "全球",
+      "id": "brief-b95846e706c2f61a",
+      "url": "https://www.bbc.co.uk/news/articles/c6999rjzyrnlo?at_medium=RSS&at_campaign=rss",
+      "level": "B",
+      "crossWindow": false,
+      "reportedAt": "2026-12-24T20:54:43+00:00",
+      "sources": [
+        {
+          "label": "BBC",
+          "url": "https://www.bbc.co.uk/news/articles/c6999rjzyrnlo?at_medium=RSS&at_campaign=rss"
+        }
+      ]
+    },
+    {
+      "title": "韦布望远镜发现正在成团的五个早期星系",
+      "summary": "Phys.org报道，天文学家利用詹姆斯·韦布空间望远镜，在红移3.74处发现昵称为“The Bazaar”的五个致密星系群。该系统位于大爆炸后约17亿年，似乎正在形成最亮团星系，中心有大质量星系，并有富气体、正在合并且含活动黑洞的伴星系；论文12月8日上传arXiv。",
+      "source": "Phys.org",
+      "channel": "科学与前沿技术",
+      "region": "全球",
+      "id": "brief-2f6150df54e09a5c",
+      "url": "https://phys.org/news/2026-12-jwst-bazaar-group-early-galaxies.html",
+      "level": "C",
+      "crossWindow": true,
+      "reportedAt": "2026-12-24T20:20:05+00:00",
+      "sources": [
+        {
+          "label": "Phys.org",
+          "url": "https://phys.org/news/2026-12-jwst-bazaar-group-early-galaxies.html"
+        }
+      ]
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 3
+  }
+}
