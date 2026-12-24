@@ -1,0 +1,99 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261224t1414z",
+  "windowStart": "2026-12-24T12:14:00+00:00",
+  "windowEnd": "2026-12-24T14:14:00+00:00",
+  "publishedAt": "2026-12-24T14:14:38.291259+00:00",
+  "label": "12月24日 22:14",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 2,
+    "C": 2
+  },
+  "total": 4,
+  "story_ids": [
+    "brief-cd028d7b936cd28c",
+    "brief-57541b2a3759ee0c",
+    "brief-8109f961169a443b",
+    "brief-8c31bc5c54c6e92e"
+  ],
+  "stories": [
+    {
+      "title": "法国平安夜大餐延续传统，圣诞市集与节日采购同步升温",
+      "summary": "France 24于2026年12月24日介绍，法国平安夜大餐源于夜间礼拜后的传统宴席，如今参加午夜弥撒的人减少，丰盛晚餐仍保留。圣诞市集多从11月持续至次年1月初，熟食店和肉铺提前数周接单，鹅肝酱仍是热门节日食品。",
+      "source": "France 24",
+      "channel": "社会、文化与公共政策",
+      "region": "欧洲",
+      "id": "brief-cd028d7b936cd28c",
+      "url": "https://www.france24.com/en/europe/20261224-french-celebrants-prepare-for-the-traditional-christmas-eve-feast",
+      "level": "C",
+      "crossWindow": false,
+      "reportedAt": "2026-12-24T12:50:09+00:00",
+      "sources": [
+        {
+          "label": "France 24",
+          "url": "https://www.france24.com/en/europe/20261224-french-celebrants-prepare-for-the-traditional-christmas-eve-feast"
+        }
+      ]
+    },
+    {
+      "title": "墨尔本开发者发布免费3D城市探索游戏“Second Melbourne”",
+      "summary": "《卫报》2026年12月25日报道，墨尔本开发者布赖斯·亚当斯免费发布“Second Melbourne”，以真实高程、街道和建筑数据构建4500平方公里可探索地图。玩家可操控动物或多种载具，列车、电车、公交和飞机信息实时接入，但作品没有任务或剧情。",
+      "source": "The Guardian",
+      "channel": "人工智能与软件",
+      "region": "大洋洲",
+      "id": "brief-57541b2a3759ee0c",
+      "url": "https://www.theguardian.com/games/2026/dec/25/second-melbourne-game-3d-browser-bryce-adams-australia",
+      "level": "C",
+      "crossWindow": false,
+      "reportedAt": "2026-12-24T14:00:27+00:00",
+      "sources": [
+        {
+          "label": "The Guardian",
+          "url": "https://www.theguardian.com/games/2026/dec/25/second-melbourne-game-3d-browser-bryce-adams-australia"
+        }
+      ]
+    },
+    {
+      "title": "FOLBench尝试以一阶逻辑评估AI开放式回答",
+      "summary": "TechXplore于2026年12月报道，研究者推出FOLBench，尝试用一阶逻辑评估大模型的开放式回答。该方法针对词语重叠难以判断语义，以及“大模型评审”可能偏爱流畅自信表述而忽视事实准确性的不足，为摘要、概念解释和自由作答提供新的评估路径。",
+      "source": "TechXplore",
+      "channel": "人工智能与软件",
+      "region": "全球",
+      "id": "brief-8109f961169a443b",
+      "url": "https://techxplore.com/news/2026-12-logic-ai-responses.html",
+      "level": "B",
+      "crossWindow": false,
+      "reportedAt": "2026-12-24T14:00:06+00:00",
+      "sources": [
+        {
+          "label": "TechXplore",
+          "url": "https://techxplore.com/news/2026-12-logic-ai-responses.html"
+        }
+      ]
+    },
+    {
+      "title": "荷兰法院叫停Meta智能眼镜销售并限制影像处理",
+      "summary": "澳大利亚广播公司2026年12月24日报道，阿姆斯特丹地区法院要求Meta立即停止在荷兰销售智能眼镜，并禁止处理荷兰居民录音录像或用于训练AI模型。法院认为隐蔽拍摄风险不可接受；违令自2027年1月18日起每日罚款10万欧元，Meta表示将上诉。",
+      "source": "澳大利亚广播公司",
+      "channel": "人工智能与软件",
+      "region": "欧洲",
+      "id": "brief-8c31bc5c54c6e92e",
+      "url": "https://www.abc.net.au/news/2026-12-24/dutch-court-bans-sale-of-meta-glasses/107536098",
+      "level": "B",
+      "crossWindow": false,
+      "reportedAt": "2026-12-24T12:59:33+00:00",
+      "sources": [
+        {
+          "label": "澳大利亚广播公司",
+          "url": "https://www.abc.net.au/news/2026-12-24/dutch-court-bans-sale-of-meta-glasses/107536098"
+        }
+      ]
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 4
+  }
+}
