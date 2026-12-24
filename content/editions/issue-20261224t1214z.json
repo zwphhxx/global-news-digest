@@ -1,0 +1,61 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261224t1214z",
+  "windowStart": "2026-12-24T11:14:00+00:00",
+  "windowEnd": "2026-12-24T12:14:00+00:00",
+  "publishedAt": "2026-12-24T12:14:01.660901+00:00",
+  "label": "12月24日 20:14",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 1,
+    "C": 1
+  },
+  "total": 2,
+  "story_ids": [
+    "brief-ea4d60b4417eecc6",
+    "brief-84741cb529567be3"
+  ],
+  "stories": [
+    {
+      "title": "挪威团队以32台相机监测雪下二氧化碳与旅鼠行为",
+      "summary": "据《卫报》12月24日报道，挪威北极苔原气候—生态观测站团队今秋在挪威北部为32台相机陷阱加装二氧化碳传感器，将结合旅鼠行为、气体浓度、积雪与食物状况，检验雪下有害气体积聚是否促使其集体离开冬季隧道。",
+      "source": "The Guardian",
+      "channel": "环境与气候",
+      "region": "欧洲",
+      "id": "brief-ea4d60b4417eecc6",
+      "url": "https://www.theguardian.com/world/2026/dec/24/lemmings-cliffs-could-air-be-driving-them-out-snow",
+      "level": "C",
+      "crossWindow": false,
+      "reportedAt": "2026-12-24T11:45:47+00:00",
+      "sources": [
+        {
+          "label": "The Guardian",
+          "url": "https://www.theguardian.com/world/2026/dec/24/lemmings-cliffs-could-air-be-driving-them-out-snow"
+        }
+      ]
+    },
+    {
+      "title": "FCC禁止九家“DJI白标”企业产品在美进口与销售",
+      "summary": "据The Verge报道，美国联邦通信委员会在12月22日公告中落实追溯禁令，禁止进口、营销或销售九家所谓“DJI白标”公司的产品，即使此前已获许可；相关企业与零售商有60天合规期限，已购产品继续使用不受影响。",
+      "source": "The Verge",
+      "channel": "商业与企业",
+      "region": "美国",
+      "id": "brief-84741cb529567be3",
+      "url": "https://www.theverge.com/gadgets/1062644/fcc-dji-white-label-ban",
+      "level": "B",
+      "crossWindow": false,
+      "reportedAt": "2026-12-24T11:27:03+00:00",
+      "sources": [
+        {
+          "label": "The Verge",
+          "url": "https://www.theverge.com/gadgets/1062644/fcc-dji-white-label-ban"
+        }
+      ]
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 2
+  }
+}
