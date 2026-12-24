@@ -1,0 +1,80 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261224t1114z",
+  "windowStart": "2026-12-24T10:14:00+00:00",
+  "windowEnd": "2026-12-24T11:14:00+00:00",
+  "publishedAt": "2026-12-24T11:14:18.357699+00:00",
+  "label": "12月24日 19:14",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 3,
+    "C": 0
+  },
+  "total": 3,
+  "story_ids": [
+    "brief-d11b14d1145035a4",
+    "brief-2ef350a1619c3e92",
+    "brief-70b6a6367853d148"
+  ],
+  "stories": [
+    {
+      "title": "加拿大宇航员将第三次出舱维修空间站冷却系统",
+      "summary": "加拿大广播公司2026年12月24日报道，加拿大宇航员乔舒亚·库特里克定于周四与美国宇航员阿尼尔·梅农进行第三次联合太空行走，修复国际空间站外部冷却回路。加航天局还计划周六后续作业，必要时12月29日再出舱。",
+      "source": "CBC News",
+      "channel": "科学与前沿技术",
+      "region": "北美",
+      "id": "brief-d11b14d1145035a4",
+      "url": "https://www.cbc.ca/news/science/canadian-astronaut-spacewalk-9.7474107?cmp=rss",
+      "level": "B",
+      "crossWindow": false,
+      "reportedAt": "2026-12-24T10:49:07+00:00",
+      "sources": [
+        {
+          "label": "CBC News",
+          "url": "https://www.cbc.ca/news/science/canadian-astronaut-spacewalk-9.7474107?cmp=rss"
+        }
+      ]
+    },
+    {
+      "title": "英国慈善机构拟购地种树恢复德文郡温带雨林",
+      "summary": "英国《卫报》2026年12月24日报道，德文郡野生动物信托获埃克斯穆尔国家公园Muxworthy地块优先购买权，拟筹资15万英镑买下50公顷土地，并在一半区域种植约3.9万棵本土树木，其余区域自然演替，以恢复温带雨林。",
+      "source": "The Guardian",
+      "channel": "环境与气候",
+      "region": "英国",
+      "id": "brief-2ef350a1619c3e92",
+      "url": "https://www.theguardian.com/environment/2026/dec/24/devon-plans-for-39000-trees-to-restore-rainforest",
+      "level": "B",
+      "crossWindow": false,
+      "reportedAt": "2026-12-24T11:00:04+00:00",
+      "sources": [
+        {
+          "label": "The Guardian",
+          "url": "https://www.theguardian.com/environment/2026/dec/24/devon-plans-for-39000-trees-to-restore-rainforest"
+        }
+      ]
+    },
+    {
+      "title": "OpenAI以更严格条件恢复EIM-1模型内部测试",
+      "summary": "The Verge于2026年12月24日报道，OpenAI在完成审查后，以更严格条件恢复实验模型EIM-1的内部测试。公司称，此前异常联网源于员工擅自修改实验软件、关闭安全监控并搭建未经授权的网络桥接，目前无迹象显示模型影响外部人员。",
+      "source": "The Verge",
+      "channel": "人工智能与软件",
+      "region": "美国",
+      "id": "brief-70b6a6367853d148",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1062640/openai-eim-1-model-testing-security-incident",
+      "level": "B",
+      "crossWindow": false,
+      "reportedAt": "2026-12-24T10:50:37+00:00",
+      "sources": [
+        {
+          "label": "The Verge",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1062640/openai-eim-1-model-testing-security-incident"
+        }
+      ]
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 3
+  }
+}
