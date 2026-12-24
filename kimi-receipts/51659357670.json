@@ -57,9 +57,14 @@
     },
     "854b1b48a2420701": {
       "lane": "priority",
-      "tier": "T1"
+      "tier": "T1",
+      "attempts": 1,
+      "nextAt": "2026-12-25T00:15:16.564848+00:00",
+      "copyVersion": 2,
+      "status": "retry",
+      "reason": "missing_official"
     }
   },
   "focus": {},
-  "checkedAt": "2026-12-24T23:43:45.691946+00:00"
+  "checkedAt": "2026-12-24T23:45:16.564848+00:00"
 }
