@@ -3,7 +3,12 @@
   "leads": {
     "a3d652bb0de29a23": {
       "lane": "strict",
-      "tier": "T2"
+      "tier": "T2",
+      "attempts": 1,
+      "nextAt": "2026-12-24T12:20:42.578766+00:00",
+      "copyVersion": 2,
+      "status": "retry",
+      "reason": "missing_official"
     },
     "83607a3d3b10db30": {
       "lane": "priority",
@@ -11,7 +16,11 @@
     },
     "afc16936595b18fc": {
       "lane": "source_review",
-      "tier": "T1"
+      "tier": "T1",
+      "attempts": 1,
+      "nextAt": "2026-12-24T12:20:42.578766+00:00",
+      "status": "retry",
+      "reason": "original_or_editorial_hold"
     },
     "c3f89c59b52bbf03": {
       "lane": "source_review",
@@ -37,5 +46,5 @@
       "2026-12-24T16:00:00+08:00"
     ]
   },
-  "checkedAt": "2026-12-24T10:15:12.564067+00:00"
+  "checkedAt": "2026-12-24T11:50:42.578766+00:00"
 }
