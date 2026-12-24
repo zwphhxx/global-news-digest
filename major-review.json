@@ -1,62 +1,65 @@
 {
   "test": false,
-  "batch": "51543098693",
+  "batch": "51552986142",
   "leads": [
     {
-      "feed": "newscientist",
-      "url": "https://www.newscientist.com/article/2602885-well-soon-find-out-if-banning-social-media-boosts-childrens-mental-health/",
-      "title": "We’ll soon find out if banning social media boosts children’s mental health",
-      "published": "2026-12-24T08:00:00+00:00",
+      "feed": "guardian-environment",
+      "url": "https://www.theguardian.com/environment/2026/dec/24/remote-penguin-research-station-antarctica-petrel-island",
+      "title": "‘It’s an odd feeling to be studied by a wild animal’: life at a remote penguin research station in Antarctica",
+      "published": "2026-12-24T09:00:01+00:00",
       "revised": false,
-      "id": "a3d652bb0de29a23",
+      "id": "b354804f2b9a025e",
       "reviewPriority": "A",
       "batchSafe": true
     },
     {
-      "feed": "cna",
-      "url": "https://www.channelnewsasia.com/singapore/nhg-cybersecurity-incident-personal-data-synpaxe-6735791",
-      "title": "Personal data of about 1.1 million people accessed in NHG Health cyber breach",
-      "published": "2026-12-24T07:59:00+00:00",
+      "feed": "canada-news",
+      "url": "https://www.cbc.ca/news/canada/nova-scotia/drew-nickerson-killed-by-dog-light-display-fundraiser-9.7465665?cmp=rss",
+      "title": "Holiday light display in Welshtown, N.S., honours boy killed by dogs earlier this year",
+      "published": "2026-12-24T09:00:00+00:00",
       "revised": false,
-      "id": "83607a3d3b10db30",
+      "id": "d46241bd5c4e8f7a",
+      "reviewPriority": "C"
+    },
+    {
+      "feed": "canada-news",
+      "url": "https://www.cbc.ca/news/world/somali-communities-trump-refugee-deportation-push-9.7472184?cmp=rss",
+      "title": "'People are scared': Somali communities in U.S. condemn Trump's refugee deportation push",
+      "published": "2026-12-24T09:00:00+00:00",
+      "revised": false,
+      "id": "e826d1a93ec38eb7",
       "reviewPriority": "A"
     },
     {
-      "feed": "france24",
-      "url": "https://www.france24.com/en/americas/20261224-heavy-rain-and-snow-distrupts-holiday-air-travel-across-the-eastern-us",
-      "title": "Heavy rain and snow disrupt holiday air travel across the eastern US",
-      "published": "2026-12-24T07:39:57+00:00",
+      "feed": "australia-news",
+      "url": "https://www.abc.net.au/news/2026-12-24/matchworks-data-cyber-attack-centrelink-medical-information/107535870",
+      "title": "Job provider MatchWorks hit by cyber attack affecting 25,000 clients",
+      "published": "2026-12-24T08:27:33+00:00",
       "revised": false,
-      "id": "afc16936595b18fc",
+      "id": "8cf813047e1258b6",
       "reviewPriority": "A"
     },
     {
-      "feed": "cna",
-      "url": "https://www.channelnewsasia.com/business/imperial-brands-supports-38-billion-takeover-bid-altria-japan-tobacco-6735721",
-      "title": "Imperial Brands supports $38 billion takeover bid by Altria, Japan Tobacco",
-      "published": "2026-12-24T07:06:32+00:00",
+      "feed": "australia-news",
+      "url": "https://www.abc.net.au/news/2026-12-24/supre-card-details-skimming-attack/107535746",
+      "title": "Mass credit card skimming attack hits Australian fashion brand Supré",
+      "published": "2026-12-24T08:12:00+00:00",
       "revised": false,
-      "id": "c3f89c59b52bbf03",
+      "id": "f39d91fc3c0a2ff6",
       "reviewPriority": "A"
     },
     {
-      "feed": "ecb",
-      "url": "https://www.ecb.europa.eu//press/inter/date/2026/html/ecb.in261224~e2c981aef6.en.html",
-      "title": "Isabel Schnabel: Interview with Frankfurter Allgemeine Zeitung",
-      "published": "2026-12-24T07:00:00+00:00",
+      "feed": "esa",
+      "url": "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/latest-updates-bepicolombo-s-arrival-at-mercury",
+      "title": "Latest updates: BepiColombo's arrival at Mercury",
+      "published": "2026-12-23T09:00:00+00:00",
       "revised": false,
-      "id": "44e665a4bced6804",
+      "id": "fbbe641cf3208741",
       "reviewPriority": "A",
       "batchSafe": true
     }
   ],
   "seen": [
-    "adc4c76297d1c1a4",
-    "36865b5bd4f70fb7",
-    "375e468d34363b7c",
-    "10e55f6cea86b500",
-    "6cb439645477d8e7",
-    "486b8d9a3ab62375",
     "ddf77a776758ac03",
     "7c15e3ed50154570",
     "625bb456a312b536",
@@ -1550,7 +1553,13 @@
     "83607a3d3b10db30",
     "afc16936595b18fc",
     "c3f89c59b52bbf03",
-    "44e665a4bced6804"
+    "44e665a4bced6804",
+    "b354804f2b9a025e",
+    "d46241bd5c4e8f7a",
+    "e826d1a93ec38eb7",
+    "8cf813047e1258b6",
+    "f39d91fc3c0a2ff6",
+    "fbbe641cf3208741"
   ],
   "focusSlots": [
     "2026-12-16T16:00:00+08:00",
@@ -1570,69 +1579,5 @@
     "2026-12-23T16:00:00+08:00",
     "2026-12-23T23:00:00+08:00",
     "2026-12-24T16:00:00+08:00"
-  ],
-  "focus": {
-    "schema": "GND_FOCUS_V1",
-    "slots": [
-      "2026-12-24T16:00:00+08:00"
-    ],
-    "plannedFrom": "2026-12-24T07:00:00+08:00",
-    "asOf": "2026-12-24T08:12:50.466879+00:00",
-    "inboxAsOf": "2026-12-24T08:12:50.466879+00:00",
-    "reasons": [
-      "independent_incremental_check_required",
-      "source_coverage_gaps"
-    ],
-    "scopes": {
-      "分频道": [
-        "国际外交",
-        "战争安全",
-        "宏观",
-        "资本市场",
-        "商业企业",
-        "AI与软件",
-        "半导体与先进制造",
-        "能源与商品",
-        "科学前沿",
-        "医学与生命科学",
-        "环境与气候",
-        "社会与公共政策"
-      ],
-      "分地区": [
-        "全球",
-        "中国",
-        "北美",
-        "欧洲",
-        "日韩",
-        "东南亚",
-        "南亚",
-        "中东",
-        "非洲",
-        "拉美",
-        "大洋洲"
-      ],
-      "中国大陆三线": [
-        "政策",
-        "财经",
-        "民生与公共安全"
-      ]
-    },
-    "uncoveredScopes": {
-      "分频道": [
-        "能源与商品"
-      ],
-      "分地区": [],
-      "中国大陆三线": [
-        "政策",
-        "财经",
-        "民生与公共安全"
-      ]
-    },
-    "failedFeeds": {
-      "eia": "fetch_failed"
-    },
-    "priorityCount": 23,
-    "fallback": false,
-    "independentCoverageVerified": false
-  }
+  ]
 }
