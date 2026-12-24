@@ -12,11 +12,21 @@
     },
     "1e7fd736e8537c90": {
       "lane": "priority",
-      "tier": "T1"
+      "tier": "T1",
+      "attempts": 1,
+      "nextAt": "2026-12-24T23:38:54.028442+00:00",
+      "copyVersion": 2,
+      "status": "retry",
+      "reason": "missing_official"
     },
     "63d119cc4b0c11c8": {
       "lane": "priority",
-      "tier": "T1"
+      "tier": "T1",
+      "attempts": 1,
+      "nextAt": "2026-12-24T23:38:54.028442+00:00",
+      "copyVersion": 2,
+      "status": "retry",
+      "reason": "missing_official"
     },
     "178fd44739dc7088": {
       "lane": "source_review",
@@ -24,14 +34,19 @@
       "attempts": 1,
       "nextAt": "2026-12-24T22:44:15.595695+00:00",
       "copyVersion": 2,
-      "status": "awaiting_public_readback",
+      "status": "published",
       "storyId": "major-178fd44739dc7088e0f7",
       "issue": "issue-20261224t2214z",
-      "dispatchAt": "2026-12-24T22:14:15.595695+00:00"
+      "dispatchAt": "2026-12-24T22:14:15.595695+00:00",
+      "delaySeconds": 767
     },
     "9f30e93418a2032d": {
       "lane": "source_review",
-      "tier": "T1"
+      "tier": "T1",
+      "attempts": 1,
+      "nextAt": "2026-12-24T23:38:54.028442+00:00",
+      "status": "retry",
+      "reason": "original_or_editorial_hold"
     },
     "09480bcd39bcb55a": {
       "lane": "opinion_candidate",
@@ -49,15 +64,28 @@
     },
     "5e51795cb6e7204f": {
       "lane": "source_review",
-      "tier": "T1"
+      "tier": "T1",
+      "attempts": 1,
+      "nextAt": "2026-12-24T23:38:54.028442+00:00",
+      "status": "retry",
+      "reason": "original_or_editorial_hold"
     },
     "b7f51a0ae53a4413": {
       "lane": "source_review",
-      "tier": "T1"
+      "tier": "T1",
+      "attempts": 1,
+      "nextAt": "2026-12-24T23:38:54.028442+00:00",
+      "status": "retry",
+      "reason": "original_or_editorial_hold"
     },
     "03d344c8038a35e6": {
       "lane": "strict",
-      "tier": "T1"
+      "tier": "T1",
+      "attempts": 1,
+      "nextAt": "2026-12-24T23:38:54.028442+00:00",
+      "copyVersion": 2,
+      "status": "retry",
+      "reason": "missing_official"
     },
     "f361be3d2753d044": {
       "lane": "source_review",
@@ -97,5 +125,5 @@
     }
   },
   "focus": {},
-  "checkedAt": "2026-12-24T22:14:15.595695+00:00"
+  "checkedAt": "2026-12-24T23:08:54.028442+00:00"
 }
