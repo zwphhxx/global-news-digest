@@ -1,0 +1,61 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261224t2314z",
+  "windowStart": "2026-12-24T22:14:00+00:00",
+  "windowEnd": "2026-12-24T23:14:00+00:00",
+  "publishedAt": "2026-12-24T23:14:07.393113+00:00",
+  "label": "12月25日 07:14",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 0,
+    "C": 2
+  },
+  "total": 2,
+  "story_ids": [
+    "brief-3e4a8311d296a18e",
+    "brief-da9a4b7a530897f2"
+  ],
+  "stories": [
+    {
+      "title": "澳大利亚圣诞日东西部天气分化，新州多地发布恶劣天气警告",
+      "summary": "澳大利亚广播公司12月25日报道，圣诞日澳东部普遍凉爽湿冷，悉尼或迎来近年最冷、最湿的圣诞节；新州沿海深低压带来强降雨、破坏性大风和巨浪，悉尼等地体感约10摄氏度，近海浪高约4至5米。珀斯和阿德莱德则炎热晴朗，布里斯班大体干燥。",
+      "source": "澳大利亚广播公司（ABC）",
+      "channel": "环境与气候",
+      "region": "大洋洲",
+      "id": "brief-3e4a8311d296a18e",
+      "url": "https://www.abc.net.au/news/2026-12-25/christmas-weather-wrap/107536434",
+      "level": "C",
+      "crossWindow": false,
+      "reportedAt": "2026-12-24T22:30:10+00:00",
+      "sources": [
+        {
+          "label": "澳大利亚广播公司（ABC）",
+          "url": "https://www.abc.net.au/news/2026-12-25/christmas-weather-wrap/107536434"
+        }
+      ]
+    },
+    {
+      "title": "Maven Pet推出宠物项圈健康追踪器，以AI解释异常变化",
+      "summary": "TechCrunch于12月24日评测Maven Pet宠物健康追踪器。该传感器装在犬猫项圈下，记录心率、呼吸、饮水和活动等数据，先建立七天基线再提示偏差，并生成AI说明及健康报告。服务含硬件，年费168美元，或每月25美元且至少订阅六个月；设备续航约一周，经WiFi上传数据，但不支持GPS。",
+      "source": "TechCrunch",
+      "channel": "商业与企业",
+      "region": "全球",
+      "id": "brief-da9a4b7a530897f2",
+      "url": "https://techcrunch.com/2026/12/24/maven-pet-tracks-your-dogs-vitals-so-you-can-chew-them-over-with-ai/",
+      "level": "C",
+      "crossWindow": true,
+      "reportedAt": "2026-12-24T16:38:02+00:00",
+      "sources": [
+        {
+          "label": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/24/maven-pet-tracks-your-dogs-vitals-so-you-can-chew-them-over-with-ai/"
+        }
+      ]
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 2
+  }
+}
