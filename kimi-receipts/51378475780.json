@@ -155,8 +155,9 @@
       "delaySeconds": 18871
     },
     "b05bf44ec5393d84": {
-      "lane": "strict",
-      "tier": "T3"
+      "lane": "expired_routine",
+      "tier": "T3",
+      "status": "expired_routine"
     },
     "161fd63fbd0f0a75": {
       "lane": "expired_routine",
@@ -224,5 +225,5 @@
     }
   },
   "focus": {},
-  "checkedAt": "2026-12-25T12:14:37.413660+00:00"
+  "checkedAt": "2026-12-25T14:15:12.875739+00:00"
 }
