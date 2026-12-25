@@ -3,7 +3,12 @@
   "leads": {
     "621faa036f886d60": {
       "lane": "priority",
-      "tier": "T1"
+      "tier": "T1",
+      "attempts": 1,
+      "nextAt": "2026-12-25T06:44:12.083337+00:00",
+      "copyVersion": 2,
+      "status": "retry",
+      "reason": "missing_official"
     },
     "4a003715848de2c5": {
       "lane": "source_review",
@@ -15,5 +20,5 @@
     }
   },
   "focus": {},
-  "checkedAt": "2026-12-25T04:14:17.813587+00:00"
+  "checkedAt": "2026-12-25T06:14:12.083337+00:00"
 }
