@@ -1,0 +1,29 @@
+{
+  "batch": "51805185708",
+  "leads": {
+    "a697d524f6da7ed0": {
+      "lane": "priority",
+      "tier": "T1"
+    },
+    "51207c3627cec7cb": {
+      "lane": "strict",
+      "tier": "T2"
+    }
+  },
+  "focus": {
+    "attempts": 1,
+    "leads": [],
+    "missingRegions": [
+      "Asia Pacific and Chinese-language",
+      "Europe and Americas",
+      "Africa and Middle East"
+    ],
+    "status": "retry",
+    "reason": "partial_region_sources",
+    "nextAt": "2026-12-25T15:49:54.126435+00:00",
+    "slots": [
+      "2026-12-25T23:00:00+08:00"
+    ]
+  },
+  "checkedAt": "2026-12-25T15:14:54.126435+00:00"
+}
