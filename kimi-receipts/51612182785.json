@@ -72,15 +72,20 @@
     },
     "719c41803acbe3e3": {
       "lane": "priority",
-      "tier": "T0"
+      "tier": "T0",
+      "attempts": 1,
+      "nextAt": "2026-12-25T21:17:34.158234+00:00",
+      "copyVersion": 2,
+      "status": "retry",
+      "reason": "no_readable_originals"
     },
     "ad100861fbff2dd1": {
       "lane": "strict",
       "tier": "T0"
     },
     "focus-5fcb042aa77f3d49": {
-      "attempts": 1,
-      "nextAt": "2026-12-24T16:21:57.389095+00:00",
+      "attempts": 2,
+      "nextAt": "2026-12-25T21:47:34.158234+00:00",
       "copyVersion": 2,
       "status": "held_insufficient_evidence",
       "reason": "duplicate_exact_origin"
@@ -110,5 +115,5 @@
       "2026-12-24T23:00:00+08:00"
     ]
   },
-  "checkedAt": "2026-12-24T17:14:41.263330+00:00"
+  "checkedAt": "2026-12-25T20:47:34.158234+00:00"
 }
