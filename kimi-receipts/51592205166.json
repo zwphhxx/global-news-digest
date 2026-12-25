@@ -48,7 +48,12 @@
     },
     "9ababe55a91bc533": {
       "lane": "priority",
-      "tier": "T1"
+      "tier": "T1",
+      "attempts": 1,
+      "nextAt": "2026-12-25T07:17:20.819045+00:00",
+      "copyVersion": 2,
+      "status": "held_insufficient_evidence",
+      "reason": "draft_rejected_or_classification"
     },
     "99ef842bf2825615": {
       "lane": "priority",
@@ -68,5 +73,5 @@
     }
   },
   "focus": {},
-  "checkedAt": "2026-12-25T02:30:51.948385+00:00"
+  "checkedAt": "2026-12-25T06:47:20.819045+00:00"
 }
