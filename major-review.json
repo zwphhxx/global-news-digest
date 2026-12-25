@@ -1,34 +1,77 @@
 {
   "test": false,
-  "batch": "51827317171",
+  "batch": "51834615506",
   "leads": [
     {
-      "feed": "france24",
-      "url": "https://www.france24.com/en/ex-pm-hasina-plans-to-enter-bangladesh",
-      "title": "Ex-PM Hasina plans to enter Bangladesh",
-      "published": "2026-12-25T16:42:59+00:00",
+      "feed": "australia-news",
+      "url": "https://www.abc.net.au/news/2026-12-26/sydney-hobart-yacht-race-2026-explainer-all-you-need-to-know/107506538",
+      "title": "The Sydney Hobart Yacht Race explained",
+      "published": "2026-12-25T18:57:26+00:00",
       "revised": false,
-      "id": "ceffda6dd7ed7ab3",
+      "id": "6a47ffe6e67951c1",
+      "reviewPriority": "A",
+      "batchSafe": true
+    },
+    {
+      "feed": "france24-es",
+      "url": "https://www.france24.com/es/asia-pac%C3%ADfico/20261225-sheikh-hasina-prepara-su-regreso-a-bangladesh-en-medio-de-tensiones-pol%C3%ADticas-y-una-condena-a-muerte",
+      "title": "Sheikh Hasina prepara su regreso a Bangladesh en medio de tensiones políticas y una condena a muerte",
+      "published": "2026-12-25T18:56:01+00:00",
+      "revised": false,
+      "id": "412ca9adb5de226c",
       "reviewPriority": "A"
     },
     {
-      "feed": "un",
-      "url": "https://news.un.org/feed/view/en/story/2026/12/1169056",
-      "title": "Yemen: Women forced into roadside births amid funding cuts",
-      "published": "2026-12-25T12:00:00+00:00",
+      "feed": "npr",
+      "url": "https://www.npr.org/2026/12/25/nx-s1-6092052/storms-continue-to-disrupt-travel-as-the-holidays-provide-no-break-from-winters-grasp",
+      "title": "Storms continue to disrupt travel as the holidays provide no break from winter's grasp",
+      "published": "2026-12-25T18:50:32+00:00",
       "revised": false,
-      "id": "77304bc37ae8e4b0",
+      "id": "528e6321fbd2add0",
       "reviewPriority": "A"
+    },
+    {
+      "feed": "npr",
+      "url": "https://www.npr.org/2026/12/25/nx-s1-6081562/gravity-isnt-enough-the-spotted-lanternflys-waste-disposal-system-needs-a-catapult",
+      "title": "Gravity isn't enough. The spotted lanternfly's waste disposal system needs a catapult",
+      "published": "2026-12-25T17:33:44+00:00",
+      "revised": false,
+      "id": "59a668fe52aa3d0f",
+      "reviewPriority": "A",
+      "batchSafe": true
+    },
+    {
+      "feed": "canada-tech",
+      "url": "https://www.cbc.ca/radio/quirks/science-soundscapes-groove-lynx-dandelions-fish-recognition-9.7470631?cmp=rss",
+      "title": "Sounds of science: lynx groaning to brain grooving, and more",
+      "published": "2026-12-25T17:30:00+00:00",
+      "revised": false,
+      "id": "82600715445883c3",
+      "reviewPriority": "A",
+      "batchSafe": true
+    },
+    {
+      "feed": "phys",
+      "url": "https://phys.org/news/2026-12-ancient-bones-neanderthals-cannibals-thought.html",
+      "title": "Ancient bones suggest Neanderthals may not have been the cannibals we thought they were",
+      "published": "2026-12-25T17:20:01+00:00",
+      "revised": false,
+      "id": "7ff2a42e5eb519aa",
+      "reviewPriority": "A",
+      "batchSafe": true
+    },
+    {
+      "feed": "phys",
+      "url": "https://phys.org/news/2026-12-mouse-brain-clearer-picture-mammalian.html",
+      "title": "New mouse brain map offers a clearer picture of how mammalian brains are wired",
+      "published": "2026-12-25T16:00:02+00:00",
+      "revised": false,
+      "id": "913aae224d27e62a",
+      "reviewPriority": "A",
+      "batchSafe": true
     }
   ],
   "seen": [
-    "f0d2485c47b000c3",
-    "c17a2243a6df78e1",
-    "32da2250b8775247",
-    "bf8151f38e71678c",
-    "ce9aa774096457d0",
-    "dbc30d2c65790e78",
-    "5a30765bbf832cbb",
     "286807b351fd9f92",
     "9001ad11ba2f6085",
     "319a26d39f23972c",
@@ -1521,7 +1564,14 @@
     "75e52bf72b46c732",
     "a792fefcde63c9d2",
     "ceffda6dd7ed7ab3",
-    "77304bc37ae8e4b0"
+    "77304bc37ae8e4b0",
+    "6a47ffe6e67951c1",
+    "412ca9adb5de226c",
+    "528e6321fbd2add0",
+    "59a668fe52aa3d0f",
+    "82600715445883c3",
+    "7ff2a42e5eb519aa",
+    "913aae224d27e62a"
   ],
   "focusSlots": [
     "2026-12-16T16:00:00+08:00",
