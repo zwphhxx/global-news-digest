@@ -1,0 +1,67 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261225t1715z",
+  "publishedAt": "2026-12-25T17:15:53.423458+00:00",
+  "windowStart": "2026-12-25T16:13:00+00:00",
+  "windowEnd": "2026-12-25T17:15:00+00:00",
+  "label": "12月26日 01:15",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 0,
+    "C": 1
+  },
+  "total": 1,
+  "story_ids": [
+    "major-3a07484333d2abe6629f"
+  ],
+  "stories": [
+    {
+      "id": "major-3a07484333d2abe6629f",
+      "title": "英国护士安迪·布里廷连续第39个圣诞节值班",
+      "summary": "据BBC报道，BBC在圣诞节报道了对英国NHS一线人员的采访，其中伦敦圣玛丽医院护士安迪·布里廷已连续工作39个圣诞节。",
+      "channel": "社会、文化与公共政策",
+      "region": "英国伦敦",
+      "level": "C",
+      "source": "BBC",
+      "url": "https://www.bbc.co.uk/news/articles/c65y1n0vmzx3o?at_medium=RSS&at_campaign=rss",
+      "reportedAt": "2026-12-25T00:06:55.755000+00:00",
+      "event": "2026-12-25",
+      "sources": [
+        {
+          "label": "BBC",
+          "url": "https://www.bbc.co.uk/news/articles/c65y1n0vmzx3o?at_medium=RSS&at_campaign=rss"
+        }
+      ],
+      "evidence": "布里廷自加入NHS以来，每年圣诞节都在工作，今年是其连续第39次圣诞值班。他目前在伦敦帕丁顿的圣玛丽医院担任现场主管。",
+      "eventIdentity": {
+        "subject": "英国NHS护士安迪·布里廷",
+        "action": "连续第39年在圣诞节值班",
+        "date": "2026-12-25",
+        "sourceUrl": "https://www.bbc.co.uk/news/articles/c65y1n0vmzx3o?at_medium=RSS&at_campaign=rss"
+      },
+      "background": "他向BBC介绍，自己通常从夜班工作到圣诞节早晨，圣诞夜再返回岗位，并将家庭庆祝活动推迟到新年。",
+      "impactScope": "该事实来自BBC对当事人的节日前采访，属于个人工作经历，不代表英国医护人员的整体值班安排或工作时长。",
+      "sections": [
+        {
+          "title": "新增事实",
+          "paragraphs": [
+            "布里廷自加入NHS以来，每年圣诞节都在工作，今年是其连续第39次圣诞值班。他目前在伦敦帕丁顿的圣玛丽医院担任现场主管。"
+          ]
+        },
+        {
+          "title": "背景与边界",
+          "paragraphs": [
+            "他向BBC介绍，自己通常从夜班工作到圣诞节早晨，圣诞夜再返回岗位，并将家庭庆祝活动推迟到新年。",
+            "该事实来自BBC对当事人的节日前采访，属于个人工作经历，不代表英国医护人员的整体值班安排或工作时长。"
+          ]
+        }
+      ],
+      "crossWindow": true
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 1
+  }
+}
