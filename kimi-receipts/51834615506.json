@@ -3,15 +3,27 @@
   "leads": {
     "6a47ffe6e67951c1": {
       "lane": "source_review",
-      "tier": "T1"
+      "tier": "T1",
+      "attempts": 1,
+      "nextAt": "2026-12-25T20:44:10.607964+00:00",
+      "status": "retry",
+      "reason": "original_or_editorial_hold"
     },
     "412ca9adb5de226c": {
       "lane": "source_review",
-      "tier": "T1"
+      "tier": "T1",
+      "attempts": 1,
+      "nextAt": "2026-12-25T20:44:10.607964+00:00",
+      "status": "retry",
+      "reason": "original_or_editorial_hold"
     },
     "528e6321fbd2add0": {
       "lane": "source_review",
-      "tier": "T1"
+      "tier": "T1",
+      "attempts": 1,
+      "nextAt": "2026-12-25T20:44:10.607964+00:00",
+      "status": "retry",
+      "reason": "original_or_editorial_hold"
     },
     "59a668fe52aa3d0f": {
       "lane": "source_review",
@@ -23,7 +35,12 @@
     },
     "7ff2a42e5eb519aa": {
       "lane": "strict",
-      "tier": "T2"
+      "tier": "T2",
+      "attempts": 1,
+      "nextAt": "2026-12-25T20:44:10.607964+00:00",
+      "copyVersion": 2,
+      "status": "retry",
+      "reason": "no_readable_originals"
     },
     "913aae224d27e62a": {
       "lane": "strict",
@@ -31,5 +48,5 @@
     }
   },
   "focus": {},
-  "checkedAt": "2026-12-25T19:14:44.491271+00:00"
+  "checkedAt": "2026-12-25T20:14:10.607964+00:00"
 }
