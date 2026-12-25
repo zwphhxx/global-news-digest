@@ -1,0 +1,118 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261225t0639z",
+  "windowStart": "2026-12-25T05:14:00+00:00",
+  "windowEnd": "2026-12-25T06:39:00+00:00",
+  "publishedAt": "2026-12-25T06:39:52.124323+00:00",
+  "label": "12月25日 14:39",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 4,
+    "C": 1
+  },
+  "total": 5,
+  "story_ids": [
+    "brief-cae1ab7736d189ed",
+    "brief-e2d9d6637e5dd1cf",
+    "brief-1cb62e55e9cbaba2",
+    "brief-d46f05ad3639476e",
+    "brief-e45922186ece5f66"
+  ],
+  "stories": [
+    {
+      "title": "西澳加斯科因章克申预计成澳大利亚圣诞日最热城镇",
+      "summary": "澳大利亚广播公司2026年12月25日报道，西澳州加斯科因章克申预计当天下午升至44摄氏度，成为澳大利亚圣诞日最热城镇。当地不足10名居民留下过节，多待在室内并准备烤肉；该地上一次录得圣诞日全国最高温为1997年的48.3摄氏度。",
+      "source": "ABC News",
+      "channel": "环境与气候",
+      "region": "大洋洲",
+      "id": "brief-cae1ab7736d189ed",
+      "url": "https://www.abc.net.au/news/2026-12-25/hottest-town-on-christmas-day/107536642",
+      "level": "C",
+      "crossWindow": false,
+      "reportedAt": "2026-12-25T05:47:37+00:00",
+      "sources": [
+        {
+          "label": "ABC News",
+          "url": "https://www.abc.net.au/news/2026-12-25/hottest-town-on-christmas-day/107536642"
+        }
+      ]
+    },
+    {
+      "title": "新加坡AI服务商Straive申请在印度上市",
+      "summary": "亚洲新闻台12月25日报道，EQT支持的新加坡数据分析与AI服务商Straive已向印度提交IPO草案，规模最高300亿卢比（3.2315亿美元）。此次全部为老股出售、不发行新股；截至2026年3月31日财年，其运营收入由上年289.4亿卢比增至348.3亿卢比。",
+      "source": "Channel NewsAsia",
+      "channel": "商业与企业",
+      "region": "东南亚",
+      "id": "brief-e2d9d6637e5dd1cf",
+      "url": "https://www.channelnewsasia.com/business/eqt-backed-ai-services-firm-straive-files-ipo-in-india-6736781",
+      "level": "B",
+      "crossWindow": false,
+      "reportedAt": "2026-12-25T05:43:18+00:00",
+      "sources": [
+        {
+          "label": "Channel NewsAsia",
+          "url": "https://www.channelnewsasia.com/business/eqt-backed-ai-services-firm-straive-files-ipo-in-india-6736781"
+        }
+      ]
+    },
+    {
+      "title": "Tensor-Core Beamformer利用GPU张量核心加速波束形成",
+      "summary": "12月25日arXiv条目显示，Tensor-Core Beamformer通用优化库利用GPU张量核心加速多传感器波束形成，并向用户隐藏底层复杂性。该库支持16位与1位精度；在英伟达和AMD GPU上的评测显示，其性能明显优于常规GPU核心方案，同时能效更高。",
+      "source": "arXiv",
+      "channel": "科学与前沿技术",
+      "region": "全球",
+      "id": "brief-1cb62e55e9cbaba2",
+      "url": "https://arxiv.org/abs/2505.03269",
+      "level": "B",
+      "crossWindow": true,
+      "reportedAt": "2026-12-25T05:00:00+00:00",
+      "sources": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2505.03269"
+        }
+      ]
+    },
+    {
+      "title": "AgentSUMO将交通仿真平台转为开源决策辅助工具",
+      "summary": "12月25日arXiv条目显示，研究团队发布开源AgentSUMO框架，将交通仿真平台SUMO转为面向城市利益相关方的决策辅助工具。它借助大模型把抽象政策目标转成有效场景，并支持比较备选方案和解释结果，重点不止于用自然语言自动操作软件。",
+      "source": "arXiv",
+      "channel": "人工智能与软件",
+      "region": "全球",
+      "id": "brief-d46f05ad3639476e",
+      "url": "https://arxiv.org/abs/2511.06804",
+      "level": "B",
+      "crossWindow": true,
+      "reportedAt": "2026-12-25T05:00:00+00:00",
+      "sources": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2511.06804"
+        }
+      ]
+    },
+    {
+      "title": "GraphTide以渐进嵌套图辅助理解复杂文本",
+      "summary": "12月25日arXiv条目显示，GraphTide以渐进式动画构建嵌套实体—关系图，帮助读者理解实体众多、关系复杂的学术文章与科学说明。其按需分解流程可将复杂文本转成嵌套图，减少追踪关系的负担，定位为知识密集型文本的可视化阅读辅助技术。",
+      "source": "arXiv",
+      "channel": "科学与前沿技术",
+      "region": "全球",
+      "id": "brief-e45922186ece5f66",
+      "url": "https://arxiv.org/abs/2604.12624",
+      "level": "B",
+      "crossWindow": true,
+      "reportedAt": "2026-12-25T05:00:00+00:00",
+      "sources": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2604.12624"
+        }
+      ]
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 5
+  }
+}
