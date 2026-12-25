@@ -1,0 +1,80 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261225t1013z",
+  "windowStart": "2026-12-25T09:14:00+00:00",
+  "windowEnd": "2026-12-25T10:13:00+00:00",
+  "publishedAt": "2026-12-25T10:13:53.511344+00:00",
+  "label": "12月25日 18:13",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 0,
+    "C": 3
+  },
+  "total": 3,
+  "story_ids": [
+    "brief-9230a9adb25a6221",
+    "brief-16b50de22871a8c4",
+    "brief-93e8880300265e68"
+  ],
+  "stories": [
+    {
+      "title": "Waymo在阿拉斯加测试冬季自动驾驶，多伦多服务目标2028年",
+      "summary": "据CBC新闻12月25日报道，Waymo正通过内置加热器、微型雨刷及阿拉斯加封闭场地测试，为多伦多无人出租车冬季运行做准备，并开展仿真和美国多地测试。专家称积雪会干扰识别和路径预测；多伦多车辆10月启动路测，服务预计2028年上线。",
+      "source": "CBC News",
+      "channel": "人工智能与软件",
+      "region": "北美",
+      "id": "brief-9230a9adb25a6221",
+      "url": "https://www.cbc.ca/news/canada/toronto/waymo-winter-driving-toronto-9.7463990?cmp=rss",
+      "level": "C",
+      "crossWindow": false,
+      "reportedAt": "2026-12-25T10:00:00+00:00",
+      "sources": [
+        {
+          "label": "CBC News",
+          "url": "https://www.cbc.ca/news/canada/toronto/waymo-winter-driving-toronto-9.7463990?cmp=rss"
+        }
+      ]
+    },
+    {
+      "title": "物理学家制成量子吉他，以量子比特状态改变合成音色",
+      "summary": "据WIRED 12月25日报道，比利时物理学家、音乐人Bob Coecke制成量子吉他，以MIDI拾音器把演奏信息传给Actias合成软件，再由量子比特状态改变音色。其独立控制系统使量子态操控与演奏分离，并延续了他2021年参与的量子作曲研究。",
+      "source": "WIRED",
+      "channel": "科学与前沿技术",
+      "region": "全球",
+      "id": "brief-16b50de22871a8c4",
+      "url": "https://www.wired.com/story/this-is-what-a-quantum-guitar-sounds-like/",
+      "level": "C",
+      "crossWindow": false,
+      "reportedAt": "2026-12-25T10:00:00+00:00",
+      "sources": [
+        {
+          "label": "WIRED",
+          "url": "https://www.wired.com/story/this-is-what-a-quantum-guitar-sounds-like/"
+        }
+      ]
+    },
+    {
+      "title": "马什转投巴基斯坦超级联赛，三年合同总额847万美元",
+      "summary": "据CNA 12月25日报道，澳大利亚T20队长米切尔·马什离开IPL，与巴基斯坦超级联赛海得拉巴Kingsmen签下三年合约。他表示，较短赛程能兼顾家庭及国家队世界杯、2028年奥运目标；报道引述Dawn称合同总额847万美元，创PSL薪酬纪录。",
+      "source": "CNA",
+      "channel": "社会、文化与公共政策",
+      "region": "大洋洲",
+      "id": "brief-93e8880300265e68",
+      "url": "https://www.channelnewsasia.com/sport/shorter-psl-season-family-time-lure-marsh-away-ipl-6736891",
+      "level": "C",
+      "crossWindow": false,
+      "reportedAt": "2026-12-25T09:33:10+00:00",
+      "sources": [
+        {
+          "label": "CNA",
+          "url": "https://www.channelnewsasia.com/sport/shorter-psl-season-family-time-lure-marsh-away-ipl-6736891"
+        }
+      ]
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 3
+  }
+}
