@@ -1,0 +1,42 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261225t1613z",
+  "windowStart": "2026-12-25T15:13:00+00:00",
+  "windowEnd": "2026-12-25T16:13:00+00:00",
+  "publishedAt": "2026-12-25T16:13:58.152454+00:00",
+  "label": "12月26日 00:13",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 0,
+    "C": 1
+  },
+  "total": 1,
+  "story_ids": [
+    "brief-b1e709a80ca2ae1f"
+  ],
+  "stories": [
+    {
+      "title": "英国国王圣诞致辞呼吁勿让技术遮蔽人性光辉",
+      "summary": "据澳大利亚广播公司12月26日报道，英国国王查尔斯三世在圣诞致辞中表示，新技术潜力“几乎无限”，既可能带来巨大益处，也可能造成严重伤害。他呼吁勿让技术热潮遮蔽人性之光，并强调同情、无私和助人等品质无法写入代码或芯片。此次致辞首次在格洛斯特郡海格罗夫庄园录制。",
+      "source": "ABC News",
+      "channel": "科学与前沿技术",
+      "region": "英国",
+      "id": "brief-b1e709a80ca2ae1f",
+      "url": "https://www.abc.net.au/news/2026-12-26/king-charles-delivers-christmas-message/107536784",
+      "level": "C",
+      "crossWindow": true,
+      "reportedAt": "2026-12-25T15:00:00+00:00",
+      "sources": [
+        {
+          "label": "ABC News",
+          "url": "https://www.abc.net.au/news/2026-12-26/king-charles-delivers-christmas-message/107536784"
+        }
+      ]
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 1
+  }
+}
