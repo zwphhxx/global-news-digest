@@ -1,61 +1,75 @@
 {
   "test": false,
-  "batch": "51790470490",
+  "batch": "51797783133",
   "leads": [
     {
-      "feed": "australia-news",
-      "url": "https://www.abc.net.au/news/2026-12-26/moscow-and-kyiv-trade-accusations-of-christmas-truce-violations/107537200",
-      "title": "Russian attack kills two, threatening fragile truce with Ukraine",
-      "published": "2026-12-25T13:06:13+00:00",
+      "feed": "france24",
+      "url": "https://www.france24.com/en/ndjili-river-overflows-banks-causing-landslides",
+      "title": "Ndjili River overflows banks, causing landslides",
+      "published": "2026-12-25T13:54:41+00:00",
       "revised": false,
-      "id": "1633710eab914a0b",
+      "id": "955fab714fda0ef5",
+      "reviewPriority": "A"
+    },
+    {
+      "feed": "france24-es",
+      "url": "https://www.france24.com/es/europa/20261225-en-directo-el-jefe-de-la-otan-califica-la-violaci%C3%B3n-del-espacio-a%C3%A9reo-de-finlandia-de-peligrosa",
+      "title": "La UE y la OTAN expresan su solidaridad con Finlandia tras la incursión de un presunto misil ruso",
+      "published": "2026-12-25T13:40:16+00:00",
+      "revised": false,
+      "id": "6a91151df0c42d42",
+      "reviewPriority": "A"
+    },
+    {
+      "feed": "bbc-science_and_environment",
+      "url": "https://www.bbc.co.uk/news/articles/ck055pjm7gyno?at_medium=RSS&at_campaign=rss",
+      "title": "US storms leave over 200,000 without power and travel disrupted on Christmas Day",
+      "published": "2026-12-25T13:26:26+00:00",
+      "revised": false,
+      "id": "1c664f2b5312d482",
       "reviewPriority": "S"
     },
     {
-      "feed": "bbc-technology",
-      "url": "https://www.bbc.co.uk/news/articles/c9x22ny8pjpno?at_medium=RSS&at_campaign=rss",
-      "title": "China threatens reprisals as Trump says he'll sign chip controls law",
-      "published": "2026-12-25T12:50:42+00:00",
+      "feed": "australia-news",
+      "url": "https://www.abc.net.au/news/2026-12-26/ongerup-evacuated-as-fire-burns-through-wa-farmland/107537204",
+      "title": "Outback WA town evacuated as bushfire rips through farmland",
+      "published": "2026-12-25T13:12:21+00:00",
       "revised": false,
-      "id": "6e48c1f1e40fa634",
-      "reviewPriority": "A"
+      "id": "a559d1edcf5ace63",
+      "reviewPriority": "S"
     },
     {
-      "feed": "cna",
-      "url": "https://www.channelnewsasia.com/east-asia/japan-cyberattack-data-exposed-government-6737026",
-      "title": "Japan says data of 300,000 people exposed after cyberattack",
-      "published": "2026-12-25T12:29:00+00:00",
+      "feed": "guardian-money",
+      "url": "https://www.theguardian.com/business/2026/dec/25/why-uk-property-market-north-south-fluctuations-expected-to-continue-in-2027",
+      "title": "Why the UK property market’s ‘tale of two halves’ is expected to continue in 2027",
+      "published": "2026-12-25T13:00:53+00:00",
       "revised": false,
-      "id": "930c70d6196975bb",
-      "reviewPriority": "A"
+      "id": "8b9e7e5d1501f499",
+      "reviewPriority": "A",
+      "batchSafe": true
     },
     {
-      "feed": "canada-news",
-      "url": "https://www.cbc.ca/news/world/russia-ukraine-ceasefire-christmas-9.7474828?cmp=rss",
-      "title": "Russia, Ukraine swap accusations over Christmas ceasefire",
-      "published": "2026-12-25T12:11:28+00:00",
+      "feed": "guardian-science",
+      "url": "https://www.theguardian.com/science/2026/dec/25/nasa-2027-plans",
+      "title": "Problematic capsules to next-gen moon landers: Nasa looks to bigger horizons in 2027",
+      "published": "2026-12-25T13:00:53+00:00",
       "revised": false,
-      "id": "4845c36139e2d43a",
-      "reviewPriority": "B"
+      "id": "a7b1752c72587140",
+      "reviewPriority": "A",
+      "batchSafe": true
     },
     {
-      "feed": "eu",
-      "url": "https://ec.europa.eu/commission/presscorner/detail/en/statement_26_2927",
-      "title": "Statement by President von der Leyen on the violation of the Finnish airspace",
-      "published": "2026-12-25T11:29:43+00:00",
+      "feed": "france24",
+      "url": "https://www.france24.com/en/culture/20261225-from-the-iss-to-paris-s-concert-halls-some-of-the-women-who-made-history-in-2026",
+      "title": "From the ISS to Paris concert halls: Some of the women who made history in 2026",
+      "published": "2026-12-25T12:50:00+00:00",
       "revised": false,
-      "id": "b7fb8a809bc99f36",
-      "reviewPriority": "A"
+      "id": "4d9b98cde7277103",
+      "reviewPriority": "A",
+      "batchSafe": true
     }
   ],
   "seen": [
-    "936728991a6643e2",
-    "3e0dd0d05e05b378",
-    "fecac4fdf27ba663",
-    "8e862a0d3d6ff846",
-    "1cf7b9a7516f7be5",
-    "e02801494dcb84f4",
-    "6530a8abc9b34cb5",
     "a306973b59c6c4ab",
     "7c8af1fc4d3d4f86",
     "1f561369f13dfa3a",
@@ -1548,7 +1562,14 @@
     "6e48c1f1e40fa634",
     "930c70d6196975bb",
     "4845c36139e2d43a",
-    "b7fb8a809bc99f36"
+    "b7fb8a809bc99f36",
+    "955fab714fda0ef5",
+    "6a91151df0c42d42",
+    "1c664f2b5312d482",
+    "a559d1edcf5ace63",
+    "8b9e7e5d1501f499",
+    "a7b1752c72587140",
+    "4d9b98cde7277103"
   ],
   "focusSlots": [
     "2026-12-16T16:00:00+08:00",
