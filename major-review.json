@@ -1,45 +1,85 @@
 {
   "test": false,
-  "batch": "51768569213",
+  "batch": "51775966634",
   "leads": [
     {
-      "feed": "france24",
-      "url": "https://www.france24.com/en/asia-pacific/20261225-ousted-pm-sheikh-hasina-plans-to-return-to-bangladesh-by-saturday-despite-death-sentence",
-      "title": "Ousted PM Sheikh Hasina plans to return to Bangladesh by Saturday despite death sentence",
-      "published": "2026-12-25T09:42:12+00:00",
+      "feed": "wired",
+      "url": "https://www.wired.com/story/expired-tired-wired-anti-doomscrolling-hobbies/",
+      "title": "The Year Every Brand Promised to Solve Your Scrolling Problem",
+      "published": "2026-12-25T11:00:00+00:00",
       "revised": false,
-      "id": "9de6076859d2101a",
-      "reviewPriority": "A"
-    },
-    {
-      "feed": "france24",
-      "url": "https://www.france24.com/en/trump-refuses-to-rule-out-military-action-against-cuba",
-      "title": "Trump refuses to rule out military action against Cuba",
-      "published": "2026-12-25T09:37:54+00:00",
-      "revised": false,
-      "id": "78417bc3cc1d2d74",
-      "reviewPriority": "A"
-    },
-    {
-      "feed": "canada-news",
-      "url": "https://www.cbc.ca/news/canada/canadian-cyberattacks-2026-9.7471534?cmp=rss",
-      "title": "Timeline of major Canadian cyberattacks in 2026, the year our data was hacked",
-      "published": "2026-12-25T09:00:00+00:00",
-      "revised": false,
-      "id": "6b4160948242f753",
+      "id": "271ea616b7e8338d",
       "reviewPriority": "A",
       "batchSafe": true
+    },
+    {
+      "feed": "wired",
+      "url": "https://www.wired.com/story/expired-tired-wired-foldable-phones/",
+      "title": "Folding Phones Finally Broke Through in 2026",
+      "published": "2026-12-25T11:00:00+00:00",
+      "revised": false,
+      "id": "93fec903aae6183e",
+      "reviewPriority": "A",
+      "batchSafe": true
+    },
+    {
+      "feed": "npr",
+      "url": "https://www.npr.org/2026/12/25/g-s1-161111/trump-us-china-computing-chips",
+      "title": "Trump says he will sign a bill curbing China's access to advanced U.S. computing chips",
+      "published": "2026-12-25T10:56:42+00:00",
+      "revised": false,
+      "id": "c5ca58721e913873",
+      "reviewPriority": "A"
+    },
+    {
+      "feed": "france24",
+      "url": "https://www.france24.com/en/africa/20261225-at-least-115-people-killed-in-dr-congo-after-days-of-flooding-in-kinshasa",
+      "title": "At least 115 people killed in DR Congo after days of flooding in Kinshasa",
+      "published": "2026-12-25T10:38:01+00:00",
+      "revised": false,
+      "id": "a9cd438e7f175d2b",
+      "reviewPriority": "S"
+    },
+    {
+      "feed": "cna",
+      "url": "https://www.channelnewsasia.com/singapore/teban-gardens-fire-christmas-morning-scdf-6736896",
+      "title": "120 evacuated from Teban Gardens HDB block after Christmas morning fire",
+      "published": "2026-12-25T10:18:39+00:00",
+      "revised": false,
+      "id": "7cf1d6d5c1b39df1",
+      "reviewPriority": "A"
+    },
+    {
+      "feed": "guardian-technology",
+      "url": "https://www.theguardian.com/games/2026/dec/25/dominik-diamond-gaming-review-of-2026",
+      "title": "Teetering on the edge of an abyss? It’s Dominik Diamond’s gaming review of 2026",
+      "published": "2026-12-25T10:00:49+00:00",
+      "revised": false,
+      "id": "17a417d04bf253c4",
+      "reviewPriority": "A",
+      "batchSafe": true
+    },
+    {
+      "feed": "npr",
+      "url": "https://www.npr.org/2026/12/25/nx-s1-6085670/how-love-thy-neighbor-became-a-political-rallying-cry",
+      "title": "How 'love thy neighbor' became a political rallying cry",
+      "published": "2026-12-25T10:00:00+00:00",
+      "revised": false,
+      "id": "8df139e138551d28",
+      "reviewPriority": "A",
+      "batchSafe": true
+    },
+    {
+      "feed": "bbc-world",
+      "url": "https://www.bbc.co.uk/news/articles/c6eww2r589vzo?at_medium=RSS&at_campaign=rss",
+      "title": "Pope prays for 'peace of Christmas' as Ukraine and Russia truce holds",
+      "published": "2026-12-25T03:16:22+00:00",
+      "revised": false,
+      "id": "523362927da6fdee",
+      "reviewPriority": "A"
     }
   ],
   "seen": [
-    "159e4734ffc9b5f1",
-    "74bae01171a64d9c",
-    "e6831507695e51e0",
-    "9ee0b1ac301fa193",
-    "9fd213abe3e2c38e",
-    "abfc8465c7212f4b",
-    "aa25789d066f6631",
-    "2dd3b958a77bf644",
     "41ddb68ec9a9c0c2",
     "2502ed5890d7e5af",
     "442d13ffba1d68ae",
@@ -1531,7 +1571,15 @@
     "a6264185aa5e2d23",
     "9de6076859d2101a",
     "78417bc3cc1d2d74",
-    "6b4160948242f753"
+    "6b4160948242f753",
+    "271ea616b7e8338d",
+    "93fec903aae6183e",
+    "c5ca58721e913873",
+    "a9cd438e7f175d2b",
+    "7cf1d6d5c1b39df1",
+    "17a417d04bf253c4",
+    "8df139e138551d28",
+    "523362927da6fdee"
   ],
   "focusSlots": [
     "2026-12-16T16:00:00+08:00",
