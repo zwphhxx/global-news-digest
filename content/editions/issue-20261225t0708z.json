@@ -1,0 +1,80 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261225t0708z",
+  "windowStart": "2026-12-25T06:39:00+00:00",
+  "windowEnd": "2026-12-25T07:08:00+00:00",
+  "publishedAt": "2026-12-25T07:08:32.994184+00:00",
+  "label": "12月25日 15:08",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 1,
+    "C": 2
+  },
+  "total": 3,
+  "story_ids": [
+    "brief-7f1918fe738170c9",
+    "brief-377307680777c8b8",
+    "brief-1ed5138446e48263"
+  ],
+  "stories": [
+    {
+      "title": "伊莱克斯澳洲五个电商网站遭盗卡代码攻击",
+      "summary": "澳大利亚广播公司12月25日报道，伊莱克斯澳大利亚及西屋、AEG等四个同平台品牌网站被发现植入窃取银行卡信息的恶意代码，其中西屋网站至少自11月30日起受影响。伊莱克斯正调查五个电商网站，并已关闭在线支付网关，客户信息是否泄露尚待确认。",
+      "source": "澳大利亚广播公司",
+      "channel": "商业与企业",
+      "region": "大洋洲",
+      "id": "brief-7f1918fe738170c9",
+      "url": "https://www.abc.net.au/news/2026-12-25/card-skimming-attack-confirmed-on-electrolux-australia-websites/107537006",
+      "level": "B",
+      "crossWindow": true,
+      "reportedAt": "2026-12-25T06:14:39+00:00",
+      "sources": [
+        {
+          "label": "澳大利亚广播公司",
+          "url": "https://www.abc.net.au/news/2026-12-25/card-skimming-attack-confirmed-on-electrolux-australia-websites/107537006"
+        }
+      ]
+    },
+    {
+      "title": "卫报民调：六成英国人对智能眼镜感到不安",
+      "summary": "英国《卫报》12月25日报道，Ipsos于12月调查英国逾2100名成年人，60%受访者对可录像并接入AI模型的智能眼镜感到不安，仅33%能接受邻居、商店或市政人员使用。主要担忧包括不知情被录制、难以判断设备是否启用，以及使用规则和法律不够清晰。",
+      "source": "英国《卫报》",
+      "channel": "社会、文化与公共政策",
+      "region": "英国",
+      "id": "brief-377307680777c8b8",
+      "url": "https://www.theguardian.com/world/2026/dec/25/most-britons-uncomfortable-over-use-of-smart-glasses-poll-finds",
+      "level": "C",
+      "crossWindow": true,
+      "reportedAt": "2026-12-25T06:00:45+00:00",
+      "sources": [
+        {
+          "label": "英国《卫报》",
+          "url": "https://www.theguardian.com/world/2026/dec/25/most-britons-uncomfortable-over-use-of-smart-glasses-poll-finds"
+        }
+      ]
+    },
+    {
+      "title": "中国罕见全白大熊猫被确认存活至约九岁",
+      "summary": "英国《卫报》12月25日报道，中国研究人员公布影像，显示2019年在四川大熊猫国家公园首次发现的全白大熊猫已存活至成年，估计约九岁。团队布设135台相机开展七年研究，还在2024年拍到另一只全白幼崽；最新影像显示，首只个体的毛色已随时间略微变深。",
+      "source": "英国《卫报》",
+      "channel": "环境与气候",
+      "region": "中国",
+      "id": "brief-1ed5138446e48263",
+      "url": "https://www.theguardian.com/world/2026/dec/25/rare-all-white-giant-panda-china-survival-adulthood",
+      "level": "C",
+      "crossWindow": true,
+      "reportedAt": "2026-12-25T05:00:46+00:00",
+      "sources": [
+        {
+          "label": "英国《卫报》",
+          "url": "https://www.theguardian.com/world/2026/dec/25/rare-all-white-giant-panda-china-survival-adulthood"
+        }
+      ]
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 3
+  }
+}
