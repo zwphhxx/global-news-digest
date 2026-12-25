@@ -1,7 +1,16 @@
 {
   "test": false,
-  "batch": "51753273946",
+  "batch": "51761001409",
   "leads": [
+    {
+      "feed": "france24",
+      "url": "https://www.france24.com/en/americas/20261225-china-urges-us-to-cease-threats-of-force-against-cuba-as-trump-weighs-military-action",
+      "title": "China urges US to 'cease threats of force' against Cuba as Trump weighs military action",
+      "published": "2026-12-25T08:22:34+00:00",
+      "revised": false,
+      "id": "2d913ca39069adb7",
+      "reviewPriority": "A"
+    },
     {
       "feed": "australia-news",
       "url": "https://www.abc.net.au/news/2026-12-25/nsw-wild-christmas-day-weather-power-outages-flood-rescues/107536796",
@@ -9,22 +18,10 @@
       "published": "2026-12-25T07:24:30+00:00",
       "revised": false,
       "id": "a6264185aa5e2d23",
-      "reviewPriority": "A"
-    },
-    {
-      "feed": "phys-tech",
-      "url": "https://techxplore.com/news/2026-12-openai-reveals-virtual-agents.html",
-      "title": "OpenAI reveals details on virtual wedding arranged by agents",
-      "published": "2026-12-24T15:01:29+00:00",
-      "revised": false,
-      "id": "37fac7e4561b92c8",
-      "reviewPriority": "A",
-      "batchSafe": true
+      "reviewPriority": "S"
     }
   ],
   "seen": [
-    "142f8d1a9e44ab8b",
-    "4e0d3f8e6e7e4da3",
     "c42cf22a4ccb7f53",
     "77edf9a2dadc13e7",
     "4a3f7210c0837e55",
@@ -1522,7 +1519,9 @@
     "6c3b4eb35ac7b2f7",
     "b9a7f800003c3abf",
     "a6264185aa5e2d23",
-    "37fac7e4561b92c8"
+    "37fac7e4561b92c8",
+    "2d913ca39069adb7",
+    "a6264185aa5e2d23"
   ],
   "focusSlots": [
     "2026-12-16T16:00:00+08:00",
@@ -1544,69 +1543,5 @@
     "2026-12-24T16:00:00+08:00",
     "2026-12-24T23:00:00+08:00",
     "2026-12-25T16:00:00+08:00"
-  ],
-  "focus": {
-    "schema": "GND_FOCUS_V1",
-    "slots": [
-      "2026-12-25T16:00:00+08:00"
-    ],
-    "plannedFrom": "2026-12-25T07:00:00+08:00",
-    "asOf": "2026-12-25T08:12:58.369946+00:00",
-    "inboxAsOf": "2026-12-25T08:12:58.369946+00:00",
-    "reasons": [
-      "independent_incremental_check_required",
-      "source_coverage_gaps"
-    ],
-    "scopes": {
-      "分频道": [
-        "国际外交",
-        "战争安全",
-        "宏观",
-        "资本市场",
-        "商业企业",
-        "AI与软件",
-        "半导体与先进制造",
-        "能源与商品",
-        "科学前沿",
-        "医学与生命科学",
-        "环境与气候",
-        "社会与公共政策"
-      ],
-      "分地区": [
-        "全球",
-        "中国",
-        "北美",
-        "欧洲",
-        "日韩",
-        "东南亚",
-        "南亚",
-        "中东",
-        "非洲",
-        "拉美",
-        "大洋洲"
-      ],
-      "中国大陆三线": [
-        "政策",
-        "财经",
-        "民生与公共安全"
-      ]
-    },
-    "uncoveredScopes": {
-      "分频道": [
-        "能源与商品"
-      ],
-      "分地区": [],
-      "中国大陆三线": [
-        "政策",
-        "财经",
-        "民生与公共安全"
-      ]
-    },
-    "failedFeeds": {
-      "eia": "fetch_failed"
-    },
-    "priorityCount": 41,
-    "fallback": false,
-    "independentCoverageVerified": false
-  }
+  ]
 }
