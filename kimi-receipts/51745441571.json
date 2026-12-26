@@ -65,7 +65,12 @@
     },
     "36ce94003d0d47f5": {
       "lane": "strict",
-      "tier": "T2"
+      "tier": "T2",
+      "attempts": 1,
+      "nextAt": "2026-12-26T23:38:00.784411+00:00",
+      "copyVersion": 2,
+      "status": "retry",
+      "reason": "no_readable_originals"
     },
     "57b6119322c91891": {
       "lane": "expired_routine",
@@ -87,5 +92,5 @@
     }
   },
   "focus": {},
-  "checkedAt": "2026-12-26T20:59:01.949447+00:00"
+  "checkedAt": "2026-12-26T23:08:00.784411+00:00"
 }
