@@ -1,0 +1,42 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261226t1113z",
+  "windowStart": "2026-12-26T10:13:00+00:00",
+  "windowEnd": "2026-12-26T11:13:00+00:00",
+  "publishedAt": "2026-12-26T11:13:38.321027+00:00",
+  "label": "12月26日 19:13",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 1,
+    "C": 0
+  },
+  "total": 1,
+  "story_ids": [
+    "brief-ed5aaa499ef23adb"
+  ],
+  "stories": [
+    {
+      "title": "谷歌将Gemini自定义Gems转为Skills并向免费用户开放",
+      "summary": "据Wired报道，谷歌正把Gemini中的自定义Gems转为Skills，并向所有用户开放，不再要求付费订阅。个人账号已于2026年11月开始自动迁移，Workspace商业版和教育版分别计划于2027年3月、6月切换，用户也可手动迁移并检查配置。",
+      "source": "Wired",
+      "channel": "人工智能与软件",
+      "region": "全球",
+      "id": "brief-ed5aaa499ef23adb",
+      "url": "https://www.wired.com/story/google-gemini-ai-gems-are-becoming-skills-and-theyre-free-for-everyone-to-use/",
+      "level": "B",
+      "crossWindow": false,
+      "reportedAt": "2026-12-26T10:30:00+00:00",
+      "sources": [
+        {
+          "label": "Wired",
+          "url": "https://www.wired.com/story/google-gemini-ai-gems-are-becoming-skills-and-theyre-free-for-everyone-to-use/"
+        }
+      ]
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 1
+  }
+}
