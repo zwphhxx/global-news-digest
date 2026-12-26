@@ -1,0 +1,42 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261226t1345z",
+  "windowStart": "2026-12-26T13:15:00+00:00",
+  "windowEnd": "2026-12-26T13:45:00+00:00",
+  "publishedAt": "2026-12-26T13:45:12.139995+00:00",
+  "label": "12月26日 21:45",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 0,
+    "C": 1
+  },
+  "total": 1,
+  "story_ids": [
+    "brief-79398e22cf630973"
+  ],
+  "stories": [
+    {
+      "title": "iPhone Duo支持79美元USB-C版Apple Pencil，但功能较基础",
+      "summary": "据WIRED评测（原文未标注日期），苹果首款折叠手机iPhone Duo首次在iPhone上支持Apple Pencil，仅兼容79美元USB-C版本，内外屏均可书写。该笔不支持压感、磁吸充电、悬停及双击等手势，需以USB-C线配对和充电；内屏书写体验较好，但镜头凸起会影响平放书写。",
+      "source": "WIRED",
+      "channel": "商业与企业",
+      "region": "美国",
+      "id": "brief-79398e22cf630973",
+      "url": "https://www.wired.com/story/do-you-need-the-apple-pencil-for-your-iphone-duo/",
+      "level": "C",
+      "crossWindow": true,
+      "reportedAt": "2026-12-26T12:00:00+00:00",
+      "sources": [
+        {
+          "label": "WIRED",
+          "url": "https://www.wired.com/story/do-you-need-the-apple-pencil-for-your-iphone-duo/"
+        }
+      ]
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 1
+  }
+}
