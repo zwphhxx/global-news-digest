@@ -1,33 +1,67 @@
 {
   "test": false,
-  "batch": "52017575886",
+  "batch": "52023181805",
   "leads": [
     {
-      "feed": "cna",
-      "url": "https://www.channelnewsasia.com/sport/al-hilal-coach-inzaghi-undergoes-emergency-surgery-ahead-al-nassr-derby-6737896",
-      "title": "Al-Hilal coach Inzaghi undergoes emergency surgery ahead of Al-Nassr derby",
-      "published": "2026-12-26T21:50:38+00:00",
+      "feed": "france24-es",
+      "url": "https://www.france24.com/es/medio-oriente/20261226-simpatizantes-de-hezbol%C3%A1-retoman-las-protestas-y-bloquean-la-v%C3%ADa-al-aeropuerto-de-beirut",
+      "title": "Simpatizantes de Hezbolá retoman las protestas y bloquean la vía al aeropuerto de Beirut",
+      "published": "2026-12-26T23:05:19+00:00",
       "revised": false,
-      "id": "0957f78c4a29f21b",
-      "reviewPriority": "C"
+      "id": "c2dce375f3b9e884",
+      "reviewPriority": "S"
     },
     {
-      "feed": "cna",
-      "url": "https://www.channelnewsasia.com/world/russian-drone-crash-southeast-poland-6737866",
-      "title": "Suspected Russian drone crashes in southeast Poland",
-      "published": "2026-12-26T21:25:23+00:00",
+      "feed": "bbc-world",
+      "url": "https://www.bbc.co.uk/news/articles/c6y44ped40gzo?at_medium=RSS&at_campaign=rss",
+      "title": "Beirut suspends all flights as protests block roads again after Christmas pause",
+      "published": "2026-12-26T23:03:13+00:00",
+      "revised": true,
+      "id": "72ca36abd62b396a",
+      "reviewPriority": "S"
+    },
+    {
+      "feed": "australia-news",
+      "url": "https://www.abc.net.au/news/2026-12-27/love-story-yvonne-was-pregnant-when-she-lost-her-fiance-philip/107526488",
+      "title": "My fiancé's plane vanished when I was pregnant. I never stopped loving him",
+      "published": "2026-12-26T23:00:00+00:00",
       "revised": false,
-      "id": "fd2b873e3e24dd5a",
-      "reviewPriority": "A"
+      "id": "1a1e4945f95aa033",
+      "reviewPriority": "A",
+      "batchSafe": true
+    },
+    {
+      "feed": "phys",
+      "url": "https://phys.org/news/2026-12-astronauts-spacewalk-iss-cooling.html",
+      "title": "Astronauts to take second spacewalk to replace ISS cooling pump",
+      "published": "2026-12-26T20:52:03+00:00",
+      "revised": false,
+      "id": "11337c0b3f4250e0",
+      "reviewPriority": "A",
+      "batchSafe": true
+    },
+    {
+      "feed": "phys",
+      "url": "https://phys.org/news/2026-12-people-money-chance-feedback-image.html",
+      "title": "People give up money for a chance at feedback that challenges their self-image, study finds",
+      "published": "2026-12-26T17:00:01+00:00",
+      "revised": false,
+      "id": "2d05e3273815a38f",
+      "reviewPriority": "A",
+      "batchSafe": true
+    },
+    {
+      "feed": "boj",
+      "url": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/mpr261225a.pdf",
+      "title": "Quarterly Schedule of Outright Purchases of Japanese Government Bonds (Competitive Auction Method) (January-March 2027)",
+      "published": "2026-12-25T08:00:00+00:00",
+      "revised": false,
+      "id": "65c863a531b6bdaa",
+      "reviewPriority": "A",
+      "batchSafe": true
     }
   ],
   "seen": [
-    "868651828eac864b",
-    "5a52cad48dfdc9d0",
-    "c3b3de301092ad17",
-    "22502c9d0210b2bb",
-    "3413782226209c0a",
-    "15b8b2ec7be37ca4",
     "27ffe79e957ba928",
     "43efb2fb973a644c",
     "a16592ea2c8b633a",
@@ -1521,7 +1555,13 @@
     "2f2579f42fa69676",
     "378a1dc6ceb271b4",
     "0957f78c4a29f21b",
-    "fd2b873e3e24dd5a"
+    "fd2b873e3e24dd5a",
+    "c2dce375f3b9e884",
+    "72ca36abd62b396a",
+    "1a1e4945f95aa033",
+    "11337c0b3f4250e0",
+    "2d05e3273815a38f",
+    "65c863a531b6bdaa"
   ],
   "focusSlots": [
     "2026-12-16T16:00:00+08:00",
