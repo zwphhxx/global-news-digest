@@ -1,40 +1,45 @@
 {
   "test": false,
-  "batch": "51895099721",
+  "batch": "51901372481",
   "leads": [
     {
       "feed": "bbc-world",
       "url": "https://www.bbc.co.uk/news/articles/cqlyyvv34eydo?at_medium=RSS&at_campaign=rss",
-      "title": "Russia airstrikes leave much of Kyiv without water after Christmas ceasefire ends",
-      "published": "2026-12-26T04:09:18+00:00",
+      "title": "Russia strikes leave much of Kyiv without water after Christmas ceasefire ends, says city mayor",
+      "published": "2026-12-26T04:59:12+00:00",
       "revised": true,
-      "id": "95340302f31916f6",
+      "id": "da177a232a6120df",
+      "reviewPriority": "S"
+    },
+    {
+      "feed": "australia-news",
+      "url": "https://www.abc.net.au/news/2026-12-26/south-australia-police-respond-mile-end-incident-adelaide-west/107537854",
+      "title": "Breaking: SA Police investigate death in custody in Adelaide's west",
+      "published": "2026-12-26T04:58:58+00:00",
+      "revised": false,
+      "id": "1f4a9e7e2136787f",
+      "reviewPriority": "A"
+    },
+    {
+      "feed": "australia-news",
+      "url": "https://www.abc.net.au/news/2026-12-26/finland-says-object-shot-down-likely-russian-cruise-missile/107537940",
+      "title": "Object shot down likely a Russian cruise missile, Finland says",
+      "published": "2026-12-26T04:35:16+00:00",
+      "revised": false,
+      "id": "b24f6ba806201c73",
       "reviewPriority": "S"
     },
     {
       "feed": "cna",
-      "url": "https://www.channelnewsasia.com/singapore/rsaf-rescue-sea-vessel-christmas-weekend-6737356",
-      "title": "RSAF helicopter evacuates patient from vessel at sea",
-      "published": "2026-12-26T03:54:59+00:00",
+      "url": "https://www.channelnewsasia.com/singapore/mount-alvernia-hospital-it-security-incident-6737371",
+      "title": "Mount Alvernia Hospital investigating 'IT security incident'",
+      "published": "2026-12-26T04:24:00+00:00",
       "revised": false,
-      "id": "267fd58c5ad71b57",
-      "reviewPriority": "B"
-    },
-    {
-      "feed": "bbc-world",
-      "url": "https://www.bbc.co.uk/news/videos/cklyyvr00yvpo?at_medium=RSS&at_campaign=rss",
-      "title": "Rescuers search for survivors after deadly Ecuador landslides",
-      "published": "2026-12-26T03:50:18+00:00",
-      "revised": false,
-      "id": "f87ae7335213cf90",
-      "reviewPriority": "S"
+      "id": "ac4e5f52872ff018",
+      "reviewPriority": "A"
     }
   ],
   "seen": [
-    "ac09c0cdcee745b2",
-    "41b3cfc5604a7ac8",
-    "77bfa96f58260a9b",
-    "7572f40c254c5186",
     "5fbe768faa45c91d",
     "4dd5fee7e31aee35",
     "e5d281cf01583c64",
@@ -1530,7 +1535,11 @@
     "7ae4a142137a5613",
     "95340302f31916f6",
     "267fd58c5ad71b57",
-    "f87ae7335213cf90"
+    "f87ae7335213cf90",
+    "da177a232a6120df",
+    "1f4a9e7e2136787f",
+    "b24f6ba806201c73",
+    "ac4e5f52872ff018"
   ],
   "focusSlots": [
     "2026-12-16T16:00:00+08:00",
