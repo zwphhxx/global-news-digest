@@ -1,0 +1,88 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261226t2300z",
+  "label": "12月27日 07:00",
+  "windowStart": "2026-12-26T22:14:00+00:00",
+  "windowEnd": "2026-12-26T23:00:00+00:00",
+  "publishedAt": "2026-12-26T23:00:14+00:00",
+  "stories": [
+    {
+      "id": "kyiv-heating-disruption-after-christmas-truce-20261226",
+      "title": "圣诞停火结束后基辅遭袭，逾3000栋住宅楼失去供暖",
+      "level": "A",
+      "channel": "战争安全",
+      "region": "欧洲",
+      "source": "France 24",
+      "url": "https://www.france24.com/en/europe/20261226-ukraine-war-live-russian-missiles-hit-kyiv-after-christmas-truce-ends",
+      "event": "2026-12-26",
+      "reported": "2026-12-26",
+      "crossWindow": true,
+      "summary": "乌克兰总统泽连斯基说，俄方在48小时圣诞停火结束后袭击基辅，超过3000栋住宅楼失去供暖。媒体报道至少1人死亡、13人受伤。",
+      "update": "首段节日停火结束后发生导弹和无人机袭击，基辅居民供暖受到影响。",
+      "status": "供暖恢复时间尚未确认。",
+      "watch": "关注基辅市政部门公布的供暖抢修和伤亡更新。",
+      "background": "此次48小时圣诞停火是三段节日临时安排中的第一段。",
+      "why": "近冰点天气下，集中供暖中断直接影响居民过冬。",
+      "impactScope": "基辅超过3000栋住宅楼，据乌克兰总统通报。",
+      "impact": "媒体报道基辅至少1人死亡、13人受伤，部分居民失去供暖。",
+      "evidence": "France 24引述泽连斯基的供暖通报，路透社和美联社报道停火结束后基辅遭袭。",
+      "frontPage": {
+        "scope": "national",
+        "reason": "首段节日停火结束后，乌克兰首都数千栋住宅楼失去供暖。",
+        "material": true,
+        "systemic": false
+      },
+      "sources": [
+        {
+          "name": "路透社",
+          "url": "https://www.reuters.com/world/europe/mayor-says-missiles-struck-kyiv-after-christmas-ceasefire-2026-12-25/"
+        },
+        {
+          "name": "美联社经PBS发布",
+          "url": "https://www.pbs.org/newshour/world/russia-hits-kyiv-with-missiles-after-christmas-truce-ends-killing-1"
+        }
+      ],
+      "sections": [
+        {
+          "title": "停火结束后基辅遭导弹和无人机袭击",
+          "paragraphs": [
+            "路透社报道，俄方在首段圣诞停火结束后约一小时发动袭击。美联社也报道了基辅遇袭及死亡人数。",
+            "美联社称，这次为期48小时的停火是美国支持的三段节日停火安排中的第一段。"
+          ],
+          "sourceUrls": [
+            "https://www.reuters.com/world/europe/mayor-says-missiles-struck-kyiv-after-christmas-ceasefire-2026-12-25/",
+            "https://www.pbs.org/newshour/world/russia-hits-kyiv-with-missiles-after-christmas-truce-ends-killing-1"
+          ]
+        },
+        {
+          "title": "住宅楼供暖中断",
+          "paragraphs": [
+            "France 24援引泽连斯基称，逾3000栋住宅楼失去供暖。该媒体报道，基辅至少1人死亡、13人受伤。现有报道未给出供暖全面恢复时间。"
+          ],
+          "sourceUrls": [
+            "https://www.france24.com/en/europe/20261226-ukraine-war-live-russian-missiles-hit-kyiv-after-christmas-truce-ends"
+          ]
+        }
+      ]
+    }
+  ],
+  "story_ids": [
+    "kyiv-heating-disruption-after-christmas-truce-20261226"
+  ],
+  "counts": {
+    "S": 0,
+    "A": 1,
+    "B": 0,
+    "C": 0
+  },
+  "total": 1,
+  "crossWindowCount": 1,
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 1
+  },
+  "coverage": {
+    "status": "partial",
+    "watermarkAdvanced": false
+  }
+}
