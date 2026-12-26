@@ -1,51 +1,64 @@
 {
   "test": false,
-  "batch": "51907605543",
+  "batch": "51920159064",
   "leads": [
     {
+      "feed": "guardian-environment",
+      "url": "https://www.theguardian.com/environment/2026/dec/26/italy-how-operation-red-deer-bringing-back-endemic-species-rewilding-aoe",
+      "title": "How Italy’s Operation Red Deer is bringing a ‘special’ species back from the brink of extinction",
+      "published": "2026-12-26T06:00:14+00:00",
+      "revised": false,
+      "id": "91a0c46233510518",
+      "reviewPriority": "A",
+      "batchSafe": true
+    },
+    {
+      "feed": "bbc-education",
+      "url": "https://www.bbc.co.uk/news/articles/cqvg2l4wj2lzo?at_medium=RSS&at_campaign=rss",
+      "title": "Drink-driving killed my little brother and tore a hole in our family",
+      "published": "2026-12-26T07:38:28+00:00",
+      "revised": false,
+      "id": "b58bbfb0b38479f9",
+      "reviewPriority": "C"
+    },
+    {
+      "feed": "bbc-world",
+      "url": "https://www.bbc.co.uk/news/articles/cqlyyvv34eydo?at_medium=RSS&at_campaign=rss",
+      "title": "Russia strikes leave much of Kyiv without water after Christmas truce ends, says mayor",
+      "published": "2026-12-26T07:32:20+00:00",
+      "revised": true,
+      "id": "0260261a0710e722",
+      "reviewPriority": "S"
+    },
+    {
+      "feed": "guardian-environment",
+      "url": "https://www.theguardian.com/environment/2026/dec/26/ecuador-landslides-deadly-mudslide-deaths-peru",
+      "title": "Ecuador landslides kill at least 17 as mudslide death toll in Peru climbs over 70",
+      "published": "2026-12-26T07:27:33+00:00",
+      "revised": false,
+      "id": "ee52321c5865f01d",
+      "reviewPriority": "S"
+    },
+    {
       "feed": "france24",
-      "url": "https://www.france24.com/en/europe/20261226-ukraine-war-live-russian-missiles-hit-kyiv-after-christmas-truce-ends",
-      "title": "Ukraine war live: Russian missiles hit Kyiv after Christmas truce ends",
-      "published": "2026-12-26T06:05:34+00:00",
+      "url": "https://www.france24.com/en/africa/20261226-boko-haram-attack-kills-more-than-50-chadian-soldiers",
+      "title": "Boko Haram attack kills more than 50 Chadian soldiers",
+      "published": "2026-12-26T07:15:13+00:00",
       "revised": false,
-      "id": "6479ae4635145ab6",
+      "id": "555efe972ff8becb",
       "reviewPriority": "S"
     },
     {
-      "feed": "australia-news",
-      "url": "https://www.abc.net.au/news/2026-12-26/card-skimming-code-affected-electrolux-sites-since-september/107537944",
-      "title": "Card-skimming code affected Electrolux websites since September, company says",
-      "published": "2026-12-26T05:45:50+00:00",
+      "feed": "bbc-world",
+      "url": "https://www.bbc.co.uk/news/articles/cqz00rxr929lo?at_medium=RSS&at_campaign=rss",
+      "title": "Al Jazeera network banned from operating in Pakistan",
+      "published": "2026-12-26T07:05:51+00:00",
       "revised": false,
-      "id": "94784391530f9796",
+      "id": "59b51fad02ca6d22",
       "reviewPriority": "A"
-    },
-    {
-      "feed": "cna",
-      "url": "https://www.channelnewsasia.com/asia/malaysia-immigration-down-johor-checkpoint-singapore-6737391",
-      "title": "Major immigration system outage causes long queues across Malaysia, including at Johor-Singapore border",
-      "published": "2026-12-26T05:41:44+00:00",
-      "revised": false,
-      "id": "34d9b8e85e685d74",
-      "reviewPriority": "A"
-    },
-    {
-      "feed": "bbc-health",
-      "url": "https://www.bbc.co.uk/news/articles/cmy5530nvexxo?at_medium=RSS&at_campaign=rss",
-      "title": "At least 14 elderly killed in retirement home fire in southern Brazil",
-      "published": "2026-12-26T05:23:39+00:00",
-      "revised": false,
-      "id": "46fd93d8e7105cd8",
-      "reviewPriority": "S"
     }
   ],
   "seen": [
-    "69e9622e039f1eb5",
-    "3160046465e66bd8",
-    "9f4c3f0ac9cda7ab",
-    "743fa629a6e7d525",
-    "14c5bebb027ef425",
-    "8a43e7c7c83d0b9b",
     "5b22c12081187622",
     "d223b39e9a116c02",
     "f22d05d4be80f1e0",
@@ -1539,7 +1552,13 @@
     "6479ae4635145ab6",
     "94784391530f9796",
     "34d9b8e85e685d74",
-    "46fd93d8e7105cd8"
+    "46fd93d8e7105cd8",
+    "91a0c46233510518",
+    "b58bbfb0b38479f9",
+    "0260261a0710e722",
+    "ee52321c5865f01d",
+    "555efe972ff8becb",
+    "59b51fad02ca6d22"
   ],
   "focusSlots": [
     "2026-12-16T16:00:00+08:00",
@@ -1561,6 +1580,73 @@
     "2026-12-24T16:00:00+08:00",
     "2026-12-24T23:00:00+08:00",
     "2026-12-25T16:00:00+08:00",
-    "2026-12-25T23:00:00+08:00"
-  ]
+    "2026-12-25T23:00:00+08:00",
+    "2026-12-26T16:00:00+08:00"
+  ],
+  "focus": {
+    "schema": "GND_FOCUS_V1",
+    "slots": [
+      "2026-12-26T16:00:00+08:00"
+    ],
+    "plannedFrom": "2026-12-26T07:00:00+08:00",
+    "asOf": "2026-12-26T08:12:47.352560+00:00",
+    "inboxAsOf": "2026-12-26T08:12:47.352560+00:00",
+    "reasons": [
+      "independent_incremental_check_required",
+      "source_coverage_gaps"
+    ],
+    "scopes": {
+      "分频道": [
+        "国际外交",
+        "战争安全",
+        "宏观",
+        "资本市场",
+        "商业企业",
+        "AI与软件",
+        "半导体与先进制造",
+        "能源与商品",
+        "科学前沿",
+        "医学与生命科学",
+        "环境与气候",
+        "社会与公共政策"
+      ],
+      "分地区": [
+        "全球",
+        "中国",
+        "北美",
+        "欧洲",
+        "日韩",
+        "东南亚",
+        "南亚",
+        "中东",
+        "非洲",
+        "拉美",
+        "大洋洲"
+      ],
+      "中国大陆三线": [
+        "政策",
+        "财经",
+        "民生与公共安全"
+      ]
+    },
+    "uncoveredScopes": {
+      "分频道": [
+        "AI与软件",
+        "能源与商品"
+      ],
+      "分地区": [],
+      "中国大陆三线": [
+        "政策",
+        "财经",
+        "民生与公共安全"
+      ]
+    },
+    "failedFeeds": {
+      "azure": "fetch_failed",
+      "eia": "fetch_failed"
+    },
+    "priorityCount": 23,
+    "fallback": false,
+    "independentCoverageVerified": false
+  }
 }
