@@ -33,7 +33,7 @@
       "attempts": 1,
       "nextAt": "2026-12-26T03:44:45.554294+00:00",
       "copyVersion": 2,
-      "status": "dispatch_pending",
+      "status": "awaiting_public_readback",
       "storyId": "major-b4b7d56e693152fe1227",
       "issue": "issue-20261226t0315z",
       "dispatchAt": "2026-12-26T03:14:45.554294+00:00"
@@ -47,5 +47,6 @@
       "tier": "T1"
     }
   },
-  "focus": {}
+  "focus": {},
+  "checkedAt": "2026-12-26T03:14:45.554294+00:00"
 }
