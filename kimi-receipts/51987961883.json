@@ -49,11 +49,12 @@
       "tier": "T1",
       "attempts": 2,
       "nextAt": "2026-12-27T00:14:38.679970+00:00",
-      "status": "awaiting_public_readback",
+      "status": "published",
       "copyVersion": 2,
       "storyId": "major-a3af6c25c5143a4b6bd8",
       "issue": "issue-20261226t2315z",
-      "dispatchAt": "2026-12-26T23:14:38.679970+00:00"
+      "dispatchAt": "2026-12-26T23:14:38.679970+00:00",
+      "delaySeconds": 20740
     },
     "195039d58c2c27f9": {
       "lane": "source_review",
@@ -77,5 +78,5 @@
     }
   },
   "focus": {},
-  "checkedAt": "2026-12-26T23:14:38.679970+00:00"
+  "checkedAt": "2026-12-26T23:54:23.260636+00:00"
 }
