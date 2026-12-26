@@ -1,0 +1,67 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261226t0315z",
+  "publishedAt": "2026-12-26T03:15:31.846903+00:00",
+  "windowStart": "2026-12-26T02:43:00+00:00",
+  "windowEnd": "2026-12-26T03:15:00+00:00",
+  "label": "12月26日 11:15",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 0,
+    "C": 1
+  },
+  "total": 1,
+  "story_ids": [
+    "major-b4b7d56e693152fe1227"
+  ],
+  "stories": [
+    {
+      "id": "major-b4b7d56e693152fe1227",
+      "title": "Diljit Dosanjh成为首位在拉丁格莱美奖演出的印度艺人",
+      "summary": "据BBC报道，BBC在年度文化回顾中报道，印度旁遮普歌手Diljit Dosanjh成为首位在拉丁格莱美奖演出的印度艺人。",
+      "channel": "社会、文化与公共政策",
+      "region": "印度",
+      "level": "C",
+      "source": "BBC",
+      "url": "https://www.bbc.co.uk/news/articles/c6x22n1gle1do?at_medium=RSS&at_campaign=rss",
+      "reportedAt": "2026-12-26T02:46:24.760000+00:00",
+      "event": "2026-12-26",
+      "sources": [
+        {
+          "label": "BBC",
+          "url": "https://www.bbc.co.uk/news/articles/c6x22n1gle1do?at_medium=RSS&at_campaign=rss"
+        }
+      ],
+      "evidence": "Diljit Dosanjh以首位印度艺人的身份登上拉丁格莱美奖舞台演出，这一文化事件由BBC明确记录。",
+      "eventIdentity": {
+        "subject": "Diljit Dosanjh",
+        "action": "成为首位在拉丁格莱美奖演出的印度艺人",
+        "date": "2026-12-26",
+        "sourceUrl": "https://www.bbc.co.uk/news/articles/c6x22n1gle1do?at_medium=RSS&at_campaign=rss"
+      },
+      "background": "BBC在2026年印度互联网文化年度回顾中，将这一演出列为印度音乐全球传播的代表事件之一。",
+      "impactScope": "报道为年度回顾，正文未提供拉丁格莱美演出的具体日期、曲目及主办方公告链接。",
+      "sections": [
+        {
+          "title": "新增事实",
+          "paragraphs": [
+            "Diljit Dosanjh以首位印度艺人的身份登上拉丁格莱美奖舞台演出，这一文化事件由BBC明确记录。"
+          ]
+        },
+        {
+          "title": "背景与边界",
+          "paragraphs": [
+            "BBC在2026年印度互联网文化年度回顾中，将这一演出列为印度音乐全球传播的代表事件之一。",
+            "报道为年度回顾，正文未提供拉丁格莱美演出的具体日期、曲目及主办方公告链接。"
+          ]
+        }
+      ],
+      "crossWindow": false
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 1
+  }
+}
