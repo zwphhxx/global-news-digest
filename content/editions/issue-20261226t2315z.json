@@ -1,0 +1,67 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261226t2315z",
+  "publishedAt": "2026-12-26T23:15:40.335612+00:00",
+  "windowStart": "2026-12-26T23:00:00+00:00",
+  "windowEnd": "2026-12-26T23:15:00+00:00",
+  "label": "12月27日 07:15",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 0,
+    "C": 1
+  },
+  "total": 1,
+  "story_ids": [
+    "major-a3af6c25c5143a4b6bd8"
+  ],
+  "stories": [
+    {
+      "id": "major-a3af6c25c5143a4b6bd8",
+      "title": "“信件助产士”新书提出人生五封重要书信",
+      "summary": "据ABC Australia报道，澳大利亚广播公司报道，Frish Brandt的新书提出五类重要书信：感谢、道歉、想念、表达爱意与告别，并分享书信写作方法。",
+      "channel": "社会、文化与公共政策",
+      "region": "澳大利亚",
+      "level": "C",
+      "source": "ABC Australia",
+      "url": "https://www.abc.net.au/news/2026-12-27/the-five-essential-letters-of-your-life/107469672",
+      "reportedAt": "2026-12-26T17:30:00+00:00",
+      "event": "2026-12-26",
+      "sources": [
+        {
+          "label": "ABC Australia",
+          "url": "https://www.abc.net.au/news/2026-12-27/the-five-essential-letters-of-your-life/107469672"
+        }
+      ],
+      "evidence": "Brandt的新书列出五封她认为人人都应写的重要书信，分别是“谢谢你”“对不起”“我想你”“我爱你”和“再见”。",
+      "eventIdentity": {
+        "subject": "Frish Brandt",
+        "action": "在新书中提出五类重要书信",
+        "date": "2026-12-26",
+        "sourceUrl": "https://www.abc.net.au/news/2026-12-27/the-five-essential-letters-of-your-life/107469672"
+      },
+      "background": "Brandt自称“信件助产士”，多年来帮助人们把真挚想法写在纸上，并在节目中讨论书信如何帮助人们建立联系。",
+      "impactScope": "内容属于个人书信写作建议，五类书信代表作者观点，并非普遍标准；报道未提供书名、出版日期及销售信息。",
+      "sections": [
+        {
+          "title": "新增事实",
+          "paragraphs": [
+            "Brandt的新书列出五封她认为人人都应写的重要书信，分别是“谢谢你”“对不起”“我想你”“我爱你”和“再见”。"
+          ]
+        },
+        {
+          "title": "背景与边界",
+          "paragraphs": [
+            "Brandt自称“信件助产士”，多年来帮助人们把真挚想法写在纸上，并在节目中讨论书信如何帮助人们建立联系。",
+            "内容属于个人书信写作建议，五类书信代表作者观点，并非普遍标准；报道未提供书名、出版日期及销售信息。"
+          ]
+        }
+      ],
+      "crossWindow": true
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 1
+  }
+}
