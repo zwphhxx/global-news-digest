@@ -1,0 +1,67 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261226t1315z",
+  "publishedAt": "2026-12-26T13:15:32.171736+00:00",
+  "windowStart": "2026-12-26T11:13:00+00:00",
+  "windowEnd": "2026-12-26T13:15:00+00:00",
+  "label": "12月26日 21:15",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 0,
+    "C": 1
+  },
+  "total": 1,
+  "story_ids": [
+    "major-e31c16d9199527e89ff0"
+  ],
+  "stories": [
+    {
+      "id": "major-e31c16d9199527e89ff0",
+      "title": "弗吉尼亚一家非营利组织为大学温室安装雨水收集桶",
+      "summary": "据NPR报道，据NPR旗下WHRO记者Katherine Hafner原创报道，Jarvis一家与其非营利组织在乔治梅森大学温室安装大型雨水收集桶，承接建筑排水槽的雨水。",
+      "channel": "环境与气候",
+      "region": "美国弗吉尼亚州",
+      "level": "C",
+      "source": "NPR",
+      "url": "https://www.npr.org/2026/12/26/nx-s1-5860973/virginia-rainwater-capture-climate",
+      "reportedAt": "2026-12-26T10:00:00+00:00",
+      "event": "2026-12-26",
+      "sources": [
+        {
+          "label": "NPR",
+          "url": "https://www.npr.org/2026/12/26/nx-s1-5860973/virginia-rainwater-capture-climate"
+        }
+      ],
+      "evidence": "该家庭共同完成了温室雨水收集桶的安装。温室管理人员表示，收集的雨水可在需要时用于温室内外的植物浇灌。",
+      "eventIdentity": {
+        "subject": "Jarvis一家及其非营利组织",
+        "action": "在乔治梅森大学温室安装雨水收集桶",
+        "date": "2026-12-26",
+        "sourceUrl": "https://www.npr.org/2026/12/26/nx-s1-5860973/virginia-rainwater-capture-climate"
+      },
+      "background": "这是该非营利组织的首批主要项目之一。项目将原本沿排水槽流走的雨水导入储水容器，温室方面希望更充分地利用这些水。",
+      "impactScope": "报道未提供项目成本、储水容量、实际节水量及确切安装日期；事件日期按报道发布日期记录，不据此推断更广泛的环境效果。",
+      "sections": [
+        {
+          "title": "新增事实",
+          "paragraphs": [
+            "该家庭共同完成了温室雨水收集桶的安装。温室管理人员表示，收集的雨水可在需要时用于温室内外的植物浇灌。"
+          ]
+        },
+        {
+          "title": "背景与边界",
+          "paragraphs": [
+            "这是该非营利组织的首批主要项目之一。项目将原本沿排水槽流走的雨水导入储水容器，温室方面希望更充分地利用这些水。",
+            "报道未提供项目成本、储水容量、实际节水量及确切安装日期；事件日期按报道发布日期记录，不据此推断更广泛的环境效果。"
+          ]
+        }
+      ],
+      "crossWindow": true
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 1
+  }
+}
