@@ -1,21 +1,37 @@
 {
   "test": false,
-  "batch": "51862512056",
+  "batch": "51869163221",
   "leads": [
     {
-      "feed": "australia-news",
-      "url": "https://www.abc.net.au/news/2026-12-26/melbourne-to-hobart-yacht-race-cancelled/107537642",
-      "title": "Melbourne to Hobart yacht race cancelled due to dangerous weather",
-      "published": "2026-12-25T22:52:10+00:00",
+      "feed": "cna",
+      "url": "https://www.channelnewsasia.com/world/russian-missile-kyiv-christmas-truce-ends-6737251",
+      "title": "Russian missiles target Kyiv after Christmas truce ends",
+      "published": "2026-12-25T23:34:51+00:00",
       "revised": false,
-      "id": "4160921c1d4abfbb",
-      "reviewPriority": "A"
+      "id": "17f3f36e944695eb",
+      "reviewPriority": "S"
+    },
+    {
+      "feed": "bbc-world",
+      "url": "https://www.bbc.co.uk/news/articles/cqlyyvv34eydo?at_medium=RSS&at_campaign=rss",
+      "title": "Russia launches missile attack on Kyiv after Christmas ceasefire expires",
+      "published": "2026-12-25T23:21:36+00:00",
+      "revised": true,
+      "id": "8878e4365c24c692",
+      "reviewPriority": "S"
+    },
+    {
+      "feed": "france24-es",
+      "url": "https://www.france24.com/es/ee-uu-y-canad%C3%A1/20261225-marco-rubio-y-cuba-una-obsesi%C3%B3n-personal-que-puede-catapultar-sus-aspiraciones-a-la-casa-blanca",
+      "title": "Marco Rubio y Cuba: una obsesión personal que puede definir sus aspiraciones a la Casa Blanca",
+      "published": "2026-12-25T23:01:53+00:00",
+      "revised": false,
+      "id": "6ad03b843dca11e8",
+      "reviewPriority": "A",
+      "batchSafe": true
     }
   ],
   "seen": [
-    "d55e40db1f4287c4",
-    "2f71deafdbee7b14",
-    "b0d5f310335afbdd",
     "447d82ed34c596aa",
     "af7dc66e557fee25",
     "68693d71eb392d94",
@@ -1512,7 +1528,10 @@
     "0c258a92a5d36669",
     "1a0de1035694555f",
     "9e0bcf00e298cb0f",
-    "4160921c1d4abfbb"
+    "4160921c1d4abfbb",
+    "17f3f36e944695eb",
+    "8878e4365c24c692",
+    "6ad03b843dca11e8"
   ],
   "focusSlots": [
     "2026-12-16T16:00:00+08:00",
