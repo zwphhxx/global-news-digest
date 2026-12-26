@@ -1,0 +1,45 @@
+{
+  "batch": "51920159064",
+  "leads": {
+    "0260261a0710e722": {
+      "lane": "priority",
+      "tier": "T1"
+    },
+    "ee52321c5865f01d": {
+      "lane": "priority",
+      "tier": "T1"
+    },
+    "555efe972ff8becb": {
+      "lane": "priority",
+      "tier": "T1"
+    },
+    "91a0c46233510518": {
+      "lane": "source_review",
+      "tier": "T1"
+    },
+    "b58bbfb0b38479f9": {
+      "lane": "priority",
+      "tier": "T1"
+    },
+    "59b51fad02ca6d22": {
+      "lane": "source_review",
+      "tier": "T1"
+    }
+  },
+  "focus": {
+    "attempts": 1,
+    "leads": [],
+    "missingRegions": [
+      "Asia Pacific and Chinese-language",
+      "Europe and Americas",
+      "Africa and Middle East"
+    ],
+    "status": "retry",
+    "reason": "partial_region_sources",
+    "nextAt": "2026-12-26T08:49:49.375274+00:00",
+    "slots": [
+      "2026-12-26T16:00:00+08:00"
+    ]
+  },
+  "checkedAt": "2026-12-26T08:14:49.375274+00:00"
+}
