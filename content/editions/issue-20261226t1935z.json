@@ -1,0 +1,67 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261226t1935z",
+  "publishedAt": "2026-12-26T19:35:43.909789+00:00",
+  "windowStart": "2026-12-26T19:13:00+00:00",
+  "windowEnd": "2026-12-26T19:35:00+00:00",
+  "label": "12月27日 03:35",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 0,
+    "C": 1
+  },
+  "total": 1,
+  "story_ids": [
+    "major-6df0e9b0f235f703daee"
+  ],
+  "stories": [
+    {
+      "id": "major-6df0e9b0f235f703daee",
+      "title": "2027年Earthshot Prize颁奖活动将在悉尼举行",
+      "summary": "据ABC Australia报道，ABC Australia报道，肯辛顿宫已披露，威廉王子发起的Earthshot Prize年度环境奖项将于2027年在悉尼举行。",
+      "channel": "环境与气候",
+      "region": "澳大利亚悉尼",
+      "level": "C",
+      "source": "ABC Australia",
+      "url": "https://www.abc.net.au/news/2026-12-27/royal-2026-prince-harry-andrew-king-charles/107533776",
+      "reportedAt": "2026-12-26T18:49:00+00:00",
+      "event": "2026-12-26",
+      "sources": [
+        {
+          "label": "ABC Australia",
+          "url": "https://www.abc.net.au/news/2026-12-27/royal-2026-prince-harry-andrew-king-charles/107533776"
+        }
+      ],
+      "evidence": "消息来自ABC Australia对肯辛顿宫已公开计划的报道，新增事实为2027年颁奖活动的举办城市确定为澳大利亚悉尼。",
+      "eventIdentity": {
+        "subject": "Earthshot Prize",
+        "action": "公布2027年颁奖活动举办城市",
+        "date": "2026-12-26",
+        "sourceUrl": "https://www.abc.net.au/news/2026-12-27/royal-2026-prince-harry-andrew-king-charles/107533776"
+      },
+      "background": "Earthshot Prize是年度环境奖项，往年在全球不同地点、接近年末时举行；此次内容仅涉及下一届举办地安排。",
+      "impactScope": "报道未给出具体举办日期；威廉王子虽参加过此前五届颁奖活动，但尚未有官方确认他将前往悉尼。",
+      "sections": [
+        {
+          "title": "新增事实",
+          "paragraphs": [
+            "消息来自ABC Australia对肯辛顿宫已公开计划的报道，新增事实为2027年颁奖活动的举办城市确定为澳大利亚悉尼。"
+          ]
+        },
+        {
+          "title": "背景与边界",
+          "paragraphs": [
+            "Earthshot Prize是年度环境奖项，往年在全球不同地点、接近年末时举行；此次内容仅涉及下一届举办地安排。",
+            "报道未给出具体举办日期；威廉王子虽参加过此前五届颁奖活动，但尚未有官方确认他将前往悉尼。"
+          ]
+        }
+      ],
+      "crossWindow": true
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 1
+  }
+}
