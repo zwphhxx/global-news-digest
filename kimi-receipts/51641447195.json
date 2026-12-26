@@ -2,28 +2,28 @@
   "batch": "51641447195",
   "leads": {
     "547a50bd0ba58837": {
-      "lane": "strict",
+      "lane": "expired_routine",
       "tier": "T2",
       "attempts": 1,
       "nextAt": "2026-12-24T21:37:34.900353+00:00",
       "copyVersion": 2,
-      "status": "retry",
+      "status": "expired_routine",
       "reason": "missing_official"
     },
     "77a1462dd79a7bc7": {
-      "lane": "source_review",
+      "lane": "expired_routine",
       "tier": "T1",
       "attempts": 1,
       "nextAt": "2026-12-24T19:44:49.326879+00:00",
-      "status": "retry",
+      "status": "expired_routine",
       "reason": "original_or_editorial_hold"
     },
     "7eee39a5bda2c69a": {
-      "lane": "source_review",
+      "lane": "expired_routine",
       "tier": "T1",
       "attempts": 1,
       "nextAt": "2026-12-24T19:44:49.326879+00:00",
-      "status": "retry",
+      "status": "expired_routine",
       "reason": "original_or_editorial_hold"
     },
     "e97e18296ac8f536": {
@@ -63,5 +63,5 @@
     }
   },
   "focus": {},
-  "checkedAt": "2026-12-25T01:43:50.903940+00:00"
+  "checkedAt": "2026-12-26T18:14:58.652345+00:00"
 }
