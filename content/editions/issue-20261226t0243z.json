@@ -1,0 +1,67 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261226t0243z",
+  "publishedAt": "2026-12-26T02:43:55.240153+00:00",
+  "windowStart": "2026-12-26T02:14:00+00:00",
+  "windowEnd": "2026-12-26T02:43:00+00:00",
+  "label": "12月26日 10:43",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 0,
+    "C": 1
+  },
+  "total": 1,
+  "story_ids": [
+    "major-e8195abee2b4f589f01b"
+  ],
+  "stories": [
+    {
+      "id": "major-e8195abee2b4f589f01b",
+      "title": "ABC播客探讨音频情色内容的女性受众体验",
+      "summary": "据ABC Australia报道，ABC Australia生活频道报道，播客主持人Yumi Stynes探讨音频情色内容为何引起部分女性共鸣，并介绍其以声音和叙事唤起想象的特点。",
+      "channel": "社会、文化与公共政策",
+      "region": "澳大利亚",
+      "level": "C",
+      "source": "ABC Australia",
+      "url": "https://www.abc.net.au/news/2026-12-26/what-audio-porn-is-offering-women/107404916",
+      "reportedAt": "2026-12-26T02:00:00+00:00",
+      "event": "2026-12-26",
+      "sources": [
+        {
+          "label": "ABC Australia",
+          "url": "https://www.abc.net.au/news/2026-12-26/what-audio-porn-is-offering-women/107404916"
+        }
+      ],
+      "evidence": "音频情色内容通过语音、叙事和声音作用于听众想象，没有视觉元素，可通过网络、应用程序及图书馆的有声书获取。",
+      "eventIdentity": {
+        "subject": "ABC播客《Ladies, We Need to Talk》",
+        "action": "探讨音频情色内容及其女性听众体验",
+        "date": "2026-12-26",
+        "sourceUrl": "https://www.abc.net.au/news/2026-12-26/what-audio-porn-is-offering-women/107404916"
+      },
+      "background": "报道来自ABC播客《Ladies, We Need to Talk》相关专题，包含主持人、研究者与多名听众对女性欲望、叙事和听觉体验的讨论。",
+      "impactScope": "报道主要依据访谈和个人体验，不能据此推断所有女性的偏好，也未提供收听规模、受众比例或实际效果的数据。",
+      "sections": [
+        {
+          "title": "新增事实",
+          "paragraphs": [
+            "音频情色内容通过语音、叙事和声音作用于听众想象，没有视觉元素，可通过网络、应用程序及图书馆的有声书获取。"
+          ]
+        },
+        {
+          "title": "背景与边界",
+          "paragraphs": [
+            "报道来自ABC播客《Ladies, We Need to Talk》相关专题，包含主持人、研究者与多名听众对女性欲望、叙事和听觉体验的讨论。",
+            "报道主要依据访谈和个人体验，不能据此推断所有女性的偏好，也未提供收听规模、受众比例或实际效果的数据。"
+          ]
+        }
+      ],
+      "crossWindow": true
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 1
+  }
+}
