@@ -1,0 +1,67 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261227t0641z",
+  "publishedAt": "2026-12-27T06:41:43.933269+00:00",
+  "windowStart": "2026-12-27T06:08:00+00:00",
+  "windowEnd": "2026-12-27T06:41:00+00:00",
+  "label": "12月27日 14:41",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 0,
+    "C": 1
+  },
+  "total": 1,
+  "story_ids": [
+    "major-e1ef7b6b4409759f71fe"
+  ],
+  "stories": [
+    {
+      "id": "major-e1ef7b6b4409759f71fe",
+      "title": "达尔文古榕树将纳入市民中心绿色广场改造",
+      "summary": "据ABC Australia报道，澳大利亚广播公司报道，达尔文市议会表示，将在市民中心片区改造中保护古榕树“知识树”，并将其纳入连接新建筑与市民公园的绿色社区广场。",
+      "channel": "环境与气候",
+      "region": "澳大利亚北领地达尔文",
+      "level": "C",
+      "source": "ABC Australia",
+      "url": "https://www.abc.net.au/news/2026-12-27/saving-banyan-trees-in-darwin-after-cyclones/107532238",
+      "reportedAt": "2026-12-27T01:00:35+00:00",
+      "event": "2026-12-27",
+      "sources": [
+        {
+          "label": "ABC Australia",
+          "url": "https://www.abc.net.au/news/2026-12-27/saving-banyan-trees-in-darwin-after-cyclones/107532238"
+        }
+      ],
+      "evidence": "市议会发言人明确承诺保留这棵被当地称为galamarrma的榕树，以其为中心建设公共聚集空间；改造不会以移除古树为代价。",
+      "eventIdentity": {
+        "subject": "达尔文市议会",
+        "action": "保护知识树并将其纳入绿色社区广场",
+        "date": "2026-12-27",
+        "sourceUrl": "https://www.abc.net.au/news/2026-12-27/saving-banyan-trees-in-darwin-after-cyclones/107532238"
+      },
+      "background": "知识树据信已有250至300年树龄，1994年被列入遗产名录。市议会还表示将种植更多榕树，并继续保护市内较古老的榕树。",
+      "impactScope": "信息来自ABC对市议会发言人的原创报道，目前仅确认保护及广场规划安排，不代表改造已经完成，也不能据此推断全市树木保护成效。",
+      "sections": [
+        {
+          "title": "新增事实",
+          "paragraphs": [
+            "市议会发言人明确承诺保留这棵被当地称为galamarrma的榕树，以其为中心建设公共聚集空间；改造不会以移除古树为代价。"
+          ]
+        },
+        {
+          "title": "背景与边界",
+          "paragraphs": [
+            "知识树据信已有250至300年树龄，1994年被列入遗产名录。市议会还表示将种植更多榕树，并继续保护市内较古老的榕树。",
+            "信息来自ABC对市议会发言人的原创报道，目前仅确认保护及广场规划安排，不代表改造已经完成，也不能据此推断全市树木保护成效。"
+          ]
+        }
+      ],
+      "crossWindow": true
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 1
+  }
+}
