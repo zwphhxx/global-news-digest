@@ -1,31 +1,46 @@
 {
   "test": false,
-  "batch": "52055198324",
+  "batch": "52061252726",
   "leads": [
     {
-      "feed": "australia-news",
-      "url": "https://www.abc.net.au/news/2026-12-27/kangaroo-lake-closed-police-search-for-missing-kayaker-victoria/107538946",
-      "title": "'Grave fears' for kayaker who went missing on Boxing Day",
-      "published": "2026-12-27T03:37:02+00:00",
+      "feed": "npr",
+      "url": "https://www.npr.org/2026/12/26/nx-s1-6092810/israeli-protest-government-violent-eisenkot-incitement",
+      "title": "Israeli protest against new government turns violent as Eisenkot warns against incitement",
+      "published": "2026-12-27T04:25:20+00:00",
       "revised": false,
-      "id": "bfa95954882d05b7",
+      "id": "9d172b49c1aac7ab",
       "reviewPriority": "A"
     },
     {
-      "feed": "australia-news",
-      "url": "https://www.abc.net.au/news/2026-12-27/woman-dead-man-injured-mount-warren-park-fire/107539054",
-      "title": "Woman dead and man fighting for life following house fire south of Brisbane",
-      "published": "2026-12-27T02:31:34+00:00",
+      "feed": "bbc-world",
+      "url": "https://www.bbc.co.uk/news/articles/cv5yye85lrrro?at_medium=RSS&at_campaign=rss",
+      "title": "People killed in crush at Cameroon stadium before Tiakola concert",
+      "published": "2026-12-27T04:12:33+00:00",
       "revised": false,
-      "id": "838b34800607cbff",
-      "reviewPriority": "A"
+      "id": "393d1392e4441ab8",
+      "reviewPriority": "S"
+    },
+    {
+      "feed": "cna",
+      "url": "https://www.channelnewsasia.com/world/us-military-aircraft-cuba-special-operations-6737971",
+      "title": "Wave of US military aircraft positioning near Cuba: Report",
+      "published": "2026-12-27T01:42:15+00:00",
+      "revised": false,
+      "id": "04320004da8eafcf",
+      "reviewPriority": "S"
+    },
+    {
+      "feed": "boj",
+      "url": "https://www.boj.or.jp/en/paym/bond/ryudo.pdf",
+      "title": "Liquidity Indicators in the JGB Markets (November)",
+      "published": "2026-12-25T07:00:00+00:00",
+      "revised": false,
+      "id": "35a68b14d052bf36",
+      "reviewPriority": "A",
+      "batchSafe": true
     }
   ],
   "seen": [
-    "967fafbbf171fb28",
-    "bfd42c5fc9e823f3",
-    "f9a16418069a564e",
-    "f73704486afa6302",
     "2b30e7972fbd5681",
     "f16140c379af668b",
     "d094ea145469c78e",
@@ -1521,7 +1536,11 @@
     "802ccae5fca989ad",
     "aa4c2e1fe144b7be",
     "bfa95954882d05b7",
-    "838b34800607cbff"
+    "838b34800607cbff",
+    "9d172b49c1aac7ab",
+    "393d1392e4441ab8",
+    "04320004da8eafcf",
+    "35a68b14d052bf36"
   ],
   "focusSlots": [
     "2026-12-16T16:00:00+08:00",
