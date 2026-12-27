@@ -1,0 +1,67 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261227t1546z",
+  "publishedAt": "2026-12-27T15:46:43.397554+00:00",
+  "windowStart": "2026-12-27T15:13:00+00:00",
+  "windowEnd": "2026-12-27T15:46:00+00:00",
+  "label": "12月27日 23:46",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 0,
+    "C": 1
+  },
+  "total": 1,
+  "story_ids": [
+    "major-8914d9820a3108245eae"
+  ],
+  "stories": [
+    {
+      "id": "major-8914d9820a3108245eae",
+      "title": "苏格兰旧小学以1英镑移交社区后改造为天文馆与创意空间",
+      "summary": "据BBC报道，BBC报道，苏格兰柯库布里一所闲置旧小学经社区接管和改造，现已容纳天文馆、托儿所、陶艺室及酿酒厂等。",
+      "channel": "社会、文化与公共政策",
+      "region": "英国苏格兰柯库布里",
+      "level": "C",
+      "source": "BBC",
+      "url": "https://www.bbc.co.uk/news/articles/cqy7rremp6lmo?at_medium=RSS&at_campaign=rss",
+      "reportedAt": "2026-12-27T09:22:35.978000+00:00",
+      "event": "2026-12-27",
+      "sources": [
+        {
+          "label": "BBC",
+          "url": "https://www.bbc.co.uk/news/articles/cqy7rremp6lmo?at_medium=RSS&at_campaign=rss"
+        }
+      ],
+      "evidence": "BBC通过采访项目管理人员和入驻经营者确认，柯库布里发展信托以1英镑取得旧约翰斯顿小学，改造后建筑已用于天文教育及多种社区经营活动。",
+      "eventIdentity": {
+        "subject": "柯库布里发展信托",
+        "action": "将旧约翰斯顿小学改造为天文馆和社区创意空间",
+        "date": "2026-12-27",
+        "sourceUrl": "https://www.bbc.co.uk/news/articles/cqy7rremp6lmo?at_medium=RSS&at_campaign=rss"
+      },
+      "background": "该建筑建于19世纪中叶，曾服务当地社区逾160年，关闭后空置约十年。信托于2015年成立，此次再利用保留了校舍的公共功能。",
+      "impactScope": "报道主要依据项目方与入驻者采访，属地方社区案例；未提供各业态独立运营数据，1英镑仅为社区资产移交价格，并非整体改造成本。",
+      "sections": [
+        {
+          "title": "新增事实",
+          "paragraphs": [
+            "BBC通过采访项目管理人员和入驻经营者确认，柯库布里发展信托以1英镑取得旧约翰斯顿小学，改造后建筑已用于天文教育及多种社区经营活动。"
+          ]
+        },
+        {
+          "title": "背景与边界",
+          "paragraphs": [
+            "该建筑建于19世纪中叶，曾服务当地社区逾160年，关闭后空置约十年。信托于2015年成立，此次再利用保留了校舍的公共功能。",
+            "报道主要依据项目方与入驻者采访，属地方社区案例；未提供各业态独立运营数据，1英镑仅为社区资产移交价格，并非整体改造成本。"
+          ]
+        }
+      ],
+      "crossWindow": true
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 1
+  }
+}
