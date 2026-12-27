@@ -12,11 +12,21 @@
     },
     "c5ea8dde176eb87b": {
       "lane": "priority",
-      "tier": "T1"
+      "tier": "T1",
+      "attempts": 1,
+      "nextAt": "2026-12-27T23:38:53.509617+00:00",
+      "copyVersion": 2,
+      "status": "retry",
+      "reason": "missing_official"
     },
     "87aba2f933cebfae": {
       "lane": "priority",
-      "tier": "T1"
+      "tier": "T1",
+      "attempts": 1,
+      "nextAt": "2026-12-27T23:38:53.509617+00:00",
+      "copyVersion": 2,
+      "status": "retry",
+      "reason": "missing_official"
     },
     "20baf4450d98ad73": {
       "lane": "priority",
@@ -44,5 +54,5 @@
     }
   },
   "focus": {},
-  "checkedAt": "2026-12-27T23:06:36.594606+00:00"
+  "checkedAt": "2026-12-27T23:08:53.509617+00:00"
 }
