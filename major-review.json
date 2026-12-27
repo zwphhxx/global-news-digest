@@ -1,15 +1,62 @@
 {
   "test": false,
-  "batch": "52150529396",
+  "batch": "52157891398",
   "leads": [
     {
-      "feed": "bbc-world",
-      "url": "https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&at_campaign=rss",
-      "title": "Funeral held for Hezbollah commander killed in Israeli strike",
-      "published": "2026-12-27T17:51:10+00:00",
-      "revised": true,
-      "id": "32b166e1075a0400",
-      "reviewPriority": "B"
+      "feed": "france24-es",
+      "url": "https://www.france24.com/es/video/20261227-tercer-s%C3%A1bado-de-violentas-manifestaciones-en-israel-contra-el-gobierno-de-eisenkot",
+      "title": "Tercer sábado de violentas manifestaciones en Israel contra el Gobierno de Eisenkot",
+      "published": "2026-12-27T19:06:22+00:00",
+      "revised": false,
+      "id": "a6816219f25cad26",
+      "reviewPriority": "A"
+    },
+    {
+      "feed": "france24",
+      "url": "https://www.france24.com/en/video/20261227-inside-the-student-movement-reshaping-serbia",
+      "title": "Inside the student movement reshaping Serbia",
+      "published": "2026-12-27T19:06:15+00:00",
+      "revised": false,
+      "id": "2380b869178f7a13",
+      "reviewPriority": "A",
+      "batchSafe": true
+    },
+    {
+      "feed": "france24-es",
+      "url": "https://www.france24.com/es/video/20261227-informe-desde-tokio-jap%C3%B3n-aprueba-presupuesto-r%C3%A9cord-para-defensa",
+      "title": "Informe desde Tokio: Japón aprueba presupuesto récord para defensa",
+      "published": "2026-12-27T19:03:35+00:00",
+      "revised": false,
+      "id": "84240fc0f05cb90e",
+      "reviewPriority": "A"
+    },
+    {
+      "feed": "australia-news",
+      "url": "https://www.abc.net.au/news/2026-12-28/inflation-interest-rates-and-ai-generated-familiar-looking-force/107463410",
+      "title": "Five rate hikes, AI and a fuel supply crisis: the economic year that was",
+      "published": "2026-12-27T19:00:19+00:00",
+      "revised": false,
+      "id": "e0f2042606724b5f",
+      "reviewPriority": "A",
+      "batchSafe": true
+    },
+    {
+      "feed": "france24-es",
+      "url": "https://www.france24.com/es/video/20261227-qu%C3%A9-implican-los-nuevos-ataques-de-israel-contra-l%C3%ADbano-bajo-el-nuevo-gobierno-de-eisenkot",
+      "title": "¿Qué implican los nuevos ataques de Israel contra Líbano bajo el nuevo Gobierno de Eisenkot?",
+      "published": "2026-12-27T18:54:26+00:00",
+      "revised": false,
+      "id": "0a9aae6cfa01e3ad",
+      "reviewPriority": "A"
+    },
+    {
+      "feed": "cna",
+      "url": "https://www.channelnewsasia.com/world/three-dead-greece-migrant-boat-sink-6738526",
+      "title": "Three dead as migrant boat sinks off Crete: Greek coast guard",
+      "published": "2026-12-27T18:32:31+00:00",
+      "revised": false,
+      "id": "7be2cf30064737c2",
+      "reviewPriority": "A"
     },
     {
       "feed": "bbc-science_and_environment",
@@ -18,37 +65,28 @@
       "published": "2026-12-27T17:48:06+00:00",
       "revised": false,
       "id": "a6dba3b430e94e2f",
-      "reviewPriority": "A"
-    },
-    {
-      "feed": "cna",
-      "url": "https://www.channelnewsasia.com/world/israel-force-kill-four-gaza-girl-6738491",
-      "title": "Israeli forces kill four in Gaza including girl: civil defence",
-      "published": "2026-12-27T17:40:25+00:00",
-      "revised": false,
-      "id": "df7dd5f1aac42e7e",
-      "reviewPriority": "A"
-    },
-    {
-      "feed": "canada-news",
-      "url": "https://www.cbc.ca/news/world/russia-ukraine-attacks-drones-9.7475319?cmp=rss",
-      "title": "Russian attacks kill 12 in Ukraine as drone crashes, incursions reported in neighbouring countries",
-      "published": "2026-12-27T17:21:07+00:00",
-      "revised": false,
-      "id": "63d9275e002106ab",
       "reviewPriority": "S"
+    },
+    {
+      "feed": "un",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169076",
+      "title": "Escalating violence forces thousands to flee in Sudan",
+      "published": "2026-12-27T12:00:00+00:00",
+      "revised": false,
+      "id": "39f30394846bd6be",
+      "reviewPriority": "A"
+    },
+    {
+      "feed": "techcrunch",
+      "url": "https://techcrunch.com/2026/12/26/study-finds-ai-chatbots-abandon-safe-medical-advice-when-users-push-back/",
+      "title": "Study finds AI chatbots abandon safe medical advice when users push back",
+      "published": "2026-12-26T18:25:12+00:00",
+      "revised": false,
+      "id": "4323d7f063e522b2",
+      "reviewPriority": "A"
     }
   ],
   "seen": [
-    "3882c563f50cbb84",
-    "9542197f26fa72fe",
-    "d0fe16a8544c7040",
-    "2524337a4fb77af6",
-    "3ba61df16404911d",
-    "7dfa7d1f340f56ec",
-    "1afaa5f070ef643b",
-    "d8035091ca77b58b",
-    "955634cd4a03d65f",
     "bae401fd8a5ecbbb",
     "dec61f96f83bc142",
     "4e08379af28f4cd7",
@@ -1539,7 +1577,16 @@
     "32b166e1075a0400",
     "a6dba3b430e94e2f",
     "df7dd5f1aac42e7e",
-    "63d9275e002106ab"
+    "63d9275e002106ab",
+    "a6816219f25cad26",
+    "2380b869178f7a13",
+    "84240fc0f05cb90e",
+    "e0f2042606724b5f",
+    "0a9aae6cfa01e3ad",
+    "7be2cf30064737c2",
+    "a6dba3b430e94e2f",
+    "39f30394846bd6be",
+    "4323d7f063e522b2"
   ],
   "focusSlots": [
     "2026-12-16T16:00:00+08:00",
