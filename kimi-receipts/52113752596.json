@@ -3,7 +3,12 @@
   "leads": {
     "4a0095544ef7f406": {
       "lane": "priority",
-      "tier": "T1"
+      "tier": "T1",
+      "attempts": 1,
+      "nextAt": "2026-12-27T14:16:41.736918+00:00",
+      "copyVersion": 2,
+      "status": "retry",
+      "reason": "missing_official"
     },
     "20fd6fce272ec3f8": {
       "lane": "priority",
@@ -33,9 +38,14 @@
     },
     "8f6a8caeaae5522c": {
       "lane": "priority",
-      "tier": "T2"
+      "tier": "T2",
+      "attempts": 1,
+      "nextAt": "2026-12-27T14:16:41.736918+00:00",
+      "copyVersion": 2,
+      "status": "retry",
+      "reason": "missing_official"
     }
   },
   "focus": {},
-  "checkedAt": "2026-12-27T13:44:57.142332+00:00"
+  "checkedAt": "2026-12-27T13:46:41.736918+00:00"
 }
