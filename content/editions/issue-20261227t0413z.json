@@ -1,0 +1,61 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261227t0413z",
+  "windowStart": "2026-12-27T03:13:00+00:00",
+  "windowEnd": "2026-12-27T04:13:00+00:00",
+  "publishedAt": "2026-12-27T04:13:45.978004+00:00",
+  "label": "12月27日 12:13",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 0,
+    "C": 2
+  },
+  "total": 2,
+  "story_ids": [
+    "brief-20b90a195eca1c6e",
+    "brief-2e0324c09ee92140"
+  ],
+  "stories": [
+    {
+      "title": "日本贺年卡发行量连续第16年下降，年终传统逐渐式微",
+      "summary": "据CNA12月27日报道，日本邮政初步发行约5.6亿张2027年贺年卡，同比减少逾四分之一，连续第16年下降，并较2004年44.5亿张峰值低逾87%。文章指出，耗时、开销及社交压力促使民众转向线上问候或停止寄送，年终聚会等传统也在式微。",
+      "source": "CNA",
+      "channel": "社会、文化与公共政策",
+      "region": "东南亚",
+      "id": "brief-20b90a195eca1c6e",
+      "url": "https://www.channelnewsasia.com/east-asia/japan-new-year-traditions-rising-costs-6738056",
+      "level": "C",
+      "crossWindow": false,
+      "reportedAt": "2026-12-27T03:52:03+00:00",
+      "sources": [
+        {
+          "label": "CNA",
+          "url": "https://www.channelnewsasia.com/east-asia/japan-new-year-traditions-rising-costs-6738056"
+        }
+      ]
+    },
+    {
+      "title": "澳新第三场板球测试赛：澳大利亚队首局228分出局",
+      "summary": "据CNA12月27日报道，澳新第三场板球测试赛第二天午饭后，澳大利亚队首局以228分出局，队长帕特·康明斯获全队最高58分。新西兰球员拉钦·拉文德拉取得4个三柱门、仅失14分，凯尔·贾米森取得3个三柱门、失66分；新西兰目前在四场系列赛中以1比0领先。",
+      "source": "CNA",
+      "channel": "社会、文化与公共政策",
+      "region": "东南亚",
+      "id": "brief-2e0324c09ee92140",
+      "url": "https://www.channelnewsasia.com/sport/australia-bowled-out-228-in-third-test-v-new-zealand-6737986",
+      "level": "C",
+      "crossWindow": true,
+      "reportedAt": "2026-12-27T01:48:33+00:00",
+      "sources": [
+        {
+          "label": "CNA",
+          "url": "https://www.channelnewsasia.com/sport/australia-bowled-out-228-in-third-test-v-new-zealand-6737986"
+        }
+      ]
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 2
+  }
+}
