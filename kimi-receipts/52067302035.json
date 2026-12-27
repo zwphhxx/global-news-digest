@@ -1,0 +1,34 @@
+{
+  "batch": "52067302035",
+  "leads": {
+    "dcbbe968044b787d": {
+      "lane": "priority",
+      "tier": "T1",
+      "attempts": 1,
+      "nextAt": "2026-12-27T06:44:17.641275+00:00",
+      "copyVersion": 2,
+      "status": "retry",
+      "reason": "missing_official"
+    },
+    "263859f30e542944": {
+      "lane": "priority",
+      "tier": "T1",
+      "attempts": 1,
+      "nextAt": "2026-12-27T06:44:17.641275+00:00",
+      "copyVersion": 2,
+      "status": "retry",
+      "reason": "missing_official"
+    },
+    "96db4e4803d2b1d1": {
+      "lane": "strict",
+      "tier": "T2",
+      "attempts": 1,
+      "nextAt": "2026-12-27T06:44:17.641275+00:00",
+      "copyVersion": 2,
+      "status": "retry",
+      "reason": "missing_official"
+    }
+  },
+  "focus": {},
+  "checkedAt": "2026-12-27T06:14:17.641275+00:00"
+}
