@@ -1,49 +1,120 @@
 {
   "test": false,
-  "batch": "52079751689",
+  "batch": "52086357202",
   "leads": [
     {
-      "feed": "cna",
-      "url": "https://www.channelnewsasia.com/east-asia/ai-hack-50-chinese-payment-firms-6738096",
-      "title": "AI-powered hack hits over 50 Chinese payment firms: Report",
-      "published": "2026-12-27T08:06:00+00:00",
+      "feed": "canada-news",
+      "url": "https://www.cbc.ca/news/health/ai-sickkids-hospital-wait-times-radiologists-9.7471581?cmp=rss",
+      "title": "Can AI shorten ER wait times? How hospitals are integrating AI while trying to protect privacy",
+      "published": "2026-12-27T09:03:32+00:00",
       "revised": false,
-      "id": "632d1818336d40b0",
+      "id": "7c8b5fb3bb16cdc7",
+      "reviewPriority": "A",
+      "batchSafe": true
+    },
+    {
+      "feed": "canada-news",
+      "url": "https://www.cbc.ca/news/entertainment/top-26-movies-of-2026-9.7461172?cmp=rss",
+      "title": "From Artificial to Wildwood: The Top 26 movies of 2026. And a few more",
+      "published": "2026-12-27T09:00:00+00:00",
+      "revised": false,
+      "id": "379f04fdfa110f19",
+      "reviewPriority": "A",
+      "batchSafe": true
+    },
+    {
+      "feed": "cna",
+      "url": "https://www.channelnewsasia.com/asia/nepal-helicopter-crash-kills-four-6738201",
+      "title": "Helicopter crash kills four in Nepal: Police",
+      "published": "2026-12-27T08:50:27+00:00",
+      "revised": false,
+      "id": "d1f065e2159bc266",
+      "reviewPriority": "S"
+    },
+    {
+      "feed": "cna",
+      "url": "https://www.channelnewsasia.com/east-asia/japan-hokkaido-fire-2-dead-3-missing-6738191",
+      "title": "Fire in a town in Japan's Hokkaido leaves two dead, three missing",
+      "published": "2026-12-27T08:23:46+00:00",
+      "revised": false,
+      "id": "19c65330af936471",
+      "reviewPriority": "S"
+    },
+    {
+      "feed": "france24",
+      "url": "https://www.france24.com/en/europe/20261227-polls-open-in-serbian-presidential-vote-after-deadly-factory-blasts-overshadow-campaign",
+      "title": "Polls open in Serbian presidential vote after deadly factory blasts overshadow campaign",
+      "published": "2026-12-27T07:54:49+00:00",
+      "revised": false,
+      "id": "82972970e44945a7",
+      "reviewPriority": "A"
+    },
+    {
+      "feed": "npr",
+      "url": "https://www.npr.org/2026/12/27/nx-s1-6093184/serbia-presidential-election-factory-blasts",
+      "title": "Serbia votes in presidential election in the wake of deadly factory blasts",
+      "published": "2026-12-27T07:31:29+00:00",
+      "revised": false,
+      "id": "470ead3d9014b0cc",
+      "reviewPriority": "A"
+    },
+    {
+      "feed": "cna",
+      "url": "https://www.channelnewsasia.com/business/electrolux-says-cyberattack-australian-online-stores-may-impact-18000-customers-6738151",
+      "title": "Electrolux says cyberattack on Australian online stores may impact 18,000 customers",
+      "published": "2026-12-27T07:11:22+00:00",
+      "revised": false,
+      "id": "df774cdc04304785",
+      "reviewPriority": "A"
+    },
+    {
+      "feed": "guardian-money",
+      "url": "https://www.theguardian.com/technology/2026/dec/27/best-gadgets-2026-apple-macbook-neo-oura-ring-5",
+      "title": "MacBook Neo and Oura Ring 5: standout gadgets of 2026, as tested by our consumer tech editor",
+      "published": "2026-12-27T07:00:45+00:00",
+      "revised": false,
+      "id": "dbd6ca4bb5eb6aaa",
+      "reviewPriority": "A",
+      "batchSafe": true
+    },
+    {
+      "feed": "australia-news",
+      "url": "https://www.abc.net.au/news/2026-12-27/kangaroo-lake-closed-police-search-for-missing-kayaker-victoria/107538946",
+      "title": "'Grave fears' for kayaker who went missing on Boxing Day",
+      "published": "2026-12-27T03:37:02+00:00",
+      "revised": false,
+      "id": "bfa95954882d05b7",
+      "reviewPriority": "S"
+    },
+    {
+      "feed": "australia-news",
+      "url": "https://www.abc.net.au/news/2026-12-27/woman-dead-man-injured-mount-warren-park-fire/107539054",
+      "title": "Woman dead and man fighting for life following house fire south of Brisbane",
+      "published": "2026-12-27T02:31:34+00:00",
+      "revised": false,
+      "id": "838b34800607cbff",
+      "reviewPriority": "S"
+    },
+    {
+      "feed": "france24-es",
+      "url": "https://www.france24.com/es/video/20261227-serbia-vota-en-unas-presidenciales-marcadas-por-el-impulso-estudiantil",
+      "title": "Serbia vota en unas presidenciales marcadas por el impulso estudiantil",
+      "published": "2026-12-27T01:31:39+00:00",
+      "revised": false,
+      "id": "f36cfd39cd8d5df1",
       "reviewPriority": "A"
     },
     {
       "feed": "bbc-world",
-      "url": "https://www.bbc.co.uk/news/articles/cv5yye85lrrro?at_medium=RSS&at_campaign=rss",
-      "title": "Nine people killed in crush at Cameroon stadium before Tiakola concert",
-      "published": "2026-12-27T07:26:19+00:00",
+      "url": "https://www.bbc.co.uk/news/articles/c50mmvep8xwzo?at_medium=RSS&at_campaign=rss",
+      "title": "Scores injured as Pro-Netanyahu protesters clash with Israeli police",
+      "published": "2026-12-27T00:40:13+00:00",
       "revised": true,
-      "id": "80b337a7eacbb9b8",
+      "id": "3d62ff71f8470c92",
       "reviewPriority": "S"
-    },
-    {
-      "feed": "bbc-science_and_environment",
-      "url": "https://www.bbc.co.uk/news/articles/cvlyjy0g99jxo?at_medium=RSS&at_campaign=rss",
-      "title": "Can putting away digital screens make for a happier life?",
-      "published": "2026-12-27T06:38:24+00:00",
-      "revised": false,
-      "id": "91f90098d1e3f2de",
-      "reviewPriority": "A",
-      "batchSafe": true
     }
   ],
   "seen": [
-    "41caaab44ea68457",
-    "5dde513e99a8727f",
-    "0b00819f58bdfbea",
-    "42919c08abe6a02b",
-    "fe788f14f7315481",
-    "2abede6fc848b49e",
-    "8eed6936fd1f11f6",
-    "e297fc9192f6624c",
-    "5d71f4713a843de6",
-    "bcc1a47681d267ba",
-    "47c0b5dbb73ef116",
-    "6b5798cada5bc2b4",
     "4c5371cfec79f3cc",
     "beba5301513d4218",
     "7744d42183d893b0",
@@ -1531,7 +1602,19 @@
     "c51a99a05d839f05",
     "632d1818336d40b0",
     "80b337a7eacbb9b8",
-    "91f90098d1e3f2de"
+    "91f90098d1e3f2de",
+    "7c8b5fb3bb16cdc7",
+    "379f04fdfa110f19",
+    "d1f065e2159bc266",
+    "19c65330af936471",
+    "82972970e44945a7",
+    "470ead3d9014b0cc",
+    "df774cdc04304785",
+    "dbd6ca4bb5eb6aaa",
+    "bfa95954882d05b7",
+    "838b34800607cbff",
+    "f36cfd39cd8d5df1",
+    "3d62ff71f8470c92"
   ],
   "focusSlots": [
     "2026-12-16T16:00:00+08:00",
@@ -1557,71 +1640,5 @@
     "2026-12-26T16:00:00+08:00",
     "2026-12-26T23:00:00+08:00",
     "2026-12-27T16:00:00+08:00"
-  ],
-  "focus": {
-    "schema": "GND_FOCUS_V1",
-    "slots": [
-      "2026-12-27T16:00:00+08:00"
-    ],
-    "plannedFrom": "2026-12-27T07:00:00+08:00",
-    "asOf": "2026-12-27T08:12:49.868994+00:00",
-    "inboxAsOf": "2026-12-27T08:12:49.868994+00:00",
-    "reasons": [
-      "independent_incremental_check_required",
-      "source_coverage_gaps"
-    ],
-    "scopes": {
-      "分频道": [
-        "国际外交",
-        "战争安全",
-        "宏观",
-        "资本市场",
-        "商业企业",
-        "AI与软件",
-        "半导体与先进制造",
-        "能源与商品",
-        "科学前沿",
-        "医学与生命科学",
-        "环境与气候",
-        "社会与公共政策"
-      ],
-      "分地区": [
-        "全球",
-        "中国",
-        "北美",
-        "欧洲",
-        "日韩",
-        "东南亚",
-        "南亚",
-        "中东",
-        "非洲",
-        "拉美",
-        "大洋洲"
-      ],
-      "中国大陆三线": [
-        "政策",
-        "财经",
-        "民生与公共安全"
-      ]
-    },
-    "uncoveredScopes": {
-      "分频道": [
-        "国际外交",
-        "能源与商品"
-      ],
-      "分地区": [],
-      "中国大陆三线": [
-        "政策",
-        "财经",
-        "民生与公共安全"
-      ]
-    },
-    "failedFeeds": {
-      "eia": "fetch_failed",
-      "un-sg": "fetch_failed"
-    },
-    "priorityCount": 25,
-    "fallback": false,
-    "independentCoverageVerified": false
-  }
+  ]
 }
