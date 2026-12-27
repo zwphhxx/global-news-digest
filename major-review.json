@@ -1,71 +1,46 @@
 {
   "test": false,
-  "batch": "52023181805",
+  "batch": "52029856992",
   "leads": [
     {
-      "feed": "france24-es",
-      "url": "https://www.france24.com/es/medio-oriente/20261226-simpatizantes-de-hezbol%C3%A1-retoman-las-protestas-y-bloquean-la-v%C3%ADa-al-aeropuerto-de-beirut",
-      "title": "Simpatizantes de Hezbolá retoman las protestas y bloquean la vía al aeropuerto de Beirut",
-      "published": "2026-12-26T23:05:19+00:00",
+      "feed": "australia-news",
+      "url": "https://www.abc.net.au/news/2026-12-27/us-military-aircraft-cuba-florida/107538838",
+      "title": "US military repositions key aircraft near Cuba",
+      "published": "2026-12-27T00:07:02+00:00",
       "revised": false,
-      "id": "c2dce375f3b9e884",
-      "reviewPriority": "S"
+      "id": "88974587039bf2e4",
+      "reviewPriority": "A"
+    },
+    {
+      "feed": "bbc-health",
+      "url": "https://www.bbc.co.uk/news/articles/ckj05llp957ro?at_medium=RSS&at_campaign=rss",
+      "title": "It could be another bumpy year for the health service as 2027 approaches",
+      "published": "2026-12-27T00:00:09+00:00",
+      "revised": false,
+      "id": "5e9edb3bc7b3c547",
+      "reviewPriority": "A",
+      "batchSafe": true
     },
     {
       "feed": "bbc-world",
-      "url": "https://www.bbc.co.uk/news/articles/c6y44ped40gzo?at_medium=RSS&at_campaign=rss",
-      "title": "Beirut suspends all flights as protests block roads again after Christmas pause",
-      "published": "2026-12-26T23:03:13+00:00",
-      "revised": true,
-      "id": "72ca36abd62b396a",
-      "reviewPriority": "S"
+      "url": "https://www.bbc.co.uk/news/articles/c50mmvep8xwzo?at_medium=RSS&at_campaign=rss",
+      "title": "Pro-Netanyahu protesters clash with Israeli police leaving 31 officers injured",
+      "published": "2026-12-26T23:50:12+00:00",
+      "revised": false,
+      "id": "e986c20bd5d1efc5",
+      "reviewPriority": "A"
     },
     {
-      "feed": "australia-news",
-      "url": "https://www.abc.net.au/news/2026-12-27/love-story-yvonne-was-pregnant-when-she-lost-her-fiance-philip/107526488",
-      "title": "My fiancé's plane vanished when I was pregnant. I never stopped loving him",
-      "published": "2026-12-26T23:00:00+00:00",
+      "feed": "npr",
+      "url": "https://www.npr.org/2026/12/26/nx-s1-6092745/post-christmas-noreaster-winter-storm",
+      "title": "Nor'easter could disrupt travel as millions head home after Christmas",
+      "published": "2026-12-26T23:30:51+00:00",
       "revised": false,
-      "id": "1a1e4945f95aa033",
-      "reviewPriority": "A",
-      "batchSafe": true
-    },
-    {
-      "feed": "phys",
-      "url": "https://phys.org/news/2026-12-astronauts-spacewalk-iss-cooling.html",
-      "title": "Astronauts to take second spacewalk to replace ISS cooling pump",
-      "published": "2026-12-26T20:52:03+00:00",
-      "revised": false,
-      "id": "11337c0b3f4250e0",
-      "reviewPriority": "A",
-      "batchSafe": true
-    },
-    {
-      "feed": "phys",
-      "url": "https://phys.org/news/2026-12-people-money-chance-feedback-image.html",
-      "title": "People give up money for a chance at feedback that challenges their self-image, study finds",
-      "published": "2026-12-26T17:00:01+00:00",
-      "revised": false,
-      "id": "2d05e3273815a38f",
-      "reviewPriority": "A",
-      "batchSafe": true
-    },
-    {
-      "feed": "boj",
-      "url": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/mpr261225a.pdf",
-      "title": "Quarterly Schedule of Outright Purchases of Japanese Government Bonds (Competitive Auction Method) (January-March 2027)",
-      "published": "2026-12-25T08:00:00+00:00",
-      "revised": false,
-      "id": "65c863a531b6bdaa",
-      "reviewPriority": "A",
-      "batchSafe": true
+      "id": "aab7b7a967471c56",
+      "reviewPriority": "A"
     }
   ],
   "seen": [
-    "27ffe79e957ba928",
-    "43efb2fb973a644c",
-    "a16592ea2c8b633a",
-    "82406cf4437228a7",
     "be5f9dc4f9436d81",
     "abf2d2d303ccaa87",
     "8e9a7778aa3e9d7c",
@@ -1561,7 +1536,11 @@
     "1a1e4945f95aa033",
     "11337c0b3f4250e0",
     "2d05e3273815a38f",
-    "65c863a531b6bdaa"
+    "65c863a531b6bdaa",
+    "88974587039bf2e4",
+    "5e9edb3bc7b3c547",
+    "e986c20bd5d1efc5",
+    "aab7b7a967471c56"
   ],
   "focusSlots": [
     "2026-12-16T16:00:00+08:00",
