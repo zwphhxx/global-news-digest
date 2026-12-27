@@ -1,0 +1,80 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261227t0714z",
+  "windowStart": "2026-12-27T06:41:00+00:00",
+  "windowEnd": "2026-12-27T07:14:00+00:00",
+  "publishedAt": "2026-12-27T07:14:07.047023+00:00",
+  "label": "12月27日 15:14",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 1,
+    "C": 2
+  },
+  "total": 3,
+  "story_ids": [
+    "brief-7a3e06257f5a023e",
+    "brief-c7ff15b76fe40b5b",
+    "brief-92d7abf7e5e79e99"
+  ],
+  "stories": [
+    {
+      "title": "英格兰东北部罕见鸟类增多，海鹦繁殖对数下降12%",
+      "summary": "据英国广播公司12月27日报道，鸟类学家称英格兰东北部罕见鸟类目击增加与气候变化有关。法恩群岛繁殖海鹦对数由2025年的38559对降至2026年的33939对，减少12%，其他多种海鸟繁殖数量也下降。",
+      "source": "BBC",
+      "channel": "环境与气候",
+      "region": "英国",
+      "id": "brief-7a3e06257f5a023e",
+      "url": "https://www.bbc.co.uk/news/articles/cwlyyn0jermzo?at_medium=RSS&at_campaign=rss",
+      "level": "C",
+      "crossWindow": false,
+      "reportedAt": "2026-12-27T07:08:19+00:00",
+      "sources": [
+        {
+          "label": "BBC",
+          "url": "https://www.bbc.co.uk/news/articles/cwlyyn0jermzo?at_medium=RSS&at_campaign=rss"
+        }
+      ]
+    },
+    {
+      "title": "阿德莱德手工艺用品店经营45年后结业",
+      "summary": "据澳大利亚广播公司12月27日报道，阿德莱德Glenelg一家经营45年的针织与缝纫用品店在节礼日结业。80岁的店主Barbara Noll退休以陪伴家人，并计划通过教学继续分享手艺；该店曾经历快时尚和网购冲击。",
+      "source": "澳大利亚广播公司",
+      "channel": "商业与企业",
+      "region": "大洋洲",
+      "id": "brief-c7ff15b76fe40b5b",
+      "url": "https://www.abc.net.au/news/2026-12-27/glenelg-craft-store-closes-after-four-decades-south-australia/107538992",
+      "level": "C",
+      "crossWindow": true,
+      "reportedAt": "2026-12-27T06:33:02+00:00",
+      "sources": [
+        {
+          "label": "澳大利亚广播公司",
+          "url": "https://www.abc.net.au/news/2026-12-27/glenelg-craft-store-closes-after-four-decades-south-australia/107538992"
+        }
+      ]
+    },
+    {
+      "title": "珀斯AI道路摄像头两周记录2631起违规",
+      "summary": "据澳大利亚广播公司12月27日报道，珀斯Mitchell Freeway两台AI摄像头结束六个月警告期后，在12月前两周记录2631起违规，其中手机使用1142起、安全带违规876起、超速613起。图像在发出罚单前至少由两人复核。",
+      "source": "澳大利亚广播公司",
+      "channel": "社会、文化与公共政策",
+      "region": "大洋洲",
+      "id": "brief-92d7abf7e5e79e99",
+      "url": "https://www.abc.net.au/news/2026-12-27/new-mitchell-freeway-ai-cameras-fine-drivers-/107539074",
+      "level": "B",
+      "crossWindow": true,
+      "reportedAt": "2026-12-27T06:13:45+00:00",
+      "sources": [
+        {
+          "label": "澳大利亚广播公司",
+          "url": "https://www.abc.net.au/news/2026-12-27/new-mitchell-freeway-ai-cameras-fine-drivers-/107539074"
+        }
+      ]
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 3
+  }
+}
