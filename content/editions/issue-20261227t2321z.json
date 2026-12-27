@@ -1,0 +1,67 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261227t2321z",
+  "publishedAt": "2026-12-27T23:21:00.411886+00:00",
+  "windowStart": "2026-12-27T23:13:00+00:00",
+  "windowEnd": "2026-12-27T23:21:00+00:00",
+  "label": "12月28日 07:21",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 0,
+    "C": 1
+  },
+  "total": 1,
+  "story_ids": [
+    "major-57f559045e6b2728bdcb"
+  ],
+  "stories": [
+    {
+      "id": "major-57f559045e6b2728bdcb",
+      "title": "道森市削减新休闲中心停车场照明并复核灯具亮度",
+      "summary": "据CBC报道，据CBC原创报道，加拿大育空地区道森市在新休闲中心规划过程中回应居民对夜间灯光影响住宅的担忧，减少停车场计划灯具数量，并复核部分室外灯具亮度。",
+      "channel": "环境与气候",
+      "region": "加拿大育空地区道森市",
+      "level": "C",
+      "source": "CBC",
+      "url": "https://www.cbc.ca/news/canada/north/dawson-city-dark-skies-light-pollution-9.7472124?cmp=rss",
+      "reportedAt": "2026-12-26T11:00:00+00:00",
+      "event": "2026-12-26",
+      "sources": [
+        {
+          "label": "CBC",
+          "url": "https://www.cbc.ca/news/canada/north/dawson-city-dark-skies-light-pollution-9.7472124?cmp=rss"
+        }
+      ],
+      "evidence": "道森市首席行政官保罗·罗比塔耶表示，修订后的停车场照明方案减少了灯具数量，同时审查了部分室外灯具亮度；市政府将新设计视为“暗天空友好”。",
+      "eventIdentity": {
+        "subject": "道森市政府",
+        "action": "调整新休闲中心室外照明设计",
+        "date": "2026-12-26",
+        "sourceUrl": "https://www.cbc.ca/news/canada/north/dawson-city-dark-skies-light-pollution-9.7472124?cmp=rss"
+      },
+      "background": "Crocus Bluff和Midnight Dome一带居民在规划期间提出意见，担心建筑夜间成为照进卧室的强光光源。当地现有分区附例已要求停车场和装卸区尽量减少灯光外溢。",
+      "impactScope": "该设计是市政府的自我描述，并未完全符合非营利组织DarkSky International倡导的标准；报道未提供具体削减数量、亮度参数或独立效果评估。",
+      "sections": [
+        {
+          "title": "新增事实",
+          "paragraphs": [
+            "道森市首席行政官保罗·罗比塔耶表示，修订后的停车场照明方案减少了灯具数量，同时审查了部分室外灯具亮度；市政府将新设计视为“暗天空友好”。"
+          ]
+        },
+        {
+          "title": "背景与边界",
+          "paragraphs": [
+            "Crocus Bluff和Midnight Dome一带居民在规划期间提出意见，担心建筑夜间成为照进卧室的强光光源。当地现有分区附例已要求停车场和装卸区尽量减少灯光外溢。",
+            "该设计是市政府的自我描述，并未完全符合非营利组织DarkSky International倡导的标准；报道未提供具体削减数量、亮度参数或独立效果评估。"
+          ]
+        }
+      ],
+      "crossWindow": true
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 1
+  }
+}
