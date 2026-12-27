@@ -31,18 +31,21 @@
     "c9ab3a397220e284": {
       "lane": "source_review",
       "tier": "T1",
-      "attempts": 1,
-      "nextAt": "2026-12-26T12:44:35.703122+00:00",
+      "attempts": 2,
+      "nextAt": "2026-12-28T00:20:06.366144+00:00",
       "status": "retry",
       "reason": "original_or_editorial_hold"
     },
     "57f559045e6b2728": {
       "lane": "source_review",
       "tier": "T1",
-      "attempts": 1,
-      "nextAt": "2026-12-26T13:44:21.717882+00:00",
-      "status": "retry",
-      "reason": "original_or_editorial_hold"
+      "attempts": 2,
+      "nextAt": "2026-12-28T00:20:06.366144+00:00",
+      "status": "dispatch_pending",
+      "copyVersion": 2,
+      "storyId": "major-57f559045e6b2728bdcb",
+      "issue": "issue-20261227t2321z",
+      "dispatchAt": "2026-12-27T23:20:06.366144+00:00"
     },
     "203fa844bfa782fd": {
       "lane": "strict",
