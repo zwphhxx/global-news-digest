@@ -1,0 +1,67 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261227t0844z",
+  "publishedAt": "2026-12-27T08:44:32.269385+00:00",
+  "windowStart": "2026-12-27T08:13:00+00:00",
+  "windowEnd": "2026-12-27T08:44:00+00:00",
+  "label": "12月27日 16:44",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 0,
+    "C": 1
+  },
+  "total": 1,
+  "story_ids": [
+    "major-91f90098d1e3f2decab9"
+  ],
+  "stories": [
+    {
+      "id": "major-91f90098d1e3f2decab9",
+      "title": "北爱尔兰旅游机构推广“放下手机”线下体验活动",
+      "summary": "据BBC报道，BBC报道，Discover Northern Ireland通过“Autumn Unplugged”系列活动，鼓励人们减少屏幕使用，体验观鸟、户外运动和陶艺工作坊。",
+      "channel": "社会、文化与公共政策",
+      "region": "英国北爱尔兰",
+      "level": "C",
+      "source": "BBC",
+      "url": "https://www.bbc.co.uk/news/articles/cvlyjy0g99jxo?at_medium=RSS&at_campaign=rss",
+      "reportedAt": "2026-12-27T06:38:24.571000+00:00",
+      "event": "2026-12-27",
+      "sources": [
+        {
+          "label": "BBC",
+          "url": "https://www.bbc.co.uk/news/articles/cvlyjy0g99jxo?at_medium=RSS&at_campaign=rss"
+        }
+      ],
+      "evidence": "Discover Northern Ireland正在开展鼓励减少手机使用的宣传活动，其线下体验包括贝尔法斯特港观鸟、莫恩山区户外活动及弗马纳陶艺工作坊。",
+      "eventIdentity": {
+        "subject": "Discover Northern Ireland",
+        "action": "推广减少屏幕时间的线下体验活动",
+        "date": "2026-12-27",
+        "sourceUrl": "https://www.bbc.co.uk/news/articles/cvlyjy0g99jxo?at_medium=RSS&at_campaign=rss"
+      },
+      "background": "该活动并非要求完全放弃技术，而是倡导更有意识地管理屏幕时间；地方旅游协调人员同时推介当地公园、地质公园和湖区等户外资源。",
+      "impactScope": "报道主要介绍活动与参与者个人体验，未提供参与规模、活动排期或效果评估，不能据此推断减少屏幕时间具有普遍的身心效果。",
+      "sections": [
+        {
+          "title": "新增事实",
+          "paragraphs": [
+            "Discover Northern Ireland正在开展鼓励减少手机使用的宣传活动，其线下体验包括贝尔法斯特港观鸟、莫恩山区户外活动及弗马纳陶艺工作坊。"
+          ]
+        },
+        {
+          "title": "背景与边界",
+          "paragraphs": [
+            "该活动并非要求完全放弃技术，而是倡导更有意识地管理屏幕时间；地方旅游协调人员同时推介当地公园、地质公园和湖区等户外资源。",
+            "报道主要介绍活动与参与者个人体验，未提供参与规模、活动排期或效果评估，不能据此推断减少屏幕时间具有普遍的身心效果。"
+          ]
+        }
+      ],
+      "crossWindow": true
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 1
+  }
+}
