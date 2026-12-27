@@ -19,7 +19,11 @@
     },
     "8914d9820a310824": {
       "lane": "source_review",
-      "tier": "T1"
+      "tier": "T1",
+      "attempts": 1,
+      "nextAt": "2026-12-27T14:14:57.142332+00:00",
+      "status": "retry",
+      "reason": "original_or_editorial_hold"
     },
     "a933ff7ffb6df1a1": {
       "lane": "priority",
@@ -35,5 +39,5 @@
     }
   },
   "focus": {},
-  "checkedAt": "2026-12-27T10:14:25.581999+00:00"
+  "checkedAt": "2026-12-27T13:44:57.142332+00:00"
 }
