@@ -1,0 +1,61 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261227t1413z",
+  "windowStart": "2026-12-27T13:14:00+00:00",
+  "windowEnd": "2026-12-27T14:13:00+00:00",
+  "publishedAt": "2026-12-27T14:13:52.382510+00:00",
+  "label": "12月27日 22:13",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 2,
+    "C": 0
+  },
+  "total": 2,
+  "story_ids": [
+    "brief-68c2ceca33158685",
+    "brief-100d83b27df88300"
+  ],
+  "stories": [
+    {
+      "title": "温哥华活动人士追踪雨天污水溢流，推动绿色基础设施建设",
+      "summary": "据加拿大广播公司12月27日报道，温哥华雨污合流管网在强降雨时仍会将生活污水和雨水排入福溪、英吉利湾等水道。萨姆·科尔曼发起“Effluent Ecosystems”项目，以影像记录溢流，并倡导绿色基础设施减轻管网负担；气候变化可能增加溢流次数。",
+      "source": "CBC News",
+      "channel": "环境与气候",
+      "region": "北美",
+      "id": "brief-68c2ceca33158685",
+      "url": "https://www.cbc.ca/news/canada/british-columbia/combined-sewer-overflows-green-infrastructure-vancouver-bc-9.7465939?cmp=rss",
+      "level": "B",
+      "crossWindow": true,
+      "reportedAt": "2026-12-27T13:00:00+00:00",
+      "sources": [
+        {
+          "label": "CBC News",
+          "url": "https://www.cbc.ca/news/canada/british-columbia/combined-sewer-overflows-green-infrastructure-vancouver-bc-9.7465939?cmp=rss"
+        }
+      ]
+    },
+    {
+      "title": "英格兰北部铁路严重受阻，运营商呼吁旅客避免出行",
+      "summary": "据英国广播公司12月27日报道，英国国家铁路与LNER提醒旅客尽量避免当日在英格兰北部出行，前往苏格兰的线路也将严重受阻。原因包括人员短缺、工程施工和罢工；LNER仍按完整时刻表运行，12月27日车票可延用至30日。",
+      "source": "BBC News",
+      "channel": "商业与企业",
+      "region": "英国",
+      "id": "brief-100d83b27df88300",
+      "url": "https://www.bbc.co.uk/news/articles/c3qjjvvqk0zqo?at_medium=RSS&at_campaign=rss",
+      "level": "B",
+      "crossWindow": true,
+      "reportedAt": "2026-12-27T11:17:00+00:00",
+      "sources": [
+        {
+          "label": "BBC News",
+          "url": "https://www.bbc.co.uk/news/articles/c3qjjvvqk0zqo?at_medium=RSS&at_campaign=rss"
+        }
+      ]
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 2
+  }
+}
