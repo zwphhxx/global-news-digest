@@ -1,0 +1,67 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261227t0927z",
+  "publishedAt": "2026-12-27T09:27:52.572732+00:00",
+  "windowStart": "2026-12-27T09:13:00+00:00",
+  "windowEnd": "2026-12-27T09:27:00+00:00",
+  "label": "12月27日 17:27",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 0,
+    "C": 1
+  },
+  "total": 1,
+  "story_ids": [
+    "major-dbd6ca4bb5eb6aaac4de"
+  ],
+  "stories": [
+    {
+      "id": "major-dbd6ca4bb5eb6aaac4de",
+      "title": "Oura Ring 5体积缩小40%，厚度降至2.23毫米",
+      "summary": "据The Guardian报道，《卫报》年度消费电子产品盘点称，Oura Ring 5较前代缩小40%，宽6毫米、厚2.23毫米，同时延长续航并提高传感器精度。",
+      "channel": "科学与前沿技术",
+      "region": "全球",
+      "level": "C",
+      "source": "The Guardian",
+      "url": "https://www.theguardian.com/technology/2026/dec/27/best-gadgets-2026-apple-macbook-neo-oura-ring-5",
+      "reportedAt": "2026-12-27T07:00:45+00:00",
+      "event": "2026-12-27",
+      "sources": [
+        {
+          "label": "The Guardian",
+          "url": "https://www.theguardian.com/technology/2026/dec/27/best-gadgets-2026-apple-macbook-neo-oura-ring-5"
+        }
+      ],
+      "evidence": "Oura Ring 5的宽度为6毫米，厚度为2.23毫米，体积较前代缩小40%；报道还称其续航和传感器精度有所提升。",
+      "eventIdentity": {
+        "subject": "Oura",
+        "action": "推出Ring 5智能戒指",
+        "date": "2026-12-27",
+        "sourceUrl": "https://www.theguardian.com/technology/2026/dec/27/best-gadgets-2026-apple-macbook-neo-oura-ring-5"
+      },
+      "background": "该信息来自《卫报》消费科技编辑撰写的2026年度产品测试与盘点，Ring 5被列为年度突出消费电子产品之一。",
+      "impactScope": "产品尺寸、缩减比例及性能变化均依据《卫报》报道，未提供Oura官方规格页或其他独立实测数据，不作进一步比较。",
+      "sections": [
+        {
+          "title": "新增事实",
+          "paragraphs": [
+            "Oura Ring 5的宽度为6毫米，厚度为2.23毫米，体积较前代缩小40%；报道还称其续航和传感器精度有所提升。"
+          ]
+        },
+        {
+          "title": "背景与边界",
+          "paragraphs": [
+            "该信息来自《卫报》消费科技编辑撰写的2026年度产品测试与盘点，Ring 5被列为年度突出消费电子产品之一。",
+            "产品尺寸、缩减比例及性能变化均依据《卫报》报道，未提供Oura官方规格页或其他独立实测数据，不作进一步比较。"
+          ]
+        }
+      ],
+      "crossWindow": true
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 1
+  }
+}
