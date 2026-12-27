@@ -39,7 +39,12 @@
     },
     "baca907b5c0b7f92": {
       "lane": "strict",
-      "tier": "T2"
+      "tier": "T2",
+      "attempts": 1,
+      "nextAt": "2026-12-27T23:38:53.509617+00:00",
+      "copyVersion": 2,
+      "status": "retry",
+      "reason": "missing_official"
     },
     "7e31201211ec16ab": {
       "lane": "opinion_candidate",
@@ -81,5 +86,5 @@
     }
   },
   "focus": {},
-  "checkedAt": "2026-12-27T23:06:36.594606+00:00"
+  "checkedAt": "2026-12-27T23:08:53.509617+00:00"
 }
