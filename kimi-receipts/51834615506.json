@@ -2,11 +2,11 @@
   "batch": "51834615506",
   "leads": {
     "6a47ffe6e67951c1": {
-      "lane": "source_review",
+      "lane": "expired_routine",
       "tier": "T1",
       "attempts": 2,
       "nextAt": "2026-12-25T21:47:34.158234+00:00",
-      "status": "retry",
+      "status": "expired_routine",
       "reason": "original_or_editorial_hold"
     },
     "412ca9adb5de226c": {
@@ -61,5 +61,5 @@
     }
   },
   "focus": {},
-  "checkedAt": "2026-12-27T18:14:46.948375+00:00"
+  "checkedAt": "2026-12-27T19:01:47.161397+00:00"
 }
