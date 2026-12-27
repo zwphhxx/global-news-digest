@@ -1,0 +1,61 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261227t0113z",
+  "windowStart": "2026-12-27T00:14:00+00:00",
+  "windowEnd": "2026-12-27T01:13:00+00:00",
+  "publishedAt": "2026-12-27T01:13:38.115881+00:00",
+  "label": "12月27日 09:13",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 1,
+    "C": 1
+  },
+  "total": 2,
+  "story_ids": [
+    "brief-1a7673a56dfcb69d",
+    "brief-b215201bb5d4b202"
+  ],
+  "stories": [
+    {
+      "title": "SK海力士启动八层HBM4E芯片生产",
+      "summary": "据CNA 12月27日报道，SK海力士已启动八层HBM4E芯片生产，将向多家全球客户送样认证，但未披露供货时间。新品采用第六代10纳米级DRAM工艺和32Gb裸片；公司希望在三星缩小高带宽内存技术差距之际，巩固AI数据中心供应地位。",
+      "source": "CNA",
+      "channel": "半导体与先进制造",
+      "region": "东南亚",
+      "id": "brief-1a7673a56dfcb69d",
+      "url": "https://www.channelnewsasia.com/business/sk-hynix-starts-hbm4e-chip-production-samsung-rivalry-intensifies-6737946",
+      "level": "B",
+      "crossWindow": true,
+      "reportedAt": "2026-12-27T00:12:14+00:00",
+      "sources": [
+        {
+          "label": "CNA",
+          "url": "https://www.channelnewsasia.com/business/sk-hynix-starts-hbm4e-chip-production-samsung-rivalry-intensifies-6737946"
+        }
+      ]
+    },
+    {
+      "title": "曾签下格雷茨基首份职业合同的斯卡尔巴尼亚去世",
+      "summary": "据CBC News报道，温哥华商人纳尔逊·斯卡尔巴尼亚于12月24日去世，享年88岁。他在1978年以个人服务合同签下17岁的格雷茨基，使其加盟印第安纳波利斯赛车手队；仅八场比赛后便将其合同转售埃德蒙顿油人队，后来还参与收购并迁址亚特兰大火焰队。",
+      "source": "CBC News",
+      "channel": "社会、文化与公共政策",
+      "region": "北美",
+      "id": "brief-b215201bb5d4b202",
+      "url": "https://www.cbc.ca/news/canada/british-columbia/nelson-skalbania-dead-at-88-9.7475082?cmp=rss",
+      "level": "C",
+      "crossWindow": true,
+      "reportedAt": "2026-12-26T21:28:03+00:00",
+      "sources": [
+        {
+          "label": "CBC News",
+          "url": "https://www.cbc.ca/news/canada/british-columbia/nelson-skalbania-dead-at-88-9.7475082?cmp=rss"
+        }
+      ]
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 2
+  }
+}
