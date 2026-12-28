@@ -1,0 +1,118 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261228t2113z",
+  "windowStart": "2026-12-28T20:14:00+00:00",
+  "windowEnd": "2026-12-28T21:13:00+00:00",
+  "publishedAt": "2026-12-28T21:13:44.126216+00:00",
+  "label": "12月29日 05:13",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 2,
+    "C": 3
+  },
+  "total": 5,
+  "story_ids": [
+    "brief-bc1821e2c73bc9d8",
+    "brief-fce991e777d5ace5",
+    "brief-7356eb991e7d2832",
+    "brief-2d575578001f50ec",
+    "brief-e866f46456a6f44b"
+  ],
+  "stories": [
+    {
+      "title": "科学家围栏并利用AI保护昆士兰山顶极危蛙类",
+      "summary": "ABC News于2026年12月29日报道，Terrain NRM联合传统土地所有者和詹姆斯库克大学，将保护扩展至多种极危蛙类，在昆士兰多座山顶设置围栏，并以AI分析蛙类叫声和种群数据，为后续保护提供依据。",
+      "source": "ABC News",
+      "channel": "环境与气候",
+      "region": "澳大利亚昆士兰州",
+      "id": "brief-bc1821e2c73bc9d8",
+      "url": "https://www.abc.net.au/news/2026-12-29/scientists-protect-tiny-rare-mountain-top-nursery-frogs/107474574",
+      "level": "B",
+      "crossWindow": false,
+      "reportedAt": "2026-12-28T21:06:10+00:00",
+      "sources": [
+        {
+          "label": "ABC News",
+          "url": "https://www.abc.net.au/news/2026-12-29/scientists-protect-tiny-rare-mountain-top-nursery-frogs/107474574"
+        }
+      ]
+    },
+    {
+      "title": "研究为在线高等教育负责任使用生成式AI提出框架",
+      "summary": "Phys.org于2026年12月报道，菲尼克斯大学学者在《Artificial Intelligence in Education》发表同行评审研究，基于创新扩散理论，为高校在线教学整合生成式AI提出教学设计、教师发展、评估实践和院校政策建议。",
+      "source": "Phys.org",
+      "channel": "科学与前沿技术",
+      "region": "美国",
+      "id": "brief-fce991e777d5ace5",
+      "url": "https://phys.org/news/2026-12-framework-responsible-generative-ai-online.html",
+      "level": "C",
+      "crossWindow": false,
+      "reportedAt": "2026-12-28T20:20:01+00:00",
+      "sources": [
+        {
+          "label": "Phys.org",
+          "url": "https://phys.org/news/2026-12-framework-responsible-generative-ai-online.html"
+        }
+      ]
+    },
+    {
+      "title": "六款听写硬件覆盖耳机、戒指和桌面键盘等形态",
+      "summary": "TechCrunch于2026年12月28日盘点六款听写设备，形态涵盖耳机、戒指、手持麦克风和桌面键盘，部分已经发货，其余预计明年初交付；产品可轻声转写、记录语音笔记或连接AI助手，售价与订阅方案各异。",
+      "source": "TechCrunch",
+      "channel": "人工智能与软件",
+      "region": "美国",
+      "id": "brief-7356eb991e7d2832",
+      "url": "https://techcrunch.com/2026/12/28/talk-softly-and-carry-a-smart-ring-six-dictation-gadgets-for-the-new-year/",
+      "level": "C",
+      "crossWindow": true,
+      "reportedAt": "2026-12-28T19:41:10+00:00",
+      "sources": [
+        {
+          "label": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/28/talk-softly-and-carry-a-smart-ring-six-dictation-gadgets-for-the-new-year/"
+        }
+      ]
+    },
+    {
+      "title": "OECD称伦敦2006年以来净流出约180万国内居民",
+      "summary": "《卫报》2026年12月28日援引OECD报告称，2006至2025年伦敦净流出约180万英国国内居民，截至2025年中的一年净流出逾13万人，为工业化国家首都中最大规模；住房成本上涨被视为主要原因。",
+      "source": "The Guardian",
+      "channel": "宏观经济",
+      "region": "英国",
+      "id": "brief-2d575578001f50ec",
+      "url": "https://www.theguardian.com/business/2026/dec/28/london-exodus-of-residents-oecd-andy-burnham",
+      "level": "B",
+      "crossWindow": true,
+      "reportedAt": "2026-12-28T19:39:02+00:00",
+      "sources": [
+        {
+          "label": "The Guardian",
+          "url": "https://www.theguardian.com/business/2026/dec/28/london-exodus-of-residents-oecd-andy-burnham"
+        }
+      ]
+    },
+    {
+      "title": "AWS推出Bedrock托管OpenAI代理预览版",
+      "summary": "AWS于2026年12月宣布Amazon Bedrock Managed Agents for OpenAI预览版，将OpenAI Codex代理循环作为托管能力运行，支持有状态、长时间任务；推理与会话状态留在Bedrock，工具在用户控制的计算环境执行，并沿用现有身份权限。",
+      "source": "AWS Machine Learning Blog",
+      "channel": "人工智能与软件",
+      "region": "全球",
+      "id": "brief-e866f46456a6f44b",
+      "url": "https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/",
+      "level": "C",
+      "crossWindow": true,
+      "reportedAt": "2026-12-28T17:08:11+00:00",
+      "sources": [
+        {
+          "label": "AWS Machine Learning Blog",
+          "url": "https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/"
+        }
+      ]
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 5
+  }
+}
