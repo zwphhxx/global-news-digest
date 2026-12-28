@@ -1,0 +1,67 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261228t0715z",
+  "publishedAt": "2026-12-28T07:15:39.445221+00:00",
+  "windowStart": "2026-12-28T06:13:00+00:00",
+  "windowEnd": "2026-12-28T07:15:00+00:00",
+  "label": "12月28日 15:15",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 0,
+    "C": 1
+  },
+  "total": 1,
+  "story_ids": [
+    "major-21fac811b67b4bd4cf44"
+  ],
+  "stories": [
+    {
+      "id": "major-21fac811b67b4bd4cf44",
+      "title": "澳大利亚Surfside居民集资临时重建防护沙丘",
+      "summary": "据ABC Australia报道，ABC澳大利亚报道，新南威尔士州Surfside多户人家共同出资，聘请当地承包商清理风暴遗留物并把沙推回屋后沙丘，作为临时防护措施。",
+      "channel": "环境与气候",
+      "region": "澳大利亚新南威尔士州Surfside",
+      "level": "C",
+      "source": "ABC Australia",
+      "url": "https://www.abc.net.au/news/2026-12-28/surfside-residents-rebuild-dune-after-christmas-storm/107540416",
+      "reportedAt": "2026-12-28T06:27:53+00:00",
+      "event": "2026-12-28",
+      "sources": [
+        {
+          "label": "ABC Australia",
+          "url": "https://www.abc.net.au/news/2026-12-28/surfside-residents-rebuild-dune-after-christmas-storm/107540416"
+        }
+      ],
+      "evidence": "圣诞及节礼日风雨和天文大潮过后，Myamba Parade沿线数户居民集资，由承包商使用滑移装载机清理现场并临时修复被冲走的沙丘。",
+      "eventIdentity": {
+        "subject": "Surfside居民",
+        "action": "集资委托承包商临时重建沙丘",
+        "date": "2026-12-28",
+        "sourceUrl": "https://www.abc.net.au/news/2026-12-28/surfside-residents-rebuild-dune-after-christmas-storm/107540416"
+      },
+      "background": "报道称，沙丘流失使低洼住宅更易受到海水影响；组织施工的Craig Lyttle表示，此举是在政府和议会研究后续方案期间提供些许保护。",
+      "impactScope": "事实仅涉及当地数户居民的临时处置，不代表长期防护方案已经确定，也不能据此推断修复效果或更广泛地区的情况。",
+      "sections": [
+        {
+          "title": "新增事实",
+          "paragraphs": [
+            "圣诞及节礼日风雨和天文大潮过后，Myamba Parade沿线数户居民集资，由承包商使用滑移装载机清理现场并临时修复被冲走的沙丘。"
+          ]
+        },
+        {
+          "title": "背景与边界",
+          "paragraphs": [
+            "报道称，沙丘流失使低洼住宅更易受到海水影响；组织施工的Craig Lyttle表示，此举是在政府和议会研究后续方案期间提供些许保护。",
+            "事实仅涉及当地数户居民的临时处置，不代表长期防护方案已经确定，也不能据此推断修复效果或更广泛地区的情况。"
+          ]
+        }
+      ],
+      "crossWindow": false
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 1
+  }
+}
