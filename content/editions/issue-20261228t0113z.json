@@ -1,0 +1,80 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261228t0113z",
+  "windowStart": "2026-12-28T00:13:00+00:00",
+  "windowEnd": "2026-12-28T01:13:00+00:00",
+  "publishedAt": "2026-12-28T01:13:54.270664+00:00",
+  "label": "12月28日 09:13",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 2,
+    "C": 1
+  },
+  "total": 3,
+  "story_ids": [
+    "brief-cd0b26629de9e144",
+    "brief-dedccd0d2c143324",
+    "brief-0fae68da2693864a"
+  ],
+  "stories": [
+    {
+      "title": "印度初创企业以AI工具协助法院处理文书与立案",
+      "summary": "英国广播公司12月28日报道，印度法院积压案件超过5000万起，初创企业Adalat AI尝试以语音转录、卷宗数字化和电子立案等工具减少文书负担。公司称，其不同版本方案已覆盖12个邦约6500间法庭，占印度司法系统逾四分之一，并探索无纸化提交申请。",
+      "source": "BBC",
+      "channel": "人工智能与软件",
+      "region": "印度",
+      "id": "brief-cd0b26629de9e144",
+      "url": "https://www.bbc.co.uk/news/articles/cj93rx4wy4dro?at_medium=RSS&at_campaign=rss",
+      "level": "C",
+      "crossWindow": false,
+      "reportedAt": "2026-12-28T00:20:31+00:00",
+      "sources": [
+        {
+          "label": "BBC",
+          "url": "https://www.bbc.co.uk/news/articles/cj93rx4wy4dro?at_medium=RSS&at_campaign=rss"
+        }
+      ]
+    },
+    {
+      "title": "日本央行委员讨论日元贬值的通胀影响",
+      "summary": "亚洲新闻台12月28日报道，日本央行12月会议意见摘要显示，委员讨论日元贬值对通胀的推升作用；一名委员认为当时不加息风险相当大。央行在18日结束的会议上把利率升至31年来高位，并暗示仍可能继续加息，以应对进口燃料和原材料成本上升等压力。",
+      "source": "亚洲新闻台（CNA）",
+      "channel": "宏观经济",
+      "region": "日本",
+      "id": "brief-dedccd0d2c143324",
+      "url": "https://www.channelnewsasia.com/business/boj-debated-inflationary-impact-weak-yen-december-meeting-summary-shows-6738791",
+      "level": "B",
+      "crossWindow": false,
+      "reportedAt": "2026-12-28T00:17:49+00:00",
+      "sources": [
+        {
+          "label": "亚洲新闻台（CNA）",
+          "url": "https://www.channelnewsasia.com/business/boj-debated-inflationary-impact-weak-yen-december-meeting-summary-shows-6738791"
+        }
+      ]
+    },
+    {
+      "title": "波波维奇将卸任澳大利亚男足主教练",
+      "summary": "亚洲新闻台12月28日报道，澳大利亚男足主教练波波维奇宣布离任，转而接受未披露的俱乐部执教职位。他带领球队进入2026年世界杯32强，与澳大利亚足协的续约谈判未能达成新合同。足协已开始规划明年3月国际比赛窗口的教练安排，并将遴选继任者。",
+      "source": "亚洲新闻台（CNA）",
+      "channel": "社会、文化与公共政策",
+      "region": "澳大利亚",
+      "id": "brief-0fae68da2693864a",
+      "url": "https://www.channelnewsasia.com/sport/australia-coach-popovic-depart-socceroos-pursue-club-role-6738786",
+      "level": "B",
+      "crossWindow": false,
+      "reportedAt": "2026-12-28T00:17:12+00:00",
+      "sources": [
+        {
+          "label": "亚洲新闻台（CNA）",
+          "url": "https://www.channelnewsasia.com/sport/australia-coach-popovic-depart-socceroos-pursue-club-role-6738786"
+        }
+      ]
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 3
+  }
+}
