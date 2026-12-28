@@ -1,0 +1,118 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261228t1814z",
+  "windowStart": "2026-12-28T17:00:00+00:00",
+  "windowEnd": "2026-12-28T18:14:00+00:00",
+  "publishedAt": "2026-12-28T18:14:04.319868+00:00",
+  "label": "12月29日 02:14",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 4,
+    "C": 1
+  },
+  "total": 5,
+  "story_ids": [
+    "brief-29a94ad86f3e6924",
+    "brief-c3aa5403951cf416",
+    "brief-eb662767542cf3f6",
+    "brief-a88dd60df7712b03",
+    "brief-cacd864ff5f1c439"
+  ],
+  "stories": [
+    {
+      "title": "WEX以Bedrock AgentCore搭建统一身份感知MCP网关",
+      "summary": "据Amazon Web Services 2026年12月文章，WEX与AWS专业服务团队建成共享MCP网关，让近6500名员工及AI代理经Okta认证访问Jira、GitHub和Splunk等系统。代表用户执行的操作沿用本人权限，并记录到具名身份，以便审计。",
+      "source": "Amazon Web Services",
+      "channel": "人工智能与软件",
+      "region": "全球",
+      "id": "brief-29a94ad86f3e6924",
+      "url": "https://aws.amazon.com/blogs/machine-learning/how-wex-built-a-shared-identity-aware-mcp-gateway-for-people-and-agents-with-amazon-bedrock-agentcore/",
+      "level": "C",
+      "crossWindow": false,
+      "reportedAt": "2026-12-28T18:05:17+00:00",
+      "sources": [
+        {
+          "label": "Amazon Web Services",
+          "url": "https://aws.amazon.com/blogs/machine-learning/how-wex-built-a-shared-identity-aware-mcp-gateway-for-people-and-agents-with-amazon-bedrock-agentcore/"
+        }
+      ]
+    },
+    {
+      "title": "韦布望远镜为氰基取代多环芳烃提供初步红外证据",
+      "summary": "据Phys.org 2026年12月报道，查普曼大学团队结合韦布望远镜观测、实验室光谱和量子计算，在行星状星云NGC 7027中发现氰基取代多环芳烃的初步红外证据。这类分子此前仅在寒冷分子云中通过射电天文探测到，新研究有助于追踪其在恒星生命周期中的演化。",
+      "source": "Phys.org",
+      "channel": "科学与前沿技术",
+      "region": "全球",
+      "id": "brief-c3aa5403951cf416",
+      "url": "https://phys.org/news/2026-12-infrared-class-carbon-based-molecules.html",
+      "level": "B",
+      "crossWindow": false,
+      "reportedAt": "2026-12-28T18:00:06+00:00",
+      "sources": [
+        {
+          "label": "Phys.org",
+          "url": "https://phys.org/news/2026-12-infrared-class-carbon-based-molecules.html"
+        }
+      ]
+    },
+    {
+      "title": "韩国团队研制彩色全息图双凭证防伪元件",
+      "summary": "据Tech Xplore 2026年12月报道，浦项科技大学团队开发出一种双凭证光学安全元件：肉眼可见公开密钥，特定颜色光线照射下才显示密码。研究人员通过一次3D纳米打印制成不同高度的透明树脂柱，成果发表于《先进材料》，无需另配偏振光学器件。",
+      "source": "Tech Xplore",
+      "channel": "科学与前沿技术",
+      "region": "韩国",
+      "id": "brief-eb662767542cf3f6",
+      "url": "https://techxplore.com/news/2026-12-coded-hologram-factor-authentication-anti.html",
+      "level": "B",
+      "crossWindow": false,
+      "reportedAt": "2026-12-28T17:40:02+00:00",
+      "sources": [
+        {
+          "label": "Tech Xplore",
+          "url": "https://techxplore.com/news/2026-12-coded-hologram-factor-authentication-anti.html"
+        }
+      ]
+    },
+    {
+      "title": "开源工具Metaxy帮助AI数据管道跳过无效重复计算",
+      "summary": "据Tech Xplore 2026年12月报道，研究人员推出开源Python框架Metaxy，逐一追踪数据样本及组件的版本和依赖关系。处理流程发生变化时，它只标记受影响记录与步骤重新计算，避免整套数据集重复运行，并提升可追溯性和可复现性；相关论文发表于《开源软件杂志》。",
+      "source": "Tech Xplore",
+      "channel": "人工智能与软件",
+      "region": "全球",
+      "id": "brief-a88dd60df7712b03",
+      "url": "https://techxplore.com/news/2026-12-source-tool-ai-pipelines-unnecessary.html",
+      "level": "B",
+      "crossWindow": false,
+      "reportedAt": "2026-12-28T17:20:01+00:00",
+      "sources": [
+        {
+          "label": "Tech Xplore",
+          "url": "https://techxplore.com/news/2026-12-source-tool-ai-pipelines-unnecessary.html"
+        }
+      ]
+    },
+    {
+      "title": "意大利电信取消审议欧盟AI超级工厂竞标的董事会",
+      "summary": "据路透社2026年12月28日报道，意大利电信取消原定于12月29日讨论欧盟支持AI超级工厂竞标的董事会。两名知情人士称，这进一步显示意大利可能赶不上12月30日提案期限；意大利电信与Poste Italiane此前因投入高、回报不明而态度谨慎。",
+      "source": "路透社",
+      "channel": "商业与企业",
+      "region": "欧洲",
+      "id": "brief-cacd864ff5f1c439",
+      "url": "https://www.channelnewsasia.com/business/tim-drops-board-review-italys-bid-eu-backed-ai-gigafactory-sources-say-6740121",
+      "level": "B",
+      "crossWindow": false,
+      "reportedAt": "2026-12-28T17:16:57+00:00",
+      "sources": [
+        {
+          "label": "路透社",
+          "url": "https://www.channelnewsasia.com/business/tim-drops-board-review-italys-bid-eu-backed-ai-gigafactory-sources-say-6740121"
+        }
+      ]
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 5
+  }
+}
