@@ -23,11 +23,11 @@
       "delaySeconds": 2635
     },
     "8848a0120791f8a2": {
-      "lane": "source_review",
+      "lane": "expired_routine",
       "tier": "T1",
       "attempts": 2,
       "nextAt": "2026-12-26T08:44:11.394239+00:00",
-      "status": "retry",
+      "status": "expired_routine",
       "reason": "original_or_editorial_hold"
     },
     "f5fa2aa9b96c82e1": {
@@ -40,5 +40,5 @@
     }
   },
   "focus": {},
-  "checkedAt": "2026-12-27T23:05:28.447167+00:00"
+  "checkedAt": "2026-12-28T01:00:19.708056+00:00"
 }
