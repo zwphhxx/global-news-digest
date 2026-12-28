@@ -1,0 +1,67 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261228t0321z",
+  "publishedAt": "2026-12-28T03:21:49.957129+00:00",
+  "windowStart": "2026-12-28T03:13:00+00:00",
+  "windowEnd": "2026-12-28T03:21:00+00:00",
+  "label": "12月28日 11:21",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 0,
+    "C": 1
+  },
+  "total": 1,
+  "story_ids": [
+    "major-8eb2d53d40299870dbdd"
+  ],
+  "stories": [
+    {
+      "id": "major-8eb2d53d40299870dbdd",
+      "title": "BBC回顾安娜·贝利的室内赛艇成就",
+      "summary": "据BBC报道，BBC在年终人物故事回顾中报道，安娜·贝利49岁首次进入健身房后接触室内赛艇，随后多次赢得英国及世界锦标赛年龄组赛事。",
+      "channel": "社会、文化与公共政策",
+      "region": "英国",
+      "level": "C",
+      "source": "BBC",
+      "url": "https://www.bbc.co.uk/news/articles/cjx2rrpgpxgro?at_medium=RSS&at_campaign=rss",
+      "reportedAt": "2026-12-28T02:36:18.798000+00:00",
+      "event": "2026-12-28",
+      "sources": [
+        {
+          "label": "BBC",
+          "url": "https://www.bbc.co.uk/news/articles/cjx2rrpgpxgro?at_medium=RSS&at_campaign=rss"
+        }
+      ],
+      "evidence": "她在英国女子锦标赛年龄组赛事中九次获胜，并在世界锦标赛年龄组赛事中五次获胜，还入选室内赛艇名人堂。",
+      "eventIdentity": {
+        "subject": "安娜·贝利",
+        "action": "多次赢得室内赛艇赛事并入选名人堂",
+        "date": "2026-12-28",
+        "sourceUrl": "https://www.bbc.co.uk/news/articles/cjx2rrpgpxgro?at_medium=RSS&at_campaign=rss"
+      },
+      "background": "这些经历来自BBC播客《Life Changing》的当事人访谈；年终文章将她从健身爱好者到赛艇选手的转变列为2026年五则人物故事之一。",
+      "impactScope": "赛事具体年份、完整参赛记录及名人堂入选时间未在文中列出；这里仅复述BBC年终回顾明确披露的成就，不扩展其他个人经历。",
+      "sections": [
+        {
+          "title": "新增事实",
+          "paragraphs": [
+            "她在英国女子锦标赛年龄组赛事中九次获胜，并在世界锦标赛年龄组赛事中五次获胜，还入选室内赛艇名人堂。"
+          ]
+        },
+        {
+          "title": "背景与边界",
+          "paragraphs": [
+            "这些经历来自BBC播客《Life Changing》的当事人访谈；年终文章将她从健身爱好者到赛艇选手的转变列为2026年五则人物故事之一。",
+            "赛事具体年份、完整参赛记录及名人堂入选时间未在文中列出；这里仅复述BBC年终回顾明确披露的成就，不扩展其他个人经历。"
+          ]
+        }
+      ],
+      "crossWindow": true
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 1
+  }
+}
