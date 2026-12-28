@@ -1,0 +1,80 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261228t1014z",
+  "windowStart": "2026-12-28T09:59:00+00:00",
+  "windowEnd": "2026-12-28T10:14:00+00:00",
+  "publishedAt": "2026-12-28T10:14:13.053535+00:00",
+  "label": "12月28日 18:14",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 1,
+    "C": 2
+  },
+  "total": 3,
+  "story_ids": [
+    "brief-96a07689bd57555c",
+    "brief-57ba2a2a4963b5f5",
+    "brief-c29de056ac10a678"
+  ],
+  "stories": [
+    {
+      "title": "BBC说明英国圣诞礼物退换规则与消费者权益",
+      "summary": "BBC在原文未标注刊发日期的报道中介绍，英国消费者退换圣诞礼物的权利取决于购买方式与商品状况：故障、描述不符或不适用的商品可在购买后30天内全额退款；网购通常另有到货后14天无理由退货期，但定制商品和鲜花等易腐品除外。",
+      "source": "BBC",
+      "channel": "商业与企业",
+      "region": "英国",
+      "id": "brief-96a07689bd57555c",
+      "url": "https://www.bbc.co.uk/news/articles/cj5y1z6kzzxro?at_medium=RSS&at_campaign=rss",
+      "level": "C",
+      "crossWindow": true,
+      "reportedAt": "2026-12-28T09:25:52+00:00",
+      "sources": [
+        {
+          "label": "BBC",
+          "url": "https://www.bbc.co.uk/news/articles/cj5y1z6kzzxro?at_medium=RSS&at_campaign=rss"
+        }
+      ]
+    },
+    {
+      "title": "新加坡数据泄露事件增多，网络安全团队延长工时",
+      "summary": "据亚洲新闻台2026年12月28日报道，新加坡近期数据泄露事件增多，网络安全服务需求上升而专业人才不足。CyberSafe过去一周每天最多接到9次求助，服务需求较上一季度增长七倍，员工工时增加35%；业内预计需求未来一年仍将增长。",
+      "source": "亚洲新闻台（CNA）",
+      "channel": "商业与企业",
+      "region": "东南亚",
+      "id": "brief-57ba2a2a4963b5f5",
+      "url": "https://www.channelnewsasia.com/singapore/cybersecurity-teams-data-breaches-manpower-shortage-6739321",
+      "level": "B",
+      "crossWindow": true,
+      "reportedAt": "2026-12-28T09:25:18+00:00",
+      "sources": [
+        {
+          "label": "亚洲新闻台（CNA）",
+          "url": "https://www.channelnewsasia.com/singapore/cybersecurity-teams-data-breaches-manpower-shortage-6739321"
+        }
+      ]
+    },
+    {
+      "title": "澳新节礼日测试赛第三日：澳大利亚快速投球手未能打破均势",
+      "summary": "澳大利亚广播公司2026年12月28日分析称，在墨尔本板球场进行的节礼日测试赛第三日，比赛局势仍悬而未决。澳大利亚快速投球手试图重现惯常的关键突破，但未能奏效，主队没能凭招牌攻势改变场上均势。",
+      "source": "澳大利亚广播公司（ABC）",
+      "channel": "社会、文化与公共政策",
+      "region": "大洋洲",
+      "id": "brief-c29de056ac10a678",
+      "url": "https://www.abc.net.au/news/2026-12-28/australia-new-zealand-boxing-day-test-day-three-analysis/107540452",
+      "level": "C",
+      "crossWindow": true,
+      "reportedAt": "2026-12-28T07:50:01+00:00",
+      "sources": [
+        {
+          "label": "澳大利亚广播公司（ABC）",
+          "url": "https://www.abc.net.au/news/2026-12-28/australia-new-zealand-boxing-day-test-day-three-analysis/107540452"
+        }
+      ]
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 3
+  }
+}
