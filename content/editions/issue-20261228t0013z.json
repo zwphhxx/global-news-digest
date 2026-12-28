@@ -1,0 +1,80 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261228t0013z",
+  "windowStart": "2026-12-27T23:21:00+00:00",
+  "windowEnd": "2026-12-28T00:13:00+00:00",
+  "publishedAt": "2026-12-28T00:13:51.969526+00:00",
+  "label": "12月28日 08:13",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 2,
+    "C": 1
+  },
+  "total": 3,
+  "story_ids": [
+    "brief-fbe32798bbcd77dc",
+    "brief-46565291fb047c92",
+    "brief-e155609699596683"
+  ],
+  "stories": [
+    {
+      "title": "日本11月工厂产出环比微增0.2%",
+      "summary": "亚洲新闻台2026年12月28日报道，日本政府数据显示，11月工厂产出环比仅增0.2%，低于1.2%的市场预期中值。经产省调查中的制造商预计，经季节调整后产出12月将增2.4%，2027年1月再增13.6%，短期生产计划仍偏积极。",
+      "source": "亚洲新闻台",
+      "channel": "宏观经济",
+      "region": "日本",
+      "id": "brief-fbe32798bbcd77dc",
+      "url": "https://www.channelnewsasia.com/business/japan-november-factory-output-edges-up-02-month-month-6738776",
+      "level": "B",
+      "crossWindow": false,
+      "reportedAt": "2026-12-28T00:01:10+00:00",
+      "sources": [
+        {
+          "label": "亚洲新闻台",
+          "url": "https://www.channelnewsasia.com/business/japan-november-factory-output-edges-up-02-month-month-6738776"
+        }
+      ]
+    },
+    {
+      "title": "《复仇者联盟：毁灭日》蝉联北美周末票房冠军",
+      "summary": "亚洲新闻台2026年12月27日报道，《复仇者联盟：毁灭日》北美次周末再收1.18亿美元，击退《勇敢者游戏：开放世界》等新片；上映12天北美累计6.372亿美元、全球15亿美元。北美圣诞周末总票房预计2.75亿美元，全年票房有望略超104亿美元。",
+      "source": "亚洲新闻台",
+      "channel": "社会、文化与公共政策",
+      "region": "北美",
+      "id": "brief-46565291fb047c92",
+      "url": "https://www.channelnewsasia.com/lifestyle/entertainment/avengers-doomsday-us-box-office-christmas-6738761",
+      "level": "C",
+      "crossWindow": false,
+      "reportedAt": "2026-12-27T23:58:52+00:00",
+      "sources": [
+        {
+          "label": "亚洲新闻台",
+          "url": "https://www.channelnewsasia.com/lifestyle/entertainment/avengers-doomsday-us-box-office-christmas-6738761"
+        }
+      ]
+    },
+    {
+      "title": "Mistral安全事件影响少量模型测试沙盒",
+      "summary": "亚洲新闻台2026年12月27日报道，法国人工智能初创企业Mistral称一起安全事件影响少量用于测试新模型的沙盒环境，数小时内得到控制。公司已撤销被盗凭据、停用受影响环境并直接通知客户，同时加固平台；声明未披露事件发生时间。",
+      "source": "亚洲新闻台",
+      "channel": "人工智能与软件",
+      "region": "法国",
+      "id": "brief-e155609699596683",
+      "url": "https://www.channelnewsasia.com/business/frances-mistral-says-security-incident-hit-sandboxes-6738766",
+      "level": "B",
+      "crossWindow": false,
+      "reportedAt": "2026-12-27T23:57:53+00:00",
+      "sources": [
+        {
+          "label": "亚洲新闻台",
+          "url": "https://www.channelnewsasia.com/business/frances-mistral-says-security-incident-hit-sandboxes-6738766"
+        }
+      ]
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 3
+  }
+}
