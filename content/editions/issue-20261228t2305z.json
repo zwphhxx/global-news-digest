@@ -1,0 +1,67 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261228t2305z",
+  "publishedAt": "2026-12-28T23:05:59.510164+00:00",
+  "windowStart": "2026-12-28T22:14:00+00:00",
+  "windowEnd": "2026-12-28T23:05:00+00:00",
+  "label": "12月29日 07:05",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 0,
+    "C": 1
+  },
+  "total": 1,
+  "story_ids": [
+    "major-80000ee4556efc55cb63"
+  ],
+  "stories": [
+    {
+      "id": "major-80000ee4556efc55cb63",
+      "title": "城市恒河猴被观察到按垃圾清理时间调整觅食",
+      "summary": "据The Guardian报道，《卫报》报道，城市恒河猴会根据垃圾桶清理时间下来觅食，还被观察到伸手乞食，显示其能调整行为以适应人类环境。",
+      "channel": "环境与气候",
+      "region": "亚洲",
+      "level": "C",
+      "source": "The Guardian",
+      "url": "https://www.theguardian.com/environment/2026/dec/28/rhesus-macaques-monkeys-survival-success-cheeky-clever-aoe",
+      "reportedAt": "2026-12-28T13:00:21+00:00",
+      "event": "2026-12-28",
+      "sources": [
+        {
+          "label": "The Guardian",
+          "url": "https://www.theguardian.com/environment/2026/dec/28/rhesus-macaques-monkeys-survival-success-cheeky-clever-aoe"
+        }
+      ],
+      "evidence": "报道援引研究人员及既有观察称，城市恒河猴会按垃圾桶清理时间觅食；与森林同类相比，城市个体更活跃，对刺激反应更强，也更常操弄物体。",
+      "eventIdentity": {
+        "subject": "恒河猴",
+        "action": "适应城市环境并调整觅食行为",
+        "date": "2026-12-28",
+        "sourceUrl": "https://www.theguardian.com/environment/2026/dec/28/rhesus-macaques-monkeys-survival-success-cheeky-clever-aoe"
+      },
+      "background": "恒河猴广泛分布于亚洲多种生境及一些大城市。研究人员正通过其饮食、社会行为和肠道微生物等方向，了解非人灵长类与人类共处的行为特征。",
+      "impactScope": "内容主要为媒体报道的观察与研究者解释，不能据此推断恒河猴总体数量上升或其福利良好；行为可塑性多大程度源于快速演化，仍无定论。",
+      "sections": [
+        {
+          "title": "新增事实",
+          "paragraphs": [
+            "报道援引研究人员及既有观察称，城市恒河猴会按垃圾桶清理时间觅食；与森林同类相比，城市个体更活跃，对刺激反应更强，也更常操弄物体。"
+          ]
+        },
+        {
+          "title": "背景与边界",
+          "paragraphs": [
+            "恒河猴广泛分布于亚洲多种生境及一些大城市。研究人员正通过其饮食、社会行为和肠道微生物等方向，了解非人灵长类与人类共处的行为特征。",
+            "内容主要为媒体报道的观察与研究者解释，不能据此推断恒河猴总体数量上升或其福利良好；行为可塑性多大程度源于快速演化，仍无定论。"
+          ]
+        }
+      ],
+      "crossWindow": true
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 1
+  }
+}
