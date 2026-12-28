@@ -3,15 +3,29 @@
   "leads": {
     "a85dac1126179e17": {
       "lane": "priority",
-      "tier": "T1"
+      "tier": "T1",
+      "attempts": 1,
+      "nextAt": "2026-12-28T23:22:57.071110+00:00",
+      "copyVersion": 2,
+      "status": "retry",
+      "reason": "missing_official"
     },
     "bf14ea9308f56774": {
       "lane": "strict",
-      "tier": "T1"
+      "tier": "T1",
+      "attempts": 1,
+      "nextAt": "2026-12-28T23:22:57.071110+00:00",
+      "copyVersion": 2,
+      "status": "retry",
+      "reason": "missing_official"
     },
     "2921bd86dbb07b16": {
       "lane": "source_review",
-      "tier": "T1"
+      "tier": "T1",
+      "attempts": 1,
+      "nextAt": "2026-12-28T23:22:57.071110+00:00",
+      "status": "retry",
+      "reason": "original_or_editorial_hold"
     },
     "1a5c731c75b3ade9": {
       "lane": "opinion_candidate",
@@ -20,9 +34,14 @@
     },
     "5725c7dbef9cdb2f": {
       "lane": "priority",
-      "tier": "T1"
+      "tier": "T1",
+      "attempts": 1,
+      "nextAt": "2026-12-28T23:22:57.071110+00:00",
+      "copyVersion": 2,
+      "status": "retry",
+      "reason": "missing_official"
     }
   },
   "focus": {},
-  "checkedAt": "2026-12-28T22:15:21.059100+00:00"
+  "checkedAt": "2026-12-28T22:52:57.071110+00:00"
 }
