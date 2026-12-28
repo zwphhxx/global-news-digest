@@ -1,0 +1,118 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261228t2214z",
+  "windowStart": "2026-12-28T21:13:00+00:00",
+  "windowEnd": "2026-12-28T22:14:00+00:00",
+  "publishedAt": "2026-12-28T22:14:11.430069+00:00",
+  "label": "12月29日 06:14",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 4,
+    "C": 1
+  },
+  "total": 5,
+  "story_ids": [
+    "brief-2a8ca858b7a72dc7",
+    "brief-b45c9ccd25c2a210",
+    "brief-a99b12767fdf2194",
+    "brief-5c91379478cf0ce9",
+    "brief-684bfb8491372b1d"
+  ],
+  "stories": [
+    {
+      "title": "Duke与Meta提出Duet，以单一阵列协调LLM解码资源",
+      "summary": "杜克大学与Meta研究人员发表Duet论文，针对连续批处理及预填充—解码分离场景，让全连接层与KV注意力共用单一阵列，尝试缓解算力和显存资源分别闲置的问题。论文标注2026年12月发布。（来源：Semiconductor Engineering）",
+      "source": "Semiconductor Engineering",
+      "channel": "半导体与先进制造",
+      "region": "美国",
+      "id": "brief-2a8ca858b7a72dc7",
+      "url": "https://semiengineering.com/balancing-compute-and-memory-demands-for-efficient-llm-decoding-duke-meta/",
+      "level": "B",
+      "crossWindow": false,
+      "reportedAt": "2026-12-28T22:08:54+00:00",
+      "sources": [
+        {
+          "label": "Semiconductor Engineering",
+          "url": "https://semiengineering.com/balancing-compute-and-memory-demands-for-efficient-llm-decoding-duke-meta/"
+        }
+      ]
+    },
+    {
+      "title": "南加州大学提出StimForge改进硬件验证覆盖率收敛",
+      "summary": "南加州大学团队提出StimForge，将强化学习放入仿真回路，依据覆盖率报告分配仿真预算：在覆盖停滞处展开分支，并对整棵分支树归一化奖励，以改进硬件验证中的测试平台生成与覆盖率收敛。论文标注2026年12月发布。（来源：Semiconductor Engineering）",
+      "source": "Semiconductor Engineering",
+      "channel": "半导体与先进制造",
+      "region": "美国",
+      "id": "brief-b45c9ccd25c2a210",
+      "url": "https://semiengineering.com/improving-coverage-closure-in-functional-verification-using-reinforcement-learning-usc/",
+      "level": "B",
+      "crossWindow": false,
+      "reportedAt": "2026-12-28T21:56:34+00:00",
+      "sources": [
+        {
+          "label": "Semiconductor Engineering",
+          "url": "https://semiengineering.com/improving-coverage-closure-in-functional-verification-using-reinforcement-learning-usc/"
+        }
+      ]
+    },
+    {
+      "title": "首尔国立大学提出可变粒度HBM架构VG-HBM",
+      "summary": "首尔国立大学团队提出VG-HBM可变粒度高带宽内存架构，将列级选择能力与精简行级命令抽象结合，面向模型权重批量顺序传输和KV缓存稀疏访问，意在兼顾固定粒度接口的命令开销与数据过度读取问题。论文标注2026年12月发布。（来源：Semiconductor Engineering）",
+      "source": "Semiconductor Engineering",
+      "channel": "半导体与先进制造",
+      "region": "韩国",
+      "id": "brief-a99b12767fdf2194",
+      "url": "https://semiengineering.com/variable-granularity-hbm-for-more-efficient-llm-decoding-snu/",
+      "level": "B",
+      "crossWindow": false,
+      "reportedAt": "2026-12-28T21:46:35+00:00",
+      "sources": [
+        {
+          "label": "Semiconductor Engineering",
+          "url": "https://semiengineering.com/variable-granularity-hbm-for-more-efficient-llm-decoding-snu/"
+        }
+      ]
+    },
+    {
+      "title": "澳大利亚艺术家以旧露营铺盖卷创作获奖肖像",
+      "summary": "澳大利亚艺术家William Upchurch在金伯利偏远牧场偶然以旧露营铺盖卷作画，首幅粉笔色粉作品曾入围Lester Prize；近十年后，他在杰拉尔顿持续创作亲友肖像，并获地区及全国认可。报道刊于2026年12月29日。（来源：ABC News）",
+      "source": "ABC News",
+      "channel": "社会、文化与公共政策",
+      "region": "大洋洲",
+      "id": "brief-5c91379478cf0ce9",
+      "url": "https://www.abc.net.au/news/2026-12-29/william-upchurch-turns-old-swags-into-awardwinning-artworks/107425396",
+      "level": "C",
+      "crossWindow": false,
+      "reportedAt": "2026-12-28T21:14:53+00:00",
+      "sources": [
+        {
+          "label": "ABC News",
+          "url": "https://www.abc.net.au/news/2026-12-29/william-upchurch-turns-old-swags-into-awardwinning-artworks/107425396"
+        }
+      ]
+    },
+    {
+      "title": "显微镜针尖聚焦红外光，逐级激发一氧化碳振动态",
+      "summary": "一项分子振动研究介绍逐级振动态激发原理：分子振动能量呈离散能级，可连续吸收红外光子进入更高振动态。研究人员利用显微镜针尖聚焦红外光，以一氧化碳为对象，探索控制分子量子态和化学反应动力学的路径。报道刊于2026年12月。（来源：Phys.org）",
+      "source": "Phys.org",
+      "channel": "科学与前沿技术",
+      "region": "全球",
+      "id": "brief-684bfb8491372b1d",
+      "url": "https://phys.org/news/2026-12-microscope-focuses-infrared-carbon-monoxide.html",
+      "level": "B",
+      "crossWindow": true,
+      "reportedAt": "2026-12-28T21:00:01+00:00",
+      "sources": [
+        {
+          "label": "Phys.org",
+          "url": "https://phys.org/news/2026-12-microscope-focuses-infrared-carbon-monoxide.html"
+        }
+      ]
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 5
+  }
+}
