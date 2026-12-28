@@ -1,0 +1,61 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261228t1203z",
+  "windowStart": "2026-12-28T11:13:00+00:00",
+  "windowEnd": "2026-12-28T12:03:00+00:00",
+  "publishedAt": "2026-12-28T12:03:44.865660+00:00",
+  "label": "12月28日 20:03",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 0,
+    "C": 2
+  },
+  "total": 2,
+  "story_ids": [
+    "brief-94110dee3b3218fc",
+    "brief-886c46e9cf27b101"
+  ],
+  "stories": [
+    {
+      "title": "贝丁汉姆百分助南非领先英格兰180分",
+      "summary": "据亚洲新闻台12月28日报道，南非板球手贝丁汉姆在第二场测试赛第三日打出100球百分，午膳时未出局110分，与队长巴武马合计未破搭档159分，助主队200比2、领先英格兰180分。",
+      "source": "亚洲新闻台",
+      "channel": "社会、文化与公共政策",
+      "region": "南非",
+      "id": "brief-94110dee3b3218fc",
+      "url": "https://www.channelnewsasia.com/sport/bedingham-ton-puts-south-africa-180-runs-ahead-england-6739531",
+      "level": "C",
+      "crossWindow": true,
+      "reportedAt": "2026-12-28T10:33:26+00:00",
+      "sources": [
+        {
+          "label": "亚洲新闻台",
+          "url": "https://www.channelnewsasia.com/sport/bedingham-ton-puts-south-africa-180-runs-ahead-england-6739531"
+        }
+      ]
+    },
+    {
+      "title": "东京新宿站试行自动驾驶垃圾桶",
+      "summary": "《连线》12月28日报道，JR东日本今秋在东京新宿站闸机内试行自动驾驶垃圾桶，以约0.6英里时速在白天穿行，测试拥挤环境导航并减轻清洁负担；该站日均客流约270万人，现仅设七组垃圾桶。",
+      "source": "连线",
+      "channel": "科学与前沿技术",
+      "region": "日本",
+      "id": "brief-886c46e9cf27b101",
+      "url": "https://www.wired.com/story/why-adorable-self-driving-trash-cans-have-been-unleashed-in-japans-busiest-train-station/",
+      "level": "C",
+      "crossWindow": true,
+      "reportedAt": "2026-12-28T10:30:00+00:00",
+      "sources": [
+        {
+          "label": "连线",
+          "url": "https://www.wired.com/story/why-adorable-self-driving-trash-cans-have-been-unleashed-in-japans-busiest-train-station/"
+        }
+      ]
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 2
+  }
+}
