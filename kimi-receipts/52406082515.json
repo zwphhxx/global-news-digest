@@ -1,0 +1,49 @@
+{
+  "batch": "52406082515",
+  "leads": {
+    "1f0d71151bf4d323": {
+      "lane": "priority",
+      "tier": "T1",
+      "attempts": 1,
+      "nextAt": "2026-12-28T23:44:34.286415+00:00",
+      "copyVersion": 2,
+      "status": "retry",
+      "reason": "missing_official"
+    },
+    "9dc66af7e316a44e": {
+      "lane": "priority",
+      "tier": "T1",
+      "attempts": 1,
+      "nextAt": "2026-12-28T23:44:34.286415+00:00",
+      "copyVersion": 2,
+      "status": "retry",
+      "reason": "missing_official"
+    },
+    "d01ef2d93abc6bf5": {
+      "lane": "source_review",
+      "tier": "T1",
+      "attempts": 1,
+      "nextAt": "2026-12-28T23:44:34.286415+00:00",
+      "status": "retry",
+      "reason": "original_or_editorial_hold"
+    },
+    "8d52dc0cf30803ad": {
+      "lane": "source_review",
+      "tier": "T1",
+      "attempts": 1,
+      "nextAt": "2026-12-28T23:44:34.286415+00:00",
+      "status": "retry",
+      "reason": "original_or_editorial_hold"
+    },
+    "9d8056e1b665ac72": {
+      "lane": "priority",
+      "tier": "T1"
+    },
+    "fcaf9561ccac355f": {
+      "lane": "priority",
+      "tier": "T0"
+    }
+  },
+  "focus": {},
+  "checkedAt": "2026-12-28T23:14:34.286415+00:00"
+}
