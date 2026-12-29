@@ -1,0 +1,85 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261229t0914z",
+  "windowStart": "2026-12-29T08:14:00+00:00",
+  "windowEnd": "2026-12-29T09:14:00+00:00",
+  "publishedAt": "2026-12-29T09:14:06.627032+00:00",
+  "label": "12月29日 17:14",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 2,
+    "C": 1
+  },
+  "total": 3,
+  "story_ids": [
+    "brief-c4c461ef03377741",
+    "brief-f35e28b357edb1c9",
+    "brief-bd4edf638771db73"
+  ],
+  "stories": [
+    {
+      "title": "渣打恢复亚非部分市场数字银行服务",
+      "summary": "CNA12月29日报道，渣打银行表示，受技术故障影响的亚洲及非洲部分市场网上与手机银行服务已于28日晚恢复，初步调查排除网络安全因素。这是该行本月第二次同类中断；香港金管局已要求查明原因、尽快提交报告并提升系统稳定性。",
+      "source": "CNA",
+      "channel": "商业与企业",
+      "region": "东南亚",
+      "id": "brief-c4c461ef03377741",
+      "url": "https://www.channelnewsasia.com/business/standard-chartered-restores-online-mobile-banking-outage-6739811",
+      "level": "B",
+      "crossWindow": false,
+      "reportedAt": "2026-12-29T09:00:29+00:00",
+      "sources": [
+        {
+          "label": "CNA",
+          "url": "https://www.channelnewsasia.com/business/standard-chartered-restores-online-mobile-banking-outage-6739811"
+        }
+      ]
+    },
+    {
+      "title": "Woolworths暂停堪培拉两店人脸识别试行",
+      "summary": "澳大利亚广播公司12月29日报道，Woolworths因近期网络攻击，暂停在堪培拉Woden和Gungahlin两家门店试行的人脸识别技术。该试行11月启用，旨在防范暴力惯犯；公司称将尽快恢复，并继续保障员工和顾客安全。",
+      "source": "ABC News",
+      "channel": "商业与企业",
+      "region": "大洋洲",
+      "id": "brief-f35e28b357edb1c9",
+      "url": "https://www.abc.net.au/news/2026-12-29/woolworths-pauses-facial-recognition-technology-in-canberra/107543470",
+      "level": "B",
+      "crossWindow": false,
+      "reportedAt": "2026-12-29T08:46:24+00:00",
+      "sources": [
+        {
+          "label": "ABC News",
+          "url": "https://www.abc.net.au/news/2026-12-29/woolworths-pauses-facial-recognition-technology-in-canberra/107543470"
+        }
+      ],
+      "topic": {
+        "id": "woolworths-cyberattack-2026",
+        "label": "Woolworths网络攻击与业务恢复"
+      },
+      "update": "澳大利亚广播公司12月29日报道，Woolworths因近期网络攻击，暂停在堪培拉Woden和Gungahlin两家门店试行的人脸识别技术。该试行11月启用，旨在防范暴力惯犯；公司称将尽快恢复，并继续保障员工和顾客安全。"
+    },
+    {
+      "title": "降雨推迟南非对英格兰测试赛第四日开赛",
+      "summary": "CNA12月29日报道，降雨令南非对英格兰的第二场板球测试赛第四日推迟30分钟，定于当地时间10时30分开赛。南非队第二局得405分、失9个三柱门，以385分领先；英格兰若取胜须刷新在南非测试赛成功追分纪录，当日稍后仍可能有雷暴。",
+      "source": "CNA",
+      "channel": "社会、文化与公共政策",
+      "region": "南非",
+      "id": "brief-bd4edf638771db73",
+      "url": "https://www.channelnewsasia.com/sport/rain-delays-start-day-four-in-south-africa-v-england-test-6741031",
+      "level": "C",
+      "crossWindow": false,
+      "reportedAt": "2026-12-29T08:31:33+00:00",
+      "sources": [
+        {
+          "label": "CNA",
+          "url": "https://www.channelnewsasia.com/sport/rain-delays-start-day-four-in-south-africa-v-england-test-6741031"
+        }
+      ]
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 3
+  }
+}
