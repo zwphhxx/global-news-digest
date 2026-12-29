@@ -1,0 +1,99 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261229t0102z",
+  "windowStart": "2026-12-29T00:13:00+00:00",
+  "windowEnd": "2026-12-29T01:02:00+00:00",
+  "publishedAt": "2026-12-29T01:02:41.262634+00:00",
+  "label": "12月29日 09:02",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 1,
+    "C": 3
+  },
+  "total": 4,
+  "story_ids": [
+    "brief-fff4e60cf82c48a9",
+    "brief-b9ff98b5efcc7d09",
+    "brief-e61b80b0a0b98e8f",
+    "brief-b6459bf0a04d17f1"
+  ],
+  "stories": [
+    {
+      "title": "英国监管局提醒消费者勿向AI代理共享银行登录信息",
+      "summary": "据CNA 12月29日报道，英国金融行为监管局提醒消费者勿向AI代理透露银行密码或登录信息。调查显示，近三分之一18至24岁受访者用过个人AI代理，整体成人比例为16%；监管方要求用户先核查访问权限并设定限制，汇丰已禁止客户用AI代理操作账户。",
+      "source": "CNA",
+      "channel": "人工智能与软件",
+      "region": "英国",
+      "id": "brief-fff4e60cf82c48a9",
+      "url": "https://www.channelnewsasia.com/business/uk-watchdog-tells-consumers-not-share-bank-details-ai-agents-6740431",
+      "level": "B",
+      "crossWindow": true,
+      "reportedAt": "2026-12-29T00:06:48+00:00",
+      "sources": [
+        {
+          "label": "CNA",
+          "url": "https://www.channelnewsasia.com/business/uk-watchdog-tells-consumers-not-share-bank-details-ai-agents-6740431"
+        }
+      ]
+    },
+    {
+      "title": "有序金纳米颗粒超晶格实现大面积均匀光学增强",
+      "summary": "据Phys.org 2026年12月报道，中国科学院合肥物质科学研究院杨良保团队将超小金纳米颗粒组装为有序单层超晶格，实现大面积、空间均匀的表面等离激元场增强，把光学增强由孤立热点扩展到更大范围。研究于12月21日刊于《Nano Letters》。",
+      "source": "Phys.org",
+      "channel": "科学与前沿技术",
+      "region": "中国",
+      "id": "brief-b9ff98b5efcc7d09",
+      "url": "https://phys.org/news/2026-12-gold-nanoparticles-optical-isolated-hot.html",
+      "level": "C",
+      "crossWindow": true,
+      "reportedAt": "2026-12-28T23:40:01+00:00",
+      "sources": [
+        {
+          "label": "Phys.org",
+          "url": "https://phys.org/news/2026-12-gold-nanoparticles-optical-isolated-hot.html"
+        }
+      ]
+    },
+    {
+      "title": "新研究优化Chiplet GPU上的大模型服务性能",
+      "summary": "据Semiconductor Engineering 2026年12月报道，威斯康星大学麦迪逊分校与加州大学戴维斯分校团队提出Chiplet GPU大模型服务优化方案，并基于vLLM构建原型。在八卡MI300X服务器、30B至671B四款模型测试中，吞吐量最高达共置服务的5.08倍，尾延迟改善16.3倍，并消除所观察到的张量并行运行崩溃。",
+      "source": "Semiconductor Engineering",
+      "channel": "半导体与先进制造",
+      "region": "美国",
+      "id": "brief-e61b80b0a0b98e8f",
+      "url": "https://semiengineering.com/improving-llm-serving-performance-on-chiplet-based-gpus-uw-madison-uc-davis/",
+      "level": "C",
+      "crossWindow": true,
+      "reportedAt": "2026-12-28T22:32:18+00:00",
+      "sources": [
+        {
+          "label": "Semiconductor Engineering",
+          "url": "https://semiengineering.com/improving-llm-serving-performance-on-chiplet-based-gpus-uw-madison-uc-davis/"
+        }
+      ]
+    },
+    {
+      "title": "加拿大圣诞风暴停电致乡村杂货店大量食品报废",
+      "summary": "据CBC 2026年12月报道，新不伦瑞克省圣诞风暴造成部分乡村社区停电数日，圣乔治一家Independent杂货店因电力仅部分恢复、冷柜无法运行，丢弃大量乳制品和冷冻食品，补货预计需三至四天。N.B. Power称停电高峰约4.4万户受影响，当地又将迎来新一轮风暴。",
+      "source": "CBC",
+      "channel": "环境与气候",
+      "region": "加拿大新不伦瑞克省",
+      "id": "brief-b6459bf0a04d17f1",
+      "url": "https://www.cbc.ca/news/canada/new-brunswick/new-brunswick-christmas-storm-yellow-warning-9.7475904?cmp=rss",
+      "level": "C",
+      "crossWindow": true,
+      "reportedAt": "2026-12-28T22:29:42+00:00",
+      "sources": [
+        {
+          "label": "CBC",
+          "url": "https://www.cbc.ca/news/canada/new-brunswick/new-brunswick-christmas-storm-yellow-warning-9.7475904?cmp=rss"
+        }
+      ]
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 4
+  }
+}
