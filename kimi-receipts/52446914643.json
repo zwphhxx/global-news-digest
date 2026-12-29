@@ -1,0 +1,24 @@
+{
+  "batch": "52446914643",
+  "leads": {
+    "e4402eee7a2405a0": {
+      "lane": "strict",
+      "tier": "T1",
+      "attempts": 1,
+      "nextAt": "2026-12-29T04:44:00.685491+00:00",
+      "copyVersion": 2,
+      "status": "retry",
+      "reason": "missing_official"
+    },
+    "6e30cea87648ede9": {
+      "lane": "source_review",
+      "tier": "T0",
+      "attempts": 1,
+      "nextAt": "2026-12-29T04:44:00.685491+00:00",
+      "status": "retry",
+      "reason": "original_or_editorial_hold"
+    }
+  },
+  "focus": {},
+  "checkedAt": "2026-12-29T04:14:00.685491+00:00"
+}
