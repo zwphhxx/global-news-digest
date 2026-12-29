@@ -3,7 +3,12 @@
   "leads": {
     "1b3a793adf6a31d5": {
       "lane": "priority",
-      "tier": "T1"
+      "tier": "T1",
+      "attempts": 1,
+      "nextAt": "2026-12-29T23:00:53.415554+00:00",
+      "copyVersion": 2,
+      "status": "retry",
+      "reason": "missing_official"
     },
     "c20c5198a90bbd6c": {
       "lane": "priority",
@@ -11,7 +16,11 @@
     },
     "d6d7de721adc0360": {
       "lane": "source_review",
-      "tier": "T1"
+      "tier": "T1",
+      "attempts": 1,
+      "nextAt": "2026-12-29T23:00:53.415554+00:00",
+      "status": "retry",
+      "reason": "original_or_editorial_hold"
     },
     "cc840a544dbfd41e": {
       "lane": "opinion_candidate",
@@ -20,7 +29,11 @@
     },
     "2587c1e644867ac3": {
       "lane": "source_review",
-      "tier": "T1"
+      "tier": "T1",
+      "attempts": 1,
+      "nextAt": "2026-12-29T23:00:53.415554+00:00",
+      "status": "retry",
+      "reason": "original_or_editorial_hold"
     },
     "3ee88fd3d8ea7fd4": {
       "lane": "opinion_candidate",
@@ -29,11 +42,20 @@
     },
     "c2d57aacef19be93": {
       "lane": "priority",
-      "tier": "T1"
+      "tier": "T1",
+      "attempts": 1,
+      "nextAt": "2026-12-29T23:00:53.415554+00:00",
+      "copyVersion": 2,
+      "status": "retry",
+      "reason": "missing_official"
     },
     "f76914b580038f39": {
       "lane": "source_review",
-      "tier": "T1"
+      "tier": "T1",
+      "attempts": 1,
+      "nextAt": "2026-12-29T23:00:53.415554+00:00",
+      "status": "retry",
+      "reason": "original_or_editorial_hold"
     },
     "ceab7742630c8218": {
       "lane": "priority",
@@ -53,7 +75,12 @@
     },
     "14902147cfc4b03a": {
       "lane": "strict",
-      "tier": "T2"
+      "tier": "T2",
+      "attempts": 1,
+      "nextAt": "2026-12-29T23:00:53.415554+00:00",
+      "copyVersion": 2,
+      "status": "retry",
+      "reason": "no_readable_originals"
     },
     "9a83c0f23a24e92b": {
       "lane": "strict",
@@ -61,5 +88,5 @@
     }
   },
   "focus": {},
-  "checkedAt": "2026-12-29T22:15:03.626047+00:00"
+  "checkedAt": "2026-12-29T22:30:53.415554+00:00"
 }
