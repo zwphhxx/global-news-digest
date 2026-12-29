@@ -3,15 +3,25 @@
   "leads": {
     "e5a7922554fce0f0": {
       "lane": "priority",
-      "tier": "T1"
+      "tier": "T1",
+      "attempts": 1,
+      "nextAt": "2026-12-29T10:30:14.947540+00:00",
+      "copyVersion": 2,
+      "status": "retry",
+      "reason": "missing_official"
     },
     "ad3095845df4e8b6": {
       "lane": "strict",
-      "tier": "T1"
+      "tier": "T1",
+      "attempts": 1,
+      "nextAt": "2026-12-29T10:30:14.947540+00:00",
+      "copyVersion": 2,
+      "status": "retry",
+      "reason": "missing_official"
     }
   },
   "focus": {
-    "attempts": 2,
+    "attempts": 3,
     "leads": [],
     "missingRegions": [
       "Asia Pacific and Chinese-language",
@@ -20,10 +30,10 @@
     ],
     "status": "retry",
     "reason": "partial_region_sources",
-    "nextAt": "2026-12-29T09:50:07.105052+00:00",
+    "nextAt": "2026-12-29T10:35:14.947540+00:00",
     "slots": [
       "2026-12-29T16:00:00+08:00"
     ]
   },
-  "checkedAt": "2026-12-29T09:15:07.105052+00:00"
+  "checkedAt": "2026-12-29T10:00:14.947540+00:00"
 }
