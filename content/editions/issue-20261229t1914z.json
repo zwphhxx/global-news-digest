@@ -1,0 +1,61 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261229t1914z",
+  "windowStart": "2026-12-29T18:13:00+00:00",
+  "windowEnd": "2026-12-29T19:14:00+00:00",
+  "publishedAt": "2026-12-29T19:14:08.548953+00:00",
+  "label": "12月30日 03:14",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 1,
+    "C": 1
+  },
+  "total": 2,
+  "story_ids": [
+    "brief-3bbc8e24ac684060",
+    "brief-08b4bae768415a9f"
+  ],
+  "stories": [
+    {
+      "title": "美国两机构调整2027年社区再投资法银行资产门槛",
+      "summary": "美国联邦储备委员会与联邦存款保险公司于2026年12月29日公布2027年《社区再投资法》银行资产规模门槛调整。由于截至2026年11月的CPI-W上涨3.49%，小型银行和中小型银行的分类标准随之更新，新门槛自2027年1月1日生效，适用至同年12月31日。",
+      "source": "美国联邦储备委员会",
+      "channel": "宏观经济",
+      "region": "美国",
+      "id": "brief-3bbc8e24ac684060",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261229a.htm",
+      "level": "B",
+      "crossWindow": false,
+      "reportedAt": "2026-12-29T19:00:00+00:00",
+      "sources": [
+        {
+          "label": "美国联邦储备委员会",
+          "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261229a.htm"
+        }
+      ]
+    },
+    {
+      "title": "林德维克击败普雷夫茨，赢得四山跳台滑雪赛首站",
+      "summary": "亚洲新闻台12月29日报道，挪威选手马里乌斯·林德维克在德国奥伯斯特多夫举行的四山跳台滑雪赛首站男子项目中夺冠。他两跳分别达135米和137米，总分308.4分，领先卫冕冠军多门·普雷夫茨13.9分；奥地利选手斯特凡·恩巴赫以280分列第三。",
+      "source": "亚洲新闻台",
+      "channel": "社会、文化与公共政策",
+      "region": "东南亚",
+      "id": "brief-08b4bae768415a9f",
+      "url": "https://www.channelnewsasia.com/sport/ski-jumping-norways-lindvik-beats-defending-champion-prevc-win-four-hills-opener-6741901",
+      "level": "C",
+      "crossWindow": false,
+      "reportedAt": "2026-12-29T18:24:49+00:00",
+      "sources": [
+        {
+          "label": "亚洲新闻台",
+          "url": "https://www.channelnewsasia.com/sport/ski-jumping-norways-lindvik-beats-defending-champion-prevc-win-four-hills-opener-6741901"
+        }
+      ]
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 2
+  }
+}
