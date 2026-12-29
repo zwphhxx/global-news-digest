@@ -1,52 +1,46 @@
 {
   "test": false,
-  "batch": "52462447982",
+  "batch": "52470767040",
   "leads": [
     {
-      "feed": "bbc-world",
-      "url": "https://www.bbc.co.uk/news/articles/cqkggny12j9ro?at_medium=RSS&at_campaign=rss",
-      "title": "UN warns of 'alarming' reports from Sudan as fears rise over cross-border conflict",
-      "published": "2026-12-29T05:11:42+00:00",
+      "feed": "bbc-science_and_environment",
+      "url": "https://www.bbc.co.uk/news/videos/c6qxx005l8xlo?at_medium=RSS&at_campaign=rss",
+      "title": "'Fireball' meteor shower to end the year and start 2027",
+      "published": "2026-12-29T07:06:39+00:00",
       "revised": false,
-      "id": "dc51141fde8b7046",
+      "id": "0a87f028391a9550",
+      "reviewPriority": "A",
+      "batchSafe": true
+    },
+    {
+      "feed": "npr",
+      "url": "https://www.npr.org/2026/12/29/nx-s1-6095016/palestinian-death-toll-gaza",
+      "title": "Palestinian death toll from the Israel-Hamas war has reached 75,000",
+      "published": "2026-12-29T06:57:28+00:00",
+      "revised": false,
+      "id": "360a32cc8057b5fb",
       "reviewPriority": "A"
     },
     {
-      "feed": "guardian-science",
-      "url": "https://www.theguardian.com/science/audio/2026/dec/29/best-of-2026-can-red-light-masks-really-slow-ageing-podcast",
-      "title": "Best of 2026: Can red light masks really slow ageing? – podcast",
-      "published": "2026-12-29T05:00:39+00:00",
+      "feed": "npr",
+      "url": "https://www.npr.org/2026/12/29/g-s1-161471/russia-finland-missile",
+      "title": "Putin admits Russian missile crossed into Finland in an 'unintentional' incident",
+      "published": "2026-12-29T06:29:50+00:00",
       "revised": false,
-      "id": "7965eb377ecf460d",
-      "reviewPriority": "A",
-      "batchSafe": true
+      "id": "08b730c832cbd634",
+      "reviewPriority": "S"
     },
     {
-      "feed": "cna",
-      "url": "https://www.channelnewsasia.com/world/us-attack-strike-cuba-havana-legality-6740356",
-      "title": "Is the US attack on Cuba legal?",
-      "published": "2026-12-29T04:17:00+00:00",
+      "feed": "npr",
+      "url": "https://www.npr.org/2026/12/29/nx-s1-6095010/powerful-storm-east-coast",
+      "title": "Several dead as powerful storm hits East Coast with rain and snow",
+      "published": "2026-12-29T06:16:19+00:00",
       "revised": false,
-      "id": "bf3bc01271ad742a",
-      "reviewPriority": "A",
-      "batchSafe": true
-    },
-    {
-      "feed": "bbc-world",
-      "url": "https://www.bbc.co.uk/news/articles/c6d99q3lgje4o?at_medium=RSS&at_campaign=rss",
-      "title": "Trump said Cuba's drones and weapons were a threat - what do analysts believe?",
-      "published": "2026-12-29T02:49:28+00:00",
-      "revised": false,
-      "id": "1749fdbcff83cb1b",
-      "reviewPriority": "A",
-      "batchSafe": true
+      "id": "733edbdbdaa712d7",
+      "reviewPriority": "S"
     }
   ],
   "seen": [
-    "f10cdb5d9781640c",
-    "c56646bdb2013086",
-    "1147288e8e5016fc",
-    "03b1e92b863be13a",
     "c50df3ec948c9e90",
     "1cf0c5915aa4efd9",
     "9a034044da9d5572",
@@ -1542,7 +1536,11 @@
     "dc51141fde8b7046",
     "7965eb377ecf460d",
     "bf3bc01271ad742a",
-    "1749fdbcff83cb1b"
+    "1749fdbcff83cb1b",
+    "0a87f028391a9550",
+    "360a32cc8057b5fb",
+    "08b730c832cbd634",
+    "733edbdbdaa712d7"
   ],
   "focusSlots": [
     "2026-12-16T16:00:00+08:00",
