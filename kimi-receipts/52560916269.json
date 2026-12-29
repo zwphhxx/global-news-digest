@@ -16,7 +16,12 @@
     },
     "eb38f4030a2b0e16": {
       "lane": "strict",
-      "tier": "T2"
+      "tier": "T2",
+      "attempts": 1,
+      "nextAt": "2026-12-29T17:13:09.233362+00:00",
+      "copyVersion": 2,
+      "status": "retry",
+      "reason": "missing_official"
     },
     "c26557565e003137": {
       "lane": "source_review",
@@ -53,7 +58,12 @@
     },
     "3af30931914fdd3f": {
       "lane": "priority",
-      "tier": "T1"
+      "tier": "T1",
+      "attempts": 1,
+      "nextAt": "2026-12-29T17:13:09.233362+00:00",
+      "copyVersion": 2,
+      "status": "retry",
+      "reason": "missing_official"
     },
     "9029bbdd3760f7fe": {
       "lane": "strict",
@@ -61,7 +71,12 @@
     },
     "128c0287af089699": {
       "lane": "priority",
-      "tier": "T1"
+      "tier": "T1",
+      "attempts": 1,
+      "nextAt": "2026-12-29T17:13:09.233362+00:00",
+      "copyVersion": 2,
+      "status": "held_insufficient_evidence",
+      "reason": "event_date_outside_window"
     },
     "8d36b982031642e5": {
       "lane": "strict",
@@ -93,7 +108,11 @@
     },
     "a057979764da9e2e": {
       "lane": "source_review",
-      "tier": "T1"
+      "tier": "T1",
+      "attempts": 1,
+      "nextAt": "2026-12-29T17:13:09.233362+00:00",
+      "status": "retry",
+      "reason": "original_or_editorial_hold"
     },
     "6114357447433052": {
       "lane": "strict",
@@ -121,5 +140,5 @@
     }
   },
   "focus": {},
-  "checkedAt": "2026-12-29T16:39:29.623304+00:00"
+  "checkedAt": "2026-12-29T16:43:09.233362+00:00"
 }
