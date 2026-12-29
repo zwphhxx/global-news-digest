@@ -1,66 +1,27 @@
 {
   "test": false,
-  "batch": "52538553336",
+  "batch": "52549578546",
   "leads": [
     {
-      "feed": "australia-news",
-      "url": "https://www.abc.net.au/news/2026-12-30/trump-says-taiwan-is-part-of-china/107544256",
-      "title": "Taipei alarmed after Trump describes Taiwan as part of China",
-      "published": "2026-12-29T14:05:21+00:00",
+      "feed": "bbc-world-us_and_canada",
+      "url": "https://www.bbc.co.uk/news/articles/cwj33e3vxmglo?at_medium=RSS&at_campaign=rss",
+      "title": "'Huge disappointment' or 'very hopeful': How Americans feel about Cuba strikes",
+      "published": "2026-12-29T15:03:20+00:00",
       "revised": false,
-      "id": "1523a9412613c67a",
+      "id": "67d0033c251a808e",
       "reviewPriority": "A"
     },
     {
-      "feed": "verge",
-      "url": "https://www.theverge.com/games/1063188/sony-playstation-policy-update-ai-training",
-      "title": "PlayStation has been training AI on your personal data for months",
-      "published": "2026-12-29T13:57:14+00:00",
+      "feed": "bbc-world",
+      "url": "https://www.bbc.co.uk/news/articles/c63ee4ne5k4wo?at_medium=RSS&at_campaign=rss",
+      "title": "One dead and five injured after California Sikh temple shooting",
+      "published": "2026-12-29T14:27:41+00:00",
       "revised": false,
-      "id": "410813efb31a7a33",
-      "reviewPriority": "A"
-    },
-    {
-      "feed": "cna",
-      "url": "https://www.channelnewsasia.com/asia/bangladesh-unrest-17-deaths-sheikh-hasina-arrests-6741456",
-      "title": "Deaths from Bangladesh unrest over Hasina rise to 17, ex-cricket captain among those arrested",
-      "published": "2026-12-29T13:54:00+00:00",
-      "revised": false,
-      "id": "a6dbc462c3a85c40",
+      "id": "e0bd4df9d5595a2e",
       "reviewPriority": "S"
-    },
-    {
-      "feed": "france24-es",
-      "url": "https://www.france24.com/es/am%C3%A9rica-latina/20261229-en-directo-china-pide-a-ee-uu-cesar-sus-operaciones-militares-contra-cuba-y-advierte-del-riesgo-para-la-paz-regional",
-      "title": "En directo: China pide a EE. UU. cesar sus operaciones militares contra Cuba y advierte riesgo para la paz regional",
-      "published": "2026-12-29T13:42:42+00:00",
-      "revised": false,
-      "id": "0d8d8deaded824a2",
-      "reviewPriority": "A"
-    },
-    {
-      "feed": "france24",
-      "url": "https://www.france24.com/en/video/20261229-a-decade-at-the-helm-of-the-un-assessing-guterres-s-legacy",
-      "title": "A decade at the helm of the UN: Assessing Guterres's legacy",
-      "published": "2026-12-29T12:43:53+00:00",
-      "revised": false,
-      "id": "75f3728b6dcb39cb",
-      "reviewPriority": "A",
-      "batchSafe": true
-    },
-    {
-      "feed": "france24",
-      "url": "https://www.france24.com/en/americas/20261229-eyewitness-account-images-cuba-us-strikes",
-      "title": "‘Not really a surprise’: What a Havana resident saw as US strikes hit Cuba",
-      "published": "2026-12-29T12:28:51+00:00",
-      "revised": false,
-      "id": "070cccb546f2c439",
-      "reviewPriority": "A"
     }
   ],
   "seen": [
-    "89a53e119fa4c38c",
-    "4792c1bb8f4a321a",
     "20ad4a7ab8cc9109",
     "3bfa209c451a6d40",
     "49638f2f2d060923",
@@ -1558,7 +1519,9 @@
     "a6dbc462c3a85c40",
     "0d8d8deaded824a2",
     "75f3728b6dcb39cb",
-    "070cccb546f2c439"
+    "070cccb546f2c439",
+    "67d0033c251a808e",
+    "e0bd4df9d5595a2e"
   ],
   "focusSlots": [
     "2026-12-16T16:00:00+08:00",
@@ -1587,6 +1550,74 @@
     "2026-12-27T23:00:00+08:00",
     "2026-12-28T16:00:00+08:00",
     "2026-12-28T23:00:00+08:00",
-    "2026-12-29T16:00:00+08:00"
-  ]
+    "2026-12-29T16:00:00+08:00",
+    "2026-12-29T23:00:00+08:00"
+  ],
+  "focus": {
+    "schema": "GND_FOCUS_V1",
+    "slots": [
+      "2026-12-29T23:00:00+08:00"
+    ],
+    "plannedFrom": "2026-12-29T16:00:00+08:00",
+    "asOf": "2026-12-29T15:12:48.225776+00:00",
+    "inboxAsOf": "2026-12-29T15:12:48.225776+00:00",
+    "reasons": [
+      "independent_incremental_check_required",
+      "source_coverage_gaps"
+    ],
+    "scopes": {
+      "分频道": [
+        "国际外交",
+        "战争安全",
+        "宏观",
+        "资本市场",
+        "商业企业",
+        "AI与软件",
+        "半导体与先进制造",
+        "能源与商品",
+        "科学前沿",
+        "医学与生命科学",
+        "环境与气候",
+        "社会与公共政策"
+      ],
+      "分地区": [
+        "全球",
+        "中国",
+        "北美",
+        "欧洲",
+        "日韩",
+        "东南亚",
+        "南亚",
+        "中东",
+        "非洲",
+        "拉美",
+        "大洋洲"
+      ],
+      "中国大陆三线": [
+        "政策",
+        "财经",
+        "民生与公共安全"
+      ]
+    },
+    "uncoveredScopes": {
+      "分频道": [
+        "战争安全",
+        "能源与商品"
+      ],
+      "分地区": [],
+      "中国大陆三线": [
+        "政策",
+        "财经",
+        "民生与公共安全"
+      ]
+    },
+    "failedFeeds": {
+      "arxiv-cs.LG": "fetch_failed",
+      "eia": "fetch_failed",
+      "france24": "fetch_failed"
+    },
+    "priorityCount": 14,
+    "fallback": false,
+    "independentCoverageVerified": false
+  }
 }
