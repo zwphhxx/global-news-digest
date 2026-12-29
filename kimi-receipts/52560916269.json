@@ -33,7 +33,12 @@
     },
     "b0c49d2403a8341e": {
       "lane": "strict",
-      "tier": "T3"
+      "tier": "T3",
+      "attempts": 1,
+      "nextAt": "2026-12-29T22:00:09.380419+00:00",
+      "copyVersion": 2,
+      "status": "retry",
+      "reason": "no_readable_originals"
     },
     "7fe297aeb7809d88": {
       "lane": "strict",
@@ -150,5 +155,5 @@
     }
   },
   "focus": {},
-  "checkedAt": "2026-12-29T21:29:11.835260+00:00"
+  "checkedAt": "2026-12-29T21:30:09.380419+00:00"
 }
