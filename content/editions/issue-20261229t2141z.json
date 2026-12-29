@@ -1,0 +1,67 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261229t2141z",
+  "publishedAt": "2026-12-29T21:41:00.690333+00:00",
+  "windowStart": "2026-12-29T21:13:00+00:00",
+  "windowEnd": "2026-12-29T21:41:00+00:00",
+  "label": "12月30日 05:41",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 0,
+    "C": 1
+  },
+  "total": 1,
+  "story_ids": [
+    "major-3a38614c1e110685cf66"
+  ],
+  "stories": [
+    {
+      "id": "major-3a38614c1e110685cf66",
+      "title": "Google介绍Nano Banana 3图像生成与编辑模型",
+      "summary": "据Google披露，Google在12月人工智能产品回顾中介绍Nano Banana 3，称其可单独编辑画面中的对象，同时保持场景其余部分不变。",
+      "channel": "人工智能与软件",
+      "region": "全球",
+      "level": "C",
+      "source": "Google",
+      "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026/",
+      "reportedAt": "2026-12-29T15:00:00+00:00",
+      "event": "2026-12-29",
+      "sources": [
+        {
+          "label": "Google",
+          "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026/"
+        }
+      ],
+      "evidence": "官方披露，该模型支持将视觉内容拆分为可编辑图层、生成透明背景，并在多轮编辑中保持主体一致，还可将图像放大至最高8K。",
+      "eventIdentity": {
+        "subject": "Google",
+        "action": "介绍Nano Banana 3的对象级图像编辑能力",
+        "date": "2026-12-29",
+        "sourceUrl": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026/"
+      },
+      "background": "该信息来自Google于2026年12月29日发布的月度人工智能更新汇总，与音乐、语音及智能眼镜等产品动态一同公布。",
+      "impactScope": "内容仅依据Google官方披露，未独立验证其编辑效果；文中未提供该模型的具体开放范围、定价及全面上线时间。",
+      "sections": [
+        {
+          "title": "新增事实",
+          "paragraphs": [
+            "官方披露，该模型支持将视觉内容拆分为可编辑图层、生成透明背景，并在多轮编辑中保持主体一致，还可将图像放大至最高8K。"
+          ]
+        },
+        {
+          "title": "背景与边界",
+          "paragraphs": [
+            "该信息来自Google于2026年12月29日发布的月度人工智能更新汇总，与音乐、语音及智能眼镜等产品动态一同公布。",
+            "内容仅依据Google官方披露，未独立验证其编辑效果；文中未提供该模型的具体开放范围、定价及全面上线时间。"
+          ]
+        }
+      ],
+      "crossWindow": true
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 1
+  }
+}
