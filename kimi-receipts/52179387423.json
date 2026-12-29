@@ -38,12 +38,12 @@
       "reason": "missing_official"
     },
     "baca907b5c0b7f92": {
-      "lane": "strict",
+      "lane": "expired_routine",
       "tier": "T2",
       "attempts": 1,
       "nextAt": "2026-12-27T23:38:53.509617+00:00",
       "copyVersion": 2,
-      "status": "retry",
+      "status": "expired_routine",
       "reason": "missing_official"
     },
     "7e31201211ec16ab": {
@@ -52,11 +52,11 @@
       "status": "opinion_candidate"
     },
     "cf369fc9184135ab": {
-      "lane": "source_review",
+      "lane": "expired_routine",
       "tier": "T1",
       "attempts": 2,
       "nextAt": "2026-12-28T01:05:15.402556+00:00",
-      "status": "retry",
+      "status": "expired_routine",
       "reason": "original_or_editorial_hold"
     },
     "c2be5fe167461d8e": {
@@ -86,5 +86,5 @@
     }
   },
   "focus": {},
-  "checkedAt": "2026-12-28T01:00:19.708056+00:00"
+  "checkedAt": "2026-12-29T22:15:03.626047+00:00"
 }
