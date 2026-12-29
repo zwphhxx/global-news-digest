@@ -1,0 +1,42 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261229t2313z",
+  "windowStart": "2026-12-29T22:14:00+00:00",
+  "windowEnd": "2026-12-29T23:13:00+00:00",
+  "publishedAt": "2026-12-29T23:13:46.687363+00:00",
+  "label": "12月30日 07:13",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 1,
+    "C": 0
+  },
+  "total": 1,
+  "story_ids": [
+    "brief-79156fc6aa0568c9"
+  ],
+  "stories": [
+    {
+      "title": "Grazia网站被植入恶意代码，旧版iPhone用户面临信息窃取风险",
+      "summary": "澳大利亚广播公司（ABC News）2026年12月30日报道，研究人员在时尚杂志Grazia网站发现针对旧版iPhone软件的恶意代码，或被用于窃取照片、短信、位置及加密钱包信息。Dvuln独立核实并将其关联DarkSword攻击工具；当时尚不清楚网站被入侵多久及是否有设备被成功攻击，专家建议及时更新系统。",
+      "source": "ABC News",
+      "channel": "人工智能与软件",
+      "region": "大洋洲",
+      "id": "brief-79156fc6aa0568c9",
+      "url": "https://www.abc.net.au/news/2026-12-30/iphone-users-on-grazia-website-exposed-to-cyber-attack/107542716",
+      "level": "B",
+      "crossWindow": false,
+      "reportedAt": "2026-12-29T22:33:11+00:00",
+      "sources": [
+        {
+          "label": "ABC News",
+          "url": "https://www.abc.net.au/news/2026-12-30/iphone-users-on-grazia-website-exposed-to-cyber-attack/107542716"
+        }
+      ]
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 1
+  }
+}
