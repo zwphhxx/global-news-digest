@@ -1,0 +1,67 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261229t0222z",
+  "publishedAt": "2026-12-29T02:22:35.790569+00:00",
+  "windowStart": "2026-12-29T02:14:00+00:00",
+  "windowEnd": "2026-12-29T02:22:00+00:00",
+  "label": "12月29日 10:22",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 0,
+    "C": 1
+  },
+  "total": 1,
+  "story_ids": [
+    "major-c6b098d3d3ffa2034f17"
+  ],
+  "stories": [
+    {
+      "id": "major-c6b098d3d3ffa2034f17",
+      "title": "LG发布116英寸四色Micro RGB AI电视",
+      "summary": "据BBC报道，BBC报道，LG在CES前发布Quad Colour Micro RGB AI电视，屏幕对角线为116英寸，并在红、绿、蓝背光之外增加青色。",
+      "channel": "科学与前沿技术",
+      "region": "全球",
+      "level": "C",
+      "source": "BBC",
+      "url": "https://www.bbc.co.uk/news/articles/cm8e00xw37lno?at_medium=RSS&at_campaign=rss",
+      "reportedAt": "2026-12-29T01:44:59.098000+00:00",
+      "event": "2026-12-29",
+      "sources": [
+        {
+          "label": "BBC",
+          "url": "https://www.bbc.co.uk/news/articles/cm8e00xw37lno?at_medium=RSS&at_campaign=rss"
+        }
+      ],
+      "evidence": "这款电视采用红、绿、蓝、青四色光源，屏幕后方布置数千个微型灯；LG称此举可带来更丰富、纯净且控制更精确的色彩。",
+      "eventIdentity": {
+        "subject": "LG",
+        "action": "发布116英寸四色Micro RGB AI电视",
+        "date": "2026-12-29",
+        "sourceUrl": "https://www.bbc.co.uk/news/articles/cm8e00xw37lno?at_medium=RSS&at_campaign=rss"
+      },
+      "background": "该产品在拉斯维加斯消费电子展开幕前亮相，是BBC所列2027年值得关注硬件中少数已经公开实体与主要规格的产品。",
+      "impactScope": "报道未给出售价、上市日期或独立画质测试结果；有关色彩表现的描述来自LG，不能视为已获验证的性能结论。",
+      "sections": [
+        {
+          "title": "新增事实",
+          "paragraphs": [
+            "这款电视采用红、绿、蓝、青四色光源，屏幕后方布置数千个微型灯；LG称此举可带来更丰富、纯净且控制更精确的色彩。"
+          ]
+        },
+        {
+          "title": "背景与边界",
+          "paragraphs": [
+            "该产品在拉斯维加斯消费电子展开幕前亮相，是BBC所列2027年值得关注硬件中少数已经公开实体与主要规格的产品。",
+            "报道未给出售价、上市日期或独立画质测试结果；有关色彩表现的描述来自LG，不能视为已获验证的性能结论。"
+          ]
+        }
+      ],
+      "crossWindow": true
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 1
+  }
+}
