@@ -1,0 +1,80 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261229t1113z",
+  "windowStart": "2026-12-29T10:13:00+00:00",
+  "windowEnd": "2026-12-29T11:13:00+00:00",
+  "publishedAt": "2026-12-29T11:13:45.188220+00:00",
+  "label": "12月29日 19:13",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 1,
+    "C": 2
+  },
+  "total": 3,
+  "story_ids": [
+    "brief-5087f17daa2a5327",
+    "brief-8ae73541b1f508c8",
+    "brief-332575335ad3ac10"
+  ],
+  "stories": [
+    {
+      "title": "始祖鸟推出可维修回收硬壳，采用再生尼龙与新膜材",
+      "summary": "据WIRED于2026年12月29日报道，始祖鸟推出售价1200美元的Sperro SV硬壳，为System 0全生命周期设计框架首款产品。衣物采用再生尼龙6与ePE膜材，以便拆解回收，并兼顾耐用、防护和反复维修。",
+      "source": "WIRED",
+      "channel": "商业与企业",
+      "region": "加拿大",
+      "id": "brief-5087f17daa2a5327",
+      "url": "https://www.wired.com/story/arcteryx-sperro-sv-system-0/",
+      "level": "C",
+      "crossWindow": false,
+      "reportedAt": "2026-12-29T11:01:00+00:00",
+      "sources": [
+        {
+          "label": "WIRED",
+          "url": "https://www.wired.com/story/arcteryx-sperro-sv-system-0/"
+        }
+      ]
+    },
+    {
+      "title": "英国招聘网站毕业生岗位四年减少近八成",
+      "summary": "据英国《卫报》2026年12月29日报道，招聘公司Reed称，其网站毕业生岗位广告数量四年间由18万个降至4万个，减少近80%。公司负责人认为人工智能影响编程、数据录入等岗位，并预计劳动力市场将继续调整。",
+      "source": "The Guardian",
+      "channel": "商业与企业",
+      "region": "英国",
+      "id": "brief-8ae73541b1f508c8",
+      "url": "https://www.theguardian.com/technology/2026/dec/29/uk-jobs-being-devoured-by-ai-says-boss-of-recruitment-firm-reed",
+      "level": "B",
+      "crossWindow": true,
+      "reportedAt": "2026-12-29T10:09:46+00:00",
+      "sources": [
+        {
+          "label": "The Guardian",
+          "url": "https://www.theguardian.com/technology/2026/dec/29/uk-jobs-being-devoured-by-ai-says-boss-of-recruitment-firm-reed"
+        }
+      ]
+    },
+    {
+      "title": "加拿大出土17世纪鎏金十字吊坠，或属早期法国移民",
+      "summary": "据加拿大广播公司2026年12月29日报道，考古人员7月在新斯科舍省拉哈夫发掘出一枚十字吊坠，宽约2厘米、长约3厘米。检测确认其为青铜胎鎏金，研究者认为它可能属于早期法国移民中的上层人士。",
+      "source": "CBC News",
+      "channel": "科学与前沿技术",
+      "region": "加拿大",
+      "id": "brief-332575335ad3ac10",
+      "url": "https://www.cbc.ca/news/canada/nova-scotia/miraculous-artifact-discovered-at-historical-acadian-settlement-9.7467974?cmp=rss",
+      "level": "C",
+      "crossWindow": true,
+      "reportedAt": "2026-12-29T10:00:00+00:00",
+      "sources": [
+        {
+          "label": "CBC News",
+          "url": "https://www.cbc.ca/news/canada/nova-scotia/miraculous-artifact-discovered-at-historical-acadian-settlement-9.7467974?cmp=rss"
+        }
+      ]
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 3
+  }
+}
