@@ -1,48 +1,27 @@
 {
   "test": false,
-  "batch": "52470767040",
+  "batch": "52479408328",
   "leads": [
     {
-      "feed": "bbc-science_and_environment",
-      "url": "https://www.bbc.co.uk/news/videos/c6qxx005l8xlo?at_medium=RSS&at_campaign=rss",
-      "title": "'Fireball' meteor shower to end the year and start 2027",
-      "published": "2026-12-29T07:06:39+00:00",
+      "feed": "bbc-world-africa",
+      "url": "https://www.bbc.co.uk/news/articles/cw200dg3jmzyo?at_medium=RSS&at_campaign=rss",
+      "title": "Ukrainian pilot among four killed in plane crash near Nigerian airport",
+      "published": "2026-12-29T07:58:59+00:00",
       "revised": false,
-      "id": "0a87f028391a9550",
-      "reviewPriority": "A",
-      "batchSafe": true
+      "id": "e5a7922554fce0f0",
+      "reviewPriority": "B"
     },
     {
-      "feed": "npr",
-      "url": "https://www.npr.org/2026/12/29/nx-s1-6095016/palestinian-death-toll-gaza",
-      "title": "Palestinian death toll from the Israel-Hamas war has reached 75,000",
-      "published": "2026-12-29T06:57:28+00:00",
+      "feed": "cna",
+      "url": "https://www.channelnewsasia.com/singapore/gleneagles-mount-elizabeth-parkway-east-hospital-data-breach-ihh-healthcare-6740831",
+      "title": "IHH Healthcare, operator of Gleneagles and Mount Elizabeth hospitals, reports unauthorised website access",
+      "published": "2026-12-29T07:54:00+00:00",
       "revised": false,
-      "id": "360a32cc8057b5fb",
+      "id": "ad3095845df4e8b6",
       "reviewPriority": "A"
-    },
-    {
-      "feed": "npr",
-      "url": "https://www.npr.org/2026/12/29/g-s1-161471/russia-finland-missile",
-      "title": "Putin admits Russian missile crossed into Finland in an 'unintentional' incident",
-      "published": "2026-12-29T06:29:50+00:00",
-      "revised": false,
-      "id": "08b730c832cbd634",
-      "reviewPriority": "S"
-    },
-    {
-      "feed": "npr",
-      "url": "https://www.npr.org/2026/12/29/nx-s1-6095010/powerful-storm-east-coast",
-      "title": "Several dead as powerful storm hits East Coast with rain and snow",
-      "published": "2026-12-29T06:16:19+00:00",
-      "revised": false,
-      "id": "733edbdbdaa712d7",
-      "reviewPriority": "S"
     }
   ],
   "seen": [
-    "c50df3ec948c9e90",
-    "1cf0c5915aa4efd9",
     "9a034044da9d5572",
     "106199f76db2b599",
     "2771b46878ee2474",
@@ -1540,7 +1519,9 @@
     "0a87f028391a9550",
     "360a32cc8057b5fb",
     "08b730c832cbd634",
-    "733edbdbdaa712d7"
+    "733edbdbdaa712d7",
+    "e5a7922554fce0f0",
+    "ad3095845df4e8b6"
   ],
   "focusSlots": [
     "2026-12-16T16:00:00+08:00",
@@ -1568,6 +1549,71 @@
     "2026-12-27T16:00:00+08:00",
     "2026-12-27T23:00:00+08:00",
     "2026-12-28T16:00:00+08:00",
-    "2026-12-28T23:00:00+08:00"
-  ]
+    "2026-12-28T23:00:00+08:00",
+    "2026-12-29T16:00:00+08:00"
+  ],
+  "focus": {
+    "schema": "GND_FOCUS_V1",
+    "slots": [
+      "2026-12-29T16:00:00+08:00"
+    ],
+    "plannedFrom": "2026-12-29T07:00:00+08:00",
+    "asOf": "2026-12-29T08:12:48.261992+00:00",
+    "inboxAsOf": "2026-12-29T08:12:48.261992+00:00",
+    "reasons": [
+      "independent_incremental_check_required",
+      "source_coverage_gaps"
+    ],
+    "scopes": {
+      "分频道": [
+        "国际外交",
+        "战争安全",
+        "宏观",
+        "资本市场",
+        "商业企业",
+        "AI与软件",
+        "半导体与先进制造",
+        "能源与商品",
+        "科学前沿",
+        "医学与生命科学",
+        "环境与气候",
+        "社会与公共政策"
+      ],
+      "分地区": [
+        "全球",
+        "中国",
+        "北美",
+        "欧洲",
+        "日韩",
+        "东南亚",
+        "南亚",
+        "中东",
+        "非洲",
+        "拉美",
+        "大洋洲"
+      ],
+      "中国大陆三线": [
+        "政策",
+        "财经",
+        "民生与公共安全"
+      ]
+    },
+    "uncoveredScopes": {
+      "分频道": [
+        "能源与商品"
+      ],
+      "分地区": [],
+      "中国大陆三线": [
+        "政策",
+        "财经",
+        "民生与公共安全"
+      ]
+    },
+    "failedFeeds": {
+      "eia": "fetch_failed"
+    },
+    "priorityCount": 18,
+    "fallback": false,
+    "independentCoverageVerified": false
+  }
 }
