@@ -1,0 +1,529 @@
+{
+  "schema": "GLOBAL_VOICE_REPORT_V1",
+  "id": "voices-20261229t15z",
+  "editorialRulesVersion": "gnd-editorial-v1",
+  "windowStart": "2026-12-29T14:00:00+00:00",
+  "windowEnd": "2026-12-29T15:13:50+00:00",
+  "observedIds": [
+    "trend:CA:tva nouvelles",
+    "trend:CA:boycott",
+    "trend:SG:bank",
+    "trend:SG:south africa vs england",
+    "trend:ZA:2027",
+    "trend:ZA:expected petrol price january",
+    "trend:ZA:musa khawula",
+    "trend:AU:daniel craig",
+    "trend:AU:bbl table",
+    "https://news.ycombinator.com/item?id=51102198",
+    "https://news.ycombinator.com/item?id=51101985",
+    "https://news.ycombinator.com/item?id=51099304",
+    "https://news.ycombinator.com/item?id=51098063",
+    "https://ec.europa.eu/commission/presscorner/detail/en/statement_26_2928",
+    "https://www.fmprc.gov.cn/wjdt_674879/fyrbt_674889/202612/t20261229_12088017.shtml",
+    "trend:baidu:2027年国补为啥没有了手机家电",
+    "trend:baidu:被韩国人疯抢的中国主食 贵过车厘子",
+    "trend:baidu:激发“进”的动能",
+    "trend:baidu:大爷开“支付宝”超市：本人就叫这名",
+    "trend:baidu:元旦要“冻透”了",
+    "trend:baidu:“小孩姐”陈妤颉成年了",
+    "trend:baidu:年轻人开始在洗浴中心跨年了",
+    "trend:baidu:古巴现存军事力量规模曝光",
+    "trend:baidu:明星没活干 普通人为何不共情",
+    "trend:baidu:长江底要通超级电力高速了",
+    "trend:baidu:京东：尽最大努力保住员工岗位",
+    "trend:baidu:官方通报“疑似学生欺负教师”事件",
+    "trend:baidu:明年新购新能源乘用车最高补1.3万",
+    "trend:US:h-1b visa",
+    "trend:US:flood damage restoration near me",
+    "trend:US:pbs masterpiece shows beyond 2027",
+    "trend:US:good morning america",
+    "trend:US:redeem costco citi rewards certificate",
+    "trend:US:brian schottenheimer message nfc east",
+    "trend:US:eric schmidt",
+    "trend:US:supreme court reform in the united states",
+    "trend:US:mongolia",
+    "trend:US:western north carolina",
+    "trend:GB:us navy trident launches",
+    "trend:GB:motorola razr flex",
+    "trend:GB:cam crabtree",
+    "trend:GB:van gerwen greaves littler darts",
+    "trend:GB:motorcycle",
+    "trend:GB:gary anderson short press conference",
+    "trend:GB:jofra archer",
+    "trend:GB:wayne rooney",
+    "trend:GB:bomb threat",
+    "trend:GB:johan manzambi",
+    "trend:JP:テリー伊藤",
+    "trend:JP:x-men",
+    "trend:JP:若隆景",
+    "trend:JP:アベンジャーズ/ドゥームズデイ",
+    "trend:JP:俺のことなんか言ってた 浜田雅功",
+    "trend:JP:川淵三郎",
+    "trend:JP:アンガールズ田中",
+    "trend:JP:王貞治",
+    "trend:JP:しまむら スヌーピー",
+    "trend:JP:報道ステーション",
+    "trend:IN:wtc points table",
+    "trend:IN:বিজয় হাজারে",
+    "trend:IN:पश्चिमी विक्षोभ",
+    "trend:IN:south africa women's national cricket team vs india women's national cricket team players",
+    "trend:IN:कोरोना वायरस",
+    "trend:IN:સમાચાર",
+    "trend:IN:వారణాసి ఇంటర్నేషనల్ క్రికెట్ స్టేడియమ్",
+    "trend:IN:lawsuit",
+    "trend:IN:किंग",
+    "trend:IN:आनंद महिंद्रा",
+    "trend:BR:club de regatas vasco da gama",
+    "trend:BR:ana castela",
+    "trend:BR:píton",
+    "trend:BR:prisão",
+    "trend:BR:raúl castro",
+    "trend:BR:alina fernández",
+    "trend:BR:mega sena da virada",
+    "trend:BR:claudia souto",
+    "trend:BR:apartamento",
+    "trend:BR:rodrigo fagundes",
+    "trend:HK:劉嘉玲",
+    "trend:HK:寄生",
+    "trend:TW:參謀長",
+    "trend:TW:機場",
+    "trend:TW:個人資訊",
+    "trend:TW:作弊",
+    "trend:TW:晶圓",
+    "trend:TW:黃立成",
+    "trend:TW:539開獎",
+    "trend:TW:沈伯洋",
+    "trend:TW:公職人員",
+    "trend:TW:呂秋遠",
+    "trend:DE:lotto24",
+    "trend:DE:arthur theate",
+    "trend:DE:marco wildersinn",
+    "trend:DE:eintracht frankfurt news",
+    "trend:DE:gerard deulofeu",
+    "trend:DE:zwickau",
+    "trend:DE:das geheimnis der fünf gräber film",
+    "trend:DE:ev füssen",
+    "trend:DE:spd",
+    "trend:DE:paris saint-germain",
+    "trend:FR:voleur",
+    "trend:FR:jack willis",
+    "trend:FR:rockstar games",
+    "trend:FR:gouvernement",
+    "trend:FR:jason statham",
+    "trend:FR:vaccination",
+    "trend:FR:western",
+    "trend:FR:opéra de paris",
+    "trend:FR:lison desprez",
+    "trend:FR:xbox game pass",
+    "trend:KR:새해",
+    "trend:KR:공공",
+    "trend:KR:경감",
+    "trend:KR:김재원",
+    "trend:MX:playoffs de la nfl",
+    "trend:MX:clima tijuana",
+    "trend:MX:rocha moya",
+    "trend:MX:scarlett johansson",
+    "trend:CA:wnba",
+    "trend:CA:gang",
+    "trend:CA:niagara falls gorge trail collapse",
+    "trend:CA:immigration news canada",
+    "trend:CA:владимир путин",
+    "trend:CA:foreclosure",
+    "trend:CA:panne d'électricité",
+    "trend:CA:elsinore",
+    "trend:CA:alexis lafrenière",
+    "trend:CA:south africa vs england",
+    "trend:SG:action for aids",
+    "trend:ZA:sonny baker",
+    "trend:ZA:vehicle rollover",
+    "trend:ZA:police officer",
+    "trend:ZA:jofra archer",
+    "trend:ZA:petrol price outlook january",
+    "trend:ZA:cristiano ronaldo",
+    "trend:AU:arrest",
+    "trend:AU:te waihou blue spring",
+    "trend:AU:putin finland",
+    "trend:AU:gang",
+    "https://news.ycombinator.com/item?id=51102377",
+    "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+    "trend:US:sitcom",
+    "trend:US:today's bowl game matchups",
+    "trend:BR:embraer erj",
+    "trend:BR:associação dos magistrados do maranhão - amma",
+    "trend:BR:grand theft auto",
+    "trend:MX:alina fernández",
+    "trend:SG:julián quiñones",
+    "trend:ZA:public prosecutor",
+    "trend:ZA:benjamin netanyahu",
+    "trend:baidu:多家央国企股价跌入1元区 国资委出手",
+    "trend:baidu:国家免费“健身课”来了",
+    "trend:baidu:劳尔·卡斯特罗：宁愿死也不愿被活捉",
+    "trend:baidu:热搜年度报告回望2026",
+    "trend:baidu:普京同古巴国家主席通话",
+    "trend:baidu:辟谣宣传“笃学求实”点亮学子慧眼",
+    "trend:baidu:韩国空难再现1711块疑似人体遗骸碎片",
+    "trend:baidu:贵州茅台释放了一个罕见信号",
+    "trend:baidu:歌手赵照败诉 被判赔11.1万元",
+    "trend:baidu:国务院国资委：将加大回购增持力度",
+    "at://did:plc:zpgmsa7eo63jbc57nd5gbr2c/app.bsky.feed.post/3n5shp6hjyk2u",
+    "trend:US:emilie kiser",
+    "trend:US:kelly ripa",
+    "trend:US:ticketmaster",
+    "trend:US:rich reese minnesota twins veteran",
+    "trend:US:francesca eastwood tribute clint eastwood",
+    "trend:US:is drew mestemaker playing in the bowl game",
+    "trend:US:car chase",
+    "trend:US:today show",
+    "trend:GB:well-known english cricket figure linked to spiking and sexual assault allegations",
+    "trend:GB:dave chisnall",
+    "trend:GB:blizzard",
+    "trend:GB:met office snow warnings scotland",
+    "trend:GB:ex-celtic striker move to japan",
+    "trend:GB:arsenal transfer news",
+    "trend:GB:gta vi",
+    "trend:GB:uk aging population projections 2027",
+    "trend:GB:jay jay okocha",
+    "trend:GB:federal reserve system",
+    "trend:JP:ジャンポケ太田",
+    "trend:JP:板倉",
+    "trend:JP:四千頭身",
+    "trend:JP:ジャンポケ",
+    "trend:JP:移籍",
+    "trend:JP:仙台臨海鉄道",
+    "trend:JP:おぎやはぎ",
+    "trend:JP:やまゆり園 被害者",
+    "trend:JP:vivant 差し替え",
+    "trend:JP:青山 剛昌",
+    "trend:IN:पीएम किसान सम्मान निधि 25वीं किस्त",
+    "trend:IN:set",
+    "trend:IN:south movie",
+    "trend:IN:oil reserves",
+    "trend:IN:फ़सल",
+    "trend:IN:इंडिया नेशनल अंडर-19 क्रिकेट टीम",
+    "trend:IN:ആദായനികുതി",
+    "trend:IN:जलवायु परिवर्तन",
+    "trend:IN:neet ug · 2027",
+    "trend:IN:ispl",
+    "trend:BR:piauí",
+    "trend:BR:tempestade geomagnética",
+    "trend:BR:davi alcolumbre",
+    "trend:BR:araraquara news",
+    "trend:BR:julián herranz casado",
+    "trend:BR:agustín almendra",
+    "trend:BR:chris martin",
+    "trend:TW:酷航",
+    "trend:TW:全台近期發生多起心肺驟停送醫案件的最新統計數據與醫師建議的低溫保暖注意事項為何?",
+    "trend:TW:黃立行",
+    "trend:TW:請告訴我本週三與跨年夜的最新天氣預報,包括各地氣溫變化與降雨機率。",
+    "trend:DE:david raum",
+    "trend:DE:matthias mangiapane",
+    "trend:DE:sören reddemann",
+    "trend:DE:vinícius júnior",
+    "trend:DE:frédéric von anhalt",
+    "trend:DE:dart live ticker",
+    "trend:DE:jeremie frimpong",
+    "trend:DE:güterzug",
+    "trend:DE:sport 1",
+    "trend:DE:are morde netflix",
+    "trend:FR:essonne",
+    "trend:FR:29 décembre",
+    "trend:FR:autopsie joy",
+    "trend:FR:stock ps5",
+    "trend:FR:reims",
+    "trend:FR:vitré",
+    "trend:FR:geray motta",
+    "trend:FR:harry potter série",
+    "trend:FR:la flèche",
+    "trend:FR:vol air france paris miami",
+    "trend:MX:sara carbonero",
+    "trend:MX:iphone 18e",
+    "trend:CA:francesca eastwood",
+    "trend:CA:jim cramer",
+    "trend:CA:ionq stock",
+    "trend:CA:sitcom",
+    "trend:CA:canada space land acknowledgement",
+    "trend:CA:augmentation retraite 2027",
+    "trend:CA:flood",
+    "trend:CA:gate",
+    "trend:CA:blizzard",
+    "trend:CA:raúl castro",
+    "trend:SG:how hackers use stolen data",
+    "https://news.ycombinator.com/item?id=51104011",
+    "https://news.ycombinator.com/item?id=51103319",
+    "https://news.ycombinator.com/item?id=51104266",
+    "https://news.ycombinator.com/item?id=51101836",
+    "https://news.ycombinator.com/item?id=51098599",
+    "https://news.ycombinator.com/item?id=51104172",
+    "https://news.ycombinator.com/item?id=51104148",
+    "https://news.ycombinator.com/item?id=51099356"
+  ],
+  "coverage": {
+    "selectionVersion": 4,
+    "statements": 2,
+    "trends": 92,
+    "discussions": 12,
+    "sourcesRead": 38,
+    "sourcesTotal": 38,
+    "unavailable": [],
+    "sourceChecks": {
+      "un-sg": {
+        "status": "observed",
+        "observedAt": "2026-12-29T15:13:50+00:00",
+        "candidates": 0
+      },
+      "google": {
+        "status": "observed",
+        "observedAt": "2026-12-29T15:13:50+00:00",
+        "candidates": 2
+      },
+      "openai": {
+        "status": "observed",
+        "observedAt": "2026-12-29T15:13:50+00:00",
+        "candidates": 0
+      },
+      "fed": {
+        "status": "observed",
+        "observedAt": "2026-12-29T15:13:50+00:00",
+        "candidates": 0
+      },
+      "fed-policy": {
+        "status": "observed",
+        "observedAt": "2026-12-29T15:13:50+00:00",
+        "candidates": 0
+      },
+      "ecb": {
+        "status": "observed",
+        "observedAt": "2026-12-29T15:13:50+00:00",
+        "candidates": 0
+      },
+      "boj": {
+        "status": "observed",
+        "observedAt": "2026-12-29T15:13:50+00:00",
+        "candidates": 0
+      },
+      "statcan": {
+        "status": "observed",
+        "observedAt": "2026-12-29T15:13:50+00:00",
+        "candidates": 0
+      },
+      "un-geneva": {
+        "status": "observed",
+        "observedAt": "2026-12-29T15:13:50+00:00",
+        "candidates": 0
+      },
+      "eu": {
+        "status": "observed",
+        "observedAt": "2026-12-29T15:13:50+00:00",
+        "candidates": 2
+      },
+      "rbnz": {
+        "status": "observed",
+        "observedAt": "2026-12-29T15:13:50+00:00",
+        "candidates": 0
+      },
+      "unevoc": {
+        "status": "observed",
+        "observedAt": "2026-12-29T15:13:50+00:00",
+        "candidates": 0
+      },
+      "noaa": {
+        "status": "observed",
+        "observedAt": "2026-12-29T15:13:50+00:00",
+        "candidates": 0
+      },
+      "nasa": {
+        "status": "observed",
+        "observedAt": "2026-12-29T15:13:50+00:00",
+        "candidates": 7
+      },
+      "mfa": {
+        "status": "observed",
+        "observedAt": "2026-12-29T15:13:50+00:00",
+        "candidates": 2
+      },
+      "nbs": {
+        "status": "observed",
+        "observedAt": "2026-12-29T15:13:50+00:00",
+        "candidates": 4
+      },
+      "sse": {
+        "status": "observed",
+        "observedAt": "2026-12-29T15:13:50+00:00",
+        "candidates": 1
+      },
+      "trends-baidu": {
+        "status": "observed",
+        "observedAt": "2026-12-29T15:13:50+00:00",
+        "candidates": 19
+      },
+      "who": {
+        "status": "observed",
+        "observedAt": "2026-12-29T15:13:50+00:00",
+        "candidates": 0
+      },
+      "bsky-bruceandy.bsky.social": {
+        "status": "observed",
+        "observedAt": "2026-12-29T15:13:50+00:00",
+        "candidates": 1
+      },
+      "bsky-michaelstone.bsky.social": {
+        "status": "observed",
+        "observedAt": "2026-12-29T15:13:50+00:00",
+        "candidates": 0
+      },
+      "bsky-pkrugman.bsky.social": {
+        "status": "observed",
+        "observedAt": "2026-12-29T15:13:50+00:00",
+        "candidates": 0
+      },
+      "trends-US": {
+        "status": "observed",
+        "observedAt": "2026-12-29T15:13:50+00:00",
+        "candidates": 10
+      },
+      "trends-GB": {
+        "status": "observed",
+        "observedAt": "2026-12-29T15:13:50+00:00",
+        "candidates": 10
+      },
+      "trends-JP": {
+        "status": "observed",
+        "observedAt": "2026-12-29T15:13:50+00:00",
+        "candidates": 10
+      },
+      "trends-IN": {
+        "status": "observed",
+        "observedAt": "2026-12-29T15:13:50+00:00",
+        "candidates": 10
+      },
+      "trends-BR": {
+        "status": "observed",
+        "observedAt": "2026-12-29T15:13:50+00:00",
+        "candidates": 10
+      },
+      "trends-HK": {
+        "status": "observed",
+        "observedAt": "2026-12-29T15:13:50+00:00",
+        "candidates": 10
+      },
+      "trends-TW": {
+        "status": "observed",
+        "observedAt": "2026-12-29T15:13:50+00:00",
+        "candidates": 10
+      },
+      "trends-DE": {
+        "status": "observed",
+        "observedAt": "2026-12-29T15:13:50+00:00",
+        "candidates": 10
+      },
+      "trends-FR": {
+        "status": "observed",
+        "observedAt": "2026-12-29T15:13:50+00:00",
+        "candidates": 10
+      },
+      "trends-KR": {
+        "status": "observed",
+        "observedAt": "2026-12-29T15:13:50+00:00",
+        "candidates": 10
+      },
+      "trends-MX": {
+        "status": "observed",
+        "observedAt": "2026-12-29T15:13:50+00:00",
+        "candidates": 10
+      },
+      "trends-CA": {
+        "status": "observed",
+        "observedAt": "2026-12-29T15:13:50+00:00",
+        "candidates": 10
+      },
+      "trends-SG": {
+        "status": "observed",
+        "observedAt": "2026-12-29T15:13:50+00:00",
+        "candidates": 10
+      },
+      "trends-ZA": {
+        "status": "observed",
+        "observedAt": "2026-12-29T15:13:50+00:00",
+        "candidates": 10
+      },
+      "trends-AU": {
+        "status": "observed",
+        "observedAt": "2026-12-29T15:13:50+00:00",
+        "candidates": 10
+      },
+      "hn": {
+        "status": "observed",
+        "observedAt": "2026-12-29T15:13:50+00:00",
+        "candidates": 25
+      }
+    },
+    "followUps": 9,
+    "excludedNewsTopics": 1,
+    "mainlandSources": {
+      "国家统计局": {
+        "status": "ok",
+        "items": 4
+      },
+      "上海证券交易所": {
+        "status": "ok",
+        "items": 1
+      },
+      "百度热搜 · 中国大陆": {
+        "status": "ok",
+        "items": 19
+      }
+    },
+    "expandedLookback": true,
+    "shortlisted": 20,
+    "examined": 8,
+    "accepted": 1,
+    "searchRegions": []
+  },
+  "photo": null,
+  "sections": [
+    {
+      "kind": "discussion",
+      "title": "社区讨论聚焦Google说攻击者复制了双子座4氢和碳编码",
+      "paragraphs": [
+        "Hacker News 上有参与者提出：我在Google工作，输入我的密码， 和窃听Gnubby比我能数的更多时间。",
+        "讨论所引用的Google 官方博客原文提到，安保小组最近发现，外部擅自进入独立的测试环境。"
+      ],
+      "sources": [
+        {
+          "label": "Hacker News 评论原文",
+          "url": "https://news.ycombinator.com/item?id=51104177"
+        },
+        {
+          "label": "Google 官方博客",
+          "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/"
+        },
+        {
+          "label": "Hacker News 讨论串",
+          "url": "https://news.ycombinator.com/item?id=51104011"
+        }
+      ],
+      "relatedNews": [],
+      "evidenceKeys": [
+        "5c2afd5196104d9f63ec"
+      ],
+      "publicStatements": [],
+      "searchObservations": [],
+      "discussionEvidence": {
+        "threadUrl": "https://news.ycombinator.com/item?id=51104011",
+        "key": "5c2afd5196104d9f63ec",
+        "comments": [
+          {
+            "url": "https://news.ycombinator.com/item?id=51104177",
+            "actor": "ljoshua"
+          }
+        ],
+        "originalUrl": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/"
+      },
+      "contentId": "voice--voices-20261229t15z-1",
+      "legacySection": 1
+    }
+  ],
+  "headline": "社区讨论聚焦Google说攻击者复制了双子座4氢和碳编码",
+  "summary": "Hacker News 上有参与者提出：我在Google工作，输入我的密码， 和窃听Gnubby比我能数的更多时间。",
+  "glossary": []
+}
