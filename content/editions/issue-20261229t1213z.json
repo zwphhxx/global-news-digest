@@ -1,0 +1,99 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261229t1213z",
+  "windowStart": "2026-12-29T11:13:00+00:00",
+  "windowEnd": "2026-12-29T12:13:00+00:00",
+  "publishedAt": "2026-12-29T12:13:54.660851+00:00",
+  "label": "12月29日 20:13",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 3,
+    "C": 1
+  },
+  "total": 4,
+  "story_ids": [
+    "brief-da0b63a3c1369312",
+    "brief-696ad47df451b270",
+    "brief-1e75220f991faccb",
+    "brief-5f7be6b405c87c77"
+  ],
+  "stories": [
+    {
+      "title": "iFixit推出免费Workbench设备维护服务",
+      "summary": "据Wired报道，iFixit于12月初推出免费Workbench服务，可在网站或应用内登记手机、游戏机、车辆等设备，集中查看照片、产品手册和维修指南。用户还能用自然语言描述故障，由聊天机器人协助定位问题，并获取零件更换步骤及工具、零件购买入口。",
+      "source": "Wired",
+      "channel": "人工智能与软件",
+      "region": "美国",
+      "id": "brief-da0b63a3c1369312",
+      "url": "https://www.wired.com/story/ifixit-workbench-is-a-repair-shop-on-your-phone/",
+      "level": "C",
+      "crossWindow": false,
+      "reportedAt": "2026-12-29T12:00:00+00:00",
+      "sources": [
+        {
+          "label": "Wired",
+          "url": "https://www.wired.com/story/ifixit-workbench-is-a-repair-shop-on-your-phone/"
+        }
+      ]
+    },
+    {
+      "title": "Poundstretcher拟任命破产管理人，继续寻找买家",
+      "summary": "据BBC News近日报道，英国折扣零售商Poundstretcher已提交拟任命管理人的通知，获得10个工作日的债权人保护窗口，并继续寻找新东家。该公司约有300家门店、3000名员工，门店照常营业；股东Fortress Investment Group支持相关决定，出售与管理程序可能并行推进。",
+      "source": "BBC News",
+      "channel": "商业与企业",
+      "region": "英国",
+      "id": "brief-696ad47df451b270",
+      "url": "https://www.bbc.co.uk/news/articles/cq999y8ezkxxo?at_medium=RSS&at_campaign=rss",
+      "level": "B",
+      "crossWindow": false,
+      "reportedAt": "2026-12-29T11:59:19+00:00",
+      "sources": [
+        {
+          "label": "BBC News",
+          "url": "https://www.bbc.co.uk/news/articles/cq999y8ezkxxo?at_medium=RSS&at_campaign=rss"
+        }
+      ]
+    },
+    {
+      "title": "液晶缺陷可重写，研究展示多层信息存储路径",
+      "summary": "Tech Xplore于2026年12月报道，广岛大学WPI-SKCM²参与的国际团队把拓扑缺陷纳入液晶结构，并主动引入其他缺陷、重连其间丝状连线。系统由此可形成多种稳定且可重新编程的排列，使信息能够存储在不止一个结构层级，为非常规信息存储提供新思路。",
+      "source": "Tech Xplore",
+      "channel": "科学与前沿技术",
+      "region": "全球",
+      "id": "brief-1e75220f991faccb",
+      "url": "https://techxplore.com/news/2026-12-rewritable-defects-unconventional-storage-liquid.html",
+      "level": "B",
+      "crossWindow": false,
+      "reportedAt": "2026-12-29T11:39:13+00:00",
+      "sources": [
+        {
+          "label": "Tech Xplore",
+          "url": "https://techxplore.com/news/2026-12-rewritable-defects-unconventional-storage-liquid.html"
+        }
+      ]
+    },
+    {
+      "title": "Anthropic移除Claude桌面版设备信息收集模块",
+      "summary": "据The Verge报道，Anthropic已终止测试并从Claude桌面应用移除“Umber Finch”模块。该模块在12月15日至27日期间对不足10%的相关账户运行，执行153项系统查询并生成含136个字段的报告。公司称测试用于反欺诈，未读取聊天或文档，目前正删除所收集数据，用户可更新应用清除非活动代码。",
+      "source": "The Verge",
+      "channel": "人工智能与软件",
+      "region": "美国",
+      "id": "brief-5f7be6b405c87c77",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner",
+      "level": "B",
+      "crossWindow": true,
+      "reportedAt": "2026-12-29T11:11:29+00:00",
+      "sources": [
+        {
+          "label": "The Verge",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner"
+        }
+      ]
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 4
+  }
+}
