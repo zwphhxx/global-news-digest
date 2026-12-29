@@ -91,10 +91,11 @@
       "attempts": 1,
       "nextAt": "2026-12-29T22:10:24.227683+00:00",
       "copyVersion": 2,
-      "status": "awaiting_public_readback",
+      "status": "published",
       "storyId": "major-3a38614c1e110685cf66",
       "issue": "issue-20261229t2141z",
-      "dispatchAt": "2026-12-29T21:40:24.227683+00:00"
+      "dispatchAt": "2026-12-29T21:40:24.227683+00:00",
+      "delaySeconds": 24060
     },
     "2270658696fa7f50": {
       "lane": "source_review",
@@ -106,5 +107,5 @@
     }
   },
   "focus": {},
-  "checkedAt": "2026-12-29T21:40:24.227683+00:00"
+  "checkedAt": "2026-12-29T22:15:03.626047+00:00"
 }
