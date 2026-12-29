@@ -1,0 +1,67 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261229t0359z",
+  "publishedAt": "2026-12-29T03:59:24.509301+00:00",
+  "windowStart": "2026-12-29T03:13:00+00:00",
+  "windowEnd": "2026-12-29T03:59:00+00:00",
+  "label": "12月29日 11:59",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 0,
+    "C": 1
+  },
+  "total": 1,
+  "story_ids": [
+    "major-ffc9435ef0cf8816b6de"
+  ],
+  "stories": [
+    {
+      "id": "major-ffc9435ef0cf8816b6de",
+      "title": "英国New to Nature项目安排近百名青年进入环境机构",
+      "summary": "据The Guardian报道，英国《卫报》报道，由Groundwork UK主导、国家彩票资助的New to Nature项目已安排近100名青年进入气候与自然机构。",
+      "channel": "环境与气候",
+      "region": "英国",
+      "level": "C",
+      "source": "The Guardian",
+      "url": "https://www.theguardian.com/environment/2026/dec/28/campaign-uk-climate-and-nature-service-neets-youth-jobs",
+      "reportedAt": "2026-12-28T12:00:20+00:00",
+      "event": "2026-12-28",
+      "sources": [
+        {
+          "label": "The Guardian",
+          "url": "https://www.theguardian.com/environment/2026/dec/28/campaign-uk-climate-and-nature-service-neets-youth-jobs"
+        }
+      ],
+      "evidence": "项目合作方青年环境服务的Billy Knowles向《卫报》介绍，该项目共安排近100名青年参与气候与自然领域岗位。",
+      "eventIdentity": {
+        "subject": "New to Nature项目",
+        "action": "披露青年岗位安排规模",
+        "date": "2026-12-28",
+        "sourceUrl": "https://www.theguardian.com/environment/2026/dec/28/campaign-uk-climate-and-nature-service-neets-youth-jobs"
+      },
+      "background": "《卫报》在报道英国气候与自然服务倡议时，援引项目执行方回顾这一已结束项目的实施规模。",
+      "impactScope": "人数来自项目执行方受访说法，报道未提供完整项目名单或独立审计；不代表拟议全国计划已经实施。",
+      "sections": [
+        {
+          "title": "新增事实",
+          "paragraphs": [
+            "项目合作方青年环境服务的Billy Knowles向《卫报》介绍，该项目共安排近100名青年参与气候与自然领域岗位。"
+          ]
+        },
+        {
+          "title": "背景与边界",
+          "paragraphs": [
+            "《卫报》在报道英国气候与自然服务倡议时，援引项目执行方回顾这一已结束项目的实施规模。",
+            "人数来自项目执行方受访说法，报道未提供完整项目名单或独立审计；不代表拟议全国计划已经实施。"
+          ]
+        }
+      ],
+      "crossWindow": true
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 1
+  }
+}
