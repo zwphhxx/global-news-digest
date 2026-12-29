@@ -1,0 +1,118 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261229t2113z",
+  "windowStart": "2026-12-29T19:14:00+00:00",
+  "windowEnd": "2026-12-29T21:13:00+00:00",
+  "publishedAt": "2026-12-29T21:13:58.109323+00:00",
+  "label": "12月30日 05:13",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 2,
+    "C": 3
+  },
+  "total": 5,
+  "story_ids": [
+    "brief-9fb4b80b20919b26",
+    "brief-6784ea23d05137b5",
+    "brief-aedbdae572fdea41",
+    "brief-9946bd40ebdad60e",
+    "brief-42db885fcb72ade2"
+  ],
+  "stories": [
+    {
+      "title": "研究：澳海上油气设施成鲨鳐栖息地，拆除计划更复杂",
+      "summary": "澳大利亚广播公司2026年12月30日报道，澳大利亚海洋科学研究所受Woodside委托，在吉普斯兰盆地开展四年研究，发现20多种鲨和鳐围绕油气设施活动。结果为退役设施拆除前评估生态影响提供基线，环保团体则敦促落实议会调查建议。",
+      "source": "ABC News",
+      "channel": "环境与气候",
+      "region": "大洋洲",
+      "id": "brief-9fb4b80b20919b26",
+      "url": "https://www.abc.net.au/news/2026-12-30/offshore-oil-infrastructure-fish-ecology-findings/107372066",
+      "level": "B",
+      "crossWindow": false,
+      "reportedAt": "2026-12-29T21:01:40+00:00",
+      "sources": [
+        {
+          "label": "ABC News",
+          "url": "https://www.abc.net.au/news/2026-12-30/offshore-oil-infrastructure-fish-ecology-findings/107372066"
+        }
+      ]
+    },
+    {
+      "title": "加拿大Placentia市长吁尽快更换海堤",
+      "summary": "CBC新闻（文中未标注发布日期）报道，加拿大纽芬兰与拉布拉多省Placentia市长称现有海堤已超设计寿命，需加高、延长，以应对潮位与风暴潮风险。省政府已承诺19万资金研究三处易涝区域，招标预计1月中旬发布、2月截止，夏季末或形成最终报告。",
+      "source": "CBC News",
+      "channel": "环境与气候",
+      "region": "北美",
+      "id": "brief-6784ea23d05137b5",
+      "url": "https://www.cbc.ca/news/canada/newfoundland-labrador/placentia-sea-wall-9.7476626?cmp=rss",
+      "level": "B",
+      "crossWindow": false,
+      "reportedAt": "2026-12-29T20:46:24+00:00",
+      "sources": [
+        {
+          "label": "CBC News",
+          "url": "https://www.cbc.ca/news/canada/newfoundland-labrador/placentia-sea-wall-9.7476626?cmp=rss"
+        }
+      ]
+    },
+    {
+      "title": "小鹏计划2027年1月量产IRON人形机器人",
+      "summary": "TechCrunch于2026年12月29日报道，小鹏汽车计划2027年1月量产IRON人形机器人。CEO何小鹏称，公司自2018年投入机器人研发，车辆与机器人共享视觉—语言—动作系统和算力基础，约75%的汽车技术可用于人形机器人，并预计机器人业务将在三至四年内比汽车业务更盈利。",
+      "source": "TechCrunch",
+      "channel": "商业与企业",
+      "region": "中国",
+      "id": "brief-aedbdae572fdea41",
+      "url": "https://techcrunch.com/2026/12/29/xpeng-ceo-says-humanoid-robots-could-become-more-profitable-than-its-cars/",
+      "level": "C",
+      "crossWindow": false,
+      "reportedAt": "2026-12-29T20:15:00+00:00",
+      "sources": [
+        {
+          "label": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/29/xpeng-ceo-says-humanoid-robots-could-become-more-profitable-than-its-cars/"
+        }
+      ]
+    },
+    {
+      "title": "AWS提出AI工程资产复用层架构",
+      "summary": "AWS机器学习博客（文中未标注发布日期）介绍一种“复用层”架构：将分散构建的资产纳入受治理目录，补充安全审查、摘要和使用历史等信任元数据，再按意图向工程师与AI代理推荐，以减少项目轮换后重复开发，并衡量复用率及其影响的收入。",
+      "source": "AWS Machine Learning Blog",
+      "channel": "人工智能与软件",
+      "region": "全球",
+      "id": "brief-9946bd40ebdad60e",
+      "url": "https://aws.amazon.com/blogs/machine-learning/reuse-layer-what-compounds-when-ai-engineers-leave-the-room/",
+      "level": "C",
+      "crossWindow": true,
+      "reportedAt": "2026-12-29T16:52:04+00:00",
+      "sources": [
+        {
+          "label": "AWS Machine Learning Blog",
+          "url": "https://aws.amazon.com/blogs/machine-learning/reuse-layer-what-compounds-when-ai-engineers-leave-the-room/"
+        }
+      ]
+    },
+    {
+      "title": "AWS展示无人值守编码代理的模型访问治理方案",
+      "summary": "AWS机器学习博客（文中未标注发布日期）介绍无人值守编码代理访问模型的方案：为每个代理配置独立、短期且可撤销的机器身份，采用OAuth 2.0客户端凭证授权换取短期JWT，并通过Amazon Bedrock AgentCore网关推理目标实施集中认证、成本控制和审计。",
+      "source": "AWS Machine Learning Blog",
+      "channel": "人工智能与软件",
+      "region": "全球",
+      "id": "brief-42db885fcb72ade2",
+      "url": "https://aws.amazon.com/blogs/machine-learning/no-human-no-browser-no-problem-governed-model-access-with-amazon-bedrock-agentcore/",
+      "level": "C",
+      "crossWindow": true,
+      "reportedAt": "2026-12-29T16:50:05+00:00",
+      "sources": [
+        {
+          "label": "AWS Machine Learning Blog",
+          "url": "https://aws.amazon.com/blogs/machine-learning/no-human-no-browser-no-problem-governed-model-access-with-amazon-bedrock-agentcore/"
+        }
+      ]
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 5
+  }
+}
