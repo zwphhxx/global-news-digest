@@ -1,0 +1,61 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261230t0613z",
+  "windowStart": "2026-12-30T05:13:00+00:00",
+  "windowEnd": "2026-12-30T06:13:00+00:00",
+  "publishedAt": "2026-12-30T06:13:36.210614+00:00",
+  "label": "12月30日 14:13",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 1,
+    "C": 1
+  },
+  "total": 2,
+  "story_ids": [
+    "brief-d8001caa842835fd",
+    "brief-f8d4a6f604fcb387"
+  ],
+  "stories": [
+    {
+      "title": "Cadibarra号获墨尔本至霍巴特帆船赛冲线冠军",
+      "summary": "据澳大利亚广播公司2026年12月30日报道，Paul Roberts率领的Cadibarra号周三清晨率先冲线，获得墨尔本至霍巴特帆船赛冲线冠军。赛事因塔州西海岸恶劣天气改走东海岸；Godzilla号须在澳东夏令时间18时21分前完赛，才能在AMS让分总成绩上反超。",
+      "source": "澳大利亚广播公司（ABC News）",
+      "channel": "社会、文化与公共政策",
+      "region": "大洋洲",
+      "id": "brief-d8001caa842835fd",
+      "url": "https://www.abc.net.au/news/2026-12-30/cadibarra-wins-line-honours-in-revised-melbourne-to-hobart/107545906",
+      "level": "C",
+      "crossWindow": false,
+      "reportedAt": "2026-12-30T05:46:36+00:00",
+      "sources": [
+        {
+          "label": "澳大利亚广播公司（ABC News）",
+          "url": "https://www.abc.net.au/news/2026-12-30/cadibarra-wins-line-honours-in-revised-melbourne-to-hobart/107545906"
+        }
+      ]
+    },
+    {
+      "title": "悉尼高温后迎冷锋，澳东海岸面临强风暴",
+      "summary": "据《卫报》2026年12月30日报道，悉尼Observatory Hill站周三上午11时后录得36.4摄氏度，Penrith午后达41.9度；冷锋当天中午抵达市中心。新州远北地区气温超过40度，昆州多地达到40多度，气象部门警告东部将有强降雨、破坏性大风及可能的大冰雹，新州火险亦升高。",
+      "source": "英国《卫报》",
+      "channel": "环境与气候",
+      "region": "大洋洲",
+      "id": "brief-f8d4a6f604fcb387",
+      "url": "https://www.theguardian.com/australia-news/2026/dec/30/sydney-swelters-ahead-of-cool-change-as-bom-forecasts-chilly-jacket-weather-for-many-on-new-years-eve",
+      "level": "B",
+      "crossWindow": true,
+      "reportedAt": "2026-12-30T04:36:50+00:00",
+      "sources": [
+        {
+          "label": "英国《卫报》",
+          "url": "https://www.theguardian.com/australia-news/2026/dec/30/sydney-swelters-ahead-of-cool-change-as-bom-forecasts-chilly-jacket-weather-for-many-on-new-years-eve"
+        }
+      ]
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 2
+  }
+}
