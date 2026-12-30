@@ -1,0 +1,80 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261230t2313z",
+  "windowStart": "2026-12-30T22:14:00+00:00",
+  "windowEnd": "2026-12-30T23:13:00+00:00",
+  "publishedAt": "2026-12-30T23:13:50.175156+00:00",
+  "label": "12月31日 07:13",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 3,
+    "C": 0
+  },
+  "total": 3,
+  "story_ids": [
+    "brief-e681fa02979704ae",
+    "brief-e7399c0fb4d1f9e9",
+    "brief-c422f3e8f416dd0b"
+  ],
+  "stories": [
+    {
+      "title": "美国环保署暂缓关闭网络历史档案库",
+      "summary": "据The Verge报道，美国环保署推迟原定12月31日关闭可搜索网络档案的计划，审查期间仍可检索数万份历史记录；同时将立即移除约3万页新闻稿，称这些内容已可在官网其他位置查阅。",
+      "source": "The Verge",
+      "channel": "环境与气候",
+      "region": "美国",
+      "id": "brief-e681fa02979704ae",
+      "url": "https://www.theverge.com/policy/1063798/epa-web-archive-delay",
+      "level": "B",
+      "crossWindow": false,
+      "reportedAt": "2026-12-30T22:59:07+00:00",
+      "sources": [
+        {
+          "label": "The Verge",
+          "url": "https://www.theverge.com/policy/1063798/epa-web-archive-delay"
+        }
+      ]
+    },
+    {
+      "title": "加州青少年社交媒体法律获法院放行",
+      "summary": "据Channel NewsAsia 12月30日报道，美国联邦法官爱德华·达维拉驳回谷歌、Meta和TikTok阻止加州AB 1709法执行的请求，认为其关于言论自由及平台责任豁免的主张胜诉可能性低。该法旨在降低16岁以下儿童沉迷社交媒体风险。",
+      "source": "Channel NewsAsia",
+      "channel": "社会、文化与公共政策",
+      "region": "美国",
+      "id": "brief-e7399c0fb4d1f9e9",
+      "url": "https://www.channelnewsasia.com/business/judge-rejects-google-meta-tiktok-bid-block-california-youth-social-media-law-6743866",
+      "level": "B",
+      "crossWindow": false,
+      "reportedAt": "2026-12-30T22:53:13+00:00",
+      "sources": [
+        {
+          "label": "Channel NewsAsia",
+          "url": "https://www.channelnewsasia.com/business/judge-rejects-google-meta-tiktok-bid-block-california-youth-social-media-law-6743866"
+        }
+      ]
+    },
+    {
+      "title": "美国政府敦促加速后量子密码迁移",
+      "summary": "据NIST 12月发布的后续联合声明，美国政府维持既有风险评估，敦促私营部门加速向后量子密码迁移，并补充敏感信息保护指引；必要时应先改用其修订指南仍认可的算法，同时持续更新凭证和补丁。",
+      "source": "美国国家标准与技术研究院（NIST）",
+      "channel": "人工智能与软件",
+      "region": "美国",
+      "id": "brief-c422f3e8f416dd0b",
+      "url": "https://www.nist.gov/news-events/news/2026/12/usg-follow-joint-statement-post-quantum-cryptography",
+      "level": "B",
+      "crossWindow": true,
+      "reportedAt": "2026-12-30T12:00:00+00:00",
+      "sources": [
+        {
+          "label": "美国国家标准与技术研究院（NIST）",
+          "url": "https://www.nist.gov/news-events/news/2026/12/usg-follow-joint-statement-post-quantum-cryptography"
+        }
+      ]
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 3
+  }
+}
