@@ -41,12 +41,12 @@
       "tier": "T1"
     },
     "1265a94f1eed19cd": {
-      "lane": "strict",
+      "lane": "expired_routine",
       "tier": "T2",
       "attempts": 1,
       "nextAt": "2026-12-28T12:44:23.707760+00:00",
       "copyVersion": 2,
-      "status": "retry",
+      "status": "expired_routine",
       "reason": "no_readable_originals"
     },
     "e0c886a1b1ad1d82": {
@@ -54,21 +54,23 @@
       "tier": "T0"
     },
     "7998aa4757501d6d": {
-      "lane": "strict",
-      "tier": "T2"
+      "lane": "expired_routine",
+      "tier": "T2",
+      "status": "expired_routine"
     },
     "159525aab0091935": {
-      "lane": "strict",
+      "lane": "expired_routine",
       "tier": "T3",
       "attempts": 1,
       "nextAt": "2026-12-28T13:03:21.131398+00:00",
       "copyVersion": 2,
-      "status": "retry",
+      "status": "expired_routine",
       "reason": "no_readable_originals"
     },
     "cb3f19a32ca6e3ad": {
-      "lane": "strict",
-      "tier": "T3"
+      "lane": "expired_routine",
+      "tier": "T3",
+      "status": "expired_routine"
     },
     "32df9ba169899bcd": {
       "lane": "priority",
@@ -94,5 +96,5 @@
     }
   },
   "focus": {},
-  "checkedAt": "2026-12-30T11:15:06.979023+00:00"
+  "checkedAt": "2026-12-30T12:14:57.962866+00:00"
 }
