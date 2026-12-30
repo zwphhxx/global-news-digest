@@ -1,52 +1,75 @@
 {
   "test": false,
-  "batch": "52709563217",
+  "batch": "52718763883",
   "leads": [
     {
       "feed": "cna",
-      "url": "https://www.channelnewsasia.com/world/ukraine-invasion-russia-kyiv-new-year-truce-6742761",
-      "title": "Russia fires missiles on Kyiv, hours before New Year truce",
-      "published": "2026-12-30T07:56:46+00:00",
+      "url": "https://www.channelnewsasia.com/asia/bangladesh-sheikh-hasina-security-crackdown-6742826",
+      "title": "Bangladesh launches security crackdown after Sheikh Hasina's failed return from India",
+      "published": "2026-12-30T09:05:00+00:00",
       "revised": false,
-      "id": "b52bb6eacfca6e51",
-      "reviewPriority": "S"
+      "id": "37f0bbb82470ac88",
+      "reviewPriority": "A"
     },
     {
       "feed": "cna",
-      "url": "https://www.channelnewsasia.com/singapore/ntuc-health-nursing-homes-data-breach-cybersecurity-6742681",
-      "title": "4,000 NTUC Health profiles potentially exposed in cybersecurity incident",
-      "published": "2026-12-30T07:54:00+00:00",
+      "url": "https://www.channelnewsasia.com/business/maltas-biggest-bank-keeps-online-services-suspended-third-day-over-cyber-fears-6742881",
+      "title": "Malta's biggest bank keeps online services suspended for third day over cyber fears",
+      "published": "2026-12-30T09:00:10+00:00",
       "revised": false,
-      "id": "19e38cc7eae6ffe8",
+      "id": "2450eed8685c3ca6",
       "reviewPriority": "A"
     },
     {
-      "feed": "france24",
-      "url": "https://www.france24.com/en/europe/20261230-landmark-eu-anti-deforestation-law-takes-effect",
-      "title": "Landmark EU anti-deforestation law takes effect",
-      "published": "2026-12-30T07:43:40+00:00",
+      "feed": "cna",
+      "url": "https://www.channelnewsasia.com/singapore/nhg-health-cybersecurity-incident-data-breach-6742701",
+      "title": "NHG Health data breach: Healthier SG information of 246,000 people, including screening results, also accessed",
+      "published": "2026-12-30T09:00:05+00:00",
       "revised": false,
-      "id": "acce69ec11122bae",
+      "id": "a1289132d9003b0b",
       "reviewPriority": "A"
     },
     {
-      "feed": "bbc-world",
-      "url": "https://www.bbc.co.uk/news/articles/cm4gg0p7ljnyo?at_medium=RSS&at_campaign=rss",
-      "title": "Trump says US talking to Cuba 'on daily basis' after strikes",
-      "published": "2026-12-30T07:34:28+00:00",
-      "revised": true,
-      "id": "ac9ea590ab4900d9",
+      "feed": "newscientist",
+      "url": "https://www.newscientist.com/article/2605971-the-best-new-popular-science-books-of-january-2027/",
+      "title": "The best new popular-science books of January 2027",
+      "published": "2026-12-30T09:00:00+00:00",
+      "revised": false,
+      "id": "535cc88b84495101",
+      "reviewPriority": "A",
+      "batchSafe": true
+    },
+    {
+      "feed": "cna",
+      "url": "https://www.channelnewsasia.com/east-asia/china-banks-payment-controls-ai-cyberattacks-6742801",
+      "title": "Chinese banks tighten payment controls after AI-powered cyberattacks, sources say",
+      "published": "2026-12-30T08:51:44+00:00",
+      "revised": false,
+      "id": "908d5228ce934aae",
       "reviewPriority": "A"
+    },
+    {
+      "feed": "semiconductor",
+      "url": "https://semiengineering.com/what-2026s-special-reports-say-about-where-chips-are-headed/",
+      "title": "What This Year’s Special Reports Say About Where Chips Are Headed",
+      "published": "2026-12-30T08:01:20+00:00",
+      "revised": false,
+      "id": "3203a69e617d8450",
+      "reviewPriority": "A",
+      "batchSafe": true
+    },
+    {
+      "feed": "guardian-environment",
+      "url": "https://www.theguardian.com/commentisfree/2026/dec/30/2026-2027-boom-bust-investment-ai-climate-risks-global-financial-crisis",
+      "title": "If 2026 was the year of living dangerously, 2027 looks like a straight choice between boom and bust | Larry Elliott",
+      "published": "2026-12-30T08:00:15+00:00",
+      "revised": false,
+      "id": "d4475a59c80462df",
+      "reviewPriority": "A",
+      "batchSafe": true
     }
   ],
   "seen": [
-    "0fed73e8bd238cf3",
-    "6e9e4ebf9b6d7bba",
-    "5308a1c2b685022e",
-    "a6604a8e376976c0",
-    "1ac05ec3ebef9046",
-    "5271806b2e7dbc25",
-    "103d175ecc33b4d1",
     "32295bde6758c431",
     "e3bf4cb662e91c40",
     "e216a32262c2b5cf",
@@ -1539,7 +1562,14 @@
     "b52bb6eacfca6e51",
     "19e38cc7eae6ffe8",
     "acce69ec11122bae",
-    "ac9ea590ab4900d9"
+    "ac9ea590ab4900d9",
+    "37f0bbb82470ac88",
+    "2450eed8685c3ca6",
+    "a1289132d9003b0b",
+    "535cc88b84495101",
+    "908d5228ce934aae",
+    "3203a69e617d8450",
+    "d4475a59c80462df"
   ],
   "focusSlots": [
     "2026-12-16T23:00:00+08:00",
@@ -1570,69 +1600,5 @@
     "2026-12-29T16:00:00+08:00",
     "2026-12-29T23:00:00+08:00",
     "2026-12-30T16:00:00+08:00"
-  ],
-  "focus": {
-    "schema": "GND_FOCUS_V1",
-    "slots": [
-      "2026-12-30T16:00:00+08:00"
-    ],
-    "plannedFrom": "2026-12-30T07:00:00+08:00",
-    "asOf": "2026-12-30T08:12:46.830975+00:00",
-    "inboxAsOf": "2026-12-30T08:12:46.830975+00:00",
-    "reasons": [
-      "independent_incremental_check_required",
-      "source_coverage_gaps"
-    ],
-    "scopes": {
-      "分频道": [
-        "国际外交",
-        "战争安全",
-        "宏观",
-        "资本市场",
-        "商业企业",
-        "AI与软件",
-        "半导体与先进制造",
-        "能源与商品",
-        "科学前沿",
-        "医学与生命科学",
-        "环境与气候",
-        "社会与公共政策"
-      ],
-      "分地区": [
-        "全球",
-        "中国",
-        "北美",
-        "欧洲",
-        "日韩",
-        "东南亚",
-        "南亚",
-        "中东",
-        "非洲",
-        "拉美",
-        "大洋洲"
-      ],
-      "中国大陆三线": [
-        "政策",
-        "财经",
-        "民生与公共安全"
-      ]
-    },
-    "uncoveredScopes": {
-      "分频道": [
-        "能源与商品"
-      ],
-      "分地区": [],
-      "中国大陆三线": [
-        "政策",
-        "财经",
-        "民生与公共安全"
-      ]
-    },
-    "failedFeeds": {
-      "eia": "fetch_failed"
-    },
-    "priorityCount": 19,
-    "fallback": false,
-    "independentCoverageVerified": false
-  }
+  ]
 }
