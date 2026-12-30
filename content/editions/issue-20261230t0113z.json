@@ -1,0 +1,80 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261230t0113z",
+  "windowStart": "2026-12-29T23:13:00+00:00",
+  "windowEnd": "2026-12-30T01:13:00+00:00",
+  "publishedAt": "2026-12-30T01:13:53.225645+00:00",
+  "label": "12月30日 09:13",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 2,
+    "C": 1
+  },
+  "total": 3,
+  "story_ids": [
+    "brief-03a1007d00513b0a",
+    "brief-0c1c472de60e9be5",
+    "brief-f6caa3d03293f1f2"
+  ],
+  "stories": [
+    {
+      "title": "澳大利亚冠军骑手将赴美参加女子野马骑术赛",
+      "summary": "澳大利亚广播公司2026年12月30日报道，昆士兰州中部22岁骑手阿米莉亚·贝克将率澳大利亚队，于新年前夜赴美国北达科他州参加女子牧场野马骑术冬季赛。她今年夺得澳大利亚冠军，并鼓励更多女性参与这项运动。",
+      "source": "ABC News",
+      "channel": "社会、文化与公共政策",
+      "region": "大洋洲",
+      "id": "brief-03a1007d00513b0a",
+      "url": "https://www.abc.net.au/news/2026-12-30/bronc-rider-goes-to-us-showdown/107535230",
+      "level": "C",
+      "crossWindow": false,
+      "reportedAt": "2026-12-30T01:02:41+00:00",
+      "sources": [
+        {
+          "label": "ABC News",
+          "url": "https://www.abc.net.au/news/2026-12-30/bronc-rider-goes-to-us-showdown/107535230"
+        }
+      ]
+    },
+    {
+      "title": "无监督学习减少岩心三维建模人工标注",
+      "summary": "Phys.org于2026年12月30日报道，斯科尔科沃科技学院团队训练神经网络，构建与井径尺度相当岩层的三维数字模型。无监督学习使专家标注仅需用于最后阶段的小量数据；与全监督方法相比，岩石渗透率估算误差降至约四分之一。",
+      "source": "Phys.org",
+      "channel": "科学与前沿技术",
+      "region": "全球",
+      "id": "brief-0c1c472de60e9be5",
+      "url": "https://phys.org/news/2026-12-ai-method-scans-3d-manual.html",
+      "level": "B",
+      "crossWindow": false,
+      "reportedAt": "2026-12-29T23:40:04+00:00",
+      "sources": [
+        {
+          "label": "Phys.org",
+          "url": "https://phys.org/news/2026-12-ai-method-scans-3d-manual.html"
+        }
+      ]
+    },
+    {
+      "title": "人工智能无人机发现逾2500处未记录岩刻",
+      "summary": "澳大利亚广播公司2026年12月30日报道，西澳Murujuga原住民团队借助人工智能无人机，调查徒步难以抵达的古老岩画。群岛测绘项目五天内识别出2500多处此前未记录的岩刻，技术测试准确率约80%，正式调查前仍在微调。",
+      "source": "ABC News",
+      "channel": "科学与前沿技术",
+      "region": "大洋洲",
+      "id": "brief-f6caa3d03293f1f2",
+      "url": "https://www.abc.net.au/news/2026-12-30/ai-drones-used-to-conserve-murujuga-rock-art/107523940",
+      "level": "B",
+      "crossWindow": false,
+      "reportedAt": "2026-12-29T23:35:46+00:00",
+      "sources": [
+        {
+          "label": "ABC News",
+          "url": "https://www.abc.net.au/news/2026-12-30/ai-drones-used-to-conserve-murujuga-rock-art/107523940"
+        }
+      ]
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 3
+  }
+}
