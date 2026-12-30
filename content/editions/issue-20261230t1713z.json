@@ -1,0 +1,61 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261230t1713z",
+  "windowStart": "2026-12-30T16:14:00+00:00",
+  "windowEnd": "2026-12-30T17:13:00+00:00",
+  "publishedAt": "2026-12-30T17:13:50.683736+00:00",
+  "label": "12月31日 01:13",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 0,
+    "C": 2
+  },
+  "total": 2,
+  "story_ids": [
+    "brief-9fa3ae2fe1866550",
+    "brief-4b2d42b56f6e0d98"
+  ],
+  "stories": [
+    {
+      "title": "Dropbox以AWS Quick自动化产品发布准备流程",
+      "summary": "Dropbox用AWS Quick搭建发布准备内容编排平台，把原本需汇集20多个系统资料、耗时多日的人工流程改为自动生成发布说明、常见问题和支持指南，数分钟产出后仍需编辑审核。出处：AWS机器学习博客；日期：原文未注明。",
+      "source": "AWS机器学习博客",
+      "channel": "人工智能与软件",
+      "region": "全球",
+      "id": "brief-9fa3ae2fe1866550",
+      "url": "https://aws.amazon.com/blogs/machine-learning/dropbox-transforms-product-launch-process-with-aws-quick/",
+      "level": "C",
+      "crossWindow": false,
+      "reportedAt": "2026-12-30T16:32:47+00:00",
+      "sources": [
+        {
+          "label": "AWS机器学习博客",
+          "url": "https://aws.amazon.com/blogs/machine-learning/dropbox-transforms-product-launch-process-with-aws-quick/"
+        }
+      ]
+    },
+    {
+      "title": "AWS Quick在班加罗尔举办印度及亚太首场用户活动",
+      "summary": "AWS Quick首个印度及亚太用户小组活动于2026年10月13日在班加罗尔举行，99人现场参加，多数首次接触智能体AI。约半数参与者是新用户，活动安排产品讲解、客户案例和实操，人人完成一项作品。出处：AWS机器学习博客；活动日期：2026年10月13日。",
+      "source": "AWS机器学习博客",
+      "channel": "人工智能与软件",
+      "region": "亚太",
+      "id": "brief-4b2d42b56f6e0d98",
+      "url": "https://aws.amazon.com/blogs/machine-learning/from-first-sign-in-to-working-app-aws-quick-user-group-bengaluru/",
+      "level": "C",
+      "crossWindow": false,
+      "reportedAt": "2026-12-30T16:30:52+00:00",
+      "sources": [
+        {
+          "label": "AWS机器学习博客",
+          "url": "https://aws.amazon.com/blogs/machine-learning/from-first-sign-in-to-working-app-aws-quick-user-group-bengaluru/"
+        }
+      ]
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 2
+  }
+}
