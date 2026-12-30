@@ -1,0 +1,80 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261230t2214z",
+  "windowStart": "2026-12-30T21:13:00+00:00",
+  "windowEnd": "2026-12-30T22:14:00+00:00",
+  "publishedAt": "2026-12-30T22:14:00.278353+00:00",
+  "label": "12月31日 06:14",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 2,
+    "C": 1
+  },
+  "total": 3,
+  "story_ids": [
+    "brief-18860d69b394db3d",
+    "brief-708184868c53b8dc",
+    "brief-6946f0151aa56cb7"
+  ],
+  "stories": [
+    {
+      "title": "珀斯山猫96比88胜吉朗毒液，终结五连败",
+      "summary": "澳大利亚广播公司12月31日报道，珀斯山猫在WNBL以96比88击败吉朗毒液，结束五连败，战绩升至8胜6负。韩旭面对旧主贡献23分、8次助攻和2次抢断；马利复出得到20分、12个篮板，山猫末节打出12比2攻势奠定胜局。",
+      "source": "澳大利亚广播公司",
+      "channel": "社会、文化与公共政策",
+      "region": "大洋洲",
+      "id": "brief-18860d69b394db3d",
+      "url": "https://www.abc.net.au/news/2026-12-31/perth-lynx-beats-geelong-venom-wnbl/107546860",
+      "level": "C",
+      "crossWindow": false,
+      "reportedAt": "2026-12-30T22:02:28+00:00",
+      "sources": [
+        {
+          "label": "澳大利亚广播公司",
+          "url": "https://www.abc.net.au/news/2026-12-31/perth-lynx-beats-geelong-venom-wnbl/107546860"
+        }
+      ]
+    },
+    {
+      "title": "美国安局点名易受AI辅助发现影响的加密算法",
+      "summary": "亚洲新闻台12月30日报道，美国国家安全局公布其认为易受新型AI辅助发现影响的加密算法，敦促机构尽快改用更新、更稳健的加密方案。名单包括广泛用于网站流量加密的P-256椭圆曲线算法，以及DSA等旧式、已弃用算法；此前该机构12月2日仅笼统警告“重大威胁”。",
+      "source": "亚洲新闻台",
+      "channel": "人工智能与软件",
+      "region": "美国",
+      "id": "brief-708184868c53b8dc",
+      "url": "https://www.channelnewsasia.com/business/after-weeks-speculation-nsa-identifies-vulnerable-cryptographic-algorithms-6743811",
+      "level": "B",
+      "crossWindow": false,
+      "reportedAt": "2026-12-30T22:01:54+00:00",
+      "sources": [
+        {
+          "label": "亚洲新闻台",
+          "url": "https://www.channelnewsasia.com/business/after-weeks-speculation-nsa-identifies-vulnerable-cryptographic-algorithms-6743811"
+        }
+      ]
+    },
+    {
+      "title": "上海网约车新规强化无证司机与车辆整治",
+      "summary": "亚洲新闻台报道，上海12月20日起实施出租车和网约车统一监管新规，强化既有许可要求，平台派单前须核验司机及车辆证件，严重违规最高罚款50万元。年末整治期间，部分乘客反映等待更久、车费上涨，一些无证司机则失去工作，报道同时关注低价出行背后的长期低价竞争与司机工时问题。",
+      "source": "亚洲新闻台",
+      "channel": "社会、文化与公共政策",
+      "region": "中国",
+      "id": "brief-6946f0151aa56cb7",
+      "url": "https://www.channelnewsasia.com/east-asia/china-shanghai-ride-hailing-crackdown-passengers-drivers-6739116",
+      "level": "B",
+      "crossWindow": false,
+      "reportedAt": "2026-12-30T22:00:00+00:00",
+      "sources": [
+        {
+          "label": "亚洲新闻台",
+          "url": "https://www.channelnewsasia.com/east-asia/china-shanghai-ride-hailing-crackdown-passengers-drivers-6739116"
+        }
+      ]
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 3
+  }
+}
