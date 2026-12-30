@@ -1,80 +1,48 @@
 {
   "test": false,
-  "batch": "52684872745",
+  "batch": "52692748774",
   "leads": [
     {
-      "feed": "bbc-world",
-      "url": "https://www.bbc.co.uk/news/articles/cm4gg0p7ljnyo?at_medium=RSS&at_campaign=rss",
-      "title": "Trump suggests Iran could have supplied weaponry to Cuba after US faces criticism at UN",
-      "published": "2026-12-30T05:08:30+00:00",
-      "revised": true,
-      "id": "e61ba50d2376e459",
-      "reviewPriority": "A"
+      "feed": "bbc-science_and_environment",
+      "url": "https://www.bbc.co.uk/news/articles/c95yy5vpmmnlo?at_medium=RSS&at_campaign=rss",
+      "title": "'The space mission that's kept me awake at night'",
+      "published": "2026-12-30T06:05:25+00:00",
+      "revised": false,
+      "id": "957574ad63e8308f",
+      "reviewPriority": "A",
+      "batchSafe": true
     },
     {
       "feed": "guardian-technology",
-      "url": "https://www.theguardian.com/world/2026/dec/30/lebanon-video-game-developers-quest-remake-happily-never-after-al-zaim",
-      "title": "Lebanon’s video game developers on a quest to remake their country",
-      "published": "2026-12-30T05:00:11+00:00",
+      "url": "https://www.theguardian.com/business/2026/dec/30/ai-interest-rates-uk-economy-2027-iran-war",
+      "title": "AI growth, rising interest rates and more: five charts that underpin the UK economy in 2027",
+      "published": "2026-12-30T06:00:13+00:00",
       "revised": false,
-      "id": "fcc63fc064844b24",
-      "reviewPriority": "A",
-      "batchSafe": true
-    },
-    {
-      "feed": "australia-news",
-      "url": "https://www.abc.net.au/news/2026-12-30/jarman-impey-indigenous-leader/107545496",
-      "title": "How 'driving force' Jarman Impey led for First Nations players",
-      "published": "2026-12-30T04:56:50+00:00",
-      "revised": false,
-      "id": "6968a2fc4816f713",
-      "reviewPriority": "A",
-      "batchSafe": true
-    },
-    {
-      "feed": "australia-news",
-      "url": "https://www.abc.net.au/news/2026-12-30/south-west-wilderness-bushfire-dry-lightning/107545330",
-      "title": "Dry lightning starts bushfires in Tasmania's south-west wilderness",
-      "published": "2026-12-30T04:50:17+00:00",
-      "revised": false,
-      "id": "a7b45dbe37513af2",
-      "reviewPriority": "A"
-    },
-    {
-      "feed": "australia-news",
-      "url": "https://www.abc.net.au/news/2026-12-30/honey-biscuit-history-german-migrants-south-australia-christmas/107542582",
-      "title": "The honey biscuit's journey from medieval Europe to modern South Australia",
-      "published": "2026-12-30T04:40:33+00:00",
-      "revised": false,
-      "id": "f88e9be2abb37718",
-      "reviewPriority": "A",
-      "batchSafe": true
-    },
-    {
-      "feed": "australia-news",
-      "url": "https://www.abc.net.au/news/2026-12-30/steve-smith-retirement-brought-into-focus-after-mcg/107545678",
-      "title": "Steve Smith says he is unsure whether this is his last MCG Test",
-      "published": "2026-12-30T04:27:13+00:00",
-      "revised": false,
-      "id": "9175893a0a061ae9",
+      "id": "c6df518e258da0e4",
       "reviewPriority": "A",
       "batchSafe": true
     },
     {
       "feed": "cna",
-      "url": "https://www.channelnewsasia.com/world/united-states-cuba-trump-good-talks-strikes-6742406",
-      "title": "Trump hails 'extremely good' Cuba talks as world warns against more strikes",
-      "published": "2026-12-30T04:18:00+00:00",
+      "url": "https://www.channelnewsasia.com/east-asia/hong-kong-kowloon-tong-train-station-mtr-suspicious-luggage-bomb-squad-6742521",
+      "title": "Hong Kong train station partially closed after bomb squad called in over suspicious luggage",
+      "published": "2026-12-30T05:50:54+00:00",
       "revised": false,
-      "id": "026bbcdbccc29aa9",
+      "id": "385b5542786172da",
       "reviewPriority": "A"
+    },
+    {
+      "feed": "guardian-science",
+      "url": "https://www.theguardian.com/environment/2026/dec/30/country-diary-our-midwinter-trees-are-inching-into-the-light-once-more",
+      "title": "Country diary: Our midwinter trees are inching into the light once more | Paul Evans",
+      "published": "2026-12-30T05:30:11+00:00",
+      "revised": false,
+      "id": "d089e45fc994db6e",
+      "reviewPriority": "A",
+      "batchSafe": true
     }
   ],
   "seen": [
-    "ff5412c183ce6b5d",
-    "56d78ce569eaa190",
-    "fdf7fb5ec36d1942",
-    "cb3d15e3936deffe",
     "3001494faacbf5d3",
     "f9b61e1a2e1a8561",
     "d451c32c28c12e60",
@@ -1570,7 +1538,11 @@
     "a7b45dbe37513af2",
     "f88e9be2abb37718",
     "9175893a0a061ae9",
-    "026bbcdbccc29aa9"
+    "026bbcdbccc29aa9",
+    "957574ad63e8308f",
+    "c6df518e258da0e4",
+    "385b5542786172da",
+    "d089e45fc994db6e"
   ],
   "focusSlots": [
     "2026-12-16T16:00:00+08:00",
