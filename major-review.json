@@ -1,59 +1,45 @@
 {
   "test": false,
-  "batch": "52700978021",
+  "batch": "52709563217",
   "leads": [
     {
-      "feed": "newscientist",
-      "url": "https://www.newscientist.com/article/2595175-ai-superhackers-will-make-masses-of-small-attacks-possible-in-2027/",
-      "title": "AI super-hackers will make masses of small attacks possible in 2027",
-      "published": "2026-12-30T07:00:00+00:00",
+      "feed": "cna",
+      "url": "https://www.channelnewsasia.com/world/ukraine-invasion-russia-kyiv-new-year-truce-6742761",
+      "title": "Russia fires missiles on Kyiv, hours before New Year truce",
+      "published": "2026-12-30T07:56:46+00:00",
       "revised": false,
-      "id": "bd720e14163d2722",
-      "reviewPriority": "A",
-      "batchSafe": true
+      "id": "b52bb6eacfca6e51",
+      "reviewPriority": "S"
     },
     {
       "feed": "cna",
-      "url": "https://www.channelnewsasia.com/business/indias-jio-financial-services-reports-cyber-incident-payments-bank-unit-6742646",
-      "title": "India's Jio Financial Services reports cyber incident at payments bank unit",
-      "published": "2026-12-30T06:52:55+00:00",
+      "url": "https://www.channelnewsasia.com/singapore/ntuc-health-nursing-homes-data-breach-cybersecurity-6742681",
+      "title": "4,000 NTUC Health profiles potentially exposed in cybersecurity incident",
+      "published": "2026-12-30T07:54:00+00:00",
       "revised": false,
-      "id": "c02b3551935116a2",
+      "id": "19e38cc7eae6ffe8",
       "reviewPriority": "A"
-    },
-    {
-      "feed": "npr",
-      "url": "https://www.npr.org/2026/12/30/g-s1-161654/monster-storms-california",
-      "title": "Monster storms take aim at California with huge amounts of rain and snow possible",
-      "published": "2026-12-30T06:06:05+00:00",
-      "revised": false,
-      "id": "61f3c4e1c29537f2",
-      "reviewPriority": "S"
     },
     {
       "feed": "france24",
-      "url": "https://www.france24.com/en/americas/20261230-live-trump-says-washington-is-having-extremely-good-talks-with-cuba",
-      "title": "Live: Trump says Washington is having 'extremely good talks' with Cuba",
-      "published": "2026-12-30T03:20:20+00:00",
+      "url": "https://www.france24.com/en/europe/20261230-landmark-eu-anti-deforestation-law-takes-effect",
+      "title": "Landmark EU anti-deforestation law takes effect",
+      "published": "2026-12-30T07:43:40+00:00",
       "revised": false,
-      "id": "17397d30b90fb230",
+      "id": "acce69ec11122bae",
       "reviewPriority": "A"
     },
     {
-      "feed": "verge",
-      "url": "https://www.theverge.com/news/1063453/cuba-us-strikes-energy-gas-shipping-costs",
-      "title": "Trump’s strikes on Cuba put key energy shipping routes at risk",
-      "published": "2026-12-29T23:24:45+00:00",
-      "revised": false,
-      "id": "86f0d9a90acb306d",
-      "reviewPriority": "S"
+      "feed": "bbc-world",
+      "url": "https://www.bbc.co.uk/news/articles/cm4gg0p7ljnyo?at_medium=RSS&at_campaign=rss",
+      "title": "Trump says US talking to Cuba 'on daily basis' after strikes",
+      "published": "2026-12-30T07:34:28+00:00",
+      "revised": true,
+      "id": "ac9ea590ab4900d9",
+      "reviewPriority": "A"
     }
   ],
   "seen": [
-    "81af4077ca019f91",
-    "ca91afae2c586c19",
-    "8cf3af0d8bcf9b41",
-    "3fd4ebbae420d914",
     "0fed73e8bd238cf3",
     "6e9e4ebf9b6d7bba",
     "5308a1c2b685022e",
@@ -1549,10 +1535,13 @@
     "c02b3551935116a2",
     "61f3c4e1c29537f2",
     "17397d30b90fb230",
-    "86f0d9a90acb306d"
+    "86f0d9a90acb306d",
+    "b52bb6eacfca6e51",
+    "19e38cc7eae6ffe8",
+    "acce69ec11122bae",
+    "ac9ea590ab4900d9"
   ],
   "focusSlots": [
-    "2026-12-16T16:00:00+08:00",
     "2026-12-16T23:00:00+08:00",
     "2026-12-17T16:00:00+08:00",
     "2026-12-17T23:00:00+08:00",
@@ -1579,6 +1568,71 @@
     "2026-12-28T16:00:00+08:00",
     "2026-12-28T23:00:00+08:00",
     "2026-12-29T16:00:00+08:00",
-    "2026-12-29T23:00:00+08:00"
-  ]
+    "2026-12-29T23:00:00+08:00",
+    "2026-12-30T16:00:00+08:00"
+  ],
+  "focus": {
+    "schema": "GND_FOCUS_V1",
+    "slots": [
+      "2026-12-30T16:00:00+08:00"
+    ],
+    "plannedFrom": "2026-12-30T07:00:00+08:00",
+    "asOf": "2026-12-30T08:12:46.830975+00:00",
+    "inboxAsOf": "2026-12-30T08:12:46.830975+00:00",
+    "reasons": [
+      "independent_incremental_check_required",
+      "source_coverage_gaps"
+    ],
+    "scopes": {
+      "分频道": [
+        "国际外交",
+        "战争安全",
+        "宏观",
+        "资本市场",
+        "商业企业",
+        "AI与软件",
+        "半导体与先进制造",
+        "能源与商品",
+        "科学前沿",
+        "医学与生命科学",
+        "环境与气候",
+        "社会与公共政策"
+      ],
+      "分地区": [
+        "全球",
+        "中国",
+        "北美",
+        "欧洲",
+        "日韩",
+        "东南亚",
+        "南亚",
+        "中东",
+        "非洲",
+        "拉美",
+        "大洋洲"
+      ],
+      "中国大陆三线": [
+        "政策",
+        "财经",
+        "民生与公共安全"
+      ]
+    },
+    "uncoveredScopes": {
+      "分频道": [
+        "能源与商品"
+      ],
+      "分地区": [],
+      "中国大陆三线": [
+        "政策",
+        "财经",
+        "民生与公共安全"
+      ]
+    },
+    "failedFeeds": {
+      "eia": "fetch_failed"
+    },
+    "priorityCount": 19,
+    "fallback": false,
+    "independentCoverageVerified": false
+  }
 }
