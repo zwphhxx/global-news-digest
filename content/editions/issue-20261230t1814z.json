@@ -1,0 +1,61 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261230t1814z",
+  "windowStart": "2026-12-30T17:13:00+00:00",
+  "windowEnd": "2026-12-30T18:14:00+00:00",
+  "publishedAt": "2026-12-30T18:14:13.263519+00:00",
+  "label": "12月31日 02:14",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 0,
+    "C": 2
+  },
+  "total": 2,
+  "story_ids": [
+    "brief-c5b132a09d36dad3",
+    "brief-a6c02e233b2fde59"
+  ],
+  "stories": [
+    {
+      "title": "澳大利亚皇家铸币厂铸币利润升至近十年高位",
+      "summary": "据澳大利亚广播公司2026年12月31日报道，澳大利亚皇家铸币厂2025—26财年铸币利润回升至近十年高位，向政府上缴6025万澳元铸币税，为上一财年的两倍多。该财年生产1.868亿枚流通硬币、发出逾2亿枚；5分和10分硬币有时生产成本已超过面值，暂无改变材质计划。",
+      "source": "澳大利亚广播公司",
+      "channel": "商业与企业",
+      "region": "大洋洲",
+      "id": "brief-c5b132a09d36dad3",
+      "url": "https://www.abc.net.au/news/2026-12-31/mint-profit-from-making-coins-jumps-to-ten-year-high/107529296",
+      "level": "C",
+      "crossWindow": false,
+      "reportedAt": "2026-12-30T18:00:00+00:00",
+      "sources": [
+        {
+          "label": "澳大利亚广播公司",
+          "url": "https://www.abc.net.au/news/2026-12-31/mint-profit-from-making-coins-jumps-to-ten-year-high/107529296"
+        }
+      ]
+    },
+    {
+      "title": "佛罗里达寒潮促使逾500头海牛聚集州立公园",
+      "summary": "据《卫报》2026年12月30日报道，佛罗里达州寒潮使圣约翰斯河水温降至15.7摄氏度，逾500头海牛涌入蓝泉州立公园较温暖的泉水，创本季聚集纪录。公园历史上曾同时容纳约900头海牛；受近期降雨和洪水影响，目前船游、皮划艇租赁和钓鱼活动暂停。",
+      "source": "卫报",
+      "channel": "环境与气候",
+      "region": "美国",
+      "id": "brief-a6c02e233b2fde59",
+      "url": "https://www.theguardian.com/us-news/2026/dec/30/manatees-florida-cold-snap-state-park",
+      "level": "C",
+      "crossWindow": false,
+      "reportedAt": "2026-12-30T17:59:14+00:00",
+      "sources": [
+        {
+          "label": "卫报",
+          "url": "https://www.theguardian.com/us-news/2026/dec/30/manatees-florida-cold-snap-state-park"
+        }
+      ]
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 2
+  }
+}
