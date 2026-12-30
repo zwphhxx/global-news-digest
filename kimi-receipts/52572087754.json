@@ -37,16 +37,18 @@
       "attempts": 1,
       "nextAt": "2026-12-29T18:26:22.523121+00:00",
       "copyVersion": 2,
-      "status": "held_insufficient_evidence",
-      "reason": "event_date_outside_window"
+      "status": "already_public",
+      "reason": "event_date_outside_window",
+      "source": "https://www.theguardian.com/technology/2026/dec/29/google-says-hackers-stole-code-linked-to-gemini-ai-models-over-christmas"
     },
     "06faff96d109c16e": {
       "lane": "source_review",
       "tier": "T0",
       "attempts": 1,
       "nextAt": "2026-12-29T18:26:22.523121+00:00",
-      "status": "retry",
-      "reason": "original_or_editorial_hold"
+      "status": "already_public",
+      "reason": "original_or_editorial_hold",
+      "source": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/"
     },
     "784fb157d7e93626": {
       "lane": "source_review",
@@ -58,5 +60,5 @@
     }
   },
   "focus": {},
-  "checkedAt": "2026-12-29T17:56:22.523121+00:00"
+  "checkedAt": "2026-12-30T02:59:28.658565+00:00"
 }
