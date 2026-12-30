@@ -1,0 +1,71 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261230t0221z",
+  "publishedAt": "2026-12-30T02:21:25.052255+00:00",
+  "windowStart": "2026-12-30T02:13:00+00:00",
+  "windowEnd": "2026-12-30T02:21:00+00:00",
+  "label": "12月30日 10:21",
+  "counts": {
+    "S": 0,
+    "A": 1,
+    "B": 0,
+    "C": 0
+  },
+  "total": 1,
+  "story_ids": [
+    "major-06faff96d109c16e45df"
+  ],
+  "stories": [
+    {
+      "id": "major-06faff96d109c16e45df",
+      "title": "Google确认Gemini 4 Hydrogen与Gemini 4 Carbon代码副本在测试环境入侵中被窃",
+      "summary": "Google确认，一个独立云测试环境遭未授权外部访问，攻击者取得Gemini 4 Hydrogen与Gemini 4 Carbon两个模型版本的代码副本。公司称已阻断访问，产品和运营正常，正配合执法调查；Guardian获得Google回应称因执法介入无法进一步置评，并引述专家指出，失窃范围未明使风险难以判断。",
+      "evidence": "官方明确确认被取得的是两个模型版本的代码副本，入侵对象是托管Gemini模型的独立云测试环境。目前未见模型篡改、内部人员参与，或客户、用户及训练数据遭未授权访问，也没有迹象显示其他模型被访问，包括尚未发布的下一代模型。",
+      "background": "Google将事件放在针对自身及其他AI公司的代码访问、蒸馏和外泄企图增多的背景下。Semgrep的Isaac Evans对Guardian表示，这是领先AI公司首次公开已知的代码被盗事件，但也可能反映Google更容易发现泄露。AI Now Institute的Heidy Khlaaf指出，代码副本可能对应模型权重或训练、微调代码，两者风险不同。",
+      "impactScope": "Guardian与Google均表示失窃范围没有详细披露，因此不能据现有材料断定模型权重、训练代码或知识产权已完整外泄，也不能量化商业与安全影响。攻击者身份、动机及是否使用AI均未确认；所谓首次公开已知来自专家判断，并非穷尽所有历史事件的官方统计。公司关于未波及其他系统和数据的表述仍是现阶段调查结果。",
+      "channel": "人工智能与软件",
+      "region": "美国",
+      "level": "A",
+      "source": "Google",
+      "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+      "reportedAt": "2026-12-29T14:00:00+00:00",
+      "event": "2026-12-29",
+      "eventIdentity": {
+        "subject": "Google",
+        "action": "披露Gemini模型代码副本在独立云测试环境入侵中被窃",
+        "date": "2026-12-29",
+        "sourceUrl": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/"
+      },
+      "sources": [
+        {
+          "label": "Google",
+          "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/"
+        },
+        {
+          "label": "The Guardian",
+          "url": "https://www.theguardian.com/technology/2026/dec/29/google-says-hackers-stole-code-linked-to-gemini-ai-models-over-christmas"
+        }
+      ],
+      "sections": [
+        {
+          "title": "新增事实",
+          "paragraphs": [
+            "官方明确确认被取得的是两个模型版本的代码副本，入侵对象是托管Gemini模型的独立云测试环境。目前未见模型篡改、内部人员参与，或客户、用户及训练数据遭未授权访问，也没有迹象显示其他模型被访问，包括尚未发布的下一代模型。"
+          ]
+        },
+        {
+          "title": "背景与边界",
+          "paragraphs": [
+            "Google将事件放在针对自身及其他AI公司的代码访问、蒸馏和外泄企图增多的背景下。Semgrep的Isaac Evans对Guardian表示，这是领先AI公司首次公开已知的代码被盗事件，但也可能反映Google更容易发现泄露。AI Now Institute的Heidy Khlaaf指出，代码副本可能对应模型权重或训练、微调代码，两者风险不同。",
+            "Guardian与Google均表示失窃范围没有详细披露，因此不能据现有材料断定模型权重、训练代码或知识产权已完整外泄，也不能量化商业与安全影响。攻击者身份、动机及是否使用AI均未确认；所谓首次公开已知来自专家判断，并非穷尽所有历史事件的官方统计。公司关于未波及其他系统和数据的表述仍是现阶段调查结果。"
+          ]
+        }
+      ],
+      "crossWindow": true
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 1
+  }
+}
