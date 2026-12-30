@@ -1,0 +1,25 @@
+{
+  "batch": "52808464618",
+  "leads": {
+    "9de83f677179adeb": {
+      "lane": "priority",
+      "tier": "T1",
+      "attempts": 1,
+      "nextAt": "2026-12-30T18:33:28.243349+00:00",
+      "copyVersion": 2,
+      "status": "retry",
+      "reason": "missing_official"
+    },
+    "5feba6badfdbc429": {
+      "lane": "priority",
+      "tier": "T1",
+      "attempts": 1,
+      "nextAt": "2026-12-30T18:33:28.243349+00:00",
+      "copyVersion": 2,
+      "status": "held_insufficient_evidence",
+      "reason": "draft_rejected_or_classification"
+    }
+  },
+  "focus": {},
+  "checkedAt": "2026-12-30T18:03:28.243349+00:00"
+}
