@@ -1,7 +1,43 @@
 {
   "test": false,
-  "batch": "52667097611",
+  "batch": "52669039113",
   "leads": [
+    {
+      "feed": "cna",
+      "url": "https://www.channelnewsasia.com/sport/santos-goalkeeper-diogenes-missing-after-speedboat-accident-6742336",
+      "title": "Santos goalkeeper Diogenes missing after speedboat accident",
+      "published": "2026-12-30T02:57:25+00:00",
+      "revised": false,
+      "id": "576f2c80e1c87f65",
+      "reviewPriority": "A"
+    },
+    {
+      "feed": "cna",
+      "url": "https://www.channelnewsasia.com/business/oracle-borrowing-up-16-billion-buy-openais-jalapeno-chips-information-reports-6742331",
+      "title": "Oracle borrowing up to $16 billion to buy OpenAI's jalapeño chips, the Information reports",
+      "published": "2026-12-30T02:52:48+00:00",
+      "revised": false,
+      "id": "22deb5a5daf72ccf",
+      "reviewPriority": "A"
+    },
+    {
+      "feed": "cna",
+      "url": "https://www.channelnewsasia.com/east-asia/north-korea-stole-record-us7-billion-in-cryptocurrency-in-2026-seoul-6740896",
+      "title": "North Korea stole record US$7 billion in cryptocurrency in 2026: Seoul",
+      "published": "2026-12-30T02:49:32+00:00",
+      "revised": false,
+      "id": "295b698a07d8fbf6",
+      "reviewPriority": "A"
+    },
+    {
+      "feed": "cna",
+      "url": "https://www.channelnewsasia.com/world/two-arizona-air-national-guard-fighter-jets-collide-tucson-tarmac-6742146",
+      "title": "Two Arizona Air National Guard fighter jets collide on Tucson tarmac",
+      "published": "2026-12-30T02:32:59+00:00",
+      "revised": false,
+      "id": "cd5f669f387c2ed6",
+      "reviewPriority": "A"
+    },
     {
       "feed": "bbc-science_and_environment",
       "url": "https://www.bbc.co.uk/news/articles/cmeqqj05qlj4o?at_medium=RSS&at_campaign=rss",
@@ -9,37 +45,47 @@
       "published": "2026-12-30T02:28:36+00:00",
       "revised": true,
       "id": "0de89b01710abd37",
-      "reviewPriority": "unrated"
+      "reviewPriority": "S"
     },
     {
-      "feed": "canada-world",
-      "url": "https://www.cbc.ca/player/play/9.7476902?cmp=rss",
-      "title": "Trump meets Shield of the Americas leaders day after Cuba strikes | Hanomansing Live",
-      "published": "2026-12-30T02:12:33+00:00",
+      "feed": "australia-news",
+      "url": "https://www.abc.net.au/news/2026-12-30/janus-electric-grounds-trucks-after-charging-station-fire/107544694",
+      "title": "EV company urges customers to ground trucks after charging station fire",
+      "published": "2026-12-30T02:27:31+00:00",
       "revised": false,
-      "id": "3e1292546ad4d174",
-      "reviewPriority": "unrated"
+      "id": "e50b97a46e813384",
+      "reviewPriority": "A"
     },
     {
-      "feed": "cna",
-      "url": "https://www.channelnewsasia.com/east-asia/north-korea-kim-jong-un-condemns-us-cuba-strike-trump-good-feelings-6742111",
-      "title": "North Korea's Kim calls US strike on Cuba 'barbaric' but he has 'good feelings' toward Trump",
-      "published": "2026-12-30T01:58:00+00:00",
+      "feed": "bbc-business",
+      "url": "https://www.bbc.co.uk/news/articles/cqdr11k4ge82o?at_medium=RSS&at_campaign=rss",
+      "title": "India's biggest corporate feuds that went public in 2026",
+      "published": "2026-12-30T01:40:10+00:00",
       "revised": false,
-      "id": "1a4e5c49063db9db",
-      "reviewPriority": "unrated"
+      "id": "8d33de1e93dd8e5d",
+      "reviewPriority": "A",
+      "batchSafe": true
+    },
+    {
+      "feed": "france24-es",
+      "url": "https://www.france24.com/es/video/20261230-la-habana-vive-entre-el-miedo-y-la-incertidumbre-ante-posibles-nuevos-ataques-de-ee-uu",
+      "title": "La Habana vive entre el miedo y la incertidumbre ante posibles nuevos ataques de EE. UU.",
+      "published": "2026-12-30T01:22:28+00:00",
+      "revised": false,
+      "id": "1ef0fbf4c1b58a9e",
+      "reviewPriority": "S"
+    },
+    {
+      "feed": "npr",
+      "url": "https://www.npr.org/2026/12/29/nx-s1-6094504/un-condemns-u-s-strikes-while-miami-cheers",
+      "title": "UN Condemns U.S. Strikes while Miami cheers",
+      "published": "2026-12-29T22:11:00+00:00",
+      "revised": false,
+      "id": "b47b6dbd95f2633f",
+      "reviewPriority": "S"
     }
   ],
   "seen": [
-    "a301311ce7b7777d",
-    "4e6206119ca855f2",
-    "39024fe4d6a3c1e9",
-    "e9a7328746c554b5",
-    "5d5b229ad01fe96a",
-    "40112a845cd522a0",
-    "c1b5ab58c363305b",
-    "45e685650e39bc66",
-    "326d8454a35b9fc2",
     "9f110c9772914bd4",
     "d2a9eb6c395a4869",
     "57d49c8c4747b78e",
@@ -1530,7 +1576,16 @@
     "bcc9678774f54cfa",
     "0de89b01710abd37",
     "3e1292546ad4d174",
-    "1a4e5c49063db9db"
+    "1a4e5c49063db9db",
+    "576f2c80e1c87f65",
+    "22deb5a5daf72ccf",
+    "295b698a07d8fbf6",
+    "cd5f669f387c2ed6",
+    "0de89b01710abd37",
+    "e50b97a46e813384",
+    "8d33de1e93dd8e5d",
+    "1ef0fbf4c1b58a9e",
+    "b47b6dbd95f2633f"
   ],
   "focusSlots": [
     "2026-12-16T16:00:00+08:00",
