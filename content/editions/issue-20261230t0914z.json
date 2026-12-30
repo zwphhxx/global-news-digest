@@ -1,0 +1,61 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261230t0914z",
+  "windowStart": "2026-12-30T08:14:00+00:00",
+  "windowEnd": "2026-12-30T09:14:00+00:00",
+  "publishedAt": "2026-12-30T09:14:29.123709+00:00",
+  "label": "12月30日 17:14",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 2,
+    "C": 0
+  },
+  "total": 2,
+  "story_ids": [
+    "brief-71eda4b498c83ae3",
+    "brief-8789816f5eaa090c"
+  ],
+  "stories": [
+    {
+      "title": "电池储能缓解电动车快充对电网的压力",
+      "summary": "CBC News报道（来稿未注明日期），电池储能式快充可先缓慢从电网充电，再向电动车快速释放电力，降低偏远地区及高负荷城区的电网扩容压力。比亚迪正以超快放电储能配套快充站；加拿大业界预计，兆瓦级充电也将用于货运走廊的重型电动卡车。",
+      "source": "CBC News",
+      "channel": "科学与前沿技术",
+      "region": "北美",
+      "id": "brief-71eda4b498c83ae3",
+      "url": "https://www.cbc.ca/news/science/battery-integrated-fast-ev-chargers-9.7466020?cmp=rss",
+      "level": "B",
+      "crossWindow": false,
+      "reportedAt": "2026-12-30T09:00:46+00:00",
+      "sources": [
+        {
+          "label": "CBC News",
+          "url": "https://www.cbc.ca/news/science/battery-integrated-fast-ev-chargers-9.7466020?cmp=rss"
+        }
+      ]
+    },
+    {
+      "title": "英国2026年房价增长归零，12月连续第四个月下跌",
+      "summary": "《卫报》2026年12月30日报道，Nationwide数据显示，英国12月平均房价为270,693英镑，环比下跌0.4%，连续第四个月下降，全年房价增长归零。购房按揭批准量由4月约65,000宗降至10月约54,500宗；该机构预计短期市场低迷，2027年房价或温和上涨1%。",
+      "source": "The Guardian",
+      "channel": "全球资本市场",
+      "region": "英国",
+      "id": "brief-8789816f5eaa090c",
+      "url": "https://www.theguardian.com/business/2026/dec/30/uk-house-price-growth-flatlined-iran-war-borrowing-costs",
+      "level": "B",
+      "crossWindow": false,
+      "reportedAt": "2026-12-30T08:50:31+00:00",
+      "sources": [
+        {
+          "label": "The Guardian",
+          "url": "https://www.theguardian.com/business/2026/dec/30/uk-house-price-growth-flatlined-iran-war-borrowing-costs"
+        }
+      ]
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 2
+  }
+}
