@@ -1,0 +1,582 @@
+{
+  "schema": "GLOBAL_VOICE_REPORT_V1",
+  "id": "voices-20261231t05z",
+  "editorialRulesVersion": "gnd-editorial-v1",
+  "windowStart": "2026-12-31T04:00:00+00:00",
+  "windowEnd": "2026-12-31T05:13:57+00:00",
+  "observedIds": [
+    "trend:AU:woolworths group",
+    "trend:AU:australia new year's eve weather",
+    "trend:AU:ted lasso",
+    "trend:AU:gary ablett jr",
+    "trend:AU:lottery",
+    "trend:AU:jazz vs knicks",
+    "trend:AU:suns vs 76ers",
+    "https://news.ycombinator.com/item?id=51127563",
+    "https://news.ycombinator.com/item?id=51120890",
+    "https://news.ycombinator.com/item?id=51125610",
+    "https://news.ycombinator.com/item?id=51122603",
+    "https://news.ycombinator.com/item?id=51127216",
+    "https://news.ycombinator.com/item?id=51121923",
+    "https://news.ycombinator.com/item?id=51119713",
+    "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261230a.htm",
+    "trend:baidu:策划小米su7对撞测试博主获刑",
+    "trend:baidu:2027“国补”政策更精准更有温度",
+    "trend:baidu:华为mate90系列降价",
+    "trend:baidu:新年贺词里的中国",
+    "trend:baidu:浙江卫视跨年节目单官宣",
+    "trend:baidu:杭州辟谣“商场氢气球发生爆炸”",
+    "trend:baidu:蒙淇淇：女生不该承担核实单身责任",
+    "trend:baidu:明天就2027年了",
+    "trend:baidu:县委书记爱打篮球 全县每天办比赛",
+    "trend:baidu:湖北340名被澄清正名干部获提拔重用",
+    "trend:baidu:外卖员38年等来鲁迅文学奖",
+    "trend:baidu:补蛋白不只是肉蛋奶",
+    "trend:baidu:金正恩：中国国际地位提升鼓舞朝鲜",
+    "trend:US:malevy leons",
+    "trend:US:trump iran",
+    "trend:US:carson beck",
+    "trend:US:plane crash gardner ks",
+    "trend:US:cam ward",
+    "trend:US:payton pritchard",
+    "trend:US:is kevin durant playing tonight",
+    "trend:US:caleb wilson",
+    "trend:US:punisher",
+    "trend:US:baker mayfield",
+    "trend:GB:warriors vs rockets",
+    "trend:GB:jazz vs knicks",
+    "trend:JP:最優秀選手",
+    "trend:JP:三田寛子",
+    "trend:JP:スポブル",
+    "trend:JP:伊藤英明",
+    "trend:JP:年越しカウントダウン",
+    "trend:JP:七之助",
+    "trend:JP:静岡学園 サッカー",
+    "trend:JP:高校サッカー 速報",
+    "trend:JP:中村憲剛",
+    "trend:JP:日大藤沢 サッカー",
+    "trend:IN:ആധാര്",
+    "trend:IN:d. k. shivakumar",
+    "trend:IN:దిలీప్ వెంగ్సర్కార్",
+    "trend:IN:वकील",
+    "trend:IN:चालान",
+    "trend:IN:deepak tijori",
+    "trend:IN:शार्दुल ठाकुर",
+    "trend:IN:kitco metals inc.",
+    "trend:IN:राजस्थान",
+    "trend:IN:jazz vs knicks",
+    "trend:BR:chuck norris",
+    "trend:BR:qual lua estamos hoje",
+    "trend:BR:warriors vs rockets",
+    "trend:BR:devin booker",
+    "trend:BR:paul george",
+    "trend:BR:ano novo",
+    "trend:BR:véspera de ano novo",
+    "trend:BR:megan fox",
+    "trend:HK:僱員",
+    "trend:HK:太陽對76人",
+    "trend:HK:勇士對火箭",
+    "trend:HK:warriors vs rockets",
+    "trend:HK:元旦前夕",
+    "trend:TW:anthropic",
+    "trend:TW:卡洛斯·艾卡拉茲",
+    "trend:TW:全家 福袋 2027",
+    "trend:TW:群聯",
+    "trend:TW:malevy leons",
+    "trend:TW:suns vs 76ers",
+    "trend:TW:warriors vs rockets",
+    "trend:TW:台中市政府",
+    "trend:TW:貴賓犬",
+    "trend:TW:謝盈盈",
+    "trend:DE:warriors – rockets",
+    "trend:DE:a8",
+    "trend:DE:f",
+    "trend:FR:intelligence artificielle",
+    "trend:FR:a8",
+    "trend:FR:warriors – rockets",
+    "trend:FR:suns – 76ers",
+    "trend:FR:jazz – knicks",
+    "trend:KR:ces",
+    "trend:KR:2026 mbc 연기대상",
+    "trend:KR:지참금",
+    "trend:KR:해병대",
+    "trend:KR:이승우",
+    "trend:KR:국방부",
+    "trend:MX:cuantos años tenia el unicornio negro",
+    "trend:MX:amen thompson",
+    "trend:MX:alperen şengün",
+    "trend:MX:reed sheppard",
+    "trend:MX:club américa vs santos laguna",
+    "trend:MX:raúl guillermo rodríguez castro",
+    "trend:MX:club deportivo guadalajara femenil",
+    "trend:MX:la esperanza",
+    "trend:MX:game pass",
+    "trend:CA:canadian found dead in mexico",
+    "trend:CA:paul george",
+    "trend:CA:wayshawn parker",
+    "trend:CA:devon levi",
+    "trend:CA:vasily podkolzin",
+    "trend:CA:cale makar",
+    "trend:CA:flames de calgary",
+    "trend:CA:fraser minten",
+    "trend:CA:brendan gallagher",
+    "trend:CA:jakob poeltl",
+    "trend:SG:aaron kwok",
+    "trend:SG:warriors vs rockets",
+    "trend:SG:suns vs 76ers",
+    "trend:SG:wilmerhale",
+    "trend:SG:air taxi",
+    "trend:ZA:warriors vs rockets",
+    "trend:AU:india national cricket team",
+    "trend:AU:ball tampering",
+    "trend:AU:goldie hawn",
+    "trend:AU:neemias queta",
+    "trend:AU:fireworks brisbane",
+    "trend:AU:cat",
+    "trend:AU:woolworths online ordering restoration timeline",
+    "https://news.ycombinator.com/item?id=51125724",
+    "https://news.ycombinator.com/item?id=51120999",
+    "https://news.ycombinator.com/item?id=51120884",
+    "https://news.ycombinator.com/item?id=51127182",
+    "https://news.ycombinator.com/item?id=51121362",
+    "https://news.ycombinator.com/item?id=51125212",
+    "https://news.ycombinator.com/item?id=51120843",
+    "https://news.ycombinator.com/item?id=51125868",
+    "https://news.ycombinator.com/item?id=51123718",
+    "https://news.ycombinator.com/item?id=51121758",
+    "https://news.ycombinator.com/item?id=51125217",
+    "https://news.ycombinator.com/item?id=51125566",
+    "https://news.ycombinator.com/item?id=51121955",
+    "trend:BR:knicks",
+    "trend:BR:reed sheppard",
+    "trend:TW:少將",
+    "trend:FR:gianluigi buffon",
+    "trend:KR:비발디 파크",
+    "trend:KR:warriors vs rockets",
+    "trend:CA:drew doughty",
+    "trend:ZA:saps",
+    "https://www.stats.gov.cn/sj/zxfb/202612/t20261231_1966222.html",
+    "trend:baidu:地表最强“跨年cp”",
+    "trend:baidu:姑姑20年前旧衣被侄女穿火了",
+    "trend:baidu:2027 你有哪些愿望",
+    "trend:baidu:这一年你最难忘的记忆是什么",
+    "trend:baidu:沈腾贾玲关晓彤宋亚轩合体出场",
+    "trend:baidu:2026认真生活的人都发光",
+    "trend:baidu:“你喜欢2026年吗”",
+    "trend:baidu:男子买到一苹果掰开里面藏着“肉球”",
+    "trend:baidu:84岁老太认定ai男星看上自己",
+    "trend:baidu:沈阳网红保洁大叔真演霸总了",
+    "trend:baidu:江苏卫视跨年节目单",
+    "trend:baidu:美议员：每任总统都坚持一个中国政策",
+    "at://did:plc:zpgmsa7eo63jbc57nd5gbr2c/app.bsky.feed.post/3n5w27iog422z",
+    "trend:US:viola davis",
+    "trend:US:brandon williams",
+    "trend:US:al horford",
+    "trend:US:artemi panarin",
+    "trend:US:san jose sea lions",
+    "trend:US:mikal bridges",
+    "trend:US:devin booker",
+    "trend:US:brandin podziemski",
+    "trend:US:neeraj datta",
+    "trend:US:amanda kohberger",
+    "trend:GB:stock market today",
+    "trend:GB:mbe honours list",
+    "trend:GB:betfair",
+    "trend:GB:hotels",
+    "trend:GB:cfb",
+    "trend:JP:飲酒運転",
+    "trend:JP:上沼恵美子",
+    "trend:JP:全国大学ラグビー フットボール 選手権大会",
+    "trend:JP:原田龍二",
+    "trend:JP:鹿島学園",
+    "trend:JP:本塁打",
+    "trend:JP:スタバ",
+    "trend:JP:高校サッカー トーナメント表",
+    "trend:JP:golden sixtones",
+    "trend:JP:中村 江里子",
+    "trend:IN:ഷാരൂഖ് ഖാന്",
+    "trend:IN:pooja kapur",
+    "trend:IN:aadhar card email id update online",
+    "trend:IN:విమానాశ్రయం",
+    "trend:IN:ppc 2027",
+    "trend:IN:miles bridges",
+    "trend:IN:kiribati",
+    "trend:IN:samsung galaxy s27 pro",
+    "trend:IN:ఎస్. ఎస్. రాజమౌళి",
+    "trend:IN:copper price today",
+    "trend:BR:brandin podziemski",
+    "trend:BR:yaxel lendeborg",
+    "trend:BR:tyrese maxey",
+    "trend:HK:malevy leons",
+    "trend:TW:散戶",
+    "trend:TW:吳子霏",
+    "trend:TW:德文·布克",
+    "trend:TW:花蓮跨年",
+    "trend:TW:超強聖嬰現象破紀錄對台灣冬季氣溫、西半部雨量與金馬濃霧的最新影響為何?",
+    "trend:TW:布蘭丁·波傑姆斯基",
+    "trend:TW:撤職",
+    "trend:TW:李 多 慧",
+    "trend:TW:阿爾佩倫·申京",
+    "trend:DE:pflegegeld",
+    "trend:DE:cyberangriff",
+    "trend:DE:max hopp",
+    "trend:DE:feuerwerkskörper",
+    "trend:DE:silvester",
+    "trend:DE:blocktrainer",
+    "trend:DE:lennart karl",
+    "trend:DE:fernsehsender",
+    "trend:DE:ard sender verschwinden",
+    "trend:DE:фридрих мерц",
+    "trend:FR:pompier",
+    "trend:FR:israël",
+    "trend:FR:chaton",
+    "trend:FR:saint-denis",
+    "trend:FR:teddy riner",
+    "trend:FR:air france",
+    "trend:FR:ouest-france rennes",
+    "trend:MX:brandin podziemski",
+    "trend:MX:peter walker",
+    "trend:MX:lmp",
+    "trend:MX:detonación",
+    "trend:MX:zendaya",
+    "trend:MX:76ers",
+    "trend:MX:google hacked",
+    "trend:MX:boca",
+    "trend:MX:malevy leons",
+    "trend:MX:futbolista julián quiñones",
+    "trend:CA:jabari smith jr.",
+    "trend:CA:jalen brunson",
+    "trend:CA:sports experts",
+    "trend:CA:mount washington",
+    "trend:CA:dejounte murray",
+    "trend:CA:malevy leons",
+    "trend:CA:miles bridges",
+    "trend:CA:canucks score",
+    "trend:CA:oilers standings",
+    "trend:SG:kana shindo",
+    "trend:SG:jazz vs knicks",
+    "trend:SG:illegal drug trade",
+    "trend:SG:ahmad zahid hamidi",
+    "trend:ZA:scuderia ferrari",
+    "trend:ZA:weer",
+    "trend:ZA:agoa",
+    "trend:AU:barry cutler",
+    "trend:AU:assault",
+    "trend:AU:david warner",
+    "https://news.ycombinator.com/item?id=51128612",
+    "https://news.ycombinator.com/item?id=51128534",
+    "https://news.ycombinator.com/item?id=51123381"
+  ],
+  "coverage": {
+    "selectionVersion": 4,
+    "statements": 4,
+    "trends": 106,
+    "discussions": 13,
+    "sourcesRead": 38,
+    "sourcesTotal": 38,
+    "unavailable": [],
+    "sourceChecks": {
+      "un-sg": {
+        "status": "observed",
+        "observedAt": "2026-12-31T05:13:57+00:00",
+        "candidates": 0
+      },
+      "google": {
+        "status": "observed",
+        "observedAt": "2026-12-31T05:13:57+00:00",
+        "candidates": 3
+      },
+      "openai": {
+        "status": "observed",
+        "observedAt": "2026-12-31T05:13:57+00:00",
+        "candidates": 0
+      },
+      "fed": {
+        "status": "observed",
+        "observedAt": "2026-12-31T05:13:57+00:00",
+        "candidates": 0
+      },
+      "fed-policy": {
+        "status": "observed",
+        "observedAt": "2026-12-31T05:13:57+00:00",
+        "candidates": 1
+      },
+      "ecb": {
+        "status": "observed",
+        "observedAt": "2026-12-31T05:13:57+00:00",
+        "candidates": 0
+      },
+      "boj": {
+        "status": "observed",
+        "observedAt": "2026-12-31T05:13:57+00:00",
+        "candidates": 0
+      },
+      "statcan": {
+        "status": "observed",
+        "observedAt": "2026-12-31T05:13:57+00:00",
+        "candidates": 0
+      },
+      "un-geneva": {
+        "status": "observed",
+        "observedAt": "2026-12-31T05:13:57+00:00",
+        "candidates": 0
+      },
+      "eu": {
+        "status": "observed",
+        "observedAt": "2026-12-31T05:13:57+00:00",
+        "candidates": 5
+      },
+      "rbnz": {
+        "status": "observed",
+        "observedAt": "2026-12-31T05:13:57+00:00",
+        "candidates": 0
+      },
+      "unevoc": {
+        "status": "observed",
+        "observedAt": "2026-12-31T05:13:57+00:00",
+        "candidates": 0
+      },
+      "noaa": {
+        "status": "observed",
+        "observedAt": "2026-12-31T05:13:57+00:00",
+        "candidates": 1
+      },
+      "nasa": {
+        "status": "observed",
+        "observedAt": "2026-12-31T05:13:57+00:00",
+        "candidates": 8
+      },
+      "mfa": {
+        "status": "observed",
+        "observedAt": "2026-12-31T05:13:57+00:00",
+        "candidates": 1
+      },
+      "nbs": {
+        "status": "observed",
+        "observedAt": "2026-12-31T05:13:57+00:00",
+        "candidates": 4
+      },
+      "sse": {
+        "status": "observed",
+        "observedAt": "2026-12-31T05:13:57+00:00",
+        "candidates": 0
+      },
+      "trends-baidu": {
+        "status": "observed",
+        "observedAt": "2026-12-31T05:13:57+00:00",
+        "candidates": 19
+      },
+      "who": {
+        "status": "observed",
+        "observedAt": "2026-12-31T05:13:57+00:00",
+        "candidates": 0
+      },
+      "bsky-bruceandy.bsky.social": {
+        "status": "observed",
+        "observedAt": "2026-12-31T05:13:57+00:00",
+        "candidates": 2
+      },
+      "bsky-michaelstone.bsky.social": {
+        "status": "observed",
+        "observedAt": "2026-12-31T05:13:57+00:00",
+        "candidates": 0
+      },
+      "bsky-pkrugman.bsky.social": {
+        "status": "observed",
+        "observedAt": "2026-12-31T05:13:57+00:00",
+        "candidates": 0
+      },
+      "trends-US": {
+        "status": "observed",
+        "observedAt": "2026-12-31T05:13:57+00:00",
+        "candidates": 10
+      },
+      "trends-GB": {
+        "status": "observed",
+        "observedAt": "2026-12-31T05:13:57+00:00",
+        "candidates": 10
+      },
+      "trends-JP": {
+        "status": "observed",
+        "observedAt": "2026-12-31T05:13:57+00:00",
+        "candidates": 10
+      },
+      "trends-IN": {
+        "status": "observed",
+        "observedAt": "2026-12-31T05:13:57+00:00",
+        "candidates": 10
+      },
+      "trends-BR": {
+        "status": "observed",
+        "observedAt": "2026-12-31T05:13:57+00:00",
+        "candidates": 10
+      },
+      "trends-HK": {
+        "status": "observed",
+        "observedAt": "2026-12-31T05:13:57+00:00",
+        "candidates": 10
+      },
+      "trends-TW": {
+        "status": "observed",
+        "observedAt": "2026-12-31T05:13:57+00:00",
+        "candidates": 10
+      },
+      "trends-DE": {
+        "status": "observed",
+        "observedAt": "2026-12-31T05:13:57+00:00",
+        "candidates": 10
+      },
+      "trends-FR": {
+        "status": "observed",
+        "observedAt": "2026-12-31T05:13:57+00:00",
+        "candidates": 10
+      },
+      "trends-KR": {
+        "status": "observed",
+        "observedAt": "2026-12-31T05:13:57+00:00",
+        "candidates": 10
+      },
+      "trends-MX": {
+        "status": "observed",
+        "observedAt": "2026-12-31T05:13:57+00:00",
+        "candidates": 10
+      },
+      "trends-CA": {
+        "status": "observed",
+        "observedAt": "2026-12-31T05:13:57+00:00",
+        "candidates": 10
+      },
+      "trends-SG": {
+        "status": "observed",
+        "observedAt": "2026-12-31T05:13:57+00:00",
+        "candidates": 10
+      },
+      "trends-ZA": {
+        "status": "observed",
+        "observedAt": "2026-12-31T05:13:57+00:00",
+        "candidates": 10
+      },
+      "trends-AU": {
+        "status": "observed",
+        "observedAt": "2026-12-31T05:13:57+00:00",
+        "candidates": 10
+      },
+      "hn": {
+        "status": "observed",
+        "observedAt": "2026-12-31T05:13:57+00:00",
+        "candidates": 24
+      }
+    },
+    "followUps": 4,
+    "excludedNewsTopics": 0,
+    "mainlandSources": {
+      "国家统计局": {
+        "status": "ok",
+        "items": 4
+      },
+      "上海证券交易所": {
+        "status": "ok",
+        "items": 0
+      },
+      "百度热搜 · 中国大陆": {
+        "status": "ok",
+        "items": 19
+      }
+    },
+    "expandedLookback": true,
+    "shortlisted": 21,
+    "examined": 9,
+    "accepted": 2,
+    "searchRegions": [],
+    "deskChecked": 4,
+    "deskAdded": 1,
+    "deskWithheld": {
+      "copy": 1
+    }
+  },
+  "photo": null,
+  "sections": [
+    {
+      "kind": "statement",
+      "title": "2025年全国专利密集型产业增加值数据公告",
+      "paragraphs": [
+        "国家统计局公开表示，经核算， 2025 年全国专利密集型产业增加值为 193613 亿元，占国内生产总值（ GDP ）的比重为 13.82% ，比上年提高 0.44 个百分点。"
+      ],
+      "sources": [
+        {
+          "label": "国家统计局",
+          "url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261231_1966222.html"
+        }
+      ],
+      "relatedNews": [],
+      "evidenceKeys": [
+        "fd20f47b904b9ef1a878"
+      ],
+      "publicStatements": [
+        {
+          "key": "fd20f47b904b9ef1a878",
+          "actor": "国家统计局",
+          "url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261231_1966222.html",
+          "sourcePublishedAt": "2026-12-31T01:30:00+00:00"
+        }
+      ],
+      "searchObservations": [],
+      "contentId": "voice--voices-20261231t05z-1",
+      "legacySection": 1
+    },
+    {
+      "kind": "statement",
+      "title": "难民署：2026年全球至少4400人在海上迁移中死亡或失踪",
+      "paragraphs": [
+        "据联合国新闻报道，联合国难民署周三发布数据显示，2026年全球六条主要海上迁移航线上至少有4400名难民和移民死亡或失踪，平均每周近90人。"
+      ],
+      "sources": [
+        {
+          "label": "联合国新闻",
+          "url": "https://news.un.org/zh/story/2026/12/1143428"
+        }
+      ],
+      "relatedNews": [],
+      "evidenceKeys": [
+        "935de7b5121c646d5b85"
+      ],
+      "publicStatements": [
+        {
+          "key": "935de7b5121c646d5b85",
+          "actor": "联合国新闻",
+          "url": "https://news.un.org/zh/story/2026/12/1143428",
+          "sourcePublishedAt": "2026-12-30T18:40:03+00:00"
+        }
+      ],
+      "searchObservations": [],
+      "sourcePublishedAt": "2026-12-30T18:40:03+00:00",
+      "importance": "C",
+      "sourceBrief": {
+        "feed": "un-cn",
+        "title": "难民署：2026年全球至少4400人在海上迁移中死亡或失踪",
+        "translated": false,
+        "checkedAt": "2026-12-31T05:13:57+00:00",
+        "fingerprint": "5a044f2ecf1f986c2f6137eba21f4261e38360651a3268298859c3f3cf39a391"
+      },
+      "contentId": "voice--voices-20261231t05z-2",
+      "legacySection": 2
+    }
+  ],
+  "headline": "2025年全国专利密集型产业增加值数据公告",
+  "summary": "本期还关注「难民署：2026年全球至少4400人在海上迁移中死亡或失踪」。",
+  "glossary": [
+    {
+      "term": "联合国难民署",
+      "url": "https://zh.wikipedia.org/wiki/联合国难民署",
+      "aliases": [
+        "UNHCR"
+      ],
+      "definition": "负责保护难民并协调相关国际援助的联合国机构。"
+    },
+    {
+      "term": "国内生产总值",
+      "url": "https://en.wikipedia.org/wiki/Gross_domestic_product",
+      "definition": "衡量一国或地区一定时期内生产的最终商品和服务的市场价值；实际GDP剔除价格变化影响。"
+    }
+  ]
+}
