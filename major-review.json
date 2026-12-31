@@ -1,32 +1,54 @@
 {
   "test": false,
-  "batch": "52962081500",
+  "batch": "52962430789",
   "leads": [
     {
-      "feed": "cna",
-      "url": "https://www.channelnewsasia.com/world/iran-warns-ready-war-trump-mull-resuming-strikes-6744566",
-      "title": "Iran warns it is ready for return to war as Trump said to mull resuming strikes",
-      "published": "2026-12-31T10:52:00+00:00",
+      "feed": "un",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169092",
+      "title": "Refugee and migrant deaths at sea rise despite fewer crossings",
+      "published": "2026-12-31T12:00:00+00:00",
       "revised": false,
-      "id": "8b96479ba3a4cf89",
-      "reviewPriority": "S"
+      "id": "6ea5a0301bd2f12d",
+      "reviewPriority": "A"
+    },
+    {
+      "feed": "canada-news",
+      "url": "https://www.cbc.ca/news/world/iran-war-trump-strikes-9.7477890?cmp=rss",
+      "title": "'Do not threaten us': Iran warns it is ready for return to war as Trump said to mull resuming strikes",
+      "published": "2026-12-31T11:46:46+00:00",
+      "revised": false,
+      "id": "33e806efff21812f",
+      "reviewPriority": "A"
+    },
+    {
+      "feed": "bbc-world",
+      "url": "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo?at_medium=RSS&at_campaign=rss",
+      "title": "Russia and Ukraine swap hundreds more prisoners as new year ceasefire appears to hold",
+      "published": "2026-12-31T11:25:36+00:00",
+      "revised": true,
+      "id": "2513605989c1f575",
+      "reviewPriority": "A"
     },
     {
       "feed": "npr",
-      "url": "https://www.npr.org/2026/12/31/g-s1-161835/russia-ukraine-ceasefire",
-      "title": "Russia and Ukraine enter 2-day New Year ceasefire, set to swap more prisoners",
-      "published": "2026-12-31T09:56:52+00:00",
+      "url": "https://www.npr.org/2026/12/31/nx-s1-6097252/india-65-people-killed-avalanche-himalayan-kashmir",
+      "title": "India minister says at least 65 people have been killed in an avalanche in Himalayan Kashmir",
+      "published": "2026-12-31T11:13:35+00:00",
       "revised": false,
-      "id": "656201c909004f1d",
+      "id": "8047d01a5a546129",
       "reviewPriority": "S"
+    },
+    {
+      "feed": "france24",
+      "url": "https://www.france24.com/en/video/20261231-russia-ukraine-swap-350-pows-each-in-us-brokered-exchange",
+      "title": "Russia, Ukraine swap 350 POWs each in US-brokered exchange",
+      "published": "2026-12-31T10:25:08+00:00",
+      "revised": false,
+      "id": "44befa9a7bd35f9d",
+      "reviewPriority": "A"
     }
   ],
   "seen": [
-    "a3269cb192567d30",
-    "e916500591b98659",
-    "172a9f64f95d1720",
-    "775d1fa19136cc01",
-    "8127976f6a076481",
     "e5e5f150be0c8693",
     "898bbb4544b9be5b",
     "d2c57f3da4eced63",
@@ -1521,7 +1543,12 @@
     "bf081ea07438d2e8",
     "50bb9f09ab184343",
     "8b96479ba3a4cf89",
-    "656201c909004f1d"
+    "656201c909004f1d",
+    "6ea5a0301bd2f12d",
+    "33e806efff21812f",
+    "2513605989c1f575",
+    "8047d01a5a546129",
+    "44befa9a7bd35f9d"
   ],
   "focusSlots": [
     "2026-12-17T23:00:00+08:00",
