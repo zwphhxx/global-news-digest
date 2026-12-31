@@ -1,0 +1,61 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261231t0352z",
+  "windowStart": "2026-12-31T02:13:00+00:00",
+  "windowEnd": "2026-12-31T03:52:00+00:00",
+  "publishedAt": "2026-12-31T03:52:32.123181+00:00",
+  "label": "12月31日 11:52",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 1,
+    "C": 1
+  },
+  "total": 2,
+  "story_ids": [
+    "brief-442db43f089746c9",
+    "brief-7da6b0ecd14f748f"
+  ],
+  "stories": [
+    {
+      "title": "英伟达注资15亿新台币推进台湾办公项目",
+      "summary": "据CNA报道，台湾经济部门12月30日宣布，英伟达向当地子公司注资15亿新台币（约4500万美元），用于取得土地开发权及建设商业办公楼，推进台北北投士林科技园区的首个海外总部项目。",
+      "source": "CNA",
+      "channel": "半导体与先进制造",
+      "region": "东南亚",
+      "id": "brief-442db43f089746c9",
+      "url": "https://www.channelnewsasia.com/east-asia/nvidia-taiwan-investment-headquarters-office-jensen-huang-6744016",
+      "level": "B",
+      "crossWindow": false,
+      "reportedAt": "2026-12-31T02:45:30+00:00",
+      "sources": [
+        {
+          "label": "CNA",
+          "url": "https://www.channelnewsasia.com/east-asia/nvidia-taiwan-investment-headquarters-office-jensen-huang-6744016"
+        }
+      ]
+    },
+    {
+      "title": "按需印刷与生成式AI推动迷因商品数分钟内上市",
+      "summary": "据《卫报》2026年12月31日报道，按需印刷与生成式AI将网络迷因转化为商品的时间缩至数分钟。Articore称其平台每日新增逾1万种设计；Grand View Research保守预计，按需印刷市场到2033年将增至575亿美元，规模较目前逾四倍。",
+      "source": "The Guardian",
+      "channel": "商业与企业",
+      "region": "全球",
+      "id": "brief-7da6b0ecd14f748f",
+      "url": "https://www.theguardian.com/fashion/2026/dec/31/how-internet-memes-become-merch-within-minutes-punch-the-monkey-neil-the-seal",
+      "level": "C",
+      "crossWindow": false,
+      "reportedAt": "2026-12-31T02:25:54+00:00",
+      "sources": [
+        {
+          "label": "The Guardian",
+          "url": "https://www.theguardian.com/fashion/2026/dec/31/how-internet-memes-become-merch-within-minutes-punch-the-monkey-neil-the-seal"
+        }
+      ]
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 2
+  }
+}
