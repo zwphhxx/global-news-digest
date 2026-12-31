@@ -1,0 +1,67 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261231t0009z",
+  "publishedAt": "2026-12-31T00:09:00.651169+00:00",
+  "windowStart": "2026-12-30T23:13:00+00:00",
+  "windowEnd": "2026-12-31T00:09:00+00:00",
+  "label": "12月31日 08:09",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 0,
+    "C": 1
+  },
+  "total": 1,
+  "story_ids": [
+    "major-75d9fa52712dd489e67f"
+  ],
+  "stories": [
+    {
+      "id": "major-75d9fa52712dd489e67f",
+      "title": "纽约时报广场筹备跨年夜倒计时活动",
+      "summary": "据France 24报道，France 24报道，纽约时报广场正为跨年夜活动做准备，现场预计将聚集数千人迎接新年，午夜降球仪式也将供全球观众收看。",
+      "channel": "社会、文化与公共政策",
+      "region": "美国纽约",
+      "level": "C",
+      "source": "France 24",
+      "url": "https://www.france24.com/en/new-york-gears-up-for-iconic-new-year-s-eve-countdown",
+      "reportedAt": "2026-12-30T11:40:31+00:00",
+      "event": "2026-12-30",
+      "sources": [
+        {
+          "label": "France 24",
+          "url": "https://www.france24.com/en/new-york-gears-up-for-iconic-new-year-s-eve-countdown"
+        }
+      ],
+      "evidence": "报道发布时，纽约时报广场的新年庆祝活动筹备工作正在进行，标志性午夜降球仪式仍按既有安排筹备。",
+      "eventIdentity": {
+        "subject": "纽约时报广场",
+        "action": "筹备跨年夜倒计时与午夜降球活动",
+        "date": "2026-12-30",
+        "sourceUrl": "https://www.france24.com/en/new-york-gears-up-for-iconic-new-year-s-eve-countdown"
+      },
+      "background": "France 24记者Monte Francis报道了这一年度跨年活动的现场准备情况，并称全球数以百万计观众将通过转播观看。",
+      "impactScope": "报道仅确认筹备进展及预期参与规模，未提供最终到场人数、活动执行结果或具体组织方案，不作后续预测。",
+      "sections": [
+        {
+          "title": "新增事实",
+          "paragraphs": [
+            "报道发布时，纽约时报广场的新年庆祝活动筹备工作正在进行，标志性午夜降球仪式仍按既有安排筹备。"
+          ]
+        },
+        {
+          "title": "背景与边界",
+          "paragraphs": [
+            "France 24记者Monte Francis报道了这一年度跨年活动的现场准备情况，并称全球数以百万计观众将通过转播观看。",
+            "报道仅确认筹备进展及预期参与规模，未提供最终到场人数、活动执行结果或具体组织方案，不作后续预测。"
+          ]
+        }
+      ],
+      "crossWindow": true
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 1
+  }
+}
