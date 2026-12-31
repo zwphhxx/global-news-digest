@@ -1,0 +1,61 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261231t1013z",
+  "windowStart": "2026-12-31T09:14:00+00:00",
+  "windowEnd": "2026-12-31T10:13:00+00:00",
+  "publishedAt": "2026-12-31T10:13:56.309171+00:00",
+  "label": "12月31日 18:13",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 2,
+    "C": 0
+  },
+  "total": 2,
+  "story_ids": [
+    "brief-4d933f8246dc2029",
+    "brief-4e639be27f944fb5"
+  ],
+  "stories": [
+    {
+      "title": "美国女子板球队无缘2028年洛杉矶奥运会",
+      "summary": "据CNA 2026年12月31日报道，美国因世界排名第20、未进前15，无法凭东道主身份自动晋级2028年洛杉矶奥运女子T20六队赛。澳大利亚、英国、南非和印度已入围，另两席分别由排名及资格赛产生。",
+      "source": "CNA",
+      "channel": "社会、文化与公共政策",
+      "region": "全球",
+      "id": "brief-4d933f8246dc2029",
+      "url": "https://www.channelnewsasia.com/sport/us-womens-team-miss-out-home-olympics-in-la-6744631",
+      "level": "B",
+      "crossWindow": false,
+      "reportedAt": "2026-12-31T09:50:25+00:00",
+      "sources": [
+        {
+          "label": "CNA",
+          "url": "https://www.channelnewsasia.com/sport/us-womens-team-miss-out-home-olympics-in-la-6744631"
+        }
+      ]
+    },
+    {
+      "title": "Bet365创始人获2.76亿英镑薪酬分红，年利润约腰斩",
+      "summary": "据BBC 2026年12月31日报道，Bet365创始人Denise Coates获2.76亿英镑薪酬和分红。公司截至2026年3月年度营收创40.38亿英镑纪录，但利润由3.487亿降至1.739亿英镑，合规成本超过11亿英镑。",
+      "source": "BBC",
+      "channel": "商业与企业",
+      "region": "英国",
+      "id": "brief-4e639be27f944fb5",
+      "url": "https://www.bbc.co.uk/news/articles/cw8rrgvepl5zo?at_medium=RSS&at_campaign=rss",
+      "level": "B",
+      "crossWindow": true,
+      "reportedAt": "2026-12-31T08:11:04+00:00",
+      "sources": [
+        {
+          "label": "BBC",
+          "url": "https://www.bbc.co.uk/news/articles/cw8rrgvepl5zo?at_medium=RSS&at_campaign=rss"
+        }
+      ]
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 2
+  }
+}
