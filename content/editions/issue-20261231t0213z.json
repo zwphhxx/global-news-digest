@@ -1,0 +1,80 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261231t0213z",
+  "windowStart": "2026-12-31T01:13:00+00:00",
+  "windowEnd": "2026-12-31T02:13:00+00:00",
+  "publishedAt": "2026-12-31T02:13:51.674685+00:00",
+  "label": "12月31日 10:13",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 0,
+    "C": 3
+  },
+  "total": 3,
+  "story_ids": [
+    "brief-0bfaee3668880796",
+    "brief-610b85876180905a",
+    "brief-ce1b7a23d5d0f666"
+  ],
+  "stories": [
+    {
+      "title": "悉尼跨年夜烟花筹备超15个月，预计百万人聚集港畔",
+      "summary": "据ABC News2026年12月31日报道，悉尼港跨年夜烟花筹备超过15个月，预计约100万人聚集港畔。现场将使用超过9吨烟花和1.35万枚高空礼花弹，布里斯班活动预计吸引近20万人。",
+      "source": "ABC News",
+      "channel": "社会、文化与公共政策",
+      "region": "大洋洲",
+      "id": "brief-0bfaee3668880796",
+      "url": "https://www.abc.net.au/news/2026-12-31/australia-celebrates-events-fireworks-for-2026-27-new-years-eve/107544430",
+      "level": "C",
+      "crossWindow": false,
+      "reportedAt": "2026-12-31T01:36:02+00:00",
+      "sources": [
+        {
+          "label": "ABC News",
+          "url": "https://www.abc.net.au/news/2026-12-31/australia-celebrates-events-fireworks-for-2026-27-new-years-eve/107544430"
+        }
+      ]
+    },
+    {
+      "title": "SageMaker推理建议功能扩展至HyperPod集群",
+      "summary": "据AWS机器学习博客2026年12月31日报道，SageMaker生成式AI推理建议已支持由Amazon EKS编排的HyperPod集群。系统可按真实流量测试候选配置、自动负载测试，并返回带实测数据且可直接部署的Kubernetes清单。",
+      "source": "AWS Machine Learning Blog",
+      "channel": "人工智能与软件",
+      "region": "全球",
+      "id": "brief-610b85876180905a",
+      "url": "https://aws.amazon.com/blogs/machine-learning/amazon-sagemaker-optimized-generative-ai-inference-recommendations-are-now-available-on-your-amazon-sagemaker-hyperpod-clusters/",
+      "level": "C",
+      "crossWindow": true,
+      "reportedAt": "2026-12-30T23:30:18+00:00",
+      "sources": [
+        {
+          "label": "AWS Machine Learning Blog",
+          "url": "https://aws.amazon.com/blogs/machine-learning/amazon-sagemaker-optimized-generative-ai-inference-recommendations-are-now-available-on-your-amazon-sagemaker-hyperpod-clusters/"
+        }
+      ]
+    },
+    {
+      "title": "温尼伯退休夫妇被骗2.6万加元后获全额赔付承诺",
+      "summary": "据CBC News2026年12月31日报道，温尼伯退休夫妇阿尔和莎伦·普罗克特在储蓄账户遭未经授权转走2.6万加元后，获Steinbach Credit Union通知将全额获赔。款项预计新年前到账，家属呼吁加强大额转账安全防护。",
+      "source": "CBC News",
+      "channel": "社会、文化与公共政策",
+      "region": "北美",
+      "id": "brief-ce1b7a23d5d0f666",
+      "url": "https://www.cbc.ca/news/canada/manitoba/winnipeg-couple-fraud-reimbursed-steinbach-credit-union-9.7477495?cmp=rss",
+      "level": "C",
+      "crossWindow": true,
+      "reportedAt": "2026-12-30T22:10:15+00:00",
+      "sources": [
+        {
+          "label": "CBC News",
+          "url": "https://www.cbc.ca/news/canada/manitoba/winnipeg-couple-fraud-reimbursed-steinbach-credit-union-9.7477495?cmp=rss"
+        }
+      ]
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 3
+  }
+}
