@@ -1,0 +1,118 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261231t1813z",
+  "windowStart": "2026-12-31T17:13:00+00:00",
+  "windowEnd": "2026-12-31T18:13:00+00:00",
+  "publishedAt": "2026-12-31T18:13:40.873353+00:00",
+  "label": "01月01日 02:13",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 2,
+    "C": 3
+  },
+  "total": 5,
+  "story_ids": [
+    "brief-35fbddc0792d98f8",
+    "brief-4201e69d27abe011",
+    "brief-16d680e6b82f7879",
+    "brief-14ecee20e76a92f3",
+    "brief-43ee1821bd2e4b23"
+  ],
+  "stories": [
+    {
+      "title": "亚马逊EBS自适应卷按实际数据量计费",
+      "summary": "AWS博客（原文未标发布日期）介绍，EBS Adaptive Volumes的gp3a与io2a按实际存储数据计费，而非预配置容量；AWS Transform会在迁移评估中推荐卷型并执行迁移。示例称，2000GiB卷存800GiB数据时，gp3a月费约78美元，gp3约160美元。",
+      "source": "AWS Machine Learning Blog",
+      "channel": "人工智能与软件",
+      "region": "全球",
+      "id": "brief-35fbddc0792d98f8",
+      "url": "https://aws.amazon.com/blogs/machine-learning/reduce-block-storage-costs-with-amazon-ebs-adaptive-volumes-and-aws-transform/",
+      "level": "C",
+      "crossWindow": false,
+      "reportedAt": "2026-12-31T17:56:15+00:00",
+      "sources": [
+        {
+          "label": "AWS Machine Learning Blog",
+          "url": "https://aws.amazon.com/blogs/machine-learning/reduce-block-storage-costs-with-amazon-ebs-adaptive-volumes-and-aws-transform/"
+        }
+      ]
+    },
+    {
+      "title": "尼尔·扬筹划加拿大中小城镇巡演",
+      "summary": "CBC报道，尼尔·扬周二表示正筹划与Chrome Hearts的加拿大巡演，若成行将在2027或2028年夏季举行，侧重小城镇，可能成为其下一轮巡演。他于2024年组建该伴奏乐队，2026年则为休息取消巡演计划。",
+      "source": "CBC News",
+      "channel": "社会、文化与公共政策",
+      "region": "北美",
+      "id": "brief-4201e69d27abe011",
+      "url": "https://www.cbc.ca/news/entertainment/neil-young-tour-canadian-towns-cities-2027-2028-9.7478169?cmp=rss",
+      "level": "C",
+      "crossWindow": false,
+      "reportedAt": "2026-12-31T17:48:27+00:00",
+      "sources": [
+        {
+          "label": "CBC News",
+          "url": "https://www.cbc.ca/news/entertainment/neil-young-tour-canadian-towns-cities-2027-2028-9.7478169?cmp=rss"
+        }
+      ]
+    },
+    {
+      "title": "16岁边锋加布里埃尔加盟皇马青训",
+      "summary": "CNA 12月31日报道，皇马宣布16岁边锋JJ·加布里埃尔加入其青训学院，英媒称合同为期三年。球员10岁进入曼联青训，9月要求离队后未再训练；转会费及二次转会条款等细节主要来自Sky News报道，曼联未说明其离队原因。",
+      "source": "Channel NewsAsia",
+      "channel": "社会、文化与公共政策",
+      "region": "欧洲",
+      "id": "brief-16d680e6b82f7879",
+      "url": "https://www.channelnewsasia.com/sport/teenager-jj-gabriel-joins-real-madrid-after-manchester-united-exit-6745146",
+      "level": "C",
+      "crossWindow": false,
+      "reportedAt": "2026-12-31T17:37:15+00:00",
+      "sources": [
+        {
+          "label": "Channel NewsAsia",
+          "url": "https://www.channelnewsasia.com/sport/teenager-jj-gabriel-joins-real-madrid-after-manchester-united-exit-6745146"
+        }
+      ]
+    },
+    {
+      "title": "印度再度推迟UPI支付应用份额上限",
+      "summary": "CNA 12月31日报道，印度将第三方支付应用遵守UPI交易份额上限的期限再延一年至2027年12月31日，30%上限暂不执行，PhonePe与Google Pay受益。NPCI称，两大应用合计份额两年半内由86.45%降至76.81%，期间新增25家第三方应用服务商。",
+      "source": "Channel NewsAsia",
+      "channel": "全球资本市场",
+      "region": "印度",
+      "id": "brief-14ecee20e76a92f3",
+      "url": "https://www.channelnewsasia.com/business/india-delays-upi-market-share-cap-easing-path-phonepe-google-pay-6745141",
+      "level": "B",
+      "crossWindow": false,
+      "reportedAt": "2026-12-31T17:36:31+00:00",
+      "sources": [
+        {
+          "label": "Channel NewsAsia",
+          "url": "https://www.channelnewsasia.com/business/india-delays-upi-market-share-cap-easing-path-phonepe-google-pay-6745141"
+        }
+      ]
+    },
+    {
+      "title": "Anthropic将安全列为2027年首要任务",
+      "summary": "CBC报道，Anthropic首席执行官达里奥·阿莫代伊周三表示，2027年将把安全列为首要任务，即使拖慢新模型开发，并已将部分优秀能力团队人员调往安全岗位。他还称公司本周避免遭攻击入侵，但未提供细节；路透社同日报道黑客曾试图入侵。",
+      "source": "CBC News",
+      "channel": "商业与企业",
+      "region": "美国",
+      "id": "brief-43ee1821bd2e4b23",
+      "url": "https://www.cbc.ca/news/business/anthropic-dario-amodei-9.7478194?cmp=rss",
+      "level": "B",
+      "crossWindow": false,
+      "reportedAt": "2026-12-31T17:26:18+00:00",
+      "sources": [
+        {
+          "label": "CBC News",
+          "url": "https://www.cbc.ca/news/business/anthropic-dario-amodei-9.7478194?cmp=rss"
+        }
+      ]
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 5
+  }
+}
