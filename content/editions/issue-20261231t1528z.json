@@ -1,0 +1,67 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261231t1528z",
+  "publishedAt": "2026-12-31T15:28:54.976731+00:00",
+  "windowStart": "2026-12-31T15:13:00+00:00",
+  "windowEnd": "2026-12-31T15:28:00+00:00",
+  "label": "12月31日 23:28",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 0,
+    "C": 1
+  },
+  "total": 1,
+  "story_ids": [
+    "major-c02558db560c2baa69a1"
+  ],
+  "stories": [
+    {
+      "id": "major-c02558db560c2baa69a1",
+      "title": "悉尼以270处燃放点举行跨年烟花秀迎接2027年",
+      "summary": "据ABC Australia报道，ABC Australia报道，悉尼跨年夜烟花从270处地点燃放，覆盖六栋摩天大楼和八艘海港浮台，演出以太空和银河系为灵感。",
+      "channel": "社会、文化与公共政策",
+      "region": "澳大利亚悉尼",
+      "level": "C",
+      "source": "ABC Australia",
+      "url": "https://www.abc.net.au/news/2027-01-01/how-australia-celebrated-nye-2027/107527760",
+      "reportedAt": "2026-12-31T13:17:55+00:00",
+      "event": "2026-12-31",
+      "sources": [
+        {
+          "label": "ABC Australia",
+          "url": "https://www.abc.net.au/news/2027-01-01/how-australia-celebrated-nye-2027/107527760"
+        }
+      ],
+      "evidence": "悉尼跨年烟花秀设置270个燃放地点，其中包括六栋摩天大楼和分布于海港的八艘浮台。",
+      "eventIdentity": {
+        "subject": "悉尼跨年烟花秀",
+        "action": "从270处地点燃放烟花迎接2027年",
+        "date": "2026-12-31",
+        "sourceUrl": "https://www.abc.net.au/news/2027-01-01/how-australia-celebrated-nye-2027/107527760"
+      },
+      "background": "这场活动是澳大利亚各地迎接2027年庆祝活动的一部分，悉尼因其较早进入新年而受到全球观众关注。",
+      "impactScope": "相关信息来自ABC Australia的现场报道；本文仅确认烟花布置与主题，不对观众人数及“规模最大”等表述作独立核验。",
+      "sections": [
+        {
+          "title": "新增事实",
+          "paragraphs": [
+            "悉尼跨年烟花秀设置270个燃放地点，其中包括六栋摩天大楼和分布于海港的八艘浮台。"
+          ]
+        },
+        {
+          "title": "背景与边界",
+          "paragraphs": [
+            "这场活动是澳大利亚各地迎接2027年庆祝活动的一部分，悉尼因其较早进入新年而受到全球观众关注。",
+            "相关信息来自ABC Australia的现场报道；本文仅确认烟花布置与主题，不对观众人数及“规模最大”等表述作独立核验。"
+          ]
+        }
+      ],
+      "crossWindow": true
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 1
+  }
+}
