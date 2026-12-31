@@ -16,24 +16,37 @@
       "attempts": 1,
       "nextAt": "2026-12-31T07:23:03.218216+00:00",
       "copyVersion": 2,
-      "status": "awaiting_public_readback",
+      "status": "published",
       "storyId": "major-489c0d4e00810c227b90",
       "issue": "issue-20261231t0653z",
-      "dispatchAt": "2026-12-31T06:53:03.218216+00:00"
+      "dispatchAt": "2026-12-31T06:53:03.218216+00:00",
+      "delaySeconds": 2586
     },
     "49438959ffed4a98": {
       "lane": "source_review",
-      "tier": "T1"
+      "tier": "T1",
+      "attempts": 1,
+      "nextAt": "2026-12-31T07:35:39.534639+00:00",
+      "status": "retry",
+      "reason": "original_or_editorial_hold"
     },
     "6eecc6d73718a86c": {
       "lane": "source_review",
-      "tier": "T1"
+      "tier": "T1",
+      "attempts": 1,
+      "nextAt": "2026-12-31T07:35:39.534639+00:00",
+      "status": "retry",
+      "reason": "original_or_editorial_hold"
     },
     "3aeb8d645429a6d9": {
       "lane": "source_review",
-      "tier": "T1"
+      "tier": "T1",
+      "attempts": 1,
+      "nextAt": "2026-12-31T07:35:39.534639+00:00",
+      "status": "retry",
+      "reason": "original_or_editorial_hold"
     }
   },
   "focus": {},
-  "checkedAt": "2026-12-31T06:53:03.218216+00:00"
+  "checkedAt": "2026-12-31T07:05:39.534639+00:00"
 }
