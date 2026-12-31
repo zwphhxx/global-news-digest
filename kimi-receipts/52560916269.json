@@ -104,12 +104,12 @@
       "reason": "event_date_outside_window"
     },
     "8d36b982031642e5": {
-      "lane": "strict",
+      "lane": "expired_routine",
       "tier": "T2",
       "attempts": 1,
       "nextAt": "2026-12-30T04:13:53.801949+00:00",
       "copyVersion": 2,
-      "status": "retry",
+      "status": "expired_routine",
       "reason": "no_readable_originals"
     },
     "19ada26b9b1cd709": {
@@ -175,5 +175,5 @@
     }
   },
   "focus": {},
-  "checkedAt": "2026-12-31T15:14:59.408550+00:00"
+  "checkedAt": "2026-12-31T15:40:40.071310+00:00"
 }
