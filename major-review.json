@@ -1,63 +1,64 @@
 {
   "test": false,
-  "batch": "53006168728",
+  "batch": "53014806419",
   "leads": [
     {
-      "feed": "france24",
-      "url": "https://www.france24.com/en/video/20261231-indian-kashmir-protester-demand-evacuation-after-avalanche-kills-65",
-      "title": "Indian Kashmir: Protesters demand evacuation after avalanche kills 65",
-      "published": "2026-12-31T16:41:17+00:00",
+      "feed": "cna",
+      "url": "https://www.channelnewsasia.com/business/hackers-breached-datadog-system-and-accessed-partner-data-information-reports-6745171",
+      "title": "Hackers breached Datadog system and accessed partner data, The Information reports",
+      "published": "2026-12-31T17:57:13+00:00",
       "revised": false,
-      "id": "6afeedd23f923b94",
+      "id": "dba7e02b5290de63",
+      "reviewPriority": "A"
+    },
+    {
+      "feed": "phys",
+      "url": "https://phys.org/news/2026-12-california-storms-rose-parade-delay.html",
+      "title": "California storms force Rose Parade delay as worst yet to come",
+      "published": "2026-12-31T17:40:01+00:00",
+      "revised": false,
+      "id": "8b1d47dd9ed75d8c",
+      "reviewPriority": "A"
+    },
+    {
+      "feed": "npr",
+      "url": "https://www.npr.org/2026/12/31/nx-s1-6085750/2026-year-in-ai",
+      "title": "2026 was the year that AI became impossible to ignore",
+      "published": "2026-12-31T17:31:03+00:00",
+      "revised": false,
+      "id": "fb8517f9e0bb2a9f",
+      "reviewPriority": "A",
+      "batchSafe": true
+    },
+    {
+      "feed": "bbc-world",
+      "url": "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo?at_medium=RSS&at_campaign=rss",
+      "title": "Russia and Ukraine swap hundreds more prisoners as new year ceasefire under way",
+      "published": "2026-12-31T14:55:56+00:00",
+      "revised": true,
+      "id": "de02d37c74f71c4b",
       "reviewPriority": "S"
     },
     {
-      "feed": "france24-es",
-      "url": "https://www.france24.com/es/video/20261231-brasil-la-generaci%C3%B3n-z-que-impuls%C3%B3-la-remontada-electoral-de-lula-da-silva",
-      "title": "Brasil: la generación Z que impulsó la remontada electoral de Lula da Silva",
-      "published": "2026-12-31T16:40:46+00:00",
+      "feed": "un",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169096",
+      "title": "Gaza and West Bank: Palestinians still facing death and violence",
+      "published": "2026-12-31T12:00:00+00:00",
       "revised": false,
-      "id": "8da38e618f6ddcfa",
-      "reviewPriority": "A",
-      "batchSafe": true
-    },
-    {
-      "feed": "france24",
-      "url": "https://www.france24.com/en/europe/20261231-why-putin-finally-admitted-that-a-russian-cruise-missile-entered-nato-territory",
-      "title": "Why Putin finally admitted that a Russian cruise missile entered NATO territory",
-      "published": "2026-12-31T16:26:03+00:00",
-      "revised": false,
-      "id": "ceb0e05d2335e914",
-      "reviewPriority": "A",
-      "batchSafe": true
-    },
-    {
-      "feed": "france24",
-      "url": "https://www.france24.com/en/video/20261231-from-the-capture-of-maduro-to-french-students-protests-the-events-that-defined-2026",
-      "title": "From the capture of Maduro to French students protests: The events that defined 2026",
-      "published": "2026-12-31T16:06:17+00:00",
-      "revised": false,
-      "id": "fad5bdda2cf4b0d5",
-      "reviewPriority": "A",
-      "batchSafe": true
+      "id": "69d91dd01d7a8d22",
+      "reviewPriority": "A"
     },
     {
       "feed": "phys-tech",
-      "url": "https://techxplore.com/news/2026-12-snapchat-unveils-settlement-states-youth.html",
-      "title": "Snapchat unveils settlement with US states in youth addiction suit",
-      "published": "2026-12-31T12:00:01+00:00",
+      "url": "https://techxplore.com/news/2026-12-anthropic-ceo-hack-days-google.html",
+      "title": "Anthropic CEO says hack prevented, days after Google code stolen",
+      "published": "2026-12-31T11:20:02+00:00",
       "revised": false,
-      "id": "a5ab702f078193e2",
+      "id": "5f5c1f682c726099",
       "reviewPriority": "A"
     }
   ],
   "seen": [
-    "0e7156cdca34fdcf",
-    "938cb18d9067cc4a",
-    "3d4e372d821f4258",
-    "ce33409ca6d1cabe",
-    "d12b3302a888433f",
-    "a8a7e2e064546aed",
     "333eb47c0951daac",
     "d6c6a9bd2ca6dcac",
     "99246442ece6994f",
@@ -1551,7 +1552,13 @@
     "8da38e618f6ddcfa",
     "ceb0e05d2335e914",
     "fad5bdda2cf4b0d5",
-    "a5ab702f078193e2"
+    "a5ab702f078193e2",
+    "dba7e02b5290de63",
+    "8b1d47dd9ed75d8c",
+    "fb8517f9e0bb2a9f",
+    "de02d37c74f71c4b",
+    "69d91dd01d7a8d22",
+    "5f5c1f682c726099"
   ],
   "focusSlots": [
     "2026-12-18T16:00:00+08:00",
