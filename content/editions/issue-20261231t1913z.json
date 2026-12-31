@@ -1,0 +1,80 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261231t1913z",
+  "windowStart": "2026-12-31T18:13:00+00:00",
+  "windowEnd": "2026-12-31T19:13:00+00:00",
+  "publishedAt": "2026-12-31T19:13:51.854071+00:00",
+  "label": "01月01日 03:13",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 1,
+    "C": 2
+  },
+  "total": 3,
+  "story_ids": [
+    "brief-0218f56f5b7d9da6",
+    "brief-fe1b6d2492217e9a",
+    "brief-5aae2f236decd600"
+  ],
+  "stories": [
+    {
+      "title": "加州玫瑰花车游行137年来首次因天气推迟",
+      "summary": "据BBC于2027年1月1日报道，美国加州玫瑰花车游行因持续强降雨和大风预报而推迟，为该活动137年历史上首次延期。主办方称将另择日期举行；这项元旦巡游以大型花车和各地行进乐队闻名，通过电视面向全美播出。",
+      "source": "BBC",
+      "channel": "社会、文化与公共政策",
+      "region": "北美",
+      "id": "brief-0218f56f5b7d9da6",
+      "url": "https://www.bbc.co.uk/news/videos/cqj99eprpv42o?at_medium=RSS&at_campaign=rss",
+      "level": "C",
+      "crossWindow": false,
+      "reportedAt": "2026-12-31T19:11:20+00:00",
+      "sources": [
+        {
+          "label": "BBC",
+          "url": "https://www.bbc.co.uk/news/videos/cqj99eprpv42o?at_medium=RSS&at_campaign=rss"
+        }
+      ]
+    },
+    {
+      "title": "纽约州未成年人AI聊天机器人保护新规生效",
+      "summary": "据澳大利亚广播公司（ABC）于2027年1月1日报道，纽约州针对未成年人的AI聊天机器人新规当天生效，禁止其提供浪漫陪伴，并要求企业核验用户年龄、限制情感依赖等功能；每次违规最高罚款2.5万美元。科罗拉多州和加州也推出相关AI规则。",
+      "source": "澳大利亚广播公司（ABC）",
+      "channel": "人工智能与软件",
+      "region": "北美",
+      "id": "brief-fe1b6d2492217e9a",
+      "url": "https://www.abc.net.au/news/2027-01-01/new-year-new-ai-social-media-wage-laws-in-force/107371486",
+      "level": "B",
+      "crossWindow": false,
+      "reportedAt": "2026-12-31T18:59:40+00:00",
+      "sources": [
+        {
+          "label": "澳大利亚广播公司（ABC）",
+          "url": "https://www.abc.net.au/news/2027-01-01/new-year-new-ai-social-media-wage-laws-in-force/107371486"
+        }
+      ]
+    },
+    {
+      "title": "斯瓦泰克改战布里斯班国际赛，备战澳网冲击全满贯",
+      "summary": "据澳大利亚广播公司（ABC）于2027年1月1日报道，前世界第一斯瓦泰克将首次参加布里斯班国际赛，不再以联合杯作为澳网热身。这位25岁波兰选手已获六个大满贯冠军，澳网是她唯一尚未夺冠的大满贯赛事；布里斯班站云集世界前十中的七位女将。",
+      "source": "澳大利亚广播公司（ABC）",
+      "channel": "社会、文化与公共政策",
+      "region": "大洋洲",
+      "id": "brief-5aae2f236decd600",
+      "url": "https://www.abc.net.au/news/2027-01-01/iga-%C5%9Bwi%C4%85tek-begins-australian-open-preparation-brisbane/107548596",
+      "level": "C",
+      "crossWindow": false,
+      "reportedAt": "2026-12-31T18:45:45+00:00",
+      "sources": [
+        {
+          "label": "澳大利亚广播公司（ABC）",
+          "url": "https://www.abc.net.au/news/2027-01-01/iga-%C5%9Bwi%C4%85tek-begins-australian-open-preparation-brisbane/107548596"
+        }
+      ]
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 3
+  }
+}
