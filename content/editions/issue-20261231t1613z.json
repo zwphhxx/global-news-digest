@@ -1,0 +1,80 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261231t1613z",
+  "windowStart": "2026-12-31T15:42:00+00:00",
+  "windowEnd": "2026-12-31T16:13:00+00:00",
+  "publishedAt": "2026-12-31T16:13:53.559284+00:00",
+  "label": "01月01日 00:13",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 2,
+    "C": 1
+  },
+  "total": 3,
+  "story_ids": [
+    "brief-50dd9c0c8210964b",
+    "brief-0ddddd12221a06db",
+    "brief-1efde4b1d6e9783e"
+  ],
+  "stories": [
+    {
+      "title": "MIT以强化学习优化超导磁体缺陷设计，薄膜电流密度提升15倍",
+      "summary": "据MIT News 2026年12月31日报道，MIT团队利用强化学习模拟不同微观缺陷排列对超导磁体电流的影响。研究显示，相较随机缺陷配置，该方法使超导薄膜最大电流密度提升15倍，有望加快聚变、粒子加速及量子器件材料设计；论文发表于《Newton》。",
+      "source": "MIT News",
+      "channel": "人工智能与软件",
+      "region": "美国",
+      "id": "brief-50dd9c0c8210964b",
+      "url": "https://news.mit.edu/2026/ai-powered-approach-could-unlock-more-powerful-magnets-fusion-energy-1231",
+      "level": "B",
+      "crossWindow": false,
+      "reportedAt": "2026-12-31T16:00:00+00:00",
+      "sources": [
+        {
+          "label": "MIT News",
+          "url": "https://news.mit.edu/2026/ai-powered-approach-could-unlock-more-powerful-magnets-fusion-energy-1231"
+        }
+      ]
+    },
+    {
+      "title": "三星Account多智能体AIOps扩展至经审批的运维操作",
+      "summary": "据AWS Machine Learning Blog 2026年12月31日刊文，三星Account的SRE团队基于Amazon Bedrock AgentCore运行多智能体AIOps系统，服务约21亿用户。系统已由只读分析扩展至规划和执行获批操作，生产环境变更仍由人员控制，并支持网页控制台与Slack入口。",
+      "source": "AWS Machine Learning Blog",
+      "channel": "人工智能与软件",
+      "region": "全球",
+      "id": "brief-0ddddd12221a06db",
+      "url": "https://aws.amazon.com/blogs/machine-learning/samsung-account-aiops-practical-use-cases-and-expanding-autonomy-with-amazon-bedrock-agentcore/",
+      "level": "C",
+      "crossWindow": true,
+      "reportedAt": "2026-12-31T15:38:20+00:00",
+      "sources": [
+        {
+          "label": "AWS Machine Learning Blog",
+          "url": "https://aws.amazon.com/blogs/machine-learning/samsung-account-aiops-practical-use-cases-and-expanding-autonomy-with-amazon-bedrock-agentcore/"
+        }
+      ]
+    },
+    {
+      "title": "西班牙太阳能装机七年增至41.7GW，税收减免推动家庭应用",
+      "summary": "据《卫报》2026年12月31日报道，西班牙太阳能装机由2018年的6.3GW增至2025年的41.7GW，并超过风电；可再生能源占全国发电装机的60%。居民改善保温、降低能耗或安装太阳能板，可在五年内申请20%至60%的所得税减免，累计节省最高9000欧元。",
+      "source": "The Guardian",
+      "channel": "环境与气候",
+      "region": "西班牙",
+      "id": "brief-1efde4b1d6e9783e",
+      "url": "https://www.theguardian.com/environment/2026/dec/31/spain-goes-all-out-for-solar-as-it-keeps-electricity-prices-low",
+      "level": "B",
+      "crossWindow": true,
+      "reportedAt": "2026-12-31T15:38:06+00:00",
+      "sources": [
+        {
+          "label": "The Guardian",
+          "url": "https://www.theguardian.com/environment/2026/dec/31/spain-goes-all-out-for-solar-as-it-keeps-electricity-prices-low"
+        }
+      ]
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 3
+  }
+}
