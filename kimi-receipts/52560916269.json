@@ -86,12 +86,12 @@
       "reason": "missing_official"
     },
     "9029bbdd3760f7fe": {
-      "lane": "strict",
+      "lane": "expired_routine",
       "tier": "T2",
       "attempts": 1,
       "nextAt": "2026-12-30T02:40:45.104387+00:00",
       "copyVersion": 2,
-      "status": "retry",
+      "status": "expired_routine",
       "reason": "missing_official"
     },
     "128c0287af089699": {
@@ -175,5 +175,5 @@
     }
   },
   "focus": {},
-  "checkedAt": "2026-12-31T15:40:40.071310+00:00"
+  "checkedAt": "2026-12-31T15:47:00.577130+00:00"
 }
