@@ -1,0 +1,67 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261231t1542z",
+  "publishedAt": "2026-12-31T15:42:23.837733+00:00",
+  "windowStart": "2026-12-31T15:28:00+00:00",
+  "windowEnd": "2026-12-31T15:42:00+00:00",
+  "label": "12月31日 23:42",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 0,
+    "C": 1
+  },
+  "total": 1,
+  "story_ids": [
+    "major-f43f90ed988d154fc2e3"
+  ],
+  "stories": [
+    {
+      "id": "major-f43f90ed988d154fc2e3",
+      "title": "新斯科舍省工作坊传授传统肉类分割技艺",
+      "summary": "据CBC报道，据CBC原创报道，Salt the Marrow在新斯科舍省特鲁罗附近农场举办工作坊，向学员演示牛肉分割与不同部位切法，传授利用现有空间和工具加工肉类的知识。",
+      "channel": "社会、文化与公共政策",
+      "region": "加拿大新斯科舍省",
+      "level": "C",
+      "source": "CBC",
+      "url": "https://www.cbc.ca/news/canada/nova-scotia/butcher-workshop-revives-disappearing-skill-9.7468554?cmp=rss",
+      "reportedAt": "2026-12-31T10:00:00+00:00",
+      "event": "2026-12-31",
+      "sources": [
+        {
+          "label": "CBC",
+          "url": "https://www.cbc.ca/news/canada/nova-scotia/butcher-workshop-revives-disappearing-skill-9.7468554?cmp=rss"
+        }
+      ],
+      "evidence": "Katie Boswell与Jacquelyn Turnbull均有15年从业经历，二人于2024年创办Salt the Marrow，课程涵盖牛、猪和鸡的加工，并与Snowy River Farms合作授课。",
+      "eventIdentity": {
+        "subject": "Salt the Marrow",
+        "action": "在农场举办肉类分割与加工工作坊",
+        "date": "2026-12-31",
+        "sourceUrl": "https://www.cbc.ca/news/canada/nova-scotia/butcher-workshop-revives-disappearing-skill-9.7468554?cmp=rss"
+      },
+      "background": "两人表示，除在肉店工作外，学习这门技艺的途径有限；课程意在降低入门门槛、分享知识，并让参与者更密切地了解自己所食用的肉类。",
+      "impactScope": "报道未给出本场工作坊的具体举办日期、参与人数或课程收费；文中行业劳动力短缺等判断仅属背景，不作为本次核心事实。",
+      "sections": [
+        {
+          "title": "新增事实",
+          "paragraphs": [
+            "Katie Boswell与Jacquelyn Turnbull均有15年从业经历，二人于2024年创办Salt the Marrow，课程涵盖牛、猪和鸡的加工，并与Snowy River Farms合作授课。"
+          ]
+        },
+        {
+          "title": "背景与边界",
+          "paragraphs": [
+            "两人表示，除在肉店工作外，学习这门技艺的途径有限；课程意在降低入门门槛、分享知识，并让参与者更密切地了解自己所食用的肉类。",
+            "报道未给出本场工作坊的具体举办日期、参与人数或课程收费；文中行业劳动力短缺等判断仅属背景，不作为本次核心事实。"
+          ]
+        }
+      ],
+      "crossWindow": true
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 1
+  }
+}
