@@ -1,0 +1,67 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261231t0610z",
+  "publishedAt": "2026-12-31T06:10:22.032284+00:00",
+  "windowStart": "2026-12-31T05:14:00+00:00",
+  "windowEnd": "2026-12-31T06:10:00+00:00",
+  "label": "12月31日 14:10",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 0,
+    "C": 1
+  },
+  "total": 1,
+  "story_ids": [
+    "major-7f8d4ffb3e6e1cf988c6"
+  ],
+  "stories": [
+    {
+      "id": "major-7f8d4ffb3e6e1cf988c6",
+      "title": "印度独立电影《Pyre》历经两年发行寻找后获观众关注",
+      "summary": "据BBC报道，BBC年度电影回顾称，印度独立电影《Pyre》讲述库马翁山区一对老年夫妇共同变老的故事，在寻找发行商两年后赢得评论界和观众关注。",
+      "channel": "社会、文化与公共政策",
+      "region": "印度",
+      "level": "C",
+      "source": "BBC",
+      "url": "https://www.bbc.co.uk/news/articles/c9vgg16xdmm1o?at_medium=RSS&at_campaign=rss",
+      "reportedAt": "2026-12-30T23:17:53.825000+00:00",
+      "event": "2026-12-30",
+      "sources": [
+        {
+          "label": "BBC",
+          "url": "https://www.bbc.co.uk/news/articles/c9vgg16xdmm1o?at_medium=RSS&at_campaign=rss"
+        }
+      ],
+      "evidence": "《Pyre》历经两年寻找发行商，于2026年进入公众视野，并获得评论界与观众认可。",
+      "eventIdentity": {
+        "subject": "印度独立电影《Pyre》",
+        "action": "历经两年发行寻找后获得评论界与观众关注",
+        "date": "2026-12-30",
+        "sourceUrl": "https://www.bbc.co.uk/news/articles/c9vgg16xdmm1o?at_medium=RSS&at_campaign=rss"
+      },
+      "background": "该片属于BBC盘点的印度低成本及独立电影案例，反映部分非商业大片在2026年逐步找到受众的行业现象。",
+      "impactScope": "仅据BBC原创年度回顾；具体上映日期、发行商及传播规模未披露，观众反响属于媒体概括。",
+      "sections": [
+        {
+          "title": "新增事实",
+          "paragraphs": [
+            "《Pyre》历经两年寻找发行商，于2026年进入公众视野，并获得评论界与观众认可。"
+          ]
+        },
+        {
+          "title": "背景与边界",
+          "paragraphs": [
+            "该片属于BBC盘点的印度低成本及独立电影案例，反映部分非商业大片在2026年逐步找到受众的行业现象。",
+            "仅据BBC原创年度回顾；具体上映日期、发行商及传播规模未披露，观众反响属于媒体概括。"
+          ]
+        }
+      ],
+      "crossWindow": true
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 1
+  }
+}
