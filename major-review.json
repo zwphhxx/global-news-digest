@@ -1,61 +1,58 @@
 {
   "test": false,
-  "batch": "52906811531",
+  "batch": "52914047664",
   "leads": [
     {
+      "feed": "bbc-science_and_environment",
+      "url": "https://www.bbc.co.uk/news/articles/cqz0k57p1rvgo?at_medium=RSS&at_campaign=rss",
+      "title": "Why could more hot weather hurt our fish?",
+      "published": "2026-12-31T06:10:39+00:00",
+      "revised": false,
+      "id": "489c0d4e00810c22",
+      "reviewPriority": "A",
+      "batchSafe": true
+    },
+    {
       "feed": "guardian-science",
-      "url": "https://www.theguardian.com/science/audio/2026/dec/31/best-of-2026-michael-pollan-why-ai-will-never-be-conscious-podcast",
-      "title": "Best of 2026: Michael Pollan on why AI will never be conscious – podcast",
-      "published": "2026-12-31T05:00:41+00:00",
+      "url": "https://www.theguardian.com/commentisfree/2026/dec/31/ai-humans-want-more-rapid-technology",
+      "title": "AI doesn’t scare me. Why? Because humans will always want more | Naomi Alderman",
+      "published": "2026-12-31T06:00:42+00:00",
       "revised": false,
-      "id": "d16bb186baa273d0",
+      "id": "49438959ffed4a98",
       "reviewPriority": "A",
       "batchSafe": true
     },
     {
       "feed": "cna",
-      "url": "https://www.channelnewsasia.com/world/world-bids-farewell-2026-war-ai-fears-climate-change-6744196",
-      "title": "World bids farewell to year of war, AI fears and climate devastation",
-      "published": "2026-12-31T04:52:27+00:00",
+      "url": "https://www.channelnewsasia.com/world/us-embassy-says-americans-cuba-should-consider-leaving-6744226",
+      "title": "US embassy says Americans in Cuba should consider departing the island",
+      "published": "2026-12-31T05:28:28+00:00",
       "revised": false,
-      "id": "46b8ba38b1b450e9",
+      "id": "6c132229a096e0cf",
+      "reviewPriority": "S"
+    },
+    {
+      "feed": "australia-news",
+      "url": "https://www.abc.net.au/news/2026-12-31/qld-2026-weather-wrapped-heatwaves-to-hailstones/107547150",
+      "title": "Queensland's 2026 weather wrapped: Scorching heatwaves to large hailstones",
+      "published": "2026-12-31T05:12:41+00:00",
+      "revised": false,
+      "id": "6eecc6d73718a86c",
       "reviewPriority": "A",
       "batchSafe": true
     },
     {
-      "feed": "cna",
-      "url": "https://www.channelnewsasia.com/asia/magnitude-6-earthquake-indonesia-java-island-6744206",
-      "title": "Magnitude 6.0 earthquake strikes off Indonesia's Java island",
-      "published": "2026-12-31T04:31:09+00:00",
+      "feed": "guardian-technology",
+      "url": "https://www.theguardian.com/film/2026/dec/31/andrew-garfield-simon-rich-artificial-interview-ai-sam-altman",
+      "title": "‘Our deep soul need for intimacy gets buried by AI rubble’: Andrew Garfield on cults, daddies and doomsday",
+      "published": "2026-12-31T05:00:44+00:00",
       "revised": false,
-      "id": "66ec8147bd046b58",
-      "reviewPriority": "B"
-    },
-    {
-      "feed": "bbc-business",
-      "url": "https://www.bbc.co.uk/news/articles/cr622xg3x9z9o?at_medium=RSS&at_campaign=rss",
-      "title": "Trump signs legislation to ban Chinese cars from US market",
-      "published": "2026-12-31T04:30:42+00:00",
-      "revised": false,
-      "id": "d67f178c42aef0d9",
-      "reviewPriority": "S"
-    },
-    {
-      "feed": "france24-es",
-      "url": "https://www.france24.com/es/video/20261231-informe-desde-j%C3%A1rkiv-entra-en-vigor-la-tregua-entre-rusia-y-ucrania",
-      "title": "Informe desde Járkiv: entra en vigor la tregua entre Rusia y Ucrania",
-      "published": "2026-12-31T01:26:39+00:00",
-      "revised": false,
-      "id": "a1462466ce60a4ce",
-      "reviewPriority": "S"
+      "id": "3aeb8d645429a6d9",
+      "reviewPriority": "A",
+      "batchSafe": true
     }
   ],
   "seen": [
-    "269f7a5a16d648b5",
-    "6b16d0aeddd672bc",
-    "c504fbe7ebcf1fbe",
-    "e6a272dddb6384b1",
-    "8339da18d4b09cff",
     "79b6ce0b248311e0",
     "faf236ef1307f39f",
     "245dd46f34d7aa24",
@@ -1550,7 +1547,12 @@
     "46b8ba38b1b450e9",
     "66ec8147bd046b58",
     "d67f178c42aef0d9",
-    "a1462466ce60a4ce"
+    "a1462466ce60a4ce",
+    "489c0d4e00810c22",
+    "49438959ffed4a98",
+    "6c132229a096e0cf",
+    "6eecc6d73718a86c",
+    "3aeb8d645429a6d9"
   ],
   "focusSlots": [
     "2026-12-17T16:00:00+08:00",
