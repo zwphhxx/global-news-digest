@@ -1,0 +1,61 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261231t0914z",
+  "windowStart": "2026-12-31T08:14:00+00:00",
+  "windowEnd": "2026-12-31T09:14:00+00:00",
+  "publishedAt": "2026-12-31T09:14:04.202667+00:00",
+  "label": "12月31日 17:14",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 2,
+    "C": 0
+  },
+  "total": 2,
+  "story_ids": [
+    "brief-b2b321e149bd31de",
+    "brief-2adc92433ea3a606"
+  ],
+  "stories": [
+    {
+      "title": "英国家庭能源账单预计明年4月仅降不到1%",
+      "summary": "BBC于2026年12月31日报道，Cornwall Insight预测，英格兰、苏格兰和威尔士典型家庭能源年账单明年4月将减少18英镑，降幅不足1%，降至2148英镑。1月价格上限上调26%后，账单仍接近2023年以来高位；批发成本回落的节省将被电网运行和升级支出抵消。",
+      "source": "BBC",
+      "channel": "商业与企业",
+      "region": "英国",
+      "id": "brief-b2b321e149bd31de",
+      "url": "https://www.bbc.co.uk/news/articles/cr1eegddg6ewo?at_medium=RSS&at_campaign=rss",
+      "level": "B",
+      "crossWindow": false,
+      "reportedAt": "2026-12-31T08:58:57+00:00",
+      "sources": [
+        {
+          "label": "BBC",
+          "url": "https://www.bbc.co.uk/news/articles/cr1eegddg6ewo?at_medium=RSS&at_campaign=rss"
+        }
+      ]
+    },
+    {
+      "title": "Brunello Cucinelli称数据遭窃并收到付款要求",
+      "summary": "Channel NewsAsia于2026年12月31日报道，意大利奢侈品牌Brunello Cucinelli收到不明人士付款要求，对方威胁公开其声称在网络攻击中窃取的公司数据。企业未披露金额，称事件或与12月16日披露的安全事故有关，仍在评估客户、员工等个人资料外泄范围，目前营运正常，未发现数据遭篡改。",
+      "source": "Channel NewsAsia",
+      "channel": "商业与企业",
+      "region": "意大利",
+      "id": "brief-2adc92433ea3a606",
+      "url": "https://www.channelnewsasia.com/business/italys-brunello-cucinelli-says-data-stolen-in-cyberattack-receives-payment-demand-6744556",
+      "level": "B",
+      "crossWindow": false,
+      "reportedAt": "2026-12-31T08:42:54+00:00",
+      "sources": [
+        {
+          "label": "Channel NewsAsia",
+          "url": "https://www.channelnewsasia.com/business/italys-brunello-cucinelli-says-data-stolen-in-cyberattack-receives-payment-demand-6744556"
+        }
+      ]
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 2
+  }
+}
