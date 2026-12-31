@@ -1,23 +1,56 @@
 {
   "test": false,
-  "batch": "52899509012",
+  "batch": "52906811531",
   "leads": [
     {
-      "feed": "bbc-world",
-      "url": "https://www.bbc.co.uk/news/articles/cw0kkx3gdgz4o?at_medium=RSS&at_campaign=rss",
-      "title": "Al Jazeera cameraman killed in drone strike on hotel in Sudan",
-      "published": "2026-12-31T04:03:45+00:00",
+      "feed": "guardian-science",
+      "url": "https://www.theguardian.com/science/audio/2026/dec/31/best-of-2026-michael-pollan-why-ai-will-never-be-conscious-podcast",
+      "title": "Best of 2026: Michael Pollan on why AI will never be conscious – podcast",
+      "published": "2026-12-31T05:00:41+00:00",
       "revised": false,
-      "id": "8bea8b8d3f09a65d",
-      "reviewPriority": "A"
+      "id": "d16bb186baa273d0",
+      "reviewPriority": "A",
+      "batchSafe": true
+    },
+    {
+      "feed": "cna",
+      "url": "https://www.channelnewsasia.com/world/world-bids-farewell-2026-war-ai-fears-climate-change-6744196",
+      "title": "World bids farewell to year of war, AI fears and climate devastation",
+      "published": "2026-12-31T04:52:27+00:00",
+      "revised": false,
+      "id": "46b8ba38b1b450e9",
+      "reviewPriority": "A",
+      "batchSafe": true
+    },
+    {
+      "feed": "cna",
+      "url": "https://www.channelnewsasia.com/asia/magnitude-6-earthquake-indonesia-java-island-6744206",
+      "title": "Magnitude 6.0 earthquake strikes off Indonesia's Java island",
+      "published": "2026-12-31T04:31:09+00:00",
+      "revised": false,
+      "id": "66ec8147bd046b58",
+      "reviewPriority": "B"
+    },
+    {
+      "feed": "bbc-business",
+      "url": "https://www.bbc.co.uk/news/articles/cr622xg3x9z9o?at_medium=RSS&at_campaign=rss",
+      "title": "Trump signs legislation to ban Chinese cars from US market",
+      "published": "2026-12-31T04:30:42+00:00",
+      "revised": false,
+      "id": "d67f178c42aef0d9",
+      "reviewPriority": "S"
+    },
+    {
+      "feed": "france24-es",
+      "url": "https://www.france24.com/es/video/20261231-informe-desde-j%C3%A1rkiv-entra-en-vigor-la-tregua-entre-rusia-y-ucrania",
+      "title": "Informe desde Járkiv: entra en vigor la tregua entre Rusia y Ucrania",
+      "published": "2026-12-31T01:26:39+00:00",
+      "revised": false,
+      "id": "a1462466ce60a4ce",
+      "reviewPriority": "S"
     }
   ],
   "seen": [
-    "954b0c3bd1cd24cd",
-    "ba9cbd0d1dabc4cf",
-    "eef344f49d0660a7",
-    "3420a5923b4c3994",
-    "d716f44dbb2d0c9d",
     "269f7a5a16d648b5",
     "6b16d0aeddd672bc",
     "c504fbe7ebcf1fbe",
@@ -1512,7 +1545,12 @@
     "71b891199048ca64",
     "daec44e01df38a66",
     "2fd003e66b7a941a",
-    "8bea8b8d3f09a65d"
+    "8bea8b8d3f09a65d",
+    "d16bb186baa273d0",
+    "46b8ba38b1b450e9",
+    "66ec8147bd046b58",
+    "d67f178c42aef0d9",
+    "a1462466ce60a4ce"
   ],
   "focusSlots": [
     "2026-12-17T16:00:00+08:00",
