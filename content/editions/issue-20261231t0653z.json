@@ -1,0 +1,67 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261231t0653z",
+  "publishedAt": "2026-12-31T06:53:45.693629+00:00",
+  "windowStart": "2026-12-31T06:10:00+00:00",
+  "windowEnd": "2026-12-31T06:53:00+00:00",
+  "label": "12月31日 14:53",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 0,
+    "C": 1
+  },
+  "total": 1,
+  "story_ids": [
+    "major-489c0d4e00810c227b90"
+  ],
+  "stories": [
+    {
+      "id": "major-489c0d4e00810c227b90",
+      "title": "英国威塞克斯九条河流中八条2026年水温创监测纪录",
+      "summary": "据BBC报道，BBC原创报道援引威塞克斯河流信托监测结果称，其网络内九条河流中有八条在2026年出现创纪录水温，汉普郡埃文河接近26摄氏度。",
+      "channel": "环境与气候",
+      "region": "英国",
+      "level": "C",
+      "source": "BBC",
+      "url": "https://www.bbc.co.uk/news/articles/cqz0k57p1rvgo?at_medium=RSS&at_campaign=rss",
+      "reportedAt": "2026-12-31T06:10:39.153000+00:00",
+      "event": "2026-12-31",
+      "sources": [
+        {
+          "label": "BBC",
+          "url": "https://www.bbc.co.uk/news/articles/cqz0k57p1rvgo?at_medium=RSS&at_campaign=rss"
+        }
+      ],
+      "evidence": "威塞克斯河流信托的安迪·布林科表示，九条受监测河流中八条在2026年刷新水温纪录；流经南威尔特郡的汉普郡埃文河接近26摄氏度。",
+      "eventIdentity": {
+        "subject": "威塞克斯河流信托",
+        "action": "公布2026年河流水温监测结果",
+        "date": "2026-12-31",
+        "sourceUrl": "https://www.bbc.co.uk/news/articles/cqz0k57p1rvgo?at_medium=RSS&at_campaign=rss"
+      },
+      "background": "该信托自2011年起记录其河网水温，部分河流属于白垩溪流。BBC通过实地采访相关人士，报道了2026年高温与干旱期间的河流监测情况。",
+      "impactScope": "结果仅覆盖该信托监测的九条河流，不能直接代表英国全部河流；报道未提供完整原始数据，也未说明各测点位置及纪录比较的具体方法。",
+      "sections": [
+        {
+          "title": "新增事实",
+          "paragraphs": [
+            "威塞克斯河流信托的安迪·布林科表示，九条受监测河流中八条在2026年刷新水温纪录；流经南威尔特郡的汉普郡埃文河接近26摄氏度。"
+          ]
+        },
+        {
+          "title": "背景与边界",
+          "paragraphs": [
+            "该信托自2011年起记录其河网水温，部分河流属于白垩溪流。BBC通过实地采访相关人士，报道了2026年高温与干旱期间的河流监测情况。",
+            "结果仅覆盖该信托监测的九条河流，不能直接代表英国全部河流；报道未提供完整原始数据，也未说明各测点位置及纪录比较的具体方法。"
+          ]
+        }
+      ],
+      "crossWindow": false
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 1
+  }
+}
