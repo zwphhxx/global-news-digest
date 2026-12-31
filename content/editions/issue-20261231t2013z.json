@@ -1,0 +1,61 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20261231t2013z",
+  "windowStart": "2026-12-31T19:13:00+00:00",
+  "windowEnd": "2026-12-31T20:13:00+00:00",
+  "publishedAt": "2026-12-31T20:13:49.086755+00:00",
+  "label": "01月01日 04:13",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 0,
+    "C": 2
+  },
+  "total": 2,
+  "story_ids": [
+    "brief-0dba3b492f67fa0e",
+    "brief-8aab458a6ac568a7"
+  ],
+  "stories": [
+    {
+      "title": "澳原住民儿童播客项目助力青少年讲述自身故事",
+      "summary": "据澳大利亚广播公司2027年1月1日报道，新南威尔士州亨特地区“Walking Strong”项目为10至16岁原住民儿童提供播客培训，现有8名儿童参与。4万澳元州政府资助用于建设专门录音室和聘请专业媒体辅导员，创办人希望将这一模式推广至全州。",
+      "source": "澳大利亚广播公司",
+      "channel": "社会、文化与公共政策",
+      "region": "大洋洲",
+      "id": "brief-0dba3b492f67fa0e",
+      "url": "https://www.abc.net.au/news/2027-01-01/podcast-helps-young-indigenous-kids-find-their-voice/107509886",
+      "level": "C",
+      "crossWindow": false,
+      "reportedAt": "2026-12-31T20:01:49+00:00",
+      "sources": [
+        {
+          "label": "澳大利亚广播公司",
+          "url": "https://www.abc.net.au/news/2027-01-01/podcast-helps-young-indigenous-kids-find-their-voice/107509886"
+        }
+      ]
+    },
+    {
+      "title": "Pacific Link输油管道项目待批期间推进关键岗位招聘",
+      "summary": "据加拿大广播公司2027年1月1日报道，Pacific Link输油管道项目在获得最终监管批准前推进招聘，计划截至12月底招聘的100个岗位已约三分之二到位，官网另列近30个职位。该管道拟每日从艾伯塔省向不列颠哥伦比亚省西南海岸输送约100万桶石油，前期施工或于2027年启动。",
+      "source": "加拿大广播公司",
+      "channel": "商业与企业",
+      "region": "北美",
+      "id": "brief-8aab458a6ac568a7",
+      "url": "https://www.cbc.ca/news/canada/calgary/pacific-link-pipeline-project-is-hiring-9.7477572?cmp=rss",
+      "level": "C",
+      "crossWindow": false,
+      "reportedAt": "2026-12-31T19:38:29+00:00",
+      "sources": [
+        {
+          "label": "加拿大广播公司",
+          "url": "https://www.cbc.ca/news/canada/calgary/pacific-link-pipeline-project-is-hiring-9.7477572?cmp=rss"
+        }
+      ]
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 2
+  }
+}
