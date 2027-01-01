@@ -1,0 +1,77 @@
+{
+  "batch": "53111491310",
+  "leads": {
+    "45d20bea2321d129": {
+      "lane": "priority",
+      "tier": "T1",
+      "attempts": 1,
+      "nextAt": "2027-01-01T08:44:29.702769+00:00",
+      "copyVersion": 2,
+      "status": "retry",
+      "reason": "missing_official"
+    },
+    "4ce05f430ac5b20d": {
+      "lane": "priority",
+      "tier": "T1",
+      "attempts": 1,
+      "nextAt": "2027-01-01T08:44:29.702769+00:00",
+      "copyVersion": 2,
+      "status": "retry",
+      "reason": "missing_official"
+    },
+    "256a3565b86e5dc5": {
+      "lane": "strict",
+      "tier": "T1"
+    },
+    "8c9a064134849b00": {
+      "lane": "priority",
+      "tier": "T1"
+    },
+    "973750344b19ffcb": {
+      "lane": "source_review",
+      "tier": "T1",
+      "attempts": 1,
+      "nextAt": "2027-01-01T08:44:29.702769+00:00",
+      "status": "retry",
+      "reason": "original_or_editorial_hold"
+    },
+    "a0cc129efb879dbb": {
+      "lane": "priority",
+      "tier": "T1"
+    },
+    "1cb010cc809bbe50": {
+      "lane": "source_review",
+      "tier": "T1",
+      "attempts": 1,
+      "nextAt": "2027-01-01T08:44:29.702769+00:00",
+      "copyVersion": 2,
+      "status": "dispatch_pending",
+      "storyId": "major-1cb010cc809bbe50594f",
+      "issue": "issue-20270101t0815z",
+      "dispatchAt": "2027-01-01T08:14:29.702769+00:00"
+    },
+    "3a133c1cbe429b27": {
+      "lane": "source_review",
+      "tier": "T1"
+    },
+    "c7038f52796e06c8": {
+      "lane": "source_review",
+      "tier": "T1"
+    }
+  },
+  "focus": {
+    "attempts": 1,
+    "leads": [],
+    "missingRegions": [
+      "Asia Pacific and Chinese-language",
+      "Europe and Americas",
+      "Africa and Middle East"
+    ],
+    "status": "retry",
+    "reason": "partial_region_sources",
+    "nextAt": "2027-01-01T08:49:29.702769+00:00",
+    "slots": [
+      "2027-01-01T16:00:00+08:00"
+    ]
+  }
+}
