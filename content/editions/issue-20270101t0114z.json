@@ -1,0 +1,42 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20270101t0114z",
+  "windowStart": "2027-01-01T00:14:00+00:00",
+  "windowEnd": "2027-01-01T01:14:00+00:00",
+  "publishedAt": "2027-01-01T01:14:07.546082+00:00",
+  "label": "01月01日 09:14",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 1,
+    "C": 0
+  },
+  "total": 1,
+  "story_ids": [
+    "brief-6e0b7db98b5dd56b"
+  ],
+  "stories": [
+    {
+      "title": "阿尔伯塔省过半网络攻击后下线系统已恢复服务",
+      "summary": "据CBC News2026年12月31日报道，加拿大阿尔伯塔省约35万名居民可能受本月网络攻击影响。省政府估计，事件后为升级而下线的系统已有超过一半恢复，地契、公司注册等服务重新上线；受影响者将于新年收到邮寄通知，并被提醒防范相关诈骗。",
+      "source": "CBC News",
+      "channel": "社会、文化与公共政策",
+      "region": "北美",
+      "id": "brief-6e0b7db98b5dd56b",
+      "url": "https://www.cbc.ca/news/canada/edmonton/alberta-technology-minister-cybersecurity-breach-9.7478655?cmp=rss",
+      "level": "B",
+      "crossWindow": true,
+      "reportedAt": "2026-12-31T23:41:11+00:00",
+      "sources": [
+        {
+          "label": "CBC News",
+          "url": "https://www.cbc.ca/news/canada/edmonton/alberta-technology-minister-cybersecurity-breach-9.7478655?cmp=rss"
+        }
+      ]
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 1
+  }
+}
