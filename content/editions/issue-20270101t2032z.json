@@ -1,0 +1,67 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20270101t2032z",
+  "publishedAt": "2027-01-01T20:32:28.335355+00:00",
+  "windowStart": "2027-01-01T20:13:00+00:00",
+  "windowEnd": "2027-01-01T20:32:00+00:00",
+  "label": "01月02日 04:32",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 0,
+    "C": 1
+  },
+  "total": 1,
+  "story_ids": [
+    "major-b15ffd0e5b85557674b7"
+  ],
+  "stories": [
+    {
+      "id": "major-b15ffd0e5b85557674b7",
+      "title": "摄影师历时两年记录澳大利亚65处遗产影院与剧院",
+      "summary": "据ABC Australia报道，ABC Australia报道，作者兼摄影师加文·约翰历时两年，用数码相机为个人著作拍摄65处澳大利亚遗产影院和剧院，记录这些建筑的历史风貌。",
+      "channel": "社会、文化与公共政策",
+      "region": "澳大利亚",
+      "level": "C",
+      "source": "ABC Australia",
+      "url": "https://www.abc.net.au/news/2027-01-02/hidden-history-of-australian-heritage-cinemas-and-theatres/107447534",
+      "reportedAt": "2027-01-01T20:02:25+00:00",
+      "event": "2027-01-01",
+      "sources": [
+        {
+          "label": "ABC Australia",
+          "url": "https://www.abc.net.au/news/2027-01-02/hidden-history-of-australian-heritage-cinemas-and-theatres/107447534"
+        }
+      ],
+      "evidence": "加文·约翰携带数码相机旅行两年，为自己的书拍摄了65处建筑，报道列举的场馆包括悉尼Hayden Orpheum影院、Capitol剧院和State剧院。",
+      "eventIdentity": {
+        "subject": "作者兼摄影师加文·约翰",
+        "action": "历时两年拍摄65处遗产影院与剧院",
+        "date": "2027-01-01",
+        "sourceUrl": "https://www.abc.net.au/news/2027-01-02/hidden-history-of-australian-heritage-cinemas-and-theatres/107447534"
+      },
+      "background": "报道以这项拍摄为主线，介绍部分现存场馆曾经作为市场、马戏表演场地或歌剧院使用的历史，以及仍保留在建筑装饰和地板下方的旧设施。",
+      "impactScope": "报道属于文化特写，未提供书名、出版日期及65处场馆的完整名单；部分历史细节转述自场馆网站，此处不作延伸核实。",
+      "sections": [
+        {
+          "title": "新增事实",
+          "paragraphs": [
+            "加文·约翰携带数码相机旅行两年，为自己的书拍摄了65处建筑，报道列举的场馆包括悉尼Hayden Orpheum影院、Capitol剧院和State剧院。"
+          ]
+        },
+        {
+          "title": "背景与边界",
+          "paragraphs": [
+            "报道以这项拍摄为主线，介绍部分现存场馆曾经作为市场、马戏表演场地或歌剧院使用的历史，以及仍保留在建筑装饰和地板下方的旧设施。",
+            "报道属于文化特写，未提供书名、出版日期及65处场馆的完整名单；部分历史细节转述自场馆网站，此处不作延伸核实。"
+          ]
+        }
+      ],
+      "crossWindow": true
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 1
+  }
+}
