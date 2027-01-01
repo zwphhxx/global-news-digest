@@ -18,12 +18,14 @@
       "tier": "T1"
     },
     "43df610a2608fcd6": {
-      "lane": "strict",
-      "tier": "T2"
+      "lane": "expired_routine",
+      "tier": "T2",
+      "status": "expired_routine"
     },
     "1eb78fa5fcfefa0c": {
-      "lane": "strict",
-      "tier": "T2"
+      "lane": "expired_routine",
+      "tier": "T2",
+      "status": "expired_routine"
     },
     "d59403fd4f355a26": {
       "lane": "priority",
@@ -136,5 +138,5 @@
     }
   },
   "focus": {},
-  "checkedAt": "2027-01-01T12:14:25.578010+00:00"
+  "checkedAt": "2027-01-01T13:14:35.088195+00:00"
 }
