@@ -1,34 +1,75 @@
 {
   "test": false,
-  "batch": "53080616587",
+  "batch": "53086851823",
   "leads": [
     {
-      "feed": "bbc-science_and_environment",
-      "url": "https://www.bbc.co.uk/news/articles/cw622g1xkmn2o?at_medium=RSS&at_campaign=rss",
-      "title": "Tornado hits LA as powerful storm upends California New Year celebrations",
-      "published": "2027-01-01T02:52:11+00:00",
+      "feed": "australia-news",
+      "url": "https://www.abc.net.au/news/2027-01-01/nt-bom-tropical-low-moderate-chance-cyclone/107549724",
+      "title": "Moderate chance of cyclone developing in NT's Gulf of Carpentaria",
+      "published": "2027-01-01T04:05:45+00:00",
       "revised": false,
-      "id": "8b578f75cf3c4ecd",
-      "reviewPriority": "S"
+      "id": "fa880554d47328c5",
+      "reviewPriority": "A"
+    },
+    {
+      "feed": "bbc-science_and_environment",
+      "url": "https://www.bbc.co.uk/weather/articles/crvgg8jelg1xo?at_medium=RSS&at_campaign=rss",
+      "title": "Storm Eric to bring snow and strong winds as warnings issued for parts of UK on New Year's Day",
+      "published": "2027-01-01T04:01:24+00:00",
+      "revised": true,
+      "id": "b610ca13533dd40b",
+      "reviewPriority": "A"
     },
     {
       "feed": "cna",
-      "url": "https://www.channelnewsasia.com/world/us-intelligence-has-not-found-cuba-developing-missiles-cited-trump-sources-say-6744316",
-      "title": "US intelligence has not found that Cuba is developing missiles cited by Trump, sources say",
-      "published": "2026-12-31T21:45:37+00:00",
+      "url": "https://www.channelnewsasia.com/sport/swiatek-not-putting-pressure-herself-ahead-career-grand-slam-bid-australian-open-6745571",
+      "title": "Swiatek not putting pressure on herself ahead of career Grand Slam bid at Australian Open",
+      "published": "2027-01-01T03:34:22+00:00",
       "revised": false,
-      "id": "1ea42f09ab9c3d42",
+      "id": "2f54250ad2653a70",
+      "reviewPriority": "A",
+      "batchSafe": true
+    },
+    {
+      "feed": "canada-news",
+      "url": "https://www.cbc.ca/news/world/newsom-death-sentences-court-rejects-9.7478834?cmp=rss",
+      "title": "California court rejects Gov. Gavin Newsom's bid to commute every death sentence in the state",
+      "published": "2027-01-01T03:26:50+00:00",
+      "revised": false,
+      "id": "3dc64ac36af0fb75",
       "reviewPriority": "A"
+    },
+    {
+      "feed": "cna",
+      "url": "https://www.channelnewsasia.com/world/us-trump-cold-war-era-communist-control-act-outlaw-6745371",
+      "title": "Trump urges federal probes using Cold War-era law that outlawed Communist Party",
+      "published": "2027-01-01T03:13:09+00:00",
+      "revised": false,
+      "id": "af9ceb414649fbd6",
+      "reviewPriority": "A"
+    },
+    {
+      "feed": "phys",
+      "url": "https://phys.org/news/2026-12-efficient-biofactories.html",
+      "title": "Turning plants into efficient biofactories",
+      "published": "2026-12-31T18:00:01+00:00",
+      "revised": false,
+      "id": "82c018476a421697",
+      "reviewPriority": "A",
+      "batchSafe": true
+    },
+    {
+      "feed": "phys-tech",
+      "url": "https://techxplore.com/news/2026-12-scammer-revealed.html",
+      "title": "We got a copy of a scammer's computer drive. This is what it revealed",
+      "published": "2026-12-31T16:47:20+00:00",
+      "revised": false,
+      "id": "c62be712e6ce263d",
+      "reviewPriority": "A",
+      "batchSafe": true
     }
   ],
   "seen": [
-    "2ec5cb5b4227703b",
-    "302e036952a5abe3",
-    "bc00551f48e646dd",
-    "649f4c9ce0404bf6",
-    "3cb0103f13bfee89",
-    "ac5aa5e15dd58421",
-    "1d1b144518d8fd1f",
     "668789be9fd2bf97",
     "5de5cad0a5c09588",
     "2286c1539e0b4934",
@@ -1521,7 +1562,14 @@
     "e683747af9ea2d33",
     "174385392d9621a8",
     "8b578f75cf3c4ecd",
-    "1ea42f09ab9c3d42"
+    "1ea42f09ab9c3d42",
+    "fa880554d47328c5",
+    "b610ca13533dd40b",
+    "2f54250ad2653a70",
+    "3dc64ac36af0fb75",
+    "af9ceb414649fbd6",
+    "82c018476a421697",
+    "c62be712e6ce263d"
   ],
   "focusSlots": [
     "2026-12-18T16:00:00+08:00",
