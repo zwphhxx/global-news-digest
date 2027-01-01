@@ -1,0 +1,80 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20270101t1913z",
+  "windowStart": "2027-01-01T18:13:00+00:00",
+  "windowEnd": "2027-01-01T19:13:00+00:00",
+  "publishedAt": "2027-01-01T19:13:45.095176+00:00",
+  "label": "01月02日 03:13",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 2,
+    "C": 1
+  },
+  "total": 3,
+  "story_ids": [
+    "brief-04741ce9021313c8",
+    "brief-36acc1d657732887",
+    "brief-ed3444d097f61c01"
+  ],
+  "stories": [
+    {
+      "title": "研究发现常见细菌可使哺乳动物细胞生物钟偏移数小时",
+      "summary": "据Phys.org 1月1日报道，加州大学圣克鲁斯分校的新研究发现，可溶性细菌成分能直接改变昼夜节律，使哺乳动物细胞的内部计时偏移数小时。研究定于1月1日刊登在《科学进展》，显示除光照、黑暗和时段外，常见细菌也能影响生物钟。",
+      "source": "Phys.org",
+      "channel": "科学与前沿技术",
+      "region": "美国",
+      "id": "brief-04741ce9021313c8",
+      "url": "https://phys.org/news/2026-12-common-bacteria-mess-biological-clocks.html",
+      "level": "C",
+      "crossWindow": false,
+      "reportedAt": "2027-01-01T19:00:06+00:00",
+      "sources": [
+        {
+          "label": "Phys.org",
+          "url": "https://phys.org/news/2026-12-common-bacteria-mess-biological-clocks.html"
+        }
+      ]
+    },
+    {
+      "title": "谷歌上调Pixel 11系列售价，1TB Pro版涨350美元",
+      "summary": "据The Verge 1月1日报道，谷歌上调Pixel 11系列售价：256GB版Pixel 11 Pro由1099美元涨至1199美元，1TB版由1449美元涨至1799美元，增加350美元；Pro XL与Fold也涨价。报道将涨价置于人工智能需求推高内存和存储市场压力的背景下。",
+      "source": "The Verge",
+      "channel": "商业与企业",
+      "region": "美国",
+      "id": "brief-36acc1d657732887",
+      "url": "https://www.theverge.com/tech/1063999/google-pixel-11-price-hike",
+      "level": "B",
+      "crossWindow": true,
+      "reportedAt": "2027-01-01T18:03:32+00:00",
+      "sources": [
+        {
+          "label": "The Verge",
+          "url": "https://www.theverge.com/tech/1063999/google-pixel-11-price-hike"
+        }
+      ]
+    },
+    {
+      "title": "加拿大汉密尔顿郊区一只幼年斑马逃脱，警方提醒公众远离",
+      "summary": "据CBC News 1月1日报道，加拿大安大略省弗拉姆伯勒一只4个月大的斑马周四从马场休息点逃脱，警方当晚找到它但围捕未果。斑马原定运往省外，负责人正配合警方；当局称它未表现出攻击性，仍要求公众远离并通报动物服务部门。",
+      "source": "CBC News",
+      "channel": "社会、文化与公共政策",
+      "region": "北美",
+      "id": "brief-ed3444d097f61c01",
+      "url": "https://www.cbc.ca/news/canada/hamilton/zebra-on-the-loose-new-year-s-day-flamborough-9.7478954?cmp=rss",
+      "level": "B",
+      "crossWindow": true,
+      "reportedAt": "2027-01-01T17:22:40+00:00",
+      "sources": [
+        {
+          "label": "CBC News",
+          "url": "https://www.cbc.ca/news/canada/hamilton/zebra-on-the-loose-new-year-s-day-flamborough-9.7478954?cmp=rss"
+        }
+      ]
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 3
+  }
+}
