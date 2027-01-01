@@ -49,7 +49,12 @@
     },
     "ab9b037a9093750b": {
       "lane": "strict",
-      "tier": "T1"
+      "tier": "T1",
+      "attempts": 1,
+      "nextAt": "2027-01-01T12:10:46.478610+00:00",
+      "copyVersion": 2,
+      "status": "retry",
+      "reason": "missing_official"
     },
     "c053739e0685853e": {
       "lane": "source_review",
@@ -61,5 +66,5 @@
     }
   },
   "focus": {},
-  "checkedAt": "2027-01-01T11:37:43.712973+00:00"
+  "checkedAt": "2027-01-01T11:40:46.478610+00:00"
 }
