@@ -1,34 +1,60 @@
 {
   "test": false,
-  "batch": "53171371230",
+  "batch": "53178664733",
   "leads": [
     {
       "feed": "france24-es",
-      "url": "https://www.france24.com/es/am%C3%A9rica-latina/20270101-a-un-a%C3%B1o-de-la-intervenci%C3%B3n-de-estados-unidos-en-venezuela-qu%C3%A9-cambi%C3%B3-para-los-venezolanos",
-      "title": "A un año de la intervención de Estados Unidos en Venezuela, ¿qué cambió para los venezolanos?",
-      "published": "2027-01-01T16:56:50+00:00",
+      "url": "https://www.france24.com/es/francia/20270101-la-tormenta-%C3%A9ric-deja-a-400-000-hogares-sin-electricidad-en-francia-y-provoca-alteraciones-en-el-transporte",
+      "title": "La tormenta Éric deja a 400.000 hogares sin electricidad en Francia y provoca alteraciones en el transporte",
+      "published": "2027-01-01T18:07:23+00:00",
       "revised": false,
-      "id": "23438d057ce07a32",
-      "reviewPriority": "A",
-      "batchSafe": true
+      "id": "aab86c4151e662dc",
+      "reviewPriority": "S"
     },
     {
-      "feed": "verge",
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift",
-      "title": "Anthropic says it ‘unintentionally’ sent chat and location data to a third party",
-      "published": "2027-01-01T16:56:47+00:00",
+      "feed": "france24",
+      "url": "https://www.france24.com/en/asia-pacific/20270101-at-least-72-dead-in-indian-kashmir-after-himalayan-avalanche-goes-undetected-for-days",
+      "title": "At least 72 dead in Indian Kashmir after Himalayan avalanche goes undetected for days",
+      "published": "2027-01-01T18:02:14+00:00",
       "revised": false,
-      "id": "84992e71ae9fb144",
-      "reviewPriority": "A"
+      "id": "be9bf15e3acde492",
+      "reviewPriority": "S"
     },
     {
       "feed": "bbc-science_and_environment",
-      "url": "https://www.bbc.co.uk/news/articles/cw622g1xkmn2o?at_medium=RSS&at_campaign=rss",
-      "title": "Powerful storm threatens second tornado near Los Angeles",
-      "published": "2027-01-01T16:37:30+00:00",
+      "url": "https://www.bbc.co.uk/news/articles/cwlyy8dexke3o?at_medium=RSS&at_campaign=rss",
+      "title": "Death toll from Kashmir avalanches rises to 72",
+      "published": "2027-01-01T17:44:05+00:00",
       "revised": true,
-      "id": "fd299ad8974f12e8",
+      "id": "3b2641084e08bd8b",
       "reviewPriority": "S"
+    },
+    {
+      "feed": "bbc-science_and_environment",
+      "url": "https://www.bbc.co.uk/news/articles/cmx22q790zl6o?at_medium=RSS&at_campaign=rss",
+      "title": "Kashmir villagers tell BBC they dug for avalanche survivors for days",
+      "published": "2027-01-01T17:37:50+00:00",
+      "revised": true,
+      "id": "eb7222f06f7a1d13",
+      "reviewPriority": "A"
+    },
+    {
+      "feed": "npr",
+      "url": "https://www.npr.org/2027/01/01/nx-s1-6098696/new-years-storm-batters-california",
+      "title": "New Year's storm batters California with more drenching rains and a blizzard in the mountains",
+      "published": "2027-01-01T17:24:12+00:00",
+      "revised": false,
+      "id": "334c7a56249922f7",
+      "reviewPriority": "S"
+    },
+    {
+      "feed": "france24",
+      "url": "https://www.france24.com/en/russia-ukraine-accuse-each-other-of-ceasefire-violations",
+      "title": "Russia, Ukraine accuse each other of ceasefire violations",
+      "published": "2027-01-01T16:50:24+00:00",
+      "revised": false,
+      "id": "3b395ee17ebd190d",
+      "reviewPriority": "A"
     },
     {
       "feed": "bbc-world",
@@ -37,37 +63,10 @@
       "published": "2027-01-01T16:22:45+00:00",
       "revised": true,
       "id": "e266e628a987d880",
-      "reviewPriority": "A"
-    },
-    {
-      "feed": "ars",
-      "url": "https://arstechnica.com/science/2027/01/meet-the-nsas-top-secret-hidden-figures-the-queens-of-code/",
-      "title": "Meet the NSA's top secret hidden figures: the Queens of Code",
-      "published": "2027-01-01T16:21:15+00:00",
-      "revised": false,
-      "id": "8631616d2d3d0e84",
-      "reviewPriority": "A",
-      "batchSafe": true
-    },
-    {
-      "feed": "guardian-technology",
-      "url": "https://www.theguardian.com/technology/2027/jan/01/ai-job-lobbyists",
-      "title": "Inside the lobbying war over the US AI laws",
-      "published": "2027-01-01T15:00:22+00:00",
-      "revised": false,
-      "id": "acf4378e6ca041ae",
-      "reviewPriority": "A",
-      "batchSafe": true
+      "reviewPriority": "S"
     }
   ],
   "seen": [
-    "ab93c10603af9a0f",
-    "6a5e9783d91ef2a0",
-    "9b384a4f7521fdd0",
-    "fb8907955706513f",
-    "d3d8fb82e06661be",
-    "8f2e22b6a7467929",
-    "f56cad4a743d5e07",
     "aab4d1f5e380426b",
     "9f51d8d64cadce1c",
     "ab3c2c11cd61e713",
@@ -1560,7 +1559,14 @@
     "fd299ad8974f12e8",
     "e266e628a987d880",
     "8631616d2d3d0e84",
-    "acf4378e6ca041ae"
+    "acf4378e6ca041ae",
+    "aab86c4151e662dc",
+    "be9bf15e3acde492",
+    "3b2641084e08bd8b",
+    "eb7222f06f7a1d13",
+    "334c7a56249922f7",
+    "3b395ee17ebd190d",
+    "e266e628a987d880"
   ],
   "focusSlots": [
     "2026-12-19T16:00:00+08:00",
