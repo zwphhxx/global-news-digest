@@ -1,0 +1,84 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20270101t2300z",
+  "label": "1月2日 07:00",
+  "windowStart": "2027-01-01T22:13:00+00:00",
+  "windowEnd": "2027-01-01T23:00:00+00:00",
+  "publishedAt": "2027-01-01T23:01:57+00:00",
+  "stories": [
+    {
+      "id": "gurez-avalanche-police-toll-rescue-20270101",
+      "title": "印控克什米尔雪崩至少72人遇难，深雪阻碍救援",
+      "level": "A",
+      "channel": "环境气候",
+      "region": "南亚",
+      "source": "路透社",
+      "url": "https://www.usatoday.com/story/news/world/2027/01/01/kashmir-avalanche-rescue-efforts-hampered/93448487007/",
+      "event": "2026-12-28",
+      "reported": "2027-01-01",
+      "crossWindow": false,
+      "summary": "印度警方称，古雷兹河谷一座村庄遭雪崩掩埋，至少72人死亡。严寒和积雪延缓搜救，当地已启用直升机转运伤员。",
+      "update": "印度警方公布至少72人遇难，搜救仍在进行。",
+      "status": "仍有人可能被困。",
+      "watch": "关注当地更新的搜救及伤亡数据。",
+      "background": "幸存者找到通信信号并求救后，灾情才于周四传出，距雪崩已过去三天。",
+      "why": "大雪阻断进村道路，搜救人员需穿越约4.3米深的积雪。",
+      "impactScope": "事故涉及印控克什米尔古雷兹河谷的GG Sheikh村，撤离还涉及河谷其他易受灾区域。",
+      "impact": "空军已将村内伤员送往斯利那加治疗。",
+      "evidence": "死亡数字来自路透社援引的印度警方。当地官员另报已找到55具遗体，两项数字口径不同。",
+      "frontPage": {
+        "scope": "local",
+        "reason": "雪崩掩埋村庄，警方通报至少72人死亡。",
+        "material": true,
+        "systemic": false
+      },
+      "sources": [
+        {
+          "name": "印度陆军北方司令部",
+          "url": "https://x.com/NorthernComd_IA/status/2138986207682142440"
+        }
+      ],
+      "sections": [
+        {
+          "title": "积雪和低温拖慢进村搜救",
+          "paragraphs": [
+            "受灾村庄海拔约2400米，距斯利那加约200公里。接连降雪和雪崩使当地与外界隔绝约一周。",
+            "一名军方官员告诉路透社，空军从河谷易受灾区域撤离81人，另将村内15名伤员送医。"
+          ],
+          "sourceUrls": [
+            "https://www.usatoday.com/story/news/world/2027/01/01/kashmir-avalanche-rescue-efforts-hampered/93448487007/"
+          ]
+        },
+        {
+          "title": "村旁设直升机起降点",
+          "paragraphs": [
+            "当地官员称，村旁已设起降点，以便国家灾害应急部队进入。印度陆军北方司令部通报，指挥官已到村内听取幸存者和救援队的情况。"
+          ],
+          "sourceUrls": [
+            "https://www.usatoday.com/story/news/world/2027/01/01/kashmir-avalanche-rescue-efforts-hampered/93448487007/",
+            "https://x.com/NorthernComd_IA/status/2138986207682142440"
+          ]
+        }
+      ]
+    }
+  ],
+  "story_ids": [
+    "gurez-avalanche-police-toll-rescue-20270101"
+  ],
+  "counts": {
+    "S": 0,
+    "A": 1,
+    "B": 0,
+    "C": 0
+  },
+  "total": 1,
+  "crossWindowCount": 0,
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 1
+  },
+  "coverage": {
+    "status": "partial",
+    "watermarkAdvanced": false
+  }
+}
