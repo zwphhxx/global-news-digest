@@ -93,14 +93,19 @@
     "2603d688092f125e": {
       "lane": "source_review",
       "tier": "T1",
-      "attempts": 1,
-      "nextAt": "2027-01-01T21:45:34.666158+00:00",
+      "attempts": 2,
+      "nextAt": "2027-01-02T00:14:01.897721+00:00",
       "status": "retry",
       "reason": "original_or_editorial_hold"
     },
     "c661db02f408c7a1": {
       "lane": "strict",
-      "tier": "T2"
+      "tier": "T2",
+      "attempts": 1,
+      "nextAt": "2027-01-01T23:44:01.897721+00:00",
+      "copyVersion": 2,
+      "status": "retry",
+      "reason": "missing_official"
     },
     "702f9b3424984f7f": {
       "lane": "strict",
@@ -116,5 +121,5 @@
     }
   },
   "focus": {},
-  "checkedAt": "2027-01-01T23:08:34.191350+00:00"
+  "checkedAt": "2027-01-01T23:14:01.897721+00:00"
 }
