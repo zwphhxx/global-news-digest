@@ -1,70 +1,77 @@
 {
   "test": false,
-  "batch": "53099013557",
+  "batch": "53105299403",
   "leads": [
     {
-      "feed": "australia-news",
-      "url": "https://www.abc.net.au/news/2027-01-01/police-respond-to-serious-incident-wagin-dumbleyung-/107550250",
-      "title": "Breaking: Major police response to unfolding 'serious incident' in WA town",
-      "published": "2027-01-01T05:49:12+00:00",
+      "feed": "guardian-environment",
+      "url": "https://www.theguardian.com/environment/2027/jan/01/could-we-fix-the-climate-crisis-by-2050-what-it-would-take",
+      "title": "Could we fix the climate crisis by 2050? This is what it would take",
+      "published": "2027-01-01T07:00:13+00:00",
       "revised": false,
-      "id": "1590eda2ab95f617",
-      "reviewPriority": "S"
-    },
-    {
-      "feed": "cna",
-      "url": "https://www.channelnewsasia.com/east-asia/us-chinese-car-sales-ban-beijing-countermeasures-6745651",
-      "title": "Beijing vows 'countermeasures' after US bans Chinese car sales",
-      "published": "2027-01-01T05:43:32+00:00",
-      "revised": false,
-      "id": "d88db09c82569082",
-      "reviewPriority": "A"
-    },
-    {
-      "feed": "npr",
-      "url": "https://www.npr.org/2027/01/01/nx-s1-6098528/california-high-court-rejects-governors-request-commute-hundreds-death-row-sentences",
-      "title": "California high court rejects governor's request to commute hundreds of death row sentences",
-      "published": "2027-01-01T05:22:10+00:00",
-      "revised": false,
-      "id": "8a405a92eb3cf646",
-      "reviewPriority": "A"
-    },
-    {
-      "feed": "arxiv-physics.soc-ph",
-      "url": "https://arxiv.org/abs/2502.14428",
-      "title": "Risk-mediated dynamic regulation of effective contacts de-synchronizes outbreaks in metapopulation epidemic models",
-      "published": "2027-01-01T05:00:00+00:00",
-      "revised": false,
-      "id": "4783ca65a53e1b12",
-      "reviewPriority": "C"
-    },
-    {
-      "feed": "australia-news",
-      "url": "https://www.abc.net.au/news/2027-01-01/wingham-taree-storm-damage-leaves-many-without-power/107549518",
-      "title": "Thousands without power as back-to-back storms wreak havoc in NSW",
-      "published": "2027-01-01T04:17:55+00:00",
-      "revised": false,
-      "id": "3a06f45f80ffc42c",
-      "reviewPriority": "S"
+      "id": "efa7bc43bf4f16b1",
+      "reviewPriority": "A",
+      "batchSafe": true
     },
     {
       "feed": "bbc-science_and_environment",
       "url": "https://www.bbc.co.uk/weather/articles/crvgg8jelg1xo?at_medium=RSS&at_campaign=rss",
-      "title": "Storm Eric to bring snow and strong winds as warnings issued for parts of UK on New Year's Day",
-      "published": "2027-01-01T04:01:24+00:00",
+      "title": "Storm Eric brings snow and strong winds with warnings issued for parts of UK on New Year's Day",
+      "published": "2027-01-01T06:56:01+00:00",
       "revised": true,
-      "id": "b610ca13533dd40b",
+      "id": "c8206d051c5a02fd",
       "reviewPriority": "S"
+    },
+    {
+      "feed": "france24",
+      "url": "https://www.france24.com/en/france/20270101-france-s-2027-presidential-election-has-the-country-and-europe-on-edge",
+      "title": "France’s 2027 presidential election has the country and Europe on edge",
+      "published": "2027-01-01T06:29:22+00:00",
+      "revised": false,
+      "id": "123d60f220e725fb",
+      "reviewPriority": "A",
+      "batchSafe": true
+    },
+    {
+      "feed": "france24",
+      "url": "https://www.france24.com/en/europe/20270101-live-russia-and-ukraine-mark-new-year-as-truce-appears-to-hold",
+      "title": "Live: Russia and Ukraine mark New Year as truce appears to hold",
+      "published": "2027-01-01T06:10:28+00:00",
+      "revised": false,
+      "id": "52294f96176f4aec",
+      "reviewPriority": "A"
+    },
+    {
+      "feed": "france24",
+      "url": "https://www.france24.com/en/europe/20270101-survivors-bereaved-mark-anniversary-of-deadly-crans-montana-bar-fire",
+      "title": "Survivors, bereaved mark anniversary of deadly Crans-Montana bar fire",
+      "published": "2027-01-01T03:16:07+00:00",
+      "revised": false,
+      "id": "e2278c928add3ff8",
+      "reviewPriority": "A",
+      "batchSafe": true
+    },
+    {
+      "feed": "canada-news",
+      "url": "https://www.cbc.ca/player/play/9.7467988?cmp=rss",
+      "title": "Celebrate New Year's Eve with CBC | Cross-Canada Countdown Live!",
+      "published": "2027-01-01T00:55:00+00:00",
+      "revised": false,
+      "id": "55a7e980f6b30751",
+      "reviewPriority": "A",
+      "batchSafe": true
+    },
+    {
+      "feed": "verge",
+      "url": "https://www.theverge.com/news/1063877/california-storms-el-nino-rose-parade-new-year",
+      "title": "What made California storms bad enough to postpone the Rose Parade",
+      "published": "2026-12-31T19:24:54+00:00",
+      "revised": false,
+      "id": "b7a8ebb1a76e555e",
+      "reviewPriority": "A",
+      "batchSafe": true
     }
   ],
   "seen": [
-    "79c02443e53154f9",
-    "510de7b768af0280",
-    "4066530f5c11cd30",
-    "42d48f6a23d94736",
-    "a08bb94bc525a0a4",
-    "e7f067b0e83b90b6",
-    "a5b84d1f8add5013",
     "d9a18b2c3606ec8f",
     "fe862cb1c26b48c9",
     "84a3d06b1ea516a1",
@@ -1557,7 +1564,14 @@
     "8a405a92eb3cf646",
     "4783ca65a53e1b12",
     "3a06f45f80ffc42c",
-    "b610ca13533dd40b"
+    "b610ca13533dd40b",
+    "efa7bc43bf4f16b1",
+    "c8206d051c5a02fd",
+    "123d60f220e725fb",
+    "52294f96176f4aec",
+    "e2278c928add3ff8",
+    "55a7e980f6b30751",
+    "b7a8ebb1a76e555e"
   ],
   "focusSlots": [
     "2026-12-18T16:00:00+08:00",
