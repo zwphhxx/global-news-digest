@@ -28,9 +28,14 @@
     },
     "8801cba4f78b69cd": {
       "lane": "strict",
-      "tier": "T1"
+      "tier": "T1",
+      "attempts": 1,
+      "nextAt": "2027-01-01T11:44:06.250409+00:00",
+      "copyVersion": 2,
+      "status": "retry",
+      "reason": "missing_official"
     }
   },
   "focus": {},
-  "checkedAt": "2027-01-01T09:41:10.652037+00:00"
+  "checkedAt": "2027-01-01T11:14:06.250409+00:00"
 }
