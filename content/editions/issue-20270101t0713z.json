@@ -1,0 +1,61 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20270101t0713z",
+  "windowStart": "2027-01-01T06:13:00+00:00",
+  "windowEnd": "2027-01-01T07:13:00+00:00",
+  "publishedAt": "2027-01-01T07:13:44.901948+00:00",
+  "label": "01月01日 15:13",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 1,
+    "C": 1
+  },
+  "total": 2,
+  "story_ids": [
+    "brief-004b5140f1a86bff",
+    "brief-65fa3f8d363e6a7e"
+  ],
+  "stories": [
+    {
+      "title": "谢尔顿携四冠势头开启新赛季，首次出战联合杯",
+      "summary": "美国网球选手本·谢尔顿表示，将延续2026年夺得四冠并首次闯入大满贯决赛的势头，新赛季首次参加联合杯，备战澳网；其教练团队也加入曾执教阿尔卡拉斯的费雷罗。美国队周六首战哈萨克斯坦。来源：CNA，2027年1月1日。",
+      "source": "CNA",
+      "channel": "社会、文化与公共政策",
+      "region": "东南亚",
+      "id": "brief-004b5140f1a86bff",
+      "url": "https://www.channelnewsasia.com/sport/shelton-seeks-take-2026-momentum-forward-6745671",
+      "level": "C",
+      "crossWindow": false,
+      "reportedAt": "2027-01-01T07:06:00+00:00",
+      "sources": [
+        {
+          "label": "CNA",
+          "url": "https://www.channelnewsasia.com/sport/shelton-seeks-take-2026-momentum-forward-6745671"
+        }
+      ]
+    },
+    {
+      "title": "英国2026年能源欠款求助人数创纪录",
+      "summary": "英国慈善机构Citizens Advice称，2026年逾10万人因能源账单欠款求助，创纪录，同比增加15.7%，较此前纪录年份2024年高11%。随着能源价格上涨26%，该机构预计预付费电表用户咨询将增加，并呼吁加强援助。来源：The Guardian，2027年1月1日。",
+      "source": "The Guardian",
+      "channel": "全球资本市场",
+      "region": "英国",
+      "id": "brief-65fa3f8d363e6a7e",
+      "url": "https://www.theguardian.com/money/2027/jan/01/energy-debt-in-2026-citizens-advice-price-rise",
+      "level": "B",
+      "crossWindow": false,
+      "reportedAt": "2027-01-01T07:00:14+00:00",
+      "sources": [
+        {
+          "label": "The Guardian",
+          "url": "https://www.theguardian.com/money/2027/jan/01/energy-debt-in-2026-citizens-advice-price-rise"
+        }
+      ]
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 2
+  }
+}
