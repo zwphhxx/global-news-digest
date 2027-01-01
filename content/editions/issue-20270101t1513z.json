@@ -1,0 +1,42 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20270101t1513z",
+  "windowStart": "2027-01-01T14:13:00+00:00",
+  "windowEnd": "2027-01-01T15:13:00+00:00",
+  "publishedAt": "2027-01-01T15:13:53.847788+00:00",
+  "label": "01月01日 23:13",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 1,
+    "C": 0
+  },
+  "total": 1,
+  "story_ids": [
+    "brief-e1835d2036be7a95"
+  ],
+  "stories": [
+    {
+      "title": "加拿大卑诗省新油气权利金制度生效",
+      "summary": "据CBC News于2027年1月1日报道，加拿大卑诗省新权利金框架正式生效。按当前气价测算，新制度五年内预计较过渡制度增收5亿加元；企业最低缴纳5%，气价随需求上涨时比例最高可达40%。",
+      "source": "CBC News",
+      "channel": "能源与大宗商品",
+      "region": "北美",
+      "id": "brief-e1835d2036be7a95",
+      "url": "https://www.cbc.ca/news/canada/british-columbia/oil-gas-royalty-regime-british-columbia-9.7469792?cmp=rss",
+      "level": "B",
+      "crossWindow": true,
+      "reportedAt": "2027-01-01T14:00:00+00:00",
+      "sources": [
+        {
+          "label": "CBC News",
+          "url": "https://www.cbc.ca/news/canada/british-columbia/oil-gas-royalty-regime-british-columbia-9.7469792?cmp=rss"
+        }
+      ]
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 1
+  }
+}
