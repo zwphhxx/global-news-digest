@@ -1,0 +1,80 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20270101t2013z",
+  "windowStart": "2027-01-01T19:13:00+00:00",
+  "windowEnd": "2027-01-01T20:13:00+00:00",
+  "publishedAt": "2027-01-01T20:13:38.924543+00:00",
+  "label": "01月02日 04:13",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 2,
+    "C": 1
+  },
+  "total": 3,
+  "story_ids": [
+    "brief-50f5f7b617f515d8",
+    "brief-602fe9c4525edb42",
+    "brief-23cf4ab0338b4256"
+  ],
+  "stories": [
+    {
+      "title": "澳斯蒂芬斯港因污水污染暂停牡蛎采收",
+      "summary": "澳大利亚广播公司2027年1月2日报道，圣诞节暴雨引发洪水及污水排放后，新南威尔士州食品管理局预防性关闭斯蒂芬斯港多处牡蛎采收区。禁令影响多个养殖点，预计持续三周，须待水质检测及牡蛎净化后重开。",
+      "source": "ABC News",
+      "channel": "环境与气候",
+      "region": "大洋洲",
+      "id": "brief-50f5f7b617f515d8",
+      "url": "https://www.abc.net.au/news/2027-01-02/sewage-contaminates-oyster-leases/107549456",
+      "level": "B",
+      "crossWindow": false,
+      "reportedAt": "2027-01-01T20:03:31+00:00",
+      "sources": [
+        {
+          "label": "ABC News",
+          "url": "https://www.abc.net.au/news/2027-01-02/sewage-contaminates-oyster-leases/107549456"
+        }
+      ]
+    },
+    {
+      "title": "风暴埃里克为英国多地带来冰雪和强风",
+      "summary": "英国广播公司2027年1月1日报道，风暴埃里克为英国部分地区带来降雪、结冰和强风，气象局新增多项黄色结冰预警。科茨沃尔德小里辛顿积雪达16厘米，切尔滕纳姆元旦赛马因大雨取消，道路救援机构提醒驾驶者注意路面风险。",
+      "source": "BBC News",
+      "channel": "环境与气候",
+      "region": "英国",
+      "id": "brief-602fe9c4525edb42",
+      "url": "https://www.bbc.co.uk/news/articles/c9vgg7l80jjdo?at_medium=RSS&at_campaign=rss",
+      "level": "B",
+      "crossWindow": false,
+      "reportedAt": "2027-01-01T19:31:21+00:00",
+      "sources": [
+        {
+          "label": "BBC News",
+          "url": "https://www.bbc.co.uk/news/articles/c9vgg7l80jjdo?at_medium=RSS&at_campaign=rss"
+        }
+      ]
+    },
+    {
+      "title": "加拿大汽车经销商57件签名冰球球衣失窃",
+      "summary": "加拿大广播公司2027年1月2日报道，不列颠哥伦比亚省基洛纳一家汽车经销商在圣诞节前后遭入室盗窃，57件多支球队签名NHL球衣及一座斯坦利杯复制品失窃。皇家骑警呼吁公众谨慎网购签名球衣，发现可疑商品信息时联系警方。",
+      "source": "CBC News",
+      "channel": "社会、文化与公共政策",
+      "region": "北美",
+      "id": "brief-23cf4ab0338b4256",
+      "url": "https://www.cbc.ca/sports/hockey/nhl/signed-nhl-jerseys-stolen-from-car-dealership-9.7478988?cmp=rss",
+      "level": "C",
+      "crossWindow": true,
+      "reportedAt": "2027-01-01T18:39:41+00:00",
+      "sources": [
+        {
+          "label": "CBC News",
+          "url": "https://www.cbc.ca/sports/hockey/nhl/signed-nhl-jerseys-stolen-from-car-dealership-9.7478988?cmp=rss"
+        }
+      ]
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 3
+  }
+}
