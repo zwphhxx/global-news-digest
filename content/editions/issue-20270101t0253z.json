@@ -1,0 +1,67 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20270101t0253z",
+  "publishedAt": "2027-01-01T02:53:31.426100+00:00",
+  "windowStart": "2027-01-01T02:14:00+00:00",
+  "windowEnd": "2027-01-01T02:53:00+00:00",
+  "label": "01月01日 10:53",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 0,
+    "C": 1
+  },
+  "total": 1,
+  "story_ids": [
+    "major-7575c80d703bf69cf3f5"
+  ],
+  "stories": [
+    {
+      "id": "major-7575c80d703bf69cf3f5",
+      "title": "Mixology Salon在东京站附近开设新门店",
+      "summary": "据CNA报道，据CNA报道，以茶饮鸡尾酒闻名的Mixology Salon近期在东京站附近的Tofrom Yaesu Tower开设新门店，并提供随季节更换原料的门店限定酒款。",
+      "channel": "社会、文化与公共政策",
+      "region": "日本东京",
+      "level": "C",
+      "source": "CNA",
+      "url": "https://www.channelnewsasia.com/luxury/experiences/where-drink-tokyo-cocktail-bars-6737501",
+      "reportedAt": "2026-12-31T22:02:00+00:00",
+      "event": "2026-12-31",
+      "sources": [
+        {
+          "label": "CNA",
+          "url": "https://www.channelnewsasia.com/luxury/experiences/where-drink-tokyo-cocktail-bars-6737501"
+        }
+      ],
+      "evidence": "CNA在东京酒吧指南中披露，Mixology Salon新门店的菜单与银座Ginza Six旗舰店相近，另设季节限定的独家招牌鸡尾酒。",
+      "eventIdentity": {
+        "subject": "Mixology Salon",
+        "action": "在东京站附近开设新门店并推出季节限定酒款",
+        "date": "2026-12-31",
+        "sourceUrl": "https://www.channelnewsasia.com/luxury/experiences/where-drink-tokyo-cocktail-bars-6737501"
+      },
+      "background": "该门店属于CNA介绍的九家东京鸡尾酒吧之一；报道还提到店内提供三至五道式品鉴菜单，以及搭配茶饮鸡尾酒的抹茶甜点。",
+      "impactScope": "报道仅称门店近期开业，未给出确切开业日期；菜单与酒款介绍来自媒体探店，实际供应情况可能随季节调整。",
+      "sections": [
+        {
+          "title": "新增事实",
+          "paragraphs": [
+            "CNA在东京酒吧指南中披露，Mixology Salon新门店的菜单与银座Ginza Six旗舰店相近，另设季节限定的独家招牌鸡尾酒。"
+          ]
+        },
+        {
+          "title": "背景与边界",
+          "paragraphs": [
+            "该门店属于CNA介绍的九家东京鸡尾酒吧之一；报道还提到店内提供三至五道式品鉴菜单，以及搭配茶饮鸡尾酒的抹茶甜点。",
+            "报道仅称门店近期开业，未给出确切开业日期；菜单与酒款介绍来自媒体探店，实际供应情况可能随季节调整。"
+          ]
+        }
+      ],
+      "crossWindow": true
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 1
+  }
+}
