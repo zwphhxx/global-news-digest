@@ -1,0 +1,57 @@
+{
+  "batch": "53156936883",
+  "leads": {
+    "3b00c90955e93811": {
+      "lane": "priority",
+      "tier": "T1"
+    },
+    "a9a0f12b5f5b9575": {
+      "lane": "priority",
+      "tier": "T1"
+    },
+    "f331ec4f01609f6e": {
+      "lane": "source_review",
+      "tier": "T1"
+    },
+    "fb5deeab8b8fd1a6": {
+      "lane": "priority",
+      "tier": "T1"
+    },
+    "9d6566c1a32e5619": {
+      "lane": "priority",
+      "tier": "T1"
+    },
+    "ffc7a80841f0897d": {
+      "lane": "priority",
+      "tier": "T1"
+    },
+    "75c77e50ae18f584": {
+      "lane": "strict",
+      "tier": "T1"
+    },
+    "99fb8b69e5d0f619": {
+      "lane": "source_review",
+      "tier": "T1"
+    },
+    "b6ce13262bb7c3f7": {
+      "lane": "strict",
+      "tier": "T3"
+    }
+  },
+  "focus": {
+    "attempts": 1,
+    "leads": [],
+    "missingRegions": [
+      "Asia Pacific and Chinese-language",
+      "Europe and Americas",
+      "Africa and Middle East"
+    ],
+    "status": "retry",
+    "reason": "partial_region_sources",
+    "nextAt": "2027-01-01T15:49:53.081812+00:00",
+    "slots": [
+      "2027-01-01T23:00:00+08:00"
+    ]
+  },
+  "checkedAt": "2027-01-01T15:14:53.081812+00:00"
+}
