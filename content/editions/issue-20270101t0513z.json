@@ -1,0 +1,61 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20270101t0513z",
+  "windowStart": "2027-01-01T04:13:00+00:00",
+  "windowEnd": "2027-01-01T05:13:00+00:00",
+  "publishedAt": "2027-01-01T05:13:45.954199+00:00",
+  "label": "01月01日 13:13",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 1,
+    "C": 1
+  },
+  "total": 2,
+  "story_ids": [
+    "brief-8f73e733a421b39b",
+    "brief-a98485d695c3ef2a"
+  ],
+  "stories": [
+    {
+      "title": "珀斯预计迎来今夏最热一天，次日气温或达42摄氏度",
+      "summary": "澳大利亚广播公司2027年1月1日报道，珀斯预计当天最高39摄氏度、次日42摄氏度，为今夏最热一天，预报由40度上调。金伯利和皮尔巴拉有热浪预警，周日天气转凉，珀斯最高预计降至27摄氏度。",
+      "source": "ABC News",
+      "channel": "环境与气候",
+      "region": "澳大利亚珀斯",
+      "id": "brief-8f73e733a421b39b",
+      "url": "https://www.abc.net.au/news/2027-01-01/perth-weather-wa-faces-hot-start-to-the-new-year/107549594",
+      "level": "B",
+      "crossWindow": false,
+      "reportedAt": "2027-01-01T04:42:15+00:00",
+      "sources": [
+        {
+          "label": "ABC News",
+          "url": "https://www.abc.net.au/news/2027-01-01/perth-weather-wa-faces-hot-start-to-the-new-year/107549594"
+        }
+      ]
+    },
+    {
+      "title": "澳大利亚男女板球队确认参加2028年洛杉矶奥运会",
+      "summary": "澳大利亚广播公司2027年1月1日报道，澳大利亚男子和女子板球队均确认获得2028年洛杉矶奥运会参赛资格。板球将在缺席奥运会一个多世纪后重返赛场，尽管两队入围原本几无悬念，此次消息仍使其参赛资格得到正式确认。",
+      "source": "ABC News",
+      "channel": "社会、文化与公共政策",
+      "region": "澳大利亚",
+      "id": "brief-a98485d695c3ef2a",
+      "url": "https://www.abc.net.au/news/2027-01-01/australia-men-and-women-qualify-cricket-la-olympics/107550078",
+      "level": "C",
+      "crossWindow": false,
+      "reportedAt": "2027-01-01T04:36:02+00:00",
+      "sources": [
+        {
+          "label": "ABC News",
+          "url": "https://www.abc.net.au/news/2027-01-01/australia-men-and-women-qualify-cricket-la-olympics/107550078"
+        }
+      ]
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 2
+  }
+}
