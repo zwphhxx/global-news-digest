@@ -1,0 +1,80 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20270101t0613z",
+  "windowStart": "2027-01-01T05:13:00+00:00",
+  "windowEnd": "2027-01-01T06:13:00+00:00",
+  "publishedAt": "2027-01-01T06:13:57.019350+00:00",
+  "label": "01月01日 14:13",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 1,
+    "C": 2
+  },
+  "total": 3,
+  "story_ids": [
+    "brief-db632aba912735a5",
+    "brief-189ed70308aa4bbe",
+    "brief-7680260ea5a85669"
+  ],
+  "stories": [
+    {
+      "title": "英国用电量连续第三年上升，电动车成主要推动力",
+      "summary": "据《卫报》2027年1月1日报道，Carbon Brief分析官方数据称，英国2026年用电量连续第三年上升，英格兰、苏格兰和威尔士消费增长1.5%。新增电动车约贡献一半增量，数据中心与空调各约五分之一，扭转长达20年的需求下降趋势。",
+      "source": "The Guardian",
+      "channel": "环境与气候",
+      "region": "英国",
+      "id": "brief-db632aba912735a5",
+      "url": "https://www.theguardian.com/business/2027/jan/01/evs-electricity-use-great-britain-ai-air-conditioning",
+      "level": "B",
+      "crossWindow": false,
+      "reportedAt": "2027-01-01T06:00:13+00:00",
+      "sources": [
+        {
+          "label": "The Guardian",
+          "url": "https://www.theguardian.com/business/2027/jan/01/evs-electricity-use-great-britain-ai-air-conditioning"
+        }
+      ]
+    },
+    {
+      "title": "环形空气涡流触觉提醒原型显著降低运行噪声",
+      "summary": "据arXiv论文页面2301.08107v3（未注明本次替换日期），研究团队提出用环形空气涡流向一米外传递非接触触觉提醒，服务聋人及重听者。原型机通过过滤驱动波形，将运行噪声由77.8降至49.3 dB(A)，代价是涡流强度下降。",
+      "source": "arXiv",
+      "channel": "科学与前沿技术",
+      "region": "全球",
+      "id": "brief-189ed70308aa4bbe",
+      "url": "https://arxiv.org/abs/2301.08107",
+      "level": "C",
+      "crossWindow": true,
+      "reportedAt": "2027-01-01T05:00:00+00:00",
+      "sources": [
+        {
+          "label": "arXiv",
+          "url": "https://arxiv.org/abs/2301.08107"
+        }
+      ]
+    },
+    {
+      "title": "斯塔克争取复出参加对新西兰第四场测试赛",
+      "summary": "据CNA 2027年1月1日报道，澳大利亚投球手米切尔·斯塔克表示，右腿腿筋轻伤恢复已达到既定目标，正争取参加悉尼对新西兰的第四场测试赛，最终由选拔和医疗团队决定。新西兰目前1比0领先，澳大利亚必须获胜才能避免主场系列赛落败。",
+      "source": "Channel NewsAsia",
+      "channel": "社会、文化与公共政策",
+      "region": "大洋洲",
+      "id": "brief-7680260ea5a85669",
+      "url": "https://www.channelnewsasia.com/sport/australias-starc-faces-race-against-time-ahead-fourth-test-against-new-zealand-6745601",
+      "level": "C",
+      "crossWindow": true,
+      "reportedAt": "2027-01-01T04:30:33+00:00",
+      "sources": [
+        {
+          "label": "Channel NewsAsia",
+          "url": "https://www.channelnewsasia.com/sport/australias-starc-faces-race-against-time-ahead-fourth-test-against-new-zealand-6745601"
+        }
+      ]
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 3
+  }
+}
