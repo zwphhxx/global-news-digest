@@ -11,11 +11,11 @@
       "reason": "missing_official"
     },
     "cd88b6bed72e7fd2": {
-      "lane": "source_review",
+      "lane": "expired_routine",
       "tier": "T1",
       "attempts": 1,
       "nextAt": "2026-12-31T00:26:37.311127+00:00",
-      "status": "retry",
+      "status": "expired_routine",
       "reason": "original_or_editorial_hold"
     },
     "9ca87a7bd75ae0fa": {
@@ -27,11 +27,11 @@
       "reason": "original_or_editorial_hold"
     },
     "41ee0aceae202308": {
-      "lane": "source_review",
+      "lane": "expired_routine",
       "tier": "T1",
       "attempts": 1,
       "nextAt": "2026-12-31T00:27:56.438543+00:00",
-      "status": "retry",
+      "status": "expired_routine",
       "reason": "original_or_editorial_hold"
     },
     "eeebc2846188c059": {
@@ -88,5 +88,5 @@
     }
   },
   "focus": {},
-  "checkedAt": "2026-12-31T00:08:16.734643+00:00"
+  "checkedAt": "2027-01-01T21:15:34.666158+00:00"
 }
