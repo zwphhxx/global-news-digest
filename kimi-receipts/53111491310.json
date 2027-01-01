@@ -45,7 +45,7 @@
       "attempts": 1,
       "nextAt": "2027-01-01T08:44:29.702769+00:00",
       "copyVersion": 2,
-      "status": "dispatch_pending",
+      "status": "awaiting_public_readback",
       "storyId": "major-1cb010cc809bbe50594f",
       "issue": "issue-20270101t0815z",
       "dispatchAt": "2027-01-01T08:14:29.702769+00:00"
@@ -73,5 +73,6 @@
     "slots": [
       "2027-01-01T16:00:00+08:00"
     ]
-  }
+  },
+  "checkedAt": "2027-01-01T08:14:29.702769+00:00"
 }
