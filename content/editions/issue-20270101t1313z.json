@@ -1,0 +1,42 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20270101t1313z",
+  "windowStart": "2027-01-01T12:13:00+00:00",
+  "windowEnd": "2027-01-01T13:13:00+00:00",
+  "publishedAt": "2027-01-01T13:13:50.351167+00:00",
+  "label": "01月01日 21:13",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 1,
+    "C": 0
+  },
+  "total": 1,
+  "story_ids": [
+    "brief-3a6165930d967388"
+  ],
+  "stories": [
+    {
+      "title": "美国AI私校Alpha School筹备2027年开设伦敦分校",
+      "summary": "据英国《卫报》2027年1月1日报道，美国私校集团Alpha School正筹备于2027年开设伦敦分校，以AI应用和屏幕教学取代传统教师。该校现有近50所学校，伦敦校区将是其在美国和波多黎各以外首个校区；校址尚未确定，集团正招聘并接触意向家长。",
+      "source": "The Guardian",
+      "channel": "人工智能与软件",
+      "region": "英国",
+      "id": "brief-3a6165930d967388",
+      "url": "https://www.theguardian.com/education/2027/jan/01/us-alpha-school-group-ai-london",
+      "level": "B",
+      "crossWindow": true,
+      "reportedAt": "2027-01-01T12:00:19+00:00",
+      "sources": [
+        {
+          "label": "The Guardian",
+          "url": "https://www.theguardian.com/education/2027/jan/01/us-alpha-school-group-ai-london"
+        }
+      ]
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 1
+  }
+}
