@@ -1,0 +1,67 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20270101t0306z",
+  "publishedAt": "2027-01-01T03:06:34.012412+00:00",
+  "windowStart": "2027-01-01T02:53:00+00:00",
+  "windowEnd": "2027-01-01T03:06:00+00:00",
+  "label": "01月01日 11:06",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 0,
+    "C": 1
+  },
+  "total": 1,
+  "story_ids": [
+    "major-07b8d24fb7ed3cdb1488"
+  ],
+  "stories": [
+    {
+      "id": "major-07b8d24fb7ed3cdb1488",
+      "title": "英国开展多项增强岩石风化碳储存田间试验",
+      "summary": "据The Guardian报道，《卫报》报道，英国正在开展多项田间试验，探索增强岩石风化用于二氧化碳储存的潜力，包括将岩石磨细后铺撒于陆地。",
+      "channel": "环境与气候",
+      "region": "英国",
+      "level": "C",
+      "source": "The Guardian",
+      "url": "https://www.theguardian.com/news/2026/dec/31/enhanced-rock-weathering-co2-carbon-capture",
+      "reportedAt": "2026-12-31T06:00:44+00:00",
+      "event": "2026-12-31",
+      "sources": [
+        {
+          "label": "The Guardian",
+          "url": "https://www.theguardian.com/news/2026/dec/31/enhanced-rock-weathering-co2-carbon-capture"
+        }
+      ],
+      "evidence": "该技术通过磨细岩石、增大表面积并铺撒到陆地，让雨水参与反应；生成的化学物质进入土壤，部分物质最终可能被输送至海洋等汇集地。",
+      "eventIdentity": {
+        "subject": "英国增强岩石风化研究项目",
+        "action": "开展多项碳储存田间试验",
+        "date": "2026-12-31",
+        "sourceUrl": "https://www.theguardian.com/news/2026/dec/31/enhanced-rock-weathering-co2-carbon-capture"
+      },
+      "background": "报道同时介绍了美国相关测试及学术研究中的年移除量估算；本条仅确认英国多项田间试验正在开展，不把潜力估算视为已实现成果。",
+      "impactScope": "正文未列出英国试验的机构、地点、规模、启动日期和阶段结果，也未提供项目正式披露链接，实际碳储存效果仍待试验数据验证。",
+      "sections": [
+        {
+          "title": "新增事实",
+          "paragraphs": [
+            "该技术通过磨细岩石、增大表面积并铺撒到陆地，让雨水参与反应；生成的化学物质进入土壤，部分物质最终可能被输送至海洋等汇集地。"
+          ]
+        },
+        {
+          "title": "背景与边界",
+          "paragraphs": [
+            "报道同时介绍了美国相关测试及学术研究中的年移除量估算；本条仅确认英国多项田间试验正在开展，不把潜力估算视为已实现成果。",
+            "正文未列出英国试验的机构、地点、规模、启动日期和阶段结果，也未提供项目正式披露链接，实际碳储存效果仍待试验数据验证。"
+          ]
+        }
+      ],
+      "crossWindow": true
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 1
+  }
+}
