@@ -1,0 +1,67 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20270101t0815z",
+  "publishedAt": "2027-01-01T08:15:47.909644+00:00",
+  "windowStart": "2027-01-01T07:13:00+00:00",
+  "windowEnd": "2027-01-01T08:15:00+00:00",
+  "label": "01月01日 16:15",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 0,
+    "C": 1
+  },
+  "total": 1,
+  "story_ids": [
+    "major-1cb010cc809bbe50594f"
+  ],
+  "stories": [
+    {
+      "id": "major-1cb010cc809bbe50594f",
+      "title": "诺丁汉郡海狸野放项目启动可行性测绘",
+      "summary": "据BBC报道，据英国广播公司（BBC）报道，诺丁汉郡野生动物信托已组建完整团队，并通过可行性测绘为野生海狸重引入项目寻找适宜放归区域。",
+      "channel": "环境与气候",
+      "region": "英国诺丁汉郡",
+      "level": "C",
+      "source": "BBC",
+      "url": "https://www.bbc.co.uk/news/articles/c6pv9ex78xe3o?at_medium=RSS&at_campaign=rss",
+      "reportedAt": "2027-01-01T07:14:50.021000+00:00",
+      "event": "2027-01-01",
+      "sources": [
+        {
+          "label": "BBC",
+          "url": "https://www.bbc.co.uk/news/articles/c6pv9ex78xe3o?at_medium=RSS&at_campaign=rss"
+        }
+      ],
+      "evidence": "信托机构表示，团队正在为野生海狸回归开展准备，当前工作包括绘制可行性地图，以确定较合适的放归地点。",
+      "eventIdentity": {
+        "subject": "诺丁汉郡野生动物信托",
+        "action": "组建团队并开展海狸野放可行性测绘",
+        "date": "2027-01-01",
+        "sourceUrl": "https://www.bbc.co.uk/news/articles/c6pv9ex78xe3o?at_medium=RSS&at_campaign=rss"
+      },
+      "background": "该项目由诺丁汉郡野生动物信托主导，准备阶段之后还将征询土地所有者意见，并向英格兰自然署提交许可申请。",
+      "impactScope": "目前仅确认团队组建和前期测绘工作，尚不代表许可已经获批或海狸已经完成野外放归，后续时间与结果仍未确定。",
+      "sections": [
+        {
+          "title": "新增事实",
+          "paragraphs": [
+            "信托机构表示，团队正在为野生海狸回归开展准备，当前工作包括绘制可行性地图，以确定较合适的放归地点。"
+          ]
+        },
+        {
+          "title": "背景与边界",
+          "paragraphs": [
+            "该项目由诺丁汉郡野生动物信托主导，准备阶段之后还将征询土地所有者意见，并向英格兰自然署提交许可申请。",
+            "目前仅确认团队组建和前期测绘工作，尚不代表许可已经获批或海狸已经完成野外放归，后续时间与结果仍未确定。"
+          ]
+        }
+      ],
+      "crossWindow": false
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 1
+  }
+}
