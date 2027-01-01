@@ -21,7 +21,12 @@
     },
     "848f7901c6796c7a": {
       "lane": "priority",
-      "tier": "T1"
+      "tier": "T1",
+      "attempts": 1,
+      "nextAt": "2027-01-01T03:22:51.297948+00:00",
+      "copyVersion": 2,
+      "status": "retry",
+      "reason": "missing_official"
     },
     "88e0d24070b78724": {
       "lane": "priority",
@@ -54,7 +59,11 @@
     },
     "09e62113daac3132": {
       "lane": "source_review",
-      "tier": "T1"
+      "tier": "T1",
+      "attempts": 1,
+      "nextAt": "2027-01-01T03:22:51.297948+00:00",
+      "status": "retry",
+      "reason": "original_or_editorial_hold"
     },
     "9110ced88556efea": {
       "lane": "strict",
@@ -67,7 +76,14 @@
     },
     "7575c80d703bf69c": {
       "lane": "source_review",
-      "tier": "T1"
+      "tier": "T1",
+      "attempts": 1,
+      "nextAt": "2027-01-01T03:22:51.297948+00:00",
+      "copyVersion": 2,
+      "status": "dispatch_pending",
+      "storyId": "major-7575c80d703bf69cf3f5",
+      "issue": "issue-20270101t0253z",
+      "dispatchAt": "2027-01-01T02:52:51.297948+00:00"
     },
     "7e582d74d4c7cccf": {
       "lane": "priority",
