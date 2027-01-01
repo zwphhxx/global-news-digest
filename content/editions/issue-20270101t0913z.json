@@ -1,0 +1,80 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20270101t0913z",
+  "windowStart": "2027-01-01T08:53:00+00:00",
+  "windowEnd": "2027-01-01T09:13:00+00:00",
+  "publishedAt": "2027-01-01T09:13:54.214780+00:00",
+  "label": "01月01日 17:13",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 1,
+    "C": 2
+  },
+  "total": 3,
+  "story_ids": [
+    "brief-2af8fcd352d58101",
+    "brief-8d0f21fab450dde1",
+    "brief-11a90ccf5412191b"
+  ],
+  "stories": [
+    {
+      "title": "加拿大2027纳税年度将调整申报期限及学生税务优惠",
+      "summary": "据CBC News2027年1月1日报道，加拿大2026年预算提出多项税务调整。自2027纳税年度起，个人报税及缴清余额期限统一延至5月15日，相关变更于2028年实施；奖学金、助学金等税务优惠将取消部分第三方资助导致的应税条件。",
+      "source": "CBC News",
+      "channel": "社会、文化与公共政策",
+      "region": "北美",
+      "id": "brief-2af8fcd352d58101",
+      "url": "https://www.cbc.ca/news/politics/tax-changes-new-2027-9.7467125?cmp=rss",
+      "level": "B",
+      "crossWindow": false,
+      "reportedAt": "2027-01-01T09:01:15+00:00",
+      "sources": [
+        {
+          "label": "CBC News",
+          "url": "https://www.cbc.ca/news/politics/tax-changes-new-2027-9.7467125?cmp=rss"
+        }
+      ]
+    },
+    {
+      "title": "姆博科膝伤康复后将在联合杯复出",
+      "summary": "据CNA2027年1月1日报道，加拿大网球选手维多利亚·姆博科因膝伤休战近七个月后，将代表加拿大出战联合杯，周日首场对阵意大利选手科恰雷托。这位20岁球员表示膝盖感觉很好，已为此训练数月，并将借该赛事备战澳网。",
+      "source": "CNA",
+      "channel": "社会、文化与公共政策",
+      "region": "北美",
+      "id": "brief-8d0f21fab450dde1",
+      "url": "https://www.channelnewsasia.com/sport/mboko-raring-go-after-recovering-knee-injury-6745731",
+      "level": "C",
+      "crossWindow": false,
+      "reportedAt": "2027-01-01T08:54:38+00:00",
+      "sources": [
+        {
+          "label": "CNA",
+          "url": "https://www.channelnewsasia.com/sport/mboko-raring-go-after-recovering-knee-injury-6745731"
+        }
+      ]
+    },
+    {
+      "title": "德米纳尔将在布里斯班国际赛开启新赛季",
+      "summary": "据ABC News2027年1月1日报道，世界排名第11的德米纳尔将在布里斯班国际赛首轮迎战阿根廷选手蒂兰特，这是他自2019年以来首次从布里斯班开启澳网备战。他作为四号种子，可能在半决赛对阵卫冕冠军梅德韦杰夫；赛事于1月3日至10日举行。",
+      "source": "ABC News",
+      "channel": "社会、文化与公共政策",
+      "region": "大洋洲",
+      "id": "brief-11a90ccf5412191b",
+      "url": "https://www.abc.net.au/news/2027-01-01/alex-de-minaur-begins-2027-against-argentine-in-brisbane/107550442",
+      "level": "C",
+      "crossWindow": true,
+      "reportedAt": "2027-01-01T08:20:50+00:00",
+      "sources": [
+        {
+          "label": "ABC News",
+          "url": "https://www.abc.net.au/news/2027-01-01/alex-de-minaur-begins-2027-against-argentine-in-brisbane/107550442"
+        }
+      ]
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 3
+  }
+}
