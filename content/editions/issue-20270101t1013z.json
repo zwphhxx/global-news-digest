@@ -1,0 +1,61 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20270101t1013z",
+  "windowStart": "2027-01-01T09:13:00+00:00",
+  "windowEnd": "2027-01-01T10:13:00+00:00",
+  "publishedAt": "2027-01-01T10:13:50.609696+00:00",
+  "label": "01月01日 18:13",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 1,
+    "C": 1
+  },
+  "total": 2,
+  "story_ids": [
+    "brief-f49e96afcc353f6d",
+    "brief-442dbef71db8c0aa"
+  ],
+  "stories": [
+    {
+      "title": "2027年日全食全食阶段可达6分22秒",
+      "summary": "New Scientist介绍，2027年8月2日的日全食路径将横跨西班牙南部、北非、阿拉伯半岛等地，埃及卢克索全食可持续6分22秒。专家称，日地与日月距离、沙漠低云量及人口稀疏将增强观测条件。",
+      "source": "New Scientist",
+      "channel": "科学与前沿技术",
+      "region": "全球",
+      "id": "brief-f49e96afcc353f6d",
+      "url": "https://www.newscientist.com/article/2601907-why-the-2027-total-solar-eclipse-will-be-especially-spectacular/",
+      "level": "C",
+      "crossWindow": false,
+      "reportedAt": "2027-01-01T10:00:00+00:00",
+      "sources": [
+        {
+          "label": "New Scientist",
+          "url": "https://www.newscientist.com/article/2601907-why-the-2027-total-solar-eclipse-will-be-especially-spectacular/"
+        }
+      ]
+    },
+    {
+      "title": "比亚迪2026年销量约460万辆，海外出货增76.5%",
+      "summary": "据CNA 2027年1月1日报道，比亚迪公布，2026年全球销量约460万辆，与2025年大致持平；乘用车及皮卡海外出货量同比增长76.5%，达到180万辆。公司将增长乏力与海外竞争和贸易摩擦压力联系起来。",
+      "source": "CNA",
+      "channel": "商业与企业",
+      "region": "全球",
+      "id": "brief-442dbef71db8c0aa",
+      "url": "https://www.channelnewsasia.com/business/byd-sells-46-million-vehicles-in-2026-growth-stays-flat-6745746",
+      "level": "B",
+      "crossWindow": false,
+      "reportedAt": "2027-01-01T09:47:48+00:00",
+      "sources": [
+        {
+          "label": "CNA",
+          "url": "https://www.channelnewsasia.com/business/byd-sells-46-million-vehicles-in-2026-growth-stays-flat-6745746"
+        }
+      ]
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 2
+  }
+}
