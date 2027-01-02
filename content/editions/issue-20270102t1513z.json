@@ -1,0 +1,61 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20270102t1513z",
+  "windowStart": "2027-01-02T14:13:00+00:00",
+  "windowEnd": "2027-01-02T15:13:00+00:00",
+  "publishedAt": "2027-01-02T15:13:35.808136+00:00",
+  "label": "01月02日 23:13",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 0,
+    "C": 2
+  },
+  "total": 2,
+  "story_ids": [
+    "brief-a6dbc0f7e26fc1d2",
+    "brief-329cd6d7e7660b77"
+  ],
+  "stories": [
+    {
+      "title": "布莱顿4比2击败曼联，升至英超积分榜第二",
+      "summary": "据CNA于2027年1月2日报道，布莱顿在英超主场以4比2击败曼联，终结对手圣诞期间的两连胜，并以19轮37分升至积分榜第二，落后榜首阿森纳4分。曼联则遭遇联赛客场六连败，半程积17分。",
+      "source": "CNA",
+      "channel": "社会、文化与公共政策",
+      "region": "英国",
+      "id": "brief-a6dbc0f7e26fc1d2",
+      "url": "https://www.channelnewsasia.com/sport/brighton-end-manchester-utd-revival-thumping-home-win-move-second-6746891",
+      "level": "C",
+      "crossWindow": false,
+      "reportedAt": "2027-01-02T14:52:38+00:00",
+      "sources": [
+        {
+          "label": "CNA",
+          "url": "https://www.channelnewsasia.com/sport/brighton-end-manchester-utd-revival-thumping-home-win-move-second-6746891"
+        }
+      ]
+    },
+    {
+      "title": "美国咖啡馆行业扩张，创业者承受成本与薄利压力",
+      "summary": "据英国《卫报》1月2日报道，美国咖啡馆行业在通胀、关税和租金压力下仍吸引创业者入场。行业市值2026年增至990亿美元，预计2031年接近1600亿美元；但咖啡店净利率通常仅5%至12%，抹茶和咖啡原料成本也在上涨。",
+      "source": "The Guardian",
+      "channel": "商业与企业",
+      "region": "美国",
+      "id": "brief-329cd6d7e7660b77",
+      "url": "https://www.theguardian.com/business/2027/jan/02/coffee-shops-small-businesses-us-economy",
+      "level": "C",
+      "crossWindow": true,
+      "reportedAt": "2027-01-02T12:00:49+00:00",
+      "sources": [
+        {
+          "label": "The Guardian",
+          "url": "https://www.theguardian.com/business/2027/jan/02/coffee-shops-small-businesses-us-economy"
+        }
+      ]
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 2
+  }
+}
