@@ -1,34 +1,66 @@
 {
   "test": false,
-  "batch": "53283038861",
+  "batch": "53289308075",
   "leads": [
     {
-      "feed": "npr",
-      "url": "https://www.npr.org/2027/01/02/nx-s1-6097375/estrogen-patch-estradiol-menopause-fda-shortage",
-      "title": "The FDA says estrogen patches are available. Women hunting for them beg to differ",
-      "published": "2027-01-02T10:00:00+00:00",
+      "feed": "france24",
+      "url": "https://www.france24.com/en/middle-east/20270102-gbu-43-what-is-the-mother-of-all-bombs-used-in-iran",
+      "title": "GBU-43: What is the 'mother of all bombs' used in Iran?",
+      "published": "2027-01-02T11:05:05+00:00",
       "revised": false,
-      "id": "a153cac06057467d",
-      "reviewPriority": "A"
+      "id": "235876f2601623e9",
+      "reviewPriority": "A",
+      "batchSafe": true
+    },
+    {
+      "feed": "france24",
+      "url": "https://www.france24.com/en/the-war-in-iran-reignites-with-very-intensive-strikes-by-the-us-and-israel",
+      "title": "The war in Iran reignites with \"very intensive strikes\" by the US and Israel",
+      "published": "2027-01-02T11:03:28+00:00",
+      "revised": false,
+      "id": "104dc708e04dbfc8",
+      "reviewPriority": "S"
+    },
+    {
+      "feed": "france24",
+      "url": "https://www.france24.com/en/israel-and-the-united-states-launched-joint-strikes-against-iran",
+      "title": "Israel and the United States launched joint strikes against Iran",
+      "published": "2027-01-02T10:59:19+00:00",
+      "revised": false,
+      "id": "5fc2252bf2cd4234",
+      "reviewPriority": "S"
     },
     {
       "feed": "bbc-world",
-      "url": "https://www.bbc.co.uk/news/articles/cr8661pglw9go?at_medium=RSS&at_campaign=rss",
-      "title": "David Miliband warns of 'dangerous' 2027 for world with 'no-one really in charge'",
-      "published": "2027-01-02T06:01:22+00:00",
+      "url": "https://www.bbc.co.uk/news/videos/c699915z3329o?at_medium=RSS&at_campaign=rss",
+      "title": "Why have the US and Israel launched fresh strikes on Iran?",
+      "published": "2027-01-02T10:52:36+00:00",
       "revised": false,
-      "id": "e1569df8138c7365",
+      "id": "2dd1755a63f0dc97",
+      "reviewPriority": "A",
+      "batchSafe": true
+    },
+    {
+      "feed": "france24",
+      "url": "https://www.france24.com/en/middle-east-war-reignites-with-major-us-israeli-strikes-iran-retaliation",
+      "title": "Middle East war reignites with major US, Israeli strikes, Iran retaliation",
+      "published": "2027-01-02T10:42:26+00:00",
+      "revised": false,
+      "id": "77720750bdc39137",
+      "reviewPriority": "S"
+    },
+    {
+      "feed": "cna",
+      "url": "https://www.channelnewsasia.com/commentary/us-iran-mother-all-bombs-strikes-war-snap-insight-6746696",
+      "title": "Snap Insight: An impatient Trump keeps giving Iran fewer reasons for restraint",
+      "published": "2027-01-02T10:36:55+00:00",
+      "revised": false,
+      "id": "293deff00bb8f643",
       "reviewPriority": "A",
       "batchSafe": true
     }
   ],
   "seen": [
-    "49148d3463d617ab",
-    "74815522d73337ed",
-    "4714650b6637619e",
-    "771bc689e3390b82",
-    "34700f698502ae96",
-    "1da88bbb0eed5bf0",
     "370c878b9e110ada",
     "c236d288fe96209a",
     "ab9451a121e3b12e",
@@ -1522,7 +1554,13 @@
     "f950ad4703f68550",
     "235bd568e7b2a033",
     "a153cac06057467d",
-    "e1569df8138c7365"
+    "e1569df8138c7365",
+    "235876f2601623e9",
+    "104dc708e04dbfc8",
+    "5fc2252bf2cd4234",
+    "2dd1755a63f0dc97",
+    "77720750bdc39137",
+    "293deff00bb8f643"
   ],
   "focusSlots": [
     "2026-12-19T23:00:00+08:00",
