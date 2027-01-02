@@ -34,10 +34,11 @@
       "attempts": 1,
       "nextAt": "2027-01-02T16:09:56.476337+00:00",
       "copyVersion": 2,
-      "status": "awaiting_public_readback",
+      "status": "published",
       "storyId": "major-f4d516884194e545e7cc",
       "issue": "issue-20270102t1541z",
-      "dispatchAt": "2027-01-02T15:39:56.476337+00:00"
+      "dispatchAt": "2027-01-02T15:39:56.476337+00:00",
+      "delaySeconds": 13220
     },
     "e49db3535f387b0b": {
       "lane": "strict",
@@ -52,7 +53,7 @@
     }
   },
   "focus": {
-    "attempts": 1,
+    "attempts": 2,
     "leads": [
       {
         "url": "https://ec.europa.eu/commission/presscorner/detail/en/statement_27_41",
@@ -70,10 +71,10 @@
     ],
     "status": "retry",
     "reason": "partial_region_sources",
-    "nextAt": "2027-01-02T15:49:21.601754+00:00",
+    "nextAt": "2027-01-02T16:27:46.382343+00:00",
     "slots": [
       "2027-01-02T23:00:00+08:00"
     ]
   },
-  "checkedAt": "2027-01-02T15:39:56.476337+00:00"
+  "checkedAt": "2027-01-02T15:52:46.382343+00:00"
 }
