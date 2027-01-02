@@ -3,7 +3,11 @@
   "leads": {
     "a153cac06057467d": {
       "lane": "source_review",
-      "tier": "T1"
+      "tier": "T1",
+      "attempts": 1,
+      "nextAt": "2027-01-02T11:20:05.681161+00:00",
+      "status": "retry",
+      "reason": "original_or_editorial_hold"
     },
     "e1569df8138c7365": {
       "lane": "priority",
@@ -11,5 +15,5 @@
     }
   },
   "focus": {},
-  "checkedAt": "2027-01-02T10:14:19.732722+00:00"
+  "checkedAt": "2027-01-02T10:50:05.681161+00:00"
 }
