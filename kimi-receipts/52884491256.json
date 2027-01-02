@@ -62,11 +62,11 @@
       "reason": "no_readable_originals"
     },
     "db4d5dd703582d4e": {
-      "lane": "source_review",
+      "lane": "expired_routine",
       "tier": "T1",
       "attempts": 1,
       "nextAt": "2026-12-31T06:39:15.707367+00:00",
-      "status": "retry",
+      "status": "expired_routine",
       "reason": "original_or_editorial_hold"
     },
     "25f9c5ee72ae3105": {
@@ -107,5 +107,5 @@
     }
   },
   "focus": {},
-  "checkedAt": "2027-01-01T20:05:39.490044+00:00"
+  "checkedAt": "2027-01-02T01:21:26.274744+00:00"
 }
