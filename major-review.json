@@ -1,22 +1,24 @@
 {
   "test": false,
-  "batch": "53344667311",
+  "batch": "53351834155",
   "leads": [
     {
-      "feed": "australia-news",
-      "url": "https://www.abc.net.au/news/2027-01-03/iran-us-israel-trump-strikes/107551688",
-      "title": "Live: Trump says renewed war with Iran 'in early stages' as Iranian leader killed",
-      "published": "2027-01-02T19:06:02+00:00",
+      "feed": "france24-es",
+      "url": "https://www.france24.com/es/video/20270102-ee-uu-lanza-a-madre-de-todas-las-bombas-contra-ir%C3%A1n-qu%C3%A9-tan-destructiva-es",
+      "title": "EE. UU. lanza \"la madre de todas las bombas\" contra Irán: ¿qué tan destructiva es?",
+      "published": "2027-01-02T19:23:43+00:00",
       "revised": false,
-      "id": "85e292fdb3438135"
+      "id": "1acf45872f35bdc0",
+      "reviewPriority": "S"
     },
     {
-      "feed": "guardian-environment",
-      "url": "https://www.theguardian.com/environment/2027/jan/03/queensland-authorised-shooting-of-600-flying-foxes-in-2026",
-      "title": "Queensland authorised shooting of 600 flying foxes in 2026 as scientist says injured bats ‘left to suffer’",
-      "published": "2027-01-02T19:00:05+00:00",
+      "feed": "australia-news",
+      "url": "https://www.abc.net.au/news/2027-01-03/mojtaba-khamenei-is-killed-by-us-israeli-strikes/107552004",
+      "title": "After months ruling in secret, Mojtaba Khamenei follows father's fate",
+      "published": "2027-01-02T19:11:03+00:00",
       "revised": false,
-      "id": "9e70d95be4ba9df5"
+      "id": "883c63809793128a",
+      "reviewPriority": "S"
     },
     {
       "feed": "cna",
@@ -24,13 +26,11 @@
       "title": "Trump says Iran supreme leader is dead as strikes kick off wave of reprisals",
       "published": "2027-01-02T18:21:44+00:00",
       "revised": false,
-      "id": "8cec6da6c69132b8"
+      "id": "8cec6da6c69132b8",
+      "reviewPriority": "S"
     }
   ],
   "seen": [
-    "77a1462dd79a7bc7",
-    "7eee39a5bda2c69a",
-    "e97e18296ac8f536",
     "02121c2cbe8f3e29",
     "abb55ffc34bb8c6e",
     "6e74df99a0d51459",
@@ -1527,6 +1527,9 @@
     "f8e08a18e4b27699",
     "85e292fdb3438135",
     "9e70d95be4ba9df5",
+    "8cec6da6c69132b8",
+    "1acf45872f35bdc0",
+    "883c63809793128a",
     "8cec6da6c69132b8"
   ],
   "focusSlots": [
