@@ -1,0 +1,50 @@
+{
+  "batch": "53289308075",
+  "leads": {
+    "104dc708e04dbfc8": {
+      "lane": "priority",
+      "tier": "T1",
+      "attempts": 1,
+      "nextAt": "2027-01-02T11:44:14.221328+00:00",
+      "copyVersion": 2,
+      "status": "retry",
+      "reason": "missing_official"
+    },
+    "5fc2252bf2cd4234": {
+      "lane": "priority",
+      "tier": "T1",
+      "attempts": 1,
+      "nextAt": "2027-01-02T11:44:14.221328+00:00",
+      "copyVersion": 2,
+      "status": "retry",
+      "reason": "missing_official"
+    },
+    "77720750bdc39137": {
+      "lane": "priority",
+      "tier": "T1"
+    },
+    "235876f2601623e9": {
+      "lane": "source_review",
+      "tier": "T1",
+      "attempts": 1,
+      "nextAt": "2027-01-02T11:44:14.221328+00:00",
+      "status": "retry",
+      "reason": "original_or_editorial_hold"
+    },
+    "2dd1755a63f0dc97": {
+      "lane": "priority",
+      "tier": "T1"
+    },
+    "293deff00bb8f643": {
+      "lane": "strict",
+      "tier": "T1",
+      "attempts": 1,
+      "nextAt": "2027-01-02T11:44:14.221328+00:00",
+      "copyVersion": 2,
+      "status": "retry",
+      "reason": "missing_official"
+    }
+  },
+  "focus": {},
+  "checkedAt": "2027-01-02T11:14:14.221328+00:00"
+}
