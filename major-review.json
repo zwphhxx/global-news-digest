@@ -1,60 +1,55 @@
 {
   "test": false,
-  "batch": "53214545486",
+  "batch": "53221253895",
   "leads": [
     {
-      "feed": "canada-news",
-      "url": "https://www.cbc.ca/news/world/explosions-reported-iran-tehran-mashhad-9.7479076?cmp=rss",
-      "title": "Iran state media reports explosions in Tehran, Mashhad",
-      "published": "2027-01-01T23:08:00+00:00",
+      "feed": "france24-es",
+      "url": "https://www.france24.com/es/programas/lo-m%C3%A1s-destacado-de-2026/20270101-no-todo-fueron-crisis-las-buenas-noticias-que-marcaron-el-2026",
+      "title": "Más allá de la crisis: las buenas noticias que dejó el 2026",
+      "published": "2027-01-01T23:55:07+00:00",
       "revised": false,
-      "id": "31898c71452062a8",
+      "id": "7b0f8981a49780e7",
+      "reviewPriority": "A",
+      "batchSafe": true
+    },
+    {
+      "feed": "npr",
+      "url": "https://www.npr.org/2027/01/01/nx-s1-6099077/us-israel-strike-iran",
+      "title": "The U.S. and Israel have launched new strikes against Iran",
+      "published": "2027-01-01T23:48:46+00:00",
+      "revised": false,
+      "id": "32148a5dfc904254",
       "reviewPriority": "S"
     },
     {
       "feed": "france24-es",
       "url": "https://www.france24.com/es/medio-oriente/20270101-se-escuchan-explosiones-en-ir%C3%A1n-defensas-a%C3%A9reas-activadas-bajo-la-sospecha-de-un-ataque-conjunto-de-israel-y-ee-uu",
-      "title": "Se escuchan explosiones en Irán; defensas aéreas activadas bajo la sospecha de un ataque conjunto de Israel y EE. UU.",
-      "published": "2027-01-01T23:06:47+00:00",
-      "revised": false,
-      "id": "fa0205125f1c2b33",
+      "title": "EE. UU. e Israel conducen ataque en Irán dirigido al líder supremo Mojtaba Jamenei, según 'Axios'",
+      "published": "2027-01-01T23:18:42+00:00",
+      "revised": true,
+      "id": "679b3e239720b267",
       "reviewPriority": "S"
     },
     {
-      "feed": "cna",
-      "url": "https://www.channelnewsasia.com/world/iran-renews-threats-hit-global-economy-if-us-strikes-again-6746186",
-      "title": "Iran renews threats to hit global economy if US strikes again",
-      "published": "2027-01-01T22:48:00+00:00",
+      "feed": "france24-es",
+      "url": "https://www.france24.com/es/video/20270101-colombia-inicia-2027-entre-bombardeos-y-atentados-la-seguridad-bajo-presi%C3%B3n",
+      "title": "Colombia inicia 2027 entre bombardeos y atentados: la seguridad, bajo presión",
+      "published": "2027-01-01T23:08:56+00:00",
       "revised": false,
-      "id": "081fd7dcc2b204f8",
+      "id": "1c206f17a5da98cd",
       "reviewPriority": "A"
     },
     {
       "feed": "australia-news",
-      "url": "https://www.abc.net.au/news/2027-01-02/carlos-alcaraz-feeling-ready-to-defend-open-crown/107551050",
-      "title": "Alcaraz 'feeling ready' to defend Australian Open crown",
-      "published": "2027-01-01T22:46:40+00:00",
+      "url": "https://www.abc.net.au/news/2027-01-02/explosions-heard-iran-tehran-mashhad-donald-trump-us/107551110",
+      "title": "Live: US and Israel launch fresh strikes on Iran, Trump and IDF confirm",
+      "published": "2027-01-01T23:08:27+00:00",
       "revised": false,
-      "id": "d0d966b2bb004210",
-      "reviewPriority": "A",
-      "batchSafe": true
-    },
-    {
-      "feed": "bbc-world",
-      "url": "https://www.bbc.co.uk/news/articles/cmzxx0gyj8k0o?at_medium=RSS&at_campaign=rss",
-      "title": "Israeli attacks kill 20 Palestinians in Gaza, medics and witnesses say",
-      "published": "2027-01-01T22:20:53+00:00",
-      "revised": true,
-      "id": "9d610b1b1816b392",
+      "id": "1f5d195e782fc7f1",
       "reviewPriority": "S"
     }
   ],
   "seen": [
-    "02fbf8ed4ba20353",
-    "656fc243f8871c36",
-    "48aa3a61bb19605f",
-    "cf45be285632561d",
-    "5f3d252c73e6374f",
     "5d88da0edeedf95f",
     "3ad99aa210414444",
     "1e25dad3cf009779",
@@ -1549,7 +1544,12 @@
     "fa0205125f1c2b33",
     "081fd7dcc2b204f8",
     "d0d966b2bb004210",
-    "9d610b1b1816b392"
+    "9d610b1b1816b392",
+    "7b0f8981a49780e7",
+    "32148a5dfc904254",
+    "679b3e239720b267",
+    "1c206f17a5da98cd",
+    "1f5d195e782fc7f1"
   ],
   "focusSlots": [
     "2026-12-19T16:00:00+08:00",
