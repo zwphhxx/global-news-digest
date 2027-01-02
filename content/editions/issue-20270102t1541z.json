@@ -1,0 +1,67 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20270102t1541z",
+  "publishedAt": "2027-01-02T15:41:08.406369+00:00",
+  "windowStart": "2027-01-02T15:13:00+00:00",
+  "windowEnd": "2027-01-02T15:41:00+00:00",
+  "label": "01月02日 23:41",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 0,
+    "C": 1
+  },
+  "total": 1,
+  "story_ids": [
+    "major-f4d516884194e545e7cc"
+  ],
+  "stories": [
+    {
+      "id": "major-f4d516884194e545e7cc",
+      "title": "Vertical Aerospace电动飞行器在英格兰机场保持每周试飞",
+      "summary": "据The Guardian报道，《卫报》实地报道，Vertical Aerospace的eVTOL验证机在英格兰科茨沃尔德机场每周飞行，整机由二战机库改建的设施组装。",
+      "channel": "科学与前沿技术",
+      "region": "英国",
+      "level": "C",
+      "source": "The Guardian",
+      "url": "https://www.theguardian.com/business/2027/jan/02/can-britain-flying-taxi-pioneer-live-up-to-hype",
+      "reportedAt": "2027-01-02T12:00:48+00:00",
+      "event": "2027-01-02",
+      "sources": [
+        {
+          "label": "The Guardian",
+          "url": "https://www.theguardian.com/business/2027/jan/02/can-britain-flying-taxi-pioneer-live-up-to-hype"
+        }
+      ],
+      "evidence": "该机型以电池供能，八副螺旋桨支持垂直起降；转入水平飞行后前四副倾转，后四副停转，着陆时反向执行。",
+      "eventIdentity": {
+        "subject": "Vertical Aerospace",
+        "action": "在科茨沃尔德机场开展eVTOL每周试飞",
+        "date": "2027-01-02",
+        "sourceUrl": "https://www.theguardian.com/business/2027/jan/02/can-britain-flying-taxi-pioneer-live-up-to-hype"
+      },
+      "background": "记者参观时天气未达试飞条件，因此报道中的每周飞行频率来自现场采访与公司介绍，并非记者当日目击。",
+      "impactScope": "仅确认报道所述测试与组装情况，不涉及商业投运、适航进度、融资需求、订单或性能承诺，也未独立核验试飞记录。",
+      "sections": [
+        {
+          "title": "新增事实",
+          "paragraphs": [
+            "该机型以电池供能，八副螺旋桨支持垂直起降；转入水平飞行后前四副倾转，后四副停转，着陆时反向执行。"
+          ]
+        },
+        {
+          "title": "背景与边界",
+          "paragraphs": [
+            "记者参观时天气未达试飞条件，因此报道中的每周飞行频率来自现场采访与公司介绍，并非记者当日目击。",
+            "仅确认报道所述测试与组装情况，不涉及商业投运、适航进度、融资需求、订单或性能承诺，也未独立核验试飞记录。"
+          ]
+        }
+      ],
+      "crossWindow": true
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 1
+  }
+}
