@@ -1,0 +1,61 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20270102t0414z",
+  "windowStart": "2027-01-02T03:00:00+00:00",
+  "windowEnd": "2027-01-02T04:14:00+00:00",
+  "publishedAt": "2027-01-02T04:14:17.359088+00:00",
+  "label": "01月02日 12:14",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 1,
+    "C": 1
+  },
+  "total": 2,
+  "story_ids": [
+    "brief-7cb5d82cd92067c7",
+    "brief-ae00781c2bb04747"
+  ],
+  "stories": [
+    {
+      "title": "谷歌首颗轨道AI计算原型卫星传回信息",
+      "summary": "据ABC News 2027年1月2日报道，谷歌于2026年10月发射首颗轨道AI计算原型卫星MVP，数周后传回一首俳句。该卫星约冰箱大小、功率不足1千瓦；谷歌计划2027年再发两颗测试多星计算，2029年与蓝色起源合作研制100千瓦卫星。",
+      "source": "ABC News",
+      "channel": "科学与前沿技术",
+      "region": "大洋洲",
+      "id": "brief-7cb5d82cd92067c7",
+      "url": "https://www.abc.net.au/news/2027-01-02/space-orbital-satellite-data-centres-google-spacex/107400488",
+      "level": "B",
+      "crossWindow": false,
+      "reportedAt": "2027-01-02T03:40:27+00:00",
+      "sources": [
+        {
+          "label": "ABC News",
+          "url": "https://www.abc.net.au/news/2027-01-02/space-orbital-satellite-data-centres-google-spacex/107400488"
+        }
+      ]
+    },
+    {
+      "title": "温哥华北极熊冬泳登记人数刷新纪录",
+      "summary": "据CBC News 2027年1月2日报道，温哥华英吉利湾第107届北极熊冬泳吸引13,536名登记泳者，打破2025年13,265人的纪录，且登记人数已连续三年超过1万人。今年总到场人数尚未公布，2025年泳者与观众合计估计约2.8万人。",
+      "source": "CBC News",
+      "channel": "社会、文化与公共政策",
+      "region": "北美",
+      "id": "brief-ae00781c2bb04747",
+      "url": "https://www.cbc.ca/news/canada/british-columbia/polar-bear-swim-vancouver-2027-9.7479157?cmp=rss",
+      "level": "C",
+      "crossWindow": false,
+      "reportedAt": "2027-01-02T03:25:00+00:00",
+      "sources": [
+        {
+          "label": "CBC News",
+          "url": "https://www.cbc.ca/news/canada/british-columbia/polar-bear-swim-vancouver-2027-9.7479157?cmp=rss"
+        }
+      ]
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 2
+  }
+}
