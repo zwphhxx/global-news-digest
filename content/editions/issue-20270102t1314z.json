@@ -1,0 +1,42 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20270102t1314z",
+  "windowStart": "2027-01-02T12:13:00+00:00",
+  "windowEnd": "2027-01-02T13:14:00+00:00",
+  "publishedAt": "2027-01-02T13:14:15.526247+00:00",
+  "label": "01月02日 21:14",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 1,
+    "C": 0
+  },
+  "total": 1,
+  "story_ids": [
+    "brief-75f79f7e65250358"
+  ],
+  "stories": [
+    {
+      "title": "可降解防晒聚合物SPF约76，仍需人体测试",
+      "summary": "《新科学家》报道（原文未注明日期），清华大学陶磊团队以葡聚糖为基础制成水溶性防晒聚合物Dex-B。石英板测试中，2%水溶液的SPF约76；0.5%溶液几乎阻挡全波段紫外线。材料可在皮肤附着最长三天，但若要符合监管要求，仍需开展人体测试。",
+      "source": "New Scientist",
+      "channel": "科学与前沿技术",
+      "region": "中国",
+      "id": "brief-75f79f7e65250358",
+      "url": "https://www.newscientist.com/article/2606225-biodegradable-sunscreen-achieves-spf-of-76-and-stays-on-skin-for-days/",
+      "level": "B",
+      "crossWindow": true,
+      "reportedAt": "2027-01-02T09:00:00+00:00",
+      "sources": [
+        {
+          "label": "New Scientist",
+          "url": "https://www.newscientist.com/article/2606225-biodegradable-sunscreen-achieves-spf-of-76-and-stays-on-skin-for-days/"
+        }
+      ]
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 1
+  }
+}
