@@ -1,0 +1,67 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20270102t0300z",
+  "publishedAt": "2027-01-02T03:00:20.039805+00:00",
+  "windowStart": "2027-01-02T02:13:00+00:00",
+  "windowEnd": "2027-01-02T03:00:00+00:00",
+  "label": "01月02日 11:00",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 0,
+    "C": 1
+  },
+  "total": 1,
+  "story_ids": [
+    "major-df62cb051e5874202468"
+  ],
+  "stories": [
+    {
+      "id": "major-df62cb051e5874202468",
+      "title": "玫瑰花车游行全部参演单元确认1月2日参加",
+      "summary": "据NPR报道，NPR报道，帕萨迪纳玫瑰花车游行延期后，全部花车、行进乐队和马术单元均已确认参加1月2日的游行。",
+      "channel": "社会、文化与公共政策",
+      "region": "美国加利福尼亚州帕萨迪纳",
+      "level": "C",
+      "source": "NPR",
+      "url": "https://www.npr.org/2027/01/01/nx-s1-6099053/rose-bowl-postponed-storm-california",
+      "reportedAt": "2027-01-02T01:13:46+00:00",
+      "event": "2027-01-01",
+      "sources": [
+        {
+          "label": "NPR",
+          "url": "https://www.npr.org/2027/01/01/nx-s1-6099053/rose-bowl-postponed-storm-california"
+        }
+      ],
+      "evidence": "帕萨迪纳玫瑰花车锦标赛首席执行官戴维·伊兹向NPR《Morning Edition》表示，所有游行单元均确认按延期后的安排参加，包括此前前往当地、需多停留一天的行进乐队。",
+      "eventIdentity": {
+        "subject": "帕萨迪纳玫瑰花车游行",
+        "action": "确认延期后的参演阵容",
+        "date": "2027-01-01",
+        "sourceUrl": "https://www.npr.org/2027/01/01/nx-s1-6099053/rose-bowl-postponed-storm-california"
+      },
+      "background": "该年度游行因天气原因首次延期，新的开始时间为太平洋时间1月2日上午8时；参演阵容确认来自主办方负责人的采访。",
+      "impactScope": "信息仅据NPR报道及其对主办方负责人的采访，未独立核验各参演单位安排；实际举行时间仍可能受天气影响。",
+      "sections": [
+        {
+          "title": "新增事实",
+          "paragraphs": [
+            "帕萨迪纳玫瑰花车锦标赛首席执行官戴维·伊兹向NPR《Morning Edition》表示，所有游行单元均确认按延期后的安排参加，包括此前前往当地、需多停留一天的行进乐队。"
+          ]
+        },
+        {
+          "title": "背景与边界",
+          "paragraphs": [
+            "该年度游行因天气原因首次延期，新的开始时间为太平洋时间1月2日上午8时；参演阵容确认来自主办方负责人的采访。",
+            "信息仅据NPR报道及其对主办方负责人的采访，未独立核验各参演单位安排；实际举行时间仍可能受天气影响。"
+          ]
+        }
+      ],
+      "crossWindow": true
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 1
+  }
+}
