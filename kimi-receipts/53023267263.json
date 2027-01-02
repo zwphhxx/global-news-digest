@@ -27,12 +27,12 @@
       "reason": "no_readable_originals"
     },
     "ca50944221eb5571": {
-      "lane": "strict",
+      "lane": "expired_routine",
       "tier": "T2",
       "attempts": 1,
       "nextAt": "2026-12-31T21:33:12.609970+00:00",
       "copyVersion": 2,
-      "status": "retry",
+      "status": "expired_routine",
       "reason": "missing_official"
     },
     "dd8691e1d61fda79": {
@@ -46,5 +46,5 @@
     }
   },
   "focus": {},
-  "checkedAt": "2026-12-31T21:03:12.609970+00:00"
+  "checkedAt": "2027-01-02T18:14:14.941442+00:00"
 }
