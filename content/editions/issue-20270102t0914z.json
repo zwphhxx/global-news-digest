@@ -1,0 +1,80 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20270102t0914z",
+  "windowStart": "2027-01-02T08:05:00+00:00",
+  "windowEnd": "2027-01-02T09:14:00+00:00",
+  "publishedAt": "2027-01-02T09:14:18.808692+00:00",
+  "label": "01月02日 17:14",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 1,
+    "C": 2
+  },
+  "total": 3,
+  "story_ids": [
+    "brief-69d5f2e6931bc848",
+    "brief-48c72cd8a2a21b9f",
+    "brief-466ba9deb36f695f"
+  ],
+  "stories": [
+    {
+      "title": "新加坡跨岛线开掘最深最长地铁隧道",
+      "summary": "据CNA 2026年12月30日报道，新加坡跨岛地铁线正在中央集水区自然保护区下方最深约80米处施工，约2公里隧道穿越保护区。项目使用大型泥水盾构机，并建设200米长的矿山法隧道，同时采取工程措施减少施工占地、保护野生动物和森林廊道。",
+      "source": "CNA",
+      "channel": "社会、文化与公共政策",
+      "region": "东南亚",
+      "id": "brief-69d5f2e6931bc848",
+      "url": "https://www.channelnewsasia.com/singapore/cross-island-line-deepest-longest-tunnel-environment-nature-reserve-6744711",
+      "level": "C",
+      "crossWindow": false,
+      "reportedAt": "2027-01-02T09:02:10+00:00",
+      "sources": [
+        {
+          "label": "CNA",
+          "url": "https://www.channelnewsasia.com/singapore/cross-island-line-deepest-longest-tunnel-environment-nature-reserve-6744711"
+        }
+      ]
+    },
+    {
+      "title": "安大略省锂离子电池消防新规生效",
+      "summary": "据CBC报道，安大略省消防规范新增条款自2027年1月1日起生效，要求锂离子电池按制造商说明使用和充电，禁止擅自改装；电动自行车和滑板车不得在共用门厅、走廊及楼梯间停放、存放或充电，医疗代步车和电动轮椅获豁免。多伦多消防部门截至2026年12月16日报告全年相关火灾142起，高于2025年的91起。",
+      "source": "CBC",
+      "channel": "社会、文化与公共政策",
+      "region": "北美",
+      "id": "brief-48c72cd8a2a21b9f",
+      "url": "https://www.cbc.ca/news/canada/toronto/new-lithium-ion-battery-rules-9.7464316?cmp=rss",
+      "level": "B",
+      "crossWindow": false,
+      "reportedAt": "2027-01-02T09:00:00+00:00",
+      "sources": [
+        {
+          "label": "CBC",
+          "url": "https://www.cbc.ca/news/canada/toronto/new-lithium-ion-battery-rules-9.7464316?cmp=rss"
+        }
+      ]
+    },
+    {
+      "title": "象限仪座流星雨迎来2027年首个观测高峰",
+      "summary": "据CBC报道，2027年首场流星雨象限仪座流星雨将在1月3日至4日夜间达到极大，理想条件下每小时可见量可超过120颗，但峰值仅约6至8小时。专家称，实际峰值夜通常每小时只能看到几颗，观测者应前往黑暗地点；其母体被认为是消亡彗星或小行星2003 EH1。",
+      "source": "CBC",
+      "channel": "科学与前沿技术",
+      "region": "北美",
+      "id": "brief-466ba9deb36f695f",
+      "url": "https://www.cbc.ca/news/science/quadrantids-meteor-shower-9.7471914?cmp=rss",
+      "level": "C",
+      "crossWindow": false,
+      "reportedAt": "2027-01-02T09:00:00+00:00",
+      "sources": [
+        {
+          "label": "CBC",
+          "url": "https://www.cbc.ca/news/science/quadrantids-meteor-shower-9.7471914?cmp=rss"
+        }
+      ]
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 3
+  }
+}
