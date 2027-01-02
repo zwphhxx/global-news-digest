@@ -45,15 +45,15 @@
       "tier": "T1"
     },
     "focus-86d9bd66e8192f2d": {
-      "attempts": 1,
-      "nextAt": "2027-01-02T16:05:25.253134+00:00",
+      "attempts": 2,
+      "nextAt": "2027-01-02T17:58:53.960286+00:00",
       "copyVersion": 2,
       "status": "retry",
-      "reason": "RuntimeError"
+      "reason": "missing_official"
     }
   },
   "focus": {
-    "attempts": 2,
+    "attempts": 3,
     "leads": [
       {
         "url": "https://ec.europa.eu/commission/presscorner/detail/en/statement_27_41",
@@ -71,10 +71,10 @@
     ],
     "status": "retry",
     "reason": "partial_region_sources",
-    "nextAt": "2027-01-02T16:27:46.382343+00:00",
+    "nextAt": "2027-01-02T17:33:53.960286+00:00",
     "slots": [
       "2027-01-02T23:00:00+08:00"
     ]
   },
-  "checkedAt": "2027-01-02T15:52:46.382343+00:00"
+  "checkedAt": "2027-01-02T16:58:53.960286+00:00"
 }
