@@ -1,76 +1,36 @@
 {
   "test": false,
-  "batch": "53234224391",
+  "batch": "53240451400",
   "leads": [
     {
+      "feed": "australia-news",
+      "url": "https://www.abc.net.au/news/2027-01-02/us-israel-strikes-against-iran-what-we-know-why-now/107551172",
+      "title": "What we know about the latest US-Israel strikes against Iran",
+      "published": "2027-01-02T02:50:49+00:00",
+      "revised": false,
+      "id": "fcbcf139509e45ba",
+      "reviewPriority": "S"
+    },
+    {
+      "feed": "france24-es",
+      "url": "https://www.france24.com/es/medio-oriente/20270101-se-escuchan-explosiones-en-ir%C3%A1n-defensas-a%C3%A9reas-activadas-bajo-la-sospecha-de-un-ataque-conjunto-de-israel-y-ee-uu",
+      "title": "En directo: Cadena estatal Press TV confirma la muerte del ex negociador nuclear iraní Saeed Jalili",
+      "published": "2027-01-02T02:38:10+00:00",
+      "revised": true,
+      "id": "2c903dd776111f06",
+      "reviewPriority": "S"
+    },
+    {
       "feed": "france24",
-      "url": "https://www.france24.com/en/middle-east/20270102-us-and-israel-launch-strikes-on-iran-tehran-responds-with-missiles",
-      "title": "US and Israel launch strikes on Iran, Tehran responds with missiles",
-      "published": "2027-01-02T02:04:40+00:00",
+      "url": "https://www.france24.com/en/video/20270102-us-and-israel-launch-strikes-on-iran",
+      "title": "US and Israel launch strikes on Iran",
+      "published": "2027-01-02T02:29:23+00:00",
       "revised": false,
-      "id": "b046ea63802da5fc",
+      "id": "03a6a85f3fd94f36",
       "reviewPriority": "S"
-    },
-    {
-      "feed": "france24-es",
-      "url": "https://www.france24.com/es/video/20270102-los-nuevos-ataques-contra-ir%C3%A1n-podr%C3%ADan-ampliar-el-conflicto-e-involucrar-a-otros-pa%C3%ADses",
-      "title": "¿Los nuevos ataques contra Irán podrían ampliar el conflicto e involucrar a otros países?",
-      "published": "2027-01-02T01:47:56+00:00",
-      "revised": false,
-      "id": "3ad80fc4889b8ac0",
-      "reviewPriority": "A"
-    },
-    {
-      "feed": "france24-es",
-      "url": "https://www.france24.com/es/video/20270102-ignacio-montes-de-oca-ir%C3%A1n-est%C3%A1-desesperado-no-tiene-m%C3%A1s-alternativas-que-escalar-el-conflicto",
-      "title": "Ignacio Montes de Oca: \"Irán está desesperado, no tiene más alternativas que escalar el conflicto\"",
-      "published": "2027-01-02T01:46:28+00:00",
-      "revised": false,
-      "id": "f9b0a81506c4d344",
-      "reviewPriority": "A"
-    },
-    {
-      "feed": "france24-es",
-      "url": "https://www.france24.com/es/video/20270102-eisenkot-habla-tras-los-ataques-contra-ir%C3%A1n-y-habla-de-crear-una-nueva-realidad-en-medio-oriente",
-      "title": "Eisenkot habla tras los ataques contra Irán y habla de crear una \"nueva realidad\" en Medio Oriente",
-      "published": "2027-01-02T01:44:55+00:00",
-      "revised": false,
-      "id": "70ac62f166f714f2",
-      "reviewPriority": "A"
-    },
-    {
-      "feed": "cna",
-      "url": "https://www.channelnewsasia.com/world/iran-revolutionary-guards-launching-missile-drone-attacks-us-israel-6746311",
-      "title": "Iran Guards say launching missile, drone attacks against US, Israeli targets",
-      "published": "2027-01-02T01:21:00+00:00",
-      "revised": false,
-      "id": "b7479f19bee6e208",
-      "reviewPriority": "S"
-    },
-    {
-      "feed": "bbc-science_and_environment",
-      "url": "https://www.bbc.co.uk/weather/articles/cj7520xvewpwo?at_medium=RSS&at_campaign=rss",
-      "title": "Another solar eclipse? Five celestial highlights to look forward to in 2027",
-      "published": "2027-01-02T01:17:07+00:00",
-      "revised": false,
-      "id": "fb9634bd7b9aea13",
-      "reviewPriority": "A",
-      "batchSafe": true
-    },
-    {
-      "feed": "npr",
-      "url": "https://www.npr.org/2027/01/01/nx-s1-6099053/rose-bowl-postponed-storm-california",
-      "title": "Rose Bowl Game postponed as severe weather pummels Southern California",
-      "published": "2027-01-02T01:13:46+00:00",
-      "revised": false,
-      "id": "df62cb051e587420",
-      "reviewPriority": "A"
     }
   ],
   "seen": [
-    "48cfbb05d28597ac",
-    "f580c1287f7eb1e5",
-    "5af201025f75d8f9",
     "b1ced047a1e26a5c",
     "3e4f9d531aab5249",
     "f8d0d92cda39a7fc",
@@ -1567,7 +1527,10 @@
     "70ac62f166f714f2",
     "b7479f19bee6e208",
     "fb9634bd7b9aea13",
-    "df62cb051e587420"
+    "df62cb051e587420",
+    "fcbcf139509e45ba",
+    "2c903dd776111f06",
+    "03a6a85f3fd94f36"
   ],
   "focusSlots": [
     "2026-12-19T16:00:00+08:00",
