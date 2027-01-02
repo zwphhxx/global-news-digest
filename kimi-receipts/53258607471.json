@@ -1,0 +1,24 @@
+{
+  "batch": "53258607471",
+  "leads": {
+    "0c5681c962db15ac": {
+      "lane": "priority",
+      "tier": "T1"
+    },
+    "7ef9f61959e5cd2c": {
+      "lane": "priority",
+      "tier": "T1",
+      "attempts": 1,
+      "nextAt": "2027-01-02T06:44:17.803559+00:00",
+      "copyVersion": 2,
+      "status": "retry",
+      "reason": "missing_official"
+    },
+    "6f7d3211d5f6c543": {
+      "lane": "priority",
+      "tier": "T1"
+    }
+  },
+  "focus": {},
+  "checkedAt": "2027-01-02T06:14:17.803559+00:00"
+}
