@@ -1,0 +1,67 @@
+{
+  "schema": "NEWS_V2",
+  "id": "issue-20270102t1554z",
+  "publishedAt": "2027-01-02T15:54:05.640705+00:00",
+  "windowStart": "2027-01-02T15:41:00+00:00",
+  "windowEnd": "2027-01-02T15:54:00+00:00",
+  "label": "01月02日 23:54",
+  "counts": {
+    "S": 0,
+    "A": 0,
+    "B": 0,
+    "C": 1
+  },
+  "total": 1,
+  "story_ids": [
+    "major-017f732d6d859d0f085b"
+  ],
+  "stories": [
+    {
+      "id": "major-017f732d6d859d0f085b",
+      "title": "卫报慈善募捐支持马拉维村庄教育与可持续农业",
+      "summary": "据The Guardian报道，《卫报》报道，其2026年慈善募捐已筹得逾70万英镑，贡比教育基金为三家受支持机构之一，并获拨款发展可持续农业。",
+      "channel": "社会、文化与公共政策",
+      "region": "马拉维",
+      "level": "C",
+      "source": "The Guardian",
+      "url": "https://www.theguardian.com/society/2027/jan/02/report-malawi-village-gumbi-education-fund-john-vidal-guardian-charity-appeal",
+      "reportedAt": "2027-01-02T08:00:43+00:00",
+      "event": "2027-01-02",
+      "sources": [
+        {
+          "label": "The Guardian",
+          "url": "https://www.theguardian.com/society/2027/jan/02/report-malawi-village-gumbi-education-fund-john-vidal-guardian-charity-appeal"
+        }
+      ],
+      "evidence": "《卫报》2026年慈善募捐将支持贡比教育基金，并向当地可持续农业项目提供一笔拨款；报道发布时募捐额已超过70万英镑。",
+      "eventIdentity": {
+        "subject": "卫报慈善募捐与贡比教育基金",
+        "action": "支持教育及可持续农业项目",
+        "date": "2027-01-02",
+        "sourceUrl": "https://www.theguardian.com/society/2027/jan/02/report-malawi-village-gumbi-education-fund-john-vidal-guardian-charity-appeal"
+      },
+      "background": "该基金源于记者约翰·维达尔2002年走访马拉维贡比村后的助学行动，现由曾受助的詹姆斯·戈马尼担任董事总经理。",
+      "impactScope": "事实仅依据《卫报》报道；70万英镑为整项募捐的已筹金额，并非贡比项目所得，具体拨款数额未披露。",
+      "sections": [
+        {
+          "title": "新增事实",
+          "paragraphs": [
+            "《卫报》2026年慈善募捐将支持贡比教育基金，并向当地可持续农业项目提供一笔拨款；报道发布时募捐额已超过70万英镑。"
+          ]
+        },
+        {
+          "title": "背景与边界",
+          "paragraphs": [
+            "该基金源于记者约翰·维达尔2002年走访马拉维贡比村后的助学行动，现由曾受助的詹姆斯·戈马尼担任董事总经理。",
+            "事实仅依据《卫报》报道；70万英镑为整项募捐的已筹金额，并非贡比项目所得，具体拨款数额未披露。"
+          ]
+        }
+      ],
+      "crossWindow": true
+    }
+  ],
+  "end": {
+    "schema": "END_NEWS_V2",
+    "total": 1
+  }
+}
