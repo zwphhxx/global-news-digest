@@ -1,0 +1,552 @@
+{
+  "schema": "GLOBAL_VOICE_REPORT_V1",
+  "id": "voices-20270102t16z",
+  "editorialRulesVersion": "gnd-editorial-v1",
+  "windowStart": "2027-01-02T15:29:50+00:00",
+  "windowEnd": "2027-01-02T16:59:00+00:00",
+  "observedIds": [
+    "trend:CA:bankruptcy",
+    "trend:CA:oil price today",
+    "trend:SG:real estate",
+    "trend:ZA:al-faisaly vs al-riyadh",
+    "trend:ZA:dubai united vs al ain",
+    "trend:ZA:toilet",
+    "trend:ZA:percy tau mamelodi sundowns return",
+    "trend:ZA:rafa benitez",
+    "trend:ZA:liverpool vs coventry",
+    "trend:ZA:marvel avengers doomsday movie",
+    "trend:AU:cyprus",
+    "trend:AU:spacex",
+    "https://news.ycombinator.com/item?id=51159838",
+    "https://news.ycombinator.com/item?id=51159201",
+    "https://news.ycombinator.com/item?id=51155532",
+    "https://news.ycombinator.com/item?id=51159712",
+    "https://news.ycombinator.com/item?id=51157653",
+    "https://news.ycombinator.com/item?id=51156201",
+    "https://news.ycombinator.com/item?id=51159923",
+    "https://news.ycombinator.com/item?id=51159760",
+    "https://ec.europa.eu/commission/presscorner/detail/en/statement_27_41",
+    "trend:baidu:伊朗晒红布遮面的神秘杀器",
+    "trend:baidu:“黄金入睡窗口”出炉",
+    "trend:baidu:这几种肉看着不肥 其实脂肪含量超高",
+    "trend:baidu:特朗普宣称将继续打击伊朗",
+    "trend:baidu:特朗普举行记者会 介绍对伊打击情况",
+    "trend:baidu:南大碎尸案被害人家属重度抑郁复发",
+    "trend:US:iowa state basketball",
+    "trend:US:meghan, duchess of sussex",
+    "trend:US:trump age",
+    "trend:US:new netflix shows january 2027",
+    "trend:US:alan ritchson sci fi thriller",
+    "trend:US:dan caine",
+    "trend:US:general dan caine",
+    "trend:US:kirk herbstreit peach bowl comments",
+    "trend:US:nebraska basketball",
+    "trend:US:ndsu football",
+    "trend:GB:stv news",
+    "trend:GB:josh hartnett",
+    "trend:GB:fylde vs boreham wood",
+    "trend:GB:arsenal game today",
+    "trend:GB:cornish pirates vs worcester",
+    "trend:GB:airplane",
+    "trend:GB:irgc",
+    "trend:GB:paul mescal",
+    "trend:GB:altrincham vs yeovil town",
+    "trend:GB:j. p. mcmanus",
+    "trend:JP:thứ hạng của brighton gặp man utd",
+    "trend:JP:一ノ瀬ワタル",
+    "trend:JP:liverpool vs coventry",
+    "trend:JP:klasemen brighton & hove albion f.c. vs man utd",
+    "trend:JP:サンダーランド 対 ハル",
+    "trend:JP:ノッティンガム・フォレスト 対 フラム",
+    "trend:JP:arsenal vs ipswich town",
+    "trend:JP:アトラクション",
+    "trend:JP:mu",
+    "trend:JP:メイショウタバル",
+    "trend:IN:marco rubio",
+    "trend:IN:ispl",
+    "trend:IN:rafa benitez",
+    "trend:IN:അന്താരാഷ്ട്ര വിമാനങ്ങള്",
+    "trend:IN:lazio",
+    "trend:IN:மம்மூட்டி",
+    "trend:IN:నమస్తే తెలంగాణ",
+    "trend:IN:सफला एकादशी",
+    "trend:IN:levante vs valencia",
+    "trend:IN:കാരുണ്യ ലോട്ടറി",
+    "trend:BR:lucas paquetá",
+    "trend:BR:matías galarza",
+    "trend:BR:classificações de rayo vallecano x atlético madrid",
+    "trend:BR:tesouro direto",
+    "trend:BR:sunderland",
+    "trend:BR:arsenal vs ipswich town",
+    "trend:BR:depressão",
+    "trend:BR:torino fc",
+    "trend:BR:série a",
+    "trend:BR:vinicius júnior",
+    "trend:HK:桑德蘭對赫爾城",
+    "trend:HK:liverpool vs coventry",
+    "trend:HK:諾丁漢森林對富勒姆",
+    "trend:HK:arsenal vs ipswich town",
+    "trend:HK:曾志伟",
+    "trend:HK:方媛",
+    "trend:TW:thứ hạng của brighton gặp man utd",
+    "trend:TW:利物浦 對 科芬特里城",
+    "trend:TW:klasemen brighton & hove albion f.c. vs man utd",
+    "trend:DE:1 fc union berlin",
+    "trend:DE:hochwasser",
+    "trend:DE:merlin polzin",
+    "trend:DE:levante – valencia",
+    "trend:DE:leipzig",
+    "trend:DE:sat 2",
+    "trend:DE:luka vušković",
+    "trend:DE:rubio",
+    "trend:DE:sturmtief eric",
+    "trend:DE:leben",
+    "trend:FR:brest – marseille",
+    "trend:FR:yann david",
+    "trend:FR:kate hudson",
+    "trend:FR:club africain",
+    "trend:FR:pete hegseth",
+    "trend:FR:lyon – racing 92",
+    "trend:FR:denzel washington",
+    "trend:FR:cyril féraud",
+    "trend:FR:stade français – castres",
+    "trend:FR:marco rubio",
+    "trend:KR:아야세 하루카 결혼",
+    "trend:KR:전참시",
+    "trend:KR:fotmob",
+    "trend:MX:torino vs",
+    "trend:MX:arsenal vs ipswich town",
+    "trend:MX:al qadisiya",
+    "trend:MX:levante - valencia c. f.",
+    "trend:MX:sunderland afc - hull city",
+    "trend:MX:arsenal - ipswich",
+    "trend:MX:liverpool - coventry city",
+    "trend:MX:nottingham forest - fulham",
+    "trend:MX:torino - venezia",
+    "trend:MX:julián quiñones ana gabriela",
+    "trend:CA:christie brinkley",
+    "trend:CA:pewdiepie",
+    "trend:CA:paul mescal",
+    "trend:CA:jim farley",
+    "trend:CA:frappes américaines cuba",
+    "trend:CA:lnh canadiens",
+    "trend:CA:cathay pacific",
+    "trend:CA:pete hegseth",
+    "trend:CA:sunderland vs hull",
+    "trend:CA:olympique béja – club africain",
+    "trend:SG:thomson-east coast line train disruption",
+    "trend:SG:iran strikes uae",
+    "trend:SG:sunderland vs hull",
+    "trend:SG:nottm forest vs fulham",
+    "trend:SG:muhamad akmal saleh",
+    "trend:SG:fiorentina vs lazio",
+    "trend:SG:qatar",
+    "trend:SG:malaysia airlines cancels saudi flights",
+    "trend:ZA:es tunis vs ca bizertin",
+    "trend:ZA:serie a",
+    "trend:ZA:levante vs valencia",
+    "trend:ZA:pascal gross",
+    "trend:AU:brentford vs palace",
+    "trend:AU:sunderland vs hull",
+    "trend:AU:fiorentina vs lazio",
+    "trend:AU:pascal gross",
+    "https://news.ycombinator.com/item?id=51156787",
+    "https://news.ycombinator.com/item?id=51160450",
+    "https://news.ycombinator.com/item?id=51160922",
+    "https://news.ycombinator.com/item?id=51160209",
+    "https://news.ycombinator.com/item?id=51160202",
+    "trend:baidu:动物园的狼因长得像哈士奇走红",
+    "trend:baidu:小学生拿妈妈的金镯钻戒送老师",
+    "trend:baidu:新年启新程 开篇先清朗",
+    "trend:baidu:南大碎尸案嫌疑人已招供？公安局回应",
+    "trend:baidu:赵丽颖香港逛街被偶遇",
+    "trend:baidu:伊朗国防部副部长在美以袭击中身亡",
+    "trend:US:bournemouth vs aston villa",
+    "trend:US:bo bassett",
+    "trend:US:warren buffett index fund advice",
+    "trend:US:danielle fishel",
+    "trend:US:tsa",
+    "trend:US:football on tv today",
+    "trend:US:miss universe 2026 weight loss",
+    "trend:US:texas tech vs cincinnati prediction",
+    "trend:US:when is the super bowl this year",
+    "trend:US:kirk herbstreit response bowl brawls",
+    "trend:GB:alexis mac allister",
+    "trend:GB:leicester vs exeter",
+    "trend:GB:newcastle vs harlequins",
+    "trend:GB:colson smith",
+    "trend:GB:arsenal f.c. standings",
+    "trend:GB:ronald araújo",
+    "trend:GB:torquay united",
+    "trend:GB:bournemouth vs aston villa",
+    "trend:GB:liam delap",
+    "trend:GB:enciso",
+    "trend:JP:アメリカ横断ウルトラクイズ 櫻井翔",
+    "trend:JP:abematv",
+    "trend:JP:ランボルギーニ",
+    "trend:JP:かまいたちの知らんけど",
+    "trend:JP:福井新聞",
+    "trend:JP:餅 搬送",
+    "trend:JP:イプスウィッチ",
+    "trend:IN:bournemouth vs aston villa",
+    "trend:IN:munawar",
+    "trend:IN:trey nyoni",
+    "trend:IN:sunil bharti mittal",
+    "trend:IN:strait of hormuz",
+    "trend:IN:chanmari fc vs real kashmir standings",
+    "trend:IN:roma vs frosinone",
+    "trend:IN:മായന്: ചാപ്റ്റര് 1",
+    "trend:IN:golmaal 5 release date",
+    "trend:IN:anurag thakur",
+    "trend:BR:bournemouth x aston villa",
+    "trend:BR:paysandu sport club",
+    "trend:BR:martin odegaard",
+    "trend:BR:airbus a330",
+    "trend:BR:liverpool",
+    "trend:BR:defesa civil do estado de são paulo",
+    "trend:BR:real sociedad",
+    "trend:BR:enciso",
+    "trend:BR:iraque",
+    "trend:BR:quinto dia útil de janeiro 2027",
+    "trend:HK:廚尊",
+    "trend:TW:洗手",
+    "trend:TW:gracie abrams",
+    "trend:DE:viktoria köln",
+    "trend:DE:bournemouth – aston villa",
+    "trend:DE:trey nyoni",
+    "trend:DE:aew mercedes mone",
+    "trend:DE:klettern",
+    "trend:DE:ليفربول ضد كوفنتري سيتي",
+    "trend:DE:rosenheim cops",
+    "trend:DE:roma – frosinone",
+    "trend:DE:gesamtwertung vierschanzentournee frauen",
+    "trend:DE:vierschanzentournee frauen",
+    "trend:FR:bournemouth – aston villa",
+    "trend:FR:warlincourt-lès-pas",
+    "trend:FR:trey nyoni",
+    "trend:FR:eric roy",
+    "trend:FR:roma – frosinone",
+    "trend:FR:classement es tunis – ca bizertin",
+    "trend:FR:himad abdelli",
+    "trend:FR:princesse maria carolina de bourbon des deux-siciles",
+    "trend:FR:serie a",
+    "trend:FR:ajorque",
+    "trend:KR:세리에 a",
+    "trend:MX:bournemouth - aston villa",
+    "trend:MX:hull city",
+    "trend:MX:fc porto",
+    "trend:MX:salario minimo en mexico 2027",
+    "trend:MX:roma vs frosinone",
+    "trend:MX:roma - frosinone",
+    "trend:MX:real sociedad",
+    "trend:MX:javier aguirre",
+    "trend:MX:papa león xiv",
+    "trend:MX:gracie abrams",
+    "trend:CA:mike kelly",
+    "trend:CA:bournemouth vs aston villa",
+    "trend:CA:denzel washington",
+    "trend:CA:al wasl vs al nasr",
+    "trend:CA:avalanche",
+    "trend:CA:canadiens kucherov dobson trade idea",
+    "trend:CA:brest – marseille",
+    "trend:CA:tarkov spt",
+    "trend:CA:covid-19",
+    "trend:CA:kiefer sutherland misdemeanour charges",
+    "trend:SG:bournemouth vs aston villa",
+    "trend:SG:gracie abrams",
+    "trend:ZA:marseille fc",
+    "trend:ZA:trey nyoni",
+    "trend:ZA:roma vs frosinone",
+    "trend:ZA:real sociedad vs osasuna",
+    "trend:ZA:brest vs marseille",
+    "trend:ZA:hearts vs kilmarnock",
+    "trend:ZA:liverpool f.c. standings",
+    "trend:ZA:arsenal fc",
+    "trend:ZA:sa vs eng 3rd test preview",
+    "trend:ZA:brentford",
+    "trend:AU:gracie abrams",
+    "https://news.ycombinator.com/item?id=51161766",
+    "https://news.ycombinator.com/item?id=51161166",
+    "https://news.ycombinator.com/item?id=51161788",
+    "https://news.ycombinator.com/item?id=51160796",
+    "https://news.ycombinator.com/item?id=51161290",
+    "https://news.ycombinator.com/item?id=51159124"
+  ],
+  "coverage": {
+    "selectionVersion": 4,
+    "statements": 2,
+    "trends": 110,
+    "discussions": 15,
+    "sourcesRead": 38,
+    "sourcesTotal": 38,
+    "unavailable": [],
+    "sourceChecks": {
+      "un-sg": {
+        "status": "observed",
+        "observedAt": "2027-01-02T16:59:00+00:00",
+        "candidates": 0
+      },
+      "google": {
+        "status": "observed",
+        "observedAt": "2027-01-02T16:59:00+00:00",
+        "candidates": 0
+      },
+      "openai": {
+        "status": "observed",
+        "observedAt": "2027-01-02T16:59:00+00:00",
+        "candidates": 0
+      },
+      "fed": {
+        "status": "observed",
+        "observedAt": "2027-01-02T16:59:00+00:00",
+        "candidates": 0
+      },
+      "fed-policy": {
+        "status": "observed",
+        "observedAt": "2027-01-02T16:59:00+00:00",
+        "candidates": 0
+      },
+      "ecb": {
+        "status": "observed",
+        "observedAt": "2027-01-02T16:59:00+00:00",
+        "candidates": 0
+      },
+      "boj": {
+        "status": "observed",
+        "observedAt": "2027-01-02T16:59:00+00:00",
+        "candidates": 0
+      },
+      "statcan": {
+        "status": "observed",
+        "observedAt": "2027-01-02T16:59:00+00:00",
+        "candidates": 0
+      },
+      "un-geneva": {
+        "status": "observed",
+        "observedAt": "2027-01-02T16:59:00+00:00",
+        "candidates": 0
+      },
+      "eu": {
+        "status": "observed",
+        "observedAt": "2027-01-02T16:59:00+00:00",
+        "candidates": 2
+      },
+      "rbnz": {
+        "status": "observed",
+        "observedAt": "2027-01-02T16:59:00+00:00",
+        "candidates": 0
+      },
+      "unevoc": {
+        "status": "observed",
+        "observedAt": "2027-01-02T16:59:00+00:00",
+        "candidates": 0
+      },
+      "noaa": {
+        "status": "observed",
+        "observedAt": "2027-01-02T16:59:00+00:00",
+        "candidates": 0
+      },
+      "nasa": {
+        "status": "observed",
+        "observedAt": "2027-01-02T16:59:00+00:00",
+        "candidates": 5
+      },
+      "mfa": {
+        "status": "observed",
+        "observedAt": "2027-01-02T16:59:00+00:00",
+        "candidates": 0
+      },
+      "nbs": {
+        "status": "observed",
+        "observedAt": "2027-01-02T16:59:00+00:00",
+        "candidates": 0
+      },
+      "sse": {
+        "status": "observed",
+        "observedAt": "2027-01-02T16:59:00+00:00",
+        "candidates": 0
+      },
+      "trends-baidu": {
+        "status": "observed",
+        "observedAt": "2027-01-02T16:59:00+00:00",
+        "candidates": 19
+      },
+      "who": {
+        "status": "observed",
+        "observedAt": "2027-01-02T16:59:00+00:00",
+        "candidates": 0
+      },
+      "bsky-bruceandy.bsky.social": {
+        "status": "observed",
+        "observedAt": "2027-01-02T16:59:00+00:00",
+        "candidates": 1
+      },
+      "bsky-michaelstone.bsky.social": {
+        "status": "observed",
+        "observedAt": "2027-01-02T16:59:00+00:00",
+        "candidates": 0
+      },
+      "bsky-pkrugman.bsky.social": {
+        "status": "observed",
+        "observedAt": "2027-01-02T16:59:00+00:00",
+        "candidates": 0
+      },
+      "trends-US": {
+        "status": "observed",
+        "observedAt": "2027-01-02T16:59:00+00:00",
+        "candidates": 10
+      },
+      "trends-GB": {
+        "status": "observed",
+        "observedAt": "2027-01-02T16:59:00+00:00",
+        "candidates": 10
+      },
+      "trends-JP": {
+        "status": "observed",
+        "observedAt": "2027-01-02T16:59:00+00:00",
+        "candidates": 10
+      },
+      "trends-IN": {
+        "status": "observed",
+        "observedAt": "2027-01-02T16:59:00+00:00",
+        "candidates": 10
+      },
+      "trends-BR": {
+        "status": "observed",
+        "observedAt": "2027-01-02T16:59:00+00:00",
+        "candidates": 10
+      },
+      "trends-HK": {
+        "status": "observed",
+        "observedAt": "2027-01-02T16:59:00+00:00",
+        "candidates": 10
+      },
+      "trends-TW": {
+        "status": "observed",
+        "observedAt": "2027-01-02T16:59:00+00:00",
+        "candidates": 10
+      },
+      "trends-DE": {
+        "status": "observed",
+        "observedAt": "2027-01-02T16:59:00+00:00",
+        "candidates": 10
+      },
+      "trends-FR": {
+        "status": "observed",
+        "observedAt": "2027-01-02T16:59:00+00:00",
+        "candidates": 10
+      },
+      "trends-KR": {
+        "status": "observed",
+        "observedAt": "2027-01-02T16:59:00+00:00",
+        "candidates": 10
+      },
+      "trends-MX": {
+        "status": "observed",
+        "observedAt": "2027-01-02T16:59:00+00:00",
+        "candidates": 10
+      },
+      "trends-CA": {
+        "status": "observed",
+        "observedAt": "2027-01-02T16:59:00+00:00",
+        "candidates": 10
+      },
+      "trends-SG": {
+        "status": "observed",
+        "observedAt": "2027-01-02T16:59:00+00:00",
+        "candidates": 10
+      },
+      "trends-ZA": {
+        "status": "observed",
+        "observedAt": "2027-01-02T16:59:00+00:00",
+        "candidates": 10
+      },
+      "trends-AU": {
+        "status": "observed",
+        "observedAt": "2027-01-02T16:59:00+00:00",
+        "candidates": 10
+      },
+      "hn": {
+        "status": "observed",
+        "observedAt": "2027-01-02T16:59:00+00:00",
+        "candidates": 22
+      }
+    },
+    "followUps": 9,
+    "excludedNewsTopics": 0,
+    "mainlandSources": {
+      "国家统计局": {
+        "status": "ok",
+        "items": 0
+      },
+      "上海证券交易所": {
+        "status": "ok",
+        "items": 0
+      },
+      "百度热搜 · 中国大陆": {
+        "status": "ok",
+        "items": 19
+      }
+    },
+    "expandedLookback": true,
+    "shortlisted": 21,
+    "examined": 9,
+    "accepted": 1,
+    "searchRegions": [],
+    "deskChecked": 2,
+    "deskAdded": 1,
+    "deskWithheld": {}
+  },
+  "photo": null,
+  "sections": [
+    {
+      "kind": "statement",
+      "title": "代理秘书长就任首日任命盖伊·赖德为办公厅主任",
+      "paragraphs": [
+        "据联合国新闻报道，2027年的第一天，联合国代理秘书长凯瑟琳·波拉德宣布，任命来自英国的盖伊·赖德为秘书长办公厅主任。"
+      ],
+      "sources": [
+        {
+          "label": "联合国新闻",
+          "url": "https://news.un.org/zh/story/2027/01/1143442"
+        }
+      ],
+      "relatedNews": [],
+      "evidenceKeys": [
+        "68f30abbb3cc97cc0473"
+      ],
+      "publicStatements": [
+        {
+          "key": "68f30abbb3cc97cc0473",
+          "actor": "联合国新闻",
+          "url": "https://news.un.org/zh/story/2027/01/1143442",
+          "sourcePublishedAt": "2027-01-01T15:00:40+00:00"
+        }
+      ],
+      "searchObservations": [],
+      "sourcePublishedAt": "2027-01-01T15:00:40+00:00",
+      "importance": "C",
+      "sourceBrief": {
+        "feed": "un-cn",
+        "title": "代理秘书长就任首日任命盖伊·赖德为办公厅主任",
+        "translated": false,
+        "checkedAt": "2027-01-02T16:59:00+00:00",
+        "fingerprint": "812735ec471e2218564614eb6732df376e3bc7414fb8f337d580228fb5db68e6"
+      },
+      "contentId": "voice--voices-20270102t16z-1",
+      "legacySection": 1
+    }
+  ],
+  "headline": "代理秘书长就任首日任命盖伊·赖德为办公厅主任",
+  "summary": "据联合国新闻报道，2027年的第一天，联合国代理秘书长凯瑟琳·波拉德宣布，任命来自英国的盖伊·赖德为秘书长办公厅主任。",
+  "glossary": [
+    {
+      "term": "联合国秘书长",
+      "url": "https://en.wikipedia.org/wiki/Secretary-General_of_the_United_Nations",
+      "aliases": [
+        "秘书长"
+      ],
+      "definition": "联合国的首席行政官，由联合国大会根据安理会推荐任命。"
+    }
+  ]
+}
