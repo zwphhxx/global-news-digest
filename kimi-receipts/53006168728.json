@@ -11,11 +11,11 @@
       "reason": "draft_rejected_or_classification"
     },
     "8da38e618f6ddcfa": {
-      "lane": "source_review",
+      "lane": "expired_routine",
       "tier": "T1",
       "attempts": 1,
       "nextAt": "2026-12-31T21:33:12.609970+00:00",
-      "status": "retry",
+      "status": "expired_routine",
       "reason": "original_or_editorial_hold"
     },
     "ceb0e05d2335e914": {
@@ -41,5 +41,5 @@
     }
   },
   "focus": {},
-  "checkedAt": "2027-01-02T16:14:46.769023+00:00"
+  "checkedAt": "2027-01-02T16:58:53.960286+00:00"
 }
